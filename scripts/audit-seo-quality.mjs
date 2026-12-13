@@ -411,12 +411,14 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [] }
     const faqEnd = faqStart < 0 ? -1 : html.indexOf("</section>", faqStart);
     const faqSlice = faqStart < 0 || faqEnd < 0 ? "" : html.slice(faqStart, faqEnd);
     if (!faqSlice) bad("could not locate the FAQ accordion in the built page");
-    const collapsed = count(faqSlice, /aria-expanded="false"/g);
-    const expanded = count(faqSlice, /aria-expanded="true"/g);
+    const detailsCount = count(faqSlice, /<details\b/g);
+    const summaryCount = count(faqSlice, /<summary\b/g);
+    const openDetails = count(faqSlice, /<details\b[^>]*\bopen(?=[=\s>])/g);
     const answers = count(faqSlice, /leading-relaxed/g);
-    if (collapsed !== 5) bad(`${collapsed} collapsed FAQ buttons (expected 5)`);
-    if (expanded !== 0) bad(`${expanded} FAQ items expanded on load`);
-    if (answers !== 0) bad(`${answers} FAQ answer nodes rendered on load`);
+    if (detailsCount !== 5) bad(`${detailsCount} FAQ <details> items (expected 5)`);
+    if (summaryCount !== 5) bad(`${summaryCount} FAQ <summary> triggers (expected 5)`);
+    if (openDetails !== 0) bad(`${openDetails} FAQ items open on load`);
+    if (answers !== 5) bad(`${answers} FAQ answer nodes rendered on load (expected 5)`);
 
     if (!/<h2[^>]*>\s*Privacy &amp; Security\s*<\/h2>/.test(html)) bad("privacy heading missing");
     if (!html.includes(PRIVACY_MARKER)) bad("privacy block text missing");
@@ -577,8 +579,8 @@ function reportFor(cfg, { files, entries, graph, pagesResult, catVerify, pageCou
     }
     L.push("");
     L.push("Each page is also checked for exactly one `<h1>`, the five locked `<h2>`s in");
-    L.push("order inside the SEO block, 5 collapsed FAQ buttons with 0 expanded and 0 answer");
-    L.push("nodes in the band, the verbatim privacy block, no emphasis or unresolved");
+    L.push("order inside the SEO block, 5 collapsed FAQ `<details>`/`<summary>` items with");
+    L.push("0 open and 5 answer nodes in the SSR HTML, the verbatim privacy block, no emphasis or unresolved");
     L.push("`{{slug|display}}` syntax in the band, and a related row equal to the curated picks.");
     L.push("");
     if (pagesResult.findings.length) for (const p of pagesResult.findings) L.push(`- ${p}`);
