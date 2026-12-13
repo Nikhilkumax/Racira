@@ -12,6 +12,9 @@ const LIVE_AUDIO_COUNT = onlyLive(categories.flatMap(c => c.tools)).length;
 export const metadata = {
   title: `${AUDIO_SITE.copyrightName} — Free Online Audio & Podcast Tools`,
   description: `${LIVE_AUDIO_COUNT} free tools to convert, edit, analyze and master audio. Designed for podcasters and audio engineers. Runs entirely in your browser.`,
+  alternates: {
+    canonical: "/audio",
+  },
   openGraph: {
     title: `${AUDIO_SITE.copyrightName} — Free Online Audio & Podcast Tools`,
     description: `${LIVE_AUDIO_COUNT} free tools to convert, edit, analyze and master audio. No signup required.`,

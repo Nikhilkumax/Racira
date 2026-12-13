@@ -3,10 +3,12 @@ import { ArrowRight, Clock, TrendingUp } from "lucide-react";
 import { site as FINANCE_SITE } from "@/domains/finance/site";
 import { PageShell } from "@/domains/finance/blog/page-shell";
 import { PostCard } from "@/domains/finance/blog/post-card";
-import { NewsletterSignup } from "@/domains/finance/blog/newsletter-signup";
+import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
+
 import { Button } from "@/components/ui/button";
 import { listPosts, getFeaturedPost } from "@/domains/finance/data/posts";
 import { listCategories } from "@/domains/finance/data/taxonomy";
+import { financeHref } from "@/domains/finance/site-config";
 
 // ISR: scheduled posts surface on their own as this window lapses —
 // the published_at filter is evaluated at re-render time. No cron.
@@ -18,10 +20,10 @@ export const metadata = {
   openGraph: {
     title: FINANCE_SITE.title,
     description: "Long-form analysis on investing, personal finance, markets, and the economy.",
-    url: "/",
+    url: "/finance",
   },
   alternates: {
-    canonical: "/",
+    canonical: "/finance",
   },
 };
 
@@ -51,7 +53,7 @@ export default async function Index() {
                 Read the latest <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
-            <Link href="/finance/about">
+            <Link href={financeHref("/editorial-standards")}>
               <Button size="lg" variant="outline" className="font-medium">Our standards</Button>
             </Link>
           </div>
@@ -69,9 +71,11 @@ export default async function Index() {
             href={`/finance/blog/${featured.slug}`}
             className="group grid gap-8 overflow-hidden rounded-2xl border border-border/60 bg-card md:grid-cols-2"
           >
-            <div className="aspect-[4/3] overflow-hidden md:aspect-auto">
-              <img src={featured.cover_url} alt={featured.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            </div>
+            {featured.cover_url && (
+              <div className="aspect-[4/3] overflow-hidden md:aspect-auto">
+                <img src={featured.cover_url} alt={featured.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+            )}
             <div className="flex flex-col justify-center p-6 md:p-10">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
                 {featured.category.name}
@@ -81,7 +85,7 @@ export default async function Index() {
               </h3>
               <p className="mt-4 text-muted-foreground">{featured.excerpt}</p>
               <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
-                <img src={featured.author.avatar_url} alt="" className="h-8 w-8 rounded-full" />
+                <AuthorAvatar name={featured.author.name} src={featured.author.avatar_url} size={32} />
                 <span className="font-medium text-foreground">{featured.author.name}</span>
                 <span>·</span>
                 <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featured.reading_time} min</span>
@@ -107,17 +111,15 @@ export default async function Index() {
       </section>
 
       {/* Latest */}
-      <section className="racira-page-container py-16 sm:px-6 lg:px-8">
-        <h2 className="mb-8 font-display text-2xl font-semibold tracking-tight md:text-3xl">Latest</h2>
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {latest.map((p) => <PostCard key={p.id} post={p} />)}
-        </div>
-      </section>
+      {latest.length > 0 && (
+        <section className="racira-page-container py-16 sm:px-6 lg:px-8">
+          <h2 className="mb-8 font-display text-2xl font-semibold tracking-tight md:text-3xl">Latest</h2>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((p) => <PostCard key={p.id} post={p} />)}
+          </div>
+        </section>
+      )}
 
-      {/* Newsletter */}
-      <section className="racira-page-container pb-16 sm:px-6 lg:px-8">
-        <NewsletterSignup />
-      </section>
     </PageShell>
   );
 }

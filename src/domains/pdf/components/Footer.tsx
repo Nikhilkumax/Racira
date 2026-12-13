@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { tools, toolStatusMap } from "@/domains/pdf/registry/tools";
 import { PDF_SITE } from "@/domains/pdf/site";
 import { copyrightLine } from "@/lib/site-identity";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
 const Footer = () => {
   return (
@@ -22,7 +24,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-3 text-sm">Popular Tools</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {["merge", "split", "compress", "protect", "image-to-pdf", "extract-pages"].map((slug) => (
+              {["merge", "split", "compress", "protect", "image-to-pdf", "extract-pages"]
+                .filter((slug) => isLiveTool(tools.find((t) => t.slug === slug), "pdf") || toolStatusMap.get(slug) === "live")
+                .map((slug) => (
                 <li key={slug}>
                   <Link href={`/pdf/${slug}`} className="hover:text-foreground transition-colors capitalize">
                     {slug.replace(/-/g, " ")}
@@ -36,7 +40,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-3 text-sm">More Tools</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {["ocr", "add-watermark", "unlock", "redact"].map((slug) => (
+              {["ocr", "add-watermark", "unlock", "redact"]
+                .filter((slug) => isLiveTool(tools.find((t) => t.slug === slug), "pdf"))
+                .map((slug) => (
                 <li key={slug}>
                   <Link href={`/pdf/${slug}`} className="hover:text-foreground transition-colors capitalize">
                     {slug.replace(/-/g, " ")}

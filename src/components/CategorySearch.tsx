@@ -8,12 +8,12 @@ import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
 import { isComponentGatedDomain } from "@/lib/tools/liveToolFilters";
 import { toSlug } from "@/lib/utils/slug";
 
-// Never surface stub tools in search: hide "soon" entries, known calculator stubs,
-// and whole domains whose tool pages render "coming soon" regardless of status.
+// Never surface stub or unbuilt tools in search: require r.isBuilt === true,
+// hide known calculator stubs, and gate whole domains whose tool pages render "coming soon".
 const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
 function isSearchable(r: ToolResult, categorySlug: string): boolean {
   if (isComponentGatedDomain(categorySlug)) return false;
-  if (r.isBuilt === false) return false;
+  if (r.isBuilt !== true) return false;
   if (stubSlugs.has(r.slug)) return false;
   return true;
 }

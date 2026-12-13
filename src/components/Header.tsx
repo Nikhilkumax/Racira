@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/ThemeProvider";
 import { categories } from "@/data/tools";
+import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 
 export interface HeaderProps {
   mode?: "homepage" | "category";
@@ -19,10 +20,10 @@ export interface HeaderProps {
 const nav = [
   { href: "/calculator", label: "Calculator" },
   { href: "/pdf", label: "PDF" },
-  { href: "/finance", label: "Finance" },
-  { href: "/image", label: "Image" },
+  { href: "/voice", label: "Voice" },
+  { href: "/developers", label: "Developers" },
   { href: "/#categories", label: "All Categories" },
-];
+].filter((item) => item.href.startsWith("/#") || PUBLIC_CATEGORY_SLUGS.includes(item.href.slice(1) as any));
 
 const Header = ({ mode = "homepage", categoryName, ctaHref: ctaHrefProp }: HeaderProps) => {
   const [open, setOpen] = useState(false);

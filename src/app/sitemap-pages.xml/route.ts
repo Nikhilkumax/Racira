@@ -1,15 +1,20 @@
+import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
+
 export async function GET() {
   const baseUrl = "https://racira.com";
   
-  const pages = [
-    "",
-    "/calculator",
-    "/voice",
+  const trustPages = [
     "/about",
     "/contact",
     "/privacy-policy",
     "/terms-of-service",
     "/disclaimer"
+  ];
+
+  const pages = [
+    "",
+    ...PUBLIC_CATEGORY_SLUGS.map(slug => `/${slug}`),
+    ...trustPages
   ];
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>

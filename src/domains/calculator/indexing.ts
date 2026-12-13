@@ -8,4 +8,4 @@
  *
  * Single source of truth so reverting is a one-line change.
  */
-export const INDEX_SOON_PAGES = true;
+export const INDEX_SOON_PAGES = false;

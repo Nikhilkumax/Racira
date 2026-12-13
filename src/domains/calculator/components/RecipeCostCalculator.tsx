@@ -343,7 +343,7 @@ export default function RecipeCostCalculator() {
         items={[
           { label: "Home", href: "/" },
           { label: "Calculators", href: "/calculator" },
-          { label: "Everyday Life", href: "/category/everyday-life" },
+          { label: "Everyday Life", href: "/calculator/everyday-life" },
           { label: "Recipe Cost Calculator" },
         ]}
       />
@@ -884,7 +884,7 @@ export default function RecipeCostCalculator() {
 
         <div className="max-w-[1180px] mt-8 text-sm text-muted-foreground">
           Related:{" "}
-          <Link href="/category/everyday-life" className="text-primary hover:underline">
+          <Link href="/calculator/everyday-life" className="text-primary hover:underline">
             more everyday life calculators
           </Link>
         </div>

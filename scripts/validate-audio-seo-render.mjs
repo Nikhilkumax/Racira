@@ -75,6 +75,12 @@ function loadModule(file) {
   if (moduleCache.has(full)) return moduleCache.get(full).exports;
 
   const source = fs.readFileSync(full, "utf8");
+  if (full.endsWith(".json")) {
+    const parsed = JSON.parse(source);
+    const mod = { exports: parsed };
+    moduleCache.set(full, mod);
+    return parsed;
+  }
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -168,13 +174,14 @@ for (const slug of slugs) {
     React.createElement(RelatedTools, { currentSlug: slug, category: tool.category }),
   );
 
-  // 1. FAQ accordion collapsed on initial render.
-  const collapsed = count(seoHtml, /aria-expanded="false"/g);
-  const expanded = count(seoHtml, /aria-expanded="true"/g);
+  // 1. FAQ accordion collapsed on initial render (<details> without `open`).
+  const detailsCount = count(seoHtml, /<details\b/g);
+  const openDetails = count(seoHtml, /<details\b[^>]*\bopen(?=[=\s>])/g);
   const answerNodes = count(seoHtml, /leading-relaxed/g);
-  if (collapsed !== FAQ_COUNT) fail(slug, `expected ${FAQ_COUNT} collapsed FAQ buttons, found ${collapsed}`);
-  if (expanded !== 0) fail(slug, `${expanded} FAQ item(s) render expanded on load`);
-  if (answerNodes !== 0) fail(slug, `${answerNodes} FAQ answer node(s) render before interaction`);
+  if (detailsCount !== FAQ_COUNT) fail(slug, `expected ${FAQ_COUNT} collapsed FAQ <details> items, found ${detailsCount}`);
+  if (openDetails !== 0) fail(slug, `${openDetails} FAQ item(s) render open on load`);
+  if (answerNodes !== FAQ_COUNT) fail(slug, `expected ${FAQ_COUNT} FAQ answer nodes in SSR HTML, found ${answerNodes}`);
+  const collapsed = detailsCount;
 
   // 2. Related row — exactly 4 live, non-self picks.
   const relatedLinks = [...relatedHtml.matchAll(/href="\/audio\/([a-z0-9-]+)"/g)].map((m) => m[1]);

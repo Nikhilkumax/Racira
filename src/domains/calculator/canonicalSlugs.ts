@@ -37,7 +37,6 @@ export const CANONICAL_SLUG_MAP: Record<string, string> = {
   "net-worth-tracker-calculator": "net-worth-tracker",
   "interest-only-loan-calculator": "interest-only-calculator",
   "eighty-three-belection-tax-calculator": "83(b)-election-tax-calculator",
-  "investment-calculator": "compound-interest-calculator",
   "crypto-profit-calculator": "cryptocurrency-profit-calculator",
   "cost-of-living-comparison-calculator": "cost-of-living-calculator",
   "five29-college-savings-plan-calculator": "529-college-savings-plan-calculator",
@@ -64,14 +63,11 @@ export const CANONICAL_SLUG_MAP: Record<string, string> = {
   "evrange-calculator": "ev-range-calculator",
   "clausius-clapeyron-calculator": "clausius-clapeyron-phase-transition-calculator",
   "reliability-engineering-burn-rate-calculator": "error-budget-burn-rate-calculator",
+  "cycling-calorie-calculator": "cycling-calories-calculator",
+  "ip-subnet-calculator": "subnet-calculator",
 
   // ── Queued duplicates resolved during the finance build batches ─────────
-  "dividend-reinvestment-drip-calculator": "dividend-reinvestment-calculator",
-  "weighted-average-cost-of-capital-wacc-calculator": "weighted-average-cost-of-capital-calculator",
-  "4-rule-retirement-portfolio-calculator": "4-rule-calculator",
-  "discounted-cash-flow-dcf-calculator": "dcf-calculator",
   "alpha-calculator": "alpha-investment-calculator",
-  "systematic-investment-plan-sip-calculator": "sip-calculator",
 
   // ── Dead wired slugs with a live equivalent (legacy rename aliases) ──────
   "50-30-20-budget-calculator": "budget-rule-calculator",

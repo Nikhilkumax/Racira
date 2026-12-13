@@ -5,6 +5,7 @@ import { CATEGORIES } from "@/domains/voice/registry";
 import { Metadata } from "next";
 import { toSlug } from "@/lib/utils/slug";
 import { isComingSoonToolPage } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import { inferIcon } from "@/components/shared/icon-map";
 
@@ -47,7 +48,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/voice/${tool.slug}`,
       },
-      robots: isComingSoonToolPage(tool, "voice") ? { index: false, follow: false } : undefined,
+      robots: isComingSoonToolPage(tool, "voice")
+        ? { index: false, follow: false }
+        : isHeldBack("voice", tool.slug)
+          ? { index: false, follow: true }
+          : undefined,
     };
   }
 

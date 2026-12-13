@@ -10,6 +10,9 @@ import { SearchImage } from "./SearchImage";
 export const metadata = {
   title: `${IMAGE_SITE.copyrightName} — Free Image Tools in Your Browser`,
   description: "Convert, resize, compress, and edit images entirely in your browser. No signup required.",
+  alternates: {
+    canonical: "/image",
+  },
   openGraph: {
     title: `${IMAGE_SITE.copyrightName} — Free Image Tools in Your Browser`,
     description: "Convert, resize, compress, and edit images entirely in your browser.",

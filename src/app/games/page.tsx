@@ -16,6 +16,7 @@ const isLiveGame = (title: string) => LIVE_GAME_SLUGS.has(slugify(title));
 export const metadata: Metadata = {
   title: `All Games — ${GAMES_SITE.copyrightName}`,
   description: `Play ${GAME_LIVE_SLUGS.length} free browser-based games: casual, logic, and puzzles. No signup required.`,
+  robots: { index: false, follow: true },
   openGraph: {
     title: `All Games — ${GAMES_SITE.copyrightName}`,
     description: `Play ${GAME_LIVE_SLUGS.length} free browser-based games: casual, logic, and puzzles. No signup required.`,

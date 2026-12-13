@@ -25,17 +25,25 @@ export default function AdminLoginPage() {
     setBusy(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (signInError || !data.user || data.user.app_metadata?.role !== "admin") {
+        if (data?.session) {
+          await supabase.auth.signOut();
+        }
         setError("Invalid email or password.");
         return;
       }
+
       // Session cookies are set client-side by @supabase/ssr; a full
       // navigation lets the middleware see them on the next request.
       router.replace("/finance/admin");
       router.refresh();
     } catch {
-      setError("Sign-in is unavailable — Supabase is not configured.");
+      setError("Invalid email or password.");
     } finally {
       setBusy(false);
     }

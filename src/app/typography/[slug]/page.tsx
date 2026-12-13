@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { ChevronRight, Construction, Sparkles } from "lucide-react";
 import { categories, allToolsWithComponents, findTool, findToolWithComponent } from "@/domains/typography/registry";
 import { toSlug } from "@/lib/utils/slug";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isLiveTool, onlyLive } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
@@ -33,7 +34,9 @@ const SOON_NAME_COUNTS = (() => {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = categories.find(c => toSlug(c.name) === slug);
+  const category = categories.find(
+    (c) => toSlug(c.name) === slug && onlyLive(c.tools, "typography").length > 0
+  );
   if (category) return { title: `${category.name} — ${TYPOGRAPHY_SITE.copyrightName}`, description: `Free browser-based ${category.name} tools.`, alternates: { canonical: `/typography/${slug}` } };
   const result = findTool(slug);
   if (result) {
@@ -45,14 +48,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         INDEX_SOON_PAGES,
       );
     }
-    return { title: `${result.tool.name} — ${TYPOGRAPHY_SITE.copyrightName}`, description: result.tool.desc ?? "", alternates: { canonical: `/typography/${slug}` } };
+    return {
+      title: `${result.tool.name} — ${TYPOGRAPHY_SITE.copyrightName}`,
+      description: result.tool.desc ?? "",
+      alternates: { canonical: `/typography/${slug}` },
+      ...(isHeldBack("typography", result.tool.slug) ? { robots: { index: false, follow: true } } : {}),
+    };
   }
   return { title: "Not Found — Racira" };
 }
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
-  for (const cat of categories) params.push({ slug: toSlug(cat.name) });
+  for (const cat of categories) {
+    if (onlyLive(cat.tools, "typography").length > 0) {
+      params.push({ slug: toSlug(cat.name) });
+    }
+  }
   for (const tool of allToolsWithComponents) {
     if (isLiveTool(tool, "typography")) {
       params.push({ slug: tool.slug });
@@ -62,6 +74,7 @@ export async function generateStaticParams() {
 }
 
 function CategoryView({ category }: { category: typeof categories[0] }) {
+  const liveTools = onlyLive(category.tools, "typography");
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName={TYPOGRAPHY_SITE.shortName} />
@@ -83,34 +96,16 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
         </section>
         <div className="racira-page-container pb-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {category.tools.map((tool: any) => {
+            {liveTools.map((tool: any) => {
               const Icon = tool.icon || inferIcon(tool.name, tool.slug);
-              // Live tools open the real tool; upcoming tools open their Coming
-              // Soon page (never a 404) — same decision the ToolCard makes.
-              const isLive = isLiveTool(tool, "typography");
-              const clickable = isLive || hasComingSoonPage(tool, "typography");
-              const cardBody = (
-                <>
-                  {!isLive && (
-                    <span className="absolute right-3 top-3 rounded-md bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Soon
-                    </span>
-                  )}
+              return (
+                <Link key={tool.slug} href={`/typography/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
                   <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-semibold text-foreground leading-snug">{tool.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{tool.desc}</p>
-                </>
-              );
-              return clickable ? (
-                <Link key={tool.slug} href={`/typography/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
-                  {cardBody}
                 </Link>
-              ) : (
-                <div key={tool.slug} className="tool-card group hover:-translate-y-[3px] relative cursor-default">
-                  {cardBody}
-                </div>
               );
             })}
           </div>
@@ -154,7 +149,9 @@ function ToolView({ tool, categoryName }: { tool: any; categoryName: string }) {
 
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
-  const category = categories.find((c) => toSlug(c.name) === slug);
+  const category = categories.find(
+    (c) => toSlug(c.name) === slug && onlyLive(c.tools, "typography").length > 0
+  );
   if (category) return <CategoryView category={category} />;
   const result = findToolWithComponent(slug);
   if (result && isLiveTool(result.tool, "typography")) return <ToolView tool={result.tool} categoryName={result.category} />;

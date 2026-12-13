@@ -440,7 +440,7 @@ const ToolPage = () => {
           <CustomPage />
           <RelatedTools
             currentSlug={tool.slug}
-            currentCategory={config.category}
+            currentCategory={tool.subCategory || ""}
           />
           <SeoContent seo={seo} />
         </div>

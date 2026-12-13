@@ -74,7 +74,7 @@ export default function UnrealizedGainLossCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Finance", href: "/finance" },
+          { label: "Finance", href: "/calculator/finance" },
           {
             label: "Unrealized Gain/Loss Calculator",
             href: "/calculator/unrealized-gainloss-calculator",
@@ -293,7 +293,7 @@ export default function UnrealizedGainLossCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/finance" className="text-primary hover:underline">
+            <Link href="/calculator/finance" className="text-primary hover:underline">
               ← More Finance Calculators
             </Link>
           </div>

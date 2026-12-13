@@ -20,14 +20,20 @@
  * (braces) — see supabase/schema.sql.
  */
 import {
-  createAdminClient,
   // Read client for ISR-cached public pages (no cookies() access — that
   // would force dynamic rendering and disable the revalidate windows).
   createReadClient,
-  // Session client for auth checks and session-aware reads.
+  // Session client for auth checks, writes, and session-aware reads.
   createClient,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
+import { requireAdmin } from "./auth";
+import {
+  postSchema,
+  updatePostSchema,
+  formatZodError,
+  handleDatabaseError,
+} from "./validation";
 import type { Author, Category, Post, PostStatus, PostWithRelations, Tag } from "@/types/finance/db";
 
 type DbPost = Omit<Post, "tag_ids">;
@@ -43,38 +49,34 @@ const POST_SELECT = `*, author:authors(*), category:categories(*), tags:post_tag
 
 const NOW_ISO = () => new Date().toISOString();
 
-/** Guard for every write: must hold a valid Supabase Auth session. */
-async function requireUser() {
-  const { data } = await createClient().auth.getUser();
-  if (!data.user) throw new Error("Unauthorized");
-  return data.user;
-}
-
 function hydrate(row: PostRow): PostWithRelations {
   const tags = (row.tags ?? []).map((t) => t.tags);
   return { ...row, tags, tag_ids: tags.map((t) => t.id) };
 }
 
-/** The published-now condition used by every public read. */
-function publishedNowFilter(q: any) {
+/**
+ * The published-now condition used by every public read.
+ * Matches the live RLS policy: status in ('published', 'scheduled')
+ * and published_at is not null and <= now().
+ */
+function publishedNowFilter(q: ReturnType<typeof baseListQuery>) {
   return q
-    .eq("status", "published")
+    .in("status", ["published", "scheduled"])
     .not("published_at", "is", null)
     .lte("published_at", NOW_ISO());
 }
 
 function baseListQuery() {
-  let q = createReadClient().from("posts").select(POST_SELECT);
+  const q = createReadClient().from("posts").select(POST_SELECT);
   // Default sort mirrors the mock: newest first.
-  q = q.order("published_at", { ascending: false, nullsFirst: false });
-  return q;
+  return q.order("published_at", { ascending: false, nullsFirst: false });
 }
 
 /**
  * Graceful degradation: an unconfigured Supabase (placeholder .env values)
  * renders public pages empty instead of 500-ing. Writes remain fail-closed.
  */
-function emptyOnUnconfigured(err: unknown): never | void {
+function emptyOnUnconfigured(err: unknown): void {
   if (err instanceof UnconfiguredSupabaseError) return;
   throw err;
 }
@@ -128,7 +130,13 @@ async function listPostsInner(
 
   const { data, error } = await q;
   if (error) throw new Error(`listPosts failed: ${error.message}`);
-  return (data as unknown as PostRow[]).map(hydrate);
+  const rows = (data as unknown as PostRow[]).map(hydrate);
+  if (opts.status === "published") {
+    for (const r of rows) {
+      if (r.status === "scheduled") r.status = "published";
+    }
+  }
+  return rows;
 }
 
 export async function getFeaturedPost(): Promise<PostWithRelations | null> {
@@ -150,7 +158,12 @@ async function getPostBySlugInner(slug: string): Promise<PostWithRelations | nul
     .eq("slug", slug)
     .maybeSingle();
   if (error) throw new Error(`getPostBySlug failed: ${error.message}`);
-  return data ? hydrate(data as unknown as PostRow) : null;
+  if (!data) return null;
+  const post = hydrate(data as unknown as PostRow);
+  if (post.status === "scheduled") {
+    post.status = "published";
+  }
+  return post;
 }
 
 export async function getPostById(id: string): Promise<PostWithRelations | null> {
@@ -193,74 +206,102 @@ function readingTimeOf(content: string) {
 }
 
 export async function createPost(input: Partial<Post> & { title: string }): Promise<PostWithRelations> {
-  await requireUser();
-  const db = createAdminClient();
+  await requireAdmin();
+  const db = createClient();
 
-  const now = NOW_ISO();
-  const slug = input.slug ?? slugify(input.title);
-  const content = input.content ?? "";
+  const slug = input.slug ? input.slug : slugify(input.title);
   const status: PostStatus = input.status ?? "draft";
-  // Publish model: published_at is set when publishing (unless explicitly
-  // provided, which is how a future-dated "scheduled" post is expressed).
-  const published_at =
-    input.published_at ?? (status === "draft" ? null : now);
+  const now = NOW_ISO();
+  let published_at = input.published_at;
+  if (status === "published" && !published_at) {
+    published_at = now;
+  }
+
+  const parseResult = postSchema.safeParse({
+    ...input,
+    slug,
+    status,
+    published_at: published_at ?? undefined,
+    reading_time: input.content ? readingTimeOf(input.content) : 1,
+  });
+
+  if (!parseResult.success) {
+    throw new Error(formatZodError(parseResult.error));
+  }
+
+  const validated = parseResult.data;
 
   const { data: inserted, error } = await db
     .from("posts")
     .insert({
-      slug,
-      title: input.title,
-      excerpt: input.excerpt ?? "",
-      content,
-      cover_url: input.cover_url ?? "",
-      author_id: input.author_id,
-      category_id: input.category_id,
-      status,
-      meta_title: input.meta_title ?? input.title,
-      meta_description: input.meta_description ?? input.excerpt ?? "",
-      reading_time: readingTimeOf(content),
-      published_at,
-      featured: input.featured ?? false,
+      slug: validated.slug,
+      title: validated.title,
+      excerpt: validated.excerpt,
+      content: validated.content,
+      cover_url: validated.cover_url ?? null,
+      cover_image_alt: validated.cover_image_alt ?? null,
+      author_id: validated.author_id,
+      category_id: validated.category_id,
+      status: validated.status,
+      meta_title: validated.meta_title || validated.title,
+      meta_description: validated.meta_description || validated.excerpt,
+      reading_time: validated.reading_time,
+      published_at: validated.published_at ?? null,
+      featured: validated.featured,
     })
     .select("id")
     .single();
-  if (error) throw new Error(`createPost failed: ${error.message}`);
 
-  const tagIds = input.tag_ids ?? [];
+  if (error) {
+    handleDatabaseError(error, "Failed to create post.");
+  }
+
+  const tagIds = validated.tag_ids;
   if (tagIds.length > 0) {
     const { error: tagError } = await db
       .from("post_tags")
       .insert(tagIds.map((tag_id) => ({ post_id: inserted.id, tag_id })));
-    if (tagError) throw new Error(`createPost tag link failed: ${tagError.message}`);
+    if (tagError) {
+      handleDatabaseError(tagError, "Failed to link tags.");
+    }
   }
 
   const post = await getPostById(inserted.id);
-  if (!post) throw new Error("createPost: inserted row not readable");
+  if (!post) throw new Error("Post created but could not be retrieved.");
   return post;
 }
 
 export async function updatePost(id: string, patch: Partial<Post>): Promise<PostWithRelations | null> {
-  await requireUser();
-  const db = createAdminClient();
+  await requireAdmin();
+  const db = createClient();
 
-  const update: Record<string, unknown> = {};
-  if (patch.slug !== undefined) update.slug = patch.slug;
-  if (patch.title !== undefined) update.title = patch.title;
-  if (patch.excerpt !== undefined) update.excerpt = patch.excerpt;
-  if (patch.cover_url !== undefined) update.cover_url = patch.cover_url;
-  if (patch.author_id !== undefined) update.author_id = patch.author_id;
-  if (patch.category_id !== undefined) update.category_id = patch.category_id;
-  if (patch.status !== undefined) update.status = patch.status;
-  if (patch.meta_title !== undefined) update.meta_title = patch.meta_title;
-  if (patch.meta_description !== undefined) update.meta_description = patch.meta_description;
-  if (patch.featured !== undefined) update.featured = patch.featured;
-  if (patch.published_at !== undefined) update.published_at = patch.published_at;
-  if (patch.content !== undefined) {
-    update.content = patch.content;
-    update.reading_time = readingTimeOf(patch.content);
+  const parseResult = updatePostSchema.safeParse(patch);
+  if (!parseResult.success) {
+    throw new Error(formatZodError(parseResult.error));
   }
-  // Transitioning to published with no date yet → stamp now (no cron flip).
-  if (patch.status === "published" && update.published_at === undefined) {
+
+  const validated = parseResult.data;
+  const update: Record<string, unknown> = {};
+
+  if (validated.slug !== undefined) update.slug = validated.slug;
+  if (validated.title !== undefined) update.title = validated.title;
+  if (validated.excerpt !== undefined) update.excerpt = validated.excerpt;
+  if ("cover_url" in validated) update.cover_url = validated.cover_url ?? null;
+  if ("cover_image_alt" in validated) update.cover_image_alt = validated.cover_image_alt ?? null;
+  if (validated.author_id !== undefined) update.author_id = validated.author_id;
+  if (validated.category_id !== undefined) update.category_id = validated.category_id;
+  if (validated.status !== undefined) update.status = validated.status;
+  if (validated.meta_title !== undefined) update.meta_title = validated.meta_title;
+  if (validated.meta_description !== undefined) update.meta_description = validated.meta_description;
+  if (validated.featured !== undefined) update.featured = validated.featured;
+  if (validated.published_at !== undefined) update.published_at = validated.published_at;
+  if (validated.content !== undefined) {
+    update.content = validated.content;
+    update.reading_time = readingTimeOf(validated.content);
+  }
+
+  // Transitioning to published with no date yet → stamp now.
+  if (validated.status === "published" && update.published_at === undefined) {
     const { data: existing } = await db.from("posts").select("published_at").eq("id", id).maybeSingle();
     if (existing && !existing.published_at) update.published_at = NOW_ISO();
   }
@@ -270,17 +311,24 @@ export async function updatePost(id: string, patch: Partial<Post>): Promise<Post
     .update(update)
     .eq("id", id)
     .select("id");
-  if (error) throw new Error(`updatePost failed: ${error.message}`);
+
+  if (error) {
+    handleDatabaseError(error, "Failed to update post.");
+  }
   if (!updated || updated.length === 0) return null;
 
-  if (patch.tag_ids !== undefined) {
+  if (validated.tag_ids !== undefined) {
     const { error: clearError } = await db.from("post_tags").delete().eq("post_id", id);
-    if (clearError) throw new Error(`updatePost tag clear failed: ${clearError.message}`);
-    if (patch.tag_ids.length > 0) {
+    if (clearError) {
+      handleDatabaseError(clearError, "Failed to update tags.");
+    }
+    if (validated.tag_ids.length > 0) {
       const { error: tagError } = await db
         .from("post_tags")
-        .insert(patch.tag_ids.map((tag_id) => ({ post_id: id, tag_id })));
-      if (tagError) throw new Error(`updatePost tag link failed: ${tagError.message}`);
+        .insert(validated.tag_ids.map((tag_id) => ({ post_id: id, tag_id })));
+      if (tagError) {
+        handleDatabaseError(tagError, "Failed to update tags.");
+      }
     }
   }
 
@@ -288,15 +336,16 @@ export async function updatePost(id: string, patch: Partial<Post>): Promise<Post
 }
 
 export async function deletePost(id: string): Promise<boolean> {
-  await requireUser();
-  // post_tags rows cascade on delete (see schema.sql); the FK on
-  // category/author is restrict, so taxonomy is not destroyed with a post.
-  const { data, error } = await createAdminClient()
+  await requireAdmin();
+  const { data, error } = await createClient()
     .from("posts")
     .delete()
     .eq("id", id)
     .select("id");
-  if (error) throw new Error(`deletePost failed: ${error.message}`);
+
+  if (error) {
+    handleDatabaseError(error, "Failed to delete post.");
+  }
   return (data?.length ?? 0) > 0;
 }
 

@@ -1,15 +1,16 @@
 import Link from "next/link";
 
 const LEGAL_LINKS = [
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-of-service", label: "Terms of Service" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-of-service", label: "Terms of Service" },
+  { href: "/disclaimer", label: "Disclaimer" },
 ];
 
 /**
- * Minimal legal-links row used across every domain footer so that
- * Privacy/Terms/About/Contact are reachable from any page on the site.
+ * Minimal legal-links row used across domain footers so that
+ * About/Contact/Privacy/Terms/Disclaimer are reachable from any page on the site.
  */
 export function LegalLinks({ className = "" }: { className?: string }) {
   return (

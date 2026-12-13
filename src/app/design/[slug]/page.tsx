@@ -17,6 +17,9 @@ import { inferIcon } from "@/components/shared/icon-map";
 import Header from "@/components/Header";
 import { LegalLinks } from "@/components/LegalLinks";
 
+/** Design is a hidden domain — all pages are noindexed. */
+const HIDDEN_DOMAIN_ROBOTS = { robots: { index: false, follow: true } } as const;
+
 /** Names repeated among this domain's upcoming tools — used to qualify labels. */
 const SOON_NAME_COUNTS = (() => {
   const counts = new Map<string, number>();
@@ -32,7 +35,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = categories.find(c => toSlug(c.name) === slug);
-  if (category) return { title: `${category.name} — Racira Design`, description: `Free browser-based ${category.name} tools.`, alternates: { canonical: `/design/${slug}` } };
+  if (category) return { title: `${category.name} — Racira Design`, description: `Free browser-based ${category.name} tools.`, alternates: { canonical: `/design/${slug}` }, ...HIDDEN_DOMAIN_ROBOTS };
   const tool = findTool(slug);
   if (tool) {
     // Upcoming tools keep a self-canonical and real copy; INDEX_SOON_PAGES
@@ -43,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         INDEX_SOON_PAGES,
       );
     }
-    return { title: `${tool.name} — ${DESIGN_SITE.copyrightName}`, description: tool.desc, alternates: { canonical: `/design/${slug}` } };
+    return { title: `${tool.name} — ${DESIGN_SITE.copyrightName}`, description: tool.desc, alternates: { canonical: `/design/${slug}` }, ...HIDDEN_DOMAIN_ROBOTS };
   }
   return { title: "Not Found — Racira" };
 }

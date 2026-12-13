@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: "/",
   },
   alternates: {
-    canonical: "/",
+    canonical: "/video",
   },
 };
 

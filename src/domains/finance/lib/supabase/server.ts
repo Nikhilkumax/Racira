@@ -105,7 +105,7 @@ export function createReadClient() {
 /**
  * Privileged client using SUPABASE_SERVICE_ROLE_KEY (RLS bypassed).
  * Request-scoped (reads cookies per call). Use ONLY in trusted server code
- * for admin write operations: post/taxonomy/media CRUD, subscriber inserts.
+ * for admin write operations: post/taxonomy/media CRUD.
  * Never import from "use client" code.
  */
 export function createAdminClient() {

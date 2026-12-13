@@ -1,9 +1,13 @@
 import { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
+import { CONTACT_EMAIL } from "@/lib/site/operator";
 
 export const metadata: Metadata = {
   title: "Contact Us — Racira",
   description: "Get in touch with the Racira team for support or inquiries.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 const Contact = () => (
@@ -23,9 +27,19 @@ const Contact = () => (
           <div>
             <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Email</p>
             <p className="text-lg font-semibold text-foreground">
-              <a href="mailto:contact@racira.com" className="text-primary hover:underline">
-                contact@racira.com
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+                {CONTACT_EMAIL}
               </a>
+            </p>
+          </div>
+          <div>
+            <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Report an error in a tool</p>
+            <p className="text-sm text-muted-foreground">
+              Notice an unexpected result or broken control? Email the tool URL and details to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
           </div>
           <div>

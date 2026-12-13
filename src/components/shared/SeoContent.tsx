@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { PRIVACY_SECURITY_BLOCK, type ToolSeo } from "./seo-types";
@@ -155,9 +155,6 @@ const unmark = (text: string) => text.replace(EMPHASIS, "$1");
  * Emits FAQPage JSON-LD from `faqs`, and HowTo JSON-LD when `howTo` is present.
  */
 export default function SeoContent({ seo, toolName, h1, basePath = "/colors" }: SeoContentProps) {
-  // All FAQs start collapsed; nothing is expanded until the reader clicks.
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   const faqJsonLd = seo.faqs?.length
     ? {
         "@context": "https://schema.org",
@@ -249,26 +246,15 @@ export default function SeoContent({ seo, toolName, h1, basePath = "/colors" }: 
             <h2>Frequently asked questions about {toolName}</h2>
             <div className="not-prose space-y-3">
               {seo.faqs.map((faq, i) => (
-                <div key={`faq-${i}`} className="border border-border rounded-lg overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                    aria-expanded={openIndex === i}
-                    className="w-full flex items-center justify-between gap-3 p-4 text-left font-medium text-foreground hover:bg-secondary/50 transition-colors"
-                  >
+                <details key={`faq-${i}`} className="group border border-border rounded-lg overflow-hidden">
+                  <summary className="list-none cursor-pointer w-full flex items-center justify-between gap-3 p-4 text-left font-medium text-foreground hover:bg-secondary/50 transition-colors [&::-webkit-details-marker]:hidden">
                     <span>{withEmphasis(faq.q)}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
-                        openIndex === i ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {openIndex === i && (
-                    <div className="px-4 pb-4 text-sm text-muted-foreground leading-relaxed">
-                      {plain(faq.a)}
-                    </div>
-                  )}
-                </div>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="px-4 pb-4 !mb-0 !text-sm !leading-relaxed text-muted-foreground">
+                    {plain(faq.a)}
+                  </p>
+                </details>
               ))}
             </div>
           </Fragment>

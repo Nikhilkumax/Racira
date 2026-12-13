@@ -3,10 +3,15 @@
 import React, { useState } from "react";
 import { CategorySection } from "@/components/shared/CategorySection";
 import { categories } from "@/domains/audio/registry";
+import { onlyLive } from "@/lib/tools/liveToolFilters";
+
+const LIVE_CATEGORIES = categories.filter(
+  (cat) => onlyLive(cat.tools, "audio").length > 0
+);
 
 export default function AudioClientGrid() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const filteredCategories = categories.filter((cat) => {
+  const filteredCategories = LIVE_CATEGORIES.filter((cat) => {
     if (activeCategory !== "all") {
       const normalizedName = cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       if (normalizedName !== activeCategory) return false;
@@ -18,7 +23,7 @@ export default function AudioClientGrid() {
     <>
       <div className="racira-page-container mb-12 flex flex-wrap items-center justify-center gap-2">
         <CategoryChip label="All" active={activeCategory === "all"} onClick={() => setActiveCategory("all")} />
-        {categories.map((cat) => {
+        {LIVE_CATEGORIES.map((cat) => {
           const slug = cat.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           return (
             <CategoryChip

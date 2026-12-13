@@ -1,4 +1,5 @@
 import { SubcategorySection } from "@/domains/_types";
+import { onlyLive } from "@/lib/tools/liveToolFilters";
 import { ToolCard } from "./ToolCard";
 
 interface CategorySectionProps {
@@ -9,10 +10,8 @@ interface CategorySectionProps {
 }
 
 export function CategorySection({ section, basePath, domain }: CategorySectionProps) {
-  // Every tool is shown — live tools as-is, non-live tools with the "Soon"
-  // badge (ToolCard/StatusBadge). Sitemap filtering is handled separately.
   const Icon = section.icon;
-  const tools = section.tools;
+  const tools = onlyLive(section.tools, domain);
 
   if (tools.length === 0) return null;
 

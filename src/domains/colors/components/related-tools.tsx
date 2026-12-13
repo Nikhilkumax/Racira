@@ -1,5 +1,6 @@
 import { TOOLS_BY_SLUG } from "@/domains/colors/registry";
 import type { ToolCategory, ToolDef } from "@/domains/colors/registry/types";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { ToolCard } from "./tool-card";
 
 /**
@@ -1652,7 +1653,7 @@ function functionalScore(current: ToolDef, candidate: ToolDef): number {
 /** Same-category live tools, best functional match first, registry order on ties. */
 function rankedSameCategory(current: ToolDef | undefined, category: ToolCategory, taken: Set<string>): ToolDef[] {
   const candidates = Object.values(TOOLS_BY_SLUG).filter(
-    (tool) => tool.category === category && tool.status === "live" && !taken.has(tool.slug),
+    (tool) => tool.category === category && isLiveTool(tool, "colors") && !taken.has(tool.slug),
   );
   if (!current) return candidates;
   return candidates
@@ -1672,7 +1673,7 @@ function rankedSameCategory(current: ToolDef | undefined, category: ToolCategory
 export function RelatedTools({ currentSlug, category }: RelatedToolsProps) {
   const curated = (CURATED_RELATED[currentSlug] ?? [])
     .map((slug) => TOOLS_BY_SLUG[slug])
-    .filter((tool) => tool !== undefined && tool.slug !== currentSlug && tool.status === "live");
+    .filter((tool) => tool !== undefined && tool.slug !== currentSlug && isLiveTool(tool, "colors"));
 
   const pool =
     curated.length >= MAX_RELATED

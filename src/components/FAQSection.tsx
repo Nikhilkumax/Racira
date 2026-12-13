@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 interface FAQ {
@@ -9,8 +8,6 @@ interface FAQ {
 }
 
 const FAQSection = ({ faqs, pageUrl }: { faqs: FAQ[]; pageUrl?: string }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   // JSON-LD
   const jsonLd = {
     "@context": "https://schema.org",
@@ -28,18 +25,13 @@ const FAQSection = ({ faqs, pageUrl }: { faqs: FAQ[]; pageUrl?: string }) => {
       <h2 className="text-2xl font-bold mb-6">Frequently Asked Questions</h2>
       <div className="space-y-3">
         {faqs.map((faq, i) => (
-          <div key={i} className="border border-border rounded-lg overflow-hidden">
-            <button
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className="w-full flex items-center justify-between p-4 text-left font-medium text-foreground hover:bg-secondary/50 transition-colors"
-            >
-              {faq.question}
-              <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${openIndex === i ? "rotate-180" : ""}`} />
-            </button>
-            {openIndex === i && (
-              <div className="px-4 pb-4 text-sm text-muted-foreground leading-relaxed">{faq.answer}</div>
-            )}
-          </div>
+          <details key={i} className="group border border-border rounded-lg overflow-hidden">
+            <summary className="list-none cursor-pointer w-full flex items-center justify-between gap-3 p-4 text-left font-medium text-foreground hover:bg-secondary/50 transition-colors [&::-webkit-details-marker]:hidden">
+              <span>{faq.question}</span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="px-4 pb-4 !mb-0 text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+          </details>
         ))}
       </div>
     </section>

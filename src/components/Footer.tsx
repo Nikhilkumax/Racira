@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ROOT_SITE, type SiteIdentity } from "@/lib/site-identity";
+import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
+import { categories } from "@/data/tools";
 
 const Footer = ({
   /** Override the copyright line for domain contexts (e.g. "© 2026 Racira PDF. …"). */
@@ -31,10 +33,17 @@ const Footer = ({
               Categories
             </h3>
             <ul className="space-y-3 text-sm">
-              <li><Link href="/calculator" className="text-foreground/80 hover:text-foreground">Calculator</Link></li>
-              <li><Link href="/pdf" className="text-foreground/80 hover:text-foreground">PDF</Link></li>
-              <li><Link href="/finance" className="text-foreground/80 hover:text-foreground">Finance</Link></li>
-              <li><Link href="/image" className="text-foreground/80 hover:text-foreground">Image</Link></li>
+              {PUBLIC_CATEGORY_SLUGS.map((slug) => {
+                const cat = categories.find((c) => c.slug === slug);
+                const label = cat ? (cat.slug === "voice" ? "Voice" : cat.title.replace(/ Suite| Tools/, "")) : slug;
+                return (
+                  <li key={slug}>
+                    <Link href={`/${slug}`} className="text-foreground/80 hover:text-foreground">
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
               <li><Link href="/#categories" className="text-foreground/80 hover:text-foreground">All Categories</Link></li>
             </ul>
           </div>
@@ -48,6 +57,7 @@ const Footer = ({
               <li><Link href="/contact" className="text-foreground/80 hover:text-foreground">Contact</Link></li>
               <li><Link href="/privacy-policy" className="text-foreground/80 hover:text-foreground">Privacy</Link></li>
               <li><Link href="/terms-of-service" className="text-foreground/80 hover:text-foreground">Terms</Link></li>
+              <li><Link href="/disclaimer" className="text-foreground/80 hover:text-foreground">Disclaimer</Link></li>
             </ul>
           </div>
         </div>

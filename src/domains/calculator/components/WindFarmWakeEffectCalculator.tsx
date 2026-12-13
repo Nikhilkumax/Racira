@@ -283,7 +283,7 @@ export default function WindFarmWakeEffectCalculator() {
         items={[
           { label: "Home", href: "/" },
           { label: "Calculators", href: "/calculator" },
-          { label: "Environment", href: "/category/environment" },
+          { label: "Environment", href: "/calculator/environment" },
           { label: "Wind Farm Wake Effect Calculator" },
         ]}
       />
@@ -776,7 +776,7 @@ export default function WindFarmWakeEffectCalculator() {
 
         <div className="max-w-[1180px] mt-8 text-sm text-muted-foreground">
           Related:{" "}
-          <Link href="/category/environment" className="text-primary hover:underline">
+          <Link href="/calculator/environment" className="text-primary hover:underline">
             more environment calculators
           </Link>
         </div>

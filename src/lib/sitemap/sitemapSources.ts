@@ -1,4 +1,4 @@
-import { calculatorRegistry } from "@/domains/calculator/registry";
+import { LIVE_CALCULATORS, calculatorCategorySlug, calculatorSlugKey } from "@/domains/calculator/scope";
 import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
 import { ALL_TOOLS as THREED_TOOLS, CATEGORIES as THREED_CATEGORIES } from "@/domains/3d/registry";
 import { allTools as ANIMATOR_TOOLS, categories as ANIMATOR_CATEGORIES } from "@/domains/animator/registry";
@@ -22,8 +22,10 @@ import { CATEGORIES as GAMES_CATS, slugify as gameSlugify } from "@/domains/game
 import { CATEGORIES as VOICE_CATS } from "@/domains/voice/registry";
 import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { toSlug } from "@/lib/utils/slug";
+import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
 // Only genuinely-built tools are sitemapped. `isLiveTool` enforces status === "live"
 // AND excludes the known calculator stub slugs (Value A/B template / no wired component).
@@ -47,21 +49,68 @@ export interface SitemapSource {
 
 const baseUrl = "https://racira.com";
 
-export const sitemapSources: SitemapSource[] = [
+// Cross-domain non-canonical slugs should NOT appear in the non-canonical domain's
+// sitemap. Build a lookup: { domain -> Set<slug> } for quick exclusion.
+const crossDomainNonCanonicals: Record<string, Set<string>> = {};
+for (const [slug, entry] of Object.entries(crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)) {
+  for (const domain of entry.nonCanonicalDomains) {
+    if (!crossDomainNonCanonicals[domain]) crossDomainNonCanonicals[domain] = new Set();
+    crossDomainNonCanonicals[domain].add(slug);
+  }
+}
+const isNonCanonical = (domain: string, slug: string) => crossDomainNonCanonicals[domain]?.has(slug) ?? false;
+
+// Public sitemap keys — only these domains appear in the sitemap index.
+// Hidden domains (3d, animator, design, image, photo, seo, video, productivity,
+// games) are excluded: their pages are noindexed and should not be crawled.
+const PUBLIC_SITEMAP_KEYS = new Set([
+  "calculators",
+  "audio",
+  "cad",
+  "colors",
+  "writing",
+  "pdf",
+  "developers",
+  "typography",
+  "voice",
+  "gdt",
+]);
+
+// Determine primary category for each calculator tool to avoid multi-category duplicates in sitemaps
+const calcPrimaryCategory = new Map<string, string>();
+for (const c of CATEGORY_SUMMARY) {
+  const catSlug = calculatorCategorySlug(c.category);
+  for (const calc of LIVE_CALCULATORS) {
+    if (toSlug(((calc as any).category || "general").replace(/_/g, " ")) === catSlug) {
+      const slugKey = calculatorSlugKey(calc as any);
+      if (!calcPrimaryCategory.has(slugKey)) {
+        calcPrimaryCategory.set(slugKey, catSlug);
+      }
+    }
+  }
+}
+
+const allSources: SitemapSource[] = [
   {
     key: "calculators",
-    getCategorySlugs: () => CATEGORY_SUMMARY.map(c => toSlug(c.category)),
-    getEntriesForCategory: (categorySlug) =>
-      calculatorRegistry
-        .filter(calc => calc && isLiveTool(calc) && toSlug(calc.category || "general") === categorySlug)
-        // Alias slugs (duplicate-content groups, see canonicalSlugs.ts) render
-        // their canonical sibling with a canonical tag — only canonical URLs
-        // belong in the sitemap.
-        .filter(calc => !isAliasSlug(calc.slug))
-        .map(calc => ({
-          loc: `${baseUrl}/calculator/${calc.slug || toSlug(calc.name)}`,
-          lastmod: calc.updatedAt || FALLBACK_LASTMOD, // swap in real field if Step 0 found one
-        })),
+    getCategorySlugs: () => CATEGORY_SUMMARY.map(c => calculatorCategorySlug(c.category)),
+    getEntriesForCategory: (categorySlug) => {
+      const seen = new Set<string>();
+      const entries: SitemapUrlEntry[] = [];
+      for (const calc of LIVE_CALCULATORS) {
+        const slug = calculatorSlugKey(calc as any);
+        if (isNonCanonical("calculator", slug) || isHeldBack("calculator", slug)) continue;
+        if (calcPrimaryCategory.get(slug) !== categorySlug) continue;
+        if (toSlug(((calc as any).category || "general").replace(/_/g, " ")) !== categorySlug) continue;
+        if (seen.has(slug)) continue;
+        seen.add(slug);
+        entries.push({
+          loc: `${baseUrl}/calculator/${slug}`,
+          lastmod: (calc as any).updatedAt || FALLBACK_LASTMOD,
+        });
+      }
+      return entries;
+    },
   },
   {
     key: "3d",
@@ -87,10 +136,10 @@ export const sitemapSources: SitemapSource[] = [
   },
   {
     key: "audio",
-    getCategorySlugs: () => AUDIO_CATEGORIES.map(c => toSlug(c.name)),
+    getCategorySlugs: () => AUDIO_CATEGORIES.filter(c => c.tools.some(t => isLiveTool(t, "audio"))).map(c => toSlug(c.name)),
     getEntriesForCategory: (categorySlug) =>
       AUDIO_TOOLS
-        .filter(t => isLiveTool(t) && toSlug(t.category!) === categorySlug)
+        .filter(t => isLiveTool(t) && !isHeldBack("audio", t.slug) && toSlug(t.category!) === categorySlug)
         .map(t => ({
           loc: `${baseUrl}/audio/${t.slug}`,
           lastmod: FALLBACK_LASTMOD,
@@ -101,26 +150,32 @@ export const sitemapSources: SitemapSource[] = [
     getCategorySlugs: () => CAD_CATEGORIES.map(c => toSlug(c.title)),
     getEntriesForCategory: (categorySlug) =>
       CAD_TOOLS
-        .filter(t => isLiveTool(t, "cad") && toSlug((t as any).category) === categorySlug)
+        .filter(t => isLiveTool(t, "cad") && !isHeldBack("cad", t.slug) && toSlug((t as any).category) === categorySlug)
         .map(t => ({
           loc: `${baseUrl}/cad/${t.slug}`,
           lastmod: FALLBACK_LASTMOD,
-        }))
-        // GD&T library pages (symbols AND concept pages — both render at
-        // /cad/gdt/[slug]) are non-tool reference content but sit in the CAD
-        // sitemap, in the same category as the GD&T Symbol Reference tool —
-        // same pattern as finance blog posts riding the finance sitemap
-        // categories.
-        .concat(
-          GDNT_SYMBOLS.filter(s => s.guide && toSlug("Measurement & Geometry") === categorySlug)
-            .map(s => ({ loc: `${baseUrl}${gdtSymbolPath(s.kind)}`, lastmod: FALLBACK_LASTMOD }))
-            .concat(
-              GDNT_CONCEPTS.map(c => ({ loc: `${baseUrl}${gdtSymbolPath(c.kind)}`, lastmod: FALLBACK_LASTMOD }))
-            )
-            .concat(
-              GDNT_NOTATION.map(n => ({ loc: `${baseUrl}${gdtSymbolPath(n.kind)}`, lastmod: FALLBACK_LASTMOD }))
-            )
-        ),
+        })),
+  },
+  {
+    key: "gdt",
+    getCategorySlugs: () => ["reference"],
+    getEntriesForCategory: (categorySlug) =>
+      categorySlug === "reference"
+        ? [
+            ...GDNT_SYMBOLS.filter(s => s.guide).map(s => ({
+              loc: `${baseUrl}${gdtSymbolPath(s.kind)}`,
+              lastmod: FALLBACK_LASTMOD,
+            })),
+            ...GDNT_CONCEPTS.map(c => ({
+              loc: `${baseUrl}${gdtSymbolPath(c.kind)}`,
+              lastmod: FALLBACK_LASTMOD,
+            })),
+            ...GDNT_NOTATION.map(n => ({
+              loc: `${baseUrl}${gdtSymbolPath(n.kind)}`,
+              lastmod: FALLBACK_LASTMOD,
+            })),
+          ]
+        : [],
   },
   {
     key: "colors",
@@ -131,6 +186,8 @@ export const sitemapSources: SitemapSource[] = [
           const meta = (COLORS_CATEGORIES as any)[t.category];
           return isLiveTool(t) && meta && toSlug(meta.label) === categorySlug;
         })
+        // Cross-domain non-canonicals: css-filter-generator's canonical is in /developers.
+        .filter(t => !isNonCanonical("colors", t.slug) && !isHeldBack("colors", t.slug))
         .map(t => ({
           loc: `${baseUrl}/colors/${t.slug}`,
           lastmod: FALLBACK_LASTMOD,
@@ -176,7 +233,7 @@ export const sitemapSources: SitemapSource[] = [
     getCategorySlugs: () => WRITING_CATS.map((c: any) => toSlug(c.name)),
     getEntriesForCategory: (categorySlug) =>
       WRITING_TOOLS
-        .filter((t: any) => isLiveTool(t, "writing") && toSlug((t as any).category) === categorySlug)
+        .filter((t: any) => isLiveTool(t, "writing") && !isHeldBack("writing", t.slug) && toSlug((t as any).category) === categorySlug)
         .map((t: any) => ({ loc: `${baseUrl}/writing/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {
@@ -184,7 +241,7 @@ export const sitemapSources: SitemapSource[] = [
     getCategorySlugs: () => Array.from(new Set(PDF_TOOLS.map(t => t.subCategory).filter(Boolean))).map(s => toSlug(s as string)),
     getEntriesForCategory: (categorySlug) =>
       PDF_TOOLS
-        .filter(t => isLiveTool(t) && t.subCategory && toSlug(t.subCategory) === categorySlug)
+        .filter(t => isLiveTool(t) && !isHeldBack("pdf", t.slug) && t.subCategory && toSlug(t.subCategory) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/pdf/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {
@@ -200,7 +257,7 @@ export const sitemapSources: SitemapSource[] = [
     getCategorySlugs: () => DEV_CATS.map(c => devCategorySlug(c)),
     getEntriesForCategory: (categorySlug) =>
       DEV_TOOLS
-        .filter(t => isLiveTool(t, "developers") && devCategorySlug(t.category) === categorySlug)
+        .filter(t => isLiveTool(t, "developers") && !isHeldBack("developers", t.slug) && devCategorySlug(t.category) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/developers/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {
@@ -220,7 +277,7 @@ export const sitemapSources: SitemapSource[] = [
       TYPOGRAPHY_TOOLS
         .filter((t: any) => {
           const cat = TYPOGRAPHY_CATS.find((c: any) => c.tools.some((x: any) => x.slug === t.slug));
-          return isLiveTool(t) && cat && toSlug(cat.name) === categorySlug;
+          return isLiveTool(t) && !isHeldBack("typography", t.slug) && cat && toSlug(cat.name) === categorySlug;
         })
         .map((t: any) => ({ loc: `${baseUrl}/typography/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
@@ -247,12 +304,16 @@ export const sitemapSources: SitemapSource[] = [
           ? c.tools
               // Only genuinely-live voice tools belong here — without this a
               // soon/unbuilt voice tool would leak into the sitemap.
-              .filter((t: any) => isLiveTool(t, "voice"))
+              .filter((t: any) => isLiveTool(t, "voice") && !isHeldBack("voice", t.slug))
               .map((t: any) => ({ loc: `${baseUrl}/voice/${t.slug}`, lastmod: FALLBACK_LASTMOD }))
           : []
       ),
   },
 ];
+
+// Public domains only — hidden domains (3d, animator, design, image, photo, seo,
+// video, productivity, games) are noindexed and must not appear in the sitemap index.
+export const sitemapSources: SitemapSource[] = allSources.filter(s => PUBLIC_SITEMAP_KEYS.has(s.key));
 
 // Helper: safely convert Map or Array to Array for SEO
 function ARRAY_FROM_CATS(cats: any): any[] {

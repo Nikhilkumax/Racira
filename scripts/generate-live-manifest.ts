@@ -1,0 +1,331 @@
+import fs from "fs";
+import path from "path";
+import zlib from "zlib";
+
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import {
+  LIVE_CALCULATORS,
+  calculatorCategorySlug,
+  calculatorSlugKey,
+  getLiveCalculatorsForCategory,
+  getLiveCalculatorsForSubcategory,
+} from "@/domains/calculator/scope";
+import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
+import { toSlug } from "@/lib/utils/slug";
+
+// Domain registries
+import { calculatorRegistry } from "@/domains/calculator/registry";
+import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
+import { tools as devTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
+import { TOOLS_BY_SLUG as colorToolsMap, toolsByCategory } from "@/domains/colors/registry";
+import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
+import { categories as audioCategories } from "@/domains/audio/registry";
+import { categories as writingCategories, allTools as writingAllTools } from "@/domains/writing/registry";
+import { categories as typoCategories } from "@/domains/typography/registry";
+import { tools as pdfTools } from "@/domains/pdf/registry/tools";
+import { allTools as cadTools, categories as cadCategories } from "@/domains/cad/registry";
+import { CATEGORIES as gamesCategories, slugify as gameSlugify } from "@/domains/games/registry";
+import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
+import { ALL_TOOLS as photoTools, CATEGORIES as photoCategories } from "@/domains/photo/registry";
+import { ALL_TOOLS as d3Tools, CATEGORIES as d3Categories } from "@/domains/3d/registry";
+import { TOOLS as seoTools, CATEGORIES as seoCategories } from "@/domains/seo/registry";
+import { categories as designCategories, allTools as designAllTools } from "@/domains/design/registry";
+
+export interface DomainManifest {
+  tools: string[];
+  categories: string[];
+}
+
+export type LiveManifest = Record<string, DomainManifest>;
+
+export function generateLiveManifest(): LiveManifest {
+  const manifest: LiveManifest = {};
+
+  // 1. Calculator
+  const calcLiveTools = Array.from(
+    new Set(LIVE_CALCULATORS.map((t) => calculatorSlugKey(t as any)))
+  ).sort();
+
+  const calcCats: string[] = [];
+  for (const c of CATEGORY_SUMMARY) {
+    if (getLiveCalculatorsForCategory(c.category).length > 0) {
+      calcCats.push(calculatorCategorySlug(c.category));
+    }
+
+    for (const sub of c.subcategories) {
+      if (getLiveCalculatorsForSubcategory(c.category, sub.name).length > 0) {
+        calcCats.push(toSlug(sub.name));
+      }
+    }
+  }
+  manifest["calculator"] = {
+    tools: calcLiveTools,
+    categories: Array.from(new Set(calcCats)).sort(),
+  };
+
+  // 2. Developers
+  const devLiveTools = Array.from(new Set(
+    devTools.filter((t) => isLiveTool(t, "developers")).map((t) => t.slug)
+  )).sort();
+  const devCats: string[] = [];
+  for (const cat of devCategories) {
+    const slug = devCategorySlug(cat);
+    const hasLive = devTools.some((t) => t.category === cat && isLiveTool(t, "developers"));
+    if (hasLive) devCats.push(slug);
+  }
+  manifest["developers"] = {
+    tools: devLiveTools,
+    categories: Array.from(new Set(devCats)).sort(),
+  };
+
+  // 3. Colors
+  const colorLiveTools = Array.from(new Set(
+    Object.values(colorToolsMap)
+      .filter((t) => isLiveTool(t, "colors"))
+      .map((t) => t.slug)
+  )).sort();
+  const colorCats: string[] = [];
+  const colorToolsByCat = toolsByCategory();
+  for (const key of Object.keys(CATEGORY_META) as ToolCategory[]) {
+    const meta = CATEGORY_META[key];
+    if (!meta) continue;
+    const list = colorToolsByCat[key] || [];
+    const hasLive = list.some((t) => isLiveTool(t, "colors"));
+    if (hasLive) colorCats.push(toSlug(meta.label));
+  }
+  manifest["colors"] = {
+    tools: colorLiveTools,
+    categories: Array.from(new Set(colorCats)).sort(),
+  };
+
+  // 4. Audio
+  const audioLiveTools = Array.from(new Set(
+    audioCategories
+      .flatMap((c) => c.tools)
+      .filter((t) => isLiveTool(t, "audio"))
+      .map((t) => t.slug)
+  )).sort();
+  const audioCats: string[] = [];
+  for (const cat of audioCategories) {
+    const slug = cat.slug || toSlug(cat.name);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "audio"));
+    if (hasLive) audioCats.push(slug);
+  }
+  manifest["audio"] = {
+    tools: audioLiveTools,
+    categories: Array.from(new Set(audioCats)).sort(),
+  };
+
+  // 5. Writing
+  const writingLiveTools = Array.from(new Set(
+    writingAllTools.filter((t) => isLiveTool(t, "writing")).map((t) => t.slug)
+  )).sort();
+  const writingCats: string[] = [];
+  for (const cat of writingCategories) {
+    const slug = toSlug(cat.name);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "writing"));
+    if (hasLive) writingCats.push(slug);
+  }
+  manifest["writing"] = {
+    tools: writingLiveTools,
+    categories: Array.from(new Set(writingCats)).sort(),
+  };
+
+  // 6. Typography
+  const typoLiveTools = Array.from(new Set(
+    typoCategories
+      .flatMap((c) => c.tools)
+      .filter((t) => isLiveTool(t, "typography"))
+      .map((t) => t.slug)
+  )).sort();
+  const typoCats: string[] = [];
+  for (const cat of typoCategories) {
+    const slug = cat.slug || toSlug(cat.name);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "typography"));
+    if (hasLive) typoCats.push(slug);
+  }
+  manifest["typography"] = {
+    tools: typoLiveTools,
+    categories: Array.from(new Set(typoCats)).sort(),
+  };
+
+  // 7. PDF
+  const pdfLiveTools = Array.from(new Set(
+    pdfTools.filter((t) => isLiveTool(t, "pdf")).map((t) => t.slug)
+  )).sort();
+  const pdfSubNames = Array.from(new Set(pdfTools.map((t) => t.subCategory).filter(Boolean)));
+  const pdfCats: string[] = [];
+  for (const sub of pdfSubNames) {
+    const slug = toSlug(sub as string);
+    const hasLive = pdfTools.some((t) => t.subCategory === sub && isLiveTool(t, "pdf"));
+    if (hasLive) pdfCats.push(slug);
+  }
+  manifest["pdf"] = {
+    tools: pdfLiveTools,
+    categories: Array.from(new Set(pdfCats)).sort(),
+  };
+
+  // 8. CAD
+  const cadLiveTools = Array.from(new Set(
+    cadTools.filter((t) => isLiveTool(t, "cad")).map((t) => t.slug)
+  )).sort();
+  const cadCats: string[] = [];
+  for (const cat of cadCategories) {
+    const slug = cat.key || toSlug(cat.title);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "cad"));
+    if (hasLive) cadCats.push(slug);
+  }
+  // Include "gdt" as an allowed CAD sub-route
+  cadCats.push("gdt");
+  manifest["cad"] = {
+    tools: cadLiveTools,
+    categories: Array.from(new Set(cadCats)).sort(),
+  };
+
+  // 9. Games
+  const gameLiveSet = new Set(GAME_LIVE_SLUGS);
+  const gamesLiveTools = Array.from(new Set(GAME_LIVE_SLUGS)).sort();
+  const gameCats: string[] = [];
+  for (const cat of gamesCategories) {
+    const catSlug = gameSlugify(cat.name);
+    const hasLiveInCat = cat.subcategories.some((sub) =>
+      sub.games.some((g) => gameLiveSet.has(gameSlugify(g)))
+    );
+    if (hasLiveInCat) gameCats.push(catSlug);
+
+    for (const sub of cat.subcategories) {
+      const subSlug = gameSlugify(sub.name);
+      const hasLiveInSub = sub.games.some((g) => gameLiveSet.has(gameSlugify(g)));
+      if (hasLiveInSub) gameCats.push(subSlug);
+    }
+  }
+  manifest["games"] = {
+    tools: gamesLiveTools,
+    categories: Array.from(new Set(gameCats)).sort(),
+  };
+
+  // 10. Photo
+  const photoLiveTools = Array.from(new Set(
+    photoTools.filter((t) => isLiveTool(t, "photo")).map((t) => t.slug)
+  )).sort();
+  const photoCats: string[] = [];
+  for (const cat of photoCategories) {
+    const slug = cat.slug || toSlug(cat.name);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "photo"));
+    if (hasLive) photoCats.push(slug);
+  }
+  manifest["photo"] = {
+    tools: photoLiveTools,
+    categories: Array.from(new Set(photoCats)).sort(),
+  };
+
+  // 11. 3D
+  const d3LiveTools = Array.from(new Set(
+    d3Tools.filter((t) => isLiveTool(t, "3d")).map((t) => t.slug)
+  )).sort();
+  const d3Cats: string[] = [];
+  for (const cat of d3Categories) {
+    const slug = cat.key || toSlug(cat.name || cat.title);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "3d"));
+    if (hasLive) d3Cats.push(slug);
+  }
+  manifest["3d"] = {
+    tools: d3LiveTools,
+    categories: Array.from(new Set(d3Cats)).sort(),
+  };
+
+  // 12. SEO
+  const seoLiveTools = Array.from(new Set(
+    seoTools.filter((t) => isLiveTool(t, "seo")).map((t) => t.slug)
+  )).sort();
+  const seoCats: string[] = [];
+  for (const cat of seoCategories) {
+    const slug = toSlug((cat as any).category || cat.name);
+    const hasLive = cat.tools.some(([name, desc, icon, isLive]: any) => isLive);
+    if (hasLive) seoCats.push(slug);
+  }
+  manifest["seo"] = {
+    tools: seoLiveTools,
+    categories: Array.from(new Set(seoCats)).sort(),
+  };
+
+  // 13. Design
+  const designLiveTools = Array.from(new Set(
+    designAllTools.filter((t) => isLiveTool(t, "design")).map((t) => (t as any).slug)
+  )).sort();
+  const designCats: string[] = [];
+  for (const cat of designCategories) {
+    const slug = toSlug(cat.name);
+    const hasLive = cat.tools.some((t) => isLiveTool(t, "design"));
+    if (hasLive) designCats.push(slug);
+  }
+  manifest["design"] = {
+    tools: designLiveTools,
+    categories: Array.from(new Set(designCats)).sort(),
+  };
+
+  // 14. Animator (0 tools)
+  manifest["animator"] = { tools: [], categories: [] };
+
+  // 15. Image (0 tools)
+  manifest["image"] = { tools: [], categories: [] };
+
+  // 16. Productivity (0 tools)
+  manifest["productivity"] = { tools: [], categories: [] };
+
+  // 17. Video (0 tools)
+  manifest["video"] = { tools: [], categories: [] };
+
+  // Validation: Fail if any PUBLIC category that uses a registry has zero live tools
+  const registryPublicCategories = PUBLIC_CATEGORY_SLUGS.filter((slug) => slug !== "voice");
+  for (const pubCat of registryPublicCategories) {
+    const entry = manifest[pubCat];
+    if (!entry || entry.tools.length === 0) {
+      console.error(`FATAL: Public category "${pubCat}" has 0 live tools in generated manifest!`);
+      process.exit(1);
+    }
+  }
+
+  return manifest;
+}
+
+function main() {
+  const isCheckMode = process.argv.includes("--check");
+  const manifest = generateLiveManifest();
+  const jsonString = JSON.stringify(manifest, null, 2) + "\n";
+  const rawBytes = Buffer.byteLength(jsonString);
+  const gzipBytes = zlib.gzipSync(Buffer.from(jsonString)).length;
+
+  console.log("=== LIVE MANIFEST SUMMARY ===");
+  console.log("Domain live tool & category counts:");
+  for (const [domain, entry] of Object.entries(manifest)) {
+    console.log(
+      `  - ${domain.padEnd(14)}: ${entry.tools.length.toString().padStart(4)} live tools, ${entry.categories.length.toString().padStart(3)} categories`
+    );
+  }
+  console.log(`\nManifest size: ${(rawBytes / 1024).toFixed(2)} KB raw (${rawBytes} bytes), ${(gzipBytes / 1024).toFixed(2)} KB gzip (${gzipBytes} bytes)`);
+
+  const targetPath = path.join(process.cwd(), "src/generated/live-manifest.json");
+
+  if (isCheckMode) {
+    if (!fs.existsSync(targetPath)) {
+      console.error(`FAIL: ${targetPath} does not exist. Run "npm run predev" or "npx tsx scripts/generate-live-manifest.ts" first.`);
+      process.exit(1);
+    }
+    const existing = fs.readFileSync(targetPath, "utf8");
+    if (existing !== jsonString) {
+      console.error(`FAIL: live-manifest.json is out of date! Run "npx tsx scripts/generate-live-manifest.ts" to regenerate.`);
+      process.exit(1);
+    }
+    console.log("PASS: live-manifest.json is up to date.");
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.writeFileSync(targetPath, jsonString, "utf8");
+  console.log(`Successfully written to ${targetPath}`);
+}
+
+if (require.main === module) {
+  main();
+}

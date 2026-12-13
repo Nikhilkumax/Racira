@@ -6,6 +6,7 @@ import { ChevronRight, Sparkles, Clock, ArrowLeft } from "lucide-react";
 import { categories, tools, categorySlug, categoryFromSlug, type Tool } from "@/domains/developers/registry";
 import { toSlug } from "@/lib/utils/slug";
 import { isComingSoonToolPage, isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { inferIcon } from "@/components/shared/icon-map";
 import { ToolPageClient } from "@/components/developers/tools/tool-page-client";
 import { getToolSeo } from "@/domains/developers/registry/tool-seo";
@@ -18,8 +19,10 @@ function findToolBySlug(slug: string) {
   return tools.find(t => t.slug === slug);
 }
 
-// Derive categories from the tools list
-const categoryNames = Array.from(new Set(tools.map(t => t.category).filter(Boolean))) as string[];
+// Derive categories with live tools from the tools list
+const categoryNames = Array.from(
+  new Set(tools.filter(t => isLiveTool(t, "developers")).map(t => t.category).filter(Boolean))
+) as string[];
 
 function isCategorySlug(slug: string) {
   return categoryNames.some(c => categorySlug(c) === slug);
@@ -27,20 +30,25 @@ function isCategorySlug(slug: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const catName = categoryFromSlug(slug);
+  const catName = isCategorySlug(slug) ? categoryFromSlug(slug) : null;
   if (catName) return { title: `${catName} — ${DEVELOPERS_SITE.copyrightName}`, description: `Free browser-based ${catName} tools.`, alternates: { canonical: `/developers/${slug}` } };
   const tool = findToolBySlug(slug);
   if (tool) {
     if (tool.status === "soon") return { title: `${tool.name} — Coming Soon — ${DEVELOPERS_SITE.copyrightName}`, description: `${tool.description} This tool is coming soon to Racira.`, robots: { index: false, follow: true } };
-    return { title: `${tool.name} — ${DEVELOPERS_SITE.copyrightName}`, description: tool.description, alternates: { canonical: `/developers/${slug}` } };
+    return {
+      title: `${tool.name} — ${DEVELOPERS_SITE.copyrightName}`,
+      description: tool.description,
+      alternates: { canonical: `/developers/${slug}` },
+      ...(isHeldBack("developers", tool.slug) ? { robots: { index: false, follow: true } } : {}),
+    };
   }
   return { title: "Not Found — Racira" };
 }
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
-  // All category pages
-  for (const cat of categories) params.push({ slug: categorySlug(cat) });
+  // All live-bearing category pages
+  for (const cat of categoryNames) params.push({ slug: categorySlug(cat) });
   // All live tool pages (statically rendered for SEO + performance)
   for (const tool of tools) {
     if (isLiveTool(tool, "developers")) params.push({ slug: tool.slug });
@@ -100,7 +108,7 @@ function ComingSoonView({ tool }: { tool: Tool }) {
 }
 
 function CategoryView({ catName }: { catName: string }) {
-  const catTools = tools.filter(t => t.category === catName);
+  const catTools = tools.filter(t => t.category === catName && isLiveTool(t, "developers"));
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <main className="flex-1">
@@ -154,8 +162,8 @@ function CategoryView({ catName }: { catName: string }) {
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  // Category route
-  const catName = categoryFromSlug(slug);
+  // Category route (live-bearing only)
+  const catName = isCategorySlug(slug) ? categoryFromSlug(slug) : null;
   if (catName) return <CategoryView catName={catName} />;
 
   // Tool route — resolve from the registry
@@ -171,7 +179,7 @@ export default async function PolymorphicPage({ params }: PageProps) {
 
   // Live tools render the real, working tool UI
   const relatedTools = tools
-    .filter(t => t.category === tool.category && t.slug !== tool.slug)
+    .filter(t => t.category === tool.category && t.slug !== tool.slug && isLiveTool(t, "developers"))
     .slice(0, 8)
     .map(({ icon: _icon, ...rest }) => rest as any); // strip icon (function) for client boundary
 

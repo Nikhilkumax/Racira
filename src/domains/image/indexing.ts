@@ -8,4 +8,4 @@
  *
  * Same contract as domains/calculator/indexing.ts and domains/pdf/indexing.ts.
  */
-export const INDEX_SOON_PAGES = true;
+export const INDEX_SOON_PAGES = false;

@@ -118,27 +118,6 @@ export function ComingSoonToolPage({
             </div>
           </section>
         )}
-
-        {visibleSoon.length > 0 && (
-          <section className="pb-16">
-            <div className="racira-page-container">
-              <h2 className="text-2xl font-bold mb-6">
-                {categoryName ? `More ${categoryName} tools in the works` : `More ${domainLabel} tools in the works`}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {visibleSoon.map((item) => (
-                  <Link key={item.href} href={item.href} className="tool-card group hover:-translate-y-[3px] relative">
-                    <span className="absolute right-3 top-3 rounded-md bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Soon
-                    </span>
-                    <h3 className="font-semibold text-foreground leading-snug">{item.name}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{categoryName ?? domainLabel}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
       </main>
     </div>
   );

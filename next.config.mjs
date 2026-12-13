@@ -1,5 +1,15 @@
 import path from 'node:path';
 
+let supabaseHost = null;
+if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+  try {
+    const parsed = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    supabaseHost = parsed.hostname;
+  } catch {
+    // Malformed URL, guard against build crash
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // A second dev server on this checkout (e.g. a Freebuff preview thread while
@@ -26,6 +36,15 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'racira.com',
       },
+      ...(supabaseHost
+        ? [
+            {
+              protocol: 'https',
+              hostname: supabaseHost,
+              pathname: '/storage/v1/object/public/**',
+            },
+          ]
+        : []),
     ],
   },
   experimental: {
@@ -148,6 +167,16 @@ const nextConfig = {
       {
         source: '/developers/vigenre-cipher-tool',
         destination: '/developers/vigenere-cipher-tool',
+        statusCode: 301,
+      },
+      {
+        source: '/terms',
+        destination: '/terms-of-service',
+        statusCode: 301,
+      },
+      {
+        source: '/privacy',
+        destination: '/privacy-policy',
         statusCode: 301,
       },
     ];

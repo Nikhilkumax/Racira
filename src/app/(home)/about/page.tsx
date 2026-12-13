@@ -1,19 +1,50 @@
 import Breadcrumb from "@/components/Breadcrumb";
 import PopularCalculators from "@/components/PopularCalculators";
+import {
+  CONTACT_EMAIL,
+  OPERATOR_COUNTRY,
+  OPERATOR_NAME,
+  SITE_NAME,
+} from "@/lib/site/operator";
 
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us — Racira",
   description: "Learn more about Racira, our mission, and the tools we build.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const About = () => (
   <>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
     <div className="racira-page-container py-8 max-w-3xl">
-      <h1 className="text-3xl font-extrabold mb-6">About Racira</h1>
+      <h1 className="text-3xl font-extrabold mb-6">About {SITE_NAME}</h1>
       <div className="prose-finance">
+        <h2>Who runs {SITE_NAME}</h2>
+        <p>
+          {`${SITE_NAME} is operated by ${OPERATOR_NAME}, based in ${OPERATOR_COUNTRY}.`}{" "}
+          You can reach the operator at{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+
+        <h2>How our tools are built and checked</h2>
+        <p>
+          All tools on {SITE_NAME} run directly in your browser using client-side code
+          with no login or account required. Inputs, files, and calculations stay on
+          your device. If you spot a bug or calculation error in any tool, please
+          report it to{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+            {CONTACT_EMAIL}
+          </a>{" "}
+          so it can be reviewed and fixed.
+        </p>
+
         <h2>Our Mission</h2>
         <p>
           Racira is a unified platform of browser-based tools built around a simple idea:
@@ -24,10 +55,9 @@ const About = () => (
 
         <h2>What We Offer</h2>
         <p>
-          Racira spans multiple tool categories — calculators for finance, health, math,
-          and everyday life; PDF, image, photo, and video utilities; color, typography,
-          design, and animation tools; voice synthesis; developer and SEO utilities;
-          writing tools; and a collection of browser-based games. Each tool is built to
+          Racira spans multiple focused tool ecosystems — calculators for finance, health, math,
+          and everyday life; PDF utilities; color and typography tools; voice synthesis;
+          developer utilities; writing tools; and CAD drafting helpers. Each tool is built to
           work in your browser, with your data staying on your device.
         </p>
 

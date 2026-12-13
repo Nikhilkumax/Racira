@@ -1,6 +1,6 @@
 "use client";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 import { VOICE_COUNT, LANGUAGE_COUNT } from "@/domains/voice/lib/voiceCatalog";
 
 const FAQS = [
@@ -40,18 +40,19 @@ export function TTSFAQ() {
       </div>
 
       <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border-subtle bg-surface p-2 shadow-soft sm:p-4">
-        <Accordion type="single" collapsible className="w-full">
-          {FAQS.map((f, i) => (
-            <AccordionItem key={f.q} value={`item-${i}`} className="border-border-subtle">
-              <AccordionTrigger className="px-3 text-left text-[15px] font-semibold hover:no-underline">
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent className="px-3 text-[14.5px] leading-relaxed text-muted-foreground">
+        <div className="w-full divide-y divide-border-subtle">
+          {FAQS.map((f) => (
+            <details key={f.q} className="group">
+              <summary className="list-none cursor-pointer flex items-center justify-between gap-4 py-4 px-3 text-left text-[15px] font-semibold transition-all hover:no-underline [&::-webkit-details-marker]:hidden">
+                <span>{f.q}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <p className="px-3 pb-4 !mb-0 text-[14.5px] leading-relaxed text-muted-foreground">
                 {f.a}
-              </AccordionContent>
-            </AccordionItem>
+              </p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

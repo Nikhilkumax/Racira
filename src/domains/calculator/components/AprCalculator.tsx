@@ -80,7 +80,7 @@ const AprCalculator = () => {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Finance", href: "/finance" }, { label: "APR Calculator" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Finance", href: "/calculator/finance" }, { label: "APR Calculator" }]} />
       <div className="racira-page-container py-4">
         <h1 className="text-3xl md:text-4xl font-bold mb-1 tracking-tight text-foreground">APR Calculator</h1>
 

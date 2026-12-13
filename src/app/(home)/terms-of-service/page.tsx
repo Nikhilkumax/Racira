@@ -1,9 +1,13 @@
 import Breadcrumb from "@/components/Breadcrumb";
+import { CONTACT_EMAIL } from "@/lib/site/operator";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Racira",
   description: "Racira's terms of service for using our browser-based tools.",
+  alternates: {
+    canonical: "/terms-of-service",
+  },
 };
 
 const TermsOfService = () => (
@@ -73,7 +77,11 @@ const TermsOfService = () => (
 
       <h2>Contact</h2>
       <p>
-        For questions regarding these terms, please visit our{" "}
+        For questions regarding these terms, email us at{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+          {CONTACT_EMAIL}
+        </a>{" "}
+        or visit our{" "}
         <a href="/contact" className="text-primary hover:underline">Contact page</a>.
       </p>
     </div>

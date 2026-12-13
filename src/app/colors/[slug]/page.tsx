@@ -7,12 +7,14 @@ import { TOOLS_BY_SLUG, toolsByCategory } from "@/domains/colors/registry";
 import { COLORS_SITE } from "@/domains/colors/site";
 import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
 import { toSlug } from "@/lib/utils/slug";
-import { isComingSoonToolPage, isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isComingSoonToolPage, isLiveTool, onlyLive } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import Header from "@/components/Header";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
 import { RelatedTools } from "@/domains/colors/components/related-tools";
+import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -27,7 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 1. Check Category
   const categoryKeys = Object.keys(CATEGORY_META) as ToolCategory[];
   const foundCategoryKey = categoryKeys.find(key => {
-    return CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug;
+    const live = onlyLive(toolsByCategory()[key] || [], "colors");
+    return CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug && live.length > 0;
   });
   
   if (foundCategoryKey) {
@@ -44,13 +47,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 2. Check Tool
   const tool = TOOLS_BY_SLUG[slug];
   if (tool) {
+    // Cross-domain duplicate: css-filter-generator has its canonical in /developers.
+    const crossEntry = (crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)[tool.slug];
+    const isNonCanonical = crossEntry && crossEntry.nonCanonicalDomains.includes("colors");
+    const canonicalHref = isNonCanonical
+      ? `/${crossEntry.canonicalDomain}/${tool.slug}`
+      : `/colors/${tool.slug}`;
     return {
       title: `${tool.name} — ${COLORS_SITE.copyrightName}`,
       description: tool.description,
       alternates: {
-        canonical: `/colors/${tool.slug}`,
+        canonical: canonicalHref,
       },
-      robots: isComingSoonToolPage(tool, "colors") ? { index: false, follow: false } : undefined,
+      robots: isComingSoonToolPage(tool, "colors")
+        ? { index: false, follow: false }
+        : isHeldBack("colors", tool.slug)
+          ? { index: false, follow: true }
+          : undefined,
     };
   }
 
@@ -62,7 +75,7 @@ export async function generateStaticParams() {
   
   const categoryKeys = Object.keys(CATEGORY_META || {}) as ToolCategory[];
   for (const key of categoryKeys) {
-    if (CATEGORY_META[key]) {
+    if (CATEGORY_META[key] && onlyLive(toolsByCategory()[key] || [], "colors").length > 0) {
       params.push({ slug: toSlug(CATEGORY_META[key].label) });
     }
   }
@@ -79,7 +92,7 @@ export async function generateStaticParams() {
 // ==========================================
 function CategoryView({ categoryKey }: { categoryKey: ToolCategory }) {
   const meta = CATEGORY_META[categoryKey];
-  const toolsList = toolsByCategory()[categoryKey] || [];
+  const toolsList = onlyLive(toolsByCategory()[categoryKey] || [], "colors");
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -175,9 +188,11 @@ function ToolView({ tool, categoryKey }: { tool: any, categoryKey: ToolCategory 
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  // 1. Is it a category?
+  // 1. Is it a category with live tools?
   const categoryKeys = Object.keys(CATEGORY_META || {}) as ToolCategory[];
-  const foundCategoryKey = categoryKeys.find(key => CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug);
+  const foundCategoryKey = categoryKeys.find(
+    key => CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug && onlyLive(toolsByCategory()[key] || [], "colors").length > 0
+  );
   
   if (foundCategoryKey) {
     return <CategoryView categoryKey={foundCategoryKey} />;

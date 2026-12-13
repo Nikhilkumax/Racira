@@ -25,56 +25,26 @@ import { CALCULATOR_SITE } from "@/domains/calculator/site";
 import { CATEGORY_SUMMARY } from "../summaryData";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { INDEX_SOON_PAGES } from "@/domains/calculator/indexing";
-import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
+import {
+  LIVE_CALCULATORS,
+  formatCalculatorCategory as formatCategory,
+  getLiveCalculatorsForCategory,
+  getLiveCalculatorsForSubcategory,
+} from "@/domains/calculator/scope";
+import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
-// Full browsable scope — every registry calculator except stub-tagged entries
-// (placeholder UI, hidden by design), deduplicated by slug. Category heroes and
-// subcategory card counts use these so the numbers match the grids they lead to.
-const calcKey = (c: any) => (c as any).slug || toSlug((c as any).name);
-const STUB_SET = new Set<string>(CALCULATOR_STUB_SLUGS);
-const seenSlugs = new Set<string>();
-const FULL_SCOPE = calculatorRegistry.filter((t) => {
-  const key = calcKey(t);
-  if (STUB_SET.has(key)) return false;
-  // Alias slugs (duplicate-content groups) render their canonical sibling —
-  // exclude them so hero counts match the grids that list one card per tool.
-  if (isAliasSlug(key)) return false;
-  if (seenSlugs.has(key)) return false;
-  seenSlugs.add(key);
-  return true;
-});
 const fullCategoryCount = (cat: string) =>
-  FULL_SCOPE.filter((t) => (t as any).category === cat).length;
+  getLiveCalculatorsForCategory(cat).length;
 const fullSubcategoryCount = (cat: string, sub: string) =>
-  FULL_SCOPE.filter(
-    (t) => (t as any).category === cat && ((t as any).subcategory || "General") === sub
-  ).length;
+  getLiveCalculatorsForSubcategory(cat, sub).length;
 import CalculatorSkeleton from "@/domains/calculator/components/ui/CalculatorSkeleton";
 import { lazyComponents } from "@/app/calculator/lazyComponents";
 import SearchCalculators from "@/components/SearchCalculators";
 import { ClientGrid } from "./ClientGrid";
 import ComingSoonView from "@/domains/calculator/components/ComingSoonView";
-
-const categoryMap: Record<string, string> = {
-  "FINANCE": "Finance",
-  "BUSINESS": "Business",
-  "HEALTH": "Health",
-  "MATH": "Math",
-  "SCIENCE": "Science",
-  "ENGINEERING": "Engineering",
-  "TECHNOLOGY": "Technology",
-  "ENVIRONMENT": "Environment",
-  "EVERYDAY_LIFE": "Everyday Life",
-  "TRANSPORTATION": "Transportation",
-  "CONSTRUCTION": "Construction",
-  "EDUCATION": "Education"
-};
-
-const formatCategory = (cat: string) => {
-  return categoryMap[cat.toUpperCase()] || cat;
-};
 
 const getCategoryIcon = (category: string) => {
   const upper = category.toUpperCase().replace(/ /g, '_');
@@ -109,9 +79,7 @@ const findToolBySlug = (s: string) => {
     const byCanonical = calculatorRegistry.find((t) => (t as any).slug === canonical);
     if (byCanonical) return byCanonical;
   }
-  return calculatorRegistry.find(
-    (t) => (t as any).slug === s || toSlug((t as any).name) === s
-  );
+  return calculatorRegistry.find((t) => (t as any).slug === s);
 };
 
 export async function generateStaticParams() {
@@ -122,10 +90,12 @@ export async function generateStaticParams() {
     params.push({ slug: toSlug(formatCategory(c.category)) });
   });
 
-  // 2. Add subcategory routes
+  // 2. Add subcategory routes (only subcategories with at least one live tool)
   CATEGORY_SUMMARY.forEach(c => {
     c.subcategories.forEach(sub => {
-      params.push({ slug: toSlug(sub.name) });
+      if (fullSubcategoryCount(c.category, sub.name) > 0) {
+        params.push({ slug: toSlug(sub.name) });
+      }
     });
   });
 
@@ -163,8 +133,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   for (const c of CATEGORY_SUMMARY) {
     const sub = c.subcategories.find(s => toSlug(s.name) === resolvedParams.slug);
     if (sub) {
-      const title = `${sub.name} Calculators — ${CALCULATOR_SITE.copyrightName}`;
       const fullCount = fullSubcategoryCount(c.category, sub.name);
+      if (fullCount === 0) {
+        return { title: "Not Found" };
+      }
+      const title = `${sub.name} Calculators — ${CALCULATOR_SITE.copyrightName}`;
       const description = `Browse ${fullCount.toLocaleString()} free online ${sub.name.toLowerCase()} calculator${fullCount === 1 ? "" : "s"}.`;
       const url = `https://racira.com/calculator/${resolvedParams.slug}`;
       return { title, description, alternates: { canonical: url } };
@@ -181,14 +154,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Aliases (duplicate-content groups + legacy rename aliases) canonicalize
     // to their canonical sibling's URL; canonical slugs self-reference.
     const canonicalUrlSlug = isAliasSlug(resolvedParams.slug) ? canonicalSlug(resolvedParams.slug) : toolSlug;
-    const url = `https://racira.com/calculator/${canonicalUrlSlug}`;
+    // Cross-domain duplicate: if this tool has its canonical in another domain,
+    // point the calculator's canonical tag to that domain instead.
+    const crossEntry = (crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)[canonicalUrlSlug];
+    const canonicalDomain = crossEntry && crossEntry.nonCanonicalDomains.includes("calculator")
+      ? crossEntry.canonicalDomain
+      : "calculator";
+    const url = `https://racira.com/${canonicalDomain}/${canonicalUrlSlug}`;
     const meta: Metadata = { title, description, alternates: { canonical: url } };
     // Calculators that are not genuinely built (soon, or stub-tagged "live")
     // render the coming-soon template. They are browsable with a self-canonical;
     // whether they are also excluded from the index is controlled by
     // INDEX_SOON_PAGES (see domains/calculator/indexing.ts).
-    if (!INDEX_SOON_PAGES && !isLiveTool(tool, "calculator")) {
-      // Soon pages: noindex but follow (related-calc links should be crawled)
+    if ((!INDEX_SOON_PAGES && !isLiveTool(tool, "calculator")) || isHeldBack("calculator", canonicalUrlSlug)) {
+      // Soon or held-back pages: noindex but follow (related-calc links should be crawled)
       meta.robots = { index: false, follow: true };
     }
     return meta;
@@ -203,6 +182,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function CategoryView({ summary }: { summary: any }) {
   const catName = formatCategory(summary.category);
   const Icon = getCategoryIcon(summary.category);
+  const liveSubcategories = summary.subcategories.filter(
+    (sub: any) => fullSubcategoryCount(summary.category, sub.name) > 0
+  );
+  const totalCount = fullCategoryCount(summary.category);
 
   return (
     <div className="flex flex-col">
@@ -230,15 +213,15 @@ function CategoryView({ summary }: { summary: any }) {
             {catName} Calculators
           </h1>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-            Browse {fullCategoryCount(summary.category).toLocaleString()} calculator{fullCategoryCount(summary.category) === 1 ? "" : "s"} across {summary.subcategories.length} subcategor{summary.subcategories.length === 1 ? "y" : "ies"}.
+            Browse {totalCount.toLocaleString()} calculator{totalCount === 1 ? "" : "s"} across {liveSubcategories.length} subcategor{liveSubcategories.length === 1 ? "y" : "ies"}.
           </p>
-          <SearchCalculators count={fullCategoryCount(summary.category)} category={summary.category} />
+          <SearchCalculators count={totalCount} category={summary.category} />
         </div>
       </section>
 
       <div className="racira-page-container pb-16 w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {summary.subcategories.map((sub: any) => {
+          {liveSubcategories.map((sub: any) => {
             const subSlug = toSlug(sub.name);
             const SubIcon = inferIcon(sub.name, subSlug);
             return (
@@ -266,23 +249,8 @@ function SubcategoryView({ parentCategory, subcategory, slug }: { parentCategory
   const formattedCategoryName = formatCategory(categoryName);
   const categorySlug = toSlug(formattedCategoryName);
 
-  // Every calculator in the subcategory is shown — soon tools carry the "Soon"
-  // badge (via ClientGrid/ToolCard). Stub-tagged "live" calculators stay hidden:
-  // they render broken/template UI and are excluded from the sitemap.
-  const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
-  const seen = new Set<string>();
-  const tools = calculatorRegistry.filter(t => {
-    const tCatSlug = toSlug((t as any).category || "");
-    const tSubSlug = toSlug(t.subcategory || "General");
-    if (tCatSlug !== categorySlug || tSubSlug !== slug) return false;
-    const key = (t as any).slug || toSlug((t as any).name);
-    // Alias slugs (duplicate-content groups) render one card — the canonical one.
-    if (isAliasSlug(key)) return false;
-    if (stubSlugs.has(key)) return false;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  // Only genuinely-live calculators are shown in the subcategory grid (same predicate as manifest & sitemaps).
+  const tools = getLiveCalculatorsForSubcategory(categoryName, subcategory.name);
 
   return (
     <div className="flex flex-col">
@@ -437,6 +405,9 @@ export default async function PolymorphicPage({ params }: Props) {
   for (const c of CATEGORY_SUMMARY) {
     const sub = c.subcategories.find(s => toSlug(s.name) === slug);
     if (sub) {
+      if (fullSubcategoryCount(c.category, sub.name) === 0) {
+        notFound();
+      }
       return <SubcategoryView parentCategory={c} subcategory={sub} slug={slug} />;
     }
   }

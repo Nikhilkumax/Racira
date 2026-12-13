@@ -242,5 +242,5 @@ export const SEARCH_REGISTRY: ToolResult[] = TOOLS.map((tool) => ({
   slug: tool.slug,
   href: `/video/${tool.slug}`,
   category: tool.category,
-  isBuilt: tool.status === "live",
+  isBuilt: false,
 }));

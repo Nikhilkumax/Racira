@@ -6,6 +6,9 @@ import { COLORS_SITE } from "@/domains/colors/site";
 export const metadata = {
   title: COLORS_SITE.title,
   description: "Convert, pick, mix, extract and check colors. 100+ free color tools in one place. No signup required.",
+  alternates: {
+    canonical: "/colors",
+  },
   openGraph: {
     title: COLORS_SITE.title,
     description: "Convert, pick, mix, extract and check colors. 100+ free color tools in one place.",

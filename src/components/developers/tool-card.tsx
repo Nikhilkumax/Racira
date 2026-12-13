@@ -26,8 +26,15 @@ export function ToolCard({ tool }: { tool: Tool }) {
     </>
   );
 
-  // All tools link — live tools go to the working tool page,
-  // soon tools go to the Coming Soon page.
+  // Only live tools render links — non-live entries never link to 410 pages.
+  if (!isLive) {
+    return (
+      <div className="tool-card group cursor-default">
+        {cardBody}
+      </div>
+    );
+  }
+
   return (
     <Link href={`/developers/${tool.slug}`} className="tool-card group">
       {cardBody}

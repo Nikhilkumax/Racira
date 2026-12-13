@@ -90,7 +90,7 @@ export default function SukanyaSamriddhiCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Finance", href: "/finance" },
+          { label: "Finance", href: "/calculator/finance" },
           {
             label: "Sukanya Samriddhi Calculator",
             href: "/calculator/sukanya-samriddhi-calculator",
@@ -318,7 +318,7 @@ export default function SukanyaSamriddhiCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/finance" className="text-primary hover:underline">
+            <Link href="/calculator/finance" className="text-primary hover:underline">
               ← More Finance Calculators
             </Link>
           </div>

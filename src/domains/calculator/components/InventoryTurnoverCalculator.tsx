@@ -75,7 +75,7 @@ export default function InventoryTurnoverCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Business", href: "/business" },
+          { label: "Business", href: "/calculator/business" },
           {
             label: "Inventory Turnover Calculator",
             href: "/calculator/inventory-turnover-calculator",
@@ -281,7 +281,7 @@ export default function InventoryTurnoverCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/business" className="text-primary hover:underline">
+            <Link href="/calculator/business" className="text-primary hover:underline">
               ← More Business Calculators
             </Link>
           </div>

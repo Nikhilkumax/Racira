@@ -5,7 +5,8 @@ import { SEO_SITE } from "@/domains/seo/site";
 
 export const metadata: Metadata = {
   title: SEO_SITE.title,
-  description: "230 free SEO tools in one place: keyword analysis, on-page audits, technical SEO, schema, SERP previews and more. No signup required.",
+  description: "Free browser-based SEO tools: keyword analysis, on-page audits, technical SEO, schema, SERP previews and more. No signup required.",
+  robots: { index: false, follow: true },
   openGraph: {
     title: SEO_SITE.title,
     description: "All the SEO tools you need in one fast, simple workspace. No signup required.",

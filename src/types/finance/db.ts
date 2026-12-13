@@ -37,6 +37,8 @@ export interface Post {
   excerpt: string;
   content: string; // markdown
   cover_url: string;
+  /** Nullable — existing rows and mock data may omit this column. */
+  cover_image_alt?: string | null;
   author_id: string;
   category_id: string;
   tag_ids: string[];
@@ -49,18 +51,22 @@ export interface Post {
   featured?: boolean;
 }
 
-export interface Subscriber {
-  id: string;
-  email: string;
-  created_at: string;
-}
-
 export interface MediaItem {
   id: string;
   url: string;
   alt: string;
   width: number;
   height: number;
+  created_at: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  subject?: string | null;
+  message: string;
+  is_read: boolean;
   created_at: string;
 }
 

@@ -1,0 +1,4 @@
+# ADS.TXT is served byte-for-byte to Google's AdSense crawler. A CRLF checkout
+# on Windows would change the bytes of the record, and nothing in the app would
+# notice. Force LF in the working tree and the committed blob.
+public/ads.txt text eol=lf

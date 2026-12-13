@@ -83,7 +83,7 @@ export default function TreasuryBillCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Finance", href: "/finance" },
+          { label: "Finance", href: "/calculator/finance" },
           {
             label: "Treasury Bill Calculator",
             href: "/calculator/treasury-bill-calculator",
@@ -241,8 +241,14 @@ export default function TreasuryBillCalculator() {
               </Table>
             </CardContent>
           </Card>
+        </>
+      )}
+        </div>
+      </div>
 
-          <Card className="mb-6">
+      <div className="max-w-[1180px]">
+        <section className="mt-8 space-y-6">
+          <Card>
             <CardHeader>
               <CardTitle>How It Works</CardTitle>
             </CardHeader>
@@ -261,7 +267,7 @@ export default function TreasuryBillCalculator() {
             </CardContent>
           </Card>
 
-          <Card className="mb-6">
+          <Card>
             <CardHeader>
               <CardTitle>Frequently Asked Questions</CardTitle>
             </CardHeader>
@@ -302,16 +308,12 @@ export default function TreasuryBillCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/finance" className="text-primary hover:underline">
+            <Link href="/calculator/finance" className="text-primary hover:underline">
               ← More Finance Calculators
             </Link>
           </div>
-        </>
-      )}
-        </div>
-      </div>
+        </section>
 
-      <div className="max-w-[1180px]">
         <PopularCalculators exclude="/calculator/treasury-bill-calculator" />
       </div>
     </div>

@@ -20,10 +20,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${c.name} — ${FINANCE_SITE.copyrightName}`,
       description: c.description,
-      url: `/category/${slug}`,
+      url: `/finance/category/${slug}`,
     },
     alternates: {
-      canonical: `/category/${slug}`,
+      canonical: `/finance/category/${slug}`,
     },
   };
 }

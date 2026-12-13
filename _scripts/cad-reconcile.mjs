@@ -25,7 +25,10 @@ const ROOT = resolve(import.meta.dirname, "..");
 
 const regSrc = readFileSync(resolve(ROOT, "src/domains/cad/registry.ts"), "utf-8");
 const pageSrc = readFileSync(resolve(ROOT, "src/app/cad/[slug]/page.tsx"), "utf-8");
-const indexSrc = readFileSync(resolve(ROOT, "src/app/cad/page.tsx"), "utf-8");
+const indexSrc =
+  readFileSync(resolve(ROOT, "src/app/cad/page.tsx"), "utf-8") +
+  "\n" +
+  readFileSync(resolve(ROOT, "src/app/cad/CadIndexClient.tsx"), "utf-8");
 const layoutSrc = readFileSync(resolve(ROOT, "src/app/cad/layout.tsx"), "utf-8");
 const filtersSrc = readFileSync(resolve(ROOT, "src/lib/tools/liveToolFilters.ts"), "utf-8");
 

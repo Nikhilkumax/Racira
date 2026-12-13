@@ -1,0 +1,114 @@
+/*
+ * Finance Domain Theme — Emerald
+ *
+ * All Finance UI must use theme tokens (bg-primary, text-primary,
+ * ring-ring ...). Never hardcode blue, indigo or sky colours in Finance.
+ *
+ * These tokens are applied via the .theme-finance class on the root Finance
+ * layout, so every page (admin, login, blog, error, loading) inherits them
+ * automatically in both light and dark mode.
+ */
+
+/* ── Light mode ─────────────────────────────────────────────────────────── */
+.theme-finance {
+  /* Core */
+  --primary: 161 94% 30%;
+  --primary-foreground: 0 0% 100%;
+  --primary-glow: 161 94% 50%;
+
+  /* Ring / focus */
+  --ring: 161 94% 30%;
+
+  /* Accent */
+  --accent: 161 94% 93%;
+  --accent-foreground: 161 94% 20%;
+
+  /* Secondary */
+  --secondary: 161 30% 94%;
+  --secondary-foreground: 161 94% 20%;
+
+  /* Muted */
+  --muted: 161 30% 95%;
+  --muted-foreground: 161 10% 40%;
+
+  /* Border / input */
+  --border: 161 20% 88%;
+  --input: 161 20% 88%;
+
+  /* Tool tokens */
+  --tool-card-border-hover: 161 94% 30%;
+  --tool-icon-bg: 161 94% 95%;
+
+  /* Gradients */
+  --hero-text-gradient: linear-gradient(90deg, hsl(161 94% 30%), hsl(161 94% 50%));
+  --gradient-hero: radial-gradient(
+    1200px 600px at 50% -10%,
+    hsl(161 94% 93% / 0.6) 0%,
+    transparent 70%
+  );
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(161 94% 30%) 0%,
+    hsl(161 94% 50%) 100%
+  );
+
+  /* Shadow / glow */
+  --shadow-glow: 0 8px 24px hsl(161 94% 30% / 0.12);
+
+  /* Sidebar */
+  --sidebar-primary: 161 94% 30%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-ring: 161 94% 30%;
+}
+
+/* ── Dark mode ──────────────────────────────────────────────────────────── */
+.dark .theme-finance {
+  /* Core */
+  --primary: 161 94% 40%;
+  --primary-foreground: 0 0% 100%;
+  --primary-glow: 161 94% 55%;
+
+  /* Ring / focus */
+  --ring: 161 94% 40%;
+
+  /* Accent */
+  --accent: 161 50% 15%;
+  --accent-foreground: 161 94% 70%;
+
+  /* Secondary */
+  --secondary: 161 30% 15%;
+  --secondary-foreground: 161 30% 85%;
+
+  /* Muted */
+  --muted: 161 20% 15%;
+  --muted-foreground: 161 15% 60%;
+
+  /* Border / input */
+  --border: 161 20% 20%;
+  --input: 161 20% 20%;
+
+  /* Tool tokens */
+  --tool-icon-bg: 161 94% 15%;
+
+  /* Gradients */
+  --hero-text-gradient: linear-gradient(90deg, hsl(161 94% 50%), hsl(161 94% 30%));
+  --gradient-hero: radial-gradient(
+    1200px 600px at 50% -10%,
+    hsl(161 94% 15%) 0%,
+    transparent 70%
+  );
+  --gradient-primary: linear-gradient(
+    135deg,
+    hsl(161 94% 40%) 0%,
+    hsl(161 94% 55%) 100%
+  );
+
+  /* Shadow / glow */
+  --shadow-glow: 0 8px 24px hsl(161 94% 40% / 0.2);
+
+  /* Sidebar */
+  --sidebar-primary: 161 94% 40%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-ring: 161 94% 40%;
+}
+

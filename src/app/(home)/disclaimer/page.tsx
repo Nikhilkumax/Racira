@@ -1,9 +1,13 @@
 import Breadcrumb from "@/components/Breadcrumb";
+import { CONTACT_EMAIL } from "@/lib/site/operator";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Disclaimer — Racira",
   description: "Racira's disclaimer: our tools provide estimates for informational purposes only and do not constitute professional advice.",
+  alternates: {
+    canonical: "/disclaimer",
+  },
 };
 
 const Disclaimer = () => (
@@ -19,6 +23,12 @@ const Disclaimer = () => (
       <h2>Not Financial Advice</h2>
       <p>Nothing on this website constitutes financial, investment, tax, legal, or other professional advice. You should not rely solely on our calculators to make financial decisions. Always consult with a qualified financial advisor, mortgage broker, or other appropriate professional before making significant financial commitments.</p>
 
+      <h2>Not medical or health advice</h2>
+      <p>The health, fitness, and medical calculators on this website are for informational purposes only and are not a substitute for a qualified clinician. They must not be used for diagnosis or dosing decisions. Always consult a qualified healthcare professional regarding any medical condition or treatment decision.</p>
+
+      <h2>Not engineering or professional design advice</h2>
+      <p>CAD and engineering calculation results on this website must be verified independently by a qualified professional before being used in construction, fabrication, or safety-critical work.</p>
+
       <h2>No Guarantee of Accuracy</h2>
       <p>While we make every effort to ensure our calculators produce accurate results, we do not warrant or guarantee the accuracy, reliability, or completeness of any information or calculations on this website. Actual loan payments, interest rates, investment returns, and other financial figures may differ significantly from our estimates.</p>
 
@@ -32,7 +42,14 @@ const Disclaimer = () => (
       <p>We reserve the right to update this disclaimer at any time without notice. Please review this page periodically for changes.</p>
 
       <h2>Contact</h2>
-      <p>If you have questions about this disclaimer, please visit our <a href="/contact" className="text-primary hover:underline">Contact page</a>.</p>
+      <p>
+        If you have questions about this disclaimer, email us at{" "}
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
+          {CONTACT_EMAIL}
+        </a>{" "}
+        or visit our{" "}
+        <a href="/contact" className="text-primary hover:underline">Contact page</a>.
+      </p>
     </div>
   </>
 );

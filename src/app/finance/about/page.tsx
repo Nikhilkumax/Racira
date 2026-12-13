@@ -1,7 +1,10 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
+import Link from "next/link";
 import { site as FINANCE_SITE } from "@/domains/finance/site";
 import { PageShell } from "@/domains/finance/blog/page-shell";
+import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
 import { listAuthors } from "@/domains/finance/data/taxonomy";
+import { financeHref } from "@/domains/finance/site-config";
 
 export const metadata: Metadata = {
   title: `About — ${FINANCE_SITE.copyrightName}`,
@@ -9,10 +12,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About — ${FINANCE_SITE.copyrightName}`,
     description: "Racira Finance publishes long-form analysis on money, markets, and the economy.",
-    url: "/about",
+    url: "/finance/about",
   },
   alternates: {
-    canonical: "/about",
+    canonical: "/finance/about",
   },
 };
 
@@ -36,26 +39,33 @@ export default async function About() {
           <p>Long-form analysis on investing, personal finance, markets, and the economy. We don't chase headlines. We try to write things that age well.</p>
           <h2>Our standards</h2>
           <ul>
-            <li>No paid placements. No affiliate links disguised as editorial.</li>
+            <li>Advertising never influences our coverage. Any sponsored or affiliate content is clearly labelled.</li>
             <li>Sources cited. Models shown. Mistakes corrected in public.</li>
             <li>Plain language. If we can't explain it clearly, we don't understand it well enough.</li>
           </ul>
+          <p>
+            <Link href={financeHref("/editorial-standards")} className="text-primary hover:underline">
+              Read our full editorial standards
+            </Link>
+          </p>
         </div>
       </section>
 
-      <section className="racira-page-container pb-20 sm:px-6 lg:px-8">
-        <h2 className="mb-8 font-display text-2xl font-semibold tracking-tight md:text-3xl">The team</h2>
-        <div className="grid gap-8 md:grid-cols-3">
-          {authors.map((a) => (
-            <div key={a.id} className="rounded-2xl border border-border/60 bg-card p-6">
-              <img src={a.avatar_url} alt={a.name} className="h-16 w-16 rounded-full" />
-              <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{a.role}</div>
-              <h3 className="mt-1 font-display text-xl font-semibold">{a.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{a.bio}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {authors.length > 0 && (
+        <section className="racira-page-container pb-20 sm:px-6 lg:px-8">
+          <h2 className="mb-8 font-display text-2xl font-semibold tracking-tight md:text-3xl">The team</h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            {authors.map((a) => (
+              <div key={a.id} className="rounded-2xl border border-border/60 bg-card p-6">
+                <AuthorAvatar name={a.name} src={a.avatar_url} size={64} />
+                <div className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{a.role}</div>
+                <h3 className="mt-1 font-display text-xl font-semibold">{a.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{a.bio}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </PageShell>
   );
 }

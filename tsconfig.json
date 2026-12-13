@@ -47,7 +47,8 @@
     ".next-sievecheck/types/**/*.ts",
     ".next-seolive/types/**/*.ts",
     ".next-gs/types/**/*.ts",
-    ".next-audit/types/**/*.ts"
+    ".next-audit/types/**/*.ts",
+    ".next-verify/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

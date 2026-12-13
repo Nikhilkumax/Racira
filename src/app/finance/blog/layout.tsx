@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Articles — ${FINANCE_SITE.copyrightName}`,
     description: "Browse all articles on investing, personal finance, markets, and the economy.",
-    url: "/blog",
+    url: "/finance/blog",
   },
   alternates: {
-    canonical: "/blog",
+    canonical: "/finance/blog",
   },
   twitter: {
     card: "summary",

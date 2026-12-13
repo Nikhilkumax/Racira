@@ -22,27 +22,24 @@ import { toSlug } from "@/lib/utils/slug";
 import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
 import { calculatorRegistry } from "@/domains/calculator/registry";
 import { CALCULATOR_SITE } from "@/domains/calculator/site";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-// Full browsable scope — every registry calculator except stub-tagged entries
-// (placeholder UI, hidden by design). The category tiles, section headers, and
-// subcategory cards show these totals so the homepage matches what the grids
-// actually display when a visitor clicks through.
+// Full browsable scope — genuinely live registry calculators (status live and
+// not stub-tagged), deduplicated by slug.
 const calcKey = (c: any) => (c as any).slug || toSlug((c as any).name);
 const STUB_SET = new Set<string>(CALCULATOR_STUB_SLUGS);
-// Full browsable scope — every registry calculator except stub-tagged entries,
-// deduplicated by slug (the registry contains two duplicate entries). This is
-// the single authoritative total used across the hero, tiles, and search box.
 const seenSlugs = new Set<string>();
 const FULL_SCOPE = calculatorRegistry.filter((c) => {
   const key = calcKey(c);
+  if (!isLiveTool(c, "calculator")) return false;
   if (STUB_SET.has(key)) return false;
   if (seenSlugs.has(key)) return false;
   seenSlugs.add(key);
   return true;
 });
 const FULL_SCOPE_COUNT = FULL_SCOPE.length;
-// Marketing display total shown in the hero, search placeholder, and SEO copy.
-const DISPLAY_COUNT = "11,000+";
+// Marketing display total derived directly from live tools.
+const DISPLAY_COUNT = FULL_SCOPE_COUNT.toLocaleString();
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 const fullCategoryCount = (cat: string) =>
   FULL_SCOPE.filter((c) => (c as any).category === cat).length;
@@ -143,6 +140,10 @@ export default function Home() {
         {categoryOrder.map((cat, idx) => {
           const summary = CATEGORY_SUMMARY.find(c => c.category === cat);
           if (!summary) return null;
+          const liveCount = fullCategoryCount(cat);
+          if (liveCount === 0) return null;
+          const liveSubcategories = summary.subcategories.filter(sub => fullSubcategoryCount(cat, sub.name) > 0);
+          if (liveSubcategories.length === 0) return null;
           const catSlug = toSlug(formatCategory(cat));
 
           return (
@@ -155,10 +156,10 @@ export default function Home() {
                   {formatCategory(cat)}
                 </Link>
               </h2>
-              <p className="text-sm text-muted-foreground mb-5">{plural(fullCategoryCount(cat), "calculator")}</p>
+              <p className="text-sm text-muted-foreground mb-5">{plural(liveCount, "calculator")}</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {summary.subcategories.map(sub => {
+                {liveSubcategories.map(sub => {
                   const subSlug = toSlug(sub.name);
                   const Icon = inferIcon(sub.name, subSlug);
                   return (

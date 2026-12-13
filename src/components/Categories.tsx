@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import { categories } from "@/data/tools";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 
 // Per-card pill overrides — keeps tools.ts untouched
 const PILL_OVERRIDES: Record<string, string[]> = {
@@ -16,26 +17,13 @@ const PILL_OVERRIDES: Record<string, string[]> = {
   voice: ["124 Voices", "38 Languages"],
 };
 
-// 8 featured slugs = 2 complete rows of 4 on desktop, 2 rows of 2 on mobile
-const FEATURED_SLUGS = [
-  "calculator",
-  "voice",
-  "pdf",
-  "image",
-  "design",
-  "developers",
-  "colors",
-  "writing",
-];
+export const FEATURED_SLUGS = PUBLIC_CATEGORY_SLUGS;
 
-// Re-order so featured cards come first, rest follow
+// Only public categories are shown in the grid
 function buildOrderedCategories() {
-  const featuredSet = new Set(FEATURED_SLUGS);
-  const featured = FEATURED_SLUGS.map((slug) =>
+  return FEATURED_SLUGS.map((slug) =>
     categories.find((c) => c.slug === slug)!
-  );
-  const rest = categories.filter((c) => !featuredSet.has(c.slug));
-  return [...featured, ...rest];
+  ).filter(Boolean);
 }
 
 const orderedCategories = buildOrderedCategories();
@@ -178,23 +166,25 @@ export default function Categories() {
       </div>
 
       {/* Toggle button */}
-      <div className="mt-10 flex justify-center">
-        <Button
-          variant="outline"
-          size="lg"
-          onClick={expanded ? handleCollapse : handleExpand}
-        >
-          {expanded ? (
-            <>
-              Show Less <ChevronUp className="ml-2 h-4 w-4" />
-            </>
-          ) : (
-            <>
-              View All 19 Categories <ChevronDown className="ml-2 h-4 w-4" />
-            </>
-          )}
-        </Button>
-      </div>
+      {hiddenCards.length > 0 && (
+        <div className="mt-10 flex justify-center">
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={expanded ? handleCollapse : handleExpand}
+          >
+            {expanded ? (
+              <>
+                Show Less <ChevronUp className="ml-2 h-4 w-4" />
+              </>
+            ) : (
+              <>
+                View All {orderedCategories.length} Categories <ChevronDown className="ml-2 h-4 w-4" />
+              </>
+            )}
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

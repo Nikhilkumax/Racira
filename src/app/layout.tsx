@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { AdSenseVerification } from "@/components/AdSenseVerification";
 import { ROOT_SITE } from "@/lib/site-identity";
 import "./globals.css";
 
@@ -9,6 +10,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://racira.com"),
   title: ROOT_SITE.title,
   description: "A unified platform for the everyday tools you actually use — fast, private, and built for the browser.",
   icons: {
@@ -27,6 +29,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css" />
+        <AdSenseVerification />
       </head>
       <body className={inter.className}>
 

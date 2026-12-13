@@ -1,9 +1,15 @@
 import { CategorySearch } from "@/components/CategorySearch";
 import { tools, categories, SEARCH_REGISTRY } from "@/domains/developers/registry";
 import { DEVELOPERS_SITE } from "@/domains/developers/site";
-import { onlyLive } from "@/lib/tools/liveToolFilters";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-const LIVE_DEVELOPERS_COUNT = onlyLive(tools, "developers").length;
+const LIVE_DEVELOPERS_COUNT = tools.filter((t) => isLiveTool(t, "developers")).length;
+const LIVE_CATEGORIES = categories
+  .map((category) => ({
+    name: category,
+    tools: tools.filter((t) => (t as any).category === category && isLiveTool(t, "developers")),
+  }))
+  .filter((c) => c.tools.length > 0);
 import { ToolCard } from "@/components/developers/tool-card";
 import { ToolSearch } from "@/components/developers/tool-search";
 import { Metadata } from "next";
@@ -14,14 +20,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: DEVELOPERS_SITE.title,
     description: "All developer tools you need, in one place.",
-    url: "/",
+    url: "/developers",
   },
   twitter: {
     card: "summary",
     title: DEVELOPERS_SITE.title,
   },
   alternates: {
-    canonical: "/",
+    canonical: "/developers",
   },
 };
 
@@ -43,15 +49,13 @@ export default function Index() {
 
       <section className="pb-16">
         <div className="racira-page-container">
-          {categories.map((category) => (
-            <div key={category} className="mb-10 last:mb-0">
-              <h2 className="text-xl font-bold text-foreground mb-4">{category}</h2>
+          {LIVE_CATEGORIES.map((category) => (
+            <div key={category.name} className="mb-10 last:mb-0">
+              <h2 className="text-xl font-bold text-foreground mb-4">{category.name}</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5">
-                {tools
-                  .filter((t) => (t as any).category === category)
-                  .map((tool) => (
-                    <ToolCard key={tool.slug} tool={tool} />
-                  ))}
+                {category.tools.map((tool) => (
+                  <ToolCard key={tool.slug} tool={tool} />
+                ))}
               </div>
             </div>
           ))}

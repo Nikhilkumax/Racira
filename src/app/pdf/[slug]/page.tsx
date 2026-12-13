@@ -7,6 +7,8 @@ import { tools, type Tool } from "@/domains/pdf/registry/tools";
 import { PDF_SITE } from "@/domains/pdf/site";
 import { INDEX_SOON_PAGES } from "@/domains/pdf/indexing";
 import { IMPLEMENTED_SLUGS } from "@/domains/pdf/registry/implementedSlugs";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { toSlug } from "@/lib/utils/slug";
 
 // Dynamic imports for client-side ToolPage
@@ -14,8 +16,11 @@ import ToolPage from "@/domains/pdf/tools/ToolPage";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-// Derive categories (subCategories) from the tools list
-const subcategoryNames = Array.from(new Set(tools.map(t => t.subCategory).filter(Boolean))) as string[];
+// Derive live-bearing subcategories only — categories with 0 live tools are omitted.
+const LIVE_PDF_TOOLS = tools.filter((t) => isLiveTool(t, "pdf"));
+const subcategoryNames = Array.from(
+  new Set(LIVE_PDF_TOOLS.map((t) => t.subCategory).filter(Boolean))
+) as string[];
 const toolBySlug = new Map(tools.map(t => [t.slug, t]));
 
 // ── Soon-page copy ────────────────────────────────────────────────────────
@@ -115,7 +120,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       if (!INDEX_SOON_PAGES) meta.robots = { index: false, follow: true };
       return meta;
     }
-    return { title: `${tool.name} — ${PDF_SITE.copyrightName}`, description: tool.description, alternates: { canonical: `/pdf/${slug}` } };
+    return {
+      title: `${tool.name} — ${PDF_SITE.copyrightName}`,
+      description: tool.description,
+      alternates: { canonical: `/pdf/${slug}` },
+      ...(isHeldBack("pdf", tool.slug) ? { robots: { index: false, follow: true } } : {}),
+    };
   }
   return { title: "Not Found — Racira" };
 }
@@ -123,7 +133,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   for (const cat of subcategoryNames) params.push({ slug: toSlug(cat) });
-  for (const tool of tools) params.push({ slug: tool.slug });
+  for (const tool of LIVE_PDF_TOOLS) params.push({ slug: tool.slug });
   return params;
 }
 
@@ -178,7 +188,7 @@ function ComingSoonView({ tool }: { tool: Tool }) {
 }
 
 function SubcategoryView({ catName }: { catName: string }) {
-  const catTools = tools.filter(t => t.subCategory === catName);
+  const catTools = LIVE_PDF_TOOLS.filter(t => t.subCategory === catName);
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <main className="flex-1">
@@ -201,24 +211,13 @@ function SubcategoryView({ catName }: { catName: string }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {catTools.map(tool => {
               const Icon = tool.icon;
-              const isLive = tool.status === "live";
-              const cardBody = (
-                <>
-                  {!isLive && (
-                    <span className="absolute right-3 top-3 rounded-md bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Soon
-                    </span>
-                  )}
+              return (
+                <Link key={tool.slug} href={`/pdf/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
                   <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-semibold text-foreground leading-snug">{tool.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
-                </>
-              );
-              return (
-                <Link key={tool.slug} href={`/pdf/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
-                  {cardBody}
                 </Link>
               );
             })}

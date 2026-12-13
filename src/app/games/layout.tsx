@@ -12,6 +12,7 @@ import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
 export const metadata: Metadata = {
   title: GAMES_SITE.title,
   description: `Play ${GAME_LIVE_SLUGS.length}+ free browser games — puzzles, word, arcade, card, board, trivia and more. No signup, no downloads, 100% client-side.`,
+  robots: { index: false, follow: true },
   authors: [{ name: GAMES_SITE.copyrightName }],
   openGraph: {
     title: GAMES_SITE.title,

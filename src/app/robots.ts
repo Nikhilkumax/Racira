@@ -8,8 +8,8 @@ import { MetadataRoute } from 'next';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: ['Googlebot', 'Mediapartners-Google'], allow: ['/', '/ads.txt'] },
+      { userAgent: '*', allow: '/', disallow: '/finance/admin' },
+      { userAgent: ['Googlebot', 'Mediapartners-Google'], allow: ['/', '/ads.txt'], disallow: '/finance/admin' },
     ],
     sitemap: 'https://racira.com/sitemap.xml',
   };

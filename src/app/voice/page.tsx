@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: VOICE_SITE.title,
   description: DESCRIPTION,
   keywords: ["text to speech", "free tts", "ai voice generator", "online tts", "speech synthesis", "multilingual tts", "browser tts"],
+  alternates: {
+    canonical: "/voice",
+  },
   openGraph: {
     title: VOICE_SITE.title,
     description: DESCRIPTION,

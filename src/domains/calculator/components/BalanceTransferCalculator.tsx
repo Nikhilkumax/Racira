@@ -165,7 +165,7 @@ const BalanceTransferCalculator = () => {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Finance", href: "/finance" }, { label: "Balance Transfer Calculator" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Finance", href: "/calculator/finance" }, { label: "Balance Transfer Calculator" }]} />
       <div className="racira-page-container py-4">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Balance Transfer Calculator</h1>
 

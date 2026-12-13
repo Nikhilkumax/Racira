@@ -15,14 +15,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = await getTagBySlug(slug);
   if (!t) return {};
   return {
-    title: `#${(t as any).name} — ${FINANCE_SITE.copyrightName}`,
-    description: `Articles tagged ${(t as any).name} on ${FINANCE_SITE.copyrightName}.`,
+    title: `#${t.name} — ${FINANCE_SITE.copyrightName}`,
+    description: `Articles tagged ${t.name} on ${FINANCE_SITE.copyrightName}.`,
     openGraph: {
-      title: `#${(t as any).name} — ${FINANCE_SITE.copyrightName}`,
-      url: `/tag/${slug}`,
+      title: `#${t.name} — ${FINANCE_SITE.copyrightName}`,
+      url: `/finance/tag/${slug}`,
     },
     alternates: {
-      canonical: `/tag/${slug}`,
+      canonical: `/finance/tag/${slug}`,
     },
   };
 }

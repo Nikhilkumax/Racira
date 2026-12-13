@@ -6,14 +6,11 @@ import { Search, Calculator } from "lucide-react";
 import type { CalculatorDef } from "@/domains/calculator/registry";
 import { canonicalSlug } from "@/domains/calculator/canonicalSlugs";
 import { trackSearchImpression } from "@/lib/analytics";
-import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-// The search covers the full browsable scope (live + soon) except stub-tagged
-// entries (placeholder UI, hidden by design). Live results link to their tool
-// page; soon results render as non-interactive rows so nothing points at a 404.
-const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
+// Only live calculators are searchable. Soon, stub, alias, and tier-hidden entries are excluded.
 function isSearchable(c: CalculatorDef): boolean {
-  return !stubSlugs.has(c.slug);
+  return isLiveTool(c, "calculator");
 }
 
 const formatCategory = (cat: string | undefined) => {

@@ -7,6 +7,7 @@ import { categories, allTools, findTool } from "@/domains/writing/registry";
 import { WRITING_SITE } from "@/domains/writing/site";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
@@ -47,7 +48,9 @@ const SOON_NAME_COUNTS = (() => {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const category = categories.find((c) => toSlug(c.name) === slug);
+  const category = categories.find(
+    (c) => toSlug(c.name) === slug && c.tools.some((t) => isLiveTool(t, "writing") && hasComponent(t.slug))
+  );
   if (category) {
     return {
       title: `${category.name} — ${WRITING_SITE.copyrightName}`,
@@ -70,6 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${result.tool.name} — ${WRITING_SITE.copyrightName}`,
       description: result.tool.description,
       alternates: { canonical: `/writing/${slug}` },
+      ...(isHeldBack("writing", result.tool.slug) ? { robots: { index: false, follow: true } } : {}),
     };
   }
 
@@ -78,14 +82,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
-  for (const category of categories) params.push({ slug: toSlug(category.name) });
-  for (const tool of allTools) {
-    if (isLiveTool(tool, "writing") && hasComponent(tool.slug)) params.push({ slug: tool.slug });
+  for (const category of categories) {
+    const liveTools = category.tools.filter((t) => isLiveTool(t, "writing") && hasComponent(t.slug));
+    if (liveTools.length === 0) continue;
+    params.push({ slug: toSlug(category.name) });
+    for (const tool of liveTools) {
+      params.push({ slug: tool.slug });
+    }
   }
   return params;
 }
 
 function CategoryView({ category }: { category: typeof categories[number] }) {
+  const liveTools = category.tools.filter(
+    (tool: WritingTool) => isLiveTool(tool, "writing") && hasComponent(tool.slug)
+  );
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName="Writing" />
@@ -113,32 +124,16 @@ function CategoryView({ category }: { category: typeof categories[number] }) {
         </section>
         <div className="racira-page-container pb-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {category.tools.map((tool: WritingTool) => {
+            {liveTools.map((tool: WritingTool) => {
               const Icon = tool.icon || inferIcon(tool.name, tool.slug);
-              const isLive = isLiveTool(tool, "writing") && hasComponent(tool.slug);
-              const clickable = isLive || hasComingSoonPage(tool, "writing");
-              const cardBody = (
-                <>
-                  {!isLive && (
-                    <span className="absolute right-3 top-3 rounded-md bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Soon
-                    </span>
-                  )}
+              return (
+                <Link key={tool.slug} href={`/writing/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
                   <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-semibold text-foreground leading-snug">{tool.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
-                </>
-              );
-              return clickable ? (
-                <Link key={tool.slug} href={`/writing/${tool.slug}`} className="tool-card group hover:-translate-y-[3px]">
-                  {cardBody}
                 </Link>
-              ) : (
-                <div key={tool.slug} className="tool-card group relative cursor-default hover:-translate-y-[3px]">
-                  {cardBody}
-                </div>
               );
             })}
           </div>
@@ -219,7 +214,9 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const category = categories.find((c) => toSlug(c.name) === slug);
+  const category = categories.find(
+    (c) => toSlug(c.name) === slug && c.tools.some((t) => isLiveTool(t, "writing") && hasComponent(t.slug))
+  );
   if (category) return <CategoryView category={category} />;
 
   const result = findTool(slug);

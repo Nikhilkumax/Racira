@@ -8,6 +8,7 @@ import { PHOTO_SITE, PHOTO_TOOL_COUNT } from "@/domains/photo/site";
 export const metadata: Metadata = {
   title: PHOTO_SITE.title,
   description: `${PHOTO_TOOL_COUNT} free photography tools: RAW processing, exposure, color grading, composition, lens math, EXIF, printing and forensics. Fast, simple, in-browser.`,
+  robots: { index: false, follow: true },
   openGraph: {
     title: PHOTO_SITE.title,
   },

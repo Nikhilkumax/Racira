@@ -188,6 +188,6 @@ export const SEARCH_REGISTRY: ToolResult[] = categories.flatMap((cat) =>
     slug: tool.slug,
     href: `/animator/${tool.slug}`,
     category: cat.name,
-    isBuilt: tool.status === "live",
+    isBuilt: false,
   }))
 );

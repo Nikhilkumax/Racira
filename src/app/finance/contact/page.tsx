@@ -1,6 +1,8 @@
 import { PageShell } from "@/domains/finance/blog/page-shell";
 import { ContactForm } from "./contact-form";
 import { Mail } from "lucide-react";
+import Link from "next/link";
+import { FINANCE_CONTACT_EMAIL, financeHref } from "@/domains/finance/site-config";
 
 // Server page owns the shell; the form is a client island. (The page must not
 // be "use client" — PageShell renders the async SiteFooter, which cannot run
@@ -16,10 +18,22 @@ export default function Contact() {
             Story tips, corrections, partnership questions — we read everything.
           </p>
           <div className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <Mail className="h-4 w-4" /> editorial@racira.example
+            <Mail className="h-4 w-4" />
+            <a href={`mailto:${FINANCE_CONTACT_EMAIL}`} className="hover:text-foreground underline">
+              {FINANCE_CONTACT_EMAIL}
+            </a>
           </div>
         </div>
-        <ContactForm />
+        <div>
+          <ContactForm />
+          <p className="mt-4 text-xs text-muted-foreground">
+            By sending a message you agree to our{" "}
+            <Link href={financeHref("/privacy")} className="underline hover:text-foreground">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
       </section>
     </PageShell>
   );

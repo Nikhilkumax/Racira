@@ -31,6 +31,6 @@ export function pickRelatedTools<T extends { slug: string; name: string }>(
 
   return {
     live: ordered.filter(opts.isLive).slice(0, limit).map(toItem),
-    soon: ordered.filter((tool) => !opts.isLive(tool)).slice(0, limit).map(toItem),
+    soon: [],
   };
 }

@@ -6,6 +6,7 @@ import { ChevronRight } from "lucide-react";
 import { categories, allTools, TOOLS_BY_SLUG, totalCount, findCategoryForTool, CAD_SITE } from "@/domains/cad/registry";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
@@ -43,7 +44,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   // 1. Check Category
-  const category = categories.find(c => toSlug(c.title) === slug);
+  const category = categories.find(
+    (c) => toSlug(c.title) === slug && c.tools.some((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]))
+  );
   if (category) {
     return {
       title: `${category.title} — ${CAD_SITE.copyrightName}`,
@@ -72,6 +75,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/cad/${tool.slug}`,
       },
+      ...(isHeldBack("cad", tool.slug) ? { robots: { index: false, follow: true } } : {}),
     };
   }
 
@@ -82,9 +86,11 @@ export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   
   for (const cat of categories) {
+    const liveTools = cat.tools.filter((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]));
+    if (liveTools.length === 0) continue;
     params.push({ slug: toSlug(cat.title) });
-    for (const tool of cat.tools) {
-      if (isLiveTool(tool, "cad")) params.push({ slug: tool.slug });
+    for (const tool of liveTools) {
+      params.push({ slug: tool.slug });
     }
   }
 
@@ -95,6 +101,7 @@ export async function generateStaticParams() {
 // VIEWS
 // ==========================================
 function CategoryView({ category }: { category: typeof categories[0] }) {
+  const liveTools = category.tools.filter((tool: any) => isLiveTool(tool, "cad") && Boolean(TOOL_COMPONENTS[tool.slug]));
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName="CAD" />
@@ -122,7 +129,7 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
 
         <div className="racira-page-container pb-16 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {category.tools.map((tool: any) => {
+            {liveTools.map((tool: any) => {
               const Icon = tool.icon || inferIcon(tool.name, tool.slug);
               return (
                 <SubcategoryCard
@@ -132,8 +139,6 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
                   count={0}
                   basePath={`/cad/${tool.slug}`}
                   label="tool"
-                  soon={!isLiveTool(tool, "cad")}
-                  clickable={hasComingSoonPage(tool, "cad")}
                 />
               );
             })}
@@ -195,8 +200,10 @@ function ToolView({ tool }: { tool: (typeof categories)[number]["tools"][number]
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  // 1. Is it a category?
-  const category = categories.find(c => toSlug(c.title) === slug);
+  // 1. Is it a category with live tools?
+  const category = categories.find(
+    (c) => toSlug(c.title) === slug && c.tools.some((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]))
+  );
   if (category) {
     return <CategoryView category={category} />;
   }

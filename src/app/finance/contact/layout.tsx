@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Contact — ${FINANCE_SITE.copyrightName}`,
     description: "Get in touch with the Racira Finance editorial team.",
-    url: "/contact",
+    url: "/finance/contact",
   },
   alternates: {
-    canonical: "/contact",
+    canonical: "/finance/contact",
   },
 };
 

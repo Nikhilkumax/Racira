@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-ffmpeg-core.cjs",
+    "predev": "node scripts/copy-ffmpeg-core.cjs && npx tsx scripts/generate-live-manifest.ts",
     "dev": "next dev -p 3002",
-    "prebuild": "node scripts/copy-ffmpeg-core.cjs && node _scripts/adsense-verify-check.mjs && node scripts/validate-color-seo.mjs && node scripts/validate-color-seo-json.mjs && node scripts/color-seo-drift-check.mjs && node scripts/validate-typography-seo.mjs && node scripts/validate-typography-seo-json.mjs && node scripts/typography-seo-drift-check.mjs && node scripts/validate-audio-seo.mjs && node scripts/validate-audio-seo-json.mjs && node scripts/audio-seo-drift-check.mjs && node scripts/validate-audio-seo-render.mjs && node scripts/validate-writing-seo.mjs && node scripts/validate-writing-seo-json.mjs && node scripts/writing-seo-drift-check.mjs && node scripts/validate-writing-seo-render.mjs",
+    "prebuild": "node scripts/copy-ffmpeg-core.cjs && node scripts/check-operator.mjs && node _scripts/adsense-verify-check.mjs && node scripts/validate-color-seo.mjs && node scripts/validate-color-seo-json.mjs && node scripts/color-seo-drift-check.mjs && node scripts/validate-typography-seo.mjs && node scripts/validate-typography-seo-json.mjs && node scripts/typography-seo-drift-check.mjs && node scripts/validate-audio-seo.mjs && node scripts/validate-audio-seo-json.mjs && node scripts/audio-seo-drift-check.mjs && node scripts/validate-audio-seo-render.mjs && node scripts/validate-writing-seo.mjs && node scripts/validate-writing-seo-json.mjs && node scripts/writing-seo-drift-check.mjs && node scripts/validate-writing-seo-render.mjs && npx tsx scripts/generate-live-manifest.ts",
+    "manifest:check": "npx tsx scripts/generate-live-manifest.ts --check",
+    "sitemaps:check": "npx tsx scripts/check-sitemaps.ts",
     "validate:seo": "node scripts/validate-color-seo.mjs",
     "validate:seo-json": "node scripts/validate-color-seo-json.mjs",
     "validate:seo-drift": "node scripts/color-seo-drift-check.mjs",
@@ -176,6 +178,7 @@
     "postcss": "^8.4.47",
     "prettier": "^3.9.1",
     "tailwindcss": "^3.4.13",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

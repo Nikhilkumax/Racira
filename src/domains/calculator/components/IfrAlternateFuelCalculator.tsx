@@ -271,7 +271,7 @@ export default function IfrAlternateFuelCalculator() {
         items={[
           { label: "Home", href: "/" },
           { label: "Calculators", href: "/calculator" },
-          { label: "Transportation", href: "/category/transportation" },
+          { label: "Transportation", href: "/calculator/transportation" },
           { label: "IFR Alternate Fuel Calculator" },
         ]}
       />
@@ -801,7 +801,7 @@ export default function IfrAlternateFuelCalculator() {
 
         <div className="max-w-[1180px] mt-8 text-sm text-muted-foreground">
           Related:{" "}
-          <Link href="/category/transportation" className="text-primary hover:underline">
+          <Link href="/calculator/transportation" className="text-primary hover:underline">
             more transportation calculators
           </Link>
         </div>

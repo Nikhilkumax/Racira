@@ -351,7 +351,7 @@ export const tools: Tool[] = [
       { label: 'Long edge (portrait)', value: 'long' }, { label: 'Short edge (landscape)', value: 'short' }
     ] }] },
   { name: 'PDF Version Detector', slug: 'version-checker', icon: inferIcon("PDF Version Detector", "version-checker"), description: 'Detect the PDF specification version', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
-  { name: 'Add PDF Properties', slug: 'add-pdf-properties', icon: inferIcon("Add PDF Properties", "add-pdf-properties"), description: 'Set title, author and metadata properties', status: "live", category: "pdf", subCategory: 'Optimize & Color',
+  { name: 'Add PDF Properties', slug: 'add-pdf-properties', icon: inferIcon("Add PDF Properties", "add-pdf-properties"), description: 'Set title, author and metadata properties', status: "soon", category: "pdf", subCategory: 'Optimize & Color',
     inputs: [
       { type: 'text', key: 'title', label: 'Title' },
       { type: 'text', key: 'author', label: 'Author' },
@@ -359,7 +359,7 @@ export const tools: Tool[] = [
       { type: 'text', key: 'keywords', label: 'Keywords' },
     ] },
   { name: 'Optimize Fonts', slug: 'optimize-fonts', icon: inferIcon("Optimize Fonts", "optimize-fonts"), description: 'Optimize embedded fonts with object streams', status: "live", category: "pdf", subCategory: 'Optimize & Color' },
-  { name: 'Edit PDF Metadata', slug: 'edit-metadata', icon: inferIcon("Edit PDF Metadata", "edit-metadata"), description: 'Edit title, author, subject and keywords', status: "live", category: "pdf", subCategory: 'Optimize & Color',
+  { name: 'Edit PDF Metadata', slug: 'edit-metadata', icon: inferIcon("Edit PDF Metadata", "edit-metadata"), description: 'Edit title, author, subject and keywords', status: "soon", category: "pdf", subCategory: 'Optimize & Color',
     inputs: [
       { type: 'text', key: 'title', label: 'Title' },
       { type: 'text', key: 'author', label: 'Author' },

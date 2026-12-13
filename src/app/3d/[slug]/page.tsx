@@ -18,6 +18,9 @@ import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import { inferIcon } from "@/components/shared/icon-map";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 
+/** 3D & Print is a hidden domain — all pages are noindexed. */
+const HIDDEN_DOMAIN_ROBOTS = { robots: { index: false, follow: true } } as const;
+
 /** Names repeated among this domain's upcoming tools — used to qualify labels. */
 const SOON_NAME_COUNTS = (() => {
   const counts = new Map<string, number>();
@@ -48,6 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/3d/${slug}`,
       },
+      ...HIDDEN_DOMAIN_ROBOTS,
     };
   }
 
@@ -75,6 +79,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/3d/${tool.slug}`,
       },
+      ...HIDDEN_DOMAIN_ROBOTS,
     };
   }
 

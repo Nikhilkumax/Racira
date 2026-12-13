@@ -298,7 +298,7 @@ export default function PpfCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/finance" className="text-primary hover:underline">
+            <Link href="/calculator/finance" className="text-primary hover:underline">
               ← More Finance Calculators
             </Link>
           </div>

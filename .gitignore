@@ -19,6 +19,7 @@ node_modules/
 .env.production.local
 
 # Debug logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -71,6 +72,13 @@ tests/output/
 
 .freebuff/
 
-# Next.js build test/preview output — large generated artifacts, not source
+# Next.js alt-build output dirs — large generated artifacts, not source
 /.next-build-test/
 /.next-preview/
+/.next-audit/
+/.next-b3/
+/.next-gs/
+/.next-seolive/
+
+# Playwright test output — regenerated on every run
+/test-results/

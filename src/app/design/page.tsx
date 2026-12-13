@@ -11,6 +11,10 @@ import { copyrightLine } from "@/lib/site-identity";
 export const metadata = {
   title: DESIGN_SITE.title,
   description: "Layouts, icons, vectors, logos, UI kits, mockups and more. Fast, simple, no signup.",
+  robots: { index: false, follow: true },
+  alternates: {
+    canonical: "/design",
+  },
   openGraph: {
     title: DESIGN_SITE.title,
     description: "Free design tools in your browser. No signup required."

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Twitter, Linkedin } from "lucide-react";
 import { PageShell } from "@/domains/finance/blog/page-shell";
 import { PostCard } from "@/domains/finance/blog/post-card";
+import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
 import { listPosts } from "@/domains/finance/data/posts";
 import { getAuthorBySlug } from "@/domains/finance/data/taxonomy";
 import { site as FINANCE_SITE } from "@/domains/finance/site";
@@ -21,11 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${a.name} — ${FINANCE_SITE.copyrightName}`,
       description: a.bio,
-      images: [a.avatar_url],
-      url: `/authors/${slug}`,
+      ...(a.avatar_url ? { images: [a.avatar_url] } : {}),
+      url: `/finance/authors/${slug}`,
     },
     alternates: {
-      canonical: `/authors/${slug}`,
+      canonical: `/finance/authors/${slug}`,
     },
   };
 }
@@ -40,7 +41,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
     <PageShell>
       <section className="border-b border-border/60" style={{ background: "var(--gradient-hero)" }}>
         <div className="racira-page-container flex flex-col items-center gap-6 py-16 text-center">
-          <img src={author.avatar_url} alt={author.name} className="h-24 w-24 rounded-full ring-4 ring-background" />
+          <AuthorAvatar name={author.name} src={author.avatar_url} size={96} />
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-primary">{author.role}</div>
             <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">{author.name}</h1>

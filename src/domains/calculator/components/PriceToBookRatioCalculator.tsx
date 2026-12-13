@@ -76,7 +76,7 @@ export default function PriceToBookRatioCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Finance", href: "/finance" },
+          { label: "Finance", href: "/calculator/finance" },
           {
             label: "Price-to-Book Ratio Calculator",
             href: "/calculator/price-to-book-ratio-calculator",
@@ -294,7 +294,7 @@ export default function PriceToBookRatioCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/finance" className="text-primary hover:underline">
+            <Link href="/calculator/finance" className="text-primary hover:underline">
               ← More Finance Calculators
             </Link>
           </div>

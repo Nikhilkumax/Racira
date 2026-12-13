@@ -95,7 +95,7 @@ export default function RentVsBuyCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Personal Finance", href: "/personal-finance" },
+          { label: "Personal Finance", href: "/calculator/personal-finance" },
           {
             label: "Rent vs Buy Calculator",
             href: "/calculator/rent-vs-buy-calculator",
@@ -325,8 +325,14 @@ export default function RentVsBuyCalculator() {
               </div>
             </CardContent>
           </Card>
+        </>
+      )}
+        </div>
+      </div>
 
-          <Card className="mb-6">
+      <div className="max-w-[1180px]">
+        <section className="mt-8 space-y-6">
+          <Card>
             <CardHeader>
               <CardTitle>How It Works</CardTitle>
             </CardHeader>
@@ -347,7 +353,7 @@ export default function RentVsBuyCalculator() {
             </CardContent>
           </Card>
 
-          <Card className="mb-6">
+          <Card>
             <CardHeader>
               <CardTitle>Frequently Asked Questions</CardTitle>
             </CardHeader>
@@ -355,7 +361,7 @@ export default function RentVsBuyCalculator() {
               <div>
                 <p className="font-semibold">How many years until buying wins?</p>
                 <p className="text-muted-foreground">
-                  Usually 5–7 years once closing costs are included — the "breakeven horizon."
+                  Usually 5–7 years once closing costs are included — the &quot;breakeven horizon.&quot;
                   Below that, renting and investing the difference typically comes out ahead.
                 </p>
               </div>
@@ -378,16 +384,12 @@ export default function RentVsBuyCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/personal-finance" className="text-primary hover:underline">
+            <Link href="/calculator/personal-finance" className="text-primary hover:underline">
               ← More Personal Finance Calculators
             </Link>
           </div>
-        </>
-      )}
-        </div>
-      </div>
+        </section>
 
-      <div className="max-w-[1180px]">
         <PopularCalculators exclude="/calculator/rent-vs-buy-calculator" />
       </div>
     </div>

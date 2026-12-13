@@ -8,6 +8,7 @@ import { AUDIO_SITE } from "@/domains/audio/site";
 import { INDEX_SOON_PAGES } from "@/domains/audio/indexing";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
@@ -46,7 +47,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   // 1. Check Category
-  const category = categories.find(c => toSlug(c.name) === slug);
+  const category = categories.find(
+    (c) =>
+      toSlug(c.name) === slug &&
+      c.tools.some((t) => isLiveTool(t, "audio") && hasAudioToolImplementation(t.slug))
+  );
   if (category) {
     return {
       title: `${category.name} — ${AUDIO_SITE.copyrightName}`,
@@ -74,7 +79,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: `/audio/${tool.slug}`,
       },
-      robots: hasAudioToolImplementation(tool.slug) ? undefined : { index: false, follow: false },
+      robots: !hasAudioToolImplementation(tool.slug)
+        ? { index: false, follow: false }
+        : isHeldBack("audio", tool.slug)
+          ? { index: false, follow: true }
+          : undefined,
     };
   }
 
@@ -85,11 +94,11 @@ export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   
   for (const cat of categories) {
+    const liveTools = cat.tools.filter((t) => isLiveTool(t, "audio") && hasAudioToolImplementation(t.slug));
+    if (liveTools.length === 0) continue;
     params.push({ slug: toSlug(cat.name) });
-    for (const tool of cat.tools) {
-      if (tool.status === "live" && hasAudioToolImplementation(tool.slug)) {
-        params.push({ slug: tool.slug });
-      }
+    for (const tool of liveTools) {
+      params.push({ slug: tool.slug });
     }
   }
 
@@ -100,6 +109,7 @@ export async function generateStaticParams() {
 // VIEWS
 // ==========================================
 function CategoryView({ category }: { category: typeof categories[0] }) {
+  const liveTools = category.tools.filter((tool: any) => isLiveTool(tool, "audio") && hasAudioToolImplementation(tool.slug));
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName="Audio" />
@@ -127,7 +137,7 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
 
         <div className="racira-page-container pb-16 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {category.tools.map((tool: any) => {
+            {liveTools.map((tool: any) => {
               const Icon = tool.icon || inferIcon(tool.name, tool.slug);
               return (
                 <SubcategoryCard
@@ -137,8 +147,6 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
                   count={0}
                   basePath={`/audio/${tool.slug}`}
                   label="tool"
-                  soon={!(tool.status === "live" && hasAudioToolImplementation(tool.slug))}
-                  clickable={hasComingSoonPage(tool, "audio")}
                 />
               );
             })}
@@ -291,8 +299,12 @@ function ToolView({ tool, category }: { tool: any, category: typeof categories[0
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  // 1. Is it a category?
-  const category = categories.find(c => toSlug(c.name) === slug);
+  // 1. Is it a category with live tools?
+  const category = categories.find(
+    (c) =>
+      toSlug(c.name) === slug &&
+      c.tools.some((t) => isLiveTool(t, "audio") && hasAudioToolImplementation(t.slug))
+  );
   if (category) {
     return <CategoryView category={category} />;
   }

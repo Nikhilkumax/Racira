@@ -1,0 +1,44 @@
+{
+  "arc-length-calculator": {
+    "canonicalDomain": "cad",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  },
+  "audio-file-size-calculator": {
+    "canonicalDomain": "audio",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  },
+  "contrast-ratio-calculator": {
+    "canonicalDomain": "colors",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  },
+  "css-filter-generator": {
+    "canonicalDomain": "developers",
+    "nonCanonicalDomains": [
+      "colors"
+    ]
+  },
+  "password-entropy-calculator": {
+    "canonicalDomain": "developers",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  },
+  "perimeter-calculator": {
+    "canonicalDomain": "cad",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  },
+  "subnet-calculator": {
+    "canonicalDomain": "developers",
+    "nonCanonicalDomains": [
+      "calculator"
+    ]
+  }
+}

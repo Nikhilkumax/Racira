@@ -87,7 +87,7 @@ export default function SupplyAndDemandEquilibriumPriceCalculator() {
       <Breadcrumb
         items={[
           { label: "Home", href: "/" },
-          { label: "Economics", href: "/economics" },
+          { label: "Economics", href: "/calculator/economics" },
           {
             label: "Supply & Demand Equilibrium Calculator",
             href: "/calculator/supply-and-demand-equilibrium-price-calculator",
@@ -312,7 +312,7 @@ export default function SupplyAndDemandEquilibriumPriceCalculator() {
           </Card>
 
           <div className="text-sm text-muted-foreground">
-            <Link href="/economics" className="text-primary hover:underline">
+            <Link href="/calculator/economics" className="text-primary hover:underline">
               ← More Economics Calculators
             </Link>
           </div>

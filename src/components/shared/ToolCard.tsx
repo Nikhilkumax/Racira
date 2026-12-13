@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Tool } from "@/domains/_types";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
-import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -20,11 +19,8 @@ interface ToolCardProps {
 }
 
 export function ToolCard({ tool, basePath, domain }: ToolCardProps) {
-  // Live tools link to their tool page. Non-live tools that have a Coming
-  // Soon page (currently Education only) also link through. All other
-  // non-live tools render as a plain, non-navigating element.
   const isLive = domain ? isLiveTool(tool, domain) : tool.status === "live";
-  const isClickable = isLive || hasComingSoonPage(tool, domain);
+  const isClickable = isLive;
   const Icon = tool.icon;
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [showDescription, setShowDescription] = useState(true);

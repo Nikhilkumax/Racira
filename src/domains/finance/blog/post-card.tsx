@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Clock } from "lucide-react";
+import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
 import type { PostWithRelations } from "@/types/finance/db";
 
 function fmt(d: string) {
@@ -9,16 +10,18 @@ function fmt(d: string) {
 export function PostCard({ post, variant = "default" }: { post: PostWithRelations; variant?: "default" | "compact" }) {
   return (
     <article className="group flex flex-col">
-      <Link href={`/finance/blog/${post.slug}`} className="overflow-hidden rounded-xl border border-border/60 bg-card">
-        <div className="aspect-[16/10] overflow-hidden">
-          <img
-            src={post.cover_url}
-            alt={post.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-      </Link>
+      {post.cover_url && (
+        <Link href={`/finance/blog/${post.slug}`} className="overflow-hidden rounded-xl border border-border/60 bg-card">
+          <div className="aspect-[16/10] overflow-hidden">
+            <img
+              src={post.cover_url}
+              alt={post.title}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </Link>
+      )}
       <div className="mt-4 flex items-center gap-2 text-xs">
         <Link
           href={`/finance/category/${post.category.slug}`}
@@ -43,7 +46,7 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>
       )}
       <div className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <img src={post.author.avatar_url} alt="" className="h-6 w-6 rounded-full" />
+        <AuthorAvatar name={post.author.name} src={post.author.avatar_url} size={24} />
         <Link href={`/finance/authors/${post.author.slug}`} className="font-medium text-foreground hover:text-primary">
           {post.author.name}
         </Link>
