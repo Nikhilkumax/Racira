@@ -22,6 +22,7 @@ const nav = [
   { href: "/pdf", label: "PDF" },
   { href: "/voice", label: "Voice" },
   { href: "/developers", label: "Developers" },
+  { href: "/finance", label: "Finance" },
   { href: "/#categories", label: "All Categories" },
 ].filter((item) => item.href.startsWith("/#") || PUBLIC_CATEGORY_SLUGS.includes(item.href.slice(1) as any));
 

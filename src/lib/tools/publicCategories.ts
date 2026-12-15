@@ -8,6 +8,7 @@ import type { CategorySlug } from "@/data/tools";
 export const PUBLIC_CATEGORY_SLUGS: readonly CategorySlug[] = [
   "calculator",
   "developers",
+  "finance",
   "colors",
   "audio",
   "writing",
