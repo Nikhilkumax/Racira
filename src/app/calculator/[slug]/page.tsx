@@ -82,6 +82,8 @@ const findToolBySlug = (s: string) => {
   return calculatorRegistry.find((t) => (t as any).slug === s);
 };
 
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   
@@ -99,18 +101,29 @@ export async function generateStaticParams() {
     });
   });
 
-  // 3. Add tool routes — only genuinely-live calculators (status live, not
-  //    stub-tagged) get static pages; every live slug now has a wired component.
-  calculatorRegistry.forEach(t => {
-    const toolSlug = (t as any).slug || toSlug((t as any).name);
-    if (!params.find(p => p.slug === toolSlug) && isLiveTool(t, "calculator")) {
-      params.push({ slug: toolSlug });
-    }
-  });
+  // 3. Add top ~50 live non-alias tool routes by priorityScore; remaining
+  //    calculators are rendered on-demand via dynamicParams = true.
+  const seen = new Set(params.map(p => p.slug));
+  const topTools = calculatorRegistry
+    .filter(t => {
+      const toolSlug = (t as any).slug || toSlug((t as any).name);
+      return isLiveTool(t, "calculator") && !isAliasSlug(toolSlug);
+    })
+    .sort((a, b) => (b.priorityScore ?? 0) - (a.priorityScore ?? 0));
 
-  // Soon-status tools are NOT pre-rendered — they rely on on-demand
-  // rendering via the Coming Soon route branch. This keeps the static
-  // page count manageable at scale (~10k+ entries).
+  let addedTools = 0;
+  for (const t of topTools) {
+    if (addedTools >= 50) break;
+    const toolSlug = (t as any).slug || toSlug((t as any).name);
+    if (!seen.has(toolSlug)) {
+      seen.add(toolSlug);
+      params.push({ slug: toolSlug });
+      addedTools++;
+    }
+  }
+
+  // Soon-status tools and remaining live calculators are rendered on-demand
+  // via dynamicParams = true.
 
   return params;
 }
