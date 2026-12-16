@@ -57,6 +57,8 @@
     "src/domains/pdf/lib/bento",
     ".next",
     "public/edit-pdf-viewer",
-    "racira-quarantine"
+    "racira-quarantine",
+    ".kilo",
+    ".freebuff"
   ]
 }
