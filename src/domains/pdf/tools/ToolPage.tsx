@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useCallback, useRef, type ComponentType } from "react";
 import { tools } from "@/domains/pdf/registry/tools";
 import { getToolConfig } from "@/domains/pdf/registry/tool-config";
-import { getToolSeo } from "@/domains/pdf/registry/tool-seo";
+import type { ToolSeo } from "@/domains/pdf/registry/tool-seo";
 import { useToolWorkflow } from "@/lib/pdf/ToolWorkflowContext";
 import { usePdfEditor } from "@/domains/pdf/hooks/usePdfEditor";
 
@@ -103,7 +103,7 @@ import DefaultToolOptions from "@/domains/pdf/components/tool-options/DefaultToo
  * The tool UI card (ToolWorkArea) manages its own state machine:
  *   IDLE → FILES_SELECTED → PROCESSING → COMPLETE / ERROR
  */
-const ToolPage = () => {
+const ToolPage = ({ seo }: { seo?: ToolSeo }) => {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const tool = tools.find((t) => (t as any).slug === slug);
@@ -161,7 +161,6 @@ const ToolPage = () => {
   }
 
   const config = getToolConfig(tool);
-  const seo = getToolSeo(tool);
 
   // ── Per-tool options children for ToolWorkArea ──────────────
   const renderOptions = () => {
@@ -442,7 +441,7 @@ const ToolPage = () => {
             currentSlug={tool.slug}
             currentCategory={tool.subCategory || ""}
           />
-          <SeoContent seo={seo} />
+          {seo && <SeoContent seo={seo} />}
         </div>
       </main>
     );
@@ -475,7 +474,7 @@ const ToolPage = () => {
         />
 
         {/* SECTION 5: SEO Content */}
-        <SeoContent seo={seo} />
+        {seo && <SeoContent seo={seo} />}
       </div>
     </main>
   );

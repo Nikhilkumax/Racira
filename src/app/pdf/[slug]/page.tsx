@@ -13,6 +13,7 @@ import { toSlug } from "@/lib/utils/slug";
 
 // Dynamic imports for client-side ToolPage
 import ToolPage from "@/domains/pdf/tools/ToolPage";
+import { getToolSeo } from "@/domains/pdf/registry/tool-seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -249,5 +250,5 @@ export default async function PolymorphicPage({ params }: PageProps) {
     return <ComingSoonView tool={tool} />;
   }
 
-  return <ToolPage />;
+  return <ToolPage seo={getToolSeo(tool)} />;
 }

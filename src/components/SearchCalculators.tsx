@@ -3,14 +3,14 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Search, Calculator } from "lucide-react";
-import type { CalculatorDef } from "@/domains/calculator/registry";
-import { canonicalSlug } from "@/domains/calculator/canonicalSlugs";
 import { trackSearchImpression } from "@/lib/analytics";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-// Only live calculators are searchable. Soon, stub, alias, and tier-hidden entries are excluded.
-function isSearchable(c: CalculatorDef): boolean {
-  return isLiveTool(c, "calculator");
+interface SearchableCalculator {
+  slug: string;
+  name: string;
+  description?: string;
+  category?: string;
+  subcategory?: string;
 }
 
 const formatCategory = (cat: string | undefined) => {
@@ -33,20 +33,23 @@ const SearchCalculators = ({
 }) => {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [registry, setRegistry] = useState<CalculatorDef[]>([]);
+  const [registry, setRegistry] = useState<SearchableCalculator[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Lazy load registry on focus or when typing
+  // Lazy load pre-filtered live search index on focus or when typing
   const handleLoadRegistry = async () => {
     if (registry.length > 0 || isLoading) return;
     setIsLoading(true);
     try {
-      const mod = await import("@/domains/calculator/registry");
-      setRegistry(mod.calculatorRegistry);
+      const res = await fetch("/api/calculator-search");
+      if (res.ok) {
+        const data: SearchableCalculator[] = await res.json();
+        setRegistry(data);
+      }
     } catch (e) {
-      console.error("Failed to load calculator registry", e);
+      console.error("Failed to load calculator search index", e);
     } finally {
       setIsLoading(false);
     }
@@ -69,7 +72,6 @@ const SearchCalculators = ({
   
   const results = normalizedQuery.length >= 1 && registry.length > 0
     ? registry
-        .filter(isSearchable)
         .filter(c => !category || c.category === category)
         .filter(c =>
           c.name?.toLowerCase().includes(normalizedQuery) ||
@@ -77,9 +79,6 @@ const SearchCalculators = ({
           c.category?.toLowerCase().includes(normalizedQuery) ||
           (c.subcategory && c.subcategory.toLowerCase().includes(normalizedQuery))
         )
-        // Canonicalize duplicate-content alias slugs so results always link
-        // the one indexable URL per tool (see domains/calculator/canonicalSlugs.ts).
-        .map(c => ({ ...c, slug: canonicalSlug(c.slug) }))
         .sort((a, b) => {
           const aName = a.name.toLowerCase();
           const bName = b.name.toLowerCase();

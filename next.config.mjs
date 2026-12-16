@@ -29,6 +29,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   trailingSlash: false,
+  productionBrowserSourceMaps: false,
   transpilePackages: ['onnxruntime-web', '@mintplex-labs/piper-tts-web'],
   images: {
     remotePatterns: [
@@ -49,6 +50,7 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    cpus: 2,
   },
   async headers() {
     // LibreOffice WASM requires SharedArrayBuffer → COOP/COEP headers.
