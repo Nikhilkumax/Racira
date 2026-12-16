@@ -51,6 +51,7 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
     cpus: 2,
+    webpackBuildWorker: true,
   },
   async headers() {
     // LibreOffice WASM requires SharedArrayBuffer → COOP/COEP headers.
@@ -191,7 +192,8 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config) => {
+  webpack: (config, { dev }) => {
+    if (!dev) config.cache = false;
     config.resolve.extensionAlias = {
       '.js': ['.js', '.ts', '.tsx'],
     }
