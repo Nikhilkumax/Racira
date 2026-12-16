@@ -1,5 +1,5 @@
 import { Apple, Car, Droplets, FileText, Globe, Home, Leaf, Package, Plane, RefreshCw, Trees, TrendingUp, Wind, Zap } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const environmentCalculators: CalculatorDef[] = [
   { slug: "energy-efficient-appliance-calculator", name: "Energy Efficiency ROI Calculator", description: "Calculate the payback period for upgrading to energy-efficient appliances.", category: "ENVIRONMENT", subcategory: "Renewable Energy", tier: "Tier2", priorityScore: 58, icon: Zap, status: "live", isBuilt: true },

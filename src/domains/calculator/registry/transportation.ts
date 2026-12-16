@@ -1,5 +1,5 @@
 import { Car } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const transportationCalculators: CalculatorDef[] = [
   { slug: "car-lease-calculator", name: "Car Lease Calculator", description: "Calculate monthly car lease payments with residual and money factor.", category: "TRANSPORTATION", subcategory: "Automotive", tier: "Tier2", priorityScore: 58, icon: Car, status: "live", isBuilt: true },

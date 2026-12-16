@@ -1,5 +1,5 @@
 import { Atom, Beaker, Calculator, Circle, Gauge, Thermometer, Zap } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const scienceCalculators: CalculatorDef[] = [
   { slug: "circular-motion-calculator", name: "Circular Motion Calculator", description: "Calculate centripetal force, acceleration, and velocity for circular motion.", category: "SCIENCE", subcategory: "Physics – Mechanics", tier: "Tier3", priorityScore: 28, icon: Circle, status: "live" },

@@ -1,4 +1,4 @@
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const engineeringCalculators: CalculatorDef[] = [
   { slug: "material-cost-calculator", name: "Material Cost Calculator", description: "Calculate material cost calculator online with our free tool.", category: "ENGINEERING", subcategory: "Materials Science", tier: "Tier2", priorityScore: 64, status: "soon", indexable: false },

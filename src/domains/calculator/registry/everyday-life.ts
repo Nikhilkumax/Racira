@@ -1,5 +1,5 @@
 import { AlertTriangle, Bone, Calculator, Calendar, Cat, Clock, Coffee, DollarSign, Flame, Percent, Pizza, ShoppingBag, Timer, TrendingDown, TrendingUp, Utensils, Trophy } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const everydaylifeCalculators: CalculatorDef[] = [
   {

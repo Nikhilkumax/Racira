@@ -1,5 +1,5 @@
 import { Award, BookOpen, Calendar, FileText, GraduationCap, Percent, PiggyBank, Target, Timer } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const educationCalculators: CalculatorDef[] = [
   { slug: "cumulative-gpa-calculator", name: "Cumulative GPA Calculator", description: "Calculate your overall cumulative GPA including past semesters.", category: "EDUCATION", subcategory: "GPA & Grades", tier: "Tier2", priorityScore: 58, icon: GraduationCap, status: "live", isBuilt: true },

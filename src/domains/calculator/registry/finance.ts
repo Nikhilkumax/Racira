@@ -1,5 +1,5 @@
 import { AlertTriangle, Award, Banknote, BarChart3, Bike, Briefcase, Building, Calculator, Calendar, Car, Circle, Clock, Coins, CreditCard, DollarSign, FileText, GitCompare, Globe, GraduationCap, Hammer, HardHat, Heart, Home, Landmark, Package, Percent, PieChart, PiggyBank, Receipt, RefreshCw, Shield, Ship, Target, TrendingDown, TrendingUp, Truck, Users, Wallet, Zap } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const financeCalculators: CalculatorDef[] = [
   { slug: "home-loan-calculator", name: "Home Loan Calculator", description: "Calculate home loan EMI, total interest, and amortization schedule.", category: "FINANCE", subcategory: "Loans & Mortgages", tier: "Tier1", priorityScore: 98, icon: Home, status: "live", isBuilt: true },

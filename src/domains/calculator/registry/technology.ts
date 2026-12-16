@@ -1,5 +1,5 @@
 import { Activity, BarChart3, BatteryCharging, Box, Clock, Cloud, Code, Cpu, Eye, FileText, Gamepad2, Globe, HardDrive, Hash, Heart, Image, Layers, Lock, Mic, Monitor, MousePointer2, Music, Palette, Percent, Server, Settings, Share2, Shield, ShieldCheck, Signal, Target, TrendingUp, Type, Video, Wifi, Zap } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const technologyCalculators: CalculatorDef[] = [
   { slug: "podcast-hosting-cost-calculator", name: "Podcast Hosting Cost Calculator", description: "Estimate monthly podcasting infrastructure costs based on episode size and listeners.", category: "TECHNOLOGY", subcategory: "Web & Digital", tier: "Tier1", priorityScore: 81, icon: Mic, status: "live" },

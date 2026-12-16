@@ -1,5 +1,5 @@
 import { BarChart3, Briefcase, Calculator, DollarSign, Percent, PieChart, RefreshCw, Shield, ShoppingBag, Target, TrendingDown, TrendingUp } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const businessCalculators: CalculatorDef[] = [
   { slug: "times-interest-earned-calculator", name: "Times Interest Earned Calculator", description: "Calculate the Times Interest Earned (TIE) ratio and interest coverage status with industry benchmark comparison.", category: "BUSINESS", subcategory: "Business Finance", tier: "Tier2", priorityScore: 70, icon: Calculator, status: "live" },

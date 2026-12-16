@@ -1,4 +1,4 @@
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const constructionCalculators: CalculatorDef[] = [
   { slug: "mortgage-to-income-ratio-calculator", name: "Mortgage-to-Income Ratio Calculator", description: "Calculate mortgage-to-income ratio calculator online with our free tool.", category: "CONSTRUCTION", subcategory: "Estimating & Costs", tier: "Tier1", priorityScore: 96, status: "soon", indexable: false },

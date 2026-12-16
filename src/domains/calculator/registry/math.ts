@@ -1,5 +1,5 @@
 import { BarChart3, Calculator, Circle, Hash, Layers, Percent, Ruler, Sigma, TrendingUp, Triangle } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const mathCalculators: CalculatorDef[] = [
   { slug: "fraction-calculator", name: "Fraction Calculator", description: "Add, subtract, multiply, and divide fractions with step-by-step solutions.", category: "MATH", subcategory: "Algebra", tier: "Tier2", priorityScore: 58, icon: Hash, status: "live" },

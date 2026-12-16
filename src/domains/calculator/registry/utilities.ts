@@ -1,4 +1,4 @@
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const utilityCalculators: CalculatorDef[] = [
   {

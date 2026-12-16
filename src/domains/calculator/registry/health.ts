@@ -1,5 +1,5 @@
 import { Activity, Apple, Baby, Calculator, Calendar, Clock, Droplets, Dumbbell, Flame, Heart, Moon, Ruler, Shield, Sparkles, Target, Thermometer, Timer, TrendingDown, Wine, Zap } from "lucide-react";
-import { CalculatorDef } from "../registry";
+import type { CalculatorDef } from "../registry";
 
 export const healthCalculators: CalculatorDef[] = [
   { slug: "pregnancy-calculator", name: "Pregnancy Calculator", description: "Track pregnancy milestones, due date, and trimester progress.", category: "HEALTH", subcategory: "Pregnancy & Fertility", tier: "Tier2", priorityScore: 60, icon: Baby, status: "live", isBuilt: true },
