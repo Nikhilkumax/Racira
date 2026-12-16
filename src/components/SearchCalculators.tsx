@@ -7,6 +7,7 @@ import { trackSearchImpression } from "@/lib/analytics";
 
 interface SearchableCalculator {
   slug: string;
+  href: string;
   name: string;
   description?: string;
   category?: string;
@@ -154,54 +155,28 @@ const SearchCalculators = ({
 
       {open && results.length > 0 && (
         <div className="absolute z-50 top-full mt-1.5 w-full rounded-lg border border-border bg-card shadow-lg max-h-[400px] overflow-y-auto">
-          {results.map(c => {
-            const isLive = c.status === "live";
-            const row = (
-              <>
-                <div className="h-8 w-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  {c.icon ? <c.icon className="h-4 w-4 text-primary" /> : <Calculator className="h-4 w-4 text-primary" />}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">{c.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {formatCategory(c.category)} → {c.subcategory || "General"}
-                  </p>
-                </div>
-                {!isLive && (
-                  <span className="ml-auto shrink-0 rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Soon
-                  </span>
-                )}
-              </>
-            );
-
-            if (!isLive) {
-              // Soon tools are visible in search but not clickable — nothing to navigate to.
-              return (
-                <div
-                  key={c.slug}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-left cursor-default"
-                >
-                  {row}
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={c.slug}
-                href={`/calculator/${canonicalSlug(c.slug)}`}
-                prefetch={false}
-                onClick={() => { 
-                  setQuery(""); 
-                  setOpen(false); 
-                }}
-                className="flex items-center gap-3 w-full px-4 py-2.5 text-left hover:bg-muted/60 transition-colors"
-              >
-                {row}
-              </Link>
-            );
-          })}
+          {results.map(c => (
+            <Link
+              key={c.slug}
+              href={c.href}
+              prefetch={false}
+              onClick={() => {
+                setQuery("");
+                setOpen(false);
+              }}
+              className="flex items-center gap-3 w-full px-4 py-2.5 text-left hover:bg-muted/60 transition-colors"
+            >
+              <div className="h-8 w-8 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                <Calculator className="h-4 w-4 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-foreground truncate">{c.name}</p>
+                <p className="text-xs text-muted-foreground truncate">
+                  {formatCategory(c.category)} → {c.subcategory || "General"}
+                </p>
+              </div>
+            </Link>
+          ))}
         </div>
       )}
 
