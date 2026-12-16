@@ -18,6 +18,16 @@ export const PUBLIC_CATEGORY_SLUGS: readonly CategorySlug[] = [
   "voice",
 ] as const;
 
+/**
+ * Public categories that do not use a tool registry (e.g., voice uses its own
+ * catalog; finance is an editorial/blog category). Excluded from registry-based
+ * live-tool validation in `scripts/generate-live-manifest.ts`.
+ */
+export const NON_REGISTRY_PUBLIC_CATEGORIES: readonly CategorySlug[] = [
+  "voice",
+  "finance",
+] as const;
+
 export function isPublicCategory(slug: string): boolean {
   return (PUBLIC_CATEGORY_SLUGS as readonly string[]).includes(slug);
 }

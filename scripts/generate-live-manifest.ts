@@ -10,7 +10,7 @@ import {
   getLiveCalculatorsForCategory,
   getLiveCalculatorsForSubcategory,
 } from "@/domains/calculator/scope";
-import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
+import { NON_REGISTRY_PUBLIC_CATEGORIES, PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 import { toSlug } from "@/lib/utils/slug";
 
 // Domain registries
@@ -277,7 +277,8 @@ export function generateLiveManifest(): LiveManifest {
   manifest["video"] = { tools: [], categories: [] };
 
   // Validation: Fail if any PUBLIC category that uses a registry has zero live tools
-  const registryPublicCategories = PUBLIC_CATEGORY_SLUGS.filter((slug) => slug !== "voice");
+  const nonRegistrySet = new Set<string>(NON_REGISTRY_PUBLIC_CATEGORIES);
+  const registryPublicCategories = PUBLIC_CATEGORY_SLUGS.filter((slug) => !nonRegistrySet.has(slug));
   for (const pubCat of registryPublicCategories) {
     const entry = manifest[pubCat];
     if (!entry || entry.tools.length === 0) {
