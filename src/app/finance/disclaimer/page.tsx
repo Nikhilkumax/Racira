@@ -10,7 +10,6 @@ import {
 export const metadata: Metadata = {
   title: `Disclaimer — ${FINANCE_SITE.copyrightName}`,
   description: `Important disclaimers regarding the educational content published on ${FINANCE_SITE.copyrightName}.`,
-  robots: { index: false, follow: true },
   openGraph: {
     title: `Disclaimer — ${FINANCE_SITE.copyrightName}`,
     description: `Important disclaimers regarding the educational content published on ${FINANCE_SITE.copyrightName}.`,

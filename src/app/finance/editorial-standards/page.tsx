@@ -10,7 +10,6 @@ import {
 export const metadata: Metadata = {
   title: `Editorial Standards — ${FINANCE_SITE.copyrightName}`,
   description: `Our principles, research methodology, corrections policy, and editorial guidelines at ${FINANCE_SITE.copyrightName}.`,
-  robots: { index: false, follow: true },
   openGraph: {
     title: `Editorial Standards — ${FINANCE_SITE.copyrightName}`,
     description: `Our principles, research methodology, corrections policy, and editorial guidelines at ${FINANCE_SITE.copyrightName}.`,

@@ -10,7 +10,6 @@ import {
 export const metadata: Metadata = {
   title: `Privacy Policy — ${FINANCE_SITE.copyrightName}`,
   description: `How ${FINANCE_SITE.copyrightName} collects, uses, and protects your information.`,
-  robots: { index: false, follow: true },
   openGraph: {
     title: `Privacy Policy — ${FINANCE_SITE.copyrightName}`,
     description: `How ${FINANCE_SITE.copyrightName} collects, uses, and protects your information.`,

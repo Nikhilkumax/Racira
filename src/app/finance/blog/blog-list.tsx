@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { PostCard } from "@/domains/finance/blog/post-card";
+import { FinanceContainer } from "@/domains/finance/blog/finance-container";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { Category, PostWithRelations } from "@/types/finance/db";
@@ -42,7 +43,7 @@ export function BlogList({
   return (
     <>
       <section className="border-b border-border/60" style={{ background: "var(--gradient-hero)" }}>
-        <div className="racira-page-container py-14">
+        <FinanceContainer className="py-14">
           <h1 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">Articles</h1>
           <p className="mt-3 max-w-xl text-muted-foreground">{filtered.length} pieces and counting. Search or browse by category.</p>
           <div className="mt-6 flex max-w-xl items-center gap-2 rounded-xl border border-border/60 bg-background px-3 py-1.5 shadow-sm">
@@ -64,39 +65,41 @@ export function BlogList({
               </Link>
             ))}
           </div>
-        </div>
+        </FinanceContainer>
       </section>
 
-      <section className="racira-page-container py-12 sm:px-6 lg:px-8">
-        {slice.length === 0 ? (
-          <p className="text-muted-foreground">No articles match your search.</p>
-        ) : (
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {slice.map((p) => <PostCard key={p.id} post={p} />)}
-          </div>
-        )}
+      <section className="py-12">
+        <FinanceContainer>
+          {slice.length === 0 ? (
+            <p className="text-muted-foreground">No articles match your search.</p>
+          ) : (
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+              {slice.map((p) => <PostCard key={p.id} post={p} />)}
+            </div>
+          )}
 
-        {totalPages > 1 && (
-          <div className="mt-12 flex items-center justify-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={current <= 1}
-              onClick={() => setPage((n) => Math.max(1, n - 1))}
-            >
-              Previous
-            </Button>
-            <span className="px-3 text-sm text-muted-foreground">Page {current} of {totalPages}</span>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={current >= totalPages}
-              onClick={() => setPage((n) => Math.min(totalPages, n + 1))}
-            >
-              Next
-            </Button>
-          </div>
-        )}
+          {totalPages > 1 && (
+            <div className="mt-12 flex items-center justify-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={current <= 1}
+                onClick={() => setPage((n) => Math.max(1, n - 1))}
+              >
+                Previous
+              </Button>
+              <span className="px-3 text-sm text-muted-foreground">Page {current} of {totalPages}</span>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={current >= totalPages}
+                onClick={() => setPage((n) => Math.min(totalPages, n + 1))}
+              >
+                Next
+              </Button>
+            </div>
+          )}
+        </FinanceContainer>
       </section>
     </>
   );

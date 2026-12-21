@@ -14,6 +14,9 @@ export async function GET() {
   <sitemap>
     <loc>${baseUrl}/sitemap-calculator-subcategories.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>${baseUrl}/sitemap-finance.xml</loc>
+  </sitemap>
 `;
 
   // Add individual category files dynamically

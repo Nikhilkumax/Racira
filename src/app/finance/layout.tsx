@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: FINANCE_SITE.title,
   description: FINANCE_SITE.description,
   authors: [{ name: FINANCE_SITE.copyrightName }],
-  robots: { index: false, follow: true },
   openGraph: {
     siteName: FINANCE_SITE.copyrightName,
     title: FINANCE_SITE.title,
