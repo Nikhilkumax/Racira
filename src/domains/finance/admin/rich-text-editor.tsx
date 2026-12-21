@@ -1,7 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Bold, Italic, Code, Heading2, List, Quote, Link as LinkIcon, Image as ImageIcon } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import {
+  Bold,
+  Italic,
+  Code,
+  Heading2,
+  List,
+  Quote,
+  Link as LinkIcon,
+  Image as ImageIcon,
+  Sparkles,
+  Check,
+  RotateCcw,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,15 +24,41 @@ import {
 } from "@/components/ui/dialog";
 import { uploadFinanceImage } from "@/domains/finance/admin/image-upload";
 import { listMedia } from "@/domains/finance/data/media";
+import { htmlToMarkdown } from "@/domains/finance/content/html-to-markdown";
+import { normalizeArticleMarkdown } from "@/domains/finance/content/normalize";
+import { renderMarkdown } from "@/domains/finance/lib/markdown";
 import type { MediaItem } from "@/types/finance/db";
 
 /**
- * Lightweight markdown editor with a formatting toolbar.
+ * Lightweight markdown editor with a formatting toolbar, paste conversion,
+ * clean-up tool, and live Preview tab using the public article renderer.
  * Renders to a textarea — content is stored as markdown.
- * The "Insert image" button opens a dialog with Library + Upload options.
  */
-export function RichTextEditor({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export function RichTextEditor({
+  value,
+  onChange,
+  title,
+  excerpt,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  title?: string;
+  excerpt?: string;
+}) {
   const ref = useRef<HTMLTextAreaElement>(null);
+
+  const [tab, setTab] = useState<"write" | "preview">("write");
+  const [pasteNotice, setPasteNotice] = useState<string | null>(null);
+  const [cleanupState, setCleanupState] = useState<{
+    previousValue: string;
+    changes: string[];
+  } | null>(null);
+  const [nothingToFix, setNothingToFix] = useState(false);
+
+  const previewHtml = useMemo(() => {
+    if (tab !== "preview") return "";
+    return renderMarkdown(value);
+  }, [tab, value]);
 
   // Image dialog state
   const [imgDialogOpen, setImgDialogOpen] = useState(false);
@@ -113,26 +151,130 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
     }
   }
 
+  function insertTextPreservingUndo(text: string) {
+    const el = ref.current;
+    if (!el) {
+      onChange(text);
+      return;
+    }
+    el.focus();
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+
+    let insertedViaExec = false;
+    try {
+      if (typeof document.execCommand === "function") {
+        insertedViaExec = document.execCommand("insertText", false, text);
+      }
+    } catch {
+      insertedViaExec = false;
+    }
+
+    if (!insertedViaExec) {
+      el.setRangeText(text, start, end, "end");
+      onChange(el.value);
+    }
+  }
+
+  function handlePaste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
+    try {
+      const html = e.clipboardData.getData("text/html");
+      const plain = e.clipboardData.getData("text/plain");
+
+      let converted: string | null = null;
+      if (html && html.trim()) {
+        const md = htmlToMarkdown(html);
+        const norm = normalizeArticleMarkdown(md, { title, excerpt });
+        converted = norm.text.trimEnd();
+      } else if (plain && plain.length > 300 && !/\n\s*\n/.test(plain)) {
+        const norm = normalizeArticleMarkdown(plain, { title, excerpt });
+        converted = norm.text.trimEnd();
+      }
+
+      if (converted !== null) {
+        e.preventDefault();
+        insertTextPreservingUndo(converted);
+        setPasteNotice("Formatting converted. Ctrl+Z to undo");
+      }
+    } catch {
+      // Fall back to default browser paste if conversion fails
+    }
+  }
+
+  function handleCleanUp() {
+    setNothingToFix(false);
+    setPasteNotice(null);
+    const result = normalizeArticleMarkdown(value, { title, excerpt });
+    if (result.changes.length === 0) {
+      setCleanupState(null);
+      setNothingToFix(true);
+      return;
+    }
+    setCleanupState({ previousValue: value, changes: result.changes });
+    onChange(result.text);
+  }
+
+  function handleKeepCleanup() {
+    setCleanupState(null);
+  }
+
+  function handleUndoCleanup() {
+    if (!cleanupState) return;
+    onChange(cleanupState.previousValue);
+    setCleanupState(null);
+  }
+
   return (
     <div className="rounded-lg border border-border/60 bg-background">
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-1 border-b border-border/60 p-2">
-        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("## ")}>
+      <div className="flex flex-wrap items-center gap-1 border-b border-border/60 p-2">
+        <div role="tablist" aria-label="Editor view" className="mr-2 flex items-center rounded-md border border-border/60 bg-muted/40 p-0.5">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "write"}
+            onClick={() => setTab("write")}
+            className={
+              "rounded px-2.5 py-1 text-xs font-medium transition-colors " +
+              (tab === "write"
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground")
+            }
+          >
+            Write
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === "preview"}
+            onClick={() => setTab("preview")}
+            className={
+              "rounded px-2.5 py-1 text-xs font-medium transition-colors " +
+              (tab === "preview"
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground")
+            }
+          >
+            Preview
+          </button>
+        </div>
+
+        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("## ")} disabled={tab !== "write"} aria-label="Heading 2" title="Heading 2">
           <Heading2 className="h-4 w-4" />
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("**")}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("**")} disabled={tab !== "write"} aria-label="Bold" title="Bold">
           <Bold className="h-4 w-4" />
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("*")}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("*")} disabled={tab !== "write"} aria-label="Italic" title="Italic">
           <Italic className="h-4 w-4" />
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("`")}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => wrap("`")} disabled={tab !== "write"} aria-label="Inline code" title="Inline code">
           <Code className="h-4 w-4" />
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("- ")}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("- ")} disabled={tab !== "write"} aria-label="Bullet list" title="Bullet list">
           <List className="h-4 w-4" />
         </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("> ")}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => prefix("> ")} disabled={tab !== "write"} aria-label="Blockquote" title="Blockquote">
           <Quote className="h-4 w-4" />
         </Button>
         <Button
@@ -140,6 +282,9 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
           size="sm"
           variant="ghost"
           onClick={() => wrap("[", "](https://)") }
+          disabled={tab !== "write"}
+          aria-label="Insert link"
+          title="Insert link"
         >
           <LinkIcon className="h-4 w-4" />
         </Button>
@@ -149,25 +294,101 @@ export function RichTextEditor({ value, onChange }: { value: string; onChange: (
           size="sm"
           variant="ghost"
           onClick={openImageDialog}
+          disabled={tab !== "write"}
           aria-label="Insert image"
           title="Insert image"
         >
           <ImageIcon className="h-4 w-4" />
         </Button>
+
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={handleCleanUp}
+          className="ml-1 gap-1.5 text-xs"
+          title="Clean up formatting"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          Clean up
+        </Button>
+
         <span className="ml-auto self-center px-2 text-xs text-muted-foreground">
           Markdown
         </span>
       </div>
 
-      {/* Editor */}
-      <textarea
-        ref={ref}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        rows={18}
-        className="w-full resize-y rounded-b-lg bg-transparent p-4 font-mono text-sm leading-relaxed outline-none"
-        placeholder="Write your post in markdown…"
-      />
+      {/* Paste conversion or Clean up feedback */}
+      {pasteNotice && (
+        <div className="flex items-center justify-between border-b border-border/60 bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
+          <span>{pasteNotice}</span>
+          <button
+            type="button"
+            onClick={() => setPasteNotice(null)}
+            className="text-foreground underline hover:no-underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {nothingToFix && (
+        <div className="flex items-center justify-between border-b border-border/60 bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
+          <span>Nothing to fix — formatting already looks clean.</span>
+          <button
+            type="button"
+            onClick={() => setNothingToFix(false)}
+            className="text-foreground underline hover:no-underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {cleanupState && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-emerald-500/10 px-3 py-2 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-foreground">
+            <span className="font-semibold">Cleaned up:</span>
+            <span>{cleanupState.changes.join(" · ")}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button type="button" size="sm" variant="outline" className="h-7 gap-1 px-2 text-xs" onClick={handleUndoCleanup}>
+              <RotateCcw className="h-3 w-3" /> Undo
+            </Button>
+            <Button type="button" size="sm" className="h-7 gap-1 px-2 text-xs" onClick={handleKeepCleanup}>
+              <Check className="h-3 w-3" /> Keep
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Editor / Preview */}
+      {tab === "write" ? (
+        <textarea
+          ref={ref}
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            if (pasteNotice) setPasteNotice(null);
+            if (nothingToFix) setNothingToFix(false);
+          }}
+          onPaste={handlePaste}
+          rows={18}
+          className="w-full resize-y rounded-b-lg bg-transparent p-4 font-mono text-sm leading-relaxed outline-none"
+          placeholder="Write your post in markdown…"
+        />
+      ) : (
+        <div className="min-h-[420px] p-4 sm:p-6">
+          {value.trim() ? (
+            <div
+              className="article-prose"
+              dangerouslySetInnerHTML={{ __html: previewHtml }}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">Nothing to preview yet.</p>
+          )}
+        </div>
+      )}
 
       {/* Insert image dialog */}
       <Dialog open={imgDialogOpen} onOpenChange={setImgDialogOpen}>

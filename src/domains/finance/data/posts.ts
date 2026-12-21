@@ -19,6 +19,7 @@
  * Public read paths enforce the same condition in the query (belt) and RLS
  * (braces) — see supabase/schema.sql.
  */
+import { revalidatePath } from "next/cache";
 import {
   // Read client for ISR-cached public pages (no cookies() access — that
   // would force dynamic rendering and disable the revalidate windows).
@@ -27,6 +28,7 @@ import {
   createClient,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
+import { lintArticleBody } from "@/domains/finance/content/lint";
 import { requireAdmin } from "./auth";
 import {
   postSchema,
@@ -34,6 +36,11 @@ import {
   formatZodError,
   handleDatabaseError,
 } from "./validation";
+import { POST_EXTRAS } from "./post-extras";
+import {
+  parseAndSanitizeArticle,
+  resolveExplicitDescription,
+} from "@/domains/finance/lib/content-sanitizer";
 import type { Author, Category, Post, PostStatus, PostWithRelations, Tag } from "@/types/finance/db";
 
 type DbPost = Omit<Post, "tag_ids">;
@@ -51,7 +58,29 @@ const NOW_ISO = () => new Date().toISOString();
 
 function hydrate(row: PostRow): PostWithRelations {
   const tags = (row.tags ?? []).map((t) => t.tags);
-  return { ...row, tags, tag_ids: tags.map((t) => t.id) };
+  const { body, frontmatter } = parseAndSanitizeArticle(row.content, {
+    title: row.title,
+    excerpt: row.excerpt,
+  });
+  const extras = POST_EXTRAS[row.slug];
+
+  return {
+    ...row,
+    content: body,
+    meta_description: resolveExplicitDescription(
+      row.meta_description || frontmatter.description,
+      row.excerpt,
+    ),
+    hero_alt: row.hero_alt ?? extras?.hero_alt ?? frontmatter.heroAlt ?? row.cover_image_alt ?? null,
+    hero_caption: row.hero_caption ?? extras?.hero_caption ?? frontmatter.heroCaption ?? null,
+    hero_credit: row.hero_credit ?? extras?.hero_credit ?? frontmatter.heroCredit ?? null,
+    key_points: row.key_points ?? extras?.key_points ?? frontmatter.keyPoints ?? null,
+    related_tools: row.related_tools ?? extras?.related_tools ?? frontmatter.relatedTools ?? null,
+    sources: row.sources ?? extras?.sources ?? frontmatter.sources ?? null,
+    updated_at: frontmatter.updatedAt ?? row.updated_at,
+    tags,
+    tag_ids: tags.map((t) => t.id),
+  };
 }
 
 /**
@@ -205,6 +234,30 @@ function readingTimeOf(content: string) {
   return Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 220));
 }
 
+function revalidateFinancePostPaths(
+  post: { slug: string; category?: { slug: string } | null; author?: { slug: string } | null; tags?: { slug: string }[] },
+  previous?: { slug?: string; categorySlug?: string },
+) {
+  try {
+    revalidatePath("/finance");
+    revalidatePath("/finance/blog");
+    if (post.slug) revalidatePath(`/finance/blog/${post.slug}`);
+    if (post.category?.slug) revalidatePath(`/finance/category/${post.category.slug}`);
+    if (post.author?.slug) revalidatePath(`/finance/authors/${post.author.slug}`);
+    for (const t of post.tags ?? []) {
+      if (t.slug) revalidatePath(`/finance/tag/${t.slug}`);
+    }
+    if (previous?.slug && previous.slug !== post.slug) {
+      revalidatePath(`/finance/blog/${previous.slug}`);
+    }
+    if (previous?.categorySlug && previous.categorySlug !== post.category?.slug) {
+      revalidatePath(`/finance/category/${previous.categorySlug}`);
+    }
+  } catch {
+    // No-op outside Next.js request/server-action context
+  }
+}
+
 export async function createPost(input: Partial<Post> & { title: string }): Promise<PostWithRelations> {
   await requireAdmin();
   const db = createClient();
@@ -230,6 +283,16 @@ export async function createPost(input: Partial<Post> & { title: string }): Prom
   }
 
   const validated = parseResult.data;
+
+  if (validated.status === "published") {
+    const lintErrors = lintArticleBody(validated.content, {
+      title: validated.title,
+      excerpt: validated.excerpt,
+    }).filter((i) => i.level === "error");
+    if (lintErrors.length > 0) {
+      throw new Error(`Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`);
+    }
+  }
 
   const { data: inserted, error } = await db
     .from("posts")
@@ -268,6 +331,7 @@ export async function createPost(input: Partial<Post> & { title: string }): Prom
 
   const post = await getPostById(inserted.id);
   if (!post) throw new Error("Post created but could not be retrieved.");
+  revalidateFinancePostPaths(post);
   return post;
 }
 
@@ -281,6 +345,21 @@ export async function updatePost(id: string, patch: Partial<Post>): Promise<Post
   }
 
   const validated = parseResult.data;
+  const previousPost = await getPostById(id);
+  const effectiveStatus = validated.status ?? previousPost?.status;
+
+  if (effectiveStatus === "published") {
+    const effectiveContent = validated.content ?? previousPost?.content ?? "";
+    const effectiveTitle = validated.title ?? previousPost?.title ?? "";
+    const effectiveExcerpt = validated.excerpt ?? previousPost?.excerpt ?? "";
+    const lintErrors = lintArticleBody(effectiveContent, {
+      title: effectiveTitle,
+      excerpt: effectiveExcerpt,
+    }).filter((i) => i.level === "error");
+    if (lintErrors.length > 0) {
+      throw new Error(`Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`);
+    }
+  }
   const update: Record<string, unknown> = {};
 
   if (validated.slug !== undefined) update.slug = validated.slug;
@@ -332,11 +411,19 @@ export async function updatePost(id: string, patch: Partial<Post>): Promise<Post
     }
   }
 
-  return getPostById(id);
+  const updatedPost = await getPostById(id);
+  if (updatedPost) {
+    revalidateFinancePostPaths(updatedPost, {
+      slug: previousPost?.slug,
+      categorySlug: previousPost?.category?.slug,
+    });
+  }
+  return updatedPost;
 }
 
 export async function deletePost(id: string): Promise<boolean> {
   await requireAdmin();
+  const previousPost = await getPostById(id);
   const { data, error } = await createClient()
     .from("posts")
     .delete()
@@ -346,7 +433,11 @@ export async function deletePost(id: string): Promise<boolean> {
   if (error) {
     handleDatabaseError(error, "Failed to delete post.");
   }
-  return (data?.length ?? 0) > 0;
+  const deleted = (data?.length ?? 0) > 0;
+  if (deleted && previousPost) {
+    revalidateFinancePostPaths(previousPost);
+  }
+  return deleted;
 }
 
 /* ── local slug→id lookups used by the filters above ──────────────────────

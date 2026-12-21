@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageShell } from "./page-shell";
+import { FinanceContainer } from "./finance-container";
 import { FINANCE_CONTACT_EMAIL } from "@/domains/finance/site-config";
 
 export type Block = string | { list: string[] };
@@ -111,7 +112,7 @@ export function LegalPage({
         className="border-b border-border/60"
         style={{ background: "var(--gradient-hero)" }}
       >
-        <div className="racira-page-container py-16 lg:py-20">
+        <FinanceContainer className="py-16 lg:py-20">
           <div className="text-xs font-semibold uppercase tracking-wider text-primary">
             Legal
           </div>
@@ -136,11 +137,11 @@ export function LegalPage({
               </p>
             </div>
           )}
-        </div>
+        </FinanceContainer>
       </section>
 
       {/* Two-column layout */}
-      <div className="racira-page-container py-12 lg:py-16">
+      <FinanceContainer className="py-12 lg:py-16">
         <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-16 xl:gap-20">
           {/* Sticky Table of Contents (hidden on mobile, hidden on print) */}
           <aside className="hidden lg:block print:hidden">
@@ -231,7 +232,7 @@ export function LegalPage({
             )}
           </div>
         </div>
-      </div>
+      </FinanceContainer>
     </PageShell>
   );
 }

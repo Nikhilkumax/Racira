@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AlertCircle, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,6 +15,7 @@ import { RichTextEditor } from "./rich-text-editor";
 import { ImageField } from "./image-field";
 import { listAuthors, listCategories, listTags } from "@/domains/finance/data/taxonomy";
 import { createPost, updatePost, deletePost } from "@/domains/finance/data/posts";
+import { lintArticleBody, type LintIssue } from "@/domains/finance/content/lint";
 import type { Author, Category, Post, PostStatus, PostWithRelations, Tag } from "@/types/finance/db";
 
 function slugify(s: string) {
@@ -53,6 +55,21 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
   const [metaTitle, setMetaTitle] = useState(initial?.meta_title ?? "");
   const [metaDescription, setMetaDescription] = useState(initial?.meta_description ?? "");
   const [saving, setSaving] = useState(false);
+  const [lintIssues, setLintIssues] = useState<LintIssue[]>(() =>
+    lintArticleBody(initial?.content ?? "", {
+      title: initial?.title ?? "",
+      excerpt: initial?.excerpt ?? "",
+    }),
+  );
+  const [confirmWarnings, setConfirmWarnings] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLintIssues(lintArticleBody(content, { title, excerpt }));
+      setConfirmWarnings(false);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [content, title, excerpt]);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,7 +103,7 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
     setSlugManual(true); // user took manual control
   }
 
-  async function save(nextStatus?: PostStatus) {
+  async function save(nextStatus?: PostStatus, bypassWarnings = false) {
     const resolvedStatus = nextStatus ?? status;
 
     if (!title.trim()) {
@@ -97,6 +114,22 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
       toast.error("Author and category are required.");
       return;
     }
+
+    if (resolvedStatus === "published") {
+      const currentIssues = lintArticleBody(content, { title, excerpt });
+      setLintIssues(currentIssues);
+      const errors = currentIssues.filter((i) => i.level === "error");
+      if (errors.length > 0) {
+        toast.error(errors[0].message);
+        return;
+      }
+      const warnings = currentIssues.filter((i) => i.level === "warn");
+      if (warnings.length > 0 && !bypassWarnings) {
+        setConfirmWarnings(true);
+        return;
+      }
+    }
+    setConfirmWarnings(false);
 
     // Slug resolution — never a single char
     let finalSlug = slug.trim();
@@ -205,7 +238,12 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
             Content
           </Label>
           <div className="mt-1.5">
-            <RichTextEditor value={content} onChange={setContent} />
+            <RichTextEditor
+              value={content}
+              onChange={setContent}
+              title={title}
+              excerpt={excerpt}
+            />
           </div>
         </div>
       </div>
@@ -237,6 +275,34 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
               <Switch checked={featured} onCheckedChange={setFeatured} />
             </div>
             <div className="flex flex-col gap-2 pt-2">
+              {confirmWarnings && (
+                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+                  <p className="font-medium text-foreground">
+                    There {lintIssues.filter((i) => i.level === "warn").length === 1 ? "is 1 warning" : `are ${lintIssues.filter((i) => i.level === "warn").length} warnings`} in Content checks.
+                  </p>
+                  <div className="mt-2 flex gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      className="h-7 flex-1 text-xs"
+                      onClick={() => save(undefined, true)}
+                      disabled={saving}
+                    >
+                      Publish anyway
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="h-7 text-xs"
+                      onClick={() => setConfirmWarnings(false)}
+                      disabled={saving}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
               <Button onClick={() => save()} disabled={saving}>
                 {saving ? "Saving…" : saveLabel}
               </Button>
@@ -267,6 +333,43 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Content checks card */}
+        <div className="rounded-xl border border-border/60 bg-card p-5">
+          <h3 className="mb-3 text-sm font-semibold">Content checks</h3>
+          {lintIssues.length === 0 ? (
+            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>No issues</span>
+            </div>
+          ) : (
+            <ul className="space-y-2.5 text-xs">
+              {lintIssues.map((issue, idx) => (
+                <li
+                  key={`${issue.code}-${issue.line ?? idx}`}
+                  className={
+                    "flex items-start gap-2 rounded-lg border p-2.5 " +
+                    (issue.level === "error"
+                      ? "border-destructive/40 bg-destructive/10 text-destructive"
+                      : "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300")
+                  }
+                >
+                  {issue.level === "error" ? (
+                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  ) : (
+                    <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="leading-snug">{issue.message}</p>
+                    {issue.line !== undefined && (
+                      <p className="mt-0.5 text-[11px] opacity-80">Line {issue.line}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Taxonomy card */}

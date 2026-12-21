@@ -27,7 +27,7 @@ export function AuthorAvatar({
         alt={name}
         width={size}
         height={size}
-        className="rounded-full object-cover"
+        className="shrink-0 rounded-full object-cover"
         style={{ width: size, height: size }}
       />
     );
@@ -35,7 +35,7 @@ export function AuthorAvatar({
 
   return (
     <div
-      className="grid place-items-center rounded-full bg-primary/10 font-semibold text-primary"
+      className="grid shrink-0 place-items-center rounded-full bg-primary/10 font-semibold text-primary"
       style={{ width: size, height: size, fontSize: size * 0.4 }}
       aria-label={name}
     >

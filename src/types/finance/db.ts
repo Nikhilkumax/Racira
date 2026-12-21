@@ -30,6 +30,17 @@ export interface Tag {
   name: string;
 }
 
+export interface RelatedToolLink {
+  title: string;
+  href: string;
+  description: string;
+}
+
+export interface ArticleSourceLink {
+  label: string;
+  url: string;
+}
+
 export interface Post {
   id: string;
   slug: string;
@@ -39,6 +50,13 @@ export interface Post {
   cover_url: string;
   /** Nullable — existing rows and mock data may omit this column. */
   cover_image_alt?: string | null;
+  /** Optional editorial fields (from frontmatter, DB, or post-extras). */
+  hero_alt?: string | null;
+  hero_caption?: string | null;
+  hero_credit?: string | null;
+  key_points?: string[] | null;
+  related_tools?: RelatedToolLink[] | null;
+  sources?: ArticleSourceLink[] | null;
   author_id: string;
   category_id: string;
   tag_ids: string[];
