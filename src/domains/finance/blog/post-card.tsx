@@ -23,13 +23,17 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
         </Link>
       )}
       <div className="mt-4 flex items-center gap-2 text-xs">
-        <Link
-          href={`/finance/category/${post.category.slug}`}
-          className="font-semibold uppercase tracking-wider text-primary"
-        >
-          {post.category.name}
-        </Link>
-        <span className="text-muted-foreground">·</span>
+        {post.category && (
+          <>
+            <Link
+              href={`/finance/category/${post.category.slug}`}
+              className="font-semibold uppercase tracking-wider text-primary"
+            >
+              {post.category.name}
+            </Link>
+            <span className="text-muted-foreground">·</span>
+          </>
+        )}
         <span className="text-muted-foreground">{fmt(post.published_at)}</span>
       </div>
       <Link href={`/finance/blog/${post.slug}`}>
@@ -46,10 +50,14 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>
       )}
       <div className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <AuthorAvatar name={post.author.name} src={post.author.avatar_url} size={24} />
-        <Link href={`/finance/authors/${post.author.slug}`} className="font-medium text-foreground hover:text-primary">
-          {post.author.name}
-        </Link>
+        {post.author && (
+          <>
+            <AuthorAvatar name={post.author.name} src={post.author.avatar_url} size={24} />
+            <Link href={`/finance/authors/${post.author.slug}`} className="font-medium text-foreground hover:text-primary">
+              {post.author.name}
+            </Link>
+          </>
+        )}
         <span className="inline-flex items-center gap-1">
           <Clock className="h-3 w-3" /> {post.reading_time} min read
         </span>

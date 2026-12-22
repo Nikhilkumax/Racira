@@ -73,7 +73,7 @@ export function PostsTable({ initialPosts }: { initialPosts: PostWithRelations[]
                   <Link href={`/finance/admin/posts/${p.id}/edit`} className="font-medium hover:text-primary">{p.title}</Link>
                   <div className="text-xs text-muted-foreground">/{p.slug}</div>
                 </td>
-                <td className="px-4 py-3 text-muted-foreground">{p.category.name}</td>
+                <td className="px-4 py-3 text-muted-foreground">{p.category?.name ?? "—"}</td>
                 <td className="px-4 py-3"><span className={"rounded-full px-2 py-0.5 text-xs " + (p.status === "published" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}>{p.status}</span></td>
                 <td className="px-4 py-3 text-muted-foreground">{new Date(p.updated_at).toLocaleDateString()}</td>
                 <td className="px-4 py-3 text-right">

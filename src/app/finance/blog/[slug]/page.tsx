@@ -63,10 +63,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...(post.cover_url ? { images: [post.cover_url] } : {}),
       url: canonicalPath,
       type: "article",
-      authors: [post.author.name],
+      ...(post.author ? { authors: [post.author.name] } : {}),
       publishedTime: post.published_at,
       modifiedTime: post.updated_at || post.published_at,
-      section: post.category.name,
+      ...(post.category ? { section: post.category.name } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -99,8 +99,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const heroAlt = post.hero_alt || post.cover_image_alt || post.title;
   const hasCaption = Boolean(post.hero_caption || post.hero_credit);
 
-  const authorCardBio =
-    post.author.slug === "nikhil-kumar" ? NIKHIL_AUTHOR_CARD_BIO : post.author.bio;
+  const authorCardBio = post.author
+    ? post.author.slug === "nikhil-kumar"
+      ? NIKHIL_AUTHOR_CARD_BIO
+      : post.author.bio
+    : "";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -110,11 +113,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     ...(post.cover_url ? { image: [post.cover_url] } : {}),
     datePublished: post.published_at,
     dateModified: post.updated_at || post.published_at,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      url: `${SITE_ORIGIN}${financeHref(`/authors/${post.author.slug}`)}`,
-    },
+    ...(post.author
+      ? {
+          author: {
+            "@type": "Person",
+            name: post.author.name,
+            url: `${SITE_ORIGIN}${financeHref(`/authors/${post.author.slug}`)}`,
+          },
+        }
+      : {}),
     publisher: {
       "@type": "Organization",
       name: "Racira Finance",
@@ -128,7 +135,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       "@type": "WebPage",
       "@id": canonicalUrl,
     },
-    articleSection: post.category.name,
+    ...(post.category ? { articleSection: post.category.name } : {}),
     ...(post.tags.length > 0
       ? { keywords: post.tags.map((t: Tag) => t.name).join(", ") }
       : {}),
@@ -144,12 +151,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         name: "Blog",
         item: `${SITE_ORIGIN}${financeHref("/blog")}`,
       },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: post.category.name,
-        item: `${SITE_ORIGIN}${financeHref(`/category/${post.category.slug}`)}`,
-      },
+      ...(post.category
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: post.category.name,
+              item: `${SITE_ORIGIN}${financeHref(`/category/${post.category.slug}`)}`,
+            },
+          ]
+        : []),
     ],
   };
 
@@ -181,15 +192,19 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               >
                 Blog
               </Link>
-              <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">
-                /
-              </span>
-              <Link
-                href={financeHref(`/category/${post.category.slug}`)}
-                className="rounded-sm text-emerald-700 transition-colors hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:text-emerald-300"
-              >
-                {post.category.name}
-              </Link>
+              {post.category && (
+                <>
+                  <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">
+                    /
+                  </span>
+                  <Link
+                    href={financeHref(`/category/${post.category.slug}`)}
+                    className="rounded-sm text-emerald-700 transition-colors hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:text-emerald-300"
+                  >
+                    {post.category.name}
+                  </Link>
+                </>
+              )}
             </nav>
 
             {/* Single page H1 */}
@@ -210,15 +225,19 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             {/* Byline + share row */}
             <div className="mt-5 flex max-w-[960px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-7">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-600 dark:text-slate-400">
-                <Link
-                  href={financeHref(`/authors/${post.author.slug}`)}
-                  className="rounded-sm font-medium text-foreground underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:hover:text-emerald-400"
-                >
-                  {post.author.name}
-                </Link>
-                <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">
-                  ·
-                </span>
+                {post.author && (
+                  <>
+                    <Link
+                      href={financeHref(`/authors/${post.author.slug}`)}
+                      className="rounded-sm font-medium text-foreground underline-offset-4 hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:hover:text-emerald-400"
+                    >
+                      {post.author.name}
+                    </Link>
+                    <span aria-hidden="true" className="text-slate-400 dark:text-slate-600">
+                      ·
+                    </span>
+                  </>
+                )}
                 <time dateTime={post.published_at}>{publishedDateLabel}</time>
                 {showUpdated && (
                   <>
@@ -336,14 +355,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                           {t.name}
                         </Link>
                       ))
-                    ) : (
+                    ) : post.category ? (
                       <Link
                         href={financeHref(`/category/${post.category.slug}`)}
                         className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-700/50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
                       >
                         {post.category.name}
                       </Link>
-                    )}
+                    ) : null}
                   </div>
                   <ShareCluster url={canonicalUrl} title={post.title} />
                 </div>
@@ -368,32 +387,34 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 </p>
 
                 {/* 4. Author block (compact, 720px column width) */}
-                <section
-                  aria-label="About the author"
-                  className="mt-6 max-w-[720px] border-t border-slate-200 pt-6 dark:border-slate-800 md:mt-8"
-                >
-                  <div className="flex items-start gap-4">
-                    <AuthorAvatar
-                      name={post.author.name}
-                      src={post.author.avatar_url}
-                      size={48}
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
-                        Written and edited by
-                      </p>
-                      <Link
-                        href={financeHref("/about")}
-                        className="mt-0.5 inline-block rounded-sm font-display text-base font-semibold text-foreground hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:hover:text-emerald-400"
-                      >
-                        {post.author.name}
-                      </Link>
-                      <p className="mt-1 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-                        {authorCardBio}
-                      </p>
+                {post.author && (
+                  <section
+                    aria-label="About the author"
+                    className="mt-6 max-w-[720px] border-t border-slate-200 pt-6 dark:border-slate-800 md:mt-8"
+                  >
+                    <div className="flex items-start gap-4">
+                      <AuthorAvatar
+                        name={post.author.name}
+                        src={post.author.avatar_url}
+                        size={48}
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                          Written and edited by
+                        </p>
+                        <Link
+                          href={financeHref("/about")}
+                          className="mt-0.5 inline-block rounded-sm font-display text-base font-semibold text-foreground hover:text-emerald-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:hover:text-emerald-400"
+                        >
+                          {post.author.name}
+                        </Link>
+                        <p className="mt-1 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                          {authorCardBio}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </section>
+                  </section>
+                )}
               </div>
             </div>
 

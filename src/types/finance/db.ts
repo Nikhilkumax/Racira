@@ -89,7 +89,7 @@ export interface ContactMessage {
 }
 
 export interface PostWithRelations extends Post {
-  author: Author;
-  category: Category;
+  author: Author | null;
+  category: Category | null;
   tags: Tag[];
 }

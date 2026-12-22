@@ -79,17 +79,23 @@ export default async function Index() {
                 </div>
               )}
               <div className="flex flex-col justify-center p-6 md:p-10">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                  {featured.category.name}
-                </div>
+                {featured.category && (
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                    {featured.category.name}
+                  </div>
+                )}
                 <h3 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
                   {featured.title}
                 </h3>
                 <p className="mt-4 text-muted-foreground">{featured.excerpt}</p>
                 <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
-                  <AuthorAvatar name={featured.author.name} src={featured.author.avatar_url} size={32} />
-                  <span className="font-medium text-foreground">{featured.author.name}</span>
-                  <span>·</span>
+                  {featured.author && (
+                    <>
+                      <AuthorAvatar name={featured.author.name} src={featured.author.avatar_url} size={32} />
+                      <span className="font-medium text-foreground">{featured.author.name}</span>
+                      <span>·</span>
+                    </>
+                  )}
                   <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {featured.reading_time} min</span>
                 </div>
               </div>

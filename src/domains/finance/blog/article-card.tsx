@@ -45,9 +45,11 @@ export function ArticleCard({
       <article className={className}>
         <Link href={href} className={cn("group block rounded-xl py-2", FOCUS_RING)}>
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-              {post.category.name}
-            </span>
+            {post.category && (
+              <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                {post.category.name}
+              </span>
+            )}
             <time dateTime={post.published_at} className="text-slate-600 dark:text-slate-400">
               {dateLabel}
             </time>
@@ -84,9 +86,11 @@ export function ArticleCard({
           )}
           <div className="flex flex-col justify-center p-6 md:p-8">
             <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                {post.category.name}
-              </span>
+              {post.category && (
+                <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  {post.category.name}
+                </span>
+              )}
               <time dateTime={post.published_at} className="text-slate-600 dark:text-slate-400">
                 {dateLabel}
               </time>
@@ -122,9 +126,11 @@ export function ArticleCard({
           </div>
         )}
         <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-          <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            {post.category.name}
-          </span>
+          {post.category && (
+            <span className="font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              {post.category.name}
+            </span>
+          )}
           <time dateTime={post.published_at} className="text-slate-600 dark:text-slate-400">
             {dateLabel}
           </time>
