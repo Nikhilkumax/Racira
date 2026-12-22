@@ -10,7 +10,13 @@ import { Button } from "@/components/ui/button";
 import { deletePost } from "@/domains/finance/data/posts";
 import type { PostStatus, PostWithRelations } from "@/types/finance/db";
 
-export function PostsTable({ initialPosts }: { initialPosts: PostWithRelations[] }) {
+export function PostsTable({
+  initialPosts,
+  loadError,
+}: {
+  initialPosts: PostWithRelations[];
+  loadError?: string | null;
+}) {
   const router = useRouter();
   const [filter, setFilter] = useState<PostStatus | "all">("all");
   const [pending, startTransition] = useTransition();
@@ -44,6 +50,14 @@ export function PostsTable({ initialPosts }: { initialPosts: PostWithRelations[]
           <Button><Plus className="mr-2 h-4 w-4" /> New post</Button>
         </Link>
       </div>
+      {loadError && (
+        <div
+          role="alert"
+          className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
+          Failed to load posts: {loadError}
+        </div>
+      )}
       <div className="mb-4 flex gap-2">
         {(["all", "published", "scheduled", "draft"] as const).map((f) => (
           <button
@@ -82,8 +96,11 @@ export function PostsTable({ initialPosts }: { initialPosts: PostWithRelations[]
                 </td>
               </tr>
             ))}
-            {posts.length === 0 && (
+            {!loadError && posts.length === 0 && (
               <tr><td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">No posts in this view yet.</td></tr>
+            )}
+            {loadError && posts.length === 0 && (
+              <tr><td colSpan={5} className="px-4 py-8 text-center text-destructive">Unable to load posts.</td></tr>
             )}
           </tbody>
         </table>

@@ -13,7 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { RichTextEditor } from "./rich-text-editor";
 import { ImageField } from "./image-field";
-import { listAuthors, listCategories, listTags } from "@/domains/finance/data/taxonomy";
+import { listAuthorsAdmin, listCategoriesAdmin, listTagsAdmin } from "@/domains/finance/data/taxonomy";
 import { createPost, updatePost, deletePost } from "@/domains/finance/data/posts";
 import { lintArticleBody, type LintIssue } from "@/domains/finance/content/lint";
 import type { Author, Category, Post, PostStatus, PostWithRelations, Tag } from "@/types/finance/db";
@@ -38,6 +38,7 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
   const [authors, setAuthors] = useState<Author[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [tags, setTags] = useState<Tag[]>([]);
+  const [taxonomyError, setTaxonomyError] = useState<string | null>(null);
 
   // Core fields
   const [title, setTitle] = useState(initial?.title ?? "");
@@ -73,17 +74,33 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([listAuthors(), listCategories(), listTags()])
-      .then(([a, c, t]) => {
+    Promise.all([listAuthorsAdmin(), listCategoriesAdmin(), listTagsAdmin()])
+      .then(([aRes, cRes, tRes]) => {
         if (cancelled) return;
-        setAuthors(a);
-        setCategories(c);
-        setTags(t);
-        setAuthorId((cur) => cur || a[0]?.id || "");
-        setCategoryId((cur) => cur || c[0]?.id || "");
+        const errors = [
+          aRes.error && `Authors: ${aRes.error}`,
+          cRes.error && `Categories: ${cRes.error}`,
+          tRes.error && `Tags: ${tRes.error}`,
+        ].filter(Boolean) as string[];
+        if (errors.length > 0) {
+          const msg = errors.join(" · ");
+          console.error("Failed to load taxonomy:", msg);
+          setTaxonomyError(msg);
+          toast.error("Could not load authors/categories/tags.");
+        } else {
+          setTaxonomyError(null);
+        }
+        setAuthors(aRes.data);
+        setCategories(cRes.data);
+        setTags(tRes.data);
+        setAuthorId((cur) => cur || aRes.data[0]?.id || "");
+        setCategoryId((cur) => cur || cRes.data[0]?.id || "");
       })
       .catch((err) => {
+        if (cancelled) return;
         console.error("Failed to load taxonomy", err);
+        const msg = err instanceof Error ? err.message : "Could not load authors/categories/tags.";
+        setTaxonomyError(msg);
         toast.error("Could not load authors/categories/tags.");
       });
     return () => { cancelled = true; };
@@ -210,6 +227,14 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       {/* Main column */}
       <div className="space-y-6">
+        {taxonomyError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+          >
+            Failed to load post editor options: {taxonomyError}
+          </div>
+        )}
         <div>
           <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Title

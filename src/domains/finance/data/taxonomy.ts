@@ -65,6 +65,17 @@ function revalidateCategoryPaths(slug?: string): void {
   }
 }
 
+function revalidateTagPaths(slug?: string): void {
+  revalidatePath("/finance/admin/tags");
+  revalidatePath("/finance/admin");
+  revalidatePath("/finance", "layout");
+  revalidatePath("/finance");
+  revalidatePath("/finance/blog");
+  if (slug) {
+    revalidatePath(`/finance/tag/${slug}`);
+  }
+}
+
 /* ── Categories ────────────────────────────────────────────────────────── */
 
 export async function listCategories(): Promise<Category[]> {
@@ -230,6 +241,38 @@ export async function listTags(): Promise<Tag[]> {
   }
 }
 
+export async function listTagsAdmin(): Promise<{
+  data: Tag[];
+  error: string | null;
+}> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listTagsAdmin]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("tags")
+      .select("*")
+      .order("name", { ascending: true });
+    if (error) {
+      console.error("[listTagsAdmin] Supabase error:", error);
+      return { data: [], error: error.message || "Failed to load tags." };
+    }
+    return { data: (data ?? []) as Tag[], error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listTagsAdmin] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load tags.",
+    };
+  }
+}
+
 export async function getTagBySlug(slug: string): Promise<Tag | null> {
   try {
     const { data } = await createReadClient().from("tags").select("*").eq("slug", slug).maybeSingle();
@@ -240,39 +283,74 @@ export async function getTagBySlug(slug: string): Promise<Tag | null> {
   }
 }
 
-export async function createTag(input: Omit<Tag, "id">): Promise<Tag> {
-  await requireAdmin();
+export async function createTag(
+  input: Omit<Tag, "id">,
+): Promise<{ data: Tag | null; error: string | null }> {
+  try {
+    await requireAdmin();
 
-  const parseResult = tagSchema.safeParse(input);
-  if (!parseResult.success) {
-    throw new Error(formatZodError(parseResult.error));
+    const normalizedSlug = slugify(input.slug || input.name);
+    const parseResult = tagSchema.safeParse({
+      ...input,
+      slug: normalizedSlug,
+    });
+    if (!parseResult.success) {
+      return { data: null, error: formatZodError(parseResult.error) };
+    }
+    const validated = parseResult.data;
+
+    const { data, error } = await createClient()
+      .from("tags")
+      .insert({ slug: validated.slug, name: validated.name })
+      .select("*")
+      .single();
+
+    if (error) {
+      console.error("[createTag] Supabase error:", error);
+      if (error.code === "23505") {
+        return { data: null, error: "That slug is already in use." };
+      }
+      return { data: null, error: error.message || "Failed to create tag." };
+    }
+
+    revalidateTagPaths(validated.slug);
+    return { data: data as Tag, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[createTag] Unexpected error:", err);
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : "Failed to create tag.",
+    };
   }
-  const validated = parseResult.data;
-
-  const { data, error } = await createClient()
-    .from("tags")
-    .insert({ slug: validated.slug, name: validated.name })
-    .select("*")
-    .single();
-
-  if (error) {
-    handleDatabaseError(error, "Failed to create tag.");
-  }
-  return data as Tag;
 }
 
-export async function deleteTag(id: string): Promise<boolean> {
-  await requireAdmin();
-  const { data, error } = await createClient()
-    .from("tags")
-    .delete()
-    .eq("id", id)
-    .select("id");
+export async function deleteTag(
+  id: string,
+): Promise<{ data: boolean; error: string | null }> {
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("tags")
+      .delete()
+      .eq("id", id)
+      .select("id");
 
-  if (error) {
-    handleDatabaseError(error, "Failed to delete tag.");
+    if (error) {
+      console.error("[deleteTag] Supabase error:", error);
+      return { data: false, error: error.message || "Failed to delete tag." };
+    }
+
+    revalidateTagPaths();
+    return { data: (data?.length ?? 0) > 0, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[deleteTag] Unexpected error:", err);
+    return {
+      data: false,
+      error: err instanceof Error ? err.message : "Failed to delete tag.",
+    };
   }
-  return (data?.length ?? 0) > 0;
 }
 
 /* ── Authors ───────────────────────────────────────────────────────────── */
@@ -288,6 +366,38 @@ export async function listAuthors(): Promise<Author[]> {
   } catch (err) {
     emptyOnUnconfigured(err);
     return [];
+  }
+}
+
+export async function listAuthorsAdmin(): Promise<{
+  data: Author[];
+  error: string | null;
+}> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listAuthorsAdmin]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("authors")
+      .select("*")
+      .order("name", { ascending: true });
+    if (error) {
+      console.error("[listAuthorsAdmin] Supabase error:", error);
+      return { data: [], error: error.message || "Failed to load authors." };
+    }
+    return { data: (data ?? []) as Author[], error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listAuthorsAdmin] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load authors.",
+    };
   }
 }
 

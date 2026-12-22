@@ -2,20 +2,30 @@ import Link from "next/link";
 import { FileText, FolderTree, Tag, Image, Plus } from "lucide-react";
 import { AdminShell } from "@/domains/finance/admin/admin-shell";
 import { Button } from "@/components/ui/button";
-import { listPosts } from "@/domains/finance/data/posts";
-import { listCategories, listTags } from "@/domains/finance/data/taxonomy";
-import { listMedia } from "@/domains/finance/data/media";
+import { listPostsAdmin } from "@/domains/finance/data/posts";
+import { listCategoriesAdmin, listTagsAdmin } from "@/domains/finance/data/taxonomy";
+import { listMediaAdmin } from "@/domains/finance/data/media";
 
 export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
   // RLS scoping: authenticated admin sees everything (drafts included).
-  const [all, categories, tags, media] = await Promise.all([
-    listPosts(),
-    listCategories(),
-    listTags(),
-    listMedia(),
+  const [postsRes, categoriesRes, tagsRes, mediaRes] = await Promise.all([
+    listPostsAdmin(),
+    listCategoriesAdmin(),
+    listTagsAdmin(),
+    listMediaAdmin(),
   ]);
+  const all = postsRes.data;
+  const categories = categoriesRes.data;
+  const tags = tagsRes.data;
+  const media = mediaRes.data;
+  const loadErrors = [
+    postsRes.error && `Posts: ${postsRes.error}`,
+    categoriesRes.error && `Categories: ${categoriesRes.error}`,
+    tagsRes.error && `Tags: ${tagsRes.error}`,
+    mediaRes.error && `Media: ${mediaRes.error}`,
+  ].filter(Boolean) as string[];
   const published = all.filter((p) => p.status === "published");
   const drafts = all.filter((p) => p.status !== "published");
   const stats = [
@@ -37,6 +47,15 @@ export default async function Dashboard() {
           <Button><Plus className="mr-2 h-4 w-4" /> New post</Button>
         </Link>
       </div>
+
+      {loadErrors.length > 0 && (
+        <div
+          role="alert"
+          className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
+          Failed to load dashboard data: {loadErrors.join(" · ")}
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         {stats.map((s) => (

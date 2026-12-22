@@ -14,16 +14,29 @@ function slugify(s: string) {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function TagsClient({ initialTags }: { initialTags: Tag[] }) {
+export function TagsClient({
+  initialTags,
+  loadError,
+}: {
+  initialTags: Tag[];
+  loadError?: string | null;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [name, setName] = useState("");
 
   function add() {
-    if (!name) return;
+    if (!name.trim()) {
+      toast.error("Name required");
+      return;
+    }
     startTransition(async () => {
       try {
-        await createTag({ name, slug: slugify(name) });
+        const result = await createTag({ name, slug: slugify(name) });
+        if (result.error || !result.data) {
+          toast.error(result.error || "Create failed.");
+          return;
+        }
         setName("");
         toast.success("Tag added");
         router.refresh();
@@ -37,7 +50,11 @@ export function TagsClient({ initialTags }: { initialTags: Tag[] }) {
   function remove(id: string) {
     startTransition(async () => {
       try {
-        await deleteTag(id);
+        const result = await deleteTag(id);
+        if (result.error || !result.data) {
+          toast.error(result.error || "Delete failed.");
+          return;
+        }
         toast.success("Removed");
         router.refresh();
       } catch (err) {
@@ -50,6 +67,14 @@ export function TagsClient({ initialTags }: { initialTags: Tag[] }) {
   return (
     <AdminShell>
       <h1 className="mb-6 font-display text-3xl font-semibold tracking-tight">Tags</h1>
+      {loadError && (
+        <div
+          role="alert"
+          className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
+          Failed to load tags: {loadError}
+        </div>
+      )}
       <div className="rounded-xl border border-border/60 bg-card p-5">
         <div className="flex gap-2">
           <Input
@@ -69,7 +94,12 @@ export function TagsClient({ initialTags }: { initialTags: Tag[] }) {
               </button>
             </span>
           ))}
-          {initialTags.length === 0 && <span className="text-sm text-muted-foreground">No tags yet.</span>}
+          {!loadError && initialTags.length === 0 && (
+            <span className="text-sm text-muted-foreground">No tags yet.</span>
+          )}
+          {loadError && initialTags.length === 0 && (
+            <span className="text-sm text-destructive">Unable to load tags.</span>
+          )}
         </div>
       </div>
     </AdminShell>

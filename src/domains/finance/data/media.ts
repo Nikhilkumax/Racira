@@ -11,12 +11,25 @@
  * via uploadFinanceImage (image-upload.ts). No exported function in this
  * module takes a File, Blob, or class instance.
  */
-import { createClient } from "@/domains/finance/lib/supabase/server";
+import { unstable_noStore as noStore } from "next/cache";
+import { createClient, isSupabaseConfigured } from "@/domains/finance/lib/supabase/server";
 import { requireAdmin } from "./auth";
 import type { MediaItem } from "@/types/finance/db";
 
 const BUCKET = "finance-images";
 const BUCKET_URL_PATH = `/storage/v1/object/public/${BUCKET}/`;
+
+function rethrowNextControlFlow(err: unknown): void {
+  if (err && typeof err === "object" && "digest" in err) {
+    const digest = (err as { digest?: unknown }).digest;
+    if (
+      typeof digest === "string" &&
+      (digest.startsWith("NEXT_REDIRECT") || digest === "NEXT_NOT_FOUND")
+    ) {
+      throw err;
+    }
+  }
+}
 
 export async function listMedia(): Promise<MediaItem[]> {
   const { data, error } = await createClient()
@@ -25,6 +38,38 @@ export async function listMedia(): Promise<MediaItem[]> {
     .order("created_at", { ascending: false });
   if (error) throw new Error("Failed to load media items.");
   return (data ?? []) as MediaItem[];
+}
+
+export async function listMediaAdmin(): Promise<{
+  data: MediaItem[];
+  error: string | null;
+}> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listMediaAdmin]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("media")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) {
+      console.error("[listMediaAdmin] Supabase error:", error);
+      return { data: [], error: error.message || "Failed to load media items." };
+    }
+    return { data: (data ?? []) as MediaItem[], error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listMediaAdmin] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load media items.",
+    };
+  }
 }
 
 /**

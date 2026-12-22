@@ -19,13 +19,14 @@
  * Public read paths enforce the same condition in the query (belt) and RLS
  * (braces) — see supabase/schema.sql.
  */
-import { revalidatePath } from "next/cache";
+import { revalidatePath, unstable_noStore as noStore } from "next/cache";
 import {
   // Read client for ISR-cached public pages (no cookies() access — that
   // would force dynamic rendering and disable the revalidate windows).
   createReadClient,
   // Session client for auth checks, writes, and session-aware reads.
   createClient,
+  isSupabaseConfigured,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
 import { lintArticleBody } from "@/domains/finance/content/lint";
@@ -108,6 +109,58 @@ function baseListQuery() {
 function emptyOnUnconfigured(err: unknown): void {
   if (err instanceof UnconfiguredSupabaseError) return;
   throw err;
+}
+
+function rethrowNextControlFlow(err: unknown): void {
+  if (err && typeof err === "object" && "digest" in err) {
+    const digest = (err as { digest?: unknown }).digest;
+    if (
+      typeof digest === "string" &&
+      (digest.startsWith("NEXT_REDIRECT") || digest === "NEXT_NOT_FOUND")
+    ) {
+      throw err;
+    }
+  }
+}
+
+export async function listPostsAdmin(
+  opts: { status?: PostStatus } = {},
+): Promise<{ data: PostWithRelations[]; error: string | null }> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listPostsAdmin]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    let q = createClient()
+      .from("posts")
+      .select(POST_SELECT)
+      .order("published_at", { ascending: false, nullsFirst: false });
+
+    if (opts.status) {
+      q = q.eq("status", opts.status);
+    }
+
+    const { data, error } = await q;
+    if (error) {
+      console.error("[listPostsAdmin] Supabase error:", error);
+      return { data: [], error: error.message || "Failed to load posts." };
+    }
+    return {
+      data: (data as unknown as PostRow[]).map(hydrate),
+      error: null,
+    };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listPostsAdmin] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load posts.",
+    };
+  }
 }
 
 export async function listPosts(
