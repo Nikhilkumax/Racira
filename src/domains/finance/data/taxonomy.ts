@@ -6,11 +6,13 @@
  * Public reads use the cookie-free read client (ISR-cacheable, RLS-scoped).
  * Writes use the session client behind requireAdmin() so RLS applies.
  */
+import { revalidatePath, unstable_noStore as noStore } from "next/cache";
 import {
   // Public RLS reads (ISR-cacheable — no cookies() access).
   createReadClient,
-  // Session client for writes.
+  // Session client for writes and admin reads.
   createClient,
+  isSupabaseConfigured,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
 import { requireAdmin } from "./auth";
@@ -36,6 +38,33 @@ function emptyOnUnconfigured(err: unknown): void {
   throw err;
 }
 
+function rethrowNextControlFlow(err: unknown): void {
+  if (err && typeof err === "object" && "digest" in err) {
+    const digest = (err as { digest?: unknown }).digest;
+    if (
+      typeof digest === "string" &&
+      (digest.startsWith("NEXT_REDIRECT") || digest === "NEXT_NOT_FOUND")
+    ) {
+      throw err;
+    }
+  }
+}
+
+function slugify(s: string): string {
+  return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function revalidateCategoryPaths(slug?: string): void {
+  revalidatePath("/finance/admin/categories");
+  revalidatePath("/finance/admin");
+  revalidatePath("/finance", "layout");
+  revalidatePath("/finance");
+  revalidatePath("/finance/blog");
+  if (slug) {
+    revalidatePath(`/finance/category/${slug}`);
+  }
+}
+
 /* ── Categories ────────────────────────────────────────────────────────── */
 
 export async function listCategories(): Promise<Category[]> {
@@ -52,6 +81,38 @@ export async function listCategories(): Promise<Category[]> {
   }
 }
 
+export async function listCategoriesAdmin(): Promise<{
+  data: Category[];
+  error: string | null;
+}> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listCategoriesAdmin]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("categories")
+      .select("*")
+      .order("name", { ascending: true });
+    if (error) {
+      console.error("[listCategoriesAdmin] Supabase error:", error);
+      return { data: [], error: error.message || "Failed to load categories." };
+    }
+    return { data: (data ?? []) as Category[], error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listCategoriesAdmin] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load categories.",
+    };
+  }
+}
+
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
   try {
     const { data } = await createReadClient().from("categories").select("*").eq("slug", slug).maybeSingle();
@@ -62,30 +123,51 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
   }
 }
 
-export async function createCategory(input: Omit<Category, "id">): Promise<Category> {
-  await requireAdmin();
+export async function createCategory(
+  input: Omit<Category, "id">,
+): Promise<{ data: Category | null; error: string | null }> {
+  try {
+    await requireAdmin();
 
-  const parseResult = categorySchema.safeParse(input);
-  if (!parseResult.success) {
-    throw new Error(formatZodError(parseResult.error));
+    const normalizedSlug = slugify(input.slug || input.name);
+    const parseResult = categorySchema.safeParse({
+      ...input,
+      slug: normalizedSlug,
+    });
+    if (!parseResult.success) {
+      return { data: null, error: formatZodError(parseResult.error) };
+    }
+    const validated = parseResult.data;
+
+    const { data, error } = await createClient()
+      .from("categories")
+      .insert({
+        slug: validated.slug,
+        name: validated.name,
+        description: validated.description,
+        color: validated.color,
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      console.error("[createCategory] Supabase error:", error);
+      if (error.code === "23505") {
+        return { data: null, error: "That slug is already in use." };
+      }
+      return { data: null, error: error.message || "Failed to create category." };
+    }
+
+    revalidateCategoryPaths(validated.slug);
+    return { data: data as Category, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[createCategory] Unexpected error:", err);
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : "Failed to create category.",
+    };
   }
-  const validated = parseResult.data;
-
-  const { data, error } = await createClient()
-    .from("categories")
-    .insert({
-      slug: validated.slug,
-      name: validated.name,
-      description: validated.description,
-      color: validated.color,
-    })
-    .select("*")
-    .single();
-
-  if (error) {
-    handleDatabaseError(error, "Failed to create category.");
-  }
-  return data as Category;
 }
 
 export async function updateCategory(id: string, patch: Partial<Category>): Promise<Category | null> {
@@ -128,6 +210,7 @@ export async function deleteCategory(id: string): Promise<boolean> {
   if (error) {
     handleDatabaseError(error, "Failed to delete category.");
   }
+  revalidateCategoryPaths();
   return (data?.length ?? 0) > 0;
 }
 

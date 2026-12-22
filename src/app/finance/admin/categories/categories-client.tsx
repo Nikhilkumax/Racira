@@ -15,7 +15,13 @@ function slugify(s: string) {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function CategoriesClient({ initialCategories }: { initialCategories: Category[] }) {
+export function CategoriesClient({
+  initialCategories,
+  loadError,
+}: {
+  initialCategories: Category[];
+  loadError?: string | null;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [name, setName] = useState("");
@@ -29,12 +35,16 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
     }
     startTransition(async () => {
       try {
-        await createCategory({
+        const result = await createCategory({
           name,
-          slug: slug || slugify(name),
+          slug: slugify(slug || name),
           description,
           color: "#059669",
         });
+        if (result.error || !result.data) {
+          toast.error(result.error || "Create failed.");
+          return;
+        }
         setName("");
         setSlug("");
         setDescription("");
@@ -67,6 +77,14 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
   return (
     <AdminShell>
       <h1 className="mb-6 font-display text-3xl font-semibold tracking-tight">Categories</h1>
+      {loadError && (
+        <div
+          role="alert"
+          className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+        >
+          Failed to load categories: {loadError}
+        </div>
+      )}
       <div className="grid gap-6 md:grid-cols-[1fr_320px]">
         <div className={"overflow-hidden rounded-xl border border-border/60 bg-card " + (pending ? "opacity-60" : "")}>
           <table className="w-full text-sm">
@@ -83,8 +101,11 @@ export function CategoriesClient({ initialCategories }: { initialCategories: Cat
                   </td>
                 </tr>
               ))}
-              {initialCategories.length === 0 && (
+              {!loadError && initialCategories.length === 0 && (
                 <tr><td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">No categories yet — add the first one.</td></tr>
+              )}
+              {loadError && initialCategories.length === 0 && (
+                <tr><td colSpan={3} className="px-4 py-8 text-center text-destructive">Unable to load categories.</td></tr>
               )}
             </tbody>
           </table>
