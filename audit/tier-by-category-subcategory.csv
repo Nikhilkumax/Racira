@@ -1,0 +1,43 @@
+category,subcategory,tier_before_gold,tier_before_silver,tier_before_bronze,tier_before_fail,tier_before_total,tier_after_gold,tier_after_silver,tier_after_bronze,tier_after_fail,tier_after_total
+BUSINESS,,7,90,114,9,220,7,93,120,0,220
+CONSTRUCTION,,2,11,1,9,23,2,18,2,1,23
+EDUCATION,,0,11,16,8,35,0,11,23,1,35
+ENGINEERING,,0,8,4,2,14,0,9,5,0,14
+ENVIRONMENT,,1,8,19,3,31,1,8,20,2,31
+EVERYDAY_LIFE,,13,60,71,88,232,18,93,116,5,232
+FINANCE,,62,240,152,21,475,68,252,155,0,475
+HEALTH,,18,133,36,75,262,26,182,54,0,262
+MATH,,4,19,12,101,136,7,64,65,0,136
+SCIENCE,,5,24,22,47,98,7,44,47,0,98
+TECHNOLOGY,,2,18,20,17,57,2,25,30,0,57
+TRANSPORTATION,,28,36,4,16,84,29,51,4,0,84
+,Loans & Mortgages,23,90,75,3,191,25,90,76,0,191
+,Investment & Wealth,24,55,12,5,96,27,57,12,0,96
+,Business Finance,7,34,12,1,54,7,35,12,0,54
+,Conversions & Utilities,0,5,13,34,52,2,14,35,1,52
+,Fitness & Exercise,1,26,8,15,50,2,37,11,0,50
+,Debt & Credit,4,35,6,3,48,4,37,7,0,48
+,Body Metrics & Anthropometry,9,18,7,14,48,12,27,9,0,48
+,Nutrition & Diet,4,27,3,14,48,5,40,3,0,48
+,Physics – Mechanics,5,10,12,18,45,6,15,24,0,45
+,Logistics & Trade,0,25,18,2,45,0,26,19,0,45
+,Statistics,1,12,3,23,39,1,25,13,0,39
+,Home & Household,0,12,16,10,38,1,17,20,0,38
+,Tax,1,15,20,1,37,1,16,20,0,37
+,Algebra,1,1,6,28,36,1,9,26,0,36
+,HR & Payroll,0,12,20,3,35,0,13,22,0,35
+,Other Utilities,9,18,3,5,35,10,21,3,1,35
+,Clinical & Medical,2,21,2,6,31,4,23,4,0,31
+,Personal Finance,1,13,14,3,31,1,16,14,0,31
+,Basic Arithmetic,2,3,0,23,28,3,17,8,0,28
+,Food & Cooking,1,2,11,14,28,1,7,20,0,28
+,Project Management & Finance,0,3,24,1,28,0,3,25,0,28
+,Chemistry,0,4,4,18,26,1,13,12,0,26
+,Retirement,6,11,3,2,22,6,12,4,0,22
+,Operations & Supply Chain,0,3,15,1,19,0,3,16,0,19
+,Pregnancy & Fertility,0,10,5,4,19,0,13,6,0,19
+,Consumer & Shopping,3,5,6,5,19,4,7,8,0,19
+,Web & Digital,2,5,11,0,18,2,5,11,0,18
+,Personal & Family,0,6,1,11,18,0,11,6,1,18
+,Sales & Marketing,0,4,12,0,16,0,4,12,0,16
+,Gaming & Hobbies,0,6,7,3,16,0,7,7,2,16

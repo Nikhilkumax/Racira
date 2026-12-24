@@ -1,0 +1,1668 @@
+slug,category,subcategory,total_paragraph_words,shared_paragraph_words,pct_shared,classification
+home-loan-calculator,FINANCE,Loans & Mortgages,1421,74,5.21,A
+auto-loan-calculator,FINANCE,Loans & Mortgages,1653,74,4.48,A
+bike-loan-calculator,FINANCE,Loans & Mortgages,1479,74,5,A
+boat-loan-calculator,FINANCE,Loans & Mortgages,1837,76,4.14,A
+student-loan-calculator,FINANCE,Loans & Mortgages,734,75,10.22,A
+gold-loan-calculator,FINANCE,Loans & Mortgages,1693,71,4.19,A
+usda-loan-calculator,FINANCE,Loans & Mortgages,1624,73,4.5,A
+loan-against-property-calculator,FINANCE,Loans & Mortgages,1544,73,4.73,A
+mortgage-payoff-calculator,FINANCE,Loans & Mortgages,1358,74,5.45,A
+biweekly-mortgage-calculator,FINANCE,Loans & Mortgages,959,74,7.72,A
+home-loan-emi-calculator-india,FINANCE,Loans & Mortgages,1105,74,6.7,A
+hard-money-loan-calculator,FINANCE,Loans & Mortgages,276,74,26.81,B
+commercial-loan-calculator,FINANCE,Loans & Mortgages,1652,74,4.48,A
+mortgage-calculator,FINANCE,Loans & Mortgages,1130,74,6.55,A
+education-loan-calculator,FINANCE,Loans & Mortgages,1507,74,4.91,A
+construction-loan-calculator,FINANCE,Loans & Mortgages,1665,74,4.44,A
+fha-loan-calculator,FINANCE,Loans & Mortgages,1001,74,7.39,A
+loan-calculator,FINANCE,Loans & Mortgages,939,74,7.88,A
+uk-mortgage-calculator,FINANCE,Loans & Mortgages,1361,74,5.44,A
+canadian-mortgage-calculator,FINANCE,Loans & Mortgages,760,74,9.74,A
+bridge-loan-calculator,FINANCE,Loans & Mortgages,528,74,14.02,A
+points-break-even-calculator,FINANCE,Loans & Mortgages,336,74,22.02,B
+personal-loan-calculator,FINANCE,Loans & Mortgages,568,74,13.03,A
+rv-loan-calculator,FINANCE,Loans & Mortgages,1625,74,4.55,A
+business-loan-calculator,FINANCE,Loans & Mortgages,506,74,14.62,A
+va-loan-calculator,FINANCE,Loans & Mortgages,1574,74,4.7,A
+home-equity-loan-calculator,FINANCE,Loans & Mortgages,812,74,9.11,A
+mortgage-affordability-calculator,FINANCE,Loans & Mortgages,322,74,22.98,B
+balloon-mortgage-calculator,FINANCE,Loans & Mortgages,717,78,10.88,A
+reverse-mortgage-calculator,FINANCE,Loans & Mortgages,440,74,16.82,A
+interest-only-mortgage-calculator,FINANCE,Loans & Mortgages,317,74,23.34,B
+construction-loan-draw-calculator,FINANCE,Loans & Mortgages,662,74,11.18,A
+car-insurance-calculator,FINANCE,Insurance,554,74,13.36,A
+loan-payoff-calculator,FINANCE,Debt & Credit,967,74,7.65,A
+credit-card-payoff-calculator,FINANCE,Debt & Credit,684,74,10.82,A
+credit-card-minimum-payment-calculator,FINANCE,Debt & Credit,398,74,18.59,A
+credit-utilization-calculator,FINANCE,Debt & Credit,344,74,21.51,B
+credit-score-estimator,FINANCE,Debt & Credit,375,74,19.73,A
+interest-only-calculator,FINANCE,Loans & Mortgages,1456,74,5.08,A
+marriage-tax-calculator,FINANCE,Tax,390,74,18.97,A
+sales-tax-calculator,FINANCE,Tax,796,74,9.3,A
+income-tax-calculator-india,FINANCE,Tax,347,74,21.33,B
+tax-refund-calculator,FINANCE,Tax,932,74,7.94,A
+83(b)-election-tax-calculator,FINANCE,Tax,748,74,9.89,A
+salary-calculator,FINANCE,Tax,418,74,17.7,A
+capital-gains-tax-calculator,FINANCE,Tax,406,75,18.47,A
+quarterly-tax-calculator,FINANCE,Tax,448,74,16.52,A
+tax-bracket-calculator,FINANCE,Tax,442,74,16.74,A
+payroll-tax-calculator,FINANCE,Tax,395,74,18.73,A
+estate-tax-calculator,FINANCE,Tax,271,74,27.31,B
+income-tax-calculator,FINANCE,Tax,306,74,24.18,B
+professional-tax-calculator,FINANCE,Tax,376,74,19.68,A
+self-employment-tax-calculator,FINANCE,Tax,403,74,18.36,A
+take-home-salary-calculator,FINANCE,Tax,398,74,18.59,A
+hourly-to-salary-calculator,FINANCE,Tax,283,74,26.15,B
+tax-equivalent-yield-calculator,FINANCE,Investment & Wealth,843,74,8.78,A
+property-tax-calculator,FINANCE,Real Estate Finance,580,74,12.76,A
+simple-interest-calculator,FINANCE,Investment & Wealth,700,74,10.57,A
+compound-interest-calculator,FINANCE,Investment & Wealth,881,74,8.4,A
+interest-rate-calculator,FINANCE,Investment & Wealth,315,74,23.49,B
+life-insurance-calculator,FINANCE,Insurance,831,74,8.9,A
+home-insurance-calculator,FINANCE,Insurance,824,74,8.98,A
+cryptocurrency-profit-calculator,FINANCE,Investment & Wealth,742,74,9.97,A
+cost-of-living-calculator,FINANCE,Personal Finance,258,74,28.68,B
+subscription-cost-calculator,FINANCE,Personal Finance,390,74,18.97,A
+dividend-reinvestment-calculator,FINANCE,Investment & Wealth,361,74,20.5,B
+dollar-cost-averaging-calculator,FINANCE,Investment & Wealth,383,74,19.32,A
+investment-property-calculator,FINANCE,Real Estate Finance,282,74,26.24,B
+roi-calculator,FINANCE,Investment & Wealth,423,74,17.49,A
+investment-calculator,FINANCE,Investment & Wealth,899,74,8.23,A
+profit-margin-calculator,FINANCE,Personal Finance,430,74,17.21,A
+repayment-calculator,FINANCE,Loans & Mortgages,1641,74,4.51,A
+payment-calculator,FINANCE,Loans & Mortgages,1528,74,4.84,A
+minimum-payment-calculator,FINANCE,Debt & Credit,331,74,22.36,B
+budget-rule-calculator,FINANCE,Personal Finance,956,74,7.74,A
+budget-calculator,FINANCE,Personal Finance,797,74,9.28,A
+retirement-calculator,FINANCE,Retirement,880,74,8.41,A
+early-retirement-calculator,FINANCE,Retirement,700,74,10.57,A
+discounted-payback-period-calculator,FINANCE,Investment & Wealth,673,74,11,A
+price-to-sales-calculator,FINANCE,Investment & Wealth,757,74,9.78,A
+price-to-book-calculator,FINANCE,Investment & Wealth,764,74,9.69,A
+price-to-earnings-growth-peg-calculator,FINANCE,Investment & Wealth,935,74,7.91,A
+bond-price-calculator,FINANCE,Investment & Wealth,605,74,12.23,A
+down-payment-calculator,FINANCE,Personal Finance,258,74,28.68,B
+options-profit-calculator,FINANCE,Investment & Wealth,314,74,23.57,B
+amortization-calculator,FINANCE,Loans & Mortgages,1151,74,6.43,A
+refinance-calculator,FINANCE,Loans & Mortgages,740,74,10,A
+pmi-calculator,FINANCE,Loans & Mortgages,1584,74,4.67,A
+heloc-calculator,FINANCE,Loans & Mortgages,571,74,12.96,A
+inflation-calculator,FINANCE,Tax,251,74,29.48,B
+social-security-calculator,FINANCE,Tax,782,74,9.46,A
+net-worth-calculator,FINANCE,Tax,706,74,10.48,A
+hra-calculator,FINANCE,Tax,272,74,27.21,B
+gst-calculator,FINANCE,Tax,276,74,26.81,B
+tds-calculator,FINANCE,Tax,446,74,16.59,A
+w4-withholding-calculator,FINANCE,Tax,434,74,17.05,A
+overtime-calculator,FINANCE,Tax,317,74,23.34,B
+bonus-calculator,FINANCE,Tax,838,74,8.83,A
+commission-calculator,FINANCE,Tax,340,74,21.76,B
+pension-calculator,FINANCE,Tax,395,74,18.73,A
+stamp-duty-calculator,FINANCE,Tax,431,74,17.17,A
+net-pay-calculator,FINANCE,Tax,322,74,22.98,B
+529-college-savings-plan-calculator,FINANCE,Savings & Banking,745,74,9.93,A
+debt-to-income-calculator,FINANCE,Debt & Credit,368,74,20.11,B
+debt-consolidation-calculator,FINANCE,Debt & Credit,328,74,22.56,B
+apr-calculator,FINANCE,Debt & Credit,1163,74,6.36,A
+debt-avalanche-calculator,FINANCE,Debt & Credit,361,74,20.5,B
+debt-payoff-calculator,FINANCE,Debt & Credit,853,74,8.68,A
+0-apr-promotion-payoff-calculator,FINANCE,Debt & Credit,750,74,9.87,A
+debt-snowball-calculator,FINANCE,Debt & Credit,416,74,17.79,A
+balance-transfer-calculator,FINANCE,Debt & Credit,674,78,11.57,A
+1031-exchange-timeline-calculator,FINANCE,Real Estate Finance,782,74,9.46,A
+net-worth-tracker,FINANCE,Personal Finance,912,74,8.11,A
+bill-split-calculator,FINANCE,Personal Finance,351,74,21.08,B
+traditional-ira-calculator,FINANCE,Retirement,449,74,16.48,A
+rmd-calculator,FINANCE,Retirement,618,74,11.97,A
+ira-calculator,FINANCE,Retirement,602,74,12.29,A
+social-security-benefits-calculator,FINANCE,Retirement,1015,74,7.29,A
+10-year-averaging-distribution-calculator,FINANCE,Retirement,592,74,12.5,A
+roth-ira-calculator,FINANCE,Retirement,455,74,16.26,A
+annuity-payout-calculator,FINANCE,Retirement,271,74,27.31,B
+safe-withdrawal-rate-calculator,FINANCE,Retirement,407,74,18.18,A
+457(b)-plan-calculator,FINANCE,Retirement,844,74,8.77,A
+401k-calculator,FINANCE,Retirement,855,74,8.65,A
+annuity-calculator,FINANCE,Retirement,558,74,13.26,A
+fire-calculator,FINANCE,Retirement,574,74,12.89,A
+savings-calculator,FINANCE,Retirement,406,74,18.23,A
+401(k)-growth-calculator,FINANCE,Retirement,747,74,9.91,A
+4-rule-calculator,FINANCE,Retirement,855,74,8.65,A
+403(b)-growth-calculator,FINANCE,Retirement,827,74,8.95,A
+retention-ratio-calculator,FINANCE,Investment & Wealth,651,74,11.37,A
+pe-ratio-calculator,FINANCE,Investment & Wealth,327,74,22.63,B
+sharpe-ratio-calculator,FINANCE,Investment & Wealth,491,74,15.07,A
+bond-duration-calculator,FINANCE,Investment & Wealth,1234,74,6,A
+sip-calculator,FINANCE,Investment & Wealth,591,74,12.52,A
+swp-calculator,FINANCE,Investment & Wealth,479,74,15.45,A
+stock-calculator,FINANCE,Investment & Wealth,487,74,15.2,A
+expected-return-calculator,FINANCE,Investment & Wealth,264,74,28.03,B
+dcf-calculator,FINANCE,Investment & Wealth,379,74,19.53,A
+portfolio-rebalancing-calculator,FINANCE,Investment & Wealth,430,74,17.21,A
+dividend-yield-calculator,FINANCE,Investment & Wealth,639,74,11.58,A
+yield-to-maturity-calculator,FINANCE,Investment & Wealth,872,74,8.49,A
+sustainable-growth-rate-calculator,FINANCE,Investment & Wealth,420,74,17.62,A
+internal-growth-rate-calculator,FINANCE,Investment & Wealth,565,74,13.1,A
+lumpsum-calculator,FINANCE,Investment & Wealth,555,74,13.33,A
+capital-asset-pricing-model-calculator,FINANCE,Investment & Wealth,1314,74,5.63,A
+yield-to-call-calculator,FINANCE,Investment & Wealth,863,74,8.57,A
+zero-coupon-bond-calculator,FINANCE,Investment & Wealth,848,74,8.73,A
+capital-gains-yield-calculator,FINANCE,Investment & Wealth,1302,74,5.68,A
+rule-of-70-calculator,FINANCE,Investment & Wealth,461,74,16.05,A
+home-affordability-calculator,FINANCE,Real Estate Finance,289,74,25.61,B
+rent-affordability-calculator,FINANCE,Real Estate Finance,426,74,17.37,A
+refinance-break-even-calculator,FINANCE,Real Estate Finance,555,74,13.33,A
+irr-calculator,FINANCE,Investment & Wealth,290,74,25.52,B
+future-value-calculator,FINANCE,Investment & Wealth,788,74,9.39,A
+dividend-calculator,FINANCE,Investment & Wealth,764,74,9.69,A
+cd-calculator,FINANCE,Investment & Wealth,990,74,7.47,A
+average-return-calculator,FINANCE,Investment & Wealth,462,74,16.02,A
+cagr-calculator,FINANCE,Investment & Wealth,917,74,8.07,A
+bond-yield-calculator,FINANCE,Investment & Wealth,717,74,10.32,A
+present-value-calculator,FINANCE,Investment & Wealth,803,74,9.22,A
+rental-yield-calculator,FINANCE,Personal Finance,573,74,12.91,A
+property-appreciation-calculator,FINANCE,Personal Finance,464,74,15.95,A
+depreciation-calculator,FINANCE,Personal Finance,366,74,20.22,B
+markup-calculator,FINANCE,Personal Finance,315,74,23.49,B
+working-capital-calculator,FINANCE,Personal Finance,608,74,12.17,A
+ebitda-calculator,FINANCE,Personal Finance,266,74,27.82,B
+vat-calculator,FINANCE,Personal Finance,485,74,15.26,A
+gdp-calculator,FINANCE,Personal Finance,929,74,7.97,A
+rent-vs-buy-calculator,FINANCE,Personal Finance,239,74,30.96,B
+cap-rate-calculator,FINANCE,Personal Finance,505,74,14.65,A
+real-estate-calculator,FINANCE,Personal Finance,943,74,7.85,A
+payback-period-calculator,FINANCE,Personal Finance,403,74,18.36,A
+house-affordability-calculator,FINANCE,Personal Finance,274,74,27.01,B
+break-even-calculator,FINANCE,Personal Finance,486,74,15.23,A
+amortization-schedule-calculator,FINANCE,Loans & Mortgages,1118,74,6.62,A
+rule-of-78-calculator,FINANCE,Loans & Mortgages,1324,74,5.59,A
+epf-calculator,FINANCE,Savings & Banking,277,74,26.71,B
+nps-calculator,FINANCE,Savings & Banking,324,74,22.84,B
+savings-goal-calculator,FINANCE,Savings & Banking,563,74,13.14,A
+high-yield-savings-calculator,FINANCE,Savings & Banking,580,74,12.76,A
+money-market-calculator,FINANCE,Savings & Banking,321,74,23.05,B
+apy-calculator,FINANCE,Savings & Banking,1148,74,6.45,A
+emergency-fund-calculator,FINANCE,Savings & Banking,253,74,29.25,B
+rule-of-72-calculator,FINANCE,Savings & Banking,938,74,7.89,A
+treasury-bill-calculator,FINANCE,Savings & Banking,309,74,23.95,B
+certificate-of-deposit-calculator,FINANCE,Savings & Banking,392,74,18.88,A
+lease-vs-buy-calculator,FINANCE,Loans & Mortgages,511,74,14.48,A
+gratuity-calculator,FINANCE,Personal Finance,354,74,20.9,B
+da-calculator,FINANCE,Personal Finance,376,74,19.68,A
+leave-encashment-calculator,FINANCE,Personal Finance,317,74,23.34,B
+apr-to-ear-calculator,FINANCE,Savings & Banking,595,74,12.44,A
+ear-to-apr-calculator,FINANCE,Savings & Banking,477,74,15.51,A
+continuous-compounding-calculator,FINANCE,Savings & Banking,685,74,10.8,A
+loan-to-cost-ltc-ratio-calculator,FINANCE,Loans & Mortgages,1027,74,7.21,A
+loan-to-income-ratio-calculator,FINANCE,Loans & Mortgages,421,74,17.58,A
+simple-interest-loan-calculator,FINANCE,Loans & Mortgages,570,74,12.98,A
+loan-to-value-ratio-calculator,FINANCE,Loans & Mortgages,399,74,18.55,A
+debt-coverage-ratio-mortgage-calculator,FINANCE,Loans & Mortgages,386,74,19.17,A
+loan-to-value-ltv-ratio-calculator,FINANCE,Loans & Mortgages,392,74,18.88,A
+adjustable-rate-mortgage-reset-calculator,FINANCE,Loans & Mortgages,474,74,15.61,A
+mortgage-recast-calculator,FINANCE,Loans & Mortgages,547,74,13.53,A
+loan-comparison-calculator,FINANCE,Loans & Mortgages,584,74,12.67,A
+title-loan-cost-calculator,FINANCE,Loans & Mortgages,413,74,17.92,A
+home-improvement-loan-calculator,FINANCE,Loans & Mortgages,394,74,18.78,A
+wedding-loan-calculator,FINANCE,Loans & Mortgages,383,74,19.32,A
+land-loan-calculator,FINANCE,Loans & Mortgages,349,74,21.2,B
+second-mortgage-calculator,FINANCE,Loans & Mortgages,397,74,18.64,A
+conforming-vs-jumbo-loan-calculator,FINANCE,Loans & Mortgages,447,74,16.55,A
+subprime-loan-cost-calculator,FINANCE,Loans & Mortgages,1378,74,5.37,A
+early-mortgage-payoff-calculator,FINANCE,Loans & Mortgages,960,74,7.71,A
+reverse-mortgage-break-even-calculator,FINANCE,Loans & Mortgages,887,74,8.34,A
+15-year-vs-30-year-mortgage-comparison,FINANCE,Loans & Mortgages,804,74,9.2,A
+auto-loan-refinance-savings-calculator,FINANCE,Loans & Mortgages,729,74,10.15,A
+biweekly-vs-monthly-loan-comparison,FINANCE,Loans & Mortgages,681,74,10.87,A
+blended-rate-mortgage-calculator,FINANCE,Loans & Mortgages,726,74,10.19,A
+business-loan-payment-calculator,FINANCE,Loans & Mortgages,1201,74,6.16,A
+construction-to-permanent-loan-calculator,FINANCE,Loans & Mortgages,821,74,9.01,A
+fha-mortgage-insurance-premium-mip-calculator,FINANCE,Loans & Mortgages,801,74,9.24,A
+fixed-rate-mortgage-payment-calculator,FINANCE,Loans & Mortgages,734,74,10.08,A
+home-loan-eligibility-calculator,FINANCE,Loans & Mortgages,789,74,9.38,A
+jumbo-loan-payment-calculator,FINANCE,Loans & Mortgages,710,74,10.42,A
+loan-deferment-interest-accumulation-calculator,FINANCE,Loans & Mortgages,739,74,10.01,A
+loan-origination-points-to-apr-calculator,FINANCE,Loans & Mortgages,305,74,24.26,B
+maximum-mortgage-affordability-calculator,FINANCE,Loans & Mortgages,797,74,9.28,A
+microfinance-loan-repayment-calculator,FINANCE,Loans & Mortgages,651,74,11.37,A
+mortgage-points-calculator,FINANCE,Loans & Mortgages,1017,74,7.28,A
+piti-mortgage-payment-calculator,FINANCE,Loans & Mortgages,712,74,10.39,A
+payday-loan-true-cost-calculator,FINANCE,Loans & Mortgages,694,74,10.66,A
+rv-loan-payment-calculator,FINANCE,Loans & Mortgages,1004,74,7.37,A
+rehab-loan-203k-estimator-calculator,FINANCE,Loans & Mortgages,578,74,12.8,A
+reverse-mortgage-estimation-calculator,FINANCE,Loans & Mortgages,775,74,9.55,A
+sba-7a-loan-payment-calculator,FINANCE,Loans & Mortgages,620,74,11.94,A
+seasonal-payment-loan-calculator,FINANCE,Loans & Mortgages,621,74,11.92,A
+student-loan-refinance-savings-calculator,FINANCE,Loans & Mortgages,235,74,31.49,B
+loan-origination-fee-calculator,FINANCE,Loans & Mortgages,583,74,12.69,A
+peer-to-peer-loan-calculator,FINANCE,Loans & Mortgages,389,74,19.02,A
+working-capital-loan-calculator,FINANCE,Loans & Mortgages,209,74,35.41,B
+sba-loan-calculator,FINANCE,Loans & Mortgages,264,74,28.03,B
+dental-loan-calculator,FINANCE,Loans & Mortgages,199,74,37.19,B
+piggyback-loan-calculator,FINANCE,Loans & Mortgages,200,74,37,B
+graduated-payment-mortgage-calculator,FINANCE,Loans & Mortgages,192,74,38.54,B
+boat-loan-payment-calculator,FINANCE,Loans & Mortgages,242,74,30.58,B
+consolidation-loan-rate-calculator,FINANCE,Loans & Mortgages,240,74,30.83,B
+construction-loan-interest-calculator,FINANCE,Loans & Mortgages,198,74,37.37,B
+fha-loan-limit-calculator,FINANCE,Loans & Mortgages,243,74,30.45,B
+green-energy-loan-calculator,FINANCE,Loans & Mortgages,258,74,28.68,B
+interest-only-loan-payment-calculator,FINANCE,Loans & Mortgages,246,74,30.08,B
+loan-prepayment-penalty-calculator,FINANCE,Loans & Mortgages,252,74,29.37,B
+mortgage-refinance-savings-calculator,FINANCE,Loans & Mortgages,249,74,29.72,B
+mortgage-stress-test-calculator,FINANCE,Loans & Mortgages,257,74,28.79,B
+motorcycle-loan-payment-calculator,FINANCE,Loans & Mortgages,241,74,30.71,B
+step-up-loan-payment-calculator,FINANCE,Loans & Mortgages,257,74,28.79,B
+teaser-rate-mortgage-calculator,FINANCE,Loans & Mortgages,270,74,27.41,B
+home-loan-emi-calculator,FINANCE,Loans & Mortgages,279,74,26.52,B
+dscr-loan-qualifier-calculator,FINANCE,Loans & Mortgages,250,74,29.6,B
+solar-loan-calculator,FINANCE,Loans & Mortgages,264,74,28.03,B
+vacation-loan-calculator,FINANCE,Loans & Mortgages,268,74,27.61,B
+manufactured-home-loan-calculator,FINANCE,Loans & Mortgages,262,74,28.24,B
+shared-appreciation-mortgage-calculator,FINANCE,Loans & Mortgages,289,74,25.61,B
+wraparound-mortgage-calculator,FINANCE,Loans & Mortgages,293,74,25.26,B
+maximum-loan-amount-calculator,FINANCE,Loans & Mortgages,272,74,27.21,B
+loan-refinance-savings-calculator,FINANCE,Loans & Mortgages,259,74,28.57,B
+auto-loan-early-payoff-calculator,FINANCE,Loans & Mortgages,252,74,29.37,B
+auto-loan-monthly-payment-calculator,FINANCE,Loans & Mortgages,279,74,26.52,B
+bi-annual-payment-loan-calculator,FINANCE,Loans & Mortgages,268,74,27.61,B
+biweekly-mortgage-payment-calculator,FINANCE,Loans & Mortgages,268,74,27.61,B
+bridge-loan-cost-calculator,FINANCE,Loans & Mortgages,322,74,22.98,B
+combo-loan-calculator,FINANCE,Loans & Mortgages,322,74,22.98,B
+commercial-mortgage-calculator,FINANCE,Loans & Mortgages,306,74,24.18,B
+deferred-interest-loan-calculator,FINANCE,Loans & Mortgages,326,74,22.7,B
+emergency-loan-cost-calculator,FINANCE,Loans & Mortgages,322,74,22.98,B
+equipment-loan-payment-calculator,FINANCE,Loans & Mortgages,325,74,22.77,B
+extra-payment-mortgage-calculator,FINANCE,Loans & Mortgages,317,74,23.34,B
+home-equity-loan-vs-heloc-comparison,FINANCE,Loans & Mortgages,324,74,22.84,B
+loan-payoff-date-calculator,FINANCE,Loans & Mortgages,315,74,23.49,B
+loan-points-break-even-calculator,FINANCE,Loans & Mortgages,328,74,22.56,B
+microloan-repayment-calculator,FINANCE,Loans & Mortgages,300,74,24.67,B
+mobile-home-loan-calculator,FINANCE,Loans & Mortgages,333,74,22.22,B
+peer-to-peer-loan-cost-calculator,FINANCE,Loans & Mortgages,318,74,23.27,B
+personal-loan-total-interest-calculator,FINANCE,Loans & Mortgages,306,74,24.18,B
+private-student-loan-vs-federal-comparison,FINANCE,Loans & Mortgages,316,74,23.42,B
+solar-panel-loan-calculator,FINANCE,Loans & Mortgages,338,74,21.89,B
+step-down-loan-payment-calculator,FINANCE,Loans & Mortgages,310,74,23.87,B
+student-loan-burden-as-of-income-calculator,FINANCE,Loans & Mortgages,306,74,24.18,B
+student-loan-monthly-payment-calculator,FINANCE,Loans & Mortgages,326,74,22.7,B
+student-loan-payoff-calculator,FINANCE,Loans & Mortgages,500,74,14.8,A
+subsidized-vs-unsubsidized-loan-comparison,FINANCE,Loans & Mortgages,311,74,23.79,B
+timeshare-loan-cost-calculator,FINANCE,Loans & Mortgages,310,74,23.87,B
+va-loan-funding-fee-calculator,FINANCE,Loans & Mortgages,366,74,20.22,B
+va-mortgage-payment-calculator,FINANCE,Loans & Mortgages,1078,74,6.86,A
+weekly-loan-payment-calculator,FINANCE,Loans & Mortgages,301,74,24.58,B
+line-of-credit-interest-calculator,FINANCE,Loans & Mortgages,356,74,20.79,B
+mortgage-interest-deduction-calculator,FINANCE,Tax,339,74,21.83,B
+child-and-dependent-care-credit-calculator,FINANCE,Tax,402,74,18.41,A
+student-loan-interest-deduction-calculator,FINANCE,Tax,328,74,22.56,B
+loan-protection-insurance-cost-calculator,FINANCE,Insurance,344,74,21.51,B
+mortgage-life-insurance-vs-term-life-comparison,FINANCE,Insurance,380,74,19.47,A
+auto-insurance-premium-estimator,FINANCE,Insurance,372,74,19.89,A
+commercial-auto-insurance-estimator,FINANCE,Insurance,363,74,20.39,B
+long-term-care-insurance-cost-estimator,FINANCE,Insurance,363,74,20.39,B
+daily-interest-credit-calculator,FINANCE,Savings & Banking,375,74,19.73,A
+credit-card-annual-fee-breakeven-calculator,FINANCE,Debt & Credit,412,74,17.96,A
+credit-card-rewards-value-calculator,FINANCE,Debt & Credit,352,74,21.02,B
+credit-card-break-even-calculator,FINANCE,Debt & Credit,415,74,17.83,A
+credit-score-to-interest-rate-impact-calculator,FINANCE,Debt & Credit,408,74,18.14,A
+mortgage-to-rent-ratio-calculator,FINANCE,Real Estate Finance,398,74,18.59,A
+loan-constant-calculator,FINANCE,Real Estate Finance,992,74,7.46,A
+credit-card-interest-savings-from-extra-payment,FINANCE,Personal Finance,936,74,7.91,A
+flash-loan-arbitrage-calculator,FINANCE,Crypto & DeFi,1096,74,6.75,A
+medical-loan-calculator,FINANCE,Loans & Mortgages,895,74,8.27,A
+mortgage-tax-deduction-benefit-calculator,FINANCE,Loans & Mortgages,841,74,8.8,A
+medical-loan-payment-calculator,FINANCE,Loans & Mortgages,816,74,9.07,A
+crypto-tax-calculator,FINANCE,Crypto & DeFi,701,74,10.56,A
+heloc-home-equity-line-of-credit-payment-calculator,FINANCE,Loans & Mortgages,923,74,8.02,A
+revolving-credit-utilization-calculator,FINANCE,Loans & Mortgages,849,74,8.72,A
+credit-utilization-ratio-calculator,FINANCE,Debt & Credit,966,74,7.66,A
+credit-score-impact-estimator,FINANCE,Debt & Credit,425,74,17.41,A
+interest-rate-buy-down-roi-calculator,FINANCE,Loans & Mortgages,901,74,8.21,A
+total-interest-cost-calculator,FINANCE,Debt & Credit,961,74,7.7,A
+annual-percentage-rate-apr-calculator,FINANCE,Loans & Mortgages,881,74,8.4,A
+grace-period-interest-calculator,FINANCE,Loans & Mortgages,922,74,8.03,A
+interest-capitalization-calculator,FINANCE,Loans & Mortgages,850,74,8.71,A
+interest-rate-vs-apr-comparison,FINANCE,Loans & Mortgages,901,74,8.21,A
+total-interest-paid-calculator,FINANCE,Loans & Mortgages,892,74,8.3,A
+daily-interest-accrual-calculator,FINANCE,Loans & Mortgages,927,74,7.98,A
+inheritance-tax-calculator,FINANCE,Tax,541,74,13.68,A
+gift-tax-calculator,FINANCE,Tax,517,74,14.31,A
+freelancer-tax-calculator,FINANCE,Tax,260,74,28.46,B
+hourly-to-annual-salary-calculator,FINANCE,Tax,369,74,20.05,B
+interest-savings-calculator,FINANCE,Debt & Credit,945,74,7.83,A
+hourly-wage-to-annual-salary-calculator,FINANCE,Personal Finance,384,74,19.27,A
+stop-loss-percentage-calculator,FINANCE,Investment & Wealth,1052,74,7.03,A
+long-term-capital-gains-tax-estimator,FINANCE,Investment & Wealth,1031,74,7.18,A
+monte-carlo-retirement-simulation-simple,FINANCE,Investment & Wealth,1014,74,7.3,A
+after-tax-investment-return-calculator,FINANCE,Investment & Wealth,1067,74,6.94,A
+carried-interest-calculator,FINANCE,Investment & Wealth,996,74,7.43,A
+cash-back-vs-low-interest-calculator,FINANCE,Personal Finance,922,74,8.03,A
+insurance-combined-ratio-calculator,FINANCE,Insurance,1281,74,5.78,A
+health-insurance-calculator,FINANCE,Insurance,708,74,10.45,A
+disability-insurance-calculator,FINANCE,Insurance,746,74,9.92,A
+crypto-position-size-calculator,FINANCE,Crypto & DeFi,247,74,29.96,B
+closing-cost-calculator,FINANCE,Loans & Mortgages,168,74,44.05,B
+first-home-buyer-cost-calculator,FINANCE,Loans & Mortgages,912,74,8.11,A
+0-apr-promotional-period-cost-calculator,FINANCE,Loans & Mortgages,497,74,14.89,A
+asset-based-lending-cost-calculator,FINANCE,Loans & Mortgages,906,74,8.17,A
+buy-now-pay-later-true-cost-calculator,FINANCE,Loans & Mortgages,1012,74,7.31,A
+merchant-cash-advance-cost-calculator,FINANCE,Loans & Mortgages,916,74,8.08,A
+invoice-financing-cost-calculator,FINANCE,Loans & Mortgages,933,74,7.93,A
+invoice-factoring-cost-calculator,FINANCE,Loans & Mortgages,919,74,8.05,A
+unsecured-business-line-cost-calculator,FINANCE,Loans & Mortgages,947,74,7.81,A
+installment-debt-cost-calculator,FINANCE,Debt & Credit,992,74,7.46,A
+foreign-transaction-fee-cost-calculator,FINANCE,Debt & Credit,942,74,7.86,A
+revolving-debt-cost-calculator,FINANCE,Debt & Credit,984,74,7.52,A
+investment-concentration-risk-calculator,FINANCE,Investment & Wealth,1031,74,7.18,A
+alpha-investment-calculator,FINANCE,Investment & Wealth,967,74,7.65,A
+breakeven-investment-return-calculator,FINANCE,Investment & Wealth,1024,74,7.23,A
+dollar-return-on-investment-calculator,FINANCE,Investment & Wealth,974,74,7.6,A
+investment-break-even-calculator,FINANCE,Investment & Wealth,1050,74,7.05,A
+investment-return-vs-inflation-calculator,FINANCE,Investment & Wealth,990,74,7.47,A
+return-on-invested-capital-roic-calculator,FINANCE,Investment & Wealth,1010,74,7.33,A
+return-on-investment-roi-calculator,FINANCE,Investment & Wealth,465,74,15.91,A
+systematic-investment-plan-sip-calculator,FINANCE,Investment & Wealth,810,74,9.14,A
+time-horizon-investment-calculator,FINANCE,Investment & Wealth,1037,74,7.14,A
+dividend-reinvestment-drip-calculator,FINANCE,Investment & Wealth,810,74,9.14,A
+expected-value-of-investment-calculator,FINANCE,Investment & Wealth,953,74,7.76,A
+growth-rate-of-investment-calculator,FINANCE,Investment & Wealth,961,74,7.7,A
+investment-fee-drag-calculator,FINANCE,Investment & Wealth,1037,74,7.14,A
+index-fund-vs-active-fund-cost-comparison,FINANCE,Investment & Wealth,1070,74,6.92,A
+weighted-average-cost-of-capital-wacc-calculator,FINANCE,Investment & Wealth,852,74,8.69,A
+angel-investment-return-calculator,FINANCE,Investment & Wealth,818,74,9.05,A
+lump-sum-investment-calculator,FINANCE,Investment & Wealth,1007,74,7.35,A
+weighted-average-cost-of-capital-calculator,FINANCE,Investment & Wealth,978,74,7.57,A
+absorption-costing-vs-variable-costing-profit-comparison,FINANCE,Accounting & Financial Statements,719,74,10.29,A
+payment-to-income-ratio-calculator,FINANCE,Loans & Mortgages,857,74,8.63,A
+piti-payment-calculator,FINANCE,Loans & Mortgages,919,74,8.05,A
+prepayment-penalty-calculator,FINANCE,Loans & Mortgages,936,74,7.91,A
+lump-sum-extra-payment-savings-calculator,FINANCE,Loans & Mortgages,846,74,8.75,A
+down-payment-savings-calculator,FINANCE,Loans & Mortgages,921,74,8.03,A
+extra-payment-impact-calculator,FINANCE,Loans & Mortgages,871,74,8.5,A
+income-share-agreement-repayment-calculator,FINANCE,Loans & Mortgages,807,74,9.17,A
+monthly-debt-payment-calculator,FINANCE,Loans & Mortgages,756,74,9.79,A
+income-driven-repayment-idr-estimator,FINANCE,Loans & Mortgages,799,74,9.26,A
+collection-agency-fee-calculator,FINANCE,Debt & Credit,968,74,7.64,A
+minimum-payment-trap-calculator,FINANCE,Debt & Credit,943,74,7.85,A
+late-payment-fee-impact-calculator,FINANCE,Debt & Credit,958,74,7.72,A
+vacation-budget-calculator,FINANCE,Personal Finance,718,74,10.31,A
+grocery-budget-calculator,FINANCE,Personal Finance,684,74,10.82,A
+ethereum-gas-calculator,FINANCE,Crypto & DeFi,267,74,27.72,B
+retirement-savings-calculator,FINANCE,Retirement,584,74,12.67,A
+discounted-cash-flow-dcf-calculator,FINANCE,Investment & Wealth,841,74,8.8,A
+retirement-withdrawal-rate-calculator,FINANCE,Investment & Wealth,833,74,8.88,A
+4-rule-retirement-portfolio-calculator,FINANCE,Investment & Wealth,842,74,8.79,A
+retirement-savings-target-calculator,FINANCE,Investment & Wealth,842,74,8.79,A
+price-to-cash-flow-ratio-calculator,FINANCE,Investment & Wealth,802,74,9.23,A
+price-to-book-growth-pbg-calculator,FINANCE,Investment & Wealth,822,74,9,A
+stock-split-adjusted-price-calculator,FINANCE,Investment & Wealth,827,74,8.95,A
+total-return-calculator-dividends-price,FINANCE,Investment & Wealth,948,74,7.81,A
+treasury-bond-price-calculator,FINANCE,Investment & Wealth,871,74,8.5,A
+dividend-discount-model-calculator,FINANCE,Investment & Wealth,1014,74,7.3,A
+espp-discount-calculator,FINANCE,Investment & Wealth,866,74,8.55,A
+margin-of-safety-calculator,FINANCE,Investment & Wealth,836,74,8.85,A
+breakeven-stock-price-calculator,FINANCE,Investment & Wealth,956,74,7.74,A
+equipment-financing-calculator,FINANCE,Loans & Mortgages,912,74,8.11,A
+black-scholes-calculator,FINANCE,Investment & Wealth,492,74,15.04,A
+profitability-index-calculator,FINANCE,Investment & Wealth,759,74,9.75,A
+forex-profit-calculator,FINANCE,Investment & Wealth,1764,74,4.2,A
+debt-to-income-dti-ratio-calculator,FINANCE,Loans & Mortgages,742,74,9.97,A
+debt-service-coverage-ratio-dscr-calculator,FINANCE,Loans & Mortgages,762,74,9.71,A
+ltv-calculator,FINANCE,Loans & Mortgages,321,74,23.05,B
+buy-down-points-calculator,FINANCE,Loans & Mortgages,767,74,9.65,A
+merchant-cash-advance-calculator,FINANCE,Loans & Mortgages,785,74,9.43,A
+combined-ltv-calculator,FINANCE,Loans & Mortgages,739,74,10.01,A
+negative-amortization-calculator,FINANCE,Loans & Mortgages,787,74,9.4,A
+home-equity-line-draw-calculator,FINANCE,Loans & Mortgages,809,74,9.15,A
+amortization-schedule-builder,FINANCE,Loans & Mortgages,776,74,9.54,A
+debt-payoff-avalanche-calculator,FINANCE,Loans & Mortgages,764,74,9.69,A
+construction-draw-schedule-calculator,FINANCE,Loans & Mortgages,793,74,9.33,A
+rule-of-78-rebate-calculator,FINANCE,Loans & Mortgages,822,74,9,A
+escrow-reserve-calculator,FINANCE,Loans & Mortgages,976,74,7.58,A
+debt-payoff-snowball-calculator,FINANCE,Loans & Mortgages,1010,74,7.33,A
+reverse-amortization-calculator,FINANCE,Loans & Mortgages,953,74,7.76,A
+arm-vs-fixed-rate-comparison-calculator,FINANCE,Loans & Mortgages,972,74,7.61,A
+asset-based-lending-calculator,FINANCE,Loans & Mortgages,939,74,7.88,A
+pmi-removal-date-calculator,FINANCE,Loans & Mortgages,2311,74,3.2,A
+amt-calculator,FINANCE,Tax,1092,74,6.78,A
+term-life-vs-whole-life-calculator,FINANCE,Insurance,729,74,10.15,A
+fixed-charge-coverage-ratio-calculator,FINANCE,Debt & Credit,448,74,16.52,A
+housing-expense-ratio-calculator,FINANCE,Debt & Credit,937,74,7.9,A
+total-debt-service-ratio-calculator,FINANCE,Debt & Credit,969,74,7.64,A
+debt-stress-ratio-calculator,FINANCE,Debt & Credit,966,74,7.66,A
+debt-ratio-calculator,FINANCE,Debt & Credit,978,74,7.57,A
+debt-to-asset-ratio-calculator,FINANCE,Debt & Credit,531,74,13.94,A
+balance-transfer-break-even-calculator,FINANCE,Debt & Credit,968,74,7.64,A
+charge-off-rate-calculator,FINANCE,Debt & Credit,940,74,7.87,A
+bankruptcy-means-test-calculator,FINANCE,Debt & Credit,962,74,7.69,A
+good-debt-vs-bad-debt-calculator,FINANCE,Debt & Credit,1024,74,7.23,A
+debt-consolidation-savings-calculator,FINANCE,Debt & Credit,969,74,7.64,A
+debt-payoff-timeline-calculator,FINANCE,Debt & Credit,930,74,7.96,A
+emergency-fund-vs-debt-payoff-calculator,FINANCE,Debt & Credit,954,74,7.76,A
+debt-snowflake-calculator,FINANCE,Debt & Credit,865,74,8.55,A
+net-debt-calculator,FINANCE,Debt & Credit,858,74,8.62,A
+debt-free-date-calculator,FINANCE,Debt & Credit,814,74,9.09,A
+debt-to-equity-personal-calculator,FINANCE,Debt & Credit,849,74,8.72,A
+rule-of-78-early-payoff-calculator,FINANCE,Debt & Credit,889,74,8.32,A
+pay-off-debt-vs-invest-calculator,FINANCE,Debt & Credit,812,74,9.11,A
+debt-payoff-comparison-calculator,FINANCE,Debt & Credit,813,74,9.1,A
+pro-forma-real-estate-analysis-calculator,FINANCE,Real Estate Finance,1032,74,7.17,A
+sale-leaseback-value-calculator,FINANCE,Real Estate Finance,937,74,7.9,A
+rental-property-depreciation-calculator,FINANCE,Real Estate Finance,948,74,7.81,A
+freelancer-rate-calculator,FINANCE,Personal Finance,274,74,27.01,B
+token-burn-rate-calculator,FINANCE,Cryptocurrency (Offline Math),398,74,18.59,A
+cold-wallet-key-entropy-calculator,FINANCE,Cryptocurrency (Offline Math),1044,74,7.09,A
+staking-rewards-calculator,FINANCE,Crypto & DeFi,482,74,15.35,A
+bitcoin-mining-calculator,FINANCE,Crypto & DeFi,651,74,11.37,A
+barista-fire-calculator,FINANCE,Retirement,657,74,11.26,A
+required-minimum-distribution-calculator,FINANCE,Retirement,741,74,9.99,A
+backdoor-roth-ira-calculator,FINANCE,Retirement,699,74,10.59,A
+absolute-return-calculator,FINANCE,Investment & Wealth,597,74,12.4,A
+dividend-payout-ratio-calculator,FINANCE,Investment & Wealth,824,74,8.98,A
+modified-duration-calculator,FINANCE,Investment & Wealth,307,74,24.1,B
+earnings-per-share-calculator,FINANCE,Investment & Wealth,601,74,12.31,A
+put-call-parity-calculator,FINANCE,Investment & Wealth,518,74,14.29,A
+market-neutral-return-calculator,FINANCE,Investment & Wealth,330,74,22.42,B
+greeks-calculator,FINANCE,Investment & Wealth,352,74,21.02,B
+convexity-calculator,FINANCE,Investment & Wealth,582,74,12.71,A
+book-value-per-share-calculator,FINANCE,Investment & Wealth,370,74,20,B
+beta-calculator,FINANCE,Investment & Wealth,791,74,9.36,A
+equivalent-annual-annuity-calculator,FINANCE,Investment & Wealth,602,74,12.29,A
+weighted-average-yield-calculator,FINANCE,Investment & Wealth,527,74,14.04,A
+preferred-stock-valuation-calculator,FINANCE,Investment & Wealth,600,74,12.33,A
+inventory-turnover-ratio-calculator,FINANCE,Accounting & Financial Statements,287,74,25.78,B
+total-debt-ratio-calculator,FINANCE,Accounting & Financial Statements,1818,74,4.07,A
+auto-loan-vs-lease-comparison-calculator,FINANCE,Loans & Mortgages,629,74,11.76,A
+times-interest-earned-calculator,BUSINESS,Business Finance,626,74,11.82,A
+net-profit-margin-calculator,BUSINESS,Business Finance,448,74,16.52,A
+absorption-vs-variable-costing-calculator,BUSINESS,Business Finance,1274,74,5.81,A
+customer-acquisition-cost-calculator,BUSINESS,Business Finance,596,74,12.42,A
+gross-margin-calculator,BUSINESS,Business Finance,565,74,13.1,A
+operating-margin-calculator,BUSINESS,Business Finance,316,74,23.42,B
+ebitda-margin-calculator,BUSINESS,Business Finance,743,74,9.96,A
+business-valuation-calculator,BUSINESS,Business Finance,456,74,16.23,A
+debt-service-coverage-ratio-calculator,BUSINESS,Business Finance,387,74,19.12,A
+quick-ratio-calculator,BUSINESS,Business Finance,909,74,8.14,A
+debt-to-equity-calculator,BUSINESS,Business Finance,573,74,12.91,A
+cash-conversion-cycle-calculator,BUSINESS,Business Finance,459,74,16.12,A
+burn-rate-calculator,BUSINESS,Business Finance,482,74,15.35,A
+lifetime-value-calculator,BUSINESS,Business Finance,344,74,21.51,B
+net-present-value-calculator,BUSINESS,Business Finance,770,74,9.61,A
+free-cash-flow-calculator,BUSINESS,Business Finance,716,74,10.34,A
+accounts-receivable-calculator,BUSINESS,Business Finance,1236,74,5.99,A
+return-on-equity-calculator,BUSINESS,Business Finance,860,74,8.6,A
+return-on-assets-calculator,BUSINESS,Business Finance,522,74,14.18,A
+wacc-calculator,BUSINESS,Business Finance,433,74,17.09,A
+asset-turnover-ratio-calculator,BUSINESS,Business Finance,607,74,12.19,A
+cash-ratio-calculator,BUSINESS,Business Finance,552,74,13.41,A
+free-cash-flow-to-equity-calculator,BUSINESS,Business Finance,763,74,9.7,A
+return-on-capital-employed-calculator,BUSINESS,Business Finance,470,74,15.74,A
+return-on-invested-capital-calculator,BUSINESS,Business Finance,449,74,16.48,A
+equity-multiplier-calculator,BUSINESS,Business Finance,535,74,13.83,A
+freelance-rate-calculator,BUSINESS,Business Finance,875,74,8.46,A
+ecommerce-revenue-calculator,BUSINESS,Business Finance,846,74,8.75,A
+enterprise-value-calculator,BUSINESS,Business Finance,726,74,10.19,A
+operating-cash-flow-calculator,BUSINESS,Business Finance,471,74,15.71,A
+free-cash-flow-to-firm-calculator,BUSINESS,Business Finance,662,74,11.18,A
+insurance-cost-per-shipment-calculator,BUSINESS,Logistics & Trade,439,74,16.86,A
+shipping-insurance-cost-calculator,BUSINESS,Logistics & Trade,823,74,8.99,A
+trade-credit-days-calculator,BUSINESS,Logistics & Trade,428,74,17.29,A
+trade-credit-terms-calculator,BUSINESS,Business Finance,402,74,18.41,A
+break-bulk-cargo-cost-calculator,BUSINESS,Logistics & Trade,870,74,8.51,A
+carrying-cost-of-inventory-calculator,BUSINESS,Operations & Supply Chain,374,74,19.79,A
+carbon-footprint-per-shipment-calculator,BUSINESS,Logistics & Trade,395,74,18.73,A
+carrier-rate-comparison-calculator,BUSINESS,Logistics & Trade,359,74,20.61,B
+carrier-performance-score-calculator,BUSINESS,Logistics & Trade,388,74,19.07,A
+margin-of-safety-percentage-calculator,BUSINESS,Business Finance,406,74,18.23,A
+depreciation-tax-shield-calculator,BUSINESS,Business Finance,500,74,14.8,A
+interest-coverage-ratio-calculator,BUSINESS,Business Finance,373,74,19.84,A
+lean-waste-percentage-calculator,BUSINESS,Operations & Supply Chain,440,74,16.82,A
+vendor-scorecard-rating-calculator,BUSINESS,Operations & Supply Chain,268,74,27.61,B
+pay-raise-percentage-calculator,BUSINESS,HR & Payroll,345,74,21.45,B
+variable-pay-percentage-calculator,BUSINESS,HR & Payroll,420,74,17.62,A
+bonus-percentage-calculator,BUSINESS,HR & Payroll,491,74,15.07,A
+employer-payroll-tax-calculator,BUSINESS,HR & Payroll,427,74,17.33,A
+job-classification-salary-band-calculator,BUSINESS,HR & Payroll,339,74,21.83,B
+salary-benchmark-percentile-calculator,BUSINESS,HR & Payroll,404,74,18.32,A
+job-offer-net-salary-calculator,BUSINESS,HR & Payroll,405,74,18.27,A
+salary-band-range-calculator,BUSINESS,HR & Payroll,329,74,22.49,B
+annual-salary-to-hourly-rate-calculator,BUSINESS,HR & Payroll,486,74,15.23,A
+salary-grade-spread-calculator,BUSINESS,HR & Payroll,419,74,17.66,A
+predictable-revenue-percentage-calculator,BUSINESS,Entrepreneurship & Strategy,358,74,20.67,B
+resource-loading-percentage-calculator,BUSINESS,Project Management & Finance,357,74,20.73,B
+employer-national-insurance-contribution-calculator,BUSINESS,HR & Payroll,394,74,18.78,A
+time-and-materials-budget-calculator,BUSINESS,Project Management & Finance,333,74,22.22,B
+freight-cost-to-revenue-ratio-calculator,BUSINESS,Logistics & Trade,332,74,22.29,B
+air-freight-cost-estimator,BUSINESS,Logistics & Trade,1007,74,7.35,A
+bonded-warehouse-cost-calculator,BUSINESS,Logistics & Trade,352,74,21.02,B
+customs-clearance-cost-estimator,BUSINESS,Logistics & Trade,446,74,16.59,A
+incoterms-cost-impact-calculator,BUSINESS,Logistics & Trade,330,74,22.42,B
+incoterms-landed-cost-calculator,BUSINESS,Logistics & Trade,404,74,18.32,A
+port-handling-cost-calculator,BUSINESS,Logistics & Trade,426,74,17.37,A
+trade-finance-cost-calculator,BUSINESS,Logistics & Trade,446,74,16.59,A
+cold-chain-compliance-cost-calculator,BUSINESS,Logistics & Trade,320,74,23.13,B
+consignment-inventory-cost-calculator,BUSINESS,Logistics & Trade,1448,74,5.11,A
+cost-per-shipment-calculator,BUSINESS,Logistics & Trade,420,74,17.62,A
+ddp-vs-exw-cost-comparison-calculator,BUSINESS,Logistics & Trade,464,74,15.95,A
+dead-freight-cost-calculator,BUSINESS,Logistics & Trade,401,74,18.45,A
+demurrage-cost-calculator,BUSINESS,Logistics & Trade,464,74,15.95,A
+import-clearance-time-cost-calculator,BUSINESS,Logistics & Trade,359,74,20.61,B
+international-shipping-cost-estimator,BUSINESS,Logistics & Trade,451,74,16.41,A
+last-mile-delivery-cost-calculator,BUSINESS,Logistics & Trade,418,74,17.7,A
+logistics-cost-per-unit-calculator,BUSINESS,Logistics & Trade,338,74,21.89,B
+port-dwell-time-cost-calculator,BUSINESS,Logistics & Trade,436,74,16.97,A
+returns-processing-cost-calculator,BUSINESS,Logistics & Trade,415,74,17.83,A
+shipping-weight-cost-calculator,BUSINESS,Logistics & Trade,363,74,20.39,B
+transit-time-cost-calculator,BUSINESS,Logistics & Trade,457,74,16.19,A
+unit-load-cost-calculator,BUSINESS,Logistics & Trade,443,74,16.7,A
+delivery-cost-per-mile-calculator,BUSINESS,Logistics & Trade,389,74,19.02,A
+distribution-network-cost-calculator,BUSINESS,Logistics & Trade,398,74,18.59,A
+expedited-shipping-cost-premium-calculator,BUSINESS,Logistics & Trade,409,74,18.09,A
+export-documentation-cost-calculator,BUSINESS,Logistics & Trade,343,74,21.57,B
+multi-modal-transportation-cost-calculator,BUSINESS,Logistics & Trade,412,74,17.96,A
+reverse-logistics-cost-calculator,BUSINESS,Logistics & Trade,436,74,16.97,A
+sku-storage-cost-calculator,BUSINESS,Logistics & Trade,419,74,17.66,A
+sea-vs-air-freight-cost-comparison-calculator,BUSINESS,Logistics & Trade,359,74,20.61,B
+supply-chain-cost-as-of-sales-calculator,BUSINESS,Logistics & Trade,354,74,20.9,B
+tariff-classification-cost-estimator,BUSINESS,Logistics & Trade,373,74,19.84,A
+vessel-turnaround-cost-calculator,BUSINESS,Logistics & Trade,325,74,22.77,B
+warehouse-cost-per-pallet-calculator,BUSINESS,Logistics & Trade,345,74,21.45,B
+return-on-marketing-investment-calculator,BUSINESS,Business Finance,358,74,20.67,B
+operating-profit-margin-calculator,BUSINESS,Business Finance,319,74,23.2,B
+gross-profit-margin-calculator,BUSINESS,Business Finance,319,74,23.2,B
+franchise-roi-calculator,BUSINESS,Business Finance,681,74,10.87,A
+cost-to-income-ratio-calculator,BUSINESS,Business Finance,258,74,28.68,B
+factoring-cost-calculator,BUSINESS,Business Finance,737,74,10.04,A
+standard-costing-variance-calculator,BUSINESS,Business Finance,714,74,10.36,A
+incremental-cost-calculator,BUSINESS,Business Finance,730,74,10.14,A
+sku-proliferation-cost-calculator,BUSINESS,Operations & Supply Chain,723,74,10.24,A
+3pl-vs-in-house-logistics-cost-calculator,BUSINESS,Operations & Supply Chain,657,74,11.26,A
+distribution-center-cost-calculator,BUSINESS,Operations & Supply Chain,691,74,10.71,A
+freight-cost-per-unit-calculator,BUSINESS,Operations & Supply Chain,299,74,24.75,B
+logistics-cost-as-of-revenue-calculator,BUSINESS,Operations & Supply Chain,312,74,23.72,B
+unit-cost-calculator,BUSINESS,Operations & Supply Chain,744,74,9.95,A
+shipping-cost-per-order-calculator,BUSINESS,Operations & Supply Chain,662,74,11.18,A
+stock-out-cost-calculator,BUSINESS,Operations & Supply Chain,684,74,10.82,A
+total-cost-of-ownership-supply-chain-calculator,BUSINESS,Operations & Supply Chain,669,74,11.06,A
+inventory-holding-cost-calculator,BUSINESS,Operations & Supply Chain,686,74,10.79,A
+make-vs-buy-cost-calculator,BUSINESS,Operations & Supply Chain,663,74,11.16,A
+setup-cost-calculator,BUSINESS,Operations & Supply Chain,656,74,11.28,A
+standard-cost-variance-calculator,BUSINESS,Operations & Supply Chain,683,74,10.83,A
+transportation-cost-per-mile-calculator,BUSINESS,Operations & Supply Chain,672,74,11.01,A
+training-roi-calculator,BUSINESS,HR & Payroll,681,74,10.87,A
+employee-engagement-score-roi-calculator,BUSINESS,HR & Payroll,676,74,10.95,A
+wellness-program-roi-calculator,BUSINESS,HR & Payroll,681,74,10.87,A
+disability-leave-cost-calculator,BUSINESS,HR & Payroll,662,74,11.18,A
+fmla-leave-cost-calculator,BUSINESS,HR & Payroll,664,74,11.14,A
+replacement-hire-cost-calculator,BUSINESS,HR & Payroll,671,74,11.03,A
+vacancy-cost-calculator,BUSINESS,HR & Payroll,702,74,10.54,A
+worker-classification-cost-comparison-employee-vs-contractor,BUSINESS,HR & Payroll,648,74,11.42,A
+benefits-cost-per-employee-calculator,BUSINESS,HR & Payroll,649,74,11.4,A
+cost-of-living-adjustment-cola-calculator,BUSINESS,HR & Payroll,408,74,18.14,A
+dependent-coverage-cost-calculator,BUSINESS,HR & Payroll,572,74,12.94,A
+employer-total-compensation-cost-calculator,BUSINESS,HR & Payroll,687,74,10.77,A
+health-benefit-cost-per-employee-calculator,BUSINESS,HR & Payroll,670,74,11.04,A
+presenteeism-cost-calculator,BUSINESS,HR & Payroll,692,74,10.69,A
+training-cost-per-employee-calculator,BUSINESS,HR & Payroll,683,74,10.83,A
+absenteeism-cost-calculator,BUSINESS,HR & Payroll,662,74,11.18,A
+cost-per-hire-calculator,BUSINESS,HR & Payroll,684,74,10.82,A
+employee-retention-cost-savings-calculator,BUSINESS,HR & Payroll,680,74,10.88,A
+employee-turnover-cost-calculator,BUSINESS,HR & Payroll,669,74,11.06,A
+group-health-premium-cost-calculator,BUSINESS,HR & Payroll,663,74,11.16,A
+new-hire-cost-calculator,BUSINESS,HR & Payroll,644,74,11.49,A
+overtime-vs-hiring-cost-comparison-calculator,BUSINESS,HR & Payroll,692,74,10.69,A
+sick-day-cost-calculator,BUSINESS,HR & Payroll,675,74,10.96,A
+geographic-expansion-roi-calculator,BUSINESS,Entrepreneurship & Strategy,693,74,10.68,A
+value-proposition-roi-calculator,BUSINESS,Entrepreneurship & Strategy,656,74,11.28,A
+innovation-investment-roi-calculator,BUSINESS,Entrepreneurship & Strategy,661,74,11.2,A
+pivot-cost-estimator,BUSINESS,Entrepreneurship & Strategy,634,74,11.67,A
+scaling-cost-calculator,BUSINESS,Entrepreneurship & Strategy,651,74,11.37,A
+switching-cost-value-calculator,BUSINESS,Entrepreneurship & Strategy,681,74,10.87,A
+value-chain-cost-reduction-calculator,BUSINESS,Entrepreneurship & Strategy,687,74,10.77,A
+mvp-cost-estimator,BUSINESS,Entrepreneurship & Strategy,671,74,11.03,A
+market-entry-cost-estimator,BUSINESS,Entrepreneurship & Strategy,656,74,11.28,A
+regulatory-cost-impact-calculator,BUSINESS,Entrepreneurship & Strategy,663,74,11.16,A
+roi-payback-period-calculator,BUSINESS,Project Management & Finance,662,74,11.18,A
+capital-expenditure-roi-calculator,BUSINESS,Project Management & Finance,683,74,10.83,A
+project-roi-calculator,BUSINESS,Project Management & Finance,542,74,13.65,A
+discounted-project-roi-calculator,BUSINESS,Project Management & Finance,549,74,13.48,A
+benefit-cost-ratio-calculator,BUSINESS,Project Management & Finance,545,74,13.58,A
+earned-value-to-actual-cost-ratio-calculator,BUSINESS,Project Management & Finance,564,74,13.12,A
+bug-fix-cost-calculator,BUSINESS,Project Management & Finance,538,74,13.75,A
+cost-variance-cv-calculator,BUSINESS,Project Management & Finance,536,74,13.81,A
+cumulative-cost-curve-calculator,BUSINESS,Project Management & Finance,515,74,14.37,A
+indirect-cost-rate-calculator,BUSINESS,Project Management & Finance,530,74,13.96,A
+project-cost-estimate-calculator,BUSINESS,Project Management & Finance,529,74,13.99,A
+project-resource-cost-calculator,BUSINESS,Project Management & Finance,514,74,14.4,A
+total-project-labor-cost-calculator,BUSINESS,Project Management & Finance,522,74,14.18,A
+change-request-cost-impact-calculator,BUSINESS,Project Management & Finance,517,74,14.31,A
+labor-cost-burn-rate-calculator,BUSINESS,Project Management & Finance,381,74,19.42,A
+project-cost-density-calculator,BUSINESS,Project Management & Finance,561,74,13.19,A
+rework-cost-calculator,BUSINESS,Project Management & Finance,588,74,12.59,A
+staff-augmentation-cost-calculator,BUSINESS,Project Management & Finance,585,74,12.65,A
+weighted-average-cost-of-project-calculator,BUSINESS,Project Management & Finance,620,74,11.94,A
+work-breakdown-structure-cost-calculator,BUSINESS,Project Management & Finance,573,74,12.91,A
+cost-performance-index-cpi-calculator,BUSINESS,Project Management & Finance,593,74,12.48,A
+milestone-slip-cost-calculator,BUSINESS,Project Management & Finance,601,74,12.31,A
+quality-cost-calculator-copq,BUSINESS,Project Management & Finance,576,74,12.85,A
+scope-creep-cost-calculator,BUSINESS,Project Management & Finance,563,74,13.14,A
+time-cost-trade-off-calculator,BUSINESS,Project Management & Finance,569,74,13.01,A
+volume-discount-profitability-calculator,BUSINESS,Pricing & Revenue,654,74,11.31,A
+cost-plus-pricing-calculator,BUSINESS,Pricing & Revenue,684,74,10.82,A
+fixed-cost-absorption-rate-calculator,BUSINESS,Pricing & Revenue,617,74,11.99,A
+price-floor-from-variable-costs-calculator,BUSINESS,Pricing & Revenue,574,74,12.89,A
+demand-generation-roi-calculator,BUSINESS,Sales & Marketing,568,74,13.03,A
+advertising-roi-calculator,BUSINESS,Sales & Marketing,559,74,13.24,A
+influencer-marketing-roi-calculator,BUSINESS,Sales & Marketing,546,74,13.55,A
+content-asset-roi-calculator,BUSINESS,Sales & Marketing,585,74,12.65,A
+podcast-advertising-roi-calculator,BUSINESS,Sales & Marketing,545,74,13.58,A
+retention-marketing-roi-calculator,BUSINESS,Sales & Marketing,555,74,13.33,A
+trade-show-roi-calculator,BUSINESS,Sales & Marketing,537,74,13.78,A
+organic-traffic-roi-calculator,BUSINESS,Sales & Marketing,550,74,13.45,A
+average-handle-time-cost-calculator,BUSINESS,Sales & Marketing,588,74,12.59,A
+cost-per-acquisition-cpa-calculator,BUSINESS,Sales & Marketing,552,74,13.41,A
+cost-per-click-cpc-calculator,BUSINESS,Sales & Marketing,388,74,19.07,A
+inbound-vs-outbound-lead-cost-comparison,BUSINESS,Sales & Marketing,424,74,17.45,A
+advertising-cost-of-sale-acos-calculator,BUSINESS,Sales & Marketing,387,74,19.12,A
+cost-per-impression-cpm-calculator,BUSINESS,Sales & Marketing,363,74,20.39,B
+cost-per-lead-cpl-calculator,BUSINESS,Sales & Marketing,410,74,18.05,A
+cost-per-view-cpv-calculator,BUSINESS,Sales & Marketing,378,74,19.58,A
+metered-billing-cost-calculator,BUSINESS,SaaS & Startups,388,74,19.07,A
+support-cost-per-ticket-calculator,BUSINESS,SaaS & Startups,388,74,19.07,A
+onboarding-cost-per-customer-calculator,BUSINESS,SaaS & Startups,372,74,19.89,A
+support-cost-per-customer-calculator,BUSINESS,SaaS & Startups,401,74,18.45,A
+drop-shipping-vs-wholesale-margin-calculator,BUSINESS,Logistics & Trade,427,74,17.33,A
+shipping-margin-calculator,BUSINESS,Logistics & Trade,365,74,20.27,B
+drop-ship-margin-calculator,BUSINESS,Logistics & Trade,415,74,17.83,A
+business-valuation-ebitda-multiple-calculator,BUSINESS,Entrepreneurship & Strategy,415,74,17.83,A
+business-valuation-revenue-multiple-calculator,BUSINESS,Entrepreneurship & Strategy,391,74,18.93,A
+current-ratio-calculator,BUSINESS,Business Finance,704,74,10.51,A
+payable-days-calculator,BUSINESS,Business Finance,750,74,9.87,A
+dupont-analysis-calculator,BUSINESS,Business Finance,802,74,9.23,A
+inventory-days-calculator,BUSINESS,Business Finance,664,74,11.14,A
+altman-z-score-calculator,BUSINESS,Business Finance,1054,74,7.02,A
+piotroski-f-score-calculator,BUSINESS,Business Finance,784,74,9.44,A
+dilution-calculator,BUSINESS,Business Finance,863,74,8.57,A
+receivable-days-calculator,BUSINESS,Business Finance,689,74,10.74,A
+replenishment-lead-time-calculator,BUSINESS,Operations & Supply Chain,328,74,22.56,B
+overhead-absorption-calculator,BUSINESS,Operations & Supply Chain,236,3,1.27,A
+headcount-to-revenue-ratio-calculator,BUSINESS,HR & Payroll,828,74,8.94,A
+project-burn-rate-calculator,BUSINESS,Project Management & Finance,387,74,19.12,A
+defensive-interval-ratio-calculator,BUSINESS,Business Finance,847,74,8.74,A
+working-capital-turnover-calculator,BUSINESS,Business Finance,645,74,11.47,A
+fixed-asset-turnover-calculator,BUSINESS,Business Finance,691,74,10.71,A
+average-revenue-per-user-calculator,BUSINESS,SaaS & Startups,597,74,12.4,A
+annual-recurring-revenue-calculator,BUSINESS,SaaS & Startups,626,74,11.82,A
+pregnancy-calculator,HEALTH,Pregnancy & Fertility,745,74,9.93,A
+calorie-calculator,HEALTH,Nutrition & Diet,764,74,9.69,A
+carb-calculator,HEALTH,Nutrition & Diet,296,74,25,B
+body-fat-percentage-calculator,HEALTH,Body Metrics & Anthropometry,756,74,9.79,A
+bmi-calculator,HEALTH,Body Metrics & Anthropometry,790,74,9.37,A
+bmi-prime-calculator,HEALTH,Body Metrics & Anthropometry,1454,74,5.09,A
+bmi-percentile-calculator,HEALTH,Body Metrics & Anthropometry,415,74,17.83,A
+pediatric-bmi-calculator,HEALTH,Body Metrics & Anthropometry,1250,74,5.92,A
+calories-burned-calculator,HEALTH,Fitness & Exercise,284,74,26.06,B
+calorie-deficit-calculator,HEALTH,Fitness & Exercise,323,74,22.91,B
+calories-burned-walking,HEALTH,Fitness & Exercise,1231,74,6.01,A
+bmi-classification-calculator,HEALTH,Clinical & Medical,323,74,22.91,B
+running-calorie-calculator,HEALTH,Running & Endurance,411,74,18,A
+walking-calorie-calculator,HEALTH,Running & Endurance,434,74,17.05,A
+fitness-age-calculator,HEALTH,Body Metrics & Anthropometry,1390,74,5.32,A
+ovulation-calculator,HEALTH,Pregnancy & Fertility,282,74,26.24,B
+fertility-calculator,HEALTH,Pregnancy & Fertility,293,74,25.26,B
+period-calculator,HEALTH,Pregnancy & Fertility,386,74,19.17,A
+ivf-due-date-calculator,HEALTH,Pregnancy & Fertility,994,74,7.44,A
+conception-date-calculator,HEALTH,Pregnancy & Fertility,659,74,11.23,A
+due-date-calculator,HEALTH,Pregnancy & Fertility,305,74,24.26,B
+conception-calculator,HEALTH,Pregnancy & Fertility,354,74,20.9,B
+postpartum-weight-loss-calculator,HEALTH,Pregnancy & Fertility,1605,74,4.61,A
+water-intake-calculator,HEALTH,Nutrition & Diet,474,74,15.61,A
+nutrient-timing-calculator,HEALTH,Nutrition & Diet,1168,74,6.34,A
+macro-calculator,HEALTH,Nutrition & Diet,608,74,12.17,A
+protein-intake-calculator,HEALTH,Nutrition & Diet,376,74,19.68,A
+glycemic-index-calculator,HEALTH,Nutrition & Diet,1526,74,4.85,A
+omega-3-calculator,HEALTH,Nutrition & Diet,1367,74,5.41,A
+intermittent-fasting-calculator,HEALTH,Nutrition & Diet,432,74,17.13,A
+fat-intake-calculator,HEALTH,Nutrition & Diet,275,74,26.91,B
+glycemic-load-calculator,HEALTH,Nutrition & Diet,533,74,13.88,A
+vitamin-d-calculator,HEALTH,Nutrition & Diet,1254,74,5.9,A
+waist-to-hip-ratio-calculator,HEALTH,Body Metrics & Anthropometry,329,74,22.49,B
+bmr-calculator,HEALTH,Body Metrics & Anthropometry,739,74,10.01,A
+ideal-weight-calculator,HEALTH,Body Metrics & Anthropometry,289,74,25.61,B
+visceral-fat-calculator,HEALTH,Body Metrics & Anthropometry,803,74,9.22,A
+body-frame-size-calculator,HEALTH,Body Metrics & Anthropometry,1480,74,5,A
+max-heart-rate-calculator,HEALTH,Body Metrics & Anthropometry,864,74,8.56,A
+lean-mass-calculator,HEALTH,Body Metrics & Anthropometry,303,74,24.42,B
+body-fat-calculator,HEALTH,Body Metrics & Anthropometry,305,74,24.26,B
+lean-body-mass-calculator,HEALTH,Body Metrics & Anthropometry,308,74,24.03,B
+adjusted-body-weight-calculator,HEALTH,Body Metrics & Anthropometry,927,74,7.98,A
+body-surface-area-calculator,HEALTH,Body Metrics & Anthropometry,294,74,25.17,B
+ponderal-index-calculator,HEALTH,Body Metrics & Anthropometry,969,74,7.64,A
+creatinine-clearance-calculator,HEALTH,Body Metrics & Anthropometry,1229,74,6.02,A
+healthy-weight-range-calculator,HEALTH,Body Metrics & Anthropometry,672,74,11.01,A
+tdee-calculator,HEALTH,Body Metrics & Anthropometry,367,74,20.16,B
+army-body-fat-calculator,HEALTH,Body Metrics & Anthropometry,846,74,8.75,A
+overweight-calculator,HEALTH,Body Metrics & Anthropometry,719,74,10.29,A
+mean-arterial-pressure-calculator,HEALTH,Body Metrics & Anthropometry,721,74,10.26,A
+fat-free-mass-calculator,HEALTH,Body Metrics & Anthropometry,745,74,9.93,A
+navy-body-fat-calculator,HEALTH,Body Metrics & Anthropometry,852,74,8.69,A
+child-height-predictor,HEALTH,Pediatric Health,793,74,9.33,A
+infant-milk-calculator,HEALTH,Pediatric Health,661,74,11.2,A
+apgar-score-calculator,HEALTH,Pediatric Health,606,74,12.21,A
+gfr-calculator,HEALTH,Fitness & Exercise,268,74,27.61,B
+bac-calculator,HEALTH,Fitness & Exercise,699,74,10.59,A
+target-heart-rate-calculator,HEALTH,Fitness & Exercise,350,74,21.14,B
+one-rep-max-calculator,HEALTH,Fitness & Exercise,751,74,9.85,A
+sleep-calculator,HEALTH,Fitness & Exercise,358,74,20.67,B
+pace-calculator,HEALTH,Fitness & Exercise,278,74,26.62,B
+vo2-max-calculator,HEALTH,Fitness & Exercise,318,74,23.27,B
+heart-rate-recovery-calculator,HEALTH,Fitness & Exercise,739,74,10.01,A
+hydration-calculator,HEALTH,Clinical & Medical,365,74,20.27,B
+blood-volume-calculator,HEALTH,Clinical & Medical,556,74,13.31,A
+bishop-score-calculator,HEALTH,Clinical & Medical,672,74,11.01,A
+glasgow-coma-scale-calculator,HEALTH,Clinical & Medical,733,74,10.1,A
+chads2-score-calculator,HEALTH,Clinical & Medical,635,74,11.65,A
+cha2ds2-vasc-score-calculator,HEALTH,Clinical & Medical,589,74,12.56,A
+blood-pressure-category-calculator,HEALTH,Clinical & Medical,311,74,23.79,B
+vaccination-schedule-calculator,HEALTH,Clinical & Medical,581,74,12.74,A
+pulse-ox-calculator,HEALTH,Clinical & Medical,595,74,12.44,A
+blood-donation-calculator,HEALTH,Clinical & Medical,450,74,16.44,A
+sleep-debt-calculator,HEALTH,Clinical & Medical,367,74,20.16,B
+fertility-window-calculator,HEALTH,Clinical & Medical,617,74,11.99,A
+hemoglobin-calculator,HEALTH,Clinical & Medical,625,74,11.84,A
+fever-calculator,HEALTH,Clinical & Medical,737,74,10.04,A
+pace-converter,HEALTH,Running & Endurance,290,74,25.52,B
+cycling-power-calculator,HEALTH,Cycling & Water Sports,379,74,19.53,A
+syntax-score-complexity-calculator,HEALTH,Medical Risk & Clinical Scores,1176,74,6.29,A
+low-carb-diet-adherence-score-calculator,HEALTH,Nutrition & Diet,1305,74,5.67,A
+thyroid-risk-score-calculator,HEALTH,Medical Risk & Clinical Scores,1062,74,6.97,A
+cardiovascular-risk-score-calculator,HEALTH,Medical Risk & Clinical Scores,1273,74,5.81,A
+calorie-to-protein-ratio-calculator,HEALTH,Nutrition & Diet,1357,74,5.45,A
+calorie-to-nutrient-density-ratio-calculator,HEALTH,Nutrition & Diet,1309,74,5.65,A
+protein-to-calorie-ratio-calculator,HEALTH,Nutrition & Diet,1323,74,5.59,A
+ultra-processed-food-percentage-calculator,HEALTH,Nutrition & Diet,1218,74,6.08,A
+calorie-cycling-calculator,HEALTH,Nutrition & Diet,1302,74,5.68,A
+cutting-calorie-calculator,HEALTH,Nutrition & Diet,1393,74,5.31,A
+bulking-calorie-calculator,HEALTH,Nutrition & Diet,1380,74,5.36,A
+daily-calorie-need-calculator,HEALTH,Nutrition & Diet,1324,74,5.59,A
+calorie-intake-calculator,HEALTH,Nutrition & Diet,763,74,9.7,A
+meal-prep-calorie-calculator,HEALTH,Nutrition & Diet,384,74,19.27,A
+pregnancy-calorie-calculator,HEALTH,Nutrition & Diet,400,74,18.5,A
+meal-frequency-calorie-split-calculator,HEALTH,Nutrition & Diet,1215,74,6.09,A
+maintenance-calorie-calculator,HEALTH,Nutrition & Diet,1353,74,5.47,A
+calorie-deficit-for-weight-loss-calculator,HEALTH,Nutrition & Diet,1180,74,6.27,A
+calorie-surplus-for-weight-gain-calculator,HEALTH,Nutrition & Diet,1273,74,5.81,A
+macronutrient-calorie-distribution-calculator,HEALTH,Nutrition & Diet,1351,74,5.48,A
+restaurant-meal-calorie-estimator,HEALTH,Nutrition & Diet,1254,74,5.9,A
+carb-to-insulin-ratio-calculator,HEALTH,Nutrition & Diet,1325,74,5.58,A
+blood-glucose-to-carb-ratio-estimator,HEALTH,Nutrition & Diet,1253,74,5.91,A
+sports-drink-carb-concentration-calculator,HEALTH,Nutrition & Diet,1210,74,6.12,A
+carbohydrate-calculator,HEALTH,Nutrition & Diet,1223,74,6.05,A
+carb-cycling-calculator,HEALTH,Nutrition & Diet,1329,74,5.57,A
+low-carb-threshold-calculator,HEALTH,Nutrition & Diet,1338,74,5.53,A
+basal-metabolic-rate-bmr-katch-mcardle-calculator,HEALTH,Nutrition & Diet,1151,74,6.43,A
+carbohydrate-grams-calculator,HEALTH,Nutrition & Diet,1340,74,5.52,A
+net-carbs-calculator,HEALTH,Nutrition & Diet,1214,74,6.1,A
+carbohydrate-loading-calculator,HEALTH,Nutrition & Diet,1350,74,5.48,A
+weightlifting-percentage-calculator,HEALTH,Weightlifting & Strength,1315,74,5.63,A
+percentage-based-volume-calculator,HEALTH,Weightlifting & Strength,1219,74,6.07,A
+rpe-to-percentage-calculator,HEALTH,Weightlifting & Strength,1175,74,6.3,A
+breastfeeding-calorie-calculator,HEALTH,Pregnancy & Fertility,1242,74,5.96,A
+pregnancy-due-date-calculator,HEALTH,Pregnancy & Fertility,750,74,9.87,A
+twin-pregnancy-weight-gain-calculator,HEALTH,Pregnancy & Fertility,1194,74,6.2,A
+baby-formula-cost-calculator,HEALTH,Pregnancy & Fertility,434,74,17.05,A
+pregnancy-bmi-calculator,HEALTH,Pregnancy & Fertility,1167,74,6.34,A
+olympic-lift-percentage-calculator,HEALTH,Fitness & Exercise,1295,74,5.71,A
+repetition-max-percentage-calculator,HEALTH,Fitness & Exercise,1178,74,6.28,A
+walk-vs-run-calorie-comparison-calculator,HEALTH,Fitness & Exercise,933,74,7.93,A
+elliptical-calorie-calculator,HEALTH,Fitness & Exercise,1208,74,6.13,A
+yoga-calorie-calculator,HEALTH,Fitness & Exercise,1141,74,6.49,A
+pilates-calorie-calculator,HEALTH,Fitness & Exercise,1152,74,6.42,A
+circuit-training-calorie-calculator,HEALTH,Fitness & Exercise,1204,74,6.15,A
+dancing-calorie-calculator,HEALTH,Fitness & Exercise,1098,74,6.74,A
+rock-climbing-calorie-calculator,HEALTH,Fitness & Exercise,1202,74,6.16,A
+gym-session-calorie-burn-calculator,HEALTH,Fitness & Exercise,1378,74,5.37,A
+steps-to-calories-calculator,HEALTH,Fitness & Exercise,1256,74,5.89,A
+rowing-calorie-calculator,HEALTH,Fitness & Exercise,1170,74,6.32,A
+jump-rope-calorie-calculator,HEALTH,Fitness & Exercise,1235,74,5.99,A
+boxing-calorie-calculator,HEALTH,Fitness & Exercise,1178,74,6.28,A
+martial-arts-calorie-calculator,HEALTH,Fitness & Exercise,1192,74,6.21,A
+weightlifting-session-calorie-calculator,HEALTH,Fitness & Exercise,1241,74,5.96,A
+crossfit-wod-calorie-calculator,HEALTH,Fitness & Exercise,1281,74,5.78,A
+tabata-calorie-calculator,HEALTH,Fitness & Exercise,1124,74,6.58,A
+hiking-calorie-calculator,HEALTH,Fitness & Exercise,1197,74,6.18,A
+athlete-bmi-calculator,HEALTH,Fitness & Exercise,1314,74,5.63,A
+hiit-calorie-burn-calculator,HEALTH,Fitness & Exercise,1290,74,5.74,A
+mets-based-calorie-burn-calculator,HEALTH,Fitness & Exercise,1123,74,6.59,A
+step-count-to-calorie-burn-calculator,HEALTH,Fitness & Exercise,1284,74,5.76,A
+floors-climbed-calorie-calculator,HEALTH,Fitness & Exercise,1182,74,6.26,A
+stair-climbing-calorie-calculator,HEALTH,Fitness & Exercise,1269,74,5.83,A
+cardio-vs-weights-calorie-calculator,HEALTH,Fitness & Exercise,1360,74,5.44,A
+hot-yoga-calorie-calculator,HEALTH,Fitness & Exercise,1353,74,5.47,A
+water-aerobics-calorie-calculator,HEALTH,Fitness & Exercise,1157,74,6.4,A
+sport-specific-calorie-calculator,HEALTH,Fitness & Exercise,1336,74,5.54,A
+cardio-vs-strength-calorie-comparison-calculator,HEALTH,Fitness & Exercise,1262,74,5.86,A
+sedentary-time-cost-calculator,HEALTH,Fitness & Exercise,1238,74,5.98,A
+alcohol-calories-calculator,HEALTH,Nutrition & Diet,1301,74,5.69,A
+mindfulness-practice-roi-calculator,HEALTH,Sleep & Mental Health,1192,74,6.21,A
+sleep-investment-roi-calculator,HEALTH,Sleep & Mental Health,1278,74,5.79,A
+vicarious-trauma-risk-calculator,HEALTH,Sleep & Mental Health,1269,74,5.83,A
+android-vs-gynoid-fat-distribution-estimator,HEALTH,Body Metrics & Anthropometry,1261,74,5.87,A
+body-fat-percentage-navy-method-calculator,HEALTH,Body Metrics & Anthropometry,1403,74,5.27,A
+body-fat-percentage-skinfold-calculator,HEALTH,Body Metrics & Anthropometry,1305,74,5.67,A
+weight-change-percentage-calculator,HEALTH,Body Metrics & Anthropometry,623,74,11.88,A
+weight-loss-percentage-calculator,HEALTH,Body Metrics & Anthropometry,635,74,11.65,A
+body-mass-index-bmi-calculator,HEALTH,Body Metrics & Anthropometry,1242,74,5.96,A
+bmi-to-body-fat-conversion-calculator,HEALTH,Body Metrics & Anthropometry,1310,74,5.65,A
+daily-calorie-burn-per-pound-of-body-weight,HEALTH,Body Metrics & Anthropometry,410,74,18.05,A
+pre-pregnancy-bmi-calculator,HEALTH,Body Metrics & Anthropometry,1260,74,5.87,A
+weight-gain-during-pregnancy-target-calculator,HEALTH,Body Metrics & Anthropometry,1281,74,5.78,A
+tennis-first-serve-percentage-calculator,HEALTH,Ball Sports,1231,74,6.01,A
+baseball-slugging-percentage-calculator,HEALTH,Ball Sports,712,74,10.39,A
+baseball-fielding-percentage-calculator,HEALTH,Ball Sports,631,74,11.73,A
+overweight-percentage-calculator,HEALTH,Body Metrics & Anthropometry,312,74,23.72,B
+anorexic-bmi-calculator,HEALTH,Body Metrics & Anthropometry,1022,74,7.24,A
+adolescent-bmi-calculator,HEALTH,Body Metrics & Anthropometry,1065,74,6.95,A
+senior-bmi-calculator,HEALTH,Body Metrics & Anthropometry,321,74,23.05,B
+ideal-bmi-weight-calculator,HEALTH,Body Metrics & Anthropometry,260,74,28.46,B
+steroid-equivalence-calculator,HEALTH,Pharmacy & Dosing,383,74,19.32,A
+dead-space-fraction-calculator,HEALTH,Pharmacy & Dosing,1045,74,7.08,A
+radiation-dose-fractionation-calculator,HEALTH,Pharmacy & Dosing,1637,74,4.52,A
+insulin-to-carb-ratio-calculator,HEALTH,Pharmacy & Dosing,278,74,26.62,B
+cycling-calories-calculator,HEALTH,Fitness & Exercise,579,74,12.78,A
+workout-calorie-calculator,HEALTH,Fitness & Exercise,563,74,13.14,A
+hiit-calorie-calculator,HEALTH,Fitness & Exercise,646,74,11.46,A
+swimming-calorie-calculator,HEALTH,Fitness & Exercise,521,74,14.2,A
+10-year-chd-risk-calculator,HEALTH,Medical Risk & Clinical Scores,831,74,8.9,A
+relative-energy-deficiency-in-sport-red-s-risk-score-calculator,HEALTH,Nutrition & Diet,1015,74,7.29,A
+histamine-intolerance-load-calculator,HEALTH,Nutrition & Diet,1168,74,6.34,A
+choline-requirement-calculator,HEALTH,Nutrition & Diet,993,74,7.45,A
+symmetric-strength-calculator,HEALTH,Weightlifting & Strength,337,74,21.96,B
+wilks-score-calculator,HEALTH,Weightlifting & Strength,385,74,19.22,A
+sinclair-coefficient-calculator,HEALTH,Weightlifting & Strength,346,74,21.39,B
+dots-score-calculator,HEALTH,Weightlifting & Strength,256,74,28.91,B
+barbell-plate-calculator,HEALTH,Weightlifting & Strength,669,74,11.06,A
+fetal-weight-calculator,HEALTH,Pregnancy & Fertility,540,74,13.7,A
+gestational-age-calculator,HEALTH,Pregnancy & Fertility,547,74,13.53,A
+baby-growth-percentile-calculator,HEALTH,Pregnancy & Fertility,584,74,12.67,A
+prenatal-vitamin-calculator,HEALTH,Pregnancy & Fertility,572,74,12.94,A
+egg-quality-age-calculator,HEALTH,Pregnancy & Fertility,1246,74,5.94,A
+fat-burning-zone-calculator,HEALTH,Fitness & Exercise,364,74,20.33,B
+fiber-intake-calculator,HEALTH,Nutrition & Diet,607,74,12.19,A
+caffeine-calculator,HEALTH,Nutrition & Diet,610,74,12.13,A
+sodium-intake-calculator,HEALTH,Nutrition & Diet,624,74,11.86,A
+potassium-intake-calculator,HEALTH,Nutrition & Diet,650,74,11.38,A
+body-adiposity-index-bai-calculator,HEALTH,Body Metrics & Anthropometry,1156,74,6.4,A
+body-roundness-index-calculator,HEALTH,Body Metrics & Anthropometry,450,74,16.44,A
+baseball-batting-average-calculator,HEALTH,Ball Sports,687,81,11.79,A
+soccer-goals-per-game-calculator,HEALTH,Ball Sports,863,74,8.57,A
+waist-to-height-ratio-calculator,HEALTH,Body Metrics & Anthropometry,1102,74,6.72,A
+hip-to-waist-ratio-calculator,HEALTH,Body Metrics & Anthropometry,334,74,22.16,B
+body-type-calculator,HEALTH,Body Metrics & Anthropometry,1794,74,4.12,A
+healthy-weight-calculator,HEALTH,Body Metrics & Anthropometry,1694,74,4.37,A
+weight-watchers-points-calculator,HEALTH,Body Metrics & Anthropometry,1586,74,4.67,A
+spinal-anesthesia-dose-calculator,HEALTH,Pharmacy & Dosing,923,74,8.02,A
+10-year-chd-risk-framingham-calculator,HEALTH,Cardiovascular & Metabolic Health,878,74,8.43,A
+basketball-per-calculator,HEALTH,Ball Sports,810,74,9.14,A
+gymnastics-difficulty-score-calculator,HEALTH,Combat & Individual,873,74,8.48,A
+judo-points-calculator,HEALTH,Combat & Individual,335,74,22.09,B
+pediatric-sofa-score-calculator,HEALTH,Pediatric Health,1056,74,7.01,A
+active-metabolic-rate-calculator,HEALTH,Fitness & Exercise,1342,74,5.51,A
+mets-calculator,HEALTH,Fitness & Exercise,1235,74,5.99,A
+marathon-training-calculator,HEALTH,Fitness & Exercise,588,74,12.59,A
+cholesterol-ratio-calculator,HEALTH,Clinical & Medical,779,74,9.5,A
+caffeine-half-life-calculator,HEALTH,Clinical & Medical,557,74,13.29,A
+covid-symptom-calculator,HEALTH,Clinical & Medical,657,74,11.26,A
+drug-dosage-calculator,HEALTH,Clinical & Medical,1030,74,7.18,A
+ibw-calculator,HEALTH,Clinical & Medical,864,74,8.56,A
+heart-attack-risk-calculator,HEALTH,Clinical & Medical,850,74,8.71,A
+has-bled-score-calculator,HEALTH,Clinical & Medical,647,74,11.44,A
+diabetes-risk-calculator,HEALTH,Clinical & Medical,841,74,8.8,A
+menstrual-cycle-length-calculator,HEALTH,Clinical & Medical,852,74,8.69,A
+caloric-expenditure-calculator,HEALTH,Clinical & Medical,791,74,9.36,A
+meld-score-calculator,HEALTH,Clinical & Medical,564,74,13.12,A
+child-pugh-score-calculator,HEALTH,Clinical & Medical,501,74,14.77,A
+wells-score-for-dvt-calculator,HEALTH,Clinical & Medical,396,74,18.69,A
+running-pace-calculator,HEALTH,Running & Endurance,497,74,14.89,A
+vdot-calculator,HEALTH,Running & Endurance,464,74,15.95,A
+running-cadence-calculator,HEALTH,Running & Endurance,344,74,21.51,B
+running-stride-length-calculator,HEALTH,Running & Endurance,333,74,22.22,B
+race-time-predictor,HEALTH,Running & Endurance,344,74,21.51,B
+treadmill-pace-calculator,HEALTH,Running & Endurance,346,74,21.39,B
+standardized-mortality-ratio-smr-calculator,HEALTH,Epidemiology & Public Health,999,74,7.41,A
+sird-epidemic-model-calculator,HEALTH,Epidemiology & Public Health,396,74,18.69,A
+glomerular-filtration-rate-egfr-mdrd-calculator,HEALTH,Clinical & Medical,1012,74,7.31,A
+corrected-qt-interval-qtc-calculator,HEALTH,Clinical & Medical,799,74,9.26,A
+augmented-renal-clearance-calculator,HEALTH,Clinical & Medical,1223,74,6.05,A
+area-under-the-curve-auc-pharmacokinetics-calculator,HEALTH,Pharmacy & Dosing,1248,74,5.93,A
+pubertal-stage-tanner-stage-estimator,HEALTH,Pediatric Health,1246,74,5.94,A
+functional-independence-measure-score-calculator,HEALTH,Aging & Geriatrics,981,74,7.54,A
+baseball-era-calculator,HEALTH,Ball Sports,772,74,9.59,A
+billiards-handicap-calculator,HEALTH,Ball Sports,456,74,16.23,A
+cycling-cadence-calculator,HEALTH,Cycling & Water Sports,263,74,28.14,B
+cycling-wattage-calculator,HEALTH,Cycling & Water Sports,268,74,27.61,B
+tss-calculator,HEALTH,Cycling & Water Sports,343,74,21.57,B
+cycling-speed-calculator,HEALTH,Cycling & Water Sports,259,74,28.57,B
+qb-rating-calculator,HEALTH,Ball Sports,345,74,21.45,B
+tennis-serve-speed-calculator,HEALTH,Ball Sports,365,74,20.27,B
+javelin-throw-distance-calculator,HEALTH,Track & Field,1314,74,5.63,A
+swimming-split-calculator,HEALTH,Cycling & Water Sports,375,74,19.73,A
+swolf-calculator,HEALTH,Cycling & Water Sports,331,74,22.36,B
+swimming-pace-calculator,HEALTH,Cycling & Water Sports,332,74,22.29,B
+css-swimming-calculator,HEALTH,Cycling & Water Sports,270,74,27.41,B
+swimming-time-conversion,HEALTH,Cycling & Water Sports,365,74,20.27,B
+bowling-handicap-calculator,HEALTH,Ball Sports,389,74,19.02,A
+triathlon-time-calculator,HEALTH,Running & Endurance,340,74,21.76,B
+fraction-calculator,MATH,Algebra,762,74,9.71,A
+percentage-calculator,MATH,Algebra,810,74,9.14,A
+arithmetic-progression-calculator,MATH,Algebra,764,74,9.69,A
+ratio-calculator,MATH,Algebra,315,74,23.49,B
+log-calculator,MATH,Algebra,267,74,27.72,B
+matrix-calculator,MATH,Algebra,274,74,27.01,B
+linear-equation-calculator,MATH,Algebra,322,74,22.98,B
+volume-calculator,MATH,Algebra,292,74,25.34,B
+surface-area-calculator,MATH,Algebra,356,74,20.79,B
+circle-calculator,MATH,Algebra,357,74,20.73,B
+quadratic-formula-calculator,MATH,Algebra,866,74,8.55,A
+exponent-calculator,MATH,Algebra,313,74,23.64,B
+slope-calculator,MATH,Algebra,328,74,22.56,B
+triangle-calculator,MATH,Algebra,310,74,23.87,B
+distance-calculator,MATH,Algebra,246,74,30.08,B
+polynomial-calculator,MATH,Algebra,314,74,23.57,B
+area-calculator,MATH,Algebra,602,74,12.29,A
+pythagorean-theorem-calculator,MATH,Algebra,327,74,22.63,B
+percent-error-calculator,MATH,Algebra,348,74,21.26,B
+perimeter-calculator,MATH,Geometry,498,74,14.86,A
+angle-converter,MATH,Geometry,1078,74,6.86,A
+arc-length-calculator,MATH,Geometry,776,74,9.54,A
+standard-deviation-calculator,MATH,Statistics,819,74,9.04,A
+chi-square-calculator,MATH,Statistics,609,74,12.15,A
+variance-calculator,MATH,Statistics,605,74,12.23,A
+statistics-calculator,MATH,Statistics,802,74,9.23,A
+mean-median-mode-calculator,MATH,Statistics,1065,74,6.95,A
+z-score-calculator,MATH,Statistics,737,74,10.04,A
+p-value-calculator,MATH,Statistics,501,74,14.77,A
+confidence-interval-calculator,MATH,Statistics,528,74,14.02,A
+nth-root-calculator,MATH,Basic Arithmetic,869,74,8.52,A
+lcm-gcd-calculator,MATH,Number Theory & Discrete Math,284,74,26.06,B
+margin-of-error-calculator,MATH,Statistics,337,74,21.96,B
+completing-the-square-calculator,MATH,Algebra,610,74,12.13,A
+geometric-progression-calculator,MATH,Algebra,333,74,22.22,B
+exponential-growth-calculator,MATH,Algebra,254,74,29.13,B
+matrix-multiplication-calculator,MATH,Algebra,293,74,25.26,B
+matrix-determinant-calculator,MATH,Algebra,300,74,24.67,B
+exponential-decay-calculator,MATH,Algebra,260,74,28.46,B
+logarithm-change-of-base-calculator,MATH,Algebra,398,74,18.59,A
+inverse-variation-calculator,MATH,Algebra,263,74,28.14,B
+function-composition-calculator,MATH,Algebra,345,74,21.45,B
+matrix-inverse-calculator,MATH,Algebra,284,74,26.06,B
+vector-cross-product-calculator,MATH,Algebra,338,74,21.89,B
+system-of-equations-calculator,MATH,Algebra,296,74,25,B
+inequality-calculator,MATH,Algebra,294,74,25.17,B
+direct-variation-calculator,MATH,Algebra,246,74,30.08,B
+eigenvalue-calculator,MATH,Algebra,255,74,29.02,B
+exponential-equation-solver,MATH,Algebra,517,74,14.31,A
+law-of-sines-calculator,MATH,Geometry,335,74,22.09,B
+polygon-calculator,MATH,Geometry,345,74,21.45,B
+polygon-area-calculator,MATH,Geometry,344,74,21.51,B
+sphere-calculator,MATH,Geometry,311,74,23.79,B
+right-angle-calculator,MATH,Geometry,328,74,22.56,B
+law-of-cosines-calculator,MATH,Geometry,313,74,23.64,B
+sector-area-calculator,MATH,Geometry,324,74,22.84,B
+cylinder-calculator,MATH,Geometry,230,74,32.17,B
+midpoint-calculator,MATH,Geometry,305,74,24.26,B
+ellipse-calculator,MATH,Geometry,265,74,27.92,B
+coordinate-geometry-calculator,MATH,Geometry,212,74,34.91,B
+cone-calculator,MATH,Geometry,547,74,13.53,A
+t-test-calculator,MATH,Statistics,553,74,13.38,A
+binomial-distribution-calculator,MATH,Statistics,427,74,17.33,A
+coefficient-of-variation-calculator,MATH,Statistics,713,74,10.38,A
+decile-calculator,MATH,Statistics,262,74,28.24,B
+f-test-calculator,MATH,Statistics,262,74,28.24,B
+probability-calculator,MATH,Statistics,797,74,9.28,A
+sample-size-calculator,MATH,Statistics,662,74,11.18,A
+correlation-coefficient-calculator,MATH,Statistics,255,74,29.02,B
+linear-regression-calculator,MATH,Statistics,302,74,24.5,B
+poisson-distribution-calculator,MATH,Statistics,381,74,19.42,A
+geometric-mean-calculator,MATH,Statistics,340,74,21.76,B
+skewness-calculator,MATH,Statistics,602,74,12.29,A
+kurtosis-calculator,MATH,Statistics,639,74,11.58,A
+quartile-calculator,MATH,Statistics,651,74,11.37,A
+anova-calculator,MATH,Statistics,591,74,12.52,A
+kendall-tau-calculator,MATH,Statistics,309,74,23.95,B
+permutation-combination-calculator,MATH,Statistics,516,74,14.34,A
+normal-distribution-calculator,MATH,Statistics,527,74,14.04,A
+covariance-calculator,MATH,Statistics,249,74,29.72,B
+interquartile-range-calculator,MATH,Statistics,739,74,10.01,A
+weighted-average-calculator,MATH,Statistics,414,74,17.87,A
+harmonic-mean-calculator,MATH,Statistics,770,74,9.61,A
+root-mean-square-calculator,MATH,Statistics,403,74,18.36,A
+percentile-calculator,MATH,Statistics,373,74,19.84,A
+mann-whitney-u-test-calculator,MATH,Statistics,294,74,25.17,B
+kruskal-wallis-test-calculator,MATH,Statistics,315,74,23.49,B
+wilcoxon-signed-rank-test-calculator,MATH,Statistics,495,74,14.95,A
+spearman-rank-correlation-calculator,MATH,Statistics,502,74,14.74,A
+logistic-regression-calculator,MATH,Statistics,286,74,25.87,B
+multiple-regression-calculator,MATH,Statistics,332,74,22.29,B
+repunit-length-calculator,MATH,Arithmetic & Number Theory,1026,74,7.21,A
+vector-operations-calculator,MATH,Calculus,417,74,17.75,A
+integral-calculator,MATH,Calculus,289,74,25.61,B
+limit-calculator,MATH,Calculus,295,74,25.08,B
+riemann-sum-calculator,MATH,Calculus,469,74,15.78,A
+fourier-transform-calculator,MATH,Calculus,519,74,14.26,A
+derivative-calculator,MATH,Calculus,265,74,27.92,B
+taylor-series-calculator,MATH,Calculus,475,74,15.58,A
+rank-correlation-spearman-calculator,MATH,Statistics & Probability,448,74,16.52,A
+basic-calculator,MATH,Basic Arithmetic,508,74,14.57,A
+random-number-generator,MATH,Basic Arithmetic,448,74,16.52,A
+number-sequence-calculator,MATH,Basic Arithmetic,503,74,14.71,A
+lcm-calculator,MATH,Basic Arithmetic,284,74,26.06,B
+gcf-calculator,MATH,Basic Arithmetic,294,74,25.17,B
+factor-calculator,MATH,Basic Arithmetic,288,74,25.69,B
+modulo-calculator,MATH,Basic Arithmetic,742,74,9.97,A
+ceiling-floor-calculator,MATH,Basic Arithmetic,237,74,31.22,B
+factorial-calculator,MATH,Basic Arithmetic,787,74,9.4,A
+fibonacci-calculator,MATH,Basic Arithmetic,809,74,9.15,A
+base-conversion-calculator,MATH,Basic Arithmetic,535,74,13.83,A
+median-calculator,MATH,Basic Arithmetic,735,74,10.07,A
+cube-root-calculator,MATH,Basic Arithmetic,256,74,28.91,B
+rounding-calculator,MATH,Basic Arithmetic,310,74,23.87,B
+absolute-value-calculator,MATH,Basic Arithmetic,1465,74,5.05,A
+number-to-words-converter,MATH,Basic Arithmetic,271,74,27.31,B
+range-calculator,MATH,Basic Arithmetic,780,74,9.49,A
+scientific-calculator,MATH,Basic Arithmetic,774,74,9.56,A
+long-division-calculator,MATH,Basic Arithmetic,657,74,11.26,A
+significant-figures-calculator,MATH,Basic Arithmetic,476,74,15.55,A
+scientific-notation-calculator,MATH,Basic Arithmetic,489,74,15.13,A
+big-number-calculator,MATH,Basic Arithmetic,479,74,15.45,A
+prime-factorization-calculator,MATH,Basic Arithmetic,382,74,19.37,A
+root-calculator,MATH,Basic Arithmetic,568,74,13.03,A
+average-calculator,MATH,Basic Arithmetic,440,74,16.82,A
+mode-calculator,MATH,Basic Arithmetic,716,74,10.34,A
+antilog-calculator,MATH,Basic Arithmetic,532,74,13.91,A
+bitwise-operations-calculator,MATH,Number Theory & Discrete Math,437,74,16.93,A
+set-operations-calculator,MATH,Number Theory & Discrete Math,428,74,17.29,A
+combinations-calculator,MATH,Number Theory & Discrete Math,701,74,10.56,A
+permutations-calculator,MATH,Number Theory & Discrete Math,659,74,11.23,A
+truth-table-calculator,MATH,Number Theory & Discrete Math,427,74,17.33,A
+binary-decimal-calculator,MATH,Number Theory & Discrete Math,438,74,16.89,A
+binary-calculator,MATH,Number Theory & Discrete Math,367,74,20.16,B
+hex-calculator,MATH,Number Theory & Discrete Math,266,74,27.82,B
+complex-numbers-calculator,MATH,Algebra,593,74,12.48,A
+circular-motion-calculator,SCIENCE,Physics – Mechanics,701,74,10.56,A
+free-fall-calculator,SCIENCE,Physics – Mechanics,694,74,10.66,A
+escape-velocity-calculator,SCIENCE,Physics – Mechanics,729,74,10.15,A
+keplers-laws-calculator,SCIENCE,Physics – Mechanics,708,74,10.45,A
+speed-calculator,SCIENCE,Physics – Mechanics,765,74,9.67,A
+force-calculator,SCIENCE,Physics – Mechanics,267,74,27.72,B
+momentum-calculator,SCIENCE,Physics – Mechanics,700,74,10.57,A
+doppler-effect-calculator,SCIENCE,Physics – Mechanics,716,74,10.34,A
+velocity-calculator,SCIENCE,Physics – Mechanics,674,74,10.98,A
+binding-energy-calculator,SCIENCE,Physics – Mechanics,763,74,9.7,A
+density-calculator,SCIENCE,Physics – Mechanics,800,74,9.25,A
+potential-energy-calculator,SCIENCE,Physics – Mechanics,746,74,9.92,A
+orbital-velocity-calculator,SCIENCE,Physics – Mechanics,636,74,11.64,A
+molarity-calculator,SCIENCE,Chemistry,306,74,24.18,B
+activation-energy-calculator,SCIENCE,Chemistry,1423,74,5.2,A
+electricity-cost-calculator,SCIENCE,Physics – Mechanics,272,74,27.21,B
+fractional-distillation-calculator,SCIENCE,Chemistry,333,74,22.22,B
+carbon-dating-calculator,SCIENCE,Chemistry,234,74,31.62,B
+electric-dipole-moment-calculator,SCIENCE,Physics – Electricity & Magnetism,1044,74,7.09,A
+acceleration-calculator,SCIENCE,Physics – Mechanics,1395,74,5.3,A
+simple-pendulum-calculator,SCIENCE,Physics – Mechanics,426,74,17.37,A
+voltage-drop-calculator,SCIENCE,Physics – Mechanics,462,74,16.02,A
+work-power-calculator,SCIENCE,Physics – Mechanics,451,74,16.41,A
+spring-constant-calculator,SCIENCE,Physics – Mechanics,388,74,19.07,A
+resistors-in-parallel-calculator,SCIENCE,Physics – Mechanics,411,74,18,A
+displacement-calculator,SCIENCE,Physics – Mechanics,277,74,26.71,B
+coulombs-law-calculator,SCIENCE,Physics – Mechanics,261,74,28.35,B
+voltage-divider-calculator,SCIENCE,Physics – Mechanics,435,74,17.01,A
+current-divider-calculator,SCIENCE,Physics – Mechanics,272,74,27.21,B
+lc-resonance-calculator,SCIENCE,Physics – Mechanics,299,74,24.75,B
+resistor-calculator,SCIENCE,Physics – Mechanics,484,74,15.29,A
+engine-horsepower-calculator,SCIENCE,Physics – Mechanics,286,74,25.87,B
+kinetic-energy-calculator,SCIENCE,Physics – Mechanics,794,74,9.32,A
+projectile-motion-calculator,SCIENCE,Physics – Mechanics,399,74,18.55,A
+buoyancy-calculator,SCIENCE,Physics – Mechanics,367,74,20.16,B
+pressure-calculator,SCIENCE,Physics – Mechanics,425,74,17.41,A
+electric-field-calculator,SCIENCE,Physics – Mechanics,287,74,25.78,B
+electric-power-calculator,SCIENCE,Physics – Mechanics,266,74,27.82,B
+capacitance-calculator,SCIENCE,Physics – Mechanics,341,74,21.7,B
+mass-defect-calculator,SCIENCE,Physics – Mechanics,326,74,22.7,B
+mass-calculator,SCIENCE,Physics – Mechanics,322,74,22.98,B
+gravitational-force-calculator,SCIENCE,Physics – Mechanics,324,74,22.84,B
+specific-heat-calculator,SCIENCE,Physics – Mechanics,439,74,16.86,A
+frequency-wavelength-calculator,SCIENCE,Physics – Mechanics,324,74,22.84,B
+resistors-in-series-calculator,SCIENCE,Physics – Mechanics,366,74,20.22,B
+inductance-calculator,SCIENCE,Physics – Mechanics,270,74,27.41,B
+rc-time-constant-calculator,SCIENCE,Physics – Mechanics,424,74,17.45,A
+rl-time-constant-calculator,SCIENCE,Physics – Mechanics,387,74,19.12,A
+wavelength-calculator,SCIENCE,Physics – Mechanics,401,74,18.45,A
+photon-energy-calculator,SCIENCE,Physics – Mechanics,375,74,19.73,A
+titration-calculator,SCIENCE,Chemistry,390,74,18.97,A
+concentration-calculator,SCIENCE,Chemistry,581,74,12.74,A
+half-life-calculator,SCIENCE,Chemistry,560,74,13.21,A
+buffer-solution-calculator,SCIENCE,Chemistry,398,74,18.59,A
+normality-calculator,SCIENCE,Chemistry,308,74,24.03,B
+ph-calculator,SCIENCE,Chemistry,353,74,20.96,B
+empirical-formula-calculator,SCIENCE,Chemistry,277,74,26.71,B
+equilibrium-constant-calculator,SCIENCE,Chemistry,265,74,27.92,B
+molality-calculator,SCIENCE,Chemistry,293,74,25.26,B
+vapor-pressure-calculator,SCIENCE,Chemistry,457,74,16.19,A
+boiling-point-elevation-calculator,SCIENCE,Chemistry,366,74,20.22,B
+clausius-clapeyron-phase-transition-calculator,SCIENCE,Chemistry,1331,74,5.56,A
+molecular-weight-calculator,SCIENCE,Chemistry,280,74,26.43,B
+ideal-gas-law-calculator,SCIENCE,Chemistry,257,74,28.79,B
+combined-gas-law-calculator,SCIENCE,Chemistry,551,74,13.43,A
+stoichiometry-calculator,SCIENCE,Chemistry,402,74,18.41,A
+percent-yield-calculator,SCIENCE,Chemistry,361,74,20.5,B
+limiting-reagent-calculator,SCIENCE,Chemistry,289,74,25.61,B
+osmolarity-calculator,SCIENCE,Chemistry,276,74,26.81,B
+molar-mass-calculator,SCIENCE,Chemistry,296,74,25,B
+avogadros-number-calculator,SCIENCE,Chemistry,746,74,9.92,A
+freezing-point-depression-calculator,SCIENCE,Chemistry,339,74,21.83,B
+impact-crater-diameter-estimator,SCIENCE,Astronomy & Space Science,1175,74,6.3,A
+critical-density-of-universe-calculator,SCIENCE,Astronomy & Space Science,1004,74,7.37,A
+kerr-black-hole-radius-calculator,SCIENCE,Astronomy & Space Science,575,74,12.87,A
+geothermal-gradient-calculator,SCIENCE,Earth Science & Geology,453,74,16.34,A
+fluid-flow-calculator,SCIENCE,Earth Science & Geology,266,74,27.82,B
+power-factor-calculator,SCIENCE,Earth Science & Geology,344,74,21.51,B
+wind-speed-power-calculator,SCIENCE,Earth Science & Geology,451,74,16.41,A
+thermal-expansion-calculator,SCIENCE,Earth Science & Geology,375,74,19.73,A
+radioactive-decay-calculator,SCIENCE,Earth Science & Geology,409,74,18.09,A
+humidity-calculator,SCIENCE,Earth Science & Geology,445,74,16.63,A
+uv-index-calculator,SCIENCE,Earth Science & Geology,435,74,17.01,A
+altitude-calculator,SCIENCE,Earth Science & Geology,1059,74,6.99,A
+magnetic-field-calculator,SCIENCE,Earth Science & Geology,280,74,26.43,B
+transformer-calculator,SCIENCE,Earth Science & Geology,893,74,8.29,A
+efficiency-calculator,SCIENCE,Earth Science & Geology,276,74,26.81,B
+tidal-prediction-calculator,SCIENCE,Earth Science & Geology,948,74,7.81,A
+decibel-calculator,SCIENCE,Earth Science & Geology,262,74,28.24,B
+barometric-pressure-calculator,SCIENCE,Earth Science & Geology,562,77,13.7,A
+btu-calculator,SCIENCE,Earth, Atmosphere & Geography,526,74,14.07,A
+dew-point-calculator,SCIENCE,Earth, Atmosphere & Geography,654,74,11.31,A
+wind-chill-calculator,SCIENCE,Earth, Atmosphere & Geography,593,74,12.48,A
+heat-index-calculator,SCIENCE,Earth, Atmosphere & Geography,286,74,25.87,B
+reynolds-number-calculator,SCIENCE,Mechanics & Motion,761,74,9.72,A
+tractive-effort-calculator,SCIENCE,Mechanics & Motion,1514,74,4.89,A
+torque-calculator,SCIENCE,Mechanics & Motion,763,74,9.7,A
+dielectric-constant-calculator,SCIENCE,Physics – Electricity & Magnetism,1414,74,5.23,A
+delta-v-budget-calculator,ENGINEERING,Aerospace Engineering,926,74,7.99,A
+elastic-modulus-of-concrete-calculator,ENGINEERING,Civil & Structural Engineering,1062,74,6.97,A
+road-horizontal-curve-calculator,ENGINEERING,Civil & Structural Engineering,1201,74,6.16,A
+timber-beam-bending-calculator,ENGINEERING,Civil & Structural Engineering,1230,74,6.02,A
+mechanical-seal-pressure-calculator,ENGINEERING,Mechanical Engineering,832,74,8.89,A
+fuel-burn-rate-calculator,ENGINEERING,Aerospace Engineering,386,74,19.17,A
+mean-time-between-failures-mtbf-calculator,ENGINEERING,Industrial & Manufacturing,674,74,10.98,A
+solder-joint-reliability-calculator,ENGINEERING,Industrial & Manufacturing,1248,74,5.93,A
+kaizen-event-savings-calculator,ENGINEERING,Industrial & Manufacturing,876,74,8.45,A
+hydraulic-retention-time-hrt-calculator,ENGINEERING,Environmental Engineering,299,74,24.75,B
+groundwater-contamination-plume-calculator,ENGINEERING,Environmental Engineering,282,74,26.24,B
+colpitts-oscillator-calculator,ENGINEERING,Electronics & Embedded Systems,546,74,13.55,A
+bridge-span-to-depth-ratio-calculator,ENGINEERING,Civil & Structural Engineering,1010,74,7.33,A
+fugacity-calculator,ENGINEERING,Chemical Engineering,568,74,13.03,A
+podcast-hosting-cost-calculator,TECHNOLOGY,Web & Digital,388,74,19.07,A
+website-hosting-cost-calculator,TECHNOLOGY,Web & Digital,597,74,12.4,A
+ssl-certificate-cost-calculator,TECHNOLOGY,Web & Digital,577,74,12.82,A
+aws-s3-cost-calculator,TECHNOLOGY,Cloud & DevOps,1061,74,6.97,A
+youtube-revenue-calculator,TECHNOLOGY,Web & Digital,1732,74,4.27,A
+instagram-engagement-calculator,TECHNOLOGY,Web & Digital,253,74,29.25,B
+domain-name-valuation-calculator,TECHNOLOGY,Web & Digital,370,74,20,B
+adsense-revenue-calculator,TECHNOLOGY,Web & Digital,1619,74,4.57,A
+hash-calculator,TECHNOLOGY,Cybersecurity,280,74,26.43,B
+password-entropy-calculator,TECHNOLOGY,Cybersecurity,301,74,24.58,B
+subnet-calculator,TECHNOLOGY,Networking & Infrastructure,287,74,25.78,B
+data-transfer-rate-calculator,TECHNOLOGY,Networking & Infrastructure,405,74,18.27,A
+mac-address-generator,TECHNOLOGY,Networking & Infrastructure,281,74,26.33,B
+image-file-size-calculator,TECHNOLOGY,Database & Storage,283,74,26.15,B
+audio-file-size-calculator,TECHNOLOGY,Database & Storage,597,74,12.4,A
+data-storage-converter,TECHNOLOGY,Database & Storage,367,74,20.16,B
+raid-calculator,TECHNOLOGY,Database & Storage,1217,74,6.08,A
+ping-time-calculator,TECHNOLOGY,Networking & Infrastructure,1562,74,4.74,A
+jitter-calculator,TECHNOLOGY,Networking & Infrastructure,291,74,25.43,B
+packet-loss-calculator,TECHNOLOGY,Networking & Infrastructure,293,74,25.26,B
+download-time-calculator,TECHNOLOGY,Networking & Infrastructure,1332,74,5.56,A
+cron-expression-calculator,TECHNOLOGY,Programming & Software,384,74,19.27,A
+docker-image-size-calculator,TECHNOLOGY,Programming & Software,385,74,19.22,A
+git-repo-size-calculator,TECHNOLOGY,Programming & Software,270,74,27.41,B
+power-supply-calculator,TECHNOLOGY,Database & Storage,359,74,20.61,B
+3d-print-time-calculator,TECHNOLOGY,Database & Storage,1455,74,5.09,A
+hard-drive-capacity-calculator,TECHNOLOGY,Database & Storage,277,74,26.71,B
+ssd-tbw-calculator,TECHNOLOGY,Database & Storage,903,74,8.19,A
+aspect-ratio-calculator,TECHNOLOGY,Programming & Software,618,74,11.97,A
+monitor-dpi-calculator,TECHNOLOGY,Programming & Software,322,74,22.98,B
+pixel-density-calculator,TECHNOLOGY,Programming & Software,371,74,19.95,A
+contrast-ratio-calculator,TECHNOLOGY,Web & Digital,379,74,19.53,A
+font-size-converter,TECHNOLOGY,Web & Digital,300,74,24.67,B
+fov-calculator,TECHNOLOGY,Programming & Software,330,74,22.42,B
+mouse-sensitivity-calculator,TECHNOLOGY,Programming & Software,326,74,22.7,B
+edpi-calculator,TECHNOLOGY,Programming & Software,286,74,25.87,B
+game-download-calculator,TECHNOLOGY,Programming & Software,299,74,24.75,B
+password-generator,TECHNOLOGY,Programming & Software,285,74,25.96,B
+cpm-calculator,TECHNOLOGY,Web & Digital,239,74,30.96,B
+cpc-calculator,TECHNOLOGY,Web & Digital,251,74,29.48,B
+ctr-calculator,TECHNOLOGY,Web & Digital,222,74,33.33,B
+conversion-rate-calculator,TECHNOLOGY,Web & Digital,338,74,21.89,B
+error-budget-burn-rate-calculator,TECHNOLOGY,Cloud & DevOps,417,74,17.75,A
+function-point-calculator,TECHNOLOGY,Programming & Software,1045,74,7.08,A
+risk-score-threat-likelihood-impact-calculator,TECHNOLOGY,Cybersecurity,1086,74,6.81,A
+xss-vulnerability-risk-score-calculator,TECHNOLOGY,Cybersecurity,1351,74,5.48,A
+pcie-bandwidth-calculator,TECHNOLOGY,Database & Storage,1101,74,6.72,A
+bgp-path-selection-score-calculator,TECHNOLOGY,Networking & Infrastructure,1289,74,5.74,A
+bandwidth-calculator,TECHNOLOGY,Programming & Software,526,74,14.07,A
+storage-converter,TECHNOLOGY,Programming & Software,1206,74,6.14,A
+data-transfer-calculator,TECHNOLOGY,Programming & Software,603,74,12.27,A
+net-promoter-score-calculator,TECHNOLOGY,Web & Digital,303,74,24.42,B
+email-open-rate-calculator,TECHNOLOGY,Web & Digital,262,74,28.24,B
+customer-retention-rate-calculator,TECHNOLOGY,Web & Digital,247,74,29.96,B
+bounce-rate-calculator,TECHNOLOGY,Web & Digital,369,74,20.05,B
+churn-rate-calculator,TECHNOLOGY,Web & Digital,528,74,14.02,A
+three-dprint-charts,TECHNOLOGY,3D Printing & CAD,711,74,10.41,A
+energy-efficient-appliance-calculator,ENVIRONMENT,Renewable Energy,272,74,27.21,B
+food-carbon-footprint-calculator,ENVIRONMENT,Carbon Footprint,276,74,26.81,B
+carbon-footprint-calculator,ENVIRONMENT,Carbon Footprint,259,74,28.57,B
+meatless-monday-impact-calculator,ENVIRONMENT,Carbon Footprint,284,74,26.06,B
+solar-energy-savings-calculator,ENVIRONMENT,Renewable Energy,268,74,27.61,B
+led-savings-calculator,ENVIRONMENT,Renewable Energy,255,74,29.02,B
+wind-turbine-energy-calculator,ENVIRONMENT,Renewable Energy,274,74,27.01,B
+home-energy-emissions-calculator,ENVIRONMENT,Carbon Footprint,262,74,28.24,B
+water-footprint-calculator,ENVIRONMENT,Carbon Footprint,252,74,29.37,B
+vehicle-emissions-calculator,ENVIRONMENT,Carbon Footprint,273,74,27.11,B
+plastic-footprint-calculator,ENVIRONMENT,Carbon Footprint,253,74,29.25,B
+ecological-footprint-calculator,ENVIRONMENT,Carbon Footprint,248,74,29.84,B
+flight-emissions-calculator,ENVIRONMENT,Carbon Footprint,265,74,27.92,B
+compost-ratio-calculator,ENVIRONMENT,Crops & Soil,259,74,28.57,B
+biodiversity-index-calculator,ENVIRONMENT,Climate & Carbon,363,74,20.39,B
+population-growth-ecology-calculator,ENVIRONMENT,Climate & Carbon,248,74,29.84,B
+rain-barrel-calculator,ENVIRONMENT,Ecology & Biodiversity,252,74,29.37,B
+waste-diversion-calculator,ENVIRONMENT,Ecology & Biodiversity,241,74,30.71,B
+paper-savings-calculator,ENVIRONMENT,Ecology & Biodiversity,249,74,29.72,B
+tree-planting-offset-calculator,ENVIRONMENT,Offset & Sequestration,249,74,29.72,B
+carbon-credit-value-calculator,ENVIRONMENT,Climate & Carbon,912,74,8.11,A
+afforestation-carbon-credit-calculator,ENVIRONMENT,Forestry & Land Use,1026,74,7.21,A
+food-cold-chain-energy-cost-calculator,ENVIRONMENT,Agriculture & Food Systems,385,74,19.22,A
+sea-level-rise-from-ice-melt-calculator,ENVIRONMENT,Climate & Carbon,1065,74,6.95,A
+timber-value-per-acre-calculator,ENVIRONMENT,Forestry & Land Use,936,74,7.91,A
+wind-farm-wake-effect-calculator,ENVIRONMENT,Renewable Energy,1700,74,4.35,A
+biomass-energy-calculator,ENVIRONMENT,Renewable Energy,979,74,7.56,A
+solar-curtailment-loss-calculator,ENVIRONMENT,Renewable Energy,1038,74,7.13,A
+food-miles-calculator,ENVIRONMENT,Crops & Soil,368,74,20.11,B
+drinking-water-fluoride-dose-calculator,ENVIRONMENT,Water & Waste,321,74,23.05,B
+wetland-mitigation-ratio-calculator,ENVIRONMENT,Ecology & Biodiversity,943,74,7.85,A
+security-system-installation-cost-calculator,EVERYDAY_LIFE,Home & Household,305,6,1.97,A
+dog-calorie-calculator,EVERYDAY_LIFE,Gaming & Hobbies,253,74,29.25,B
+cat-calorie-calculator,EVERYDAY_LIFE,Gaming & Hobbies,283,74,26.15,B
+cat-pregnancy-calculator,EVERYDAY_LIFE,Gaming & Hobbies,282,74,26.24,B
+dog-pregnancy-calculator,EVERYDAY_LIFE,Gaming & Hobbies,276,74,26.81,B
+margin-calculator,EVERYDAY_LIFE,Consumer & Shopping,460,74,16.09,A
+discount-calculator,EVERYDAY_LIFE,Personal & Family,803,74,9.22,A
+coffee-brewing-calculator,EVERYDAY_LIFE,Food & Cooking,254,74,29.13,B
+dog-chocolate-toxicity-calculator,EVERYDAY_LIFE,Gaming & Hobbies,372,74,19.89,A
+dog-size-predictor,EVERYDAY_LIFE,Gaming & Hobbies,260,74,28.46,B
+compound-annual-growth-rate-calculator,EVERYDAY_LIFE,Consumer & Shopping,1322,74,5.6,A
+inflation-adjusted-return-calculator,EVERYDAY_LIFE,Consumer & Shopping,648,74,11.42,A
+tip-and-split-calculator,EVERYDAY_LIFE,Consumer & Shopping,246,74,30.08,B
+time-duration-calculator,EVERYDAY_LIFE,Personal & Family,356,74,20.79,B
+age-calculator,EVERYDAY_LIFE,Personal & Family,803,74,9.22,A
+day-counter,EVERYDAY_LIFE,Personal & Family,247,74,29.96,B
+tip-calculator,EVERYDAY_LIFE,Personal & Family,805,74,9.19,A
+date-calculator,EVERYDAY_LIFE,Personal & Family,814,74,9.09,A
+water-boiling-time-calculator,EVERYDAY_LIFE,Food & Cooking,440,74,16.82,A
+tea-steeping-time-calculator,EVERYDAY_LIFE,Food & Cooking,485,74,15.26,A
+turkey-roasting-time-calculator,EVERYDAY_LIFE,Food & Cooking,434,74,17.05,A
+pizza-size-calculator,EVERYDAY_LIFE,Food & Cooking,428,74,17.29,A
+ac-size-calculator,EVERYDAY_LIFE,Home & Household,1366,74,5.42,A
+car-rental-insurance-value-calculator,EVERYDAY_LIFE,Travel & Recreation,1088,74,6.8,A
+foreign-atm-fee-vs-credit-card-fee-calculator,EVERYDAY_LIFE,Travel & Recreation,1000,74,7.4,A
+layaway-vs-credit-card-comparison-calculator,EVERYDAY_LIFE,Consumer & Shopping,1043,74,7.09,A
+car-sharing-vs-rental-cost-calculator,EVERYDAY_LIFE,Travel & Recreation,448,74,16.52,A
+travel-insurance-calculator,EVERYDAY_LIFE,Travel & Recreation,439,74,16.86,A
+road-trip-cost-calculator,EVERYDAY_LIFE,Travel & Recreation,450,74,16.44,A
+hotel-cost-calculator,EVERYDAY_LIFE,Travel & Recreation,465,74,15.91,A
+national-park-pass-vs-per-entry-cost-calculator,EVERYDAY_LIFE,Travel & Recreation,922,74,8.03,A
+digital-nomad-cost-of-living-calculator,EVERYDAY_LIFE,Travel & Recreation,419,74,17.66,A
+laundry-loads-per-month-cost-calculator,EVERYDAY_LIFE,Home & Household,392,74,18.88,A
+dough-hydration-percentage-calculator,EVERYDAY_LIFE,Food & Cooking,201,74,36.82,B
+recipe-cost-calculator,EVERYDAY_LIFE,Food & Cooking,1870,74,3.96,A
+home-heating-cost-calculator,EVERYDAY_LIFE,Home & Household,453,74,16.34,A
+home-cooling-cost-calculator,EVERYDAY_LIFE,Home & Household,462,74,16.02,A
+mulch-cost-calculator,EVERYDAY_LIFE,Home & Household,454,74,16.3,A
+food-cost-calculator,EVERYDAY_LIFE,Food & Cooking,267,74,27.72,B
+book-publishing-cost-calculator,EVERYDAY_LIFE,Creative & Arts,1167,74,6.34,A
+gift-cost-per-person-calculator,EVERYDAY_LIFE,Consumer & Shopping,322,74,22.98,B
+moving-cost-estimator,EVERYDAY_LIFE,Consumer & Shopping,773,74,9.57,A
+visa-fee-calculator,EVERYDAY_LIFE,Travel & Recreation,448,74,16.52,A
+travel-budget-calculator,EVERYDAY_LIFE,Travel & Recreation,444,74,16.67,A
+price-per-use-calculator,EVERYDAY_LIFE,Consumer & Shopping,1457,74,5.08,A
+coffee-strength-calculator,EVERYDAY_LIFE,Food & Cooking,580,74,12.76,A
+shopping-budget-calculator,EVERYDAY_LIFE,Consumer & Shopping,467,74,15.85,A
+sales-price-calculator,EVERYDAY_LIFE,Consumer & Shopping,484,74,15.29,A
+wedding-budget-calculator,EVERYDAY_LIFE,Personal & Family,626,74,11.82,A
+flight-time-calculator,EVERYDAY_LIFE,Travel & Recreation,287,74,25.78,B
+packing-weight-calculator,EVERYDAY_LIFE,Travel & Recreation,488,74,15.16,A
+daylight-saving-calculator,EVERYDAY_LIFE,Travel & Recreation,275,74,26.91,B
+age-difference-calculator,EVERYDAY_LIFE,Personal & Family,768,74,9.64,A
+flour-weight-calculator,EVERYDAY_LIFE,Food & Cooking,223,74,33.18,B
+yeast-quantity-calculator,EVERYDAY_LIFE,Food & Cooking,211,74,35.07,B
+sourdough-starter-hydration-calculator,EVERYDAY_LIFE,Food & Cooking,206,74,35.92,B
+salt-to-recipe-ratio-calculator,EVERYDAY_LIFE,Food & Cooking,262,74,28.24,B
+shortening-to-butter-substitution-calculator,EVERYDAY_LIFE,Food & Cooking,353,74,20.96,B
+butter-to-oil-substitution-calculator,EVERYDAY_LIFE,Food & Cooking,301,74,24.58,B
+buttermilk-substitution-calculator,EVERYDAY_LIFE,Food & Cooking,493,74,15.01,A
+egg-substitution-amount-calculator,EVERYDAY_LIFE,Food & Cooking,574,74,12.89,A
+sugar-to-honey-baking-substitution-calculator,EVERYDAY_LIFE,Food & Cooking,361,74,20.5,B
+1-3-5-daily-task-prioritization-calculator,EVERYDAY_LIFE,Time & Productivity,152,74,48.68,B
+wallpaper-calculator,EVERYDAY_LIFE,Home & Household,479,74,15.45,A
+aquarium-volume-calculator,EVERYDAY_LIFE,Home & Household,716,74,10.34,A
+lawn-seeding-calculator,EVERYDAY_LIFE,Home & Household,481,74,15.38,A
+mulch-volume-calculator,EVERYDAY_LIFE,Home & Household,1026,74,7.21,A
+pool-volume-calculator,EVERYDAY_LIFE,Home & Household,456,74,16.23,A
+solar-panel-calculator,EVERYDAY_LIFE,Home & Household,467,74,15.85,A
+rainwater-collection-calculator,EVERYDAY_LIFE,Home & Household,481,74,15.38,A
+garden-fertilizer-calculator,EVERYDAY_LIFE,Home & Household,319,74,23.2,B
+plywood-calculator,EVERYDAY_LIFE,Home & Household,439,74,16.86,A
+electricity-bill-calculator,EVERYDAY_LIFE,Home & Household,269,74,27.51,B
+water-bill-calculator,EVERYDAY_LIFE,Home & Household,479,74,15.45,A
+potting-soil-calculator,EVERYDAY_LIFE,Home & Household,433,74,17.09,A
+grass-seed-calculator,EVERYDAY_LIFE,Home & Household,335,74,22.09,B
+fertilizer-calculator,EVERYDAY_LIFE,Home & Household,293,74,25.26,B
+plant-spacing-calculator,EVERYDAY_LIFE,Home & Household,453,74,16.34,A
+lawn-mowing-time-calculator,EVERYDAY_LIFE,Home & Household,460,74,16.09,A
+recipe-scale-calculator,EVERYDAY_LIFE,Food & Cooking,473,74,15.64,A
+cooking-time-calculator,EVERYDAY_LIFE,Food & Cooking,244,74,30.33,B
+alcohol-unit-calculator,EVERYDAY_LIFE,Food & Cooking,1288,74,5.75,A
+cake-serving-calculator,EVERYDAY_LIFE,Food & Cooking,345,74,21.45,B
+cooking-temperature-converter,EVERYDAY_LIFE,Food & Cooking,210,74,35.24,B
+baking-conversion-calculator,EVERYDAY_LIFE,Food & Cooking,660,74,11.21,A
+baking-ingredient-converter,EVERYDAY_LIFE,Food & Cooking,671,74,11.03,A
+catering-quantity-calculator,EVERYDAY_LIFE,Food & Cooking,254,74,29.13,B
+game-completion-time-calculator,EVERYDAY_LIFE,Gaming & Hobbies,435,74,17.01,A
+freelance-design-rate-calculator,EVERYDAY_LIFE,Creative & Arts,449,74,16.48,A
+exposure-value-calculator,EVERYDAY_LIFE,Creative & Arts,261,74,28.35,B
+clothing-size-converter,EVERYDAY_LIFE,Consumer & Shopping,647,74,11.44,A
+ring-size-calculator,EVERYDAY_LIFE,Consumer & Shopping,481,74,15.38,A
+reading-time-calculator,EVERYDAY_LIFE,Consumer & Shopping,459,74,16.12,A
+loyalty-points-calculator,EVERYDAY_LIFE,Consumer & Shopping,452,74,16.37,A
+pet-food-calculator,EVERYDAY_LIFE,Consumer & Shopping,509,74,14.54,A
+dog-age-calculator,EVERYDAY_LIFE,Consumer & Shopping,280,74,26.43,B
+cat-age-calculator,EVERYDAY_LIFE,Consumer & Shopping,246,74,30.08,B
+candle-burn-time-calculator,EVERYDAY_LIFE,Consumer & Shopping,410,74,18.05,A
+hourly-wage-calculator,EVERYDAY_LIFE,Consumer & Shopping,1566,74,4.73,A
+dice-roller,EVERYDAY_LIFE,Personal & Family,247,74,29.96,B
+height-calculator,EVERYDAY_LIFE,Personal & Family,306,74,24.18,B
+roman-numeral-converter,EVERYDAY_LIFE,Personal & Family,442,74,16.74,A
+hours-calculator,EVERYDAY_LIFE,Personal & Family,940,74,7.87,A
+bra-size-calculator,EVERYDAY_LIFE,Personal & Family,619,74,11.95,A
+shoe-size-converter,EVERYDAY_LIFE,Personal & Family,479,74,15.45,A
+time-calculator,EVERYDAY_LIFE,Personal & Family,769,74,9.62,A
+love-calculator,EVERYDAY_LIFE,Personal & Family,517,74,14.31,A
+golf-handicap-calculator,EVERYDAY_LIFE,Personal & Family,350,74,21.14,B
+conversion-calculator,EVERYDAY_LIFE,Personal & Family,557,74,13.29,A
+grilling-time-calculator,EVERYDAY_LIFE,Food & Cooking,307,74,24.1,B
+microwave-wattage-conversion-calculator,EVERYDAY_LIFE,Food & Cooking,487,74,15.2,A
+time-difference-calculator,EVERYDAY_LIFE,Time & Productivity,425,74,17.41,A
+date-difference-calculator,EVERYDAY_LIFE,Time & Productivity,273,74,27.11,B
+leap-year-calculator,EVERYDAY_LIFE,Time & Productivity,463,74,15.98,A
+countdown-calculator,EVERYDAY_LIFE,Time & Productivity,210,74,35.24,B
+overtime-hours-calculator,EVERYDAY_LIFE,Time & Productivity,1441,74,5.14,A
+months-calculator,EVERYDAY_LIFE,Time & Productivity,474,74,15.61,A
+meeting-time-zone-calculator,EVERYDAY_LIFE,Time & Productivity,437,74,16.93,A
+work-hours-calculator,EVERYDAY_LIFE,Time & Productivity,431,74,17.17,A
+weeks-calculator,EVERYDAY_LIFE,Time & Productivity,440,74,16.82,A
+roof-shingle-calculator,EVERYDAY_LIFE,Home & Household,498,74,14.86,A
+driveway-sealer-calculator,EVERYDAY_LIFE,Home & Household,254,74,29.13,B
+wall-area-calculator,EVERYDAY_LIFE,Home & Household,479,74,15.45,A
+projector-screen-size-calculator,EVERYDAY_LIFE,Home & Household,401,74,18.45,A
+lighting-lumens-calculator,EVERYDAY_LIFE,Home & Household,305,74,24.26,B
+heater-size-calculator,EVERYDAY_LIFE,Home & Household,312,74,23.72,B
+snow-shoveling-calculator,EVERYDAY_LIFE,Home & Household,526,74,14.07,A
+gutter-size-calculator,EVERYDAY_LIFE,Home & Household,353,74,20.96,B
+room-volume-calculator,EVERYDAY_LIFE,Home & Household,440,74,16.82,A
+speaker-placement-calculator,EVERYDAY_LIFE,Home & Household,504,74,14.68,A
+window-curtain-calculator,EVERYDAY_LIFE,Home & Household,500,74,14.8,A
+refrigerator-energy-calculator,EVERYDAY_LIFE,Home & Household,479,74,15.45,A
+firewood-cord-calculator,EVERYDAY_LIFE,Home & Household,291,74,25.43,B
+floor-area-calculator,EVERYDAY_LIFE,Home & Household,248,74,29.84,B
+tv-viewing-distance-calculator,EVERYDAY_LIFE,Home & Household,511,74,14.48,A
+blind-size-calculator,EVERYDAY_LIFE,Home & Household,426,74,17.37,A
+gestation-calculator,EVERYDAY_LIFE,Gaming & Hobbies,332,75,22.59,B
+pet-insurance-cost-benefit-calculator,EVERYDAY_LIFE,Gaming & Hobbies,406,74,18.23,A
+cat-pregnancy-duration-calculator,EVERYDAY_LIFE,Gaming & Hobbies,1108,74,6.68,A
+dog-pregnancy-duration-calculator,EVERYDAY_LIFE,Gaming & Hobbies,1225,74,6.04,A
+dog-walk-calorie-burn-calculator,EVERYDAY_LIFE,Gaming & Hobbies,1201,74,6.16,A
+hamster-calorie-calculator,EVERYDAY_LIFE,Gaming & Hobbies,1285,74,5.76,A
+parrot-calorie-calculator,EVERYDAY_LIFE,Gaming & Hobbies,938,74,7.89,A
+horse-calorie-calculator,EVERYDAY_LIFE,Gaming & Hobbies,1263,74,5.86,A
+pet-food-daily-cost-calculator,EVERYDAY_LIFE,Gaming & Hobbies,402,74,18.41,A
+baseball-on-base-percentage-calculator,HEALTH,Ball Sports,594,74,12.46,A
+basketball-shooting-percentage-calculator,HEALTH,Ball Sports,564,74,13.12,A
+car-lease-calculator,TRANSPORTATION,Automotive,1727,74,4.28,A
+early-loan-payoff-savings-calculator,TRANSPORTATION,Costs & Ownership,1069,74,6.92,A
+car-insurance-cost-calculator,TRANSPORTATION,Costs & Ownership,792,74,9.34,A
+total-loan-cost-calculator,TRANSPORTATION,Buying & Selling,989,74,7.48,A
+car-insurance-savings-from-safety-features-calculator,TRANSPORTATION,Automotive,490,74,15.1,A
+ev-tax-credit-benefit-calculator,TRANSPORTATION,EV & Alternative Fuel,586,74,12.63,A
+ev-federal-tax-credit-value-calculator,TRANSPORTATION,Electric Vehicles,543,74,13.63,A
+fleet-insurance-cost-calculator,TRANSPORTATION,Fleet & Motorsports,511,74,14.48,A
+annual-car-cost-calculator,TRANSPORTATION,Costs & Ownership,623,74,11.88,A
+fuel-consumption-calculator,TRANSPORTATION,Automotive,736,74,10.05,A
+car-true-cost-of-ownership-calculator,TRANSPORTATION,Automotive,758,74,9.76,A
+used-car-vs-new-car-total-cost-comparison-calculator,TRANSPORTATION,Automotive,630,74,11.75,A
+car-ownership-annual-cost-calculator,TRANSPORTATION,Automotive,679,74,10.9,A
+monthly-car-payment-to-annual-cost-calculator,TRANSPORTATION,Automotive,622,74,11.9,A
+road-tax-calculator,TRANSPORTATION,Costs & Ownership,918,74,8.06,A
+gap-insurance-value-calculator,TRANSPORTATION,Buying & Selling,605,74,12.23,A
+5-year-ownership-cost-calculator,TRANSPORTATION,Costs & Ownership,541,74,13.68,A
+total-cost-of-ownership-calculator,TRANSPORTATION,Costs & Ownership,917,74,8.07,A
+cost-per-mile-calculator,TRANSPORTATION,Costs & Ownership,567,74,13.05,A
+10-year-ownership-cost-calculator,TRANSPORTATION,Costs & Ownership,529,74,13.99,A
+car-registration-fee-calculator,TRANSPORTATION,Costs & Ownership,950,74,7.79,A
+car-depreciation-calculator,TRANSPORTATION,Costs & Ownership,856,74,8.64,A
+car-financing-interest-calculator,TRANSPORTATION,Costs & Ownership,866,74,8.55,A
+used-car-value-calculator,TRANSPORTATION,Buying & Selling,830,74,8.92,A
+car-buying-budget-calculator,TRANSPORTATION,Buying & Selling,824,74,8.98,A
+car-payment-affordability-calculator,TRANSPORTATION,Buying & Selling,905,74,8.18,A
+monthly-car-payment-calculator,TRANSPORTATION,Buying & Selling,850,74,8.71,A
+car-down-payment-calculator,TRANSPORTATION,Buying & Selling,702,74,10.54,A
+car-resale-value-calculator,TRANSPORTATION,Automotive,936,74,7.91,A
+ev-charging-cost-calculator,TRANSPORTATION,EV & Alternative Fuel,1021,74,7.25,A
+fleet-fuel-cost-calculator,TRANSPORTATION,Fleet & Motorsports,667,74,11.09,A
+driver-cost-per-mile-calculator,TRANSPORTATION,Fleet & Motorsports,717,74,10.32,A
+fuel-cost-calculator,TRANSPORTATION,Automotive,685,74,10.8,A
+car-affordability-calculator,TRANSPORTATION,Automotive,999,74,7.41,A
+highway-design-speed-calculator,TRANSPORTATION,Performance & Engine,1144,74,6.47,A
+oil-change-interval-calculator,TRANSPORTATION,Costs & Ownership,906,74,8.17,A
+vehicle-reliability-score-calculator,TRANSPORTATION,Costs & Ownership,1090,74,6.79,A
+trade-in-value-calculator,TRANSPORTATION,Buying & Selling,1002,74,7.39,A
+lease-vs-finance-calculator,TRANSPORTATION,Buying & Selling,717,74,10.32,A
+0-60-mph-acceleration-estimator,TRANSPORTATION,Automotive,155,74,47.74,B
+brake-fade-temperature-calculator,TRANSPORTATION,Automotive,1142,74,6.48,A
+fuel-economy-calculator,TRANSPORTATION,EV & Alternative Fuel,822,74,9,A
+ev-range-calculator,TRANSPORTATION,EV & Alternative Fuel,1060,74,6.98,A
+ev-charging-speed-calculator,TRANSPORTATION,EV & Alternative Fuel,1131,74,6.54,A
+battery-degradation-calculator,TRANSPORTATION,EV & Alternative Fuel,890,74,8.31,A
+fleet-depreciation-calculator,TRANSPORTATION,Fleet & Motorsports,564,74,13.12,A
+break-even-mileage-calculator,TRANSPORTATION,Fleet & Motorsports,678,74,10.91,A
+commercial-vehicle-load-calculator,TRANSPORTATION,Fleet & Motorsports,682,74,10.85,A
+battery-life-calculator,TRANSPORTATION,Electrical & Systems,637,74,11.62,A
+alternator-output-calculator,TRANSPORTATION,Electrical & Systems,1116,74,6.63,A
+starter-motor-calculator,TRANSPORTATION,Electrical & Systems,817,74,9.06,A
+radiator-size-calculator,TRANSPORTATION,Performance & Engine,846,74,8.75,A
+ifr-alternate-fuel-calculator,TRANSPORTATION,Aviation,1702,74,4.35,A
+aviation-fuel-burn-rate-calculator,TRANSPORTATION,Aviation,411,74,18,A
+aviation-fuel-weight-calculator,TRANSPORTATION,Aviation,987,74,7.5,A
+block-time-calculator,TRANSPORTATION,Aviation,407,74,18.18,A
+estimated-time-enroute-ete-calculator,TRANSPORTATION,Aviation,978,74,7.57,A
+tire-size-calculator,TRANSPORTATION,Automotive,698,76,10.89,A
+gas-mileage-calculator,TRANSPORTATION,Automotive,658,74,11.25,A
+horsepower-calculator,TRANSPORTATION,Automotive,531,74,13.94,A
+tire-load-index-calculator,TRANSPORTATION,Tires & Wheels,586,74,12.63,A
+wheel-offset-calculator,TRANSPORTATION,Tires & Wheels,678,74,10.91,A
+speedometer-error-calculator,TRANSPORTATION,Tires & Wheels,744,74,9.95,A
+tire-pressure-calculator,TRANSPORTATION,Tires & Wheels,619,74,11.95,A
+transmission-ratio-calculator,TRANSPORTATION,Performance & Engine,619,74,11.95,A
+gear-ratio-calculator,TRANSPORTATION,Performance & Engine,641,74,11.54,A
+turbo-boost-calculator,TRANSPORTATION,Performance & Engine,719,74,10.29,A
+wheel-horsepower-calculator,TRANSPORTATION,Performance & Engine,504,74,14.68,A
+brake-horsepower-calculator,TRANSPORTATION,Performance & Engine,537,74,13.78,A
+drag-coefficient-calculator,TRANSPORTATION,Performance & Engine,587,74,12.61,A
+miles-per-gallon-calculator,TRANSPORTATION,Costs & Ownership,340,74,21.76,B
+engine-compression-calculator,TRANSPORTATION,Performance & Engine,646,74,11.46,A
+tire-diameter-calculator,TRANSPORTATION,Performance & Engine,523,74,14.15,A
+towing-capacity-calculator,TRANSPORTATION,Safety & Driving,628,74,11.78,A
+trailer-tongue-weight-calculator,TRANSPORTATION,Safety & Driving,646,74,11.46,A
+stopping-distance-calculator,TRANSPORTATION,Safety & Driving,655,74,11.3,A
+safe-following-distance-calculator,TRANSPORTATION,Safety & Driving,611,74,12.11,A
+vehicle-weight-calculator,TRANSPORTATION,Safety & Driving,450,74,16.44,A
+braking-distance-calculator,TRANSPORTATION,Safety & Driving,695,74,10.65,A
+reaction-time-calculator,TRANSPORTATION,Safety & Driving,1277,74,5.79,A
+odometer-correction-calculator,TRANSPORTATION,Safety & Driving,656,74,11.28,A
+0-60-mph-performance-calculator,TRANSPORTATION,Motorsports & Special,862,74,8.58,A
+championship-points-calculator,TRANSPORTATION,Motorsports & Special,863,74,8.57,A
+stormwater-credit-score-calculator,CONSTRUCTION,Green Building & Energy Efficiency,400,74,18.5,A
+concrete-weight-calculator,CONSTRUCTION,Materials & Quantities,759,74,9.75,A
+brick-count-calculator,CONSTRUCTION,Materials & Quantities,1028,74,7.2,A
+as-built-survey-tolerance-calculator,CONSTRUCTION,Surveying & Site Work,464,74,15.95,A
+invert-elevation-calculator,CONSTRUCTION,Surveying & Site Work,271,0,0,A
+topographic-relief-map-calculator,CONSTRUCTION,Surveying & Site Work,1069,74,6.92,A
+valve-flow-coefficient-cv-calculator,CONSTRUCTION,Plumbing & Electrical,1091,74,6.78,A
+soil-cement-stabilization-calculator,CONSTRUCTION,Concrete & Foundation,488,74,15.16,A
+pipe-flow-calculator,CONSTRUCTION,MEP — Mechanical, Electrical & Plumbing,760,74,9.74,A
+gravel-volume-calculator,CONSTRUCTION,Measurement & Layout,1046,74,7.07,A
+scale-calculator,CONSTRUCTION,Measurement & Layout,1077,74,6.87,A
+cement-calculator,CONSTRUCTION,Materials & Quantities,964,74,7.68,A
+steel-weight-calculator,CONSTRUCTION,Materials & Quantities,886,74,8.35,A
+gravel-calculator,CONSTRUCTION,Materials & Quantities,607,74,12.19,A
+concrete-calculator,CONSTRUCTION,Materials & Quantities,692,74,10.69,A
+brick-calculator,CONSTRUCTION,Materials & Quantities,563,74,13.14,A
+paint-calculator,CONSTRUCTION,Materials & Quantities,674,74,10.98,A
+mulch-calculator,CONSTRUCTION,Materials & Quantities,490,74,15.1,A
+stair-calculator,CONSTRUCTION,Materials & Quantities,610,74,12.13,A
+flooring-calculator,CONSTRUCTION,Materials & Quantities,658,74,11.25,A
+square-footage-calculator,CONSTRUCTION,Materials & Quantities,618,74,11.97,A
+tile-calculator,CONSTRUCTION,Materials & Quantities,686,74,10.79,A
+roofing-calculator,CONSTRUCTION,Materials & Quantities,615,74,12.03,A
+cumulative-gpa-calculator,EDUCATION,GPA & Grades,331,74,22.36,B
+percentage-to-cgpa-converter,EDUCATION,Academic Planning,338,74,21.89,B
+gpa-calculator,EDUCATION,Academic Planning,790,74,9.37,A
+final-grade-calculator,EDUCATION,GPA & Grades,301,74,24.58,B
+weighted-grade-calculator,EDUCATION,GPA & Grades,288,74,25.69,B
+test-grade-calculator,EDUCATION,GPA & Grades,259,74,28.57,B
+college-savings-calculator,EDUCATION,Education Finance,610,74,12.13,A
+grade-calculator,EDUCATION,Academic Planning,816,74,9.07,A
+attendance-calculator,EDUCATION,Academic Planning,481,74,15.38,A
+sat-score-calculator,EDUCATION,Standardized Tests,301,74,24.58,B
+act-score-calculator,EDUCATION,Standardized Tests,295,77,26.1,B
+gre-score-calculator,EDUCATION,Standardized Tests,288,74,25.69,B
+reading-speed-calculator,EDUCATION,Study Skills & Productivity,263,74,28.14,B
+study-time-calculator,EDUCATION,Study Skills & Productivity,263,74,28.14,B
+credit-transfer-gpa-calculator,EDUCATION,GPA & Grades,925,74,8,A
+student-loan-capitalized-interest-calculator,EDUCATION,Financial Aid & Student Costs,952,74,7.77,A
+quarter-to-semester-credit-conversion-calculator,EDUCATION,Academic Performance,328,74,22.56,B
+part-time-vs-full-time-student-cost-calculator,EDUCATION,Financial Aid & Student Costs,1028,74,7.2,A
+uc-gpa-calculator,EDUCATION,GPA & Grades,470,74,15.74,A
+csu-gpa-calculator,EDUCATION,GPA & Grades,238,74,31.09,B
+tuition-roi-calculator,EDUCATION,Education Finance,463,74,15.98,A
+student-budget-calculator,EDUCATION,Education Finance,408,74,18.14,A
+teacher-preparation-time-calculator,EDUCATION,Teaching & Curriculum,249,74,29.72,B
+school-day-minutes-calculator,EDUCATION,Teaching & Curriculum,260,74,28.46,B
+elearning-seat-time-calculator,EDUCATION,Teaching & Curriculum,261,74,28.35,B
+metacognitive-awareness-score-calculator,EDUCATION,Academic Performance,1098,74,6.74,A
+1-3-5-task-prioritization-calculator,EDUCATION,Academic Performance,717,74,10.32,A
+ib-grade-calculator,EDUCATION,GPA & Grades,427,74,17.33,A
+gmat-score-calculator,EDUCATION,Standardized Tests,335,74,22.09,B
+lsat-score-calculator,EDUCATION,Standardized Tests,406,74,18.23,A
+mcat-score-calculator,EDUCATION,Standardized Tests,384,74,19.27,A
+ap-score-calculator,EDUCATION,Standardized Tests,623,74,11.88,A
+typing-speed-calculator,EDUCATION,Study Skills & Productivity,377,74,19.63,A
+pomodoro-calculator,EDUCATION,Study Skills & Productivity,386,74,19.17,A
+oxbridge-interview-calculator,EDUCATION,Academic Planning,415,74,17.83,A
+ohms-law-calculator,EVERYDAY_LIFE,Conversions & Utilities,739,74,10.01,A
+temperature-converter,EVERYDAY_LIFE,Conversions & Utilities,898,74,8.24,A
+length-converter,EVERYDAY_LIFE,Conversions & Utilities,810,74,9.14,A
+speed-converter,EVERYDAY_LIFE,Conversions & Utilities,839,74,8.82,A
+currency-converter,EVERYDAY_LIFE,Conversions & Utilities,212,74,34.91,B
+horsepower-to-kilowatts-calculator,EVERYDAY_LIFE,Conversions & Utilities,254,74,29.13,B
+angle-converter-advanced,EVERYDAY_LIFE,Conversions & Utilities,455,74,16.26,A
+area-converter,EVERYDAY_LIFE,Conversions & Utilities,549,74,13.48,A
+base64-decoder,EVERYDAY_LIFE,Conversions & Utilities,546,74,13.55,A
+base64-encoder,EVERYDAY_LIFE,Conversions & Utilities,588,74,12.59,A
+binary-text-converter,EVERYDAY_LIFE,Conversions & Utilities,371,74,19.95,A
+boyles-law-calculator,EVERYDAY_LIFE,Conversions & Utilities,358,74,20.67,B
+bra-size-converter,EVERYDAY_LIFE,Conversions & Utilities,411,74,18,A
+charles-law-calculator,EVERYDAY_LIFE,Conversions & Utilities,657,74,11.26,A
+clothing-size-converter-advanced,EVERYDAY_LIFE,Conversions & Utilities,589,74,12.56,A
+cooking-measurement-converter,EVERYDAY_LIFE,Conversions & Utilities,357,74,20.73,B
+crochet-hook-converter,EVERYDAY_LIFE,Conversions & Utilities,276,74,26.81,B
+crypto-currency-converter,EVERYDAY_LIFE,Conversions & Utilities,245,74,30.2,B
+data-size-converter,EVERYDAY_LIFE,Conversions & Utilities,253,74,29.25,B
+data-transfer-converter,EVERYDAY_LIFE,Conversions & Utilities,252,74,29.37,B
+decimal-to-fraction-converter,EVERYDAY_LIFE,Conversions & Utilities,237,74,31.22,B
+decimal-to-hex-converter,EVERYDAY_LIFE,Conversions & Utilities,238,74,31.09,B
+density-converter,EVERYDAY_LIFE,Conversions & Utilities,226,74,32.74,B
+energy-converter,EVERYDAY_LIFE,Conversions & Utilities,263,74,28.14,B
+epoch-time-converter,EVERYDAY_LIFE,Conversions & Utilities,258,74,28.68,B
+flow-rate-converter,EVERYDAY_LIFE,Conversions & Utilities,269,74,27.51,B
+force-converter,EVERYDAY_LIFE,Conversions & Utilities,339,74,21.83,B
+fraction-to-decimal-converter,EVERYDAY_LIFE,Conversions & Utilities,260,74,28.46,B
+frequency-converter,EVERYDAY_LIFE,Conversions & Utilities,313,74,23.64,B
+fuel-economy-converter,EVERYDAY_LIFE,Conversions & Utilities,313,74,23.64,B
+hex-to-decimal-converter,EVERYDAY_LIFE,Conversions & Utilities,268,74,27.61,B
+illuminance-converter,EVERYDAY_LIFE,Conversions & Utilities,275,74,26.91,B
+knitting-needle-converter,EVERYDAY_LIFE,Conversions & Utilities,313,74,23.64,B
+luminance-converter,EVERYDAY_LIFE,Conversions & Utilities,275,74,26.91,B
+morse-code-translator,EVERYDAY_LIFE,Conversions & Utilities,304,74,24.34,B
+oven-temperature-converter,EVERYDAY_LIFE,Conversions & Utilities,295,74,25.08,B
+payback-period-calculator-advanced,EVERYDAY_LIFE,Conversions & Utilities,749,74,9.88,A
+power-converter,EVERYDAY_LIFE,Conversions & Utilities,343,74,21.57,B
+pressure-converter,EVERYDAY_LIFE,Conversions & Utilities,387,74,19.12,A
+radiation-dose-converter,EVERYDAY_LIFE,Conversions & Utilities,529,74,13.99,A
+radioactivity-converter,EVERYDAY_LIFE,Conversions & Utilities,508,74,14.57,A
+ring-size-converter-advanced,EVERYDAY_LIFE,Conversions & Utilities,613,74,12.07,A
+scientific-notation-converter,EVERYDAY_LIFE,Conversions & Utilities,541,74,13.68,A
+snells-law-calculator,EVERYDAY_LIFE,Conversions & Utilities,543,74,13.63,A
+text-binary-converter,EVERYDAY_LIFE,Conversions & Utilities,505,74,14.65,A
+time-converter,EVERYDAY_LIFE,Conversions & Utilities,448,74,16.52,A
+torque-converter,EVERYDAY_LIFE,Conversions & Utilities,493,74,15.01,A
+two-complement-calculator,EVERYDAY_LIFE,Conversions & Utilities,526,74,14.07,A
+url-decoder,EVERYDAY_LIFE,Conversions & Utilities,448,74,16.52,A
+url-encoder,EVERYDAY_LIFE,Conversions & Utilities,473,74,15.64,A
+viscosity-dynamic-converter,EVERYDAY_LIFE,Conversions & Utilities,522,74,14.18,A
+liquidated-damages-calculator,FINANCE,Law & Legal Finance,373,78,20.91,B
+engine-rpm-to-mph-calculator,EVERYDAY_LIFE,Conversions & Utilities,1590,74,4.65,A
+adjustable-rate-mortgage-calculator,EVERYDAY_LIFE,Other Utilities,1062,74,6.97,A
+amazon-fba-calculator,EVERYDAY_LIFE,Other Utilities,1149,74,6.44,A
+arm-vs-fixed-rate-calculator,EVERYDAY_LIFE,Other Utilities,50,0,0,A
+asset-coverage-ratio-calculator,EVERYDAY_LIFE,Other Utilities,665,74,11.13,A
+buy-down-calculator,EVERYDAY_LIFE,Other Utilities,500,74,14.8,A
+car-loan-calculator,EVERYDAY_LIFE,Other Utilities,732,74,10.11,A
+car-performance060-calculator,EVERYDAY_LIFE,Other Utilities,1022,74,7.24,A
+car-wash-cost-calculator,EVERYDAY_LIFE,Other Utilities,1472,74,5.03,A
+cooling-system-calculator,EVERYDAY_LIFE,Other Utilities,617,74,11.99,A
+daily-calorie-burn-per-pound-calculator,EVERYDAY_LIFE,Other Utilities,1265,74,5.85,A
+dcfvaluation-calculator,EVERYDAY_LIFE,Other Utilities,690,74,10.72,A
+depreciation-recapture-calculator,EVERYDAY_LIFE,Other Utilities,486,74,15.23,A
+differential-calculator,EVERYDAY_LIFE,Other Utilities,612,74,12.09,A
+dupoint-analysis-calculator,EVERYDAY_LIFE,Other Utilities,806,74,9.18,A
+dyno-calculator,EVERYDAY_LIFE,Other Utilities,672,74,11.01,A
+election83b-calculator,EVERYDAY_LIFE,Other Utilities,912,74,8.11,A
+emissions-test-calculator,EVERYDAY_LIFE,Other Utilities,651,74,11.37,A
+escrow-calculator,EVERYDAY_LIFE,Other Utilities,103,0,0,A
+ev-vs-gas-cost-calculator,EVERYDAY_LIFE,Other Utilities,883,74,8.38,A
+ffmi-fat-free-mass-index-calculator,EVERYDAY_LIFE,Other Utilities,1257,74,5.89,A
+first-home-buyer-calculator,EVERYDAY_LIFE,Other Utilities,538,74,13.75,A
+fuel-injector-calculator,EVERYDAY_LIFE,Other Utilities,723,74,10.24,A
+gross-income-calculator,EVERYDAY_LIFE,Other Utilities,1690,74,4.38,A
+housing-ratio-calculator,EVERYDAY_LIFE,Other Utilities,492,74,15.04,A
+ideal-weight-calculator-for-women,EVERYDAY_LIFE,Other Utilities,1381,74,5.36,A
+investment-growth-calculator,EVERYDAY_LIFE,Other Utilities,556,74,13.31,A
+investment-return-calculator,EVERYDAY_LIFE,Other Utilities,535,74,13.83,A
+net-income-calculator,EVERYDAY_LIFE,Other Utilities,1612,74,4.59,A
+omega3-intake-calculator,EVERYDAY_LIFE,Other Utilities,633,74,11.69,A
+personal-loan-payoff-calculator,EVERYDAY_LIFE,Other Utilities,942,74,7.86,A
+piti-calculator,EVERYDAY_LIFE,Other Utilities,357,74,20.73,B
+plan529-calculator,EVERYDAY_LIFE,Other Utilities,807,74,9.17,A
+range-anxiety-calculator,EVERYDAY_LIFE,Other Utilities,839,74,8.82,A
+tax-return-calculator,EVERYDAY_LIFE,Other Utilities,550,74,13.45,A
+total-car-cost-per-mile-calculator,EVERYDAY_LIFE,Other Utilities,947,74,7.81,A
+miles-per-gallon-calculator-advanced,TRANSPORTATION,Costs & Ownership,952,74,7.77,A

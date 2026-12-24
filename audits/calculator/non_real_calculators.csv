@@ -1,0 +1,173 @@
+slug,url,category,classification,reason,http_status,redirect_location,robots_meta
+dti-calculator,/calculator/dti-calculator,FINANCE,alias,canonical -> debt-to-income-calculator,301,/calculator/debt-to-income-calculator,
+inventory-turnover-calculator,/calculator/inventory-turnover-calculator,FINANCE,held-back,isLiveTool=false,410,,
+rent-vs-buy-calculator,/calculator/rent-vs-buy-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+ppf-calculator,/calculator/ppf-calculator,FINANCE,held-back,isLiveTool=false,410,,
+sukanya-samriddhi-calculator,/calculator/sukanya-samriddhi-calculator,FINANCE,held-back,isLiveTool=false,410,,
+interest-only-loan-calculator,/calculator/interest-only-loan-calculator,FINANCE,alias,canonical -> interest-only-calculator,301,/calculator/interest-only-calculator,
+loan-comparison-calculator-side-by-side,/calculator/loan-comparison-calculator-side-by-side,FINANCE,alias,canonical -> loan-comparison-calculator,301,/calculator/loan-comparison-calculator,
+student-loan-refinance-savings-calculator,/calculator/student-loan-refinance-savings-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+student-loan-total-interest-calculator,/calculator/student-loan-total-interest-calculator,FINANCE,held-back,isLiveTool=false,410,,
+personal-loan-emi-calculator,/calculator/personal-loan-emi-calculator,FINANCE,held-back,isLiveTool=false,410,,
+loan-amortization-schedule-calculator,/calculator/loan-amortization-schedule-calculator,FINANCE,held-back,isLiveTool=false,410,,
+microfinance-loan-calculator,/calculator/microfinance-loan-calculator,FINANCE,held-back,isLiveTool=false,410,,
+working-capital-loan-calculator,/calculator/working-capital-loan-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+dental-loan-calculator,/calculator/dental-loan-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+piggyback-loan-calculator,/calculator/piggyback-loan-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+mortgage-insurance-premium-calculator,/calculator/mortgage-insurance-premium-calculator,FINANCE,held-back,isLiveTool=false,410,,
+graduated-payment-mortgage-calculator,/calculator/graduated-payment-mortgage-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+adjustable-rate-mortgage-arm-payment-calculator,/calculator/adjustable-rate-mortgage-arm-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+amortization-period-vs-loan-term-comparison,/calculator/amortization-period-vs-loan-term-comparison,FINANCE,held-back,isLiveTool=false,410,,
+assumable-mortgage-benefit-calculator,/calculator/assumable-mortgage-benefit-calculator,FINANCE,held-back,isLiveTool=false,410,,
+auto-loan-affordability-calculator,/calculator/auto-loan-affordability-calculator,FINANCE,held-back,isLiveTool=false,410,,
+balloon-loan-payment-calculator,/calculator/balloon-loan-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+boat-loan-payment-calculator,/calculator/boat-loan-payment-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+consolidation-loan-rate-calculator,/calculator/consolidation-loan-rate-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+construction-loan-interest-calculator,/calculator/construction-loan-interest-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+fha-loan-limit-calculator,/calculator/fha-loan-limit-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+farm-loan-payment-calculator,/calculator/farm-loan-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+interest-only-loan-payment-calculator,/calculator/interest-only-loan-payment-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+land-loan-payment-calculator,/calculator/land-loan-payment-calculator,FINANCE,alias,canonical -> land-loan-calculator,301,/calculator/land-loan-calculator,
+loan-restructuring-savings-calculator,/calculator/loan-restructuring-savings-calculator,FINANCE,held-back,isLiveTool=false,410,,
+mortgage-affordability-by-income-calculator,/calculator/mortgage-affordability-by-income-calculator,FINANCE,held-back,isLiveTool=false,410,,
+mortgage-closing-cost-estimator,/calculator/mortgage-closing-cost-estimator,FINANCE,held-back,isLiveTool=false,410,,
+mortgage-refinance-break-even-calculator,/calculator/mortgage-refinance-break-even-calculator,FINANCE,held-back,isLiveTool=false,410,,
+parent-plus-loan-repayment-calculator,/calculator/parent-plus-loan-repayment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+personal-loan-monthly-payment-calculator,/calculator/personal-loan-monthly-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+sba-504-loan-payment-calculator,/calculator/sba-504-loan-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+usda-loan-payment-calculator,/calculator/usda-loan-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+variable-rate-loan-payment-calculator,/calculator/variable-rate-loan-payment-calculator,FINANCE,held-back,isLiveTool=false,410,,
+wedding-loan-cost-calculator,/calculator/wedding-loan-cost-calculator,FINANCE,held-back,isLiveTool=false,410,,
+payday-loan-cost-calculator,/calculator/payday-loan-cost-calculator,FINANCE,held-back,isLiveTool=false,410,,
+annual-percentage-yield-loan-calculator,/calculator/annual-percentage-yield-loan-calculator,FINANCE,held-back,isLiveTool=false,410,,
+crypto-profit-calculator,/calculator/crypto-profit-calculator,FINANCE,alias,canonical -> cryptocurrency-profit-calculator,301,/calculator/cryptocurrency-profit-calculator,
+closing-cost-calculator,/calculator/closing-cost-calculator,FINANCE,held-back,isHeldBack=true,200,,"noindex, follow"
+cost-of-living-comparison-calculator,/calculator/cost-of-living-comparison-calculator,FINANCE,alias,canonical -> cost-of-living-calculator,301,/calculator/cost-of-living-calculator,
+price-to-book-ratio-calculator,/calculator/price-to-book-ratio-calculator,FINANCE,held-back,isLiveTool=false,410,,
+supply-and-demand-equilibrium-price-calculator,/calculator/supply-and-demand-equilibrium-price-calculator,FINANCE,held-back,isLiveTool=false,410,,
+custodial-account-growth-calculator,/calculator/custodial-account-growth-calculator,FINANCE,held-back,isLiveTool=false,410,,
+hourly-freelance-rate-to-annual-income-calculator,/calculator/hourly-freelance-rate-to-annual-income-calculator,FINANCE,alias,canonical -> freelance-rate-calculator,301,/calculator/freelance-rate-calculator,
+unrealized-gainloss-calculator,/calculator/unrealized-gainloss-calculator,FINANCE,held-back,isLiveTool=false,410,,
+total-factor-productivity-calculator,/calculator/total-factor-productivity-calculator,FINANCE,held-back,isLiveTool=false,410,,
+retained-earnings-calculator,/calculator/retained-earnings-calculator,FINANCE,held-back,isLiveTool=false,410,,
+total-asset-turnover-calculator,/calculator/total-asset-turnover-calculator,FINANCE,alias,canonical -> asset-turnover-ratio-calculator,301,/calculator/asset-turnover-ratio-calculator,
+auto-lease-calculator,/calculator/auto-lease-calculator,FINANCE,alias,canonical -> car-lease-calculator,301,/calculator/car-lease-calculator,
+cd-calculator-full,/calculator/cd-calculator-full,FINANCE,alias,canonical -> cd-calculator,301,/calculator/cd-calculator,
+customer-lifetime-value-calculator,/calculator/customer-lifetime-value-calculator,FINANCE,alias,canonical -> lifetime-value-calculator,301,/calculator/lifetime-value-calculator,
+debt-service-coverage-calculator,/calculator/debt-service-coverage-calculator,FINANCE,alias,canonical -> debt-service-coverage-ratio-calculator,301,/calculator/debt-service-coverage-ratio-calculator,
+domain-valuation-calculator,/calculator/domain-valuation-calculator,FINANCE,alias,canonical -> domain-name-valuation-calculator,301,/calculator/domain-name-valuation-calculator,
+fha-mip-calculator,/calculator/fha-mip-calculator,FINANCE,alias,canonical -> fha-mortgage-insurance-premium-mip-calculator,301,/calculator/fha-mortgage-insurance-premium-mip-calculator,
+fifteen-vs-thirty-mortgage-calculator,/calculator/fifteen-vs-thirty-mortgage-calculator,FINANCE,alias,canonical -> 15-year-vs-30-year-mortgage-comparison,301,/calculator/15-year-vs-30-year-mortgage-comparison,
+five-year-ownership-cost-calculator,/calculator/five-year-ownership-cost-calculator,TRANSPORTATION,alias,canonical -> 5-year-ownership-cost-calculator,301,/calculator/5-year-ownership-cost-calculator,
+four01k-growth-calculator,/calculator/four01k-growth-calculator,FINANCE,alias,canonical -> 401(k)-growth-calculator,301,/calculator/401(k)-growth-calculator,
+four03b-growth-calculator,/calculator/four03b-growth-calculator,FINANCE,alias,canonical -> 403(b)-growth-calculator,301,/calculator/403(b)-growth-calculator,
+four57b-plan-calculator,/calculator/four57b-plan-calculator,FINANCE,alias,canonical -> 457(b)-plan-calculator,301,/calculator/457(b)-plan-calculator,
+four-percent-rule-calculator,/calculator/four-percent-rule-calculator,FINANCE,alias,canonical -> 4-rule-calculator,301,/calculator/4-rule-calculator,
+home-loan-emi-india,/calculator/home-loan-emi-india,FINANCE,alias,canonical -> home-loan-emi-calculator-india,301,/calculator/home-loan-emi-calculator-india,
+k401-calculator,/calculator/k401-calculator,FINANCE,alias,canonical -> 401k-calculator,301,/calculator/401k-calculator,
+loan-deferment-interest-calculator,/calculator/loan-deferment-interest-calculator,FINANCE,alias,canonical -> loan-deferment-interest-accumulation-calculator,301,/calculator/loan-deferment-interest-accumulation-calculator,
+net-worth-tracker-calc,/calculator/net-worth-tracker-calc,FINANCE,alias,canonical -> net-worth-tracker,301,/calculator/net-worth-tracker,
+npv-calculator,/calculator/npv-calculator,FINANCE,alias,canonical -> net-present-value-calculator,301,/calculator/net-present-value-calculator,
+real-estate-calculator-full,/calculator/real-estate-calculator-full,FINANCE,alias,canonical -> real-estate-calculator,301,/calculator/real-estate-calculator,
+ten-year-averaging-distribution-calculator,/calculator/ten-year-averaging-distribution-calculator,FINANCE,alias,canonical -> 10-year-averaging-distribution-calculator,301,/calculator/10-year-averaging-distribution-calculator,
+ten-year-ownership-cost-calculator,/calculator/ten-year-ownership-cost-calculator,TRANSPORTATION,alias,canonical -> 10-year-ownership-cost-calculator,301,/calculator/10-year-ownership-cost-calculator,
+customer-acquisition-cost-cac-calculator,/calculator/customer-acquisition-cost-cac-calculator,BUSINESS,alias,canonical -> customer-acquisition-cost-calculator,301,/calculator/customer-acquisition-cost-calculator,
+average-revenue-per-user-arpu-calculator,/calculator/average-revenue-per-user-arpu-calculator,BUSINESS,alias,canonical -> average-revenue-per-user-calculator,301,/calculator/average-revenue-per-user-calculator,
+annual-recurring-revenue-arr-calculator,/calculator/annual-recurring-revenue-arr-calculator,BUSINESS,alias,canonical -> annual-recurring-revenue-calculator,301,/calculator/annual-recurring-revenue-calculator,
+burn-rate-calculator-2,/calculator/burn-rate-calculator-2,BUSINESS,alias,canonical -> burn-rate-calculator,301,/calculator/burn-rate-calculator,
+business-burn-rate-calculator,/calculator/business-burn-rate-calculator,BUSINESS,alias,canonical -> burn-rate-calculator,301,/calculator/burn-rate-calculator,
+pregnancy-weight-gain-calculator,/calculator/pregnancy-weight-gain-calculator,HEALTH,held-back,isLiveTool=false,410,,
+calories-burned-by-activity-calculator,/calculator/calories-burned-by-activity-calculator,HEALTH,alias,canonical -> calories-burned-calculator,301,/calculator/calories-burned-calculator,
+refeeding-calorie-calculator,/calculator/refeeding-calorie-calculator,HEALTH,held-back,isLiveTool=false,410,,
+night-eating-calorie-redistribution-calculator,/calculator/night-eating-calorie-redistribution-calculator,HEALTH,held-back,isLiveTool=false,410,,
+portion-size-to-calorie-calculator,/calculator/portion-size-to-calorie-calculator,HEALTH,held-back,isLiveTool=false,410,,
+net-calorie-balance-calculator,/calculator/net-calorie-balance-calculator,HEALTH,held-back,isLiveTool=false,410,,
+daily-calorie-burn-calculator,/calculator/daily-calorie-burn-calculator,HEALTH,alias,canonical -> daily-calorie-need-calculator,301,/calculator/daily-calorie-need-calculator,
+bmi-for-age-pediatric-calculator,/calculator/bmi-for-age-pediatric-calculator,HEALTH,alias,canonical -> pediatric-bmi-calculator,301,/calculator/pediatric-bmi-calculator,
+ice-hockey-shooting-percentage-calculator,/calculator/ice-hockey-shooting-percentage-calculator,HEALTH,held-back,isLiveTool=false,410,,
+1-rep-max-1rm-calculator,/calculator/1-rep-max-1rm-calculator,HEALTH,alias,canonical -> one-rep-max-calculator,301,/calculator/one-rep-max-calculator,
+ffmi-calculator,/calculator/ffmi-calculator,HEALTH,held-back,isLiveTool=false,410,,
+corrected-qt-interval-calculator,/calculator/corrected-qt-interval-calculator,HEALTH,alias,canonical -> corrected-qt-interval-qtc-calculator,301,/calculator/corrected-qt-interval-qtc-calculator,
+meatless-diet-impact-calculator,/calculator/meatless-diet-impact-calculator,HEALTH,alias,canonical -> meatless-monday-impact-calculator,301,/calculator/meatless-monday-impact-calculator,
+pregnancy-weight-target-calculator,/calculator/pregnancy-weight-target-calculator,HEALTH,alias,canonical -> weight-gain-during-pregnancy-target-calculator,301,/calculator/weight-gain-during-pregnancy-target-calculator,
+tennis-first-serve-calculator,/calculator/tennis-first-serve-calculator,HEALTH,alias,canonical -> tennis-first-serve-percentage-calculator,301,/calculator/tennis-first-serve-percentage-calculator,
+viscerial-fat-calculator,/calculator/viscerial-fat-calculator,HEALTH,alias,canonical -> visceral-fat-calculator,301,/calculator/visceral-fat-calculator,
+distance-calculator,/calculator/distance-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+direct-variation-calculator,/calculator/direct-variation-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+cylinder-calculator,/calculator/cylinder-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+coordinate-geometry-calculator,/calculator/coordinate-geometry-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+standardized-mortality-ratio-calculator,/calculator/standardized-mortality-ratio-calculator,MATH,alias,canonical -> standardized-mortality-ratio-smr-calculator,301,/calculator/standardized-mortality-ratio-smr-calculator,
+covariance-calculator,/calculator/covariance-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+ceiling-floor-calculator,/calculator/ceiling-floor-calculator,MATH,held-back,isHeldBack=true,200,,"noindex, follow"
+carbon-dating-calculator,/calculator/carbon-dating-calculator,SCIENCE,held-back,isHeldBack=true,200,,"noindex, follow"
+clausius-clapeyron-calculator,/calculator/clausius-clapeyron-calculator,SCIENCE,alias,canonical -> clausius-clapeyron-phase-transition-calculator,301,/calculator/clausius-clapeyron-phase-transition-calculator,
+hydraulic-retention-time-calculator,/calculator/hydraulic-retention-time-calculator,ENGINEERING,alias,canonical -> hydraulic-retention-time-hrt-calculator,301,/calculator/hydraulic-retention-time-hrt-calculator,
+vps-pricing-calculator,/calculator/vps-pricing-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+twitch-earnings-calculator,/calculator/twitch-earnings-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+tiktok-earnings-calculator,/calculator/tiktok-earnings-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+uptime-calculator,/calculator/uptime-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+video-file-size-calculator,/calculator/video-file-size-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+upload-time-calculator,/calculator/upload-time-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+regex-test-calculator,/calculator/regex-test-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+server-rack-units-calculator,/calculator/server-rack-units-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+stepper-motor-calculator,/calculator/stepper-motor-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+ups-battery-runtime-calculator,/calculator/ups-battery-runtime-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+rgb-to-hex-converter,/calculator/rgb-to-hex-converter,TECHNOLOGY,held-back,isLiveTool=false,410,,
+screen-size-calculator,/calculator/screen-size-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+cpm-calculator,/calculator/cpm-calculator,TECHNOLOGY,held-back,isHeldBack=true,200,,"noindex, follow"
+ctr-calculator,/calculator/ctr-calculator,TECHNOLOGY,held-back,isHeldBack=true,200,,"noindex, follow"
+roas-calculator,/calculator/roas-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+reliability-engineering-burn-rate-calculator,/calculator/reliability-engineering-burn-rate-calculator,TECHNOLOGY,alias,canonical -> error-budget-burn-rate-calculator,301,/calculator/error-budget-burn-rate-calculator,
+epoch-training-time-calculator,/calculator/epoch-training-time-calculator,TECHNOLOGY,held-back,isLiveTool=false,410,,
+customer-retention-rate-calculator,/calculator/customer-retention-rate-calculator,TECHNOLOGY,held-back,isHeldBack=true,200,,"noindex, follow"
+ppi-calculator,/calculator/ppi-calculator,TECHNOLOGY,alias,canonical -> pixel-density-calculator,301,/calculator/pixel-density-calculator,
+psu-calculator,/calculator/psu-calculator,TECHNOLOGY,alias,canonical -> power-supply-calculator,301,/calculator/power-supply-calculator,
+speed-distance-time-calculator,/calculator/speed-distance-time-calculator,SCIENCE,alias,canonical -> speed-calculator,301,/calculator/speed-calculator,
+ssl-cost-calculator,/calculator/ssl-cost-calculator,TECHNOLOGY,alias,canonical -> ssl-certificate-cost-calculator,301,/calculator/ssl-certificate-cost-calculator,
+three-dprint-time-calculator,/calculator/three-dprint-time-calculator,TECHNOLOGY,alias,canonical -> 3d-print-time-calculator,301,/calculator/3d-print-time-calculator,
+waste-diversion-calculator,/calculator/waste-diversion-calculator,ENVIRONMENT,held-back,isHeldBack=true,200,,"noindex, follow"
+dough-hydration-percentage-calculator,/calculator/dough-hydration-percentage-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+hourly-rate-from-annual-salary-calculator,/calculator/hourly-rate-from-annual-salary-calculator,EVERYDAY_LIFE,alias,canonical -> annual-salary-to-hourly-rate-calculator,301,/calculator/annual-salary-to-hourly-rate-calculator,
+net-worth-tracker-calculator,/calculator/net-worth-tracker-calculator,EVERYDAY_LIFE,alias,canonical -> net-worth-tracker,301,/calculator/net-worth-tracker,
+1-3-5-daily-task-prioritization-calculator,/calculator/1-3-5-daily-task-prioritization-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+cooking-temperature-converter,/calculator/cooking-temperature-converter,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+cat-age-calculator,/calculator/cat-age-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+countdown-calculator,/calculator/countdown-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+baseball-fielding-calculator,/calculator/baseball-fielding-calculator,HEALTH,alias,canonical -> baseball-fielding-percentage-calculator,301,/calculator/baseball-fielding-percentage-calculator,
+baseball-slugging-calculator,/calculator/baseball-slugging-calculator,HEALTH,alias,canonical -> baseball-slugging-percentage-calculator,301,/calculator/baseball-slugging-percentage-calculator,
+hp-to-kw-calculator,/calculator/hp-to-kw-calculator,TRANSPORTATION,alias,canonical -> horsepower-to-kilowatts-calculator,301,/calculator/horsepower-to-kilowatts-calculator,
+mpg-calculator,/calculator/mpg-calculator,TRANSPORTATION,alias,canonical -> miles-per-gallon-calculator,301,/calculator/miles-per-gallon-calculator,
+tea-steeping-calculator,/calculator/tea-steeping-calculator,EVERYDAY_LIFE,alias,canonical -> tea-steeping-time-calculator,301,/calculator/tea-steeping-time-calculator,
+turkey-roasting-calculator,/calculator/turkey-roasting-calculator,EVERYDAY_LIFE,alias,canonical -> turkey-roasting-time-calculator,301,/calculator/turkey-roasting-time-calculator,
+vanity-license-plate-cost-calculator,/calculator/vanity-license-plate-cost-calculator,TRANSPORTATION,held-back,isLiveTool=false,410,,
+0-60-mph-acceleration-estimator,/calculator/0-60-mph-acceleration-estimator,TRANSPORTATION,held-back,isHeldBack=true,200,,"noindex, follow"
+0-60-mph-calculator,/calculator/0-60-mph-calculator,TRANSPORTATION,held-back,isLiveTool=false,410,,
+csu-gpa-calculator,/calculator/csu-gpa-calculator,EDUCATION,held-back,isHeldBack=true,200,,"noindex, follow"
+federal-work-study-earnings-calculator,/calculator/federal-work-study-earnings-calculator,EDUCATION,held-back,isLiveTool=false,410,,
+quarter-to-semester-credit-calculator,/calculator/quarter-to-semester-credit-calculator,EDUCATION,alias,canonical -> quarter-to-semester-credit-conversion-calculator,301,/calculator/quarter-to-semester-credit-conversion-calculator,
+weight-converter,/calculator/weight-converter,EVERYDAY_LIFE,held-back,isLiveTool=false,410,,
+currency-converter,/calculator/currency-converter,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+time-zone-converter,/calculator/time-zone-converter,EVERYDAY_LIFE,held-back,isLiveTool=false,410,,
+decimal-to-fraction-converter,/calculator/decimal-to-fraction-converter,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+density-converter,/calculator/density-converter,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+ip-subnet-calculator,/calculator/ip-subnet-calculator,EVERYDAY_LIFE,alias,canonical -> subnet-calculator,301,/calculator/subnet-calculator,
+viscosity-kinematic-converter,/calculator/viscosity-kinematic-converter,EVERYDAY_LIFE,held-back,isLiveTool=false,410,,
+volume-converter,/calculator/volume-converter,EVERYDAY_LIFE,held-back,isLiveTool=false,410,,
+yarn-weight-converter,/calculator/yarn-weight-converter,EVERYDAY_LIFE,held-back,isLiveTool=false,410,,
+android-vs-gynoid-estimator,/calculator/android-vs-gynoid-estimator,EVERYDAY_LIFE,alias,canonical -> android-vs-gynoid-fat-distribution-estimator,301,/calculator/android-vs-gynoid-fat-distribution-estimator,
+arm-vs-fixed-rate-calculator,/calculator/arm-vs-fixed-rate-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+bmito-body-fat-calculator,/calculator/bmito-body-fat-calculator,EVERYDAY_LIFE,alias,canonical -> bmi-to-body-fat-conversion-calculator,301,/calculator/bmi-to-body-fat-conversion-calculator,
+body-fat-navy-method-calculator,/calculator/body-fat-navy-method-calculator,EVERYDAY_LIFE,alias,canonical -> body-fat-percentage-navy-method-calculator,301,/calculator/body-fat-percentage-navy-method-calculator,
+body-fat-skinfold-calculator,/calculator/body-fat-skinfold-calculator,EVERYDAY_LIFE,alias,canonical -> body-fat-percentage-skinfold-calculator,301,/calculator/body-fat-percentage-skinfold-calculator,
+body-mass-index-calculator,/calculator/body-mass-index-calculator,EVERYDAY_LIFE,alias,canonical -> body-mass-index-bmi-calculator,301,/calculator/body-mass-index-bmi-calculator,
+cardio-vs-strength-comparison-calculator,/calculator/cardio-vs-strength-comparison-calculator,EVERYDAY_LIFE,alias,canonical -> cardio-vs-strength-calorie-comparison-calculator,301,/calculator/cardio-vs-strength-calorie-comparison-calculator,
+charging-speed-calculator,/calculator/charging-speed-calculator,TRANSPORTATION,alias,canonical -> ev-charging-speed-calculator,301,/calculator/ev-charging-speed-calculator,
+cross-fit-wod-calorie-calculator,/calculator/cross-fit-wod-calorie-calculator,EVERYDAY_LIFE,alias,canonical -> crossfit-wod-calorie-calculator,301,/calculator/crossfit-wod-calorie-calculator,
+cycling-calorie-calculator,/calculator/cycling-calorie-calculator,EVERYDAY_LIFE,alias,canonical -> cycling-calories-calculator,301,/calculator/cycling-calories-calculator,
+eighty-three-belection-tax-calculator,/calculator/eighty-three-belection-tax-calculator,EVERYDAY_LIFE,alias,canonical -> 83(b)-election-tax-calculator,301,/calculator/83(b)-election-tax-calculator,
+escrow-calculator,/calculator/escrow-calculator,EVERYDAY_LIFE,held-back,isHeldBack=true,200,,"noindex, follow"
+evrange-calculator,/calculator/evrange-calculator,EVERYDAY_LIFE,alias,canonical -> ev-range-calculator,301,/calculator/ev-range-calculator,
+exchange1031-timeline-calculator,/calculator/exchange1031-timeline-calculator,EVERYDAY_LIFE,alias,canonical -> 1031-exchange-timeline-calculator,301,/calculator/1031-exchange-timeline-calculator,
+five29-college-savings-plan-calculator,/calculator/five29-college-savings-plan-calculator,EVERYDAY_LIFE,alias,canonical -> 529-college-savings-plan-calculator,301,/calculator/529-college-savings-plan-calculator,
+pre-pregnancy-bmicalculator,/calculator/pre-pregnancy-bmicalculator,EVERYDAY_LIFE,alias,canonical -> pre-pregnancy-bmi-calculator,301,/calculator/pre-pregnancy-bmi-calculator,
+zero-apr-promotion-payoff-calculator,/calculator/zero-apr-promotion-payoff-calculator,EVERYDAY_LIFE,alias,canonical -> 0-apr-promotion-payoff-calculator,301,/calculator/0-apr-promotion-payoff-calculator,

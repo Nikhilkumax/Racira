@@ -13,11 +13,15 @@ export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const c = await getCategoryBySlug(slug);
+  const [c, posts] = await Promise.all([
+    getCategoryBySlug(slug),
+    listPosts({ status: "published", categorySlug: slug }),
+  ]);
   if (!c) return {};
   return {
     title: `${c.name} — ${FINANCE_SITE.copyrightName}`,
     description: c.description,
+    ...(posts.length === 0 ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: `${c.name} — ${FINANCE_SITE.copyrightName}`,
       description: c.description,

@@ -1,0 +1,1457 @@
+{
+  "processed": 1667,
+  "total": 1667,
+  "errors": 0,
+  "faqBreakdown": {
+    "pagesWithFaqJsonLd": 1532,
+    "totalFaqJsonLd": 6917,
+    "totalDetails": 6926,
+    "pagesWithDetails": 1532,
+    "totalAccordion": 0,
+    "pagesWithAccordion": 0
+  },
+  "classCounts": {
+    "A": 1223,
+    "B": 444,
+    "C": 0
+  },
+  "top25Paragraphs": [
+    {
+      "hash": "9a363ce4fbf47bdcca1363514b22e77df730330777fa715fb3e33b00ed341497",
+      "pageCount": 1661,
+      "norm": "detailed auto loan with trade-in, taxes, fees, and amortization.",
+      "sample": "Detailed auto loan with trade-in, taxes, fees, and amortization."
+    },
+    {
+      "hash": "d669961270da9f387984fa8aecf58cd23fdee9cda7afedc3a6a24b60b8d3e0de",
+      "pageCount": 1661,
+      "norm": "calculate bike loan emi, total cost, and repayment breakdown.",
+      "sample": "Calculate bike loan EMI, total cost, and repayment breakdown."
+    },
+    {
+      "hash": "4f2e96b0fe30e37736f3b1c1b06eaf6de7475b89b6e207cf6bce249331ba170f",
+      "pageCount": 1661,
+      "norm": "estimate boat financing payments, interest, and amortization.",
+      "sample": "Estimate boat financing payments, interest, and amortization."
+    },
+    {
+      "hash": "ad4f4abacd2d2389a70625be0a3e857dfa9c23f588da321660baea518b008850",
+      "pageCount": 1661,
+      "norm": "calculate student loan payments with income-driven repayment plans.",
+      "sample": "Calculate student loan payments with income-driven repayment plans."
+    },
+    {
+      "hash": "5e97310edb33592a5bb497cae7119b743d1df9ea22b8645132da2aa2a60cbc8e",
+      "pageCount": 1661,
+      "norm": "calculate gold loan amount based on gold weight, purity, and ltv ratio.",
+      "sample": "Calculate gold loan amount based on gold weight, purity, and LTV ratio."
+    },
+    {
+      "hash": "bc9091169ce79b6cc8ebd3a724152719f94e147259aad5819a4dcd1a5fff2e9d",
+      "pageCount": 1661,
+      "norm": "calculate usda loan payments with guarantee fee and income eligibility.",
+      "sample": "Calculate USDA loan payments with guarantee fee and income eligibility."
+    },
+    {
+      "hash": "5e2ef662a730c15ab8bf909f78d58ab212e570ad9e59474e7b54c170b073f84f",
+      "pageCount": 1661,
+      "norm": "calculate lap emi based on property value and loan-to-value ratio.",
+      "sample": "Calculate LAP EMI based on property value and loan-to-value ratio."
+    },
+    {
+      "hash": "c7784a90637577a47a9cfa92d8582eaa6b3815425f07de4349de442549abd344",
+      "pageCount": 1661,
+      "norm": "calculate home loan emi, total interest, and amortization schedule.",
+      "sample": "Calculate home loan EMI, total interest, and amortization schedule."
+    },
+    {
+      "hash": "1c402b2f28a36e95bd2916777e7123b51751e9e302a957c23d597b3747862573",
+      "pageCount": 11,
+      "norm": "<NUM>",
+      "sample": "$1,896.20"
+    },
+    {
+      "hash": "194af8cb30f52366d141a5fd1f4f7ff7caf6e57eda5097480c5c6fb9d17106f1",
+      "pageCount": 8,
+      "norm": "calculate how extra payments accelerate your mortgage payoff date.",
+      "sample": "Calculate how extra payments accelerate your mortgage payoff date."
+    },
+    {
+      "hash": "2431be3257e5d0d3265b5b3155af89e6006e7b66512915ee2136a9bc47844422",
+      "pageCount": 5,
+      "norm": "m = p [ r(<NUM> + r)^n ] / [ (<NUM> + r)^n –<NUM> ]",
+      "sample": "M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1 ]"
+    },
+    {
+      "hash": "46d735351ce5f25a0b612d5b48159da824efbdf0abdb81ec97c312c98ab1bbf4",
+      "pageCount": 5,
+      "norm": "constants checked<NUM>-<NUM>-<NUM> against the sources named in bakerspercentconstants.ts (king arthur baking ingredient weight chart and professional yeast reference). amounts are weight-based on purpose — cup volumes vary with how a flour is milled, stored and scooped, so this family never converts cups to grams.",
+      "sample": "Constants checked 2026-10-11 against the sources named in bakersPercentConstants.ts (King Arthur Baking ingredient weight chart and professional yeast reference). Amounts are weight-based on purpose — cup volumes vary with how a flour is milled, stored and scooped, so this family never converts cups to grams."
+    },
+    {
+      "hash": "2f5b0bf11c16dcdd5b4bd758e5126d2d4f00188b6b47e769bfb4c6f8e1c88bdc",
+      "pageCount": 5,
+      "norm": "constants checked<NUM>-<NUM>-<NUM> against the sources named in bakingsubstitutionconstants.ts — the american olive oil producers association conversion chart, colorado state university extension, oregon state university extension food hero, kansas state university research and extension, bob's red mill and the u.s. butter grade standard. every substitution in this family is a starting point, not a guarantee: bakers should expect small texture and browning differences, and read the amount as “about”, not exact.",
+      "sample": "Constants checked 2026-10-11 against the sources named in bakingSubstitutionConstants.ts — the American Olive Oil Producers Association conversion chart, Colorado State University Extension, Oregon State University Extension Food Hero, Kansas State University Research and Extension, Bob's Red Mill and the U.S. butter grade standard. Every substitution in this family is a starting point, not a guarantee: bakers should expect small texture and browning differences, and read the amount as “about”, not exact."
+    },
+    {
+      "hash": "b1c9397a26e2bb650543bf7626973bf3ccc2ea54484c03a3d5bced5542fd7cfc",
+      "pageCount": 5,
+      "norm": "log scale — target unit highlighted in amber",
+      "sample": "Log scale — target unit highlighted in amber"
+    },
+    {
+      "hash": "dff68e7da5f95d97725b3f1e9e6c4cb323902ab90bb1b820c1830d36761240ed",
+      "pageCount": 4,
+      "norm": "<NUM> ft",
+      "sample": "1,000 ft"
+    },
+    {
+      "hash": "bc8a41a7468783835b277b5221fcc907c55f67dfcd78d0f344bc79cbdefc2d05",
+      "pageCount": 3,
+      "norm": "(<NUM> years)",
+      "sample": "(30 years)"
+    },
+    {
+      "hash": "53e44550b63d1f3210820d29879160b76e3bdb07a69815b260c6e20213a1ea99",
+      "pageCount": 3,
+      "norm": "where:",
+      "sample": "Where:"
+    },
+    {
+      "hash": "0aac2a5f0da369301bac9fbce3cba3ff0a8ed57ce53642ceef6c1b27e5875b5e",
+      "pageCount": 3,
+      "norm": "separate numbers with commas, spaces or new lines.",
+      "sample": "Separate numbers with commas, spaces or new lines."
+    },
+    {
+      "hash": "76974f0dd6d187e0b810fc2a42f1ee2afdbcc1e1bc35f85e621b74da531fa07a",
+      "pageCount": 3,
+      "norm": "m = p × r(<NUM>+r)n / ((<NUM>+r)n −<NUM>)",
+      "sample": "M = P × r(1+r)n / ((1+r)n − 1)"
+    },
+    {
+      "hash": "07eff476af485c788f8cc193301b19019c0945bd3be00b72b592c41c9451235f",
+      "pageCount": 3,
+      "norm": "<NUM> mph",
+      "sample": "59.4 mph"
+    },
+    {
+      "hash": "3cff79e100d2fa7a241d8dd03ba6626a7481b8b3f7a3765cdc1df4fd811bf730",
+      "pageCount": 2,
+      "norm": "m = p[r(<NUM>+r)^n] / [(<NUM>+r)^n -<NUM>]",
+      "sample": "M = P[r(1+r)^n] / [(1+r)^n - 1]"
+    },
+    {
+      "hash": "c28d9ed914326cc39be71d8a620161a12088892afb95191fe9e35c38d23c8e2c",
+      "pageCount": 2,
+      "norm": "minimums are the floor of the plan. they keep every account current while the extra is concentrated on one target, and when an account is paid off its minimum is redirected rather than spent. lowering a minimum lengthens the schedule for every remaining debt.",
+      "sample": "Minimums are the floor of the plan. They keep every account current while the extra is concentrated on one target, and when an account is paid off its minimum is redirected rather than spent. Lowering a minimum lengthens the schedule for every remaining debt."
+    },
+    {
+      "hash": "0285f1602ec44266d8facaab6bc76f641ad17b9825528ba769a6dce83f7c83f5",
+      "pageCount": 2,
+      "norm": "<NUM> days",
+      "sample": "54.8 days"
+    },
+    {
+      "hash": "4945e449e0f873b71699836e8e90355444253778184ab8a62e645ef012960631",
+      "pageCount": 2,
+      "norm": "ap, accrued liabilities, short-term debt",
+      "sample": "AP, accrued liabilities, short-term debt"
+    },
+    {
+      "hash": "d1e3cf382a19bf26588c7fdc6eba2c436c1dbdbb2212bc76088197cd66994b9c",
+      "pageCount": 2,
+      "norm": "furthermore, lifting weights is the only way to build lean muscle mass. muscle is metabolically \"expensive\" tissue. your body must burn calories just to keep muscle tissue alive, even when you are sleeping. every pound of new muscle you add to your frame burns approximately<NUM> to<NUM> additional calories per day.",
+      "sample": "Furthermore, lifting weights is the only way to build lean muscle mass. Muscle is metabolically \"expensive\" tissue. Your body must burn calories just to keep muscle tissue alive, even when you are sleeping. Every pound of new muscle you add to your frame burns approximately 6 to 10 additional calories per day."
+    }
+  ],
+  "top25Faqs": [
+    {
+      "hash": "752862933b482085d563d0ab66df398c37fdd78641ec15d6baec0d85466bb413",
+      "pageCount": 9,
+      "norm": "what is the rule of<NUM>?",
+      "sample": "What is the Rule of 72?"
+    },
+    {
+      "hash": "c7ab7a1960ca23d125dc6479b78102b781bc8cae6f3429672e57f5d5297e7c68",
+      "pageCount": 7,
+      "norm": "advanced options ▼",
+      "sample": "Advanced Options ▼"
+    },
+    {
+      "hash": "c1da1cebe3781d6e7602356d2f894bdeb099b8d3c67c4d84fad529f5899d7dd7",
+      "pageCount": 6,
+      "norm": "what is the<NUM> rule?",
+      "sample": "What is the 92.35% rule?"
+    },
+    {
+      "hash": "a3a173fb8f58bd7f788038101b7a069993ea6586df6d5aac7cf5d3fc39ca0b9a",
+      "pageCount": 4,
+      "norm": "what is the break-even point?",
+      "sample": "What is the break-even point?"
+    },
+    {
+      "hash": "8b048526d1f6ef4267da4fb897781d4c939568971998b93a114ef4050c992497",
+      "pageCount": 4,
+      "norm": "what discount rate should i use?",
+      "sample": "What discount rate should I use?"
+    },
+    {
+      "hash": "35831cfaa31750d64d815d67149d0b2b92fe7aec0edd667bfc2d9d30e68362e9",
+      "pageCount": 4,
+      "norm": "what does piti stand for?",
+      "sample": "What does PITI stand for?"
+    },
+    {
+      "hash": "6456c04d0ba91134280e5054e68499081f418093225dd41c22e323533c48bce7",
+      "pageCount": 4,
+      "norm": "how is the monthly payment calculated?",
+      "sample": "How is the monthly payment calculated?"
+    },
+    {
+      "hash": "8f2d6d30cfbf74cb542394e50fb912840493f5a5419b7917747dd6842e258269",
+      "pageCount": 4,
+      "norm": "what is a z-score?",
+      "sample": "What is a z-score?"
+    },
+    {
+      "hash": "64e098e8ae26f4ba75a89178f8747f96577db31c76c238b5161b5fa49c580302",
+      "pageCount": 4,
+      "norm": "what is a half-life?",
+      "sample": "What is a half-life?"
+    },
+    {
+      "hash": "c3eab63ef8a79a671c36b6a638ce0fff125db148851f0fad80a91fef0ded6733",
+      "pageCount": 4,
+      "norm": "what units should i use?",
+      "sample": "What units should I use?"
+    },
+    {
+      "hash": "95790119baccb18ce0b04e196eaa18c8231780eff5730673e67b8074f143bf4d",
+      "pageCount": 4,
+      "norm": "why must temperature be in kelvin?",
+      "sample": "Why must temperature be in Kelvin?"
+    },
+    {
+      "hash": "1334cd0bdbeb6514917ba5aa1cdd0412dd815826d2103f75968a9e8aa9df892c",
+      "pageCount": 3,
+      "norm": "should i refinance my student loans?",
+      "sample": "Should I refinance my student loans?"
+    },
+    {
+      "hash": "b189ccb9490bd96467422353d7489202b07431fe2241d5558fe8e001b7dcf431",
+      "pageCount": 3,
+      "norm": "what is net operating income (noi)?",
+      "sample": "What is Net Operating Income (NOI)?"
+    },
+    {
+      "hash": "1b95f3b453183ea597afa4bb8f09fa808bf43526395500257ff860c5e38cc30f",
+      "pageCount": 3,
+      "norm": "what is the debt avalanche method?",
+      "sample": "What is the debt avalanche method?"
+    },
+    {
+      "hash": "eb884810ea7481474e28805999f98ed8ef75f9d1bc50ddb56954e6b81454936e",
+      "pageCount": 3,
+      "norm": "what is the debt snowball method?",
+      "sample": "What is the debt snowball method?"
+    },
+    {
+      "hash": "dcccee39e50afe6e6fb289bf528d798ff7d52f3f36e0129ba7c65657e38239fc",
+      "pageCount": 3,
+      "norm": "what is the difference between margin and markup?",
+      "sample": "What is the difference between margin and markup?"
+    },
+    {
+      "hash": "d43e229c4730abfa0c7687afb51e22db3a9f6ceb39a5ebb1cfc02bd2fa83fa2d",
+      "pageCount": 3,
+      "norm": "what is the profitability index (pi)?",
+      "sample": "What is the Profitability Index (PI)?"
+    },
+    {
+      "hash": "e769aa85f7f5f201f49d49f2e2d9e56c0984d1db8a6268a3562c196327ee0f84",
+      "pageCount": 3,
+      "norm": "what is yield to maturity (ytm)?",
+      "sample": "What is Yield to Maturity (YTM)?"
+    },
+    {
+      "hash": "8e90fe9b0f1cfe7c05dd7612024eebc5d186f2da329822dd06938cc2c9817cd4",
+      "pageCount": 3,
+      "norm": "what happens if i make extra payments?",
+      "sample": "What happens if I make extra payments?"
+    },
+    {
+      "hash": "74dd93aff6d28b9ae449ad55a48aa513d08af7baf408232c72111f437de34f70",
+      "pageCount": 3,
+      "norm": "how is overtime pay calculated?",
+      "sample": "How is overtime pay calculated?"
+    },
+    {
+      "hash": "8fab83cff3124cb029f1fabb2e5ca31d379fd6129aa231f81f99feeab1728421",
+      "pageCount": 3,
+      "norm": "what is the retention ratio?",
+      "sample": "What is the retention ratio?"
+    },
+    {
+      "hash": "4559e19dd63172ddc59e7b079833e1ec68759ed204bd236e31f6af80b979d1fa",
+      "pageCount": 3,
+      "norm": "what is salvage value?",
+      "sample": "What is salvage value?"
+    },
+    {
+      "hash": "8696d43beae770f939c46274dadba614c013a726fe04821641af453d1a2d9abb",
+      "pageCount": 3,
+      "norm": "what is margin of safety?",
+      "sample": "What is margin of safety?"
+    },
+    {
+      "hash": "0d1f73d8fd76d0f3d869e7a70981f2ec7a1e20eb8029b0083502b8ce2b3e5100",
+      "pageCount": 3,
+      "norm": "what is days sales outstanding (dso)?",
+      "sample": "What is Days Sales Outstanding (DSO)?"
+    },
+    {
+      "hash": "0418db45abad7efb58243d43618573caf710578804ab3ab7d17ee7b44c455416",
+      "pageCount": 3,
+      "norm": "what is a good roe?",
+      "sample": "What is a good ROE?"
+    }
+  ],
+  "byCategory": [
+    {
+      "category": "ENVIRONMENT",
+      "count": 31,
+      "avgPctShared": 21.99,
+      "A": 9,
+      "B": 22,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "count": 35,
+      "avgPctShared": 19.35,
+      "A": 19,
+      "B": 16,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "count": 136,
+      "avgPctShared": 18.65,
+      "A": 73,
+      "B": 63,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "count": 57,
+      "avgPctShared": 18.05,
+      "A": 29,
+      "B": 28,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "count": 98,
+      "avgPctShared": 17.72,
+      "A": 59,
+      "B": 39,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "count": 232,
+      "avgPctShared": 16.99,
+      "A": 160,
+      "B": 72,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "count": 220,
+      "avgPctShared": 14.66,
+      "A": 189,
+      "B": 31,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "count": 475,
+      "avgPctShared": 14.35,
+      "A": 356,
+      "B": 119,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "count": 262,
+      "avgPctShared": 11.82,
+      "A": 212,
+      "B": 50,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "count": 14,
+      "avgPctShared": 11.82,
+      "A": 12,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "count": 84,
+      "avgPctShared": 10.89,
+      "A": 82,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "count": 23,
+      "avgPctShared": 10.45,
+      "A": 23,
+      "B": 0,
+      "C": 0
+    }
+  ],
+  "bySubcategory": [
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Offset & Sequestration",
+      "count": 1,
+      "avgPctShared": 29.72,
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Teaching & Curriculum",
+      "count": 3,
+      "avgPctShared": 28.84,
+      "A": 0,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Carbon Footprint",
+      "count": 9,
+      "avgPctShared": 28.13,
+      "A": 0,
+      "B": 9,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Environmental Engineering",
+      "count": 2,
+      "avgPctShared": 25.49,
+      "A": 0,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Ecology & Biodiversity",
+      "count": 4,
+      "avgPctShared": 24.41,
+      "A": 1,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Crops & Soil",
+      "count": 2,
+      "avgPctShared": 24.34,
+      "A": 0,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Study Skills & Productivity",
+      "count": 4,
+      "avgPctShared": 23.77,
+      "A": 2,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Cycling & Water Sports",
+      "count": 10,
+      "avgPctShared": 23.75,
+      "A": 2,
+      "B": 8,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Water & Waste",
+      "count": 1,
+      "avgPctShared": 23.05,
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "GPA & Grades",
+      "count": 8,
+      "avgPctShared": 21.67,
+      "A": 3,
+      "B": 5,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Algebra",
+      "count": 36,
+      "avgPctShared": 21.64,
+      "A": 9,
+      "B": 27,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Time & Productivity",
+      "count": 10,
+      "avgPctShared": 21.61,
+      "A": 7,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Food & Cooking",
+      "count": 28,
+      "avgPctShared": 21.51,
+      "A": 13,
+      "B": 15,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Geometry",
+      "count": 15,
+      "avgPctShared": 21.46,
+      "A": 4,
+      "B": 11,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Standardized Tests",
+      "count": 7,
+      "avgPctShared": 21.12,
+      "A": 3,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Web & Digital",
+      "count": 18,
+      "avgPctShared": 21.05,
+      "A": 7,
+      "B": 11,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Law & Legal Finance",
+      "count": 1,
+      "avgPctShared": 20.91,
+      "A": 0,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Chemistry",
+      "count": 26,
+      "avgPctShared": 20.4,
+      "A": 10,
+      "B": 16,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Calculus",
+      "count": 7,
+      "avgPctShared": 20.28,
+      "A": 4,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Running & Endurance",
+      "count": 10,
+      "avgPctShared": 19.98,
+      "A": 4,
+      "B": 6,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Conversions & Utilities",
+      "count": 52,
+      "avgPctShared": 19.93,
+      "A": 27,
+      "B": 25,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Agriculture & Food Systems",
+      "count": 1,
+      "avgPctShared": 19.22,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Programming & Software",
+      "count": 15,
+      "avgPctShared": 18.8,
+      "A": 8,
+      "B": 7,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Renewable Energy",
+      "count": 7,
+      "avgPctShared": 18.56,
+      "A": 3,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Tax",
+      "count": 37,
+      "avgPctShared": 18.54,
+      "A": 23,
+      "B": 14,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Green Building & Energy Efficiency",
+      "count": 1,
+      "avgPctShared": 18.5,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Number Theory & Discrete Math",
+      "count": 9,
+      "avgPctShared": 18.25,
+      "A": 6,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Earth Science & Geology",
+      "count": 15,
+      "avgPctShared": 18.12,
+      "A": 10,
+      "B": 5,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Physics – Mechanics",
+      "count": 45,
+      "avgPctShared": 17.94,
+      "A": 28,
+      "B": 17,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Logistics & Trade",
+      "count": 45,
+      "avgPctShared": 17.86,
+      "A": 31,
+      "B": 14,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Home & Household",
+      "count": 38,
+      "avgPctShared": 17.38,
+      "A": 28,
+      "B": 10,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Personal Finance",
+      "count": 31,
+      "avgPctShared": 17.32,
+      "A": 20,
+      "B": 11,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Networking & Infrastructure",
+      "count": 8,
+      "avgPctShared": 17.14,
+      "A": 4,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Creative & Arts",
+      "count": 3,
+      "avgPctShared": 17.06,
+      "A": 2,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Gaming & Hobbies",
+      "count": 16,
+      "avgPctShared": 16.96,
+      "A": 10,
+      "B": 6,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Crypto & DeFi",
+      "count": 6,
+      "avgPctShared": 16.95,
+      "A": 4,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Savings & Banking",
+      "count": 15,
+      "avgPctShared": 16.89,
+      "A": 10,
+      "B": 5,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Statistics",
+      "count": 39,
+      "avgPctShared": 16.8,
+      "A": 27,
+      "B": 12,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "SaaS & Startups",
+      "count": 6,
+      "avgPctShared": 16.78,
+      "A": 6,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Statistics & Probability",
+      "count": 1,
+      "avgPctShared": 16.52,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Climate & Carbon",
+      "count": 4,
+      "avgPctShared": 16.32,
+      "A": 2,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Basic Arithmetic",
+      "count": 28,
+      "avgPctShared": 16.07,
+      "A": 21,
+      "B": 7,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Earth, Atmosphere & Geography",
+      "count": 4,
+      "avgPctShared": 15.93,
+      "A": 3,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Travel & Recreation",
+      "count": 13,
+      "avgPctShared": 15.9,
+      "A": 11,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Cybersecurity",
+      "count": 4,
+      "avgPctShared": 15.82,
+      "A": 2,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Education Finance",
+      "count": 3,
+      "avgPctShared": 15.42,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Sales & Marketing",
+      "count": 16,
+      "avgPctShared": 15.39,
+      "A": 15,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Consumer & Shopping",
+      "count": 19,
+      "avgPctShared": 15.38,
+      "A": 15,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Combat & Individual",
+      "count": 2,
+      "avgPctShared": 15.29,
+      "A": 1,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Loans & Mortgages",
+      "count": 191,
+      "avgPctShared": 15.2,
+      "A": 128,
+      "B": 63,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Personal & Family",
+      "count": 18,
+      "avgPctShared": 15.19,
+      "A": 13,
+      "B": 5,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Concrete & Foundation",
+      "count": 1,
+      "avgPctShared": 15.16,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Weightlifting & Strength",
+      "count": 8,
+      "avgPctShared": 15.07,
+      "A": 5,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Academic Planning",
+      "count": 5,
+      "avgPctShared": 14.71,
+      "A": 4,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Database & Storage",
+      "count": 9,
+      "avgPctShared": 14.68,
+      "A": 5,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Project Management & Finance",
+      "count": 28,
+      "avgPctShared": 14.18,
+      "A": 26,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Insurance",
+      "count": 12,
+      "avgPctShared": 14.1,
+      "A": 9,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Operations & Supply Chain",
+      "count": 19,
+      "avgPctShared": 14.04,
+      "A": 15,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Real Estate Finance",
+      "count": 11,
+      "avgPctShared": 13.97,
+      "A": 9,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Electric Vehicles",
+      "count": 1,
+      "avgPctShared": 13.63,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Aerospace Engineering",
+      "count": 2,
+      "avgPctShared": 13.58,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "HR & Payroll",
+      "count": 35,
+      "avgPctShared": 13.57,
+      "A": 32,
+      "B": 3,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Electronics & Embedded Systems",
+      "count": 1,
+      "avgPctShared": 13.55,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Accounting & Financial Statements",
+      "count": 3,
+      "avgPctShared": 13.38,
+      "A": 2,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Business Finance",
+      "count": 54,
+      "avgPctShared": 13.33,
+      "A": 48,
+      "B": 6,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Pregnancy & Fertility",
+      "count": 19,
+      "avgPctShared": 13.33,
+      "A": 15,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Academic Performance",
+      "count": 3,
+      "avgPctShared": 13.21,
+      "A": 2,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Ball Sports",
+      "count": 13,
+      "avgPctShared": 13.06,
+      "A": 11,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Epidemiology & Public Health",
+      "count": 2,
+      "avgPctShared": 13.05,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Chemical Engineering",
+      "count": 1,
+      "avgPctShared": 13.03,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Entrepreneurship & Strategy",
+      "count": 13,
+      "avgPctShared": 12.98,
+      "A": 12,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Cryptocurrency (Offline Math)",
+      "count": 2,
+      "avgPctShared": 12.84,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Automotive",
+      "count": 15,
+      "avgPctShared": 12.68,
+      "A": 14,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Retirement",
+      "count": 22,
+      "avgPctShared": 12.5,
+      "A": 21,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Clinical & Medical",
+      "count": 31,
+      "avgPctShared": 12.49,
+      "A": 27,
+      "B": 4,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "Cloud & DevOps",
+      "count": 2,
+      "avgPctShared": 12.36,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Pharmacy & Dosing",
+      "count": 6,
+      "avgPctShared": 11.92,
+      "A": 5,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Body Metrics & Anthropometry",
+      "count": 48,
+      "avgPctShared": 11.85,
+      "A": 37,
+      "B": 11,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Fleet & Motorsports",
+      "count": 6,
+      "avgPctShared": 11.79,
+      "A": 6,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "BUSINESS",
+      "subcategory": "Pricing & Revenue",
+      "count": 4,
+      "avgPctShared": 11.75,
+      "A": 4,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Debt & Credit",
+      "count": 48,
+      "avgPctShared": 11.59,
+      "A": 42,
+      "B": 6,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Performance & Engine",
+      "count": 10,
+      "avgPctShared": 11.57,
+      "A": 10,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "FINANCE",
+      "subcategory": "Investment & Wealth",
+      "count": 96,
+      "avgPctShared": 11.41,
+      "A": 86,
+      "B": 10,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Tires & Wheels",
+      "count": 4,
+      "avgPctShared": 11.36,
+      "A": 4,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Safety & Driving",
+      "count": 8,
+      "avgPctShared": 11.35,
+      "A": 8,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Aviation",
+      "count": 5,
+      "avgPctShared": 11.12,
+      "A": 5,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Materials & Quantities",
+      "count": 14,
+      "avgPctShared": 10.95,
+      "A": 14,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TECHNOLOGY",
+      "subcategory": "3D Printing & CAD",
+      "count": 1,
+      "avgPctShared": 10.41,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Costs & Ownership",
+      "count": 15,
+      "avgPctShared": 10.3,
+      "A": 14,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Fitness & Exercise",
+      "count": 50,
+      "avgPctShared": 9.8,
+      "A": 42,
+      "B": 8,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "MEP — Mechanical, Electrical & Plumbing",
+      "count": 1,
+      "avgPctShared": 9.74,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "EVERYDAY_LIFE",
+      "subcategory": "Other Utilities",
+      "count": 35,
+      "avgPctShared": 9.47,
+      "A": 34,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Buying & Selling",
+      "count": 9,
+      "avgPctShared": 9.19,
+      "A": 9,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Pediatric Health",
+      "count": 5,
+      "avgPctShared": 9.14,
+      "A": 5,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Electrical & Systems",
+      "count": 3,
+      "avgPctShared": 9.1,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Nutrition & Diet",
+      "count": 48,
+      "avgPctShared": 8.92,
+      "A": 46,
+      "B": 2,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Mechanical Engineering",
+      "count": 1,
+      "avgPctShared": 8.89,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Astronomy & Space Science",
+      "count": 3,
+      "avgPctShared": 8.85,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "Motorsports & Special",
+      "count": 2,
+      "avgPctShared": 8.57,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Industrial & Manufacturing",
+      "count": 3,
+      "avgPctShared": 8.45,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "TRANSPORTATION",
+      "subcategory": "EV & Alternative Fuel",
+      "count": 6,
+      "avgPctShared": 8.45,
+      "A": 6,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Cardiovascular & Metabolic Health",
+      "count": 1,
+      "avgPctShared": 8.43,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Mechanics & Motion",
+      "count": 3,
+      "avgPctShared": 8.1,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Surveying & Site Work",
+      "count": 3,
+      "avgPctShared": 7.62,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENVIRONMENT",
+      "subcategory": "Forestry & Land Use",
+      "count": 2,
+      "avgPctShared": 7.56,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Aging & Geriatrics",
+      "count": 1,
+      "avgPctShared": 7.54,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "EDUCATION",
+      "subcategory": "Financial Aid & Student Costs",
+      "count": 2,
+      "avgPctShared": 7.48,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "MATH",
+      "subcategory": "Arithmetic & Number Theory",
+      "count": 1,
+      "avgPctShared": 7.21,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Medical Risk & Clinical Scores",
+      "count": 4,
+      "avgPctShared": 6.99,
+      "A": 4,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Measurement & Layout",
+      "count": 2,
+      "avgPctShared": 6.97,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "CONSTRUCTION",
+      "subcategory": "Plumbing & Electrical",
+      "count": 1,
+      "avgPctShared": 6.78,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "ENGINEERING",
+      "subcategory": "Civil & Structural Engineering",
+      "count": 4,
+      "avgPctShared": 6.62,
+      "A": 4,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "SCIENCE",
+      "subcategory": "Physics – Electricity & Magnetism",
+      "count": 2,
+      "avgPctShared": 6.16,
+      "A": 2,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Sleep & Mental Health",
+      "count": 3,
+      "avgPctShared": 5.94,
+      "A": 3,
+      "B": 0,
+      "C": 0
+    },
+    {
+      "category": "HEALTH",
+      "subcategory": "Track & Field",
+      "count": 1,
+      "avgPctShared": 5.63,
+      "A": 1,
+      "B": 0,
+      "C": 0
+    }
+  ]
+}

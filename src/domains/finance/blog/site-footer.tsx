@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { TrendingUp } from "lucide-react";
 import { site } from "@/domains/finance/site";
-import { listCategories } from "@/domains/finance/data/taxonomy";
+import { listVisibleCategories } from "@/domains/finance/data/taxonomy";
+import { sortCategoriesFeaturedFirst } from "@/domains/finance/data/category-nav";
 import { financeHref } from "@/domains/finance/site-config";
 import { FinanceContainer } from "./finance-container";
 
@@ -9,12 +10,21 @@ const FOCUS_LINK =
   "rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export async function SiteFooter() {
-  const cats = await listCategories();
+  const sectionCats = sortCategoriesFeaturedFirst(
+    await listVisibleCategories(),
+  ).slice(0, 6);
+  const showSections = sectionCats.length > 0;
 
   return (
     <footer className="border-t border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
       <FinanceContainer className="py-12">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div
+          className={
+            showSections
+              ? "grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]"
+              : "grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]"
+          }
+        >
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
             <Link
@@ -30,7 +40,9 @@ export async function SiteFooter() {
               </span>
               <span>
                 Racira{" "}
-                <span className="text-emerald-700 dark:text-emerald-400">Finance</span>
+                <span className="text-emerald-700 dark:text-emerald-400">
+                  Finance
+                </span>
               </span>
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -47,25 +59,33 @@ export async function SiteFooter() {
           </div>
 
           {/* Sections column */}
-          <div>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
-              Sections
-            </h2>
-            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-              {cats.map((c) => (
-                <li key={c.id}>
-                  <Link href={financeHref(`/category/${c.slug}`)} className={FOCUS_LINK}>
-                    {c.name}
+          {showSections && (
+            <div>
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+                Sections
+              </h2>
+              <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                {sectionCats.map((c) => (
+                  <li key={c.id}>
+                    <Link
+                      href={financeHref(`/category/${c.slug}`)}
+                      className={FOCUS_LINK}
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href={financeHref("/topics")}
+                    className={`font-medium text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 ${FOCUS_LINK}`}
+                  >
+                    All topics
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link href={financeHref("/blog")} className={FOCUS_LINK}>
-                  Blog
-                </Link>
-              </li>
-            </ul>
-          </div>
+              </ul>
+            </div>
+          )}
 
           {/* Company column (only existing routes) */}
           <div>
@@ -126,7 +146,8 @@ export async function SiteFooter() {
         <FinanceContainer className="flex flex-col items-start justify-between gap-3 py-6 text-xs text-slate-600 dark:text-slate-400 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Racira. All rights reserved.</p>
           <p>
-            Educational content, not financial advice. Editorial independence — advertising never influences our coverage.
+            Educational content, not financial advice. Editorial independence —
+            advertising never influences our coverage.
           </p>
         </FinanceContainer>
       </div>

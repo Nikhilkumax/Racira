@@ -1,0 +1,264 @@
+{
+  "sitemapCalcUrlsCount": 1626,
+  "uniqueSitemapSlugs": 1626,
+  "duplicateSitemapSlugs": [],
+  "inBothCount": 1626,
+  "discoverableMissingFromSitemap": [
+    "0-60-mph-acceleration-estimator",
+    "1-3-5-daily-task-prioritization-calculator",
+    "arc-length-calculator",
+    "arm-vs-fixed-rate-calculator",
+    "audio-file-size-calculator",
+    "boat-loan-payment-calculator",
+    "carbon-dating-calculator",
+    "cat-age-calculator",
+    "ceiling-floor-calculator",
+    "closing-cost-calculator",
+    "consolidation-loan-rate-calculator",
+    "construction-loan-interest-calculator",
+    "contrast-ratio-calculator",
+    "cooking-temperature-converter",
+    "coordinate-geometry-calculator",
+    "countdown-calculator",
+    "covariance-calculator",
+    "cpm-calculator",
+    "csu-gpa-calculator",
+    "ctr-calculator",
+    "currency-converter",
+    "customer-retention-rate-calculator",
+    "cylinder-calculator",
+    "decimal-to-fraction-converter",
+    "density-converter",
+    "dental-loan-calculator",
+    "direct-variation-calculator",
+    "distance-calculator",
+    "dough-hydration-percentage-calculator",
+    "escrow-calculator",
+    "fha-loan-limit-calculator",
+    "graduated-payment-mortgage-calculator",
+    "interest-only-loan-payment-calculator",
+    "password-entropy-calculator",
+    "perimeter-calculator",
+    "piggyback-loan-calculator",
+    "rent-vs-buy-calculator",
+    "student-loan-refinance-savings-calculator",
+    "subnet-calculator",
+    "waste-diversion-calculator",
+    "working-capital-loan-calculator"
+  ],
+  "inSitemapNotDiscoverable": [],
+  "robotsTaggedMeasured": [
+    {
+      "slug": "0-60-mph-acceleration-estimator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "1-3-5-daily-task-prioritization-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "arm-vs-fixed-rate-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "boat-loan-payment-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "carbon-dating-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "cat-age-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "ceiling-floor-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "closing-cost-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "consolidation-loan-rate-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "construction-loan-interest-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "cooking-temperature-converter",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "coordinate-geometry-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "countdown-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "covariance-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "cpm-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "csu-gpa-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "ctr-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "currency-converter",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "customer-retention-rate-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "cylinder-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "decimal-to-fraction-converter",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "density-converter",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "dental-loan-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "direct-variation-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "distance-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "dough-hydration-percentage-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "escrow-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "fha-loan-limit-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "graduated-payment-mortgage-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "interest-only-loan-payment-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "piggyback-loan-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "rent-vs-buy-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "student-loan-refinance-savings-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "waste-diversion-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    },
+    {
+      "slug": "working-capital-loan-calculator",
+      "robots_raw": "noindex, follow",
+      "robots_index": false,
+      "in_real_sitemap": false
+    }
+  ],
+  "noindexInSitemap": [],
+  "non200Measured": []
+}

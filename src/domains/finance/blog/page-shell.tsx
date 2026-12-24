@@ -1,11 +1,11 @@
 import { Toaster } from "sonner";
 import type { ReactNode } from "react";
-import { listCategories } from "@/domains/finance/data/taxonomy";
+import { listVisibleCategories } from "@/domains/finance/data/taxonomy";
 import { FinanceHeader } from "./finance-header";
 import { SiteFooter } from "./site-footer";
 
 export async function PageShell({ children }: { children: ReactNode }) {
-  const categories = await listCategories();
+  const categories = await listVisibleCategories();
 
   return (
     <div className="flex min-h-screen flex-col">

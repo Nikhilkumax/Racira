@@ -242,6 +242,17 @@ export default function ActiveMetabolicRateCalculator() {
             
             <p>Once the essential protein and fat targets are calculated (with fats set to a minimum of 25% of total calories to support critical hormone production, including testosterone and estrogen), all remaining calories are allocated to carbohydrates. Carbs are not the enemy; they are the preferred, high-octane fuel source for your brain and your central nervous system, and they are absolutely vital for fueling high-intensity workouts and replenishing depleted muscle glycogen stores.</p>
             
+            <h2 className="text-2xl font-bold mb-3">Worked Example: 30-Year-Old Male, 75 kg, 175 cm, Moderate Activity</h2>
+            <p>
+              Using the default inputs (75 kg, 175 cm, age 30, male, moderately active, maintain weight):<br />
+              <strong>Step 1 — BMR:</strong> (10 × 75) + (6.25 × 175) − (5 × 30) + 5 = 750 + 1,093.75 − 150 + 5 = <strong>1,698.75 kcal</strong>.<br />
+              <strong>Step 2 — TDEE:</strong> 1,698.75 × 1.55 (moderate multiplier) = <strong>2,633 kcal/day</strong>.<br />
+              <strong>Step 3 — Goal adjustment:</strong> Maintain = 0, so AMR = <strong>2,633 kcal/day</strong>.<br />
+              <strong>Step 4 — Macros:</strong> Protein 75 × 1.8 = 135 g (540 kcal); Fat 25% of 2,633 = 658 kcal ÷ 9 = 73 g; Carbs = 2,633 − 540 − 658 = 1,435 kcal ÷ 4 = 359 g.<br />
+              <strong>Weekly change:</strong> (2,633 − 2,633) × 7 ÷ 7,700 = 0.00 kg (maintains weight).
+            </p>
+            <p className="text-sm text-muted-foreground">Estimate only. Individual metabolic rates vary; consult a healthcare professional before making significant dietary changes.</p>
+
             <h2 className="text-2xl font-bold mb-3">Managing Your Goals Safely</h2>
             <p>If you select "Lose Weight," the calculator automatically subtracts exactly 500 calories from your daily AMR. Because one pound of human body fat stores approximately 3,500 calories of energy, maintaining a 500-calorie daily deficit will reliably result in exactly one pound of pure fat loss per week (500 × 7 = 3,500). This is widely considered the maximum sustainable rate of weight loss that does not risk severe muscle degradation or metabolic adaptation (often referred to as "starvation mode"). Conversely, if you select "Gain Muscle," the calculator adds a mild 300-calorie surplus. This is known as a "lean bulk," providing just enough excess energy to fuel the synthesis of new muscle tissue without causing excessive, unwanted fat accumulation.</p>
           </section>

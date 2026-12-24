@@ -4,7 +4,7 @@ export const orphanedCalculators: CalculatorDef[] = [
   {
     slug: "adjustable-rate-mortgage-calculator",
     name: "Adjustable Rate Mortgage (ARM) Calculator",
-    description: "Adjustable Rate Mortgage (ARM) Calculator — calculate and convert instantly",
+    description: "Model ARM payments with fixed period, rate adjustments, caps, and worst-case payment shock scenarios.",
     category: "EVERYDAY_LIFE",
     subcategory: "Other Utilities",
     status: "live"

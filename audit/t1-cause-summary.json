@@ -1,0 +1,85 @@
+{
+  "causeCounts": {
+    "error_state_on_load": 389,
+    "other": 1
+  },
+  "causeExamples": {
+    "error_state_on_load": [
+      "alpha-investment-calculator",
+      "acceleration-calculator",
+      "body-fat-percentage-navy-method-calculator",
+      "army-body-fat-calculator",
+      "nth-root-calculator",
+      "home-loan-emi-calculator-india",
+      "va-loan-calculator",
+      "permutations-calculator",
+      "weight-watchers-points-calculator",
+      "yield-to-call-calculator",
+      "yield-to-maturity-calculator",
+      "1031-exchange-timeline-calculator",
+      "absolute-value-calculator",
+      "ac-size-calculator",
+      "absorption-vs-variable-costing-calculator",
+      "activation-energy-calculator",
+      "active-metabolic-rate-calculator",
+      "adjusted-body-weight-calculator",
+      "adolescent-bmi-calculator",
+      "alternator-output-calculator",
+      "altitude-calculator",
+      "amazon-fba-calculator",
+      "android-vs-gynoid-fat-distribution-estimator",
+      "angle-converter-advanced",
+      "angle-converter",
+      "antilog-calculator",
+      "anova-calculator",
+      "apgar-score-calculator",
+      "area-calculator",
+      "area-converter"
+    ],
+    "other": [
+      "invert-elevation-calculator"
+    ]
+  },
+  "causeByCat": {
+    "FINANCE": {
+      "error_state_on_load": 21
+    },
+    "SCIENCE": {
+      "error_state_on_load": 47
+    },
+    "HEALTH": {
+      "error_state_on_load": 75
+    },
+    "MATH": {
+      "error_state_on_load": 101
+    },
+    "EVERYDAY_LIFE": {
+      "error_state_on_load": 83
+    },
+    "BUSINESS": {
+      "error_state_on_load": 9
+    },
+    "TRANSPORTATION": {
+      "error_state_on_load": 16
+    },
+    "TECHNOLOGY": {
+      "error_state_on_load": 17
+    },
+    "CONSTRUCTION": {
+      "error_state_on_load": 8,
+      "other": 1
+    },
+    "ENGINEERING": {
+      "error_state_on_load": 2
+    },
+    "EDUCATION": {
+      "error_state_on_load": 8
+    },
+    "ENVIRONMENT": {
+      "error_state_on_load": 2
+    }
+  },
+  "designChoice": 0,
+  "realDefect": 389,
+  "other": 1
+}

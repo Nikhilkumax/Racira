@@ -1,0 +1,659 @@
+{
+  "heldBackCount": 96,
+  "checkedSitemaps": 14,
+  "sitemapLeaks": [],
+  "internalLinkLeaks": [
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "rent-vs-buy-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "student-loan-refinance-savings-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "working-capital-loan-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "dental-loan-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "piggyback-loan-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "graduated-payment-mortgage-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "boat-loan-payment-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "consolidation-loan-rate-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "construction-loan-interest-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "fha-loan-limit-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "interest-only-loan-payment-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "closing-cost-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "distance-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "direct-variation-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "cylinder-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "coordinate-geometry-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "covariance-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "ceiling-floor-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "carbon-dating-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "cpm-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "ctr-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "customer-retention-rate-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "waste-diversion-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "dough-hydration-percentage-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "1-3-5-daily-task-prioritization-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "cooking-temperature-converter"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "cat-age-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "countdown-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "0-60-mph-acceleration-estimator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "csu-gpa-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "currency-converter"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "decimal-to-fraction-converter"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "density-converter"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "arm-vs-fixed-rate-calculator"
+    },
+    {
+      "file": "src/generated/live-manifest.json",
+      "slug": "escrow-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/AccelerationEstimatorCalculator.tsx",
+      "slug": "0-60-mph-acceleration-estimator"
+    },
+    {
+      "file": "src/domains/calculator/components/AccelerationEstimatorCalculator.tsx",
+      "slug": "0-60-mph-acceleration-estimator"
+    },
+    {
+      "file": "src/domains/calculator/components/AdjustableRateMortgageArmPaymentCalculator.tsx",
+      "slug": "adjustable-rate-mortgage-arm-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/AmortizationPeriodVsLoanTermComparison.tsx",
+      "slug": "amortization-period-vs-loan-term-comparison"
+    },
+    {
+      "file": "src/domains/calculator/components/AnnualPercentageYieldLoanCalculator.tsx",
+      "slug": "annual-percentage-yield-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/AssumableMortgageBenefitCalculator.tsx",
+      "slug": "assumable-mortgage-benefit-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/AutoLoanAffordabilityCalculator.tsx",
+      "slug": "auto-loan-affordability-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/BalloonLoanPaymentCalculator.tsx",
+      "slug": "balloon-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/BoatLoanPaymentCalculator.tsx",
+      "slug": "boat-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/BoatLoanPaymentCalculator.tsx",
+      "slug": "boat-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CarbonDatingCalculator.tsx",
+      "slug": "carbon-dating-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CarbonDatingCalculator.tsx",
+      "slug": "carbon-dating-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CatAgeCalculator.tsx",
+      "slug": "cat-age-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CatAgeCalculator.tsx",
+      "slug": "cat-age-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CeilingFloorCalculator.tsx",
+      "slug": "ceiling-floor-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CeilingFloorCalculator.tsx",
+      "slug": "ceiling-floor-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ClosingCostCalculator.tsx",
+      "slug": "closing-cost-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ConsolidationLoanRateCalculator.tsx",
+      "slug": "consolidation-loan-rate-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ConsolidationLoanRateCalculator.tsx",
+      "slug": "consolidation-loan-rate-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ConstructionLoanInterestCalculator.tsx",
+      "slug": "construction-loan-interest-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ConstructionLoanInterestCalculator.tsx",
+      "slug": "construction-loan-interest-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CookingTemperatureConverter.tsx",
+      "slug": "cooking-temperature-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/CookingTemperatureConverter.tsx",
+      "slug": "cooking-temperature-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/CoordinateGeometryCalculator.tsx",
+      "slug": "coordinate-geometry-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CoordinateGeometryCalculator.tsx",
+      "slug": "coordinate-geometry-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CountdownCalculator.tsx",
+      "slug": "countdown-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CountdownCalculator.tsx",
+      "slug": "countdown-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CovarianceCalculator.tsx",
+      "slug": "covariance-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CovarianceCalculator.tsx",
+      "slug": "covariance-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CpmCalculator.tsx",
+      "slug": "cpm-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CpmCalculator.tsx",
+      "slug": "cpm-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CsuGpaCalculator.tsx",
+      "slug": "csu-gpa-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CsuGpaCalculator.tsx",
+      "slug": "csu-gpa-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CtrCalculator.tsx",
+      "slug": "ctr-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CtrCalculator.tsx",
+      "slug": "ctr-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CurrencyConverter.tsx",
+      "slug": "currency-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/CurrencyConverter.tsx",
+      "slug": "currency-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/CustodialAccountGrowthCalculator.tsx",
+      "slug": "custodial-account-growth-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CustomerRetentionRateCalculator.tsx",
+      "slug": "customer-retention-rate-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CustomerRetentionRateCalculator.tsx",
+      "slug": "customer-retention-rate-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CylinderCalculator.tsx",
+      "slug": "cylinder-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/CylinderCalculator.tsx",
+      "slug": "cylinder-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DecimalToFractionConverter.tsx",
+      "slug": "decimal-to-fraction-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/DecimalToFractionConverter.tsx",
+      "slug": "decimal-to-fraction-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/DensityConverter.tsx",
+      "slug": "density-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/DensityConverter.tsx",
+      "slug": "density-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/DentalLoanCalculator.tsx",
+      "slug": "dental-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DentalLoanCalculator.tsx",
+      "slug": "dental-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DirectVariationCalculator.tsx",
+      "slug": "direct-variation-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DirectVariationCalculator.tsx",
+      "slug": "direct-variation-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DistanceCalculator.tsx",
+      "slug": "distance-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DistanceCalculator.tsx",
+      "slug": "distance-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/DoughHydrationPercentageCalculator.tsx",
+      "slug": "dough-hydration-percentage-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/FarmLoanPaymentCalculator.tsx",
+      "slug": "farm-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/FederalWorkStudyEarningsCalculator.tsx",
+      "slug": "federal-work-study-earnings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/FhaLoanLimitCalculator.tsx",
+      "slug": "fha-loan-limit-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/FhaLoanLimitCalculator.tsx",
+      "slug": "fha-loan-limit-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/GraduatedPaymentMortgageCalculator.tsx",
+      "slug": "graduated-payment-mortgage-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/GraduatedPaymentMortgageCalculator.tsx",
+      "slug": "graduated-payment-mortgage-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/IceHockeyShootingPercentageCalculator.tsx",
+      "slug": "ice-hockey-shooting-percentage-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/InterestOnlyLoanPaymentCalculator.tsx",
+      "slug": "interest-only-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/InterestOnlyLoanPaymentCalculator.tsx",
+      "slug": "interest-only-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/InventoryTurnoverCalculator.tsx",
+      "slug": "inventory-turnover-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/InventoryTurnoverCalculator.tsx",
+      "slug": "inventory-turnover-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/LoanAmortizationScheduleCalculator.tsx",
+      "slug": "loan-amortization-schedule-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/LoanRestructuringSavingsCalculator.tsx",
+      "slug": "loan-restructuring-savings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/MicrofinanceLoanCalculator.tsx",
+      "slug": "microfinance-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/MortgageAffordabilityByIncomeCalculator.tsx",
+      "slug": "mortgage-affordability-by-income-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/MortgageClosingCostEstimator.tsx",
+      "slug": "mortgage-closing-cost-estimator"
+    },
+    {
+      "file": "src/domains/calculator/components/MortgageInsurancePremiumCalculator.tsx",
+      "slug": "mortgage-insurance-premium-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/MortgageRefinanceBreakEvenCalculator.tsx",
+      "slug": "mortgage-refinance-break-even-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/NetCalorieBalanceCalculator.tsx",
+      "slug": "net-calorie-balance-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/NightEatingCalorieRedistributionCalculator.tsx",
+      "slug": "night-eating-calorie-redistribution-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/OneThreeFiveCalculator.tsx",
+      "slug": "1-3-5-daily-task-prioritization-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/OneThreeFiveCalculator.tsx",
+      "slug": "1-3-5-daily-task-prioritization-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ParentPlusLoanRepaymentCalculator.tsx",
+      "slug": "parent-plus-loan-repayment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PaydayLoanCostCalculator.tsx",
+      "slug": "payday-loan-cost-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PersonalLoanEmiCalculator.tsx",
+      "slug": "personal-loan-emi-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PersonalLoanMonthlyPaymentCalculator.tsx",
+      "slug": "personal-loan-monthly-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PiggybackLoanCalculator.tsx",
+      "slug": "piggyback-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PiggybackLoanCalculator.tsx",
+      "slug": "piggyback-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PortionSizeToCalorieCalculator.tsx",
+      "slug": "portion-size-to-calorie-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PpfCalculator.tsx",
+      "slug": "ppf-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PriceToBookRatioCalculator.tsx",
+      "slug": "price-to-book-ratio-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/PriceToBookRatioCalculator.tsx",
+      "slug": "price-to-book-ratio-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RefeedingCalorieCalculator.tsx",
+      "slug": "refeeding-calorie-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RegexTestCalculator.tsx",
+      "slug": "regex-test-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RentVsBuyCalculator.tsx",
+      "slug": "rent-vs-buy-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RentVsBuyCalculator.tsx",
+      "slug": "rent-vs-buy-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RetainedEarningsCalculator.tsx",
+      "slug": "retained-earnings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/RgbToHexConverter.tsx",
+      "slug": "rgb-to-hex-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/RoasCalculator.tsx",
+      "slug": "roas-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/Sba504LoanPaymentCalculator.tsx",
+      "slug": "sba-504-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ScreenSizeCalculator.tsx",
+      "slug": "screen-size-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ServerRackUnitsCalculator.tsx",
+      "slug": "server-rack-units-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/StepperMotorCalculator.tsx",
+      "slug": "stepper-motor-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/StudentLoanRefinanceSavingsCalculator.tsx",
+      "slug": "student-loan-refinance-savings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/StudentLoanRefinanceSavingsCalculator.tsx",
+      "slug": "student-loan-refinance-savings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/StudentLoanTotalInterestCalculator.tsx",
+      "slug": "student-loan-total-interest-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/SukanyaSamriddhiCalculator.tsx",
+      "slug": "sukanya-samriddhi-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/SukanyaSamriddhiCalculator.tsx",
+      "slug": "sukanya-samriddhi-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/SupplyAndDemandEquilibriumPriceCalculator.tsx",
+      "slug": "supply-and-demand-equilibrium-price-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/SupplyAndDemandEquilibriumPriceCalculator.tsx",
+      "slug": "supply-and-demand-equilibrium-price-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/TiktokEarningsCalculator.tsx",
+      "slug": "tiktok-earnings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/TimeZoneConverter.tsx",
+      "slug": "time-zone-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/TotalFactorProductivityCalculator.tsx",
+      "slug": "total-factor-productivity-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/TwitchEarningsCalculator.tsx",
+      "slug": "twitch-earnings-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UnrealizedGainLossCalculator.tsx",
+      "slug": "unrealized-gainloss-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UnrealizedGainLossCalculator.tsx",
+      "slug": "unrealized-gainloss-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UploadTimeCalculator.tsx",
+      "slug": "upload-time-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UpsBatteryRuntimeCalculator.tsx",
+      "slug": "ups-battery-runtime-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UptimeCalculator.tsx",
+      "slug": "uptime-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/UsdaLoanPaymentCalculator.tsx",
+      "slug": "usda-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/VanityLicensePlateCostCalculator.tsx",
+      "slug": "vanity-license-plate-cost-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/VariableRateLoanPaymentCalculator.tsx",
+      "slug": "variable-rate-loan-payment-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/VideoFileSizeCalculator.tsx",
+      "slug": "video-file-size-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ViscosityKinematicConverter.tsx",
+      "slug": "viscosity-kinematic-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/VolumeConverter.tsx",
+      "slug": "volume-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/VpsPricingCalculator.tsx",
+      "slug": "vps-pricing-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/WasteDiversionCalculator.tsx",
+      "slug": "waste-diversion-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/WasteDiversionCalculator.tsx",
+      "slug": "waste-diversion-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/WeddingLoanCostCalculator.tsx",
+      "slug": "wedding-loan-cost-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/WeightConverter.tsx",
+      "slug": "weight-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/WorkingCapitalLoanCalculator.tsx",
+      "slug": "working-capital-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/WorkingCapitalLoanCalculator.tsx",
+      "slug": "working-capital-loan-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/YarnWeightConverter.tsx",
+      "slug": "yarn-weight-converter"
+    },
+    {
+      "file": "src/domains/calculator/components/ZeroSixtyCalculator.tsx",
+      "slug": "0-60-mph-calculator"
+    },
+    {
+      "file": "src/domains/calculator/components/ZeroSixtyCalculator.tsx",
+      "slug": "0-60-mph-calculator"
+    }
+  ]
+}

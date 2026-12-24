@@ -16,8 +16,8 @@ import { renderMarkdownWithMeta } from "@/domains/finance/lib/markdown";
 import { financeHref } from "@/domains/finance/site-config";
 import type { PostWithRelations, Tag } from "@/types/finance/db";
 
-// ISR: post pages re-render at most every 10 minutes.
-export const revalidate = 600;
+// ISR: post pages re-render at most every 5 minutes so scheduled posts and shared navigation stay fresh.
+export const revalidate = 300;
 
 const SITE_ORIGIN = "https://racira.com";
 

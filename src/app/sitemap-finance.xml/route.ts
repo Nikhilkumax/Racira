@@ -1,4 +1,5 @@
 import { listPosts } from "@/domains/finance/data/posts";
+import { listVisibleCategories } from "@/domains/finance/data/taxonomy";
 import { financeHref } from "@/domains/finance/site-config";
 
 export const revalidate = 300;
@@ -21,7 +22,10 @@ function escapeXml(value: string): string {
 
 export async function GET() {
   const baseUrl = "https://racira.com";
-  const posts = await listPosts({ status: "published" });
+  const [posts, visibleCategories] = await Promise.all([
+    listPosts({ status: "published" }),
+    listVisibleCategories(),
+  ]);
 
   const entries = new Map<string, SitemapEntry>();
 
@@ -31,6 +35,20 @@ export async function GET() {
       entries.set(loc, { loc, ...entry });
     }
   };
+
+  addEntry(financeHref("/topics"), {
+    changefreq: "weekly",
+    priority: "0.7",
+  });
+
+  for (const cat of visibleCategories) {
+    if (cat.slug) {
+      addEntry(financeHref(`/category/${cat.slug}`), {
+        changefreq: "weekly",
+        priority: "0.7",
+      });
+    }
+  }
 
   for (const post of posts) {
     if (!post.slug) continue;

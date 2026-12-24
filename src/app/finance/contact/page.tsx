@@ -7,6 +7,8 @@ import Link from "next/link";
 import { site as FINANCE_SITE } from "@/domains/finance/site";
 import { FINANCE_CONTACT_EMAIL, financeHref } from "@/domains/finance/site-config";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: `Contact — ${FINANCE_SITE.copyrightName}`,
   description: `Contact ${FINANCE_SITE.copyrightName} with story tips, corrections, or editorial questions.`,

@@ -414,6 +414,19 @@ export default function Four57bPlanCalculator() {
           <p>
             A 457(b) Growth Calculator helps public servants and non-profit workers visualize the long-term impact of their savings. Because many 457(b) participants also have a traditional pension, they often use the 457(b) to fund the "gap" years—the time between retiring early (e.g., at age 52) and when they can officially draw their full pension or Social Security. By estimating your future balance with this calculator, you can determine exactly when you have enough money saved to confidently walk away and enjoy early retirement.
           </p>
+
+          <h2 className="text-2xl font-bold mb-3">How the 457(b) Growth Calculator Works</h2>
+          <p>
+            The calculator compounds your balance monthly using the formula <em>Balance = Starting Balance × (1 + Annual Return ÷ 12)<sup>Years × 12</sup> + Annual Contribution × [((1 + Annual Return ÷ 12)<sup>Years × 12</sup> − 1) ÷ (Annual Return ÷ 12)]</em>. Each month, interest accrues on the current balance, then your monthly contribution is added. Example: $10,000 starting balance, $200/month contribution ($2,400/year), 6% annual return, 20 years → approximately $125,510 total future balance (about $48,000 contributions plus $67,510 interest).
+          </p>
+
+          <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for 457(b) Plans</h2>
+          <ul>
+            <li><strong>Don't ignore the Special 3-Year Catch-Up.</strong> Within three years of normal retirement age, you can contribute up to twice the standard annual limit (e.g., $46,000 vs. $23,000 for 2024), but you cannot combine it with the Age 50 catch-up in the same year.</li>
+            <li><strong>Don't assume employer matching is common.</strong> Employer matches on 457(b) plans are legally permitted but extremely rare; most participants also have a state or local pension that replaces the traditional 401(k)-style match.</li>
+            <li><strong>Choose Governmental over Non-Governmental when possible.</strong> Governmental 457(b) funds are held in a trust and protected from employer creditors; non-governmental 457(b) funds legally belong to the employer until distributed.</li>
+            <li><strong>Remember the no-59½-penalty advantage.</strong> Unlike 401(k) and IRA plans, you can withdraw from a 457(b) at any age after separating from service with no 10% early withdrawal penalty (ordinary income tax still applies).</li>
+          </ul>
         </div>
 
         <FAQSection faqs={[

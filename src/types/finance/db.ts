@@ -22,6 +22,10 @@ export interface Category {
   name: string;
   description: string;
   color: string;
+  nav_group: string | null;
+  nav_label: string | null;
+  is_featured: boolean;
+  sort_order: number;
 }
 
 export interface Tag {

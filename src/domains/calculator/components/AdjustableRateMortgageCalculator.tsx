@@ -300,6 +300,20 @@ export default function AdjustableRateMortgageCalculator() {
 
             <h2 className="text-2xl font-bold mb-3">Strategic Applications for Adjustable Mortgages</h2>
             <p>Despite the inherent risks associated with variable rates, ARMs remain incredibly popular tools for savvy borrowers with specific strategic timelines. Because the initial rate on a 5/1 or 7/1 ARM is lower than a 30-year fixed loan, it allows buyers to purchase more home for the same monthly payment or dramatically increase their cash flow during the first half-decade of homeownership. The mathematical reality is that the vast majority of homeowners either sell their property or completely refinance their mortgage within the first seven to ten years. If you are a military family knowing you will relocate in five years, or a young professional purchasing a "starter home" you intend to outgrow, paying a premium for a 30-year fixed rate that you will never actually use is mathematically inefficient. In these specific scenarios, an ARM allows you to capitalize on the heavily discounted introductory rate, strictly containing the loan within the guaranteed fixed period and exiting the mortgage long before the first variable adjustment can ever take effect.</p>
+
+            <h2 className="text-2xl font-bold mb-3">How the ARM Calculator Works</h2>
+            <p>
+              The calculator models an ARM using the standard amortization formula: <em>P = L × [r(1+r)^n] ÷ [(1+r)^n − 1]</em>, where L is the loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the remaining number of monthly payments. During the fixed period, the rate stays constant. After each adjustment, the new rate equals the prior rate plus your expected adjustment, capped at your lifetime rate cap. Example: $400,000 home, $80,000 down ($320,000 loan), 30-year term, 5.5% initial rate, 5-year fixed, 1-year adjustment, 0.25% expected adj, 10.5% cap → initial payment ≈ $1,817/mo; if rates adjust up 0.25% every year after year 5 hitting the 10.5% cap, maximum payment reaches approximately $2,794/mo by year 10.
+            </p>
+
+            <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for ARM Borrowers</h2>
+            <ul>
+              <li><strong>Don't ignore the lifetime cap.</strong> Even with a low initial rate, your rate could climb to the cap. Always calculate whether you can afford the maximum payment, not just the introductory one.</li>
+              <li><strong>Plan to exit before the fixed period ends.</strong> Most ARM borrowers sell or refinance within 5–7 years. If you plan to stay longer than the fixed period, a fixed-rate mortgage may be safer.</li>
+              <li><strong>Watch adjustment frequency.</strong> A 5/6 ARM adjusts every 6 months after year 5, giving you less time to prepare for payment changes than a 5/1 ARM.</li>
+              <li><strong>Rate caps protect you, but only up to a point.</strong> A "2/2/5" cap means +2% at first adjustment, +2% at each subsequent adjustment, and lifetime cap of initial + 5%. Your payment could still rise significantly.</li>
+              <li><strong>Extra payments reduce future adjustment shock.</strong> Paying down principal early means that when your rate adjusts, the higher rate applies to a smaller balance, keeping your payment lower.</li>
+            </ul>
           </section>
         </div>
 

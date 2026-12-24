@@ -32,11 +32,11 @@ export const authors: Author[] = [
 ];
 
 export const categories: Category[] = [
-  { id: "c1", slug: "investing", name: "Investing", description: "Markets, portfolios, and long-term capital allocation.", color: "#059669" },
-  { id: "c2", slug: "personal-finance", name: "Personal Finance", description: "Budgeting, saving, debt, and household money.", color: "#0ea5e9" },
-  { id: "c3", slug: "markets", name: "Markets", description: "Equities, fixed income, FX, and commodities.", color: "#f59e0b" },
-  { id: "c4", slug: "economy", name: "Economy", description: "Macro trends, policy, and the global outlook.", color: "#8b5cf6" },
-  { id: "c5", slug: "crypto", name: "Crypto", description: "Digital assets, tokenomics, and on-chain finance.", color: "#ec4899" },
+  { id: "c1", slug: "investing", name: "Investing", description: "Markets, portfolios, and long-term capital allocation.", color: "#059669", nav_group: "Markets", nav_label: null, is_featured: true, sort_order: 20 },
+  { id: "c2", slug: "personal-finance", name: "Personal Finance", description: "Budgeting, saving, debt, and household money.", color: "#0ea5e9", nav_group: "Your Money", nav_label: null, is_featured: true, sort_order: 30 },
+  { id: "c3", slug: "markets", name: "Markets", description: "Equities, fixed income, FX, and commodities.", color: "#f59e0b", nav_group: "Markets", nav_label: null, is_featured: false, sort_order: 50 },
+  { id: "c4", slug: "economy", name: "Economy", description: "Macro trends, policy, and the global outlook.", color: "#8b5cf6", nav_group: "Economy & Tech", nav_label: null, is_featured: true, sort_order: 40 },
+  { id: "c5", slug: "crypto", name: "Crypto", description: "Digital assets, tokenomics, and on-chain finance.", color: "#ec4899", nav_group: "Markets", nav_label: null, is_featured: false, sort_order: 60 },
 ];
 
 export const tags: Tag[] = [

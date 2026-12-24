@@ -8,7 +8,8 @@ import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
 
 import { Button } from "@/components/ui/button";
 import { listPosts, getFeaturedPost } from "@/domains/finance/data/posts";
-import { listCategories } from "@/domains/finance/data/taxonomy";
+import { listVisibleCategories } from "@/domains/finance/data/taxonomy";
+import { sortCategoriesFeaturedFirst } from "@/domains/finance/data/category-nav";
 import { financeHref } from "@/domains/finance/site-config";
 
 // ISR: scheduled posts surface on their own as this window lapses —
@@ -31,7 +32,7 @@ export const metadata = {
 export default async function Index() {
   const featured = await getFeaturedPost();
   const latest = (await listPosts({ status: "published" })).filter((p) => p.id !== featured?.id).slice(0, 6);
-  const cats = await listCategories();
+  const pillCats = sortCategoriesFeaturedFirst(await listVisibleCategories()).slice(0, 6);
 
   return (
     <PageShell>
@@ -105,21 +106,29 @@ export default async function Index() {
       )}
 
       {/* Categories strip */}
-      <section className={latest.length > 0 ? undefined : "pb-10"}>
-        <FinanceContainer>
-          <div className="flex flex-wrap gap-2">
-            {cats.map((c) => (
+      {pillCats.length > 0 && (
+        <section className={latest.length > 0 ? undefined : "pb-10"}>
+          <FinanceContainer>
+            <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1">
+              {pillCats.map((c) => (
+                <Link
+                  key={c.id}
+                  href={financeHref(`/category/${c.slug}`)}
+                  className="shrink-0 whitespace-nowrap rounded-full border border-border/60 bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  {c.name}
+                </Link>
+              ))}
               <Link
-                key={c.id}
-                href={`/finance/category/${c.slug}`}
-                className="rounded-full border border-border/60 bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                href={financeHref("/topics")}
+                className="shrink-0 whitespace-nowrap rounded-full border border-emerald-700/30 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-700 transition-colors hover:border-emerald-700 hover:bg-emerald-500/15 dark:border-emerald-400/30 dark:text-emerald-400 dark:hover:border-emerald-400"
               >
-                {c.name}
+                All topics →
               </Link>
-            ))}
-          </div>
-        </FinanceContainer>
-      </section>
+            </div>
+          </FinanceContainer>
+        </section>
+      )}
 
       {/* Latest */}
       {latest.length > 0 && (

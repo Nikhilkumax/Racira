@@ -22,7 +22,7 @@ export const mathCalculators: CalculatorDef[] = [
   { slug: "pythagorean-theorem-calculator", name: "Pythagorean Theorem Calculator", description: "Find the missing side of a right triangle using a² + b² = c².", category: "MATH", subcategory: "Algebra", tier: "Tier3", priorityScore: 28, icon: Triangle, status: "live" },
   { slug: "percent-error-calculator", name: "Percent Error Calculator", description: "Calculate percent error between experimental and theoretical values.", category: "MATH", subcategory: "Algebra", tier: "Tier3", priorityScore: 28, icon: Percent, status: "live" },
   { slug: "perimeter-calculator", name: "Perimeter Calculator", description: "Calculate the perimeter of common 2D shapes including polygons and circles.", category: "MATH", subcategory: "Geometry", tier: "Tier3", priorityScore: 28, icon: Triangle, status: "live" },
-  { slug: "angle-converter", name: "Angle Converter", description: "Convert angles between degrees, radians, gradians, and turns.", category: "MATH", subcategory: "Geometry", tier: "Tier3", priorityScore: 28, icon: Circle, status: "live" },
+  { slug: "angle-converter", name: "Angle Converter", description: "Convert angles between degrees, radians, gradians, turns, arcminutes, arcseconds, and milliradians.", category: "MATH", subcategory: "Geometry", tier: "Tier3", priorityScore: 28, icon: Circle, status: "live" },
   { slug: "arc-length-calculator", name: "Arc Length Calculator", description: "Calculate the length of an arc given radius and central angle.", category: "MATH", subcategory: "Geometry", tier: "Tier3", priorityScore: 28, icon: Circle, status: "live" },
   { slug: "standard-deviation-calculator", name: "Standard Deviation Calculator", description: "Calculate population and sample standard deviation.", category: "MATH", subcategory: "Statistics", tier: "Tier3", priorityScore: 28, icon: BarChart3, status: "live" },
   { slug: "chi-square-calculator", name: "Chi-Square Test Calculator", description: "Perform chi-square test of independence and goodness of fit.", category: "MATH", subcategory: "Statistics", tier: "Tier3", priorityScore: 28, icon: BarChart3, status: "live" },
@@ -1126,7 +1126,7 @@ export const mathCalculators: CalculatorDef[] = [
   {
     slug: "rounding-calculator", name: "Rounding Calculator", description: "Round numbers to any decimal place or significant figure.", category: "MATH", subcategory: "Basic Arithmetic", tier: "Tier3", priorityScore: 28, status: "live" },
   {
-    slug: "absolute-value-calculator", name: "Absolute Value Calculator", description: "Find the absolute value of any number or expression.", category: "MATH", subcategory: "Basic Arithmetic", tier: "Tier3", priorityScore: 28, status: "live" },
+    slug: "absolute-value-calculator", name: "Absolute Value Calculator", description: "Compute the absolute value (distance from zero) of any real number with visual number-line comparison.", category: "MATH", subcategory: "Basic Arithmetic", tier: "Tier3", priorityScore: 28, status: "live" },
   {
     slug: "number-to-words-converter", name: "Number to Words Converter", description: "Convert any number to its English word representation.", category: "MATH", subcategory: "Basic Arithmetic", tier: "Tier3", priorityScore: 28, status: "live" },
   {

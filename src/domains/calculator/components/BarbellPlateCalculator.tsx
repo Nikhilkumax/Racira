@@ -424,8 +424,19 @@ export default function BarbellPlateCalculator() {
               <h2 className="text-2xl font-bold mb-3">Planning Workouts and Setting Up Your Gym</h2>
               <p className="text-muted-foreground leading-relaxed">Beyond a single set, the calculator helps you plan entire training sessions and design a home gym kit. Knowing the per-side breakdown lets you pre-load plates before a circuit, rotate between squat, bench, and deadlift stations without recounting, and warm up with calculated jump sets (for example, 135, 185, 225, 275) by reusing the same logic at each step. If you are buying your first plate set, run a few target weights through the tool to see which denominations you actually need: most lifters get the most value from pairs of 45s, 25s, and 10s, then add 5s and 2.5s for fine tuning. The Advanced Options let you model non-standard bars, add collar weight, and restrict the plate inventory to match what is on your rack, so the plan you build is the plan you can load.</p>
             </div>
+            <div>
+              <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for Barbell Loading</h2>
+              <ul className="list-disc list-inside text-muted-foreground leading-relaxed space-y-2">
+                <li><strong>Don't forget collar weight on lighter lifts.</strong> A pair of lock collars can add 2–4 lbs total, which is a meaningful fraction of a 95 lb lift but negligible on a 405 lb deadlift.</li>
+                <li><strong>Always split per side.</strong> The calculator shows per-side plate counts because you load both sides of the bar equally. Two 45 lb plates per side = 90 lbs of plates plus 45 lb bar = 225 lbs total.</li>
+                <li><strong>Greedy loading works for standard plates.</strong> Starting with the largest plate and working down always gives the fewest total plates for US denominations (45, 35, 25, 10, 5, 2.5, 1.25), but may not be optimal for odd custom plate sets.</li>
+                <li><strong>Watch the "cannot reach exactly" warning.</strong> If your target weight minus bar and collars can't be made from your available plates, the calculator shows the closest achievable weight. Decide whether to round up (safer for progression) or round down (easier to complete reps).</li>
+                <li><strong>Technique bars change the math completely.</strong> A 15 lb technique bar needs only 55 lbs of plates per side for a 125 lb total, versus 90 lbs per side on a 45 lb Olympic bar. Always select the correct bar type before loading.</li>
+              </ul>
+            </div>
           </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/barbell-plate-calculator" />
+
+          <FAQSection faqs={[...faqs, { question: "Can I use this for kilograms instead of pounds?", answer: "The calculator is designed for US pound-denominated plates (45, 35, 25, 10, 5, 2.5, 1.25 lbs). For kilogram plates (20, 15, 10, 5, 2.5, 1.25 kg), enter the kg values as the available plates and interpret results as kg, but note bar weights in the tool are in pounds." }, { question: "What is the smallest plate denomination commonly available?", answer: "Standard US fractional plates include 1.25 lbs, 0.5 lbs, and even 0.25 lbs for micro-loading. The calculator supports fractional plates like 1.25 in the available plates list, enabling precise progression on smaller lifts like overhead press and biceps curls." }]} pageUrl="https://racira.com/calculator/barbell-plate-calculator" />
           <PopularCalculators exclude="/calculator/barbell-plate-calculator" />
         </div>
       </div>

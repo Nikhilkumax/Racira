@@ -41,6 +41,10 @@ create table categories (
   name        text not null,
   description text not null default '',
   color       text not null default '#059669',
+  nav_group   text,
+  nav_label   text,
+  is_featured boolean not null default false,
+  sort_order  integer not null default 0,
   created_at  timestamptz not null default now()
 );
 

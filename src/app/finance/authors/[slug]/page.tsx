@@ -10,8 +10,8 @@ import { getAuthorBySlug } from "@/domains/finance/data/taxonomy";
 import { site as FINANCE_SITE } from "@/domains/finance/site";
 import type { PostWithRelations } from "@/types/finance/db";
 
-// ISR: 15-minute window; author bylines change rarely.
-export const revalidate = 900;
+// ISR: 5-minute window so shared navigation refreshes when scheduled posts become due.
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "note": "Edit thresholds here and rerun the audit script (see RERUN section in QA-SUMMARY.md). UNVERIFIED values are filled during the full crawl (cross-page comparisons).",
+  "baseline_reference": {
+    "slug": "pmi-calculator",
+    "role": "Gold standard (PMI level)",
+    "measured": {
+      "mainContentWords": 2448,
+      "h2Count": 11,
+      "uniqueFaqCount": 8,
+      "faqJsonLdPresent": true,
+      "workedExamplePresent": true,
+      "formulaSectionPresent": false,
+      "tipsSectionPresent": true,
+      "internalLinksCount": 10,
+      "titleLength": 39,
+      "descriptionLength": 75,
+      "defaultsProduceResultOnLoad": true,
+      "secondaryOutputsPresent": true,
+      "inputsHaveLabelsUnitsDefaults": true,
+      "noConsoleErrorsOnLoad": true,
+      "mobileViewportNoOverflow": true
+    }
+  },
+  "calibration_adjustments": [
+    "C8 lower bound changed 70 -> 50 because strong baseline calculators (home-loan 67, auto-loan 64, bmi 62) have legitimate descriptions just under 70."
+  ],
+  "automated_checks": {
+    "C1": { "name": "Main content words", "threshold": 600, "operator": ">=", "unit": "words", "points": 1 },
+    "C2": { "name": "H2 count", "threshold": 5, "operator": ">=", "unit": "headings", "points": 1 },
+    "C3": { "name": "Unique FAQs", "threshold": 6, "operator": ">=", "unit": "faqs", "points": 1 },
+    "C4": { "name": "FAQPage JSON-LD valid & matching visible FAQs", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C5": { "name": "Formula or method section present", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C6": { "name": "Worked example present", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C7": { "name": "Tips / mistakes / edge-cases section present", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C8": { "name": "Meta description length & uniqueness", "min": 50, "max": 160, "operator": "range", "unit": "chars", "points": 1 },
+    "C9": { "name": "Title unique & keyword beyond template", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C10": { "name": "Internal links to >= 3 related calculators", "threshold": 3, "operator": ">=", "unit": "links", "points": 1 },
+    "C11": { "name": "Text shared with other pages < 20% AND < 2 identical FAQs", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 },
+    "C12": { "name": "No template phrases present", "threshold": 1, "operator": "==", "unit": "boolean", "points": 1 }
+  },
+  "template_phrases": [
+    "calculator online with our free tool",
+    "click the transform button"
+  ],
+  "rendered_tool_checks": {
+    "concurrency": 2,
+    "protocolTimeout": 120000,
+    "resumable": true,
+    "checks": {
+      "T1": { "name": "Result visible on load with default inputs, no error state", "points": 1 },
+      "T2": { "name": "At least one secondary output (chart, table, breakdown, what-if)", "points": 1 },
+      "T3": { "name": "Inputs have labels, units and sensible defaults", "points": 1 },
+      "T4": { "name": "No console errors on load", "points": 0 },
+      "T5": { "name": "Mobile viewport (390px) no horizontal overflow", "points": 0 }
+    }
+  },
+  "tiers": {
+    "Gold": { "description": "11-12 of C1-C12 AND T1-T3 pass (PMI level)", "cRange": [11, 12], "tRequired": ["T1", "T2", "T3"] },
+    "Silver": { "description": "8-10 of C1-C12 AND T1 passes", "cRange": [8, 10], "tRequired": ["T1"] },
+    "Bronze": { "description": "5-7 of C1-C12", "cRange": [5, 7], "tRequired": [] },
+    "Fail": { "description": "Under 5, or T1 fails", "cRange": [0, 4], "tRequired": [], "t1Fail": true }
+  },
+  "t_check_population": {
+    "full_sitemap": true,
+    "sample_if_not_feasible": 200,
+    "note": "Run T-checks on all 1,626 sitemap pages if feasible; otherwise random sample of 200 plus every Gold/Silver candidate."
+  }
+}

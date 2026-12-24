@@ -128,10 +128,20 @@ const AbsoluteValueCalculator = () => {
             
             <h2 className="text-2xl font-bold mb-3">Solving Equations Involving Absolute Values</h2>
             <p>One of the most common reasons students search for an absolute value calculator is to verify their work when solving algebraic equations that feature absolute value expressions. Solving an equation like |x - 5| = 10 requires understanding that the expression inside the vertical bars could have originally been either positive ten or negative ten, since both numbers have an absolute value of ten. Therefore, to solve the equation, you must branch it into two separate linear equations: x - 5 = 10, and x - 5 = -10. Solving these individually reveals that x can be either 15 or -5. Both solutions are completely valid and will satisfy the original absolute value equation.</p>
-            
+
+            <h2 className="text-2xl font-bold mb-3">Inequalities Involving Absolute Values</h2>
             <p>Inequalities involving absolute values are slightly more complex but follow a similar logic. An inequality like |x| less than 5 means that the distance from x to zero is strictly less than 5 units. This translates to the compound inequality where x is greater than negative 5 and strictly less than positive 5. Conversely, if the inequality states that |x| is greater than 5, it means the distance from zero is more than 5 units in either direction, meaning x must be less than negative 5 or x must be greater than positive 5. Mastering these branched logic paths is essential for success in pre-calculus and advanced algebra courses.</p>
+
+            <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for Absolute Value</h2>
+            <ul>
+              <li><strong>Don't confuse absolute value with sign removal.</strong> |-5| equals 5, not -5. The result is always non-negative.</li>
+              <li><strong>Remember that |a × b| = |a| × |b|.</strong> You can take the absolute value of factors individually before multiplying.</li>
+              <li><strong>Watch out for |a + b| ≠ |a| + |b| in general.</strong> The triangle inequality says |a + b| ≤ |a| + |b|, with equality only when a and b have the same sign.</li>
+              <li><strong>Use the piecewise definition for equations.</strong> If |x - 3| = 7, solve both x - 3 = 7 and x - 3 = -7 to get x = 10 and x = -4.</li>
+              <li><strong>|0| = 0.</strong> Zero is the only number whose absolute value is itself zero.</li>
+            </ul>
           </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/absolute-value-calculator" />
+          <FAQSection faqs={[...faqs, { question: "Is the absolute value of a negative number always positive?", answer: "Yes, except for zero. The absolute value of any negative number is its positive counterpart (e.g., |-8| = 8), while the absolute value of zero is zero." }]} pageUrl="https://racira.com/calculator/absolute-value-calculator" />
           <PopularCalculators exclude="/calculator/absolute-value-calculator" />
         </div>
       </div>

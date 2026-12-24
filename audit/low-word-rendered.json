@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "arm-vs-fixed-rate-calculator",
+    "ssrWords": 247,
+    "renderedWords": 280,
+    "delta": 33,
+    "h2s": 1,
+    "details": 0
+  },
+  {
+    "slug": "closing-cost-calculator",
+    "ssrWords": 284,
+    "renderedWords": 285,
+    "delta": 1,
+    "h2s": 2,
+    "details": 0
+  },
+  {
+    "slug": "construction-loan-interest-calculator",
+    "ssrWords": 270,
+    "renderedWords": 289,
+    "delta": 19,
+    "h2s": 3,
+    "details": 2
+  },
+  {
+    "slug": "dental-loan-calculator",
+    "ssrWords": 270,
+    "renderedWords": 268,
+    "delta": -2,
+    "h2s": 3,
+    "details": 2
+  },
+  {
+    "slug": "escrow-calculator",
+    "ssrWords": 242,
+    "renderedWords": 252,
+    "delta": 10,
+    "h2s": 1,
+    "details": 0
+  },
+  {
+    "slug": "graduated-payment-mortgage-calculator",
+    "ssrWords": 272,
+    "renderedWords": 344,
+    "delta": 72,
+    "h2s": 3,
+    "details": 2
+  },
+  {
+    "slug": "piggyback-loan-calculator",
+    "ssrWords": 277,
+    "renderedWords": 304,
+    "delta": 27,
+    "h2s": 3,
+    "details": 2
+  },
+  {
+    "slug": "working-capital-loan-calculator",
+    "ssrWords": 288,
+    "renderedWords": 288,
+    "delta": 0,
+    "h2s": 3,
+    "details": 2
+  }
+]

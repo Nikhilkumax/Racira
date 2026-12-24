@@ -342,6 +342,20 @@ export default function Exchange1031TimelineCalculator() {
           <p>
             Calculating 45 and 180 days manually on a calendar is prone to human error, especially when crossing into different months. This 1031 Exchange Timeline Calculator removes the risk of miscounting days. By inputting your exact closing date, it provides the precise deadlines required by the IRS, allowing you to confidently plan your real estate transactions and ensure your tax-deferred status remains protected.
           </p>
+
+          <h2 className="text-2xl font-bold mb-3">How the 1031 Timeline Calculator Works</h2>
+          <p>
+            The calculator applies two fixed calendar intervals to your closing date. Day 0 is the date you close on the relinquished property. Day 45 equals Day 0 plus 45 calendar days; Day 180 equals Day 0 plus 180 calendar days. Both deadlines run concurrently, not sequentially, so the 45-day identification window is contained within the 180-day exchange period. The calculator uses plain JavaScript date addition—<code>new Date(closingDate).setDate(day + n)</code>—and reports the day of the week and remaining days for each deadline. Example: closing on March 15 yields Day 45 on April 29 and Day 180 on September 11.
+          </p>
+
+          <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for 1031 Exchanges</h2>
+          <ul>
+            <li><strong>Don't assume weekend rollover.</strong> If Day 45 falls on a Sunday, your written identification is still due by midnight that Sunday. The IRS grants no extensions for weekends or federal holidays.</li>
+            <li><strong>Start identifying before Day 45.</strong> Don't wait until the 44th day to select replacement properties. Begin researching candidates as soon as your sale is under contract.</li>
+            <li><strong>Use a Qualified Intermediary.</strong> You cannot touch the sale proceeds. Funds must go to a QI who holds them in escrow and wires them directly to the title company for the replacement purchase.</li>
+            <li><strong>Watch the tax return cutoff.</strong> If your 180th day falls after your tax return due date (typically April 15), file Form 4868 for an extension or your exchange period ends when you file.</li>
+            <li><strong>Identify only properties you can buy.</strong> Once the Day 45 list is locked, you can only purchase properties from that list. If none work, the exchange fails and taxes are due.</li>
+          </ul>
         </div>
 
         <FAQSection faqs={[

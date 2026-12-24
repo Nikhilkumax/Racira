@@ -15,6 +15,7 @@ import {
   isSupabaseConfigured,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
+import { applyPublishedNowFilter } from "@/domains/finance/lib/published-filter";
 import { requireAdmin } from "./auth";
 import {
   categorySchema,
@@ -60,6 +61,8 @@ function revalidateCategoryPaths(slug?: string): void {
   revalidatePath("/finance", "layout");
   revalidatePath("/finance");
   revalidatePath("/finance/blog");
+  revalidatePath("/finance/topics");
+  revalidatePath("/sitemap-finance.xml");
   if (slug) {
     revalidatePath(`/finance/category/${slug}`);
   }
@@ -83,8 +86,44 @@ export async function listCategories(): Promise<Category[]> {
     const { data, error } = await createReadClient()
       .from("categories")
       .select("*")
+      .order("sort_order", { ascending: true })
       .order("name", { ascending: true });
     if (error) throw new Error("Failed to load categories.");
+    return (data ?? []) as Category[];
+  } catch (err) {
+    emptyOnUnconfigured(err);
+    return [];
+  }
+}
+
+/**
+ * Shared public helper: returns only visible categories (those with at least
+ * one published-now post), ordered by sort_order, then name.
+ */
+export async function listVisibleCategories(): Promise<Category[]> {
+  try {
+    const client = createReadClient();
+    const { data: postRows, error: postError } = await applyPublishedNowFilter(
+      client.from("posts").select("category_id"),
+    );
+    if (postError) throw new Error("Failed to load visible categories.");
+
+    const ids = Array.from(
+      new Set(
+        (postRows ?? [])
+          .map((row: { category_id?: string | null }) => row.category_id)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    );
+    if (ids.length === 0) return [];
+
+    const { data, error } = await client
+      .from("categories")
+      .select("*")
+      .in("id", ids)
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true });
+    if (error) throw new Error("Failed to load visible categories.");
     return (data ?? []) as Category[];
   } catch (err) {
     emptyOnUnconfigured(err);
@@ -108,6 +147,7 @@ export async function listCategoriesAdmin(): Promise<{
     const { data, error } = await createClient()
       .from("categories")
       .select("*")
+      .order("sort_order", { ascending: true })
       .order("name", { ascending: true });
     if (error) {
       console.error("[listCategoriesAdmin] Supabase error:", error);
@@ -157,6 +197,10 @@ export async function createCategory(
         name: validated.name,
         description: validated.description,
         color: validated.color,
+        nav_group: validated.nav_group,
+        nav_label: validated.nav_label,
+        is_featured: validated.is_featured,
+        sort_order: validated.sort_order,
       })
       .select("*")
       .single();
@@ -195,6 +239,10 @@ export async function updateCategory(id: string, patch: Partial<Category>): Prom
   if (validated.name !== undefined) update.name = validated.name;
   if (validated.description !== undefined) update.description = validated.description;
   if (validated.color !== undefined) update.color = validated.color;
+  if (validated.nav_group !== undefined) update.nav_group = validated.nav_group;
+  if (validated.nav_label !== undefined) update.nav_label = validated.nav_label;
+  if (validated.is_featured !== undefined) update.is_featured = validated.is_featured;
+  if (validated.sort_order !== undefined) update.sort_order = validated.sort_order;
 
   const { data, error } = await createClient()
     .from("categories")
@@ -205,7 +253,9 @@ export async function updateCategory(id: string, patch: Partial<Category>): Prom
   if (error) {
     handleDatabaseError(error, "Failed to update category.");
   }
-  return (data?.[0] as Category) ?? null;
+  const updated = (data?.[0] as Category) ?? null;
+  revalidateCategoryPaths(updated?.slug);
+  return updated;
 }
 
 export async function deleteCategory(id: string): Promise<boolean> {

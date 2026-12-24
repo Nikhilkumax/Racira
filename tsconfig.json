@@ -53,6 +53,7 @@
   "exclude": [
     "node_modules",
     "audit",
+    "audits",
     "scratch",
     "scripts",
     "src/domains/pdf/lib/bento",

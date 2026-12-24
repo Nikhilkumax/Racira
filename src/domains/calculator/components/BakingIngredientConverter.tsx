@@ -359,8 +359,23 @@ export default function BakingIngredientConverter() {
 
             <h2 className="text-2xl font-bold mb-3">Common Baking Units and Practical Tips</h2>
             <p>Baking recipes in the United States often rely on cups, tablespoons, and teaspoons, while professional and international recipes use grams, kilograms, and milliliters. This converter bridges that gap by supporting both US customary and metric units simultaneously. Butter, for instance, converts from cups to grams at a precise 227 grams per cup, while brown sugar packed into a cup weighs 220 grams and granulated sugar comes in at 200 grams. Yeast has its own convention: one standard packet equals 7 grams or 2.25 teaspoons, a conversion that is essential when switching between dry and active yeast forms. Keep in mind that sifted cocoa powder weighs only 80 grams per cup because air is incorporated during sifting, while unsifted cocoa powder is closer to 100 grams. Use the density override in Advanced Options when your ingredient falls outside these standard values, and consult the summary statistics panel for a complete profile of your converted weight.</p>
+
+            <h2 className="text-2xl font-bold mb-3">How the Baking Ingredient Converter Works</h2>
+            <p>
+              The calculator converts volume to weight using ingredient-specific density factors. <em>Step 1: Volume → Cups.</em> Your input amount is converted to cups using standard factors (1 cup = 1 cup, 1 tbsp = 1/16 cup, 1 tsp = 1/48 cup, 1 fl oz = 1/8 cup, 1 mL = 1/236.588 cup). <em>Step 2: Cups → Grams.</em> Grams = Cups × Grams Per Cup for your selected ingredient (e.g., all-purpose flour = 120 g/cup unsifted, 90 g/cup sifted). <em>Step 3: Grams → Target Unit.</em> Grams are divided by the target unit's grams-per-unit factor (e.g., 1 oz = 28.3495 g, 1 lb = 453.592 g). Example: 2 cups of unsifted all-purpose flour → 2 × 120 = 240 grams → 240 ÷ 28.3495 = 8.47 oz.
+            </p>
+
+            <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for Baking Conversions</h2>
+            <ul>
+              <li><strong>Don't use volume measurements for flour.</strong> A cup of flour can range from 100 to 140 grams depending on how you scoop. Weight (grams) is the only reliable measurement for consistent baking results.</li>
+              <li><strong>Sifted vs. unsifted matters.</strong> Sifting aerates flour and reduces its weight per cup by about 25%. Always match your recipe's specification (sifted or unsifted) when entering ingredients.</li>
+              <li><strong>Density varies by ingredient.</strong> Honey (1.42 g/mL) is far denser than flour (0.55 g/mL). Never assume one cup of any ingredient weighs the same as one cup of another.</li>
+              <li><strong>Brown sugar must be packed.</strong> The calculator assumes packed brown sugar at 220 grams per cup. Loose brown sugar weighs significantly less and will throw off your recipe.</li>
+              <li><strong>Butter conversions are precise.</strong> 1 cup of butter = 227 grams = 2 sticks = 16 tablespoons. Use these exact figures when scaling recipes up or down.</li>
+            </ul>
           </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/baking-ingredient-converter" />
+
+          <FAQSection faqs={[...faqs, { question: "How many grams are in one cup of all-purpose flour?", answer: "One cup of unsifted all-purpose flour equals approximately 120 grams. One cup of sifted all-purpose flour equals approximately 90 grams because sifting aerates the flour, reducing its density." }, { question: "What is the difference between volume and weight measurements in baking?", answer: "Volume (cups, tablespoons) measures space and varies with how ingredients are packed or sifted. Weight (grams, ounces) measures mass and stays constant, which is why professional bakers prefer weight for repeatable results." }]} pageUrl="https://racira.com/calculator/baking-ingredient-converter" />
           <PopularCalculators exclude="/calculator/baking-ingredient-converter" />
         </div>
       </div>

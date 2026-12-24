@@ -163,6 +163,19 @@ export const updatePostSchema = z
     }
   });
 
+const nullableTrimmedText = (max: number, label: string) =>
+  z
+    .string()
+    .max(max, `${label} must be ${max} characters or fewer.`)
+    .nullable()
+    .optional()
+    .transform((v) => {
+      if (v === undefined) return undefined;
+      if (v === null) return null;
+      const trimmed = v.trim();
+      return trimmed.length > 0 ? trimmed : null;
+    });
+
 export const categorySchema = z.object({
   slug: z
     .string()
@@ -179,6 +192,15 @@ export const categorySchema = z.object({
     .string()
     .max(300, "Description must be 300 characters or fewer.")
     .default(""),
+  nav_group: nullableTrimmedText(60, "Nav group").default(null),
+  nav_label: nullableTrimmedText(40, "Header label").default(null),
+  is_featured: z.boolean().default(false),
+  sort_order: z
+    .number()
+    .int("Sort order must be an integer.")
+    .min(-9999, "Sort order must be -9999 or greater.")
+    .max(9999, "Sort order must be 9999 or fewer.")
+    .default(0),
 });
 
 export const updateCategorySchema = z.object({
@@ -199,6 +221,15 @@ export const updateCategorySchema = z.object({
   description: z
     .string()
     .max(300, "Description must be 300 characters or fewer.")
+    .optional(),
+  nav_group: nullableTrimmedText(60, "Nav group"),
+  nav_label: nullableTrimmedText(40, "Header label"),
+  is_featured: z.boolean().optional(),
+  sort_order: z
+    .number()
+    .int("Sort order must be an integer.")
+    .min(-9999, "Sort order must be -9999 or greater.")
+    .max(9999, "Sort order must be 9999 or fewer.")
     .optional(),
 });
 

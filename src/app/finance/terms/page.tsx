@@ -7,6 +7,8 @@ import {
   financeHref,
 } from "@/domains/finance/site-config";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: `Terms of Use — ${FINANCE_SITE.copyrightName}`,
   description: `Terms and conditions governing your access to and use of ${FINANCE_SITE.copyrightName}.`,

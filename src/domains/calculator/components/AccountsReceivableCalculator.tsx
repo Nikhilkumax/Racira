@@ -231,6 +231,8 @@ export default function AccountsReceivableCalculator() {
     { question: "What is Days Sales Outstanding (DSO)?", answer: "DSO measures the average number of days it takes to collect payment after a credit sale. Formula: DSO = (Accounts Receivable ÷ Net Credit Sales) × Number of Days. Lower DSO is better. A DSO of 30–45 days is considered healthy for most businesses." },
     { question: "How is Average Accounts Receivable calculated?", answer: "Average AR = (Beginning AR Balance + Ending AR Balance) ÷ 2. This smooths out seasonal fluctuations." },
     { question: "How does DSO affect working capital?", answer: "Every day of DSO represents cash tied up in receivables. Reducing DSO frees up working capital — cash that can fund operations or be invested." },
+    { question: "What is a good AR turnover ratio?", answer: "A ratio of 6–12 is typical for most businesses, meaning you collect your receivables every 1–2 months. Retail businesses often see ratios above 12, while construction or industrial firms may be lower due to longer payment cycles." },
+    { question: "Can DSO be higher than credit terms?", answer: "Yes. If you grant Net 30 terms but your DSO is 45, your customers are paying 15 days late on average. This gap indicates collection problems and effectively gives customers an interest-free loan." },
   ];
 
   return (
@@ -552,6 +554,15 @@ export default function AccountsReceivableCalculator() {
 
             <h2 className="text-2xl font-bold mb-3">Collection Risk and Overdue Ratios</h2>
             <p>Finally, the calculator evaluates portfolio health through the <strong>Overdue AR Ratio</strong>, which measures what percentage of your average accounts receivable balance is currently past its due date. This ratio directly feeds into the <strong>Collection Risk Score</strong>, a proprietary composite indicator calculated by Racira using a 50/50 weighting of your Bad Debt Percentage and your Overdue Receivables Ratio. The score is capped at 100 and banded into Low Risk (0–20), Moderate Risk (20–50), and High Risk (50–100) to provide an instant, at-a-glance health check of your entire receivables portfolio.</p>
+
+            <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for AR Management</h2>
+            <ul>
+              <li><strong>Don't track AR by ending balance alone.</strong> A single low ending balance can hide massive month-end collections. Always use Average AR = (Beginning + Ending) ÷ 2 to smooth volatility.</li>
+              <li><strong>DSO above your credit terms is a red flag.</strong> If you offer Net 30 but your DSO is 42, you are effectively lending customers 12 extra days interest-free. Tighten terms or follow up earlier.</li>
+              <li><strong>Benchmark against your industry, not your past self.</strong> A DSO of 45 might look fine in isolation but be terrible if your industry average is 25. Use the Industry Benchmark field to see where you truly stand.</li>
+              <li><strong>Watch the overdue ratio closely.</strong> If more than 10–15% of your average AR is overdue, collection efforts are slipping. Prioritize the largest overdue invoices first for maximum cash impact.</li>
+              <li><strong>Every DSO day costs real money.</strong> Reducing DSO by 5 days on $500,000 in annual credit sales releases approximately $6,849 of working capital immediately.</li>
+            </ul>
           </section>
           <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/accounts-receivable-calculator" />
           <PopularCalculators exclude="/calculator/accounts-receivable-calculator" />

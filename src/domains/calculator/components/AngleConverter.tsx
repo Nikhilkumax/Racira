@@ -218,7 +218,22 @@ const AngleConverter = () => {
 
             <h2 className="text-2xl font-bold mb-3">Milliradians in Ballistics and Optics</h2>
             <p>Milliradians (often abbreviated as mrads or MILs) are heavily utilized in military applications, long-range precision shooting, and artillery targeting. A milliradian is simply one-thousandth of a standard radian. The power of the milliradian lies in its proportional relationship to distance: one milliradian of angular deviation subtends exactly one unit of physical size at a distance of one thousand identical units. For example, if a target is precisely one thousand meters away, an optical adjustment of one milliradian will shift the point of impact by exactly one meter. This direct, mathematical correlation allows marksmen and forward observers to rapidly calculate range to targets of known sizes without relying on complex trigonometric tables or laser rangefinders.</p>
+
+            <h2 className="text-2xl font-bold mb-3">How the Angle Converter Works</h2>
+            <p>
+              The calculator converts any input angle to degrees as a canonical unit, then converts degrees to all other units. <em>Degrees → Radians: rad = deg × π ÷ 180.</em> <em>Degrees → Gradians: grad = deg × 400 ÷ 360.</em> <em>Degrees → Turns: turn = deg ÷ 360.</em> <em>Degrees → Arcminutes: arcmin = deg × 60.</em> <em>Degrees → Arcseconds: arcsec = deg × 3600.</em> <em>Degrees → Milliradians: mrad = deg × π ÷ 180 × 1000.</em> All reverse conversions divide by the same factor. Example: input 45° → radians = 45 × π ÷ 180 = 0.7854 rad; gradians = 45 × 400 ÷ 360 = 50 grad; turns = 45 ÷ 360 = 0.125 turn; arcminutes = 45 × 60 = 2,700 arcminutes; arcseconds = 45 × 3600 = 162,000 arcseconds.
+            </p>
+
+            <h2 className="text-2xl font-bold mb-3">Common Mistakes &amp; Tips for Angle Conversion</h2>
+            <ul>
+              <li><strong>Don't mix up radians and degrees in formulas.</strong> Calculus formulas like d/dx(sin x) = cos x only work when x is in radians. Using degrees introduces a π/180 factor that breaks the math.</li>
+              <li><strong>Remember: 400 grads = 360 degrees = 1 turn.</strong> Gradians make right angles exact (100 grad = 90°), which is why surveyors and civil engineers prefer them for perpendicular measurements.</li>
+              <li><strong>Arcseconds are tiny.</strong> One arcsecond = 1/3600 of a degree. The Moon spans about 31 arcminutes (1,860 arcseconds) in the sky—much larger than most astronomical objects.</li>
+              <li><strong>Negative angles work the same way.</strong> −45° = −0.7854 rad. The calculator normalizes negative angles to the 0–360° range for quadrant and trig value display.</li>
+              <li><strong>Tangent is undefined at 90° and 270°.</strong> cos(90°) = 0, so tan = sin/cos divides by zero. The calculator correctly shows "undefined" for these edge cases.</li>
+            </ul>
           </section>
+
           <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/angle-converter" />
           <PopularCalculators exclude="/calculator/angle-converter" />
         </div>

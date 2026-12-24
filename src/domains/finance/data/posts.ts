@@ -42,6 +42,7 @@ import {
   parseAndSanitizeArticle,
   resolveExplicitDescription,
 } from "@/domains/finance/lib/content-sanitizer";
+import { applyPublishedNowFilter } from "@/domains/finance/lib/published-filter";
 import type { Author, Category, Post, PostStatus, PostWithRelations, Tag } from "@/types/finance/db";
 
 type DbPost = Omit<Post, "tag_ids">;
@@ -90,10 +91,7 @@ function hydrate(row: PostRow): PostWithRelations {
  * and published_at is not null and <= now().
  */
 function publishedNowFilter(q: ReturnType<typeof baseListQuery>) {
-  return q
-    .in("status", ["published", "scheduled"])
-    .not("published_at", "is", null)
-    .lte("published_at", NOW_ISO());
+  return applyPublishedNowFilter(q);
 }
 
 function baseListQuery() {
@@ -292,8 +290,11 @@ function revalidateFinancePostPaths(
   previous?: { slug?: string; categorySlug?: string },
 ) {
   try {
+    revalidatePath("/finance", "layout");
     revalidatePath("/finance");
     revalidatePath("/finance/blog");
+    revalidatePath("/finance/topics");
+    revalidatePath("/sitemap-finance.xml");
     if (post.slug) revalidatePath(`/finance/blog/${post.slug}`);
     if (post.category?.slug) revalidatePath(`/finance/category/${post.category.slug}`);
     if (post.author?.slug) revalidatePath(`/finance/authors/${post.author.slug}`);

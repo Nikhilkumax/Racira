@@ -1,0 +1,38 @@
+{
+  "total_status_live": 1807,
+  "discoverable_count": 1670,
+  "by_category": {
+    "FINANCE": 534,
+    "TRANSPORTATION": 91,
+    "BUSINESS": 225,
+    "HEALTH": 282,
+    "MATH": 137,
+    "SCIENCE": 100,
+    "ENGINEERING": 15,
+    "TECHNOLOGY": 76,
+    "ENVIRONMENT": 31,
+    "EVERYDAY_LIFE": 256,
+    "CONSTRUCTION": 23,
+    "EDUCATION": 37
+  },
+  "by_tier": {
+    "Tier1": 216,
+    "Tier2": 506,
+    "Tier3": 933,
+    "2A": 1,
+    "standard": 38,
+    "undefined": 113
+  },
+  "by_status": {
+    "live": 1807
+  },
+  "alias_count": 76,
+  "hidden_count": 61,
+  "holdback_count": 35,
+  "stub_count": 0,
+  "cross_domain_count": 7,
+  "avg_title_words": 7.581627006087437,
+  "avg_desc_words": 12.263973436635307,
+  "missing_descriptions": 0,
+  "duplicate_slugs": 3
+}

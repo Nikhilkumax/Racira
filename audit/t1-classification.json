@@ -1,0 +1,3902 @@
+{
+  "alpha-investment-calculator": {
+    "slug": "alpha-investment-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "acceleration-calculator": {
+    "slug": "acceleration-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "body-fat-percentage-navy-method-calculator": {
+    "slug": "body-fat-percentage-navy-method-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "army-body-fat-calculator": {
+    "slug": "army-body-fat-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "nth-root-calculator": {
+    "slug": "nth-root-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "home-loan-emi-calculator-india": {
+    "slug": "home-loan-emi-calculator-india",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "va-loan-calculator": {
+    "slug": "va-loan-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "permutations-calculator": {
+    "slug": "permutations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "weight-watchers-points-calculator": {
+    "slug": "weight-watchers-points-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "yield-to-call-calculator": {
+    "slug": "yield-to-call-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "yield-to-maturity-calculator": {
+    "slug": "yield-to-maturity-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "1031-exchange-timeline-calculator": {
+    "slug": "1031-exchange-timeline-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "absolute-value-calculator": {
+    "slug": "absolute-value-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ac-size-calculator": {
+    "slug": "ac-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "absorption-vs-variable-costing-calculator": {
+    "slug": "absorption-vs-variable-costing-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "activation-energy-calculator": {
+    "slug": "activation-energy-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "active-metabolic-rate-calculator": {
+    "slug": "active-metabolic-rate-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "adjusted-body-weight-calculator": {
+    "slug": "adjusted-body-weight-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "adolescent-bmi-calculator": {
+    "slug": "adolescent-bmi-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "alternator-output-calculator": {
+    "slug": "alternator-output-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "altitude-calculator": {
+    "slug": "altitude-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "amazon-fba-calculator": {
+    "slug": "amazon-fba-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "android-vs-gynoid-fat-distribution-estimator": {
+    "slug": "android-vs-gynoid-fat-distribution-estimator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "angle-converter-advanced": {
+    "slug": "angle-converter-advanced",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "angle-converter": {
+    "slug": "angle-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "antilog-calculator": {
+    "slug": "antilog-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "anova-calculator": {
+    "slug": "anova-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "apgar-score-calculator": {
+    "slug": "apgar-score-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "area-calculator": {
+    "slug": "area-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "area-converter": {
+    "slug": "area-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "aspect-ratio-calculator": {
+    "slug": "aspect-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "average-calculator": {
+    "slug": "average-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "avogadros-number-calculator": {
+    "slug": "avogadros-number-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baking-conversion-calculator": {
+    "slug": "baking-conversion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baking-ingredient-converter": {
+    "slug": "baking-ingredient-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "base-conversion-calculator": {
+    "slug": "base-conversion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baseball-batting-average-calculator": {
+    "slug": "baseball-batting-average-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baseball-fielding-percentage-calculator": {
+    "slug": "baseball-fielding-percentage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "basic-calculator": {
+    "slug": "basic-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baseball-slugging-percentage-calculator": {
+    "slug": "baseball-slugging-percentage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "bill-split-calculator": {
+    "slug": "bill-split-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "binary-calculator": {
+    "slug": "binary-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "binary-decimal-calculator": {
+    "slug": "binary-decimal-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "binding-energy-calculator": {
+    "slug": "binding-energy-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "bitwise-operations-calculator": {
+    "slug": "bitwise-operations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "body-fat-percentage-calculator": {
+    "slug": "body-fat-percentage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "body-fat-percentage-skinfold-calculator": {
+    "slug": "body-fat-percentage-skinfold-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "body-roundness-index-calculator": {
+    "slug": "body-roundness-index-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "book-publishing-cost-calculator": {
+    "slug": "book-publishing-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "caffeine-calculator": {
+    "slug": "caffeine-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "calorie-calculator": {
+    "slug": "calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "calorie-to-protein-ratio-calculator": {
+    "slug": "calorie-to-protein-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "capacitance-calculator": {
+    "slug": "capacitance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "carb-to-insulin-ratio-calculator": {
+    "slug": "carb-to-insulin-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "carb-cycling-calculator": {
+    "slug": "carb-cycling-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cement-calculator": {
+    "slug": "cement-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "child-height-predictor": {
+    "slug": "child-height-predictor",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "circle-calculator": {
+    "slug": "circle-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "clausius-clapeyron-phase-transition-calculator": {
+    "slug": "clausius-clapeyron-phase-transition-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "clothing-size-converter-advanced": {
+    "slug": "clothing-size-converter-advanced",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "clothing-size-converter": {
+    "slug": "clothing-size-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cold-wallet-key-entropy-calculator": {
+    "slug": "cold-wallet-key-entropy-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "combinations-calculator": {
+    "slug": "combinations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "concentration-calculator": {
+    "slug": "concentration-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "confidence-interval-calculator": {
+    "slug": "confidence-interval-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "corrected-qt-interval-qtc-calculator": {
+    "slug": "corrected-qt-interval-qtc-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "daily-calorie-need-calculator": {
+    "slug": "daily-calorie-need-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "dancing-calorie-calculator": {
+    "slug": "dancing-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "date-calculator": {
+    "slug": "date-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "dcfvaluation-calculator": {
+    "slug": "dcfvaluation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "debt-stress-ratio-calculator": {
+    "slug": "debt-stress-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "demurrage-cost-calculator": {
+    "slug": "demurrage-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "differential-calculator": {
+    "slug": "differential-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "dielectric-constant-calculator": {
+    "slug": "dielectric-constant-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "driver-cost-per-mile-calculator": {
+    "slug": "driver-cost-per-mile-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "drug-dosage-calculator": {
+    "slug": "drug-dosage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "dyno-calculator": {
+    "slug": "dyno-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "engine-compression-calculator": {
+    "slug": "engine-compression-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "engine-rpm-to-mph-calculator": {
+    "slug": "engine-rpm-to-mph-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "error-budget-burn-rate-calculator": {
+    "slug": "error-budget-burn-rate-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fat-burning-zone-calculator": {
+    "slug": "fat-burning-zone-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fraction-calculator": {
+    "slug": "fraction-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gas-mileage-calculator": {
+    "slug": "gas-mileage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gear-ratio-calculator": {
+    "slug": "gear-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gdp-calculator": {
+    "slug": "gdp-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "glasgow-coma-scale-calculator": {
+    "slug": "glasgow-coma-scale-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "glycemic-index-calculator": {
+    "slug": "glycemic-index-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "glycemic-load-calculator": {
+    "slug": "glycemic-load-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "headcount-to-revenue-ratio-calculator": {
+    "slug": "headcount-to-revenue-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "heart-rate-recovery-calculator": {
+    "slug": "heart-rate-recovery-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hemoglobin-calculator": {
+    "slug": "hemoglobin-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hiit-calorie-burn-calculator": {
+    "slug": "hiit-calorie-burn-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hours-calculator": {
+    "slug": "hours-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ifr-alternate-fuel-calculator": {
+    "slug": "ifr-alternate-fuel-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "inflation-adjusted-return-calculator": {
+    "slug": "inflation-adjusted-return-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "intermittent-fasting-calculator": {
+    "slug": "intermittent-fasting-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "interquartile-range-calculator": {
+    "slug": "interquartile-range-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ivf-due-date-calculator": {
+    "slug": "ivf-due-date-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "javelin-throw-distance-calculator": {
+    "slug": "javelin-throw-distance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "length-converter": {
+    "slug": "length-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "logarithm-change-of-base-calculator": {
+    "slug": "logarithm-change-of-base-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "long-division-calculator": {
+    "slug": "long-division-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "low-carb-diet-adherence-score-calculator": {
+    "slug": "low-carb-diet-adherence-score-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "maintenance-calorie-calculator": {
+    "slug": "maintenance-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "margin-calculator": {
+    "slug": "margin-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "margin-of-safety-calculator": {
+    "slug": "margin-of-safety-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mets-based-calorie-burn-calculator": {
+    "slug": "mets-based-calorie-burn-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mode-calculator": {
+    "slug": "mode-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "molarity-calculator": {
+    "slug": "molarity-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "navy-body-fat-calculator": {
+    "slug": "navy-body-fat-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "normal-distribution-calculator": {
+    "slug": "normal-distribution-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "number-sequence-calculator": {
+    "slug": "number-sequence-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ohms-law-calculator": {
+    "slug": "ohms-law-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "nutrient-timing-calculator": {
+    "slug": "nutrient-timing-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "odometer-correction-calculator": {
+    "slug": "odometer-correction-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "overtime-hours-calculator": {
+    "slug": "overtime-hours-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "permutation-combination-calculator": {
+    "slug": "permutation-combination-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pipe-flow-calculator": {
+    "slug": "pipe-flow-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pixel-density-calculator": {
+    "slug": "pixel-density-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "polygon-area-calculator": {
+    "slug": "polygon-area-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ponderal-index-calculator": {
+    "slug": "ponderal-index-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "prenatal-vitamin-calculator": {
+    "slug": "prenatal-vitamin-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "probability-calculator": {
+    "slug": "probability-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "property-tax-calculator": {
+    "slug": "property-tax-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "protein-to-calorie-ratio-calculator": {
+    "slug": "protein-to-calorie-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "quadratic-formula-calculator": {
+    "slug": "quadratic-formula-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "radiation-dose-fractionation-calculator": {
+    "slug": "radiation-dose-fractionation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "raid-calculator": {
+    "slug": "raid-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "reaction-time-calculator": {
+    "slug": "reaction-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "recipe-cost-calculator": {
+    "slug": "recipe-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "repunit-length-calculator": {
+    "slug": "repunit-length-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "restaurant-meal-calorie-estimator": {
+    "slug": "restaurant-meal-calorie-estimator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "reynolds-number-calculator": {
+    "slug": "reynolds-number-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ring-size-converter-advanced": {
+    "slug": "ring-size-converter-advanced",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "root-calculator": {
+    "slug": "root-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "rounding-calculator": {
+    "slug": "rounding-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "rule-of-72-calculator": {
+    "slug": "rule-of-72-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "safe-following-distance-calculator": {
+    "slug": "safe-following-distance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sample-size-calculator": {
+    "slug": "sample-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "scientific-calculator": {
+    "slug": "scientific-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "set-operations-calculator": {
+    "slug": "set-operations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "significant-figures-calculator": {
+    "slug": "significant-figures-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "simple-pendulum-calculator": {
+    "slug": "simple-pendulum-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "skewness-calculator": {
+    "slug": "skewness-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sleep-investment-roi-calculator": {
+    "slug": "sleep-investment-roi-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "social-security-benefits-calculator": {
+    "slug": "social-security-benefits-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "speaker-placement-calculator": {
+    "slug": "speaker-placement-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "spearman-rank-correlation-calculator": {
+    "slug": "spearman-rank-correlation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "speedometer-error-calculator": {
+    "slug": "speedometer-error-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "speed-converter": {
+    "slug": "speed-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "stair-climbing-calorie-calculator": {
+    "slug": "stair-climbing-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "starter-motor-calculator": {
+    "slug": "starter-motor-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "steel-weight-calculator": {
+    "slug": "steel-weight-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "steroid-equivalence-calculator": {
+    "slug": "steroid-equivalence-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "stoichiometry-calculator": {
+    "slug": "stoichiometry-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "stock-split-adjusted-price-calculator": {
+    "slug": "stock-split-adjusted-price-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "stopping-distance-calculator": {
+    "slug": "stopping-distance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "storage-converter": {
+    "slug": "storage-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "surface-area-calculator": {
+    "slug": "surface-area-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "t-test-calculator": {
+    "slug": "t-test-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "taylor-series-calculator": {
+    "slug": "taylor-series-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "tea-steeping-time-calculator": {
+    "slug": "tea-steeping-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "temperature-converter": {
+    "slug": "temperature-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "tennis-first-serve-percentage-calculator": {
+    "slug": "tennis-first-serve-percentage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "timber-beam-bending-calculator": {
+    "slug": "timber-beam-bending-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "time-calculator": {
+    "slug": "time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "time-difference-calculator": {
+    "slug": "time-difference-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "tire-size-calculator": {
+    "slug": "tire-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "titration-calculator": {
+    "slug": "titration-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "topographic-relief-map-calculator": {
+    "slug": "topographic-relief-map-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "transmission-ratio-calculator": {
+    "slug": "transmission-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "turbo-boost-calculator": {
+    "slug": "turbo-boost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "tv-viewing-distance-calculator": {
+    "slug": "tv-viewing-distance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "valve-flow-coefficient-cv-calculator": {
+    "slug": "valve-flow-coefficient-cv-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "vat-calculator": {
+    "slug": "vat-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "variance-calculator": {
+    "slug": "variance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "visceral-fat-calculator": {
+    "slug": "visceral-fat-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "vicarious-trauma-risk-calculator": {
+    "slug": "vicarious-trauma-risk-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "walk-vs-run-calorie-comparison-calculator": {
+    "slug": "walk-vs-run-calorie-comparison-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "wavelength-calculator": {
+    "slug": "wavelength-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "wheel-offset-calculator": {
+    "slug": "wheel-offset-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "wilcoxon-signed-rank-test-calculator": {
+    "slug": "wilcoxon-signed-rank-test-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "wind-chill-calculator": {
+    "slug": "wind-chill-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "window-curtain-calculator": {
+    "slug": "window-curtain-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "audio-file-size-calculator": {
+    "slug": "audio-file-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "perimeter-calculator": {
+    "slug": "perimeter-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "scientific-notation-converter": {
+    "slug": "scientific-notation-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "riemann-sum-calculator": {
+    "slug": "riemann-sum-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "monitor-dpi-calculator": {
+    "slug": "monitor-dpi-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "midpoint-calculator": {
+    "slug": "midpoint-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "triathlon-time-calculator": {
+    "slug": "triathlon-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "radiation-dose-converter": {
+    "slug": "radiation-dose-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "meeting-time-zone-calculator": {
+    "slug": "meeting-time-zone-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "random-number-generator": {
+    "slug": "random-number-generator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mulch-calculator": {
+    "slug": "mulch-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "integral-calculator": {
+    "slug": "integral-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "golf-handicap-calculator": {
+    "slug": "golf-handicap-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hip-to-waist-ratio-calculator": {
+    "slug": "hip-to-waist-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mann-whitney-u-test-calculator": {
+    "slug": "mann-whitney-u-test-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "inverse-variation-calculator": {
+    "slug": "inverse-variation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "exposure-value-calculator": {
+    "slug": "exposure-value-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "edpi-calculator": {
+    "slug": "edpi-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sphere-calculator": {
+    "slug": "sphere-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ideal-gas-law-calculator": {
+    "slug": "ideal-gas-law-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "colpitts-oscillator-calculator": {
+    "slug": "colpitts-oscillator-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "conversion-calculator": {
+    "slug": "conversion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "step-count-to-calorie-burn-calculator": {
+    "slug": "step-count-to-calorie-burn-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gym-session-calorie-burn-calculator": {
+    "slug": "gym-session-calorie-burn-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "decibel-calculator": {
+    "slug": "decibel-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "invert-elevation-calculator": {
+    "slug": "invert-elevation-calculator",
+    "cause": "other",
+    "hasCalculateButton": true,
+    "resultAfterClick": false,
+    "errorStateOnLoad": false,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "inductance-calculator": {
+    "slug": "inductance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "grilling-time-calculator": {
+    "slug": "grilling-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pressure-calculator": {
+    "slug": "pressure-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "flight-time-calculator": {
+    "slug": "flight-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "text-binary-converter": {
+    "slug": "text-binary-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "3pl-vs-in-house-logistics-cost-calculator": {
+    "slug": "3pl-vs-in-house-logistics-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ring-size-calculator": {
+    "slug": "ring-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "debt-snowball-calculator": {
+    "slug": "debt-snowball-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "crochet-hook-converter": {
+    "slug": "crochet-hook-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baseball-on-base-percentage-calculator": {
+    "slug": "baseball-on-base-percentage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "income-driven-repayment-idr-estimator": {
+    "slug": "income-driven-repayment-idr-estimator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mvp-cost-estimator": {
+    "slug": "mvp-cost-estimator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "snells-law-calculator": {
+    "slug": "snells-law-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "torque-converter": {
+    "slug": "torque-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "eigenvalue-calculator": {
+    "slug": "eigenvalue-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "image-file-size-calculator": {
+    "slug": "image-file-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sku-storage-cost-calculator": {
+    "slug": "sku-storage-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "boxing-calorie-calculator": {
+    "slug": "boxing-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "triangle-calculator": {
+    "slug": "triangle-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "roman-numeral-converter": {
+    "slug": "roman-numeral-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cylinder-calculator": {
+    "slug": "cylinder-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "power-factor-calculator": {
+    "slug": "power-factor-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "voltage-divider-calculator": {
+    "slug": "voltage-divider-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "training-cost-per-employee-calculator": {
+    "slug": "training-cost-per-employee-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cumulative-gpa-calculator": {
+    "slug": "cumulative-gpa-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "polynomial-calculator": {
+    "slug": "polynomial-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ph-calculator": {
+    "slug": "ph-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "weightlifting-session-calorie-calculator": {
+    "slug": "weightlifting-session-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "as-built-survey-tolerance-calculator": {
+    "slug": "as-built-survey-tolerance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "bandwidth-calculator": {
+    "slug": "bandwidth-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "barometric-pressure-calculator": {
+    "slug": "barometric-pressure-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "baseball-era-calculator": {
+    "slug": "baseball-era-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "big-number-calculator": {
+    "slug": "big-number-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "binary-text-converter": {
+    "slug": "binary-text-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "blood-pressure-category-calculator": {
+    "slug": "blood-pressure-category-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "bra-size-calculator": {
+    "slug": "bra-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "bra-size-converter": {
+    "slug": "bra-size-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "buffer-solution-calculator": {
+    "slug": "buffer-solution-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "buttermilk-substitution-calculator": {
+    "slug": "buttermilk-substitution-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cake-serving-calculator": {
+    "slug": "cake-serving-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "coffee-brewing-calculator": {
+    "slug": "coffee-brewing-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "compost-ratio-calculator": {
+    "slug": "compost-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "complex-numbers-calculator": {
+    "slug": "complex-numbers-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "completing-the-square-calculator": {
+    "slug": "completing-the-square-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "conception-date-calculator": {
+    "slug": "conception-date-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cooking-measurement-converter": {
+    "slug": "cooking-measurement-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cooking-time-calculator": {
+    "slug": "cooking-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "correlation-coefficient-calculator": {
+    "slug": "correlation-coefficient-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "css-swimming-calculator": {
+    "slug": "css-swimming-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cube-root-calculator": {
+    "slug": "cube-root-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cycling-cadence-calculator": {
+    "slug": "cycling-cadence-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "data-storage-converter": {
+    "slug": "data-storage-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "debt-consolidation-calculator": {
+    "slug": "debt-consolidation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "decimal-to-hex-converter": {
+    "slug": "decimal-to-hex-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "derivative-calculator": {
+    "slug": "derivative-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "dice-roller": {
+    "slug": "dice-roller",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "displacement-calculator": {
+    "slug": "displacement-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ecological-footprint-calculator": {
+    "slug": "ecological-footprint-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "egg-substitution-amount-calculator": {
+    "slug": "egg-substitution-amount-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "electric-field-calculator": {
+    "slug": "electric-field-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "energy-converter": {
+    "slug": "energy-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "equilibrium-constant-calculator": {
+    "slug": "equilibrium-constant-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "exponent-calculator": {
+    "slug": "exponent-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "exponential-equation-solver": {
+    "slug": "exponential-equation-solver",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "f-test-calculator": {
+    "slug": "f-test-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "factor-calculator": {
+    "slug": "factor-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fetal-weight-calculator": {
+    "slug": "fetal-weight-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "flow-rate-converter": {
+    "slug": "flow-rate-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fluid-flow-calculator": {
+    "slug": "fluid-flow-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fourier-transform-calculator": {
+    "slug": "fourier-transform-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "fov-calculator": {
+    "slug": "fov-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "freezing-point-depression-calculator": {
+    "slug": "freezing-point-depression-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "frequency-converter": {
+    "slug": "frequency-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "frequency-wavelength-calculator": {
+    "slug": "frequency-wavelength-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "function-composition-calculator": {
+    "slug": "function-composition-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gcf-calculator": {
+    "slug": "gcf-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "geothermal-gradient-calculator": {
+    "slug": "geothermal-gradient-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gift-cost-per-person-calculator": {
+    "slug": "gift-cost-per-person-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gre-score-calculator": {
+    "slug": "gre-score-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "gutter-size-calculator": {
+    "slug": "gutter-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hash-calculator": {
+    "slug": "hash-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "height-calculator": {
+    "slug": "height-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hex-calculator": {
+    "slug": "hex-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "hex-to-decimal-converter": {
+    "slug": "hex-to-decimal-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "illuminance-converter": {
+    "slug": "illuminance-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "inequality-calculator": {
+    "slug": "inequality-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "insulin-to-carb-ratio-calculator": {
+    "slug": "insulin-to-carb-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "judo-points-calculator": {
+    "slug": "judo-points-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "kendall-tau-calculator": {
+    "slug": "kendall-tau-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "knitting-needle-converter": {
+    "slug": "knitting-needle-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "kruskal-wallis-test-calculator": {
+    "slug": "kruskal-wallis-test-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "law-of-sines-calculator": {
+    "slug": "law-of-sines-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "law-of-cosines-calculator": {
+    "slug": "law-of-cosines-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "lc-resonance-calculator": {
+    "slug": "lc-resonance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "lcm-calculator": {
+    "slug": "lcm-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "lcm-gcd-calculator": {
+    "slug": "lcm-gcd-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "limit-calculator": {
+    "slug": "limit-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "lighting-lumens-calculator": {
+    "slug": "lighting-lumens-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "linear-equation-calculator": {
+    "slug": "linear-equation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "limiting-reagent-calculator": {
+    "slug": "limiting-reagent-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "linear-regression-calculator": {
+    "slug": "linear-regression-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "log-calculator": {
+    "slug": "log-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "luminance-converter": {
+    "slug": "luminance-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mac-address-generator": {
+    "slug": "mac-address-generator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "magnetic-field-calculator": {
+    "slug": "magnetic-field-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "margin-of-error-calculator": {
+    "slug": "margin-of-error-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "martial-arts-calorie-calculator": {
+    "slug": "martial-arts-calorie-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mass-defect-calculator": {
+    "slug": "mass-defect-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "matrix-calculator": {
+    "slug": "matrix-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "matrix-determinant-calculator": {
+    "slug": "matrix-determinant-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "matrix-multiplication-calculator": {
+    "slug": "matrix-multiplication-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "matrix-inverse-calculator": {
+    "slug": "matrix-inverse-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mcat-score-calculator": {
+    "slug": "mcat-score-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "microwave-wattage-conversion-calculator": {
+    "slug": "microwave-wattage-conversion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "molar-mass-calculator": {
+    "slug": "molar-mass-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "morse-code-translator": {
+    "slug": "morse-code-translator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "mouse-sensitivity-calculator": {
+    "slug": "mouse-sensitivity-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "normality-calculator": {
+    "slug": "normality-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "number-to-words-converter": {
+    "slug": "number-to-words-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "osmolarity-calculator": {
+    "slug": "osmolarity-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "oven-temperature-converter": {
+    "slug": "oven-temperature-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "overtime-vs-hiring-cost-comparison-calculator": {
+    "slug": "overtime-vs-hiring-cost-comparison-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pace-calculator": {
+    "slug": "pace-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pace-converter": {
+    "slug": "pace-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "password-generator": {
+    "slug": "password-generator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "percent-error-calculator": {
+    "slug": "percent-error-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "percentile-calculator": {
+    "slug": "percentile-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pet-food-daily-cost-calculator": {
+    "slug": "pet-food-daily-cost-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "photon-energy-calculator": {
+    "slug": "photon-energy-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "poisson-distribution-calculator": {
+    "slug": "poisson-distribution-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pomodoro-calculator": {
+    "slug": "pomodoro-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pool-volume-calculator": {
+    "slug": "pool-volume-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "power-converter": {
+    "slug": "power-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pressure-converter": {
+    "slug": "pressure-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "prime-factorization-calculator": {
+    "slug": "prime-factorization-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "professional-tax-calculator": {
+    "slug": "professional-tax-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "projector-screen-size-calculator": {
+    "slug": "projector-screen-size-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "projectile-motion-calculator": {
+    "slug": "projectile-motion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "pythagorean-theorem-calculator": {
+    "slug": "pythagorean-theorem-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "radioactivity-converter": {
+    "slug": "radioactivity-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "rank-correlation-spearman-calculator": {
+    "slug": "rank-correlation-spearman-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "recipe-scale-calculator": {
+    "slug": "recipe-scale-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "resistors-in-parallel-calculator": {
+    "slug": "resistors-in-parallel-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "resistors-in-series-calculator": {
+    "slug": "resistors-in-series-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "right-angle-calculator": {
+    "slug": "right-angle-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "root-mean-square-calculator": {
+    "slug": "root-mean-square-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "room-volume-calculator": {
+    "slug": "room-volume-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "savings-calculator": {
+    "slug": "savings-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sat-score-calculator": {
+    "slug": "sat-score-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "scientific-notation-calculator": {
+    "slug": "scientific-notation-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "shoe-size-converter": {
+    "slug": "shoe-size-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sleep-calculator": {
+    "slug": "sleep-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sleep-debt-calculator": {
+    "slug": "sleep-debt-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "snow-shoveling-calculator": {
+    "slug": "snow-shoveling-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "spring-constant-calculator": {
+    "slug": "spring-constant-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "square-footage-calculator": {
+    "slug": "square-footage-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "sugar-to-honey-baking-substitution-calculator": {
+    "slug": "sugar-to-honey-baking-substitution-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "swimming-pace-calculator": {
+    "slug": "swimming-pace-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "swimming-time-conversion": {
+    "slug": "swimming-time-conversion",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "system-of-equations-calculator": {
+    "slug": "system-of-equations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "teacher-preparation-time-calculator": {
+    "slug": "teacher-preparation-time-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "tennis-serve-speed-calculator": {
+    "slug": "tennis-serve-speed-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "thermal-expansion-calculator": {
+    "slug": "thermal-expansion-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "two-complement-calculator": {
+    "slug": "two-complement-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "typing-speed-calculator": {
+    "slug": "typing-speed-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "vapor-pressure-calculator": {
+    "slug": "vapor-pressure-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "vector-operations-calculator": {
+    "slug": "vector-operations-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "vector-cross-product-calculator": {
+    "slug": "vector-cross-product-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "viscosity-dynamic-converter": {
+    "slug": "viscosity-dynamic-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "volume-calculator": {
+    "slug": "volume-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "waist-to-hip-ratio-calculator": {
+    "slug": "waist-to-hip-ratio-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "weighted-average-cost-of-project-calculator": {
+    "slug": "weighted-average-cost-of-project-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "carbon-dating-calculator": {
+    "slug": "carbon-dating-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "ceiling-floor-calculator": {
+    "slug": "ceiling-floor-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "cooking-temperature-converter": {
+    "slug": "cooking-temperature-converter",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "coordinate-geometry-calculator": {
+    "slug": "coordinate-geometry-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "covariance-calculator": {
+    "slug": "covariance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": true,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "csu-gpa-calculator": {
+    "slug": "csu-gpa-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "distance-calculator": {
+    "slug": "distance-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  },
+  "subnet-calculator": {
+    "slug": "subnet-calculator",
+    "cause": "error_state_on_load",
+    "hasCalculateButton": true,
+    "resultAfterClick": true,
+    "errorStateOnLoad": true,
+    "emptyDefaults": false,
+    "consoleErrors": [],
+    "notes": []
+  }
+}

@@ -7,6 +7,8 @@ import {
   financeHref,
 } from "@/domains/finance/site-config";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: `Privacy Policy — ${FINANCE_SITE.copyrightName}`,
   description: `How ${FINANCE_SITE.copyrightName} collects, uses, and protects your information.`,

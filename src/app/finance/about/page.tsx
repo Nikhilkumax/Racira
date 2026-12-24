@@ -7,6 +7,8 @@ import { AuthorAvatar } from "@/domains/finance/blog/author-avatar";
 import { listAuthors } from "@/domains/finance/data/taxonomy";
 import { financeHref } from "@/domains/finance/site-config";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: `About — ${FINANCE_SITE.copyrightName}`,
   description: FINANCE_SITE.description,

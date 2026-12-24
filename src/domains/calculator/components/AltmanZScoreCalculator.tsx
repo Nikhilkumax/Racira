@@ -452,9 +452,18 @@ export default function AltmanZScoreCalculator() {
 
             <h2 className="text-2xl font-bold mb-3">Critical Limitations and Vulnerabilities</h2>
             <p>Despite its proven historical accuracy rate of approximately eighty to ninety percent, the Altman Z-Score possesses severe, undeniable limitations. The formula is fundamentally useless for evaluating financial institutions, such as commercial banks or insurance conglomerates, due to the radically unique structure of their heavily leveraged balance sheets. More importantly, the algorithm is entirely dependent upon the absolute integrity of the underlying accounting data. If a corrupt corporate management team is actively engaged in fraudulent accounting practices, systematically hiding massive liabilities off-balance-sheet or artificially inflating top-line revenue, the Z-Score will unwittingly digest this manipulated data and erroneously output a highly secure score, providing investors with a catastrophic false sense of security right before the company collapses.</p>
+
+            <h2 className="text-2xl font-bold mb-3">Worked Example: Public Manufacturing Company</h2>
+            <p>
+              Using the default inputs (Public Manufacturing, Total Assets $15,000,000, Total Liabilities $7,000,000, Current Assets $5,000,000, Current Liabilities $2,000,000, Retained Earnings $3,000,000, EBIT $1,500,000, Market Value of Equity $10,000,000, Total Sales $12,000,000):<br />
+              <strong>Step 1 — Ratios:</strong> Working Capital = $5,000,000 − $2,000,000 = $3,000,000. A = $3,000,000 ÷ $15,000,000 = 0.2000. B = $3,000,000 ÷ $15,000,000 = 0.2000. C = $1,500,000 ÷ $15,000,000 = 0.1000. D = $10,000,000 ÷ $7,000,000 = 1.4286. E = $12,000,000 ÷ $15,000,000 = 0.8000.<br />
+              <strong>Step 2 — Z-Score:</strong> Z = 1.2(0.2000) + 1.4(0.2000) + 3.3(0.1000) + 0.6(1.4286) + 1.0(0.8000) = 0.2400 + 0.2800 + 0.3300 + 0.8572 + 0.8000 = <strong>2.51</strong>.<br />
+              <strong>Step 3 — Zone:</strong> For public manufacturing, Z between 1.81 and 2.99 = <strong>Grey Zone</strong> — moderate probability of bankruptcy, proceed with caution.
+            </p>
+            <p className="text-sm text-muted-foreground">Estimate only. The Z-Score is not suitable for financial companies (banks, insurers). Consult a financial professional before making investment decisions based on this score.</p>
           </section>
 
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/altman-z-score-calculator" />
+          <FAQSection faqs={[...faqs, { question: "Can the Z-Score predict bankruptcy with certainty?", answer: "No. The Altman Z-Score is a statistical model with approximately 80–90% historical accuracy for predicting bankruptcy within two years. It is an indicator, not a guarantee, and should be used alongside other financial analysis." }]} pageUrl="https://racira.com/calculator/altman-z-score-calculator" />
           <PopularCalculators />
         </div>
       </div>

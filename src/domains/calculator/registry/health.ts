@@ -434,7 +434,7 @@ export const healthCalculators: CalculatorDef[] = [
   {
     slug: "dots-score-calculator", name: "DOTS Score Calculator", description: "Calculate your DOTS score, the modern standard for comparing powerlifters.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "live" },
   {
-    slug: "barbell-plate-calculator", name: "Barbell Plate Calculator", description: "Determine the exact plates needed on each side of the bar for a target weight.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "live", isBuilt: true },
+    slug: "barbell-plate-calculator", name: "Barbell Plate Calculator", description: "Calculate which barbell plates to load per side to hit your target lifting weight.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "live", isBuilt: true },
   { slug: "strength-to-weight-ratio-calculator", name: "Strength-to-Weight Ratio Calculator", description: "Calculate strength-to-weight ratio calculator online with our free tool.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "soon", indexable: false },
   { slug: "deadlift-to-bodyweight-ratio-calculator", name: "Deadlift-to-Bodyweight Ratio Calculator", description: "Calculate deadlift-to-bodyweight ratio calculator online with our free tool.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "soon", indexable: false },
   { slug: "powerlifting-total-calculator", name: "Powerlifting Total Calculator", description: "Calculate powerlifting total calculator online with our free tool.", category: "HEALTH", subcategory: "Weightlifting & Strength", tier: "Tier3", priorityScore: 30, status: "soon", indexable: false },
@@ -922,7 +922,7 @@ export const healthCalculators: CalculatorDef[] = [
   { slug: "retinopathy-of-prematurity-risk-calculator", name: "Retinopathy of Prematurity Risk Calculator", description: "Calculate retinopathy of prematurity risk calculator online with our free tool.", category: "HEALTH", subcategory: "Pediatric Health", tier: "Tier3", priorityScore: 30, status: "soon", indexable: false },
   { slug: "screen-time-age-appropriateness-score-calculator", name: "Screen Time Age Appropriateness Score Calculator", description: "Calculate screen time age appropriateness score calculator online with our free tool.", category: "HEALTH", subcategory: "Pediatric Health", tier: "Tier3", priorityScore: 30, status: "soon", indexable: false },
   {
-    slug: "active-metabolic-rate-calculator", name: "Active Metabolic Rate Calculator", description: "Calculate AMR — total daily calories burned including all physical activities.", category: "HEALTH", subcategory: "Fitness & Exercise", tier: "Tier3", priorityScore: 30, status: "live" },
+    slug: "active-metabolic-rate-calculator", name: "Active Metabolic Rate Calculator", description: "Calculate daily calorie target (AMR/TDEE) using Mifflin-St Jeor BMR, activity multiplier, and macro split.", category: "HEALTH", subcategory: "Fitness & Exercise", tier: "Tier3", priorityScore: 30, status: "live" },
   {
     slug: "mets-calculator", name: "METs Activity Calculator", description: "Calculate energy expenditure in METs for hundreds of physical activities.", category: "HEALTH", subcategory: "Fitness & Exercise", tier: "Tier3", priorityScore: 30, status: "live" },
   {

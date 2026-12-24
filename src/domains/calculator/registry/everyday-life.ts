@@ -816,7 +816,7 @@ export const everydaylifeCalculators: CalculatorDef[] = [
   {
     slug: "baking-conversion-calculator", name: "Baking Conversion Calculator", description: "Convert baking ingredients between cups, grams, ounces, and milliliters.", category: "EVERYDAY_LIFE", subcategory: "Food & Cooking", tier: "Tier3", priorityScore: 28, status: "live", isBuilt: true },
   {
-    slug: "baking-ingredient-converter", name: "Baking Ingredient Converter", description: "Convert baking ingredient volumes to weights using ingredient-specific density and unit conversion.", category: "EVERYDAY_LIFE", subcategory: "Food & Cooking", tier: "Tier3", priorityScore: 28, status: "live", isBuilt: true },
+    slug: "baking-ingredient-converter", name: "Baking Ingredient Converter", description: "Convert baking ingredients between volume and weight units using ingredient-specific density factors.", category: "EVERYDAY_LIFE", subcategory: "Food & Cooking", tier: "Tier3", priorityScore: 28, status: "live", isBuilt: true },
   {
     slug: "catering-quantity-calculator", name: "Catering Quantity Calculator", description: "Estimate food quantities needed for events based on guest count and meal type.", category: "EVERYDAY_LIFE", subcategory: "Food & Cooking", tier: "Tier3", priorityScore: 28, status: "live" },
   { slug: "biorhythm-calculator", name: "Biorhythm Calculator", description: "Calculate biorhythm calculator online with our free tool.", category: "EVERYDAY_LIFE", subcategory: "Fun & Personal", tier: "Tier3", priorityScore: 28, status: "soon", indexable: false },
