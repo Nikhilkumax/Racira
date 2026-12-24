@@ -30,6 +30,44 @@ import { normalizeArticleMarkdown } from "@/domains/finance/content/normalize";
 import { renderMarkdown } from "@/domains/finance/lib/markdown";
 import type { MediaItem } from "@/types/finance/db";
 
+function htmlTablesToMarkdown(source: string): string {
+  // Odd-numbered parts are fenced code blocks, so leave them alone
+  return source
+    .split(/(```[\s\S]*?```)/)
+    .map((part, i) =>
+      i % 2 ? part : part.replace(/<table\b[\s\S]*?<\/table>/gi, convertTable)
+    )
+    .join("");
+}
+
+function convertTable(html: string): string {
+  const table = new DOMParser()
+    .parseFromString(html, "text/html")
+    .querySelector("table");
+  if (!table || table.rows.length === 0) return html;
+
+  const cells = Array.from(table.rows, (row) => Array.from(row.cells));
+  // Markdown has no merged cells, so keep those tables as they are
+  if (cells.flat().some((c) => c.colSpan > 1 || c.rowSpan > 1)) return html;
+
+  const rows = cells.map((row) =>
+    row.map((cell) => {
+      const paragraphs = cell.querySelectorAll("p");
+      const texts = paragraphs.length
+        ? Array.from(paragraphs, (p) => p.textContent ?? "")
+        : [cell.textContent ?? ""];
+      return texts.join(" ").replace(/\s+/g, " ").trim().replace(/\|/g, "\\|");
+    })
+  );
+
+  const width = Math.max(...rows.map((r) => r.length));
+  const line = (r: string[]) =>
+    `| ${Array.from({ length: width }, (_, i) => r[i] ?? "").join(" | ")} |`;
+  const [head, ...body] = rows;
+
+  return ["", line(head), line(Array(width).fill("---")), ...body.map(line), ""].join("\n");
+}
+
 /**
  * Lightweight markdown editor with a formatting toolbar, paste conversion,
  * clean-up tool, and live Preview tab using the public article renderer.
@@ -211,13 +249,18 @@ export function RichTextEditor({
   function handleCleanUp() {
     setNothingToFix(false);
     setPasteNotice(null);
-    const result = normalizeArticleMarkdown(value, { title, excerpt });
-    if (result.changes.length === 0) {
+    const withTablesConverted = htmlTablesToMarkdown(value);
+    const tablesConverted = withTablesConverted !== value;
+    const result = normalizeArticleMarkdown(withTablesConverted, { title, excerpt });
+    const changes = tablesConverted
+      ? ["Converted HTML table(s) to Markdown", ...result.changes]
+      : result.changes;
+    if (changes.length === 0) {
       setCleanupState(null);
       setNothingToFix(true);
       return;
     }
-    setCleanupState({ previousValue: value, changes: result.changes });
+    setCleanupState({ previousValue: value, changes });
     onChange(result.text);
   }
 
