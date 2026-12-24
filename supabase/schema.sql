@@ -67,6 +67,7 @@ create table posts (
   excerpt          text not null default '',
   content          text not null default '',           -- markdown
   cover_url        text not null default '',
+  cover_image_alt  text,
   author_id        uuid not null references authors(id)   on delete restrict,
   category_id      uuid not null references categories(id) on delete restrict,
   status           post_status not null default 'draft',

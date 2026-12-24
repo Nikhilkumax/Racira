@@ -28,7 +28,11 @@ export function PostsTable({
     if (!confirm("Delete this post?")) return;
     startTransition(async () => {
       try {
-        await deletePost(id);
+        const res = await deletePost(id);
+        if (res.error) {
+          toast.error(res.error);
+          return;
+        }
         toast.success("Deleted");
         // Re-fetch server data after the write.
         router.refresh();

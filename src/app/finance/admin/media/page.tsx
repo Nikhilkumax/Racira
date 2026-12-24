@@ -4,6 +4,6 @@ import { MediaClient } from "./media-client";
 export const dynamic = "force-dynamic";
 
 export default async function MediaPage() {
-  const media = await listMedia();
-  return <MediaClient initialMedia={media} />;
+  const { data } = await listMedia();
+  return <MediaClient initialMedia={data} />;
 }

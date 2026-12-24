@@ -31,13 +31,48 @@ function rethrowNextControlFlow(err: unknown): void {
   }
 }
 
-export async function listMedia(): Promise<MediaItem[]> {
-  const { data, error } = await createClient()
-    .from("media")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error) throw new Error("Failed to load media items.");
-  return (data ?? []) as MediaItem[];
+function logSupabaseError(
+  scope: string,
+  error: { code?: string; message?: string; details?: string; hint?: string },
+): void {
+  console.error(`[${scope}] Supabase error:`, {
+    code: error.code ?? null,
+    message: error.message ?? null,
+    details: error.details ?? null,
+    hint: error.hint ?? null,
+  });
+}
+
+export async function listMedia(): Promise<{
+  data: MediaItem[];
+  error: string | null;
+}> {
+  noStore();
+  if (!isSupabaseConfigured()) {
+    const message =
+      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
+    console.error("[listMedia]", message);
+    return { data: [], error: message };
+  }
+  try {
+    await requireAdmin();
+    const { data, error } = await createClient()
+      .from("media")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (error) {
+      logSupabaseError("listMedia", error);
+      return { data: [], error: error.message || "Failed to load media items." };
+    }
+    return { data: (data ?? []) as MediaItem[], error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[listMedia] Unexpected error:", err);
+    return {
+      data: [],
+      error: err instanceof Error ? err.message : "Failed to load media items.",
+    };
+  }
 }
 
 export async function listMediaAdmin(): Promise<{

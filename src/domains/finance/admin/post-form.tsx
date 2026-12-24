@@ -177,11 +177,26 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
       };
 
       if (initial) {
-        const updated = await updatePost(initial.id, payload);
-        if (!updated) throw new Error("Post no longer exists");
+        const res = await updatePost(initial.id, payload);
+        if (res.error || !res.data) {
+          toast.error(
+            res.error === "Unauthorized"
+              ? "Your session expired — sign in again."
+              : res.error || "Post no longer exists",
+          );
+          return;
+        }
         toast.success("Post updated");
       } else {
-        await createPost(payload);
+        const res = await createPost(payload);
+        if (res.error || !res.data) {
+          toast.error(
+            res.error === "Unauthorized"
+              ? "Your session expired — sign in again."
+              : res.error || "Save failed. Check the server logs.",
+          );
+          return;
+        }
         toast.success("Post created");
       }
       router.push("/finance/admin/posts");
@@ -204,7 +219,15 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
     if (!initial) return;
     if (!confirm("Delete this post? This cannot be undone.")) return;
     try {
-      await deletePost(initial.id);
+      const res = await deletePost(initial.id);
+      if (res.error) {
+        toast.error(
+          res.error === "Unauthorized"
+            ? "Your session expired — sign in again."
+            : res.error,
+        );
+        return;
+      }
       toast.success("Post deleted");
       router.push("/finance/admin/posts");
       router.refresh();

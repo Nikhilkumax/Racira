@@ -35,7 +35,6 @@ import {
   postSchema,
   updatePostSchema,
   formatZodError,
-  handleDatabaseError,
 } from "./validation";
 import { POST_EXTRAS } from "./post-extras";
 import {
@@ -257,8 +256,17 @@ export async function getPostById(id: string): Promise<PostWithRelations | null>
 
 async function getPostByIdInner(id: string): Promise<PostWithRelations | null> {
   // No status filter — the admin edit screen must open drafts/scheduled too.
-  const { data, error } = await baseListQuery().eq("id", id).maybeSingle();
-  if (error) throw new Error(`getPostById failed: ${error.message}`);
+  // Use the cookie-scoped session client (createClient) so admin RLS allows
+  // reading draft and scheduled posts.
+  const { data, error } = await createClient()
+    .from("posts")
+    .select(POST_SELECT)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) {
+    logSupabaseError("getPostById", error);
+    throw new Error(`getPostById failed: ${error.message}`);
+  }
   return data ? hydrate(data as unknown as PostRow) : null;
 }
 
@@ -312,186 +320,256 @@ function revalidateFinancePostPaths(
   }
 }
 
-export async function createPost(input: Partial<Post> & { title: string }): Promise<PostWithRelations> {
-  await requireAdmin();
-  const db = createClient();
-
-  const slug = input.slug ? input.slug : slugify(input.title);
-  const status: PostStatus = input.status ?? "draft";
-  const now = NOW_ISO();
-  let published_at = input.published_at;
-  if (status === "published" && !published_at) {
-    published_at = now;
-  }
-
-  const parseResult = postSchema.safeParse({
-    ...input,
-    slug,
-    status,
-    published_at: published_at ?? undefined,
-    reading_time: input.content ? readingTimeOf(input.content) : 1,
+function logSupabaseError(
+  scope: string,
+  error: { code?: string; message?: string; details?: string; hint?: string },
+): void {
+  console.error(`[${scope}] Supabase error:`, {
+    code: error.code ?? null,
+    message: error.message ?? null,
+    details: error.details ?? null,
+    hint: error.hint ?? null,
   });
-
-  if (!parseResult.success) {
-    throw new Error(formatZodError(parseResult.error));
-  }
-
-  const validated = parseResult.data;
-
-  if (validated.status === "published") {
-    const lintErrors = lintArticleBody(validated.content, {
-      title: validated.title,
-      excerpt: validated.excerpt,
-    }).filter((i) => i.level === "error");
-    if (lintErrors.length > 0) {
-      throw new Error(`Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`);
-    }
-  }
-
-  const { data: inserted, error } = await db
-    .from("posts")
-    .insert({
-      slug: validated.slug,
-      title: validated.title,
-      excerpt: validated.excerpt,
-      content: validated.content,
-      cover_url: validated.cover_url ?? null,
-      cover_image_alt: validated.cover_image_alt ?? null,
-      author_id: validated.author_id,
-      category_id: validated.category_id,
-      status: validated.status,
-      meta_title: validated.meta_title || validated.title,
-      meta_description: validated.meta_description || validated.excerpt,
-      reading_time: validated.reading_time,
-      published_at: validated.published_at ?? null,
-      featured: validated.featured,
-    })
-    .select("id")
-    .single();
-
-  if (error) {
-    handleDatabaseError(error, "Failed to create post.");
-  }
-
-  const tagIds = validated.tag_ids;
-  if (tagIds.length > 0) {
-    const { error: tagError } = await db
-      .from("post_tags")
-      .insert(tagIds.map((tag_id) => ({ post_id: inserted.id, tag_id })));
-    if (tagError) {
-      handleDatabaseError(tagError, "Failed to link tags.");
-    }
-  }
-
-  const post = await getPostById(inserted.id);
-  if (!post) throw new Error("Post created but could not be retrieved.");
-  revalidateFinancePostPaths(post);
-  return post;
 }
 
-export async function updatePost(id: string, patch: Partial<Post>): Promise<PostWithRelations | null> {
-  await requireAdmin();
-  const db = createClient();
-
-  const parseResult = updatePostSchema.safeParse(patch);
-  if (!parseResult.success) {
-    throw new Error(formatZodError(parseResult.error));
+function formatDbError(error: { code?: string; message?: string }, fallback: string): string {
+  if (error.code === "23505") {
+    return "That slug is already in use.";
   }
+  return error.message || fallback;
+}
 
-  const validated = parseResult.data;
-  const previousPost = await getPostById(id);
-  const effectiveStatus = validated.status ?? previousPost?.status;
+export async function createPost(
+  input: Partial<Post> & { title: string },
+): Promise<{ data: PostWithRelations | null; error: string | null }> {
+  try {
+    await requireAdmin();
+    const db = createClient();
 
-  if (effectiveStatus === "published") {
-    const effectiveContent = validated.content ?? previousPost?.content ?? "";
-    const effectiveTitle = validated.title ?? previousPost?.title ?? "";
-    const effectiveExcerpt = validated.excerpt ?? previousPost?.excerpt ?? "";
-    const lintErrors = lintArticleBody(effectiveContent, {
-      title: effectiveTitle,
-      excerpt: effectiveExcerpt,
-    }).filter((i) => i.level === "error");
-    if (lintErrors.length > 0) {
-      throw new Error(`Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`);
+    const slug = input.slug ? input.slug : slugify(input.title);
+    const status: PostStatus = input.status ?? "draft";
+    const now = NOW_ISO();
+    let published_at = input.published_at;
+    if (status === "published" && !published_at) {
+      published_at = now;
     }
-  }
-  const update: Record<string, unknown> = {};
 
-  if (validated.slug !== undefined) update.slug = validated.slug;
-  if (validated.title !== undefined) update.title = validated.title;
-  if (validated.excerpt !== undefined) update.excerpt = validated.excerpt;
-  if ("cover_url" in validated) update.cover_url = validated.cover_url ?? null;
-  if ("cover_image_alt" in validated) update.cover_image_alt = validated.cover_image_alt ?? null;
-  if (validated.author_id !== undefined) update.author_id = validated.author_id;
-  if (validated.category_id !== undefined) update.category_id = validated.category_id;
-  if (validated.status !== undefined) update.status = validated.status;
-  if (validated.meta_title !== undefined) update.meta_title = validated.meta_title;
-  if (validated.meta_description !== undefined) update.meta_description = validated.meta_description;
-  if (validated.featured !== undefined) update.featured = validated.featured;
-  if (validated.published_at !== undefined) update.published_at = validated.published_at;
-  if (validated.content !== undefined) {
-    update.content = validated.content;
-    update.reading_time = readingTimeOf(validated.content);
-  }
+    const parseResult = postSchema.safeParse({
+      ...input,
+      slug,
+      status,
+      published_at: published_at ?? undefined,
+      reading_time: input.content ? readingTimeOf(input.content) : 1,
+    });
 
-  // Transitioning to published with no date yet → stamp now.
-  if (validated.status === "published" && update.published_at === undefined) {
-    const { data: existing } = await db.from("posts").select("published_at").eq("id", id).maybeSingle();
-    if (existing && !existing.published_at) update.published_at = NOW_ISO();
-  }
-
-  const { data: updated, error } = await db
-    .from("posts")
-    .update(update)
-    .eq("id", id)
-    .select("id");
-
-  if (error) {
-    handleDatabaseError(error, "Failed to update post.");
-  }
-  if (!updated || updated.length === 0) return null;
-
-  if (validated.tag_ids !== undefined) {
-    const { error: clearError } = await db.from("post_tags").delete().eq("post_id", id);
-    if (clearError) {
-      handleDatabaseError(clearError, "Failed to update tags.");
+    if (!parseResult.success) {
+      return { data: null, error: formatZodError(parseResult.error) };
     }
-    if (validated.tag_ids.length > 0) {
-      const { error: tagError } = await db
-        .from("post_tags")
-        .insert(validated.tag_ids.map((tag_id) => ({ post_id: id, tag_id })));
-      if (tagError) {
-        handleDatabaseError(tagError, "Failed to update tags.");
+
+    const validated = parseResult.data;
+
+    if (validated.status === "published") {
+      const lintErrors = lintArticleBody(validated.content, {
+        title: validated.title,
+        excerpt: validated.excerpt,
+      }).filter((i) => i.level === "error");
+      if (lintErrors.length > 0) {
+        return {
+          data: null,
+          error: `Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`,
+        };
       }
     }
-  }
 
-  const updatedPost = await getPostById(id);
-  if (updatedPost) {
-    revalidateFinancePostPaths(updatedPost, {
-      slug: previousPost?.slug,
-      categorySlug: previousPost?.category?.slug,
-    });
+    const { data: inserted, error } = await db
+      .from("posts")
+      .insert({
+        slug: validated.slug,
+        title: validated.title,
+        excerpt: validated.excerpt,
+        content: validated.content,
+        cover_url: validated.cover_url ?? "",
+        cover_image_alt: validated.cover_image_alt ?? null,
+        author_id: validated.author_id,
+        category_id: validated.category_id,
+        status: validated.status,
+        meta_title: validated.meta_title || validated.title,
+        meta_description: validated.meta_description || validated.excerpt,
+        reading_time: validated.reading_time,
+        published_at: validated.published_at ?? null,
+        featured: validated.featured,
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      logSupabaseError("createPost:insert", error);
+      return { data: null, error: formatDbError(error, "Failed to create post.") };
+    }
+
+    const tagIds = validated.tag_ids;
+    if (tagIds.length > 0) {
+      const { error: tagError } = await db
+        .from("post_tags")
+        .insert(tagIds.map((tag_id) => ({ post_id: inserted.id, tag_id })));
+      if (tagError) {
+        logSupabaseError("createPost:post_tags", tagError);
+        return { data: null, error: formatDbError(tagError, "Failed to link tags.") };
+      }
+    }
+
+    const post = await getPostByIdInner(inserted.id);
+    if (!post) {
+      console.error("[createPost] Post inserted but could not be retrieved:", inserted.id);
+      return { data: null, error: "Post created but could not be retrieved." };
+    }
+    revalidateFinancePostPaths(post);
+    return { data: post, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[createPost] Unexpected error:", err);
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : "Failed to create post.",
+    };
   }
-  return updatedPost;
 }
 
-export async function deletePost(id: string): Promise<boolean> {
-  await requireAdmin();
-  const previousPost = await getPostById(id);
-  const { data, error } = await createClient()
-    .from("posts")
-    .delete()
-    .eq("id", id)
-    .select("id");
+export async function updatePost(
+  id: string,
+  patch: Partial<Post>,
+): Promise<{ data: PostWithRelations | null; error: string | null }> {
+  try {
+    await requireAdmin();
+    const db = createClient();
 
-  if (error) {
-    handleDatabaseError(error, "Failed to delete post.");
+    const parseResult = updatePostSchema.safeParse(patch);
+    if (!parseResult.success) {
+      return { data: null, error: formatZodError(parseResult.error) };
+    }
+
+    const validated = parseResult.data;
+    const previousPost = await getPostByIdInner(id);
+    const effectiveStatus = validated.status ?? previousPost?.status;
+
+    if (effectiveStatus === "published") {
+      const effectiveContent = validated.content ?? previousPost?.content ?? "";
+      const effectiveTitle = validated.title ?? previousPost?.title ?? "";
+      const effectiveExcerpt = validated.excerpt ?? previousPost?.excerpt ?? "";
+      const lintErrors = lintArticleBody(effectiveContent, {
+        title: effectiveTitle,
+        excerpt: effectiveExcerpt,
+      }).filter((i) => i.level === "error");
+      if (lintErrors.length > 0) {
+        return {
+          data: null,
+          error: `Cannot publish: ${lintErrors.map((e) => e.message).join(" ")}`,
+        };
+      }
+    }
+    const update: Record<string, unknown> = {};
+
+    if (validated.slug !== undefined) update.slug = validated.slug;
+    if (validated.title !== undefined) update.title = validated.title;
+    if (validated.excerpt !== undefined) update.excerpt = validated.excerpt;
+    if ("cover_url" in validated) update.cover_url = validated.cover_url ?? "";
+    if ("cover_image_alt" in validated) update.cover_image_alt = validated.cover_image_alt ?? null;
+    if (validated.author_id !== undefined) update.author_id = validated.author_id;
+    if (validated.category_id !== undefined) update.category_id = validated.category_id;
+    if (validated.status !== undefined) update.status = validated.status;
+    if (validated.meta_title !== undefined) update.meta_title = validated.meta_title;
+    if (validated.meta_description !== undefined) update.meta_description = validated.meta_description;
+    if (validated.featured !== undefined) update.featured = validated.featured;
+    if (validated.published_at !== undefined) update.published_at = validated.published_at;
+    if (validated.content !== undefined) {
+      update.content = validated.content;
+      update.reading_time = readingTimeOf(validated.content);
+    }
+
+    // Transitioning to published with no date yet → stamp now.
+    if (validated.status === "published" && update.published_at === undefined) {
+      const { data: existing } = await db.from("posts").select("published_at").eq("id", id).maybeSingle();
+      if (existing && !existing.published_at) update.published_at = NOW_ISO();
+    }
+
+    const { data: updated, error } = await db
+      .from("posts")
+      .update(update)
+      .eq("id", id)
+      .select("id");
+
+    if (error) {
+      logSupabaseError("updatePost:update", error);
+      return { data: null, error: formatDbError(error, "Failed to update post.") };
+    }
+    if (!updated || updated.length === 0) {
+      return { data: null, error: "Post no longer exists." };
+    }
+
+    if (validated.tag_ids !== undefined) {
+      const { error: clearError } = await db.from("post_tags").delete().eq("post_id", id);
+      if (clearError) {
+        logSupabaseError("updatePost:clear_tags", clearError);
+        return { data: null, error: formatDbError(clearError, "Failed to update tags.") };
+      }
+      if (validated.tag_ids.length > 0) {
+        const { error: tagError } = await db
+          .from("post_tags")
+          .insert(validated.tag_ids.map((tag_id) => ({ post_id: id, tag_id })));
+        if (tagError) {
+          logSupabaseError("updatePost:insert_tags", tagError);
+          return { data: null, error: formatDbError(tagError, "Failed to update tags.") };
+        }
+      }
+    }
+
+    const updatedPost = await getPostByIdInner(id);
+    if (updatedPost) {
+      revalidateFinancePostPaths(updatedPost, {
+        slug: previousPost?.slug,
+        categorySlug: previousPost?.category?.slug,
+      });
+    }
+    return { data: updatedPost, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[updatePost] Unexpected error:", err);
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : "Failed to update post.",
+    };
   }
-  const deleted = (data?.length ?? 0) > 0;
-  if (deleted && previousPost) {
-    revalidateFinancePostPaths(previousPost);
+}
+
+export async function deletePost(
+  id: string,
+): Promise<{ data: boolean; error: string | null }> {
+  try {
+    await requireAdmin();
+    const previousPost = await getPostByIdInner(id);
+    const { data, error } = await createClient()
+      .from("posts")
+      .delete()
+      .eq("id", id)
+      .select("id");
+
+    if (error) {
+      logSupabaseError("deletePost:delete", error);
+      return { data: false, error: formatDbError(error, "Failed to delete post.") };
+    }
+    const deleted = (data?.length ?? 0) > 0;
+    if (deleted && previousPost) {
+      revalidateFinancePostPaths(previousPost);
+    }
+    return { data: deleted, error: null };
+  } catch (err) {
+    rethrowNextControlFlow(err);
+    console.error("[deletePost] Unexpected error:", err);
+    return {
+      data: false,
+      error: err instanceof Error ? err.message : "Failed to delete post.",
+    };
   }
-  return deleted;
 }
 
 /* ── local slug→id lookups used by the filters above ──────────────────────

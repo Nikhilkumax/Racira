@@ -14,6 +14,7 @@ import {
   Check,
   RotateCcw,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -120,9 +121,15 @@ export function RichTextEditor({
     setUploadError(null);
     setLibraryLoading(true);
     try {
-      const items = await listMedia();
-      setLibraryItems(items);
-    } catch {
+      const res = await listMedia();
+      if (res.error) {
+        toast.error(res.error);
+        setLibraryItems([]);
+      } else {
+        setLibraryItems(res.data);
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to load media items.");
       setLibraryItems([]);
     } finally {
       setLibraryLoading(false);
