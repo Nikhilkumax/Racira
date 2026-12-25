@@ -106,7 +106,7 @@ export default function QuarterToSemesterCreditCalculator() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Education", href: "/calculator/education" }, { label: "Quarter to Semester Credit Conversion" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Quarter to Semester Credit Conversion" }]} />
       <div className="racira-page-container py-4">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Quarter to Semester Credit Conversion Calculator</h1>
 

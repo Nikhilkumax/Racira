@@ -87,21 +87,32 @@ export const getCalculatorBySlug = (slug: string): CalculatorDef | undefined => 
 };
 
 import { canonicalSlug } from "./canonicalSlugs";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-// SEARCH_REGISTRY links every entry at its CANONICAL /calculator/<slug> URL.
+// SEARCH_REGISTRY links every live entry at its CANONICAL /calculator/<slug> URL.
 // Duplicate-content alias slugs (see canonicalSlugs.ts) map onto their
 // canonical slug so site search and related-tool links never emit the
 // noindex alias URLs.
-export const SEARCH_REGISTRY = calculatorRegistry.map(c => {
-  const slug = canonicalSlug(c.slug);
-  return {
-    name: c.name,
-    description: c.description,
-    slug,
-    href: `/calculator/${slug}`,
-    category: c.category,
-    subcategory: c.subcategory,
-    isBuilt: c.status === "live",
-    status: c.status,
-  };
-});
+export const SEARCH_REGISTRY = (() => {
+  const seen = new Set<string>();
+  return calculatorRegistry
+    .filter(c => isLiveTool(c, "calculator"))
+    .map(c => {
+      const slug = canonicalSlug(c.slug);
+      return {
+        name: c.name,
+        description: c.description,
+        slug,
+        href: `/calculator/${slug}`,
+        category: c.category,
+        subcategory: c.subcategory,
+        isBuilt: c.status === "live",
+        status: c.status,
+      };
+    })
+    .filter(item => {
+      if (seen.has(item.slug)) return false;
+      seen.add(item.slug);
+      return true;
+    });
+})();

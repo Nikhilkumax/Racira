@@ -26,13 +26,13 @@ import { CATEGORY_SUMMARY } from "../summaryData";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
-import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
-import { INDEX_SOON_PAGES } from "@/domains/calculator/indexing";
 import {
   LIVE_CALCULATORS,
+  SHOW_SUBCATEGORIES,
   formatCalculatorCategory as formatCategory,
   getLiveCalculatorsForCategory,
   getLiveCalculatorsForSubcategory,
+  hasCalculatorCategoryPage,
 } from "@/domains/calculator/scope";
 import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
@@ -44,7 +44,6 @@ import CalculatorSkeleton from "@/domains/calculator/components/ui/CalculatorSke
 import { lazyComponents } from "@/app/calculator/lazyComponents";
 import SearchCalculators from "@/components/SearchCalculators";
 import { ClientGrid } from "./ClientGrid";
-import ComingSoonView from "@/domains/calculator/components/ComingSoonView";
 
 const getCategoryIcon = (category: string) => {
   const upper = category.toUpperCase().replace(/ /g, '_');
@@ -87,19 +86,23 @@ export const dynamicParams = true;
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   
-  // 1. Add category routes
+  // 1. Add category routes (only categories with a category page)
   CATEGORY_SUMMARY.forEach(c => {
-    params.push({ slug: toSlug(formatCategory(c.category)) });
+    if (hasCalculatorCategoryPage(c.category)) {
+      params.push({ slug: toSlug(formatCategory(c.category)) });
+    }
   });
 
-  // 2. Add subcategory routes (only subcategories with at least one live tool)
-  CATEGORY_SUMMARY.forEach(c => {
-    c.subcategories.forEach(sub => {
-      if (fullSubcategoryCount(c.category, sub.name) > 0) {
-        params.push({ slug: toSlug(sub.name) });
-      }
+  // 2. Add subcategory routes (only when SHOW_SUBCATEGORIES is enabled)
+  if (SHOW_SUBCATEGORIES) {
+    CATEGORY_SUMMARY.forEach(c => {
+      c.subcategories.forEach(sub => {
+        if (fullSubcategoryCount(c.category, sub.name) > 0) {
+          params.push({ slug: toSlug(sub.name) });
+        }
+      });
     });
-  });
+  }
 
   // 3. Add top ~50 live non-alias tool routes by priorityScore; remaining
   //    calculators are rendered on-demand via dynamicParams = true.
@@ -134,33 +137,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Check if it's a category
   const summary = CATEGORY_SUMMARY.find(c => toSlug(formatCategory(c.category)) === resolvedParams.slug);
   if (summary) {
+    if (!hasCalculatorCategoryPage(summary.category)) {
+      return { title: "Not Found" };
+    }
+    const total = fullCategoryCount(summary.category);
     const catName = formatCategory(summary.category);
     const title = `${catName} Calculators — ${CALCULATOR_SITE.copyrightName}`;
-    const total = fullCategoryCount(summary.category);
     const description = `Browse ${total.toLocaleString()} free online ${catName.toLowerCase()} calculator${total === 1 ? "" : "s"}.`;
     const url = `https://racira.com/calculator/${resolvedParams.slug}`;
     return { title, description, alternates: { canonical: url } };
   }
 
   // Check if it's a subcategory
-  for (const c of CATEGORY_SUMMARY) {
-    const sub = c.subcategories.find(s => toSlug(s.name) === resolvedParams.slug);
-    if (sub) {
-      const fullCount = fullSubcategoryCount(c.category, sub.name);
-      if (fullCount === 0) {
-        return { title: "Not Found" };
+  if (SHOW_SUBCATEGORIES) {
+    for (const c of CATEGORY_SUMMARY) {
+      const sub = c.subcategories.find(s => toSlug(s.name) === resolvedParams.slug);
+      if (sub) {
+        const fullCount = fullSubcategoryCount(c.category, sub.name);
+        if (fullCount === 0) {
+          return { title: "Not Found" };
+        }
+        const title = `${sub.name} Calculators — ${CALCULATOR_SITE.copyrightName}`;
+        const description = `Browse ${fullCount.toLocaleString()} free online ${sub.name.toLowerCase()} calculator${fullCount === 1 ? "" : "s"}.`;
+        const url = `https://racira.com/calculator/${resolvedParams.slug}`;
+        return { title, description, alternates: { canonical: url } };
       }
-      const title = `${sub.name} Calculators — ${CALCULATOR_SITE.copyrightName}`;
-      const description = `Browse ${fullCount.toLocaleString()} free online ${sub.name.toLowerCase()} calculator${fullCount === 1 ? "" : "s"}.`;
-      const url = `https://racira.com/calculator/${resolvedParams.slug}`;
-      return { title, description, alternates: { canonical: url } };
     }
   }
 
   // Check if it's a tool (alias slugs resolve to their canonical entry)
   const tool = findToolBySlug(resolvedParams.slug);
 
-  if (tool) {
+  if (tool && isLiveTool(tool, "calculator")) {
     const toolSlug = (tool as any).slug || toSlug((tool as any).name);
     const title = `${tool.name} — Free Online Calculator`;
     const description = tool.description || `Free online ${tool.name}.`;
@@ -175,12 +183,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : "calculator";
     const url = `https://racira.com/${canonicalDomain}/${canonicalUrlSlug}`;
     const meta: Metadata = { title, description, alternates: { canonical: url } };
-    // Calculators that are not genuinely built (soon, or stub-tagged "live")
-    // render the coming-soon template. They are browsable with a self-canonical;
-    // whether they are also excluded from the index is controlled by
-    // INDEX_SOON_PAGES (see domains/calculator/indexing.ts).
-    if ((!INDEX_SOON_PAGES && !isLiveTool(tool, "calculator")) || isHeldBack("calculator", canonicalUrlSlug)) {
-      // Soon or held-back pages: noindex but follow (related-calc links should be crawled)
+    if (isHeldBack("calculator", canonicalUrlSlug)) {
       meta.robots = { index: false, follow: true };
     }
     return meta;
@@ -194,10 +197,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // ==========================================
 function CategoryView({ summary }: { summary: any }) {
   const catName = formatCategory(summary.category);
+  const catSlug = toSlug(catName);
   const Icon = getCategoryIcon(summary.category);
-  const liveSubcategories = summary.subcategories.filter(
-    (sub: any) => fullSubcategoryCount(summary.category, sub.name) > 0
-  );
+  const liveSubcategories = SHOW_SUBCATEGORIES
+    ? summary.subcategories.filter(
+        (sub: any) => fullSubcategoryCount(summary.category, sub.name) > 0
+      )
+    : [];
+  const tools = SHOW_SUBCATEGORIES ? [] : getLiveCalculatorsForCategory(summary.category);
   const totalCount = fullCategoryCount(summary.category);
 
   return (
@@ -226,29 +233,40 @@ function CategoryView({ summary }: { summary: any }) {
             {catName} Calculators
           </h1>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-            Browse {totalCount.toLocaleString()} calculator{totalCount === 1 ? "" : "s"} across {liveSubcategories.length} subcategor{liveSubcategories.length === 1 ? "y" : "ies"}.
+            {SHOW_SUBCATEGORIES
+              ? `Browse ${totalCount.toLocaleString()} calculator${totalCount === 1 ? "" : "s"} across ${liveSubcategories.length} subcategor${liveSubcategories.length === 1 ? "y" : "ies"}.`
+              : `Browse ${totalCount.toLocaleString()} free online ${catName.toLowerCase()} calculator${totalCount === 1 ? "" : "s"}.`}
           </p>
           <SearchCalculators count={totalCount} category={summary.category} />
         </div>
       </section>
 
       <div className="racira-page-container pb-16 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {liveSubcategories.map((sub: any) => {
-            const subSlug = toSlug(sub.name);
-            const SubIcon = inferIcon(sub.name, subSlug);
-            return (
-              <SubcategoryCard
-                key={sub.name}
-                title={sub.name}
-                icon={SubIcon}
-                count={fullSubcategoryCount(summary.category, sub.name)}
-                basePath={`/calculator/${subSlug}`}
-                label="calculators"
-              />
-            );
-          })}
-        </div>
+        {SHOW_SUBCATEGORIES ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {liveSubcategories.map((sub: any) => {
+              const subSlug = toSlug(sub.name);
+              const SubIcon = inferIcon(sub.name, subSlug);
+              return (
+                <SubcategoryCard
+                  key={sub.name}
+                  title={sub.name}
+                  icon={SubIcon}
+                  count={fullSubcategoryCount(summary.category, sub.name)}
+                  basePath={`/calculator/${subSlug}`}
+                  label="calculators"
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <ClientGrid
+            tools={tools.map(({ icon, ...rest }) => rest)}
+            subcategoryName={catName}
+            slug={catSlug}
+            showSearch={false}
+          />
+        )}
       </div>
     </div>
   );
@@ -322,13 +340,15 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
   const formattedSubcategoryName = subcategory?.name || subcategoryName;
   const subcategorySlug = toSlug(formattedSubcategoryName);
 
+  const hasCatPage = hasCalculatorCategoryPage(categoryName);
+
   const CalculatorComponent = lazyComponents[tool.slug || slug as keyof typeof lazyComponents];
 
   const breadcrumbItems = [
     { label: "Home",                    href: "/" },
     { label: "Calculators",             href: "/calculator" },
-    { label: formattedCategoryName,     href: `/calculator/${categorySlug}` },
-    { label: formattedSubcategoryName,  href: `/calculator/${subcategorySlug}` },
+    ...(hasCatPage ? [{ label: formattedCategoryName, href: `/calculator/${categorySlug}` }] : []),
+    ...(SHOW_SUBCATEGORIES ? [{ label: formattedSubcategoryName, href: `/calculator/${subcategorySlug}` }] : []),
     { label: tool.name,                 href: null as string | null },
   ];
 
@@ -343,6 +363,17 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
     })),
   };
 
+  const mobileBackHref = SHOW_SUBCATEGORIES
+    ? `/calculator/${subcategorySlug}`
+    : hasCatPage
+      ? `/calculator/${categorySlug}`
+      : "/calculator";
+  const mobileBackLabel = SHOW_SUBCATEGORIES
+    ? formattedSubcategoryName
+    : hasCatPage
+      ? formattedCategoryName
+      : "Calculators";
+
   return (
     <div className="flex flex-col">
       <script
@@ -352,22 +383,30 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
 
       <div className="racira-page-container pt-3 pb-0">
         <nav aria-label="breadcrumb" className="md:hidden flex items-center mb-6">
-          <Link href={`/calculator/${subcategorySlug}`} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors">
-            <span aria-hidden="true">←</span>{formattedSubcategoryName}
+          <Link href={mobileBackHref} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors">
+            <span aria-hidden="true">←</span>{mobileBackLabel}
           </Link>
         </nav>
         <nav aria-label="breadcrumb" className="hidden md:flex items-center flex-wrap text-sm text-muted-foreground mb-6">
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
           <Link href="/calculator" className="hover:text-foreground transition-colors">Calculators</Link>
-          <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
-          <Link href={`/calculator/${categorySlug}`} className="hover:text-foreground transition-colors">
-            {formattedCategoryName}
-          </Link>
-          <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
-          <Link href={`/calculator/${subcategorySlug}`} className="hover:text-foreground transition-colors">
-            {formattedSubcategoryName}
-          </Link>
+          {hasCatPage && (
+            <>
+              <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
+              <Link href={`/calculator/${categorySlug}`} className="hover:text-foreground transition-colors">
+                {formattedCategoryName}
+              </Link>
+            </>
+          )}
+          {SHOW_SUBCATEGORIES && (
+            <>
+              <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
+              <Link href={`/calculator/${subcategorySlug}`} className="hover:text-foreground transition-colors">
+                {formattedSubcategoryName}
+              </Link>
+            </>
+          )}
           <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
           <span className="text-foreground font-medium">{tool.name}</span>
         </nav>
@@ -411,17 +450,22 @@ export default async function PolymorphicPage({ params }: Props) {
   // 1. Is it a category?
   const summary = CATEGORY_SUMMARY.find(c => toSlug(formatCategory(c.category)) === slug);
   if (summary) {
+    if (!hasCalculatorCategoryPage(summary.category)) {
+      notFound();
+    }
     return <CategoryView summary={summary} />;
   }
 
   // 2. Is it a subcategory?
-  for (const c of CATEGORY_SUMMARY) {
-    const sub = c.subcategories.find(s => toSlug(s.name) === slug);
-    if (sub) {
-      if (fullSubcategoryCount(c.category, sub.name) === 0) {
-        notFound();
+  if (SHOW_SUBCATEGORIES) {
+    for (const c of CATEGORY_SUMMARY) {
+      const sub = c.subcategories.find(s => toSlug(s.name) === slug);
+      if (sub) {
+        if (fullSubcategoryCount(c.category, sub.name) === 0) {
+          notFound();
+        }
+        return <SubcategoryView parentCategory={c} subcategory={sub} slug={slug} />;
       }
-      return <SubcategoryView parentCategory={c} subcategory={sub} slug={slug} />;
     }
   }
 
@@ -435,20 +479,6 @@ export default async function PolymorphicPage({ params }: Props) {
     return <ToolView slug={slug} tool={tool} />;
   }
 
-  // 4. Tools with a real Coming Soon page (all calculator categories)
-  if (tool && hasComingSoonPage(tool, "calculator")) {
-    return (
-      <ComingSoonView
-        tool={{
-          slug: tool.slug,
-          name: tool.name,
-          category: (tool as any).category,
-          subcategory: tool.subcategory || "General",
-        }}
-      />
-    );
-  }
-
-  // 5. Not found
+  // 4. Not found (hidden tools, aliases of hidden tools, and coming-soon URLs 404)
   notFound();
 }

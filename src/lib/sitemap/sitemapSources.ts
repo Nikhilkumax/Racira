@@ -93,7 +93,10 @@ for (const c of CATEGORY_SUMMARY) {
 const allSources: SitemapSource[] = [
   {
     key: "calculators",
-    getCategorySlugs: () => CATEGORY_SUMMARY.map(c => calculatorCategorySlug(c.category)),
+    getCategorySlugs: () =>
+      CATEGORY_SUMMARY
+        .filter(c => c.total > 0)
+        .map(c => calculatorCategorySlug(c.category)),
     getEntriesForCategory: (categorySlug) => {
       const seen = new Set<string>();
       const entries: SitemapUrlEntry[] = [];

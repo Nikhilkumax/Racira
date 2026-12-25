@@ -167,7 +167,7 @@ const ZScoreCalculator = () => {
             <h2 className="text-2xl font-bold mb-3">Hypothesis Testing with Z-Scores</h2>
             <p>In a one-sample z-test, calculate z = (x̄ − μ₀) / (σ/√n) where x̄ is the sample mean, μ₀ is the hypothesized mean, σ is the known population SD, and n is sample size. If |z| exceeds the critical value (1.96 for 95% confidence, 2.576 for 99%), reject the null hypothesis. The p-value = 2 × P(Z &gt; |z|) for a two-tailed test — this calculator computes P(Z &gt; z) directly in the "Percent above" row.</p>
             <h2 className="text-2xl font-bold mb-3">Tips for This Calculator</h2>
-            <p>Use a positive value for "above the mean" and negative for "below." The standard deviation must be positive (enter 0 in the SD field and the calculator will not compute). For sample-based z-scores where the population SD is unknown, use the <a href="/calculator/t-test-calculator">t-test calculator</a> instead. For raw data, first compute SD with the <a href="/calculator/standard-deviation-calculator">standard deviation calculator</a>, then use those values here.</p>
+            <p>Use a positive value for "above the mean" and negative for "below." The standard deviation must be positive (enter 0 in the SD field and the calculator will not compute). For sample-based z-scores where the population SD is unknown, use a t-test calculator instead. For raw data, first compute SD with a standard deviation calculator, then use those values here.</p>
           </section>
           <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/z-score-calculator" />
           <PopularCalculators exclude="/calculator/z-score-calculator" />

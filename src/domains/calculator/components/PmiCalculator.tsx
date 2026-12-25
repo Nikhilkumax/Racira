@@ -1103,7 +1103,7 @@ const PmiCalculator = () => {
 
             <h2 className="text-2xl font-bold mb-3">The Benefits of Using a PMI Calculator</h2>
             <p>A PMI calculator gives you a comprehensive, real-time view of one of homeownership&apos;s most misunderstood costs. Instead of being surprised by a higher-than-expected mortgage payment, you can model different down payment amounts, loan types, and payment strategies <em>before</em> you commit. This empowers you to make smarter decisions — whether that means saving a little longer to hit 20% down, choosing a conventional loan over FHA, or structuring extra payments to eliminate PMI as quickly as possible.</p>
-            <p>Use this tool alongside our <a href="/calculator/mortgage-calculator">Mortgage Calculator</a> for a complete view of your monthly housing costs, and our <a href="/calculator/home-affordability-calculator">Home Affordability Calculator</a> to determine how much house fits your budget before factoring in PMI.</p>
+            <p>Use this tool alongside our <a href="/calculator/home-loan-calculator">Home Loan Calculator</a> for a complete view of your monthly housing costs, and our <a href="/calculator/housing-ratio-calculator">Housing Ratio Calculator</a> to determine how much house fits your budget before factoring in PMI.</p>
           </section>
           <FAQSection faqs={[
             { question: "What is PMI and why is it required?", answer: "Private Mortgage Insurance (PMI) protects the lender if you default on your loan. It is required on conventional loans when your down payment is less than 20% of the home's purchase price, since lower equity represents higher risk to the lender." },

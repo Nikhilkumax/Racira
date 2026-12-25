@@ -6,6 +6,12 @@ import { toSlug } from "@/lib/utils/slug";
 
 const STUB_SET = new Set<string>(CALCULATOR_STUB_SLUGS);
 
+/** Single flag to toggle the subcategory hierarchy across /calculator. */
+export const SHOW_SUBCATEGORIES = false;
+
+/** Minimum visible calculators required for a category to have its own page. */
+export const MIN_CATEGORY_TOOLS = 3;
+
 const CATEGORY_LABELS: Record<string, string> = {
   FINANCE: "Finance",
   BUSINESS: "Business",
@@ -55,6 +61,10 @@ export function getLiveCalculatorsForCategory(category: string) {
   return LIVE_CALCULATORS.filter(
     (t) => ((t as any).category || "").toUpperCase() === upper
   );
+}
+
+export function hasCalculatorCategoryPage(category: string): boolean {
+  return getLiveCalculatorsForCategory(category).length >= MIN_CATEGORY_TOOLS;
 }
 
 export function getLiveCalculatorsForSubcategory(

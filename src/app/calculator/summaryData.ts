@@ -4,7 +4,7 @@ import { onlyLive } from "@/lib/tools/liveToolFilters";
 // Live (genuinely built) calculators only — stub-tagged "live" entries are
 // excluded. This is the single authoritative count source: the hero, search
 // placeholder, category grids, subcategory pages, and sitemaps all derive from it.
-const activeCalculators = onlyLive(calculatorRegistry);
+const activeCalculators = onlyLive(calculatorRegistry, "calculator");
 
 // Category landing pages, in display order.
 const CATEGORY_ORDER = [

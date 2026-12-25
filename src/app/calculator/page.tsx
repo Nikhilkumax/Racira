@@ -23,6 +23,12 @@ import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
 import { calculatorRegistry } from "@/domains/calculator/registry";
 import { CALCULATOR_SITE } from "@/domains/calculator/site";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import {
+  SHOW_SUBCATEGORIES,
+  getLiveCalculatorsForCategory,
+  hasCalculatorCategoryPage,
+} from "@/domains/calculator/scope";
+import { ClientGrid } from "./[slug]/ClientGrid";
 
 // Full browsable scope — genuinely live registry calculators (status live and
 // not stub-tagged), deduplicated by slug.
@@ -116,12 +122,14 @@ export default function Home() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4 justify-items-center calculator-category-grid">
           {categoryOrder.map(cat => {
             const totalCount = fullCategoryCount(cat);
+            if (totalCount === 0) return null;
             const Icon = getCategoryIcon(cat);
             const catSlug = toSlug(formatCategory(cat));
+            const href = hasCalculatorCategoryPage(cat) ? `/calculator/${catSlug}` : `#${catSlug}`;
             return (
               <Link
                 key={cat}
-                href={`/calculator/${catSlug}`}
+                href={href}
                 className="category-nav-card group calculator-category-card hover:cursor-pointer hover:shadow-md transition-all duration-200"
               >
                 <div className="tool-card-icon h-14 w-14 mb-5 rounded-2xl flex items-center justify-center">
@@ -142,38 +150,57 @@ export default function Home() {
           if (!summary) return null;
           const liveCount = fullCategoryCount(cat);
           if (liveCount === 0) return null;
-          const liveSubcategories = summary.subcategories.filter(sub => fullSubcategoryCount(cat, sub.name) > 0);
-          if (liveSubcategories.length === 0) return null;
           const catSlug = toSlug(formatCategory(cat));
+          const catName = formatCategory(cat);
+          const hasPage = hasCalculatorCategoryPage(cat);
+          const liveSubcategories = SHOW_SUBCATEGORIES
+            ? summary.subcategories.filter(sub => fullSubcategoryCount(cat, sub.name) > 0)
+            : [];
+          if (SHOW_SUBCATEGORIES && liveSubcategories.length === 0) return null;
+          const catTools = SHOW_SUBCATEGORIES ? [] : getLiveCalculatorsForCategory(cat);
 
           return (
             <section
               key={cat}
-              className={idx > 0 ? "mt-14" : "mt-4"}
+              id={catSlug}
+              className={`${idx > 0 ? "mt-14" : "mt-4"} scroll-mt-20`}
             >
               <h2 className="text-xl font-bold text-foreground mb-2">
-                <Link href={`/calculator/${catSlug}`} className="cursor-pointer">
-                  {formatCategory(cat)}
-                </Link>
+                {hasPage ? (
+                  <Link href={`/calculator/${catSlug}`} className="cursor-pointer">
+                    {catName}
+                  </Link>
+                ) : (
+                  catName
+                )}
               </h2>
               <p className="text-sm text-muted-foreground mb-5">{plural(liveCount, "calculator")}</p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {liveSubcategories.map(sub => {
-                  const subSlug = toSlug(sub.name);
-                  const Icon = inferIcon(sub.name, subSlug);
-                  return (
-                    <SubcategoryCard
-                      key={sub.name}
-                      title={sub.name}
-                      icon={Icon}
-                      count={fullSubcategoryCount(cat, sub.name)}
-                      basePath={`/calculator/${subSlug}`}
-                      label="calculators"
-                    />
-                  );
-                })}
-              </div>
+              {SHOW_SUBCATEGORIES ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {liveSubcategories.map(sub => {
+                    const subSlug = toSlug(sub.name);
+                    const Icon = inferIcon(sub.name, subSlug);
+                    return (
+                      <SubcategoryCard
+                        key={sub.name}
+                        title={sub.name}
+                        icon={Icon}
+                        count={fullSubcategoryCount(cat, sub.name)}
+                        basePath={`/calculator/${subSlug}`}
+                        label="calculators"
+                      />
+                    );
+                  })}
+                </div>
+              ) : (
+                <ClientGrid
+                  tools={catTools.map(({ icon, ...rest }) => rest)}
+                  subcategoryName={catName}
+                  slug={catSlug}
+                  showSearch={false}
+                />
+              )}
             </section>
           );
         })}

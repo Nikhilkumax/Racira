@@ -5,10 +5,11 @@ import zlib from "zlib";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import {
   LIVE_CALCULATORS,
+  SHOW_SUBCATEGORIES,
   calculatorCategorySlug,
   calculatorSlugKey,
-  getLiveCalculatorsForCategory,
   getLiveCalculatorsForSubcategory,
+  hasCalculatorCategoryPage,
 } from "@/domains/calculator/scope";
 import { NON_REGISTRY_PUBLIC_CATEGORIES, PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 import { toSlug } from "@/lib/utils/slug";
@@ -48,13 +49,15 @@ export function generateLiveManifest(): LiveManifest {
 
   const calcCats: string[] = [];
   for (const c of CATEGORY_SUMMARY) {
-    if (getLiveCalculatorsForCategory(c.category).length > 0) {
+    if (hasCalculatorCategoryPage(c.category)) {
       calcCats.push(calculatorCategorySlug(c.category));
     }
 
-    for (const sub of c.subcategories) {
-      if (getLiveCalculatorsForSubcategory(c.category, sub.name).length > 0) {
-        calcCats.push(toSlug(sub.name));
+    if (SHOW_SUBCATEGORIES) {
+      for (const sub of c.subcategories) {
+        if (getLiveCalculatorsForSubcategory(c.category, sub.name).length > 0) {
+          calcCats.push(toSlug(sub.name));
+        }
       }
     }
   }

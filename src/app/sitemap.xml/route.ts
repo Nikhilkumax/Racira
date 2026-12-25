@@ -1,4 +1,5 @@
 import { sitemapSources, paginate } from "@/lib/sitemap/sitemapSources";
+import { SHOW_SUBCATEGORIES } from "@/domains/calculator/scope";
 
 export async function GET() {
   const baseUrl = "https://racira.com";
@@ -11,10 +12,7 @@ export async function GET() {
   <sitemap>
     <loc>${baseUrl}/sitemap-calculator-categories.xml</loc>
   </sitemap>
-  <sitemap>
-    <loc>${baseUrl}/sitemap-calculator-subcategories.xml</loc>
-  </sitemap>
-  <sitemap>
+${SHOW_SUBCATEGORIES ? `  <sitemap>\n    <loc>${baseUrl}/sitemap-calculator-subcategories.xml</loc>\n  </sitemap>\n` : ""}  <sitemap>
     <loc>${baseUrl}/sitemap-finance.xml</loc>
   </sitemap>
 `;

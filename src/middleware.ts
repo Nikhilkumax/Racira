@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import defaultManifest from "@/generated/live-manifest.json";
 import defaultAliases from "@/lib/tools/aliases.json";
+import subcategoryRedirects from "@/domains/calculator/subcategoryRedirects.json";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -230,11 +231,33 @@ export async function middleware(request: NextRequest) {
   if (domainAliases) {
     const canonicalSlug = domainAliases[slug] ?? domainAliases[slugLower];
     if (canonicalSlug) {
+      if (
+        domain === "calculator" &&
+        !domainEntry.tools.includes(canonicalSlug) &&
+        !domainEntry.tools.includes(canonicalSlug.toLowerCase())
+      ) {
+        return NextResponse.next();
+      }
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = `/${domain}/${canonicalSlug}`;
       const redirectRes = NextResponse.redirect(redirectUrl, { status: 301 });
       redirectRes.headers.set("Cache-Control", "public, max-age=0, s-maxage=86400");
       return redirectRes;
+    }
+  }
+
+  // ── Calculator subcategory 301 redirect (when subcategories are removed) ──
+  if (domain === "calculator") {
+    const subParent = (subcategoryRedirects as Record<string, string>)[slugLower];
+    if (subParent) {
+      if (domainEntry.categories.includes(subParent)) {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = `/calculator/${subParent}`;
+        const redirectRes = NextResponse.redirect(redirectUrl, { status: 301 });
+        redirectRes.headers.set("Cache-Control", "public, max-age=0, s-maxage=86400");
+        return redirectRes;
+      }
+      return NextResponse.next();
     }
   }
 
@@ -246,6 +269,9 @@ export async function middleware(request: NextRequest) {
     domainEntry.categories.includes(slugLower);
 
   if (!isKnown) {
+    if (domain === "calculator") {
+      return NextResponse.next();
+    }
     return create410Response();
   }
 

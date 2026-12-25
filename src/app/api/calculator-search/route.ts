@@ -6,6 +6,7 @@ import { isLiveTool } from "@/lib/tools/liveToolFilters";
 export const dynamic = "force-static";
 
 export async function GET() {
+  const seen = new Set<string>();
   const items = calculatorRegistry
     .filter((c) => isLiveTool(c, "calculator"))
     .map((c) => {
@@ -18,6 +19,11 @@ export async function GET() {
         category: c.category,
         subcategory: c.subcategory,
       };
+    })
+    .filter((item) => {
+      if (seen.has(item.slug)) return false;
+      seen.add(item.slug);
+      return true;
     });
 
   return NextResponse.json(items);
