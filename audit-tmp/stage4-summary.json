@@ -1,0 +1,36 @@
+{
+  "total": 120,
+  "non200": [],
+  "soft404": [],
+  "missingSsrH1OrSeo": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "hydrationErrors": [],
+  "mobileOverflow": [],
+  "colorFieldTotal": 34,
+  "emptyAlertFailed": [
+    "color-blindness-test-ishihara",
+    "gradient-reverser"
+  ],
+  "invalidAlertFailed": [
+    "color-blindness-test-ishihara",
+    "gradient-reverser"
+  ],
+  "copyFailed": [],
+  "actionFailed": [],
+  "knownAnswersFailed": [
+    {
+      "input": "render",
+      "expected": "blue-500 #3b82f6",
+      "actual": "missing",
+      "pass": false
+    },
+    {
+      "input": "#FFFFFF + #3B82F6 @ 50%",
+      "expected": "#9DC1FB / #3B82F680",
+      "actual": "Background\nForeground\nOpacity: 50%\nBLENDED RESULT\n\nEffective solid color\n\n#3B82F6\n\nCopy\n\nCSS:\n\nbackground: #3B82F680;",
+      "pass": false
+    }
+  ],
+  "knownAnswersPassedCount": 10
+}

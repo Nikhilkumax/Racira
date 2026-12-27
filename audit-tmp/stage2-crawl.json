@@ -1,0 +1,24 @@
+{
+  "allowedCount": 123,
+  "hiddenCount": 138,
+  "pagesCrawled": 137,
+  "brokenLinksToHidden": [
+    {
+      "page": "/colors/production",
+      "error": "Expected 200, got 404"
+    },
+    {
+      "page": "/colors/development",
+      "error": "Expected 200, got 404"
+    },
+    {
+      "page": "/colors/true",
+      "error": "Expected 200, got 404"
+    }
+  ],
+  "hidden404Failures": [],
+  "redirectFailures": [],
+  "fakeCategoryStatus": 404,
+  "colorsSitemapFiles": 12,
+  "colorsSitemapUrls": 120
+}

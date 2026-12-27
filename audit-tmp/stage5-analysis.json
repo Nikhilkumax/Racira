@@ -1,0 +1,1406 @@
+{
+  "sharedComps": [
+    [
+      "EyedropperTool",
+      [
+        "eyedropper-tool",
+        "screen-color-picker"
+      ]
+    ],
+    [
+      "RandomPaletteGenerator",
+      [
+        "random-palette-generator",
+        "daily-color-palette-generator"
+      ]
+    ],
+    [
+      "PastelPaletteGenerator",
+      [
+        "pastel-palette-generator",
+        "pastel-color-generator"
+      ]
+    ],
+    [
+      "NeonPaletteGenerator",
+      [
+        "neon-palette-generator",
+        "neon-color-generator"
+      ]
+    ],
+    [
+      "earth",
+      [
+        "earth-tone-palette-generator",
+        "earth-tone-color-generator"
+      ]
+    ],
+    [
+      "SeasonalPaletteGenerator",
+      [
+        "seasonal-palette-generator",
+        "seasonal-color-finder"
+      ]
+    ],
+    [
+      "RandomColor",
+      [
+        "random-color-generator",
+        "daily-color-generator"
+      ]
+    ],
+    [
+      "ColorOfTheYear",
+      [
+        "color-of-the-year-browser",
+        "color-trend-analyzer"
+      ]
+    ],
+    [
+      "ColorWheel",
+      [
+        "color-theory-reference-tool",
+        "color-wheel-theory-guide",
+        "hue-circle-interactive"
+      ]
+    ],
+    [
+      "InteractiveColorWheel",
+      [
+        "color-wheel-interactive",
+        "rgb-cube-visualizer"
+      ]
+    ],
+    [
+      "ColorOverlayGenerator",
+      [
+        "overlay-color-generator",
+        "color-overlay-generator"
+      ]
+    ]
+  ],
+  "repeatedFaqs": [],
+  "highSim": [],
+  "contentStats": [
+    {
+      "idx": 1,
+      "slug": "eyedropper-tool",
+      "name": "Eyedropper Tool",
+      "category": "pickers",
+      "component": "EyedropperTool",
+      "contentWords": 563,
+      "totalWords": 891,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 2,
+      "slug": "screen-color-picker",
+      "name": "Screen Color Picker",
+      "category": "pickers",
+      "component": "EyedropperTool",
+      "contentWords": 624,
+      "totalWords": 976,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 3,
+      "slug": "pixel-color-picker",
+      "name": "Pixel Color Picker",
+      "category": "pickers",
+      "component": "PixelColorPicker",
+      "contentWords": 623,
+      "totalWords": 964,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 4,
+      "slug": "image-color-picker",
+      "name": "Image Color Picker",
+      "category": "pickers",
+      "component": "ImageColorPicker",
+      "contentWords": 599,
+      "totalWords": 905,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 5,
+      "slug": "color-palette-extractor",
+      "name": "Color Palette Extractor",
+      "category": "palettes",
+      "component": "PaletteFromImage",
+      "contentWords": 660,
+      "totalWords": 986,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 6,
+      "slug": "brand-color-extractor",
+      "name": "Brand Color Extractor",
+      "category": "analysis",
+      "component": "ExtractColors",
+      "contentWords": 521,
+      "totalWords": 859,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 7,
+      "slug": "gradient-from-image",
+      "name": "Gradient from Image",
+      "category": "gradients",
+      "component": "GradientFromImage",
+      "contentWords": 558,
+      "totalWords": 881,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 8,
+      "slug": "image-theme-generator",
+      "name": "Image Theme Generator",
+      "category": "gradients",
+      "component": "ImageTheme",
+      "contentWords": 595,
+      "totalWords": 935,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 9,
+      "slug": "image-recolor-tool",
+      "name": "Image Recolor Tool",
+      "category": "manipulation",
+      "component": "ImageRecolor",
+      "contentWords": 584,
+      "totalWords": 911,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 10,
+      "slug": "color-histogram",
+      "name": "Color Histogram",
+      "category": "analysis",
+      "component": "ColorHistogram",
+      "contentWords": 525,
+      "totalWords": 846,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 11,
+      "slug": "dominant-color-finder",
+      "name": "Dominant Color Finder",
+      "category": "analysis",
+      "component": "DominantColor",
+      "contentWords": 598,
+      "totalWords": 993,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 12,
+      "slug": "color-picker",
+      "name": "Color Picker",
+      "category": "pickers",
+      "component": "ColorPicker",
+      "contentWords": 545,
+      "totalWords": 904,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 13,
+      "slug": "color-format-converter",
+      "name": "Color Format Converter",
+      "category": "data",
+      "component": "ColorConverter",
+      "contentWords": 567,
+      "totalWords": 956,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 14,
+      "slug": "color-name-lookup",
+      "name": "Color Name Lookup",
+      "category": "analysis",
+      "component": "ColorNameLookup",
+      "contentWords": 535,
+      "totalWords": 911,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 15,
+      "slug": "webcam-color-picker",
+      "name": "Webcam Color Picker",
+      "category": "pickers",
+      "component": "WebcamColorPicker",
+      "contentWords": 535,
+      "totalWords": 845,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 16,
+      "slug": "random-palette-generator",
+      "name": "Random Palette Generator",
+      "category": "palettes",
+      "component": "RandomPaletteGenerator",
+      "contentWords": 516,
+      "totalWords": 843,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 17,
+      "slug": "pastel-palette-generator",
+      "name": "Pastel Palette Generator",
+      "category": "palettes",
+      "component": "PastelPaletteGenerator",
+      "contentWords": 509,
+      "totalWords": 837,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 18,
+      "slug": "neon-palette-generator",
+      "name": "Neon Palette Generator",
+      "category": "palettes",
+      "component": "NeonPaletteGenerator",
+      "contentWords": 499,
+      "totalWords": 813,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 19,
+      "slug": "earth-tone-palette-generator",
+      "name": "Earth Tone Palette Generator",
+      "category": "palettes",
+      "component": "earth",
+      "contentWords": 504,
+      "totalWords": 818,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 20,
+      "slug": "ocean-beach-palette-generator",
+      "name": "Ocean & Beach Palette Generator",
+      "category": "palettes",
+      "component": "beach",
+      "contentWords": 510,
+      "totalWords": 827,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 21,
+      "slug": "forest-nature-palette-generator",
+      "name": "Forest & Nature Palette Generator",
+      "category": "palettes",
+      "component": "forest",
+      "contentWords": 515,
+      "totalWords": 829,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 22,
+      "slug": "sunset-palette-generator",
+      "name": "Sunset Palette Generator",
+      "category": "palettes",
+      "component": "sunset",
+      "contentWords": 527,
+      "totalWords": 840,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 23,
+      "slug": "vintage-retro-palette-generator",
+      "name": "Vintage & Retro Palette Generator",
+      "category": "palettes",
+      "component": "vintage",
+      "contentWords": 494,
+      "totalWords": 812,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 24,
+      "slug": "dark-mode-palette-generator",
+      "name": "Dark Mode Palette Generator",
+      "category": "palettes",
+      "component": "dark",
+      "contentWords": 498,
+      "totalWords": 809,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 25,
+      "slug": "light-mode-palette-generator",
+      "name": "Light Mode Palette Generator",
+      "category": "palettes",
+      "component": "light",
+      "contentWords": 499,
+      "totalWords": 810,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 26,
+      "slug": "corporate-palette-generator",
+      "name": "Corporate Palette Generator",
+      "category": "palettes",
+      "component": "business",
+      "contentWords": 507,
+      "totalWords": 814,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 27,
+      "slug": "seasonal-palette-generator",
+      "name": "Seasonal Palette Generator",
+      "category": "palettes",
+      "component": "SeasonalPaletteGenerator",
+      "contentWords": 498,
+      "totalWords": 821,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 28,
+      "slug": "brand-palette-generator",
+      "name": "Brand Palette Generator",
+      "category": "palettes",
+      "component": "BrandPaletteGenerator",
+      "contentWords": 514,
+      "totalWords": 832,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 29,
+      "slug": "daily-color-palette-generator",
+      "name": "Daily Color Palette Generator",
+      "category": "palettes",
+      "component": "RandomPaletteGenerator",
+      "contentWords": 532,
+      "totalWords": 871,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 30,
+      "slug": "wes-anderson-style-palette",
+      "name": "Wes Anderson Style Palette",
+      "category": "palettes",
+      "component": "wesAnderson",
+      "contentWords": 503,
+      "totalWords": 798,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 31,
+      "slug": "monochromatic-palette-generator",
+      "name": "Monochromatic Palette Generator",
+      "category": "palettes",
+      "component": "Mono",
+      "contentWords": 536,
+      "totalWords": 875,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 32,
+      "slug": "analogous-palette-generator",
+      "name": "Analogous Palette Generator",
+      "category": "palettes",
+      "component": "Anal",
+      "contentWords": 563,
+      "totalWords": 925,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 33,
+      "slug": "complementary-palette-generator",
+      "name": "Complementary Palette Generator",
+      "category": "palettes",
+      "component": "Comp",
+      "contentWords": 525,
+      "totalWords": 891,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 34,
+      "slug": "split-complementary-palette-generator",
+      "name": "Split-Complementary Palette Generator",
+      "category": "palettes",
+      "component": "Split",
+      "contentWords": 534,
+      "totalWords": 843,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 35,
+      "slug": "triadic-palette-generator",
+      "name": "Triadic Palette Generator",
+      "category": "palettes",
+      "component": "Tri",
+      "contentWords": 558,
+      "totalWords": 878,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 36,
+      "slug": "tetradic-palette-generator",
+      "name": "Tetradic Palette Generator",
+      "category": "palettes",
+      "component": "Tet",
+      "contentWords": 522,
+      "totalWords": 866,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 37,
+      "slug": "tailwind-palette-generator",
+      "name": "Tailwind Palette Generator",
+      "category": "palettes",
+      "component": "TailwindPaletteGenerator",
+      "contentWords": 496,
+      "totalWords": 789,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 38,
+      "slug": "accessible-palette-generator",
+      "name": "Accessible Palette Generator",
+      "category": "palettes",
+      "component": "AccessiblePaletteGenerator",
+      "contentWords": 524,
+      "totalWords": 837,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 39,
+      "slug": "contrast-checker",
+      "name": "Contrast Checker",
+      "category": "accessibility",
+      "component": "ContrastChecker",
+      "contentWords": 559,
+      "totalWords": 1076,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 40,
+      "slug": "minimum-contrast-auto-fixer",
+      "name": "Minimum Contrast Auto-Fixer",
+      "category": "accessibility",
+      "component": "AccessiblePairFinder",
+      "contentWords": 558,
+      "totalWords": 973,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 41,
+      "slug": "color-blindness-simulator",
+      "name": "Color Blindness Simulator",
+      "category": "accessibility",
+      "component": "ColorBlindnessSim",
+      "contentWords": 635,
+      "totalWords": 1065,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 42,
+      "slug": "color-blindness-test-ishihara",
+      "name": "Color Blindness Test (Ishihara-style)",
+      "category": "theory",
+      "component": "IshiharaColorBlindnessTest",
+      "contentWords": 486,
+      "totalWords": 820,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 43,
+      "slug": "relative-luminance-calculator",
+      "name": "Relative Luminance Calculator",
+      "category": "analysis",
+      "component": "RelativeLuminanceCalculator",
+      "contentWords": 528,
+      "totalWords": 866,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 44,
+      "slug": "random-color-generator",
+      "name": "Random Color Generator",
+      "category": "fun",
+      "component": "RandomColor",
+      "contentWords": 537,
+      "totalWords": 953,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 45,
+      "slug": "lucky-color-generator",
+      "name": "Lucky Color Generator",
+      "category": "fun",
+      "component": "LuckyColorGenerator",
+      "contentWords": 534,
+      "totalWords": 840,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 46,
+      "slug": "daily-color-generator",
+      "name": "Daily Color Generator",
+      "category": "fun",
+      "component": "RandomColor",
+      "contentWords": 502,
+      "totalWords": 772,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 47,
+      "slug": "pastel-color-generator",
+      "name": "Pastel Color Generator",
+      "category": "fun",
+      "component": "PastelPaletteGenerator",
+      "contentWords": 580,
+      "totalWords": 931,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 48,
+      "slug": "neon-color-generator",
+      "name": "Neon Color Generator",
+      "category": "fun",
+      "component": "NeonPaletteGenerator",
+      "contentWords": 564,
+      "totalWords": 864,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 49,
+      "slug": "muted-color-generator",
+      "name": "Muted Color Generator",
+      "category": "fun",
+      "component": "Muted",
+      "contentWords": 571,
+      "totalWords": 904,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 50,
+      "slug": "warm-color-generator",
+      "name": "Warm Color Generator",
+      "category": "fun",
+      "component": "Warm",
+      "contentWords": 516,
+      "totalWords": 850,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 51,
+      "slug": "cool-color-generator",
+      "name": "Cool Color Generator",
+      "category": "fun",
+      "component": "Cool",
+      "contentWords": 667,
+      "totalWords": 1016,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 52,
+      "slug": "earth-tone-color-generator",
+      "name": "Earth Tone Color Generator",
+      "category": "fun",
+      "component": "earth",
+      "contentWords": 606,
+      "totalWords": 956,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 53,
+      "slug": "zodiac-color-generator",
+      "name": "Zodiac Color Generator",
+      "category": "fun",
+      "component": "ZodiacColor",
+      "contentWords": 535,
+      "totalWords": 822,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 54,
+      "slug": "birth-month-color-generator",
+      "name": "Birth Month Color Generator",
+      "category": "fun",
+      "component": "BirthMonthColor",
+      "contentWords": 535,
+      "totalWords": 843,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 55,
+      "slug": "emotion-color-finder",
+      "name": "Emotion Color Finder",
+      "category": "fun",
+      "component": "EmotionColorFinder",
+      "contentWords": 528,
+      "totalWords": 842,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 56,
+      "slug": "lucky-number-color",
+      "name": "Lucky Number Color",
+      "category": "fun",
+      "component": "LuckyNumberColor",
+      "contentWords": 576,
+      "totalWords": 853,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 57,
+      "slug": "color-from-text-mood-tool",
+      "name": "Color from Text/Mood Tool",
+      "category": "theory",
+      "component": "MoodColorGenerator",
+      "contentWords": 505,
+      "totalWords": 826,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 58,
+      "slug": "tailwind-color-reference",
+      "name": "Tailwind Color Reference",
+      "category": "designsys",
+      "component": "TailwindColorReference",
+      "contentWords": 570,
+      "totalWords": 953,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 59,
+      "slug": "material-design-color-reference",
+      "name": "Material Design Color Reference",
+      "category": "designsys",
+      "component": "MaterialColorReference",
+      "contentWords": 539,
+      "totalWords": 876,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 60,
+      "slug": "bootstrap-color-reference",
+      "name": "Bootstrap Color Reference",
+      "category": "designsys",
+      "component": "BootstrapColorReference",
+      "contentWords": 546,
+      "totalWords": 892,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 61,
+      "slug": "ant-design-color-reference",
+      "name": "Ant Design Color Reference",
+      "category": "designsys",
+      "component": "AntColorReference",
+      "contentWords": 518,
+      "totalWords": 854,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 62,
+      "slug": "fluent-ui-color-reference",
+      "name": "Fluent UI Color Reference",
+      "category": "designsys",
+      "component": "FluentColorReference",
+      "contentWords": 513,
+      "totalWords": 836,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 63,
+      "slug": "chakra-ui-color-reference",
+      "name": "Chakra UI Color Reference",
+      "category": "designsys",
+      "component": "ChakraColorReference",
+      "contentWords": 517,
+      "totalWords": 842,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 64,
+      "slug": "radix-color-reference",
+      "name": "Radix Color Reference",
+      "category": "designsys",
+      "component": "RadixColorReference",
+      "contentWords": 518,
+      "totalWords": 846,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 65,
+      "slug": "open-color-reference",
+      "name": "Open Color Reference",
+      "category": "designsys",
+      "component": "OpenColorReference",
+      "contentWords": 501,
+      "totalWords": 834,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 66,
+      "slug": "ibm-carbon-color-reference",
+      "name": "IBM Carbon Color Reference",
+      "category": "designsys",
+      "component": "CarbonColorReference",
+      "contentWords": 515,
+      "totalWords": 847,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 67,
+      "slug": "css-named-colors-reference",
+      "name": "CSS Named Colors Reference",
+      "category": "analysis",
+      "component": "NamedColors",
+      "contentWords": 515,
+      "totalWords": 861,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 68,
+      "slug": "web-safe-color-palette",
+      "name": "Web Safe Color Palette",
+      "category": "designsys",
+      "component": "WebSafeColors",
+      "contentWords": 545,
+      "totalWords": 871,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 69,
+      "slug": "color-of-the-year-browser",
+      "name": "Color of the Year Browser",
+      "category": "fun",
+      "component": "ColorOfTheYear",
+      "contentWords": 622,
+      "totalWords": 950,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 70,
+      "slug": "flag-color-extractor",
+      "name": "Flag Color Extractor",
+      "category": "fun",
+      "component": "FlagExplorer",
+      "contentWords": 531,
+      "totalWords": 868,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 71,
+      "slug": "brand-color-library",
+      "name": "Brand Color Library",
+      "category": "fun",
+      "component": "BrandColorLibrary",
+      "contentWords": 525,
+      "totalWords": 826,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 72,
+      "slug": "hair-color-reference",
+      "name": "Hair Color Reference",
+      "category": "fun",
+      "component": "hairTones",
+      "contentWords": 595,
+      "totalWords": 928,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 73,
+      "slug": "eye-color-reference",
+      "name": "Eye Color Reference",
+      "category": "fun",
+      "component": "eyeTones",
+      "contentWords": 533,
+      "totalWords": 872,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 74,
+      "slug": "cultural-color-palettes",
+      "name": "Cultural Color Palettes",
+      "category": "fun",
+      "component": "CulturalPalettes",
+      "contentWords": 544,
+      "totalWords": 862,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 75,
+      "slug": "primary-secondary-tertiary-colors",
+      "name": "Primary, Secondary & Tertiary Colors",
+      "category": "theory",
+      "component": "PrimarySecondaryTertiary",
+      "contentWords": 586,
+      "totalWords": 942,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 76,
+      "slug": "color-theory-reference-tool",
+      "name": "Color Theory Reference Tool",
+      "category": "analysis",
+      "component": "ColorWheel",
+      "contentWords": 537,
+      "totalWords": 850,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 77,
+      "slug": "color-wheel-theory-guide",
+      "name": "Color Wheel Theory Guide",
+      "category": "theory",
+      "component": "ColorWheel",
+      "contentWords": 515,
+      "totalWords": 875,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 78,
+      "slug": "color-trend-analyzer",
+      "name": "Color Trend Analyzer",
+      "category": "theory",
+      "component": "ColorOfTheYear",
+      "contentWords": 517,
+      "totalWords": 843,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 79,
+      "slug": "seasonal-color-finder",
+      "name": "Seasonal Color Finder",
+      "category": "analysis",
+      "component": "SeasonalPaletteGenerator",
+      "contentWords": 522,
+      "totalWords": 833,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 80,
+      "slug": "skin-tone-color-finder",
+      "name": "Skin Tone Color Finder",
+      "category": "analysis",
+      "component": "skinTones",
+      "contentWords": 512,
+      "totalWords": 859,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 81,
+      "slug": "color-naming-challenge",
+      "name": "Color Naming Challenge",
+      "category": "analysis",
+      "component": "ColorNamingChallenge",
+      "contentWords": 523,
+      "totalWords": 844,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 82,
+      "slug": "color-memory-test",
+      "name": "Color Memory Test",
+      "category": "analysis",
+      "component": "ColorMemoryTest",
+      "contentWords": 506,
+      "totalWords": 805,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 83,
+      "slug": "color-memory-game",
+      "name": "Color Memory Game",
+      "category": "fun",
+      "component": "ColorMemoryGame",
+      "contentWords": 506,
+      "totalWords": 831,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 84,
+      "slug": "color-matching-game",
+      "name": "Color Matching Game",
+      "category": "fun",
+      "component": "ColorMatchingGame",
+      "contentWords": 500,
+      "totalWords": 788,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 85,
+      "slug": "color-wheel-interactive",
+      "name": "Color Wheel Interactive",
+      "category": "analysis",
+      "component": "InteractiveColorWheel",
+      "contentWords": 640,
+      "totalWords": 1019,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 86,
+      "slug": "rgb-cube-visualizer",
+      "name": "RGB Cube Visualizer",
+      "category": "fun",
+      "component": "InteractiveColorWheel",
+      "contentWords": 552,
+      "totalWords": 892,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 87,
+      "slug": "hue-circle-interactive",
+      "name": "Hue Circle Interactive",
+      "category": "fun",
+      "component": "ColorWheel",
+      "contentWords": 532,
+      "totalWords": 864,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 88,
+      "slug": "oklch-color-playground",
+      "name": "OKLCH Color Playground",
+      "category": "theory",
+      "component": "ColorPlayground",
+      "contentWords": 631,
+      "totalWords": 958,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 89,
+      "slug": "rgb-channel-adjuster",
+      "name": "RGB Channel Adjuster",
+      "category": "manipulation",
+      "component": "RGBChannelMixer",
+      "contentWords": 601,
+      "totalWords": 943,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 90,
+      "slug": "hsl-channel-adjuster",
+      "name": "HSL Channel Adjuster",
+      "category": "manipulation",
+      "component": "HslChannelAdjuster",
+      "contentWords": 525,
+      "totalWords": 883,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 91,
+      "slug": "color-replacer",
+      "name": "Color Replacer",
+      "category": "manipulation",
+      "component": "ColorReplacer",
+      "contentWords": 668,
+      "totalWords": 978,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 92,
+      "slug": "cmyk-channel-mixer",
+      "name": "CMYK Channel Mixer",
+      "category": "manipulation",
+      "component": "CMYKChannelMixer",
+      "contentWords": 520,
+      "totalWords": 863,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 93,
+      "slug": "color-shades-generator",
+      "name": "Color Shades Generator",
+      "category": "manipulation",
+      "component": "ShadesGenerator",
+      "contentWords": 641,
+      "totalWords": 1017,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 94,
+      "slug": "color-tints-generator",
+      "name": "Color Tints Generator",
+      "category": "manipulation",
+      "component": "TintGenerator",
+      "contentWords": 579,
+      "totalWords": 911,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 95,
+      "slug": "color-tones-generator",
+      "name": "Color Tones Generator",
+      "category": "manipulation",
+      "component": "ToneGenerator",
+      "contentWords": 650,
+      "totalWords": 957,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 96,
+      "slug": "color-mixer-2",
+      "name": "Color Mixer (2 colors)",
+      "category": "manipulation",
+      "component": "ColorMixer",
+      "contentWords": 534,
+      "totalWords": 831,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 97,
+      "slug": "color-inverter",
+      "name": "Color Inverter",
+      "category": "manipulation",
+      "component": "ColorInverter",
+      "contentWords": 527,
+      "totalWords": 827,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 98,
+      "slug": "opacity-calculator",
+      "name": "Opacity Calculator",
+      "category": "manipulation",
+      "component": "OpacityCalculator",
+      "contentWords": 580,
+      "totalWords": 907,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 99,
+      "slug": "css-gradient-animation-generator",
+      "name": "CSS Gradient Animation Generator",
+      "category": "gradients",
+      "component": "AnimatedGradient",
+      "contentWords": 511,
+      "totalWords": 883,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 100,
+      "slug": "mesh-gradient-generator",
+      "name": "Mesh Gradient Generator",
+      "category": "gradients",
+      "component": "MeshGradient",
+      "contentWords": 538,
+      "totalWords": 852,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 101,
+      "slug": "gradient-previewer",
+      "name": "Gradient Previewer",
+      "category": "gradients",
+      "component": "GradientPreviewer",
+      "contentWords": 507,
+      "totalWords": 858,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 102,
+      "slug": "gradient-collection-browser",
+      "name": "Gradient Collection Browser",
+      "category": "gradients",
+      "component": "GradientCollection",
+      "contentWords": 558,
+      "totalWords": 914,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 103,
+      "slug": "gradient-angle-calculator",
+      "name": "Gradient Angle Calculator",
+      "category": "gradients",
+      "component": "GradientAngleCalc",
+      "contentWords": 576,
+      "totalWords": 946,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 104,
+      "slug": "gradient-reverser",
+      "name": "Gradient Reverser",
+      "category": "gradients",
+      "component": "GradientReverser",
+      "contentWords": 629,
+      "totalWords": 950,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 105,
+      "slug": "overlay-color-generator",
+      "name": "Overlay Color Generator",
+      "category": "effects",
+      "component": "ColorOverlayGenerator",
+      "contentWords": 511,
+      "totalWords": 845,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 106,
+      "slug": "duotone-generator",
+      "name": "Duotone Generator",
+      "category": "effects",
+      "component": "DuotoneGenerator",
+      "contentWords": 515,
+      "totalWords": 870,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 107,
+      "slug": "color-overlay-generator",
+      "name": "Color Overlay Generator",
+      "category": "effects",
+      "component": "ColorOverlayGenerator",
+      "contentWords": 633,
+      "totalWords": 924,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 108,
+      "slug": "css-filter-generator",
+      "name": "CSS Filter Generator",
+      "category": "effects",
+      "component": "CssFilterGenerator",
+      "contentWords": 536,
+      "totalWords": 886,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 109,
+      "slug": "css-backdrop-filter-generator",
+      "name": "CSS Backdrop Filter Generator",
+      "category": "effects",
+      "component": "CssBackdropFilter",
+      "contentWords": 580,
+      "totalWords": 919,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 110,
+      "slug": "linear-gradient-generator",
+      "name": "Linear Gradient Generator",
+      "category": "gradients",
+      "component": "Linear",
+      "contentWords": 523,
+      "totalWords": 859,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 111,
+      "slug": "radial-gradient-generator",
+      "name": "Radial Gradient Generator",
+      "category": "gradients",
+      "component": "Radial",
+      "contentWords": 572,
+      "totalWords": 940,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 112,
+      "slug": "conic-gradient-generator",
+      "name": "Conic Gradient Generator",
+      "category": "gradients",
+      "component": "Conic",
+      "contentWords": 632,
+      "totalWords": 971,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 113,
+      "slug": "text-gradient-generator",
+      "name": "Text Gradient Generator",
+      "category": "gradients",
+      "component": "TextGradient",
+      "contentWords": 546,
+      "totalWords": 904,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 114,
+      "slug": "glassmorphism-generator",
+      "name": "Glassmorphism Generator",
+      "category": "effects",
+      "component": "GlassmorphismGenerator",
+      "contentWords": 559,
+      "totalWords": 933,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 115,
+      "slug": "neumorphism-generator",
+      "name": "Neumorphism Generator",
+      "category": "effects",
+      "component": "NeumorphismGenerator",
+      "contentWords": 669,
+      "totalWords": 1030,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 116,
+      "slug": "box-shadow-color-tool",
+      "name": "Box Shadow Color Tool",
+      "category": "effects",
+      "component": "CssShadowGenerator",
+      "contentWords": 511,
+      "totalWords": 851,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 117,
+      "slug": "tailwind-css-color-exporter",
+      "name": "Tailwind CSS Color Exporter",
+      "category": "css",
+      "component": "TailwindColorExporter",
+      "contentWords": 561,
+      "totalWords": 909,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 118,
+      "slug": "css-color-variables-generator",
+      "name": "CSS Color Variables Generator",
+      "category": "css",
+      "component": "CssVariableGenerator",
+      "contentWords": 539,
+      "totalWords": 870,
+      "faqCount": 5,
+      "howToCount": 4
+    },
+    {
+      "idx": 119,
+      "slug": "shadcn-ui-color-exporter",
+      "name": "Shadcn/ui Color Exporter",
+      "category": "css",
+      "component": "CssVariablesExporter",
+      "contentWords": 510,
+      "totalWords": 825,
+      "faqCount": 5,
+      "howToCount": 3
+    },
+    {
+      "idx": 120,
+      "slug": "material-ui-color-exporter",
+      "name": "Material UI Color Exporter",
+      "category": "css",
+      "component": "MaterialUiColorExporter",
+      "contentWords": 492,
+      "totalWords": 804,
+      "faqCount": 5,
+      "howToCount": 4
+    }
+  ]
+}

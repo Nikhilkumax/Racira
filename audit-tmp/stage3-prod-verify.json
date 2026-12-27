@@ -1,0 +1,84 @@
+{
+  "redirectsCount": 12,
+  "all12RedirectsOk": true,
+  "redirectChecks": [
+    {
+      "from": "/colors/wcag-21-aa-checker",
+      "status": 307,
+      "location": "/colors/contrast-checker",
+      "ok": true
+    },
+    {
+      "from": "/colors/wcag-21-aaa-checker",
+      "status": 307,
+      "location": "/colors/contrast-checker",
+      "ok": true
+    },
+    {
+      "from": "/colors/large-text-contrast-checker",
+      "status": 307,
+      "location": "/colors/contrast-checker",
+      "ok": true
+    },
+    {
+      "from": "/colors/contrast-ratio-calculator",
+      "status": 307,
+      "location": "/colors/contrast-checker",
+      "ok": true
+    },
+    {
+      "from": "/colors/deuteranopia-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/protanopia-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/tritanopia-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/deuteranomaly-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/protanomaly-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/achromatopsia-simulator",
+      "status": 307,
+      "location": "/colors/color-blindness-simulator",
+      "ok": true
+    },
+    {
+      "from": "/colors/color-blindness-test",
+      "status": 307,
+      "location": "/colors/color-blindness-test-ishihara",
+      "ok": true
+    },
+    {
+      "from": "/colors/nearest-named-color-finder",
+      "status": 307,
+      "location": "/colors/color-name-lookup",
+      "ok": true
+    }
+  ],
+  "webcamFakeStream": {
+    "stopVisible": true,
+    "pickedHex": "#4AFF16",
+    "stoppedCleanly": true,
+    "camErrors": []
+  }
+}

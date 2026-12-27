@@ -1,0 +1,32 @@
+{
+  "color-format-converter": {
+    "redRgb": true,
+    "redHsl": true,
+    "redCmyk": true,
+    "redInt": true,
+    "green3Rgb": true,
+    "hex8Ignored": true
+  },
+  "wcag-21-aa-checker": {
+    "blackWhite": "Foreground Background WCAG 2.1 AA 21.00:1 Pass (≥ 4.5:1) Sample text here",
+    "midGrey": "Foreground Background WCAG 2.1 AA 4.48:1 Fail (≥ 4.5:1) Sample text here"
+  },
+  "wcag-21-aaa-checker": {
+    "blackWhite": "Foreground Background WCAG 2.1 AAA 21.00:1 Pass (≥ 7:1) Sample text here",
+    "midGrey": "Foreground Background WCAG 2.1 AAA 4.48:1 Fail (≥ 7:1) Sample text here"
+  },
+  "wcag-30-apca-checker": {
+    "blackWhite": "Foreground Background WCAG 3.0 APCA (APPROX.) 21.00:1 Pass (≥ 4.5:1) Sample text here",
+    "midGrey": "Foreground Background WCAG 3.0 APCA (APPROX.) 4.48:1 Fail (≥ 4.5:1) Sample text here"
+  },
+  "opacity-calculator": {
+    "initial": "Background Foreground Opacity: 50% BLENDED RESULT Effective solid color #9DC1FB Copy CSS: background: #3B82F680;"
+  },
+  "alpha-color-generator": {
+    "initial": "Color Alpha: 50% RESULT RGBA rgba(59, 130, 246, 0.50) Copy HEX8 #3B82F680 Copy"
+  },
+  "css-filter-generator-meta": {
+    "canonical": "https://racira.com/colors/css-filter-generator",
+    "robots": ""
+  }
+}

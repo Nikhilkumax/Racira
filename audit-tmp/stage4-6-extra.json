@@ -1,0 +1,46 @@
+{
+  "games": {
+    "color-naming-challenge": {
+      "btnCount": 6,
+      "hasScoreLabel": true,
+      "changedOnClick": false,
+      "sample": "NAME THIS COLOR #FFC0CB Copy firebrick pink moccasin slateblue RESULT Pick the standard name that matches the swatch. Score 0 / 0 Streak 0 Skip"
+    },
+    "color-memory-test": {
+      "btnCount": 2,
+      "hasScoreLabel": true,
+      "changedOnClick": false,
+      "sample": "MEMORISE THIS COLOR #D55948 Copy RESULT The swatch hides after three seconds. Score 0 / 0 Accuracy 0% Skip"
+    },
+    "color-memory-game": {
+      "btnCount": 1,
+      "hasScoreLabel": false,
+      "changedOnClick": true,
+      "sample": "WATCH, THEN REPEAT Start PROGRESS Sequence length 0 Best this session 0 Press start, watch the sequence, then repeat it in order."
+    },
+    "color-matching-game": {
+      "btnCount": 13,
+      "hasScoreLabel": false,
+      "changedOnClick": false,
+      "sample": "MATCH THE PAIRS PROGRESS Pairs found 0 / 6 Flips 0 Reshuffle"
+    }
+  },
+  "refs": {
+    "tailwind-color-reference": {
+      "sample": "SLATE 50 #e4f7ff 100 #d7e9ff 200 #bdcfe9 300 #9eafc8 400 #8090a8 500 #63738a 600 #4c5c72 700 #3a495e 800 #263448 900 #0e1b2d 950 #010919 RED 50 #ffb7ab 100 #ffa99f 200 #ff8e85 300 #ff6c66 400 #f44948 500 #cf1f29 600 #b30"
+    },
+    "material-design-color-reference": {
+      "sample": "RED 50 #ffb59e 100 #ffa791 200 #ff8c78 300 #ff6a58 400 #f74638 500 #d21713 600 #b50000 700 #9c0000 800 #7f0000 900 #5c0000 950 #3f0000 PINK 50 #ffa9d3 100 #ff9bc6 200 #ff80ac 300 #ff5c8d 400 #f93570 500 #d40053 600 #b700"
+    },
+    "bootstrap-color-reference": {
+      "sample": "PRIMARY 50 #95f2ff 100 #88e4ff 200 #6ec9ff 300 #4ea7ff 400 #2c86ff 500 #0065f3 600 #0049d7 700 #0030bf 800 #0004a3 900 #060082 950 #150067 SECONDARY 50 #ecf7ff 100 #dfe9f2 200 #c5cfd8 300 #a6afb8 400 #879099 500 #6a737b "
+    }
+  },
+  "adsense": {
+    "rawKeepHtmlHasScript": false,
+    "rawPrivacyHtmlHasScript": false,
+    "raw404HtmlHasScript": false,
+    "clientKeepHasScript": true,
+    "clientNavPrivacyHasScript": false
+  }
+}

@@ -1,0 +1,5061 @@
+{
+  "summary": {
+    "totalRegistered": 258,
+    "statusLive": 258,
+    "statusSoon": 0,
+    "isLiveToolCount": 258,
+    "dupSlugs": [],
+    "inRegNotMetaCount": 32,
+    "inRegNotMeta": [
+      "css-named-colors-reference",
+      "web-safe-color-palette",
+      "color-format-validator",
+      "image-recolor-tool",
+      "color-histogram",
+      "dominant-color-finder",
+      "additive-color-mixer",
+      "subtractive-color-mixer",
+      "cmyk-channel-mixer",
+      "palette-importer",
+      "palette-sorter",
+      "palette-comparison",
+      "palette-balance-analyzer",
+      "palette-accessibility-checker",
+      "visual-weight-analyzer",
+      "warm-cool-analyzer",
+      "gradient-interpolator",
+      "text-gradient-generator",
+      "transparent-gradient-generator",
+      "gradient-reverser",
+      "css-border-color-generator",
+      "css-filter-generator",
+      "css-backdrop-filter-generator",
+      "alpha-color-generator",
+      "color-variations-generator",
+      "color-shift-generator",
+      "primary-secondary-tertiary-colors",
+      "oklch-color-playground",
+      "zodiac-color-generator",
+      "birth-month-color-generator",
+      "emotion-color-finder",
+      "lucky-number-color"
+    ],
+    "inMetaNotReg": [],
+    "sitemapUrlCount": 258,
+    "missingFromSitemap": [],
+    "sharedComponentsCount": 46,
+    "sharedComponentsTotalTools": 113,
+    "sharedComps": [
+      {
+        "compName": "ColorPicker",
+        "slugs": [
+          "color-picker",
+          "color-picker-with-history",
+          "color-picker-with-favorites"
+        ]
+      },
+      {
+        "compName": "EyedropperTool",
+        "slugs": [
+          "eyedropper-tool",
+          "screen-color-picker"
+        ]
+      },
+      {
+        "compName": "ImageColorPicker",
+        "slugs": [
+          "pixel-color-picker",
+          "image-color-picker",
+          "webcam-color-picker"
+        ]
+      },
+      {
+        "compName": "MultiColorPicker",
+        "slugs": [
+          "multi-color-picker",
+          "color-stack-viewer"
+        ]
+      },
+      {
+        "compName": "ColorDistance",
+        "slugs": [
+          "color-comparison-tool",
+          "color-distance-calculator",
+          "just-noticeable-difference-calculator"
+        ]
+      },
+      {
+        "compName": "HarmonyTool",
+        "slugs": [
+          "monochromatic-palette-generator",
+          "color-monochromatic-finder"
+        ]
+      },
+      {
+        "compName": "HarmonyTool",
+        "slugs": [
+          "analogous-palette-generator",
+          "color-analogous-finder"
+        ]
+      },
+      {
+        "compName": "HarmonyTool",
+        "slugs": [
+          "complementary-palette-generator",
+          "color-complement-finder"
+        ]
+      },
+      {
+        "compName": "HarmonyTool",
+        "slugs": [
+          "triadic-palette-generator",
+          "color-triadic-finder"
+        ]
+      },
+      {
+        "compName": "HarmonyTool",
+        "slugs": [
+          "tetradic-palette-generator",
+          "square-harmony-palette",
+          "rectangle-harmony-palette",
+          "color-tetradic-finder"
+        ]
+      },
+      {
+        "compName": "RandomPaletteGenerator",
+        "slugs": [
+          "random-palette-generator",
+          "daily-color-palette-generator"
+        ]
+      },
+      {
+        "compName": "PaletteGenerator",
+        "slugs": [
+          "5-color-palette-generator",
+          "8-color-palette-generator"
+        ]
+      },
+      {
+        "compName": "PastelPaletteGenerator",
+        "slugs": [
+          "pastel-palette-generator",
+          "pastel-color-generator"
+        ]
+      },
+      {
+        "compName": "NeonPaletteGenerator",
+        "slugs": [
+          "neon-palette-generator",
+          "neon-color-generator"
+        ]
+      },
+      {
+        "compName": "ThemedPalette",
+        "slugs": [
+          "earth-tone-palette-generator",
+          "earth-tone-color-generator"
+        ]
+      },
+      {
+        "compName": "SeasonalPaletteGenerator",
+        "slugs": [
+          "seasonal-palette-generator",
+          "seasonal-color-finder"
+        ]
+      },
+      {
+        "compName": "AccessiblePaletteGenerator",
+        "slugs": [
+          "accessible-palette-generator",
+          "random-accessible-color-generator"
+        ]
+      },
+      {
+        "compName": "ContrastChecker",
+        "slugs": [
+          "contrast-checker",
+          "contrast-ratio-calculator"
+        ]
+      },
+      {
+        "compName": "AccessiblePairFinder",
+        "slugs": [
+          "accessible-color-pair-finder",
+          "minimum-contrast-auto-fixer",
+          "color-blind-friendly-color-picker"
+        ]
+      },
+      {
+        "compName": "ColorBlindnessSim",
+        "slugs": [
+          "color-blindness-simulator",
+          "color-blindness-test",
+          "color-blindness-test-ishihara"
+        ]
+      },
+      {
+        "compName": "CVDDeuteranopia",
+        "slugs": [
+          "deuteranopia-simulator",
+          "deuteranomaly-simulator"
+        ]
+      },
+      {
+        "compName": "CVDProtanopia",
+        "slugs": [
+          "protanopia-simulator",
+          "protanomaly-simulator"
+        ]
+      },
+      {
+        "compName": "NearestColorFinder",
+        "slugs": [
+          "nearest-named-color-finder",
+          "pantone-approximation-tool",
+          "pantone-to-hex-reference",
+          "ral-to-hex-reference"
+        ]
+      },
+      {
+        "compName": "ColorPsychology",
+        "slugs": [
+          "color-mood-analyzer",
+          "color-psychology-reference",
+          "color-rendering-index-reference",
+          "color-symbolism-reference"
+        ]
+      },
+      {
+        "compName": "ColorConverter",
+        "slugs": [
+          "relative-luminance-calculator",
+          "perceptual-lightness-calculator",
+          "color-format-converter"
+        ]
+      },
+      {
+        "compName": "ColorGamutChecker",
+        "slugs": [
+          "color-gamut-checker",
+          "color-gamut-visualizer"
+        ]
+      },
+      {
+        "compName": "InteractiveColorWheel",
+        "slugs": [
+          "color-wheel-interactive",
+          "rgb-cube-visualizer"
+        ]
+      },
+      {
+        "compName": "ColorWheel",
+        "slugs": [
+          "color-theory-reference-tool",
+          "hue-circle-interactive",
+          "color-wheel-theory-guide"
+        ]
+      },
+      {
+        "compName": "ColorBlender",
+        "slugs": [
+          "color-blend-tool",
+          "color-blending-art-tool"
+        ]
+      },
+      {
+        "compName": "HueShift",
+        "slugs": [
+          "color-temperature-adjuster",
+          "warm-to-cool-color-shifter",
+          "hue-rotator"
+        ]
+      },
+      {
+        "compName": "OpacityCalculator",
+        "slugs": [
+          "opacity-calculator",
+          "opacity-layering-calculator"
+        ]
+      },
+      {
+        "compName": "GradientVariant",
+        "slugs": [
+          "hard-stop-gradient-generator",
+          "multi-stop-gradient-builder"
+        ]
+      },
+      {
+        "compName": "GlassmorphismGenerator",
+        "slugs": [
+          "glassmorphism-generator",
+          "frosted-glass-generator"
+        ]
+      },
+      {
+        "compName": "CssShadowGenerator",
+        "slugs": [
+          "box-shadow-color-tool",
+          "text-shadow-color-tool"
+        ]
+      },
+      {
+        "compName": "ColorOverlayGenerator",
+        "slugs": [
+          "overlay-color-generator",
+          "color-overlay-generator"
+        ]
+      },
+      {
+        "compName": "CssColorGenerator",
+        "slugs": [
+          "css-hsl-color-generator",
+          "css-rgb-color-generator",
+          "css-hex-color-generator",
+          "css-color-formatter"
+        ]
+      },
+      {
+        "compName": "CssColorPreview",
+        "slugs": [
+          "css-background-color-preview",
+          "css-text-color-preview"
+        ]
+      },
+      {
+        "compName": "CssVariablesExporter",
+        "slugs": [
+          "css-custom-properties-exporter",
+          "shadcn-ui-color-exporter",
+          "bootstrap-color-exporter",
+          "color-palette-css-exporter"
+        ]
+      },
+      {
+        "compName": "DesignTokenGenerator",
+        "slugs": [
+          "design-token-generator",
+          "style-dictionary-format-generator"
+        ]
+      },
+      {
+        "compName": "TailwindClassGenerator",
+        "slugs": [
+          "material-ui-color-exporter",
+          "chakra-ui-color-exporter"
+        ]
+      },
+      {
+        "compName": "SalesforceColorReference",
+        "slugs": [
+          "adobe-spectrum-color-reference",
+          "github-primer-color-reference",
+          "atlassian-design-color-reference"
+        ]
+      },
+      {
+        "compName": "ColorJsonGenerator",
+        "slugs": [
+          "color-json-generator",
+          "color-array-generator",
+          "color-object-generator"
+        ]
+      },
+      {
+        "compName": "RandomColor",
+        "slugs": [
+          "random-color-generator",
+          "daily-color-generator"
+        ]
+      },
+      {
+        "compName": "ColorOfTheYear",
+        "slugs": [
+          "color-of-the-year-browser",
+          "color-trend-analyzer"
+        ]
+      },
+      {
+        "compName": "SimultaneousContrast",
+        "slugs": [
+          "simultaneous-contrast-visualizer",
+          "bezold-effect-visualizer"
+        ]
+      },
+      {
+        "compName": "HtmlColorReference",
+        "slugs": [
+          "munsell-color-system-reference",
+          "natural-color-system-reference",
+          "color-naming-history-tool"
+        ]
+      }
+    ],
+    "noSeoCount": 0,
+    "thinSeoCount": 0,
+    "thinSeoSlugs": [],
+    "minWc": 772,
+    "maxWc": 1052,
+    "avgWc": 879,
+    "dupIntrosCount": 0,
+    "categories": [
+      "pickers",
+      "palettes",
+      "accessibility",
+      "analysis",
+      "manipulation",
+      "gradients",
+      "effects",
+      "css",
+      "designsys",
+      "data",
+      "fun",
+      "theory"
+    ]
+  },
+  "tools": [
+    {
+      "idx": 1,
+      "slug": "color-picker",
+      "name": "Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPicker",
+      "hasSeo": true,
+      "wordCount": 896,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 2,
+      "slug": "eyedropper-tool",
+      "name": "Eyedropper Tool",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "EyedropperTool",
+      "hasSeo": true,
+      "wordCount": 891,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 3,
+      "slug": "screen-color-picker",
+      "name": "Screen Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "EyedropperTool",
+      "hasSeo": true,
+      "wordCount": 976,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 4,
+      "slug": "pixel-color-picker",
+      "name": "Pixel Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ImageColorPicker",
+      "hasSeo": true,
+      "wordCount": 964,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 5,
+      "slug": "multi-color-picker",
+      "name": "Multi-Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MultiColorPicker",
+      "hasSeo": true,
+      "wordCount": 821,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 6,
+      "slug": "color-picker-with-history",
+      "name": "Color Picker with History",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPicker",
+      "hasSeo": true,
+      "wordCount": 806,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 7,
+      "slug": "color-picker-with-favorites",
+      "name": "Color Picker with Favorites",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPicker",
+      "hasSeo": true,
+      "wordCount": 866,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 8,
+      "slug": "color-comparison-tool",
+      "name": "Color Comparison Tool",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorDistance",
+      "hasSeo": true,
+      "wordCount": 875,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 9,
+      "slug": "color-stack-viewer",
+      "name": "Color Stack Viewer",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MultiColorPicker",
+      "hasSeo": true,
+      "wordCount": 812,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 10,
+      "slug": "image-color-picker",
+      "name": "Image Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ImageColorPicker",
+      "hasSeo": true,
+      "wordCount": 905,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 11,
+      "slug": "webcam-color-picker",
+      "name": "Webcam Color Picker",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ImageColorPicker",
+      "hasSeo": true,
+      "wordCount": 845,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 12,
+      "slug": "color-preview-on-background",
+      "name": "Color Preview on Background",
+      "category": "pickers",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorOnBackgroundPreview",
+      "hasSeo": true,
+      "wordCount": 927,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 13,
+      "slug": "monochromatic-palette-generator",
+      "name": "Monochromatic Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 875,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 14,
+      "slug": "analogous-palette-generator",
+      "name": "Analogous Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 917,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 15,
+      "slug": "complementary-palette-generator",
+      "name": "Complementary Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 867,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 16,
+      "slug": "split-complementary-palette-generator",
+      "name": "Split-Complementary Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 17,
+      "slug": "triadic-palette-generator",
+      "name": "Triadic Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 878,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 18,
+      "slug": "tetradic-palette-generator",
+      "name": "Tetradic Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 866,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 19,
+      "slug": "square-harmony-palette",
+      "name": "Square Harmony Palette",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 846,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 20,
+      "slug": "rectangle-harmony-palette",
+      "name": "Rectangle Harmony Palette",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 861,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 21,
+      "slug": "random-palette-generator",
+      "name": "Random Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RandomPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 22,
+      "slug": "palette-locker",
+      "name": "Palette Locker",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteShuffler",
+      "hasSeo": true,
+      "wordCount": 870,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 23,
+      "slug": "single-color-to-full-palette",
+      "name": "Single Color to Full Palette",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteFromSingle",
+      "hasSeo": true,
+      "wordCount": 859,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 24,
+      "slug": "5-color-palette-generator",
+      "name": "5-Color Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 845,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 25,
+      "slug": "8-color-palette-generator",
+      "name": "8-Color Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 855,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 26,
+      "slug": "10-color-palette-generator",
+      "name": "10-Color Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TenColorPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 1025,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 27,
+      "slug": "pastel-palette-generator",
+      "name": "Pastel Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PastelPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 837,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 28,
+      "slug": "neon-palette-generator",
+      "name": "Neon Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NeonPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 813,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 29,
+      "slug": "earth-tone-palette-generator",
+      "name": "Earth Tone Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 818,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 30,
+      "slug": "ocean-beach-palette-generator",
+      "name": "Ocean & Beach Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 827,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 31,
+      "slug": "forest-nature-palette-generator",
+      "name": "Forest & Nature Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 829,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 32,
+      "slug": "sunset-palette-generator",
+      "name": "Sunset Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 840,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 33,
+      "slug": "vintage-retro-palette-generator",
+      "name": "Vintage & Retro Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 812,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 34,
+      "slug": "dark-mode-palette-generator",
+      "name": "Dark Mode Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 809,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 35,
+      "slug": "light-mode-palette-generator",
+      "name": "Light Mode Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 810,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 36,
+      "slug": "corporate-palette-generator",
+      "name": "Corporate Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 814,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 37,
+      "slug": "seasonal-palette-generator",
+      "name": "Seasonal Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SeasonalPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 821,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 38,
+      "slug": "material-palette-generator",
+      "name": "Material Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MaterialPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 830,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 39,
+      "slug": "tailwind-palette-generator",
+      "name": "Tailwind Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TailwindPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 789,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 40,
+      "slug": "brand-palette-generator",
+      "name": "Brand Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "BrandPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 832,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 41,
+      "slug": "accessible-palette-generator",
+      "name": "Accessible Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AccessiblePaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 837,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 42,
+      "slug": "color-palette-extractor",
+      "name": "Color Palette Extractor",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteFromImage",
+      "hasSeo": true,
+      "wordCount": 986,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 43,
+      "slug": "daily-color-palette-generator",
+      "name": "Daily Color Palette Generator",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RandomPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 871,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 44,
+      "slug": "wes-anderson-style-palette",
+      "name": "Wes Anderson Style Palette",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 798,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 45,
+      "slug": "contrast-checker",
+      "name": "Contrast Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ContrastChecker",
+      "hasSeo": true,
+      "wordCount": 1052,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 46,
+      "slug": "wcag-21-aa-checker",
+      "name": "WCAG 2.1 AA Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 955,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 47,
+      "slug": "wcag-21-aaa-checker",
+      "name": "WCAG 2.1 AAA Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 955,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 48,
+      "slug": "wcag-30-apca-checker",
+      "name": "WCAG 3.0 APCA Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 929,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 49,
+      "slug": "large-text-contrast-checker",
+      "name": "Large Text Contrast Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 976,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 50,
+      "slug": "ui-component-contrast-checker",
+      "name": "UI Component Contrast Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 989,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 51,
+      "slug": "focus-indicator-contrast-checker",
+      "name": "Focus Indicator Contrast Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CCVariant",
+      "hasSeo": true,
+      "wordCount": 990,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 52,
+      "slug": "accessible-color-pair-finder",
+      "name": "Accessible Color Pair Finder",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AccessiblePairFinder",
+      "hasSeo": true,
+      "wordCount": 1014,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 53,
+      "slug": "contrast-ratio-calculator",
+      "name": "Contrast Ratio Calculator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ContrastChecker",
+      "hasSeo": true,
+      "wordCount": 1000,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 54,
+      "slug": "minimum-contrast-auto-fixer",
+      "name": "Minimum Contrast Auto-Fixer",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AccessiblePairFinder",
+      "hasSeo": true,
+      "wordCount": 973,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 55,
+      "slug": "color-blindness-simulator",
+      "name": "Color Blindness Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorBlindnessSim",
+      "hasSeo": true,
+      "wordCount": 1046,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 56,
+      "slug": "deuteranopia-simulator",
+      "name": "Deuteranopia Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDDeuteranopia",
+      "hasSeo": true,
+      "wordCount": 949,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 57,
+      "slug": "protanopia-simulator",
+      "name": "Protanopia Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDProtanopia",
+      "hasSeo": true,
+      "wordCount": 933,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 58,
+      "slug": "tritanopia-simulator",
+      "name": "Tritanopia Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDTritanopia",
+      "hasSeo": true,
+      "wordCount": 934,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 59,
+      "slug": "deuteranomaly-simulator",
+      "name": "Deuteranomaly Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDDeuteranopia",
+      "hasSeo": true,
+      "wordCount": 962,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 60,
+      "slug": "protanomaly-simulator",
+      "name": "Protanomaly Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDProtanopia",
+      "hasSeo": true,
+      "wordCount": 948,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 61,
+      "slug": "achromatopsia-simulator",
+      "name": "Achromatopsia Simulator",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CVDAchromatopsia",
+      "hasSeo": true,
+      "wordCount": 951,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 62,
+      "slug": "color-blind-friendly-color-picker",
+      "name": "Color Blind Friendly Color Picker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AccessiblePairFinder",
+      "hasSeo": true,
+      "wordCount": 956,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 63,
+      "slug": "color-blindness-test",
+      "name": "Color Blindness Test",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorBlindnessSim",
+      "hasSeo": true,
+      "wordCount": 1004,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 64,
+      "slug": "text-readability-checker",
+      "name": "Text Readability Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ReadabilityChecker",
+      "hasSeo": true,
+      "wordCount": 938,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 65,
+      "slug": "color-name-lookup",
+      "name": "Color Name Lookup",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorNameLookup",
+      "hasSeo": true,
+      "wordCount": 895,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 66,
+      "slug": "nearest-named-color-finder",
+      "name": "Nearest Named Color Finder",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NearestColorFinder",
+      "hasSeo": true,
+      "wordCount": 880,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 67,
+      "slug": "color-mood-analyzer",
+      "name": "Color Mood Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPsychology",
+      "hasSeo": true,
+      "wordCount": 850,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 68,
+      "slug": "color-psychology-reference",
+      "name": "Color Psychology Reference",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPsychology",
+      "hasSeo": true,
+      "wordCount": 914,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 69,
+      "slug": "seasonal-color-finder",
+      "name": "Seasonal Color Finder",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SeasonalPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 833,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 70,
+      "slug": "skin-tone-color-finder",
+      "name": "Skin Tone Color Finder",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 859,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 71,
+      "slug": "relative-luminance-calculator",
+      "name": "Relative Luminance Calculator",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorConverter",
+      "hasSeo": true,
+      "wordCount": 858,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 72,
+      "slug": "perceptual-lightness-calculator",
+      "name": "Perceptual Lightness Calculator",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorConverter",
+      "hasSeo": true,
+      "wordCount": 847,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 73,
+      "slug": "color-distance-calculator",
+      "name": "Color Distance Calculator",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorDistance",
+      "hasSeo": true,
+      "wordCount": 858,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 74,
+      "slug": "color-gamut-checker",
+      "name": "Color Gamut Checker",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorGamutChecker",
+      "hasSeo": true,
+      "wordCount": 845,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 75,
+      "slug": "color-temperature-analyzer",
+      "name": "Color Temperature Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorTemperature",
+      "hasSeo": true,
+      "wordCount": 849,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 76,
+      "slug": "color-hierarchy-analyzer",
+      "name": "Color Hierarchy Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorHierarchy",
+      "hasSeo": true,
+      "wordCount": 873,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 77,
+      "slug": "color-swatch-generator",
+      "name": "Color Swatch Generator",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 1022,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 78,
+      "slug": "color-wheel-interactive",
+      "name": "Color Wheel Interactive",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "InteractiveColorWheel",
+      "hasSeo": true,
+      "wordCount": 1019,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 79,
+      "slug": "brand-color-extractor",
+      "name": "Brand Color Extractor",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ExtractColors",
+      "hasSeo": true,
+      "wordCount": 859,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 80,
+      "slug": "print-color-accuracy-checker",
+      "name": "Print Color Accuracy Checker",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PrintColorAccuracy",
+      "hasSeo": true,
+      "wordCount": 852,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 81,
+      "slug": "color-theory-reference-tool",
+      "name": "Color Theory Reference Tool",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorWheel",
+      "hasSeo": true,
+      "wordCount": 850,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 82,
+      "slug": "pantone-approximation-tool",
+      "name": "Pantone Approximation Tool",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NearestColorFinder",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 83,
+      "slug": "color-naming-challenge",
+      "name": "Color Naming Challenge",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorNamingChallenge",
+      "hasSeo": true,
+      "wordCount": 844,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 84,
+      "slug": "color-memory-test",
+      "name": "Color Memory Test",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorMemoryTest",
+      "hasSeo": true,
+      "wordCount": 805,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 85,
+      "slug": "color-shades-generator",
+      "name": "Color Shades Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ShadesGenerator",
+      "hasSeo": true,
+      "wordCount": 993,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 86,
+      "slug": "color-tints-generator",
+      "name": "Color Tints Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TintGenerator",
+      "hasSeo": true,
+      "wordCount": 904,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 87,
+      "slug": "color-tones-generator",
+      "name": "Color Tones Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ToneGenerator",
+      "hasSeo": true,
+      "wordCount": 957,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 88,
+      "slug": "color-lighten-tool",
+      "name": "Color Lighten Tool",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "LightenTool",
+      "hasSeo": true,
+      "wordCount": 814,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 89,
+      "slug": "color-darken-tool",
+      "name": "Color Darken Tool",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "DarkenTool",
+      "hasSeo": true,
+      "wordCount": 810,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 90,
+      "slug": "saturation-booster",
+      "name": "Saturation Booster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SaturationBooster",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 91,
+      "slug": "saturation-reducer",
+      "name": "Saturation Reducer",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SaturationReducer",
+      "hasSeo": true,
+      "wordCount": 811,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 92,
+      "slug": "vibrance-adjuster",
+      "name": "Vibrance Adjuster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SaturationAdjuster",
+      "hasSeo": true,
+      "wordCount": 808,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 93,
+      "slug": "exposure-adjuster",
+      "name": "Exposure Adjuster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorFilterTool",
+      "hasSeo": true,
+      "wordCount": 863,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 94,
+      "slug": "color-mixer-2",
+      "name": "Color Mixer (2 colors)",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorMixer",
+      "hasSeo": true,
+      "wordCount": 824,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 95,
+      "slug": "color-mixer-3plus",
+      "name": "Color Mixer (3+ colors)",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteMixer",
+      "hasSeo": true,
+      "wordCount": 847,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 96,
+      "slug": "color-blend-tool",
+      "name": "Color Blend Tool",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorBlender",
+      "hasSeo": true,
+      "wordCount": 867,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 97,
+      "slug": "color-temperature-adjuster",
+      "name": "Color Temperature Adjuster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HueShift",
+      "hasSeo": true,
+      "wordCount": 824,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 98,
+      "slug": "warm-to-cool-color-shifter",
+      "name": "Warm to Cool Color Shifter",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HueShift",
+      "hasSeo": true,
+      "wordCount": 821,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 99,
+      "slug": "rgb-channel-adjuster",
+      "name": "RGB Channel Adjuster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RGBChannelMixer",
+      "hasSeo": true,
+      "wordCount": 943,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 100,
+      "slug": "hsl-channel-adjuster",
+      "name": "HSL Channel Adjuster",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HslChannelAdjuster",
+      "hasSeo": true,
+      "wordCount": 883,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 101,
+      "slug": "hue-rotator",
+      "name": "Hue Rotator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HueShift",
+      "hasSeo": true,
+      "wordCount": 953,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 102,
+      "slug": "opacity-calculator",
+      "name": "Opacity Calculator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "OpacityCalculator",
+      "hasSeo": true,
+      "wordCount": 907,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 103,
+      "slug": "opacity-layering-calculator",
+      "name": "Opacity Layering Calculator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "OpacityCalculator",
+      "hasSeo": true,
+      "wordCount": 856,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 104,
+      "slug": "color-inverter",
+      "name": "Color Inverter",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorInverter",
+      "hasSeo": true,
+      "wordCount": 827,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 105,
+      "slug": "color-replacer",
+      "name": "Color Replacer",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorReplacer",
+      "hasSeo": true,
+      "wordCount": 978,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 106,
+      "slug": "color-complement-finder",
+      "name": "Color Complement Finder",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 857,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 107,
+      "slug": "color-analogous-finder",
+      "name": "Color Analogous Finder",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 839,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 108,
+      "slug": "color-triadic-finder",
+      "name": "Color Triadic Finder",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 977,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 109,
+      "slug": "color-tetradic-finder",
+      "name": "Color Tetradic Finder",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 979,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 110,
+      "slug": "color-monochromatic-finder",
+      "name": "Color Monochromatic Finder",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyTool",
+      "hasSeo": true,
+      "wordCount": 829,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 111,
+      "slug": "linear-gradient-generator",
+      "name": "Linear Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientVariant",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 112,
+      "slug": "radial-gradient-generator",
+      "name": "Radial Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientVariant",
+      "hasSeo": true,
+      "wordCount": 940,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 113,
+      "slug": "conic-gradient-generator",
+      "name": "Conic Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientVariant",
+      "hasSeo": true,
+      "wordCount": 971,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 114,
+      "slug": "hard-stop-gradient-generator",
+      "name": "Hard-Stop Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientVariant",
+      "hasSeo": true,
+      "wordCount": 850,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 115,
+      "slug": "multi-stop-gradient-builder",
+      "name": "Multi-Stop Gradient Builder",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientVariant",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 116,
+      "slug": "gradient-angle-adjuster",
+      "name": "Gradient Angle Adjuster",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientGenerator",
+      "hasSeo": true,
+      "wordCount": 894,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 117,
+      "slug": "gradient-color-stop-editor",
+      "name": "Gradient Color Stop Editor",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientStopEditor",
+      "hasSeo": true,
+      "wordCount": 902,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 118,
+      "slug": "css-gradient-animation-generator",
+      "name": "CSS Gradient Animation Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AnimatedGradient",
+      "hasSeo": true,
+      "wordCount": 883,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 119,
+      "slug": "mesh-gradient-generator",
+      "name": "Mesh Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MeshGradient",
+      "hasSeo": true,
+      "wordCount": 852,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 120,
+      "slug": "svg-gradient-generator",
+      "name": "SVG Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SVGGradientExporter",
+      "hasSeo": true,
+      "wordCount": 945,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 121,
+      "slug": "canvas-gradient-generator",
+      "name": "Canvas Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CanvasGradientExporter",
+      "hasSeo": true,
+      "wordCount": 936,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 122,
+      "slug": "gradient-previewer",
+      "name": "Gradient Previewer",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientPreviewer",
+      "hasSeo": true,
+      "wordCount": 858,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 123,
+      "slug": "noise-grain-texture-generator",
+      "name": "Noise & Grain Texture Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientNoise",
+      "hasSeo": true,
+      "wordCount": 919,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 124,
+      "slug": "gradient-to-css-exporter",
+      "name": "Gradient to CSS Exporter",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CSSGradientExporter",
+      "hasSeo": true,
+      "wordCount": 889,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 125,
+      "slug": "gradient-palette-mixer",
+      "name": "Gradient Palette Mixer",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 861,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 126,
+      "slug": "gradient-collection-browser",
+      "name": "Gradient Collection Browser",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientCollection",
+      "hasSeo": true,
+      "wordCount": 906,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 127,
+      "slug": "gradient-angle-calculator",
+      "name": "Gradient Angle Calculator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientAngleCalc",
+      "hasSeo": true,
+      "wordCount": 946,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 128,
+      "slug": "css-gradient-to-image-exporter",
+      "name": "CSS Gradient to Image Exporter",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientImageExporter",
+      "hasSeo": true,
+      "wordCount": 861,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 129,
+      "slug": "gradient-from-image",
+      "name": "Gradient from Image",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientFromImage",
+      "hasSeo": true,
+      "wordCount": 881,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 130,
+      "slug": "image-theme-generator",
+      "name": "Image Theme Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ImageTheme",
+      "hasSeo": true,
+      "wordCount": 926,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 131,
+      "slug": "glassmorphism-generator",
+      "name": "Glassmorphism Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GlassmorphismGenerator",
+      "hasSeo": true,
+      "wordCount": 926,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 132,
+      "slug": "neumorphism-generator",
+      "name": "Neumorphism Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NeumorphismGenerator",
+      "hasSeo": true,
+      "wordCount": 1030,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 133,
+      "slug": "shadow-color-generator",
+      "name": "Shadow Color Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ShadowColorGenerator",
+      "hasSeo": true,
+      "wordCount": 888,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 134,
+      "slug": "box-shadow-color-tool",
+      "name": "Box Shadow Color Tool",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssShadowGenerator",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 135,
+      "slug": "text-shadow-color-tool",
+      "name": "Text Shadow Color Tool",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssShadowGenerator",
+      "hasSeo": true,
+      "wordCount": 860,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 136,
+      "slug": "overlay-color-generator",
+      "name": "Overlay Color Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorOverlayGenerator",
+      "hasSeo": true,
+      "wordCount": 845,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 137,
+      "slug": "duotone-generator",
+      "name": "Duotone Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "DuotoneGenerator",
+      "hasSeo": true,
+      "wordCount": 870,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 138,
+      "slug": "color-overlay-generator",
+      "name": "Color Overlay Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorOverlayGenerator",
+      "hasSeo": true,
+      "wordCount": 924,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 139,
+      "slug": "frosted-glass-generator",
+      "name": "Frosted Glass Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GlassmorphismGenerator",
+      "hasSeo": true,
+      "wordCount": 866,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 140,
+      "slug": "gradient-overlay-generator",
+      "name": "Gradient Overlay Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "BackgroundGradient",
+      "hasSeo": true,
+      "wordCount": 895,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 141,
+      "slug": "brand-style-guide-generator",
+      "name": "Brand Style Guide Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorStrategy",
+      "hasSeo": true,
+      "wordCount": 919,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 142,
+      "slug": "color-swatch-png-generator",
+      "name": "Color Swatch PNG Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 944,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 143,
+      "slug": "css-hsl-color-generator",
+      "name": "CSS HSL Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorGenerator",
+      "hasSeo": true,
+      "wordCount": 937,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 144,
+      "slug": "css-rgb-color-generator",
+      "name": "CSS RGB Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorGenerator",
+      "hasSeo": true,
+      "wordCount": 841,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 145,
+      "slug": "css-hex-color-generator",
+      "name": "CSS HEX Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorGenerator",
+      "hasSeo": true,
+      "wordCount": 906,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 146,
+      "slug": "css-color-formatter",
+      "name": "CSS Color Formatter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorGenerator",
+      "hasSeo": true,
+      "wordCount": 896,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 147,
+      "slug": "css-background-color-preview",
+      "name": "CSS Background Color Preview",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorPreview",
+      "hasSeo": true,
+      "wordCount": 947,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 148,
+      "slug": "css-text-color-preview",
+      "name": "CSS Text Color Preview",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssColorPreview",
+      "hasSeo": true,
+      "wordCount": 834,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 149,
+      "slug": "css-color-variables-generator",
+      "name": "CSS Color Variables Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssVariableGenerator",
+      "hasSeo": true,
+      "wordCount": 870,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 150,
+      "slug": "css-custom-properties-exporter",
+      "name": "CSS Custom Properties Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssVariablesExporter",
+      "hasSeo": true,
+      "wordCount": 819,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 151,
+      "slug": "scss-variable-generator",
+      "name": "SCSS Variable Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "VarGen",
+      "hasSeo": true,
+      "wordCount": 899,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 152,
+      "slug": "less-variable-generator",
+      "name": "LESS Variable Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "VarGen",
+      "hasSeo": true,
+      "wordCount": 863,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 153,
+      "slug": "css-in-js-color-object-generator",
+      "name": "CSS-in-JS Color Object Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "VarGen",
+      "hasSeo": true,
+      "wordCount": 891,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 154,
+      "slug": "design-token-generator",
+      "name": "Design Token Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "DesignTokenGenerator",
+      "hasSeo": true,
+      "wordCount": 875,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 155,
+      "slug": "figma-token-generator",
+      "name": "Figma Token Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NativeExport",
+      "hasSeo": true,
+      "wordCount": 865,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 156,
+      "slug": "style-dictionary-format-generator",
+      "name": "Style Dictionary Format Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "DesignTokenGenerator",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 157,
+      "slug": "tailwind-css-color-exporter",
+      "name": "Tailwind CSS Color Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TailwindColorExporter",
+      "hasSeo": true,
+      "wordCount": 909,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 158,
+      "slug": "material-ui-color-exporter",
+      "name": "Material UI Color Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TailwindClassGenerator",
+      "hasSeo": true,
+      "wordCount": 805,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 159,
+      "slug": "chakra-ui-color-exporter",
+      "name": "Chakra UI Color Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TailwindClassGenerator",
+      "hasSeo": true,
+      "wordCount": 815,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 160,
+      "slug": "shadcn-ui-color-exporter",
+      "name": "Shadcn/ui Color Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssVariablesExporter",
+      "hasSeo": true,
+      "wordCount": 817,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 161,
+      "slug": "bootstrap-color-exporter",
+      "name": "Bootstrap Color Exporter",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssVariablesExporter",
+      "hasSeo": true,
+      "wordCount": 809,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 162,
+      "slug": "android-xml-color-generator",
+      "name": "Android XML Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NativeExport",
+      "hasSeo": true,
+      "wordCount": 801,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 163,
+      "slug": "ios-swift-color-generator",
+      "name": "iOS Swift Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NativeExport",
+      "hasSeo": true,
+      "wordCount": 859,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 164,
+      "slug": "flutter-color-generator",
+      "name": "Flutter Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NativeExport",
+      "hasSeo": true,
+      "wordCount": 837,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 165,
+      "slug": "tailwind-color-reference",
+      "name": "Tailwind Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TailwindColorReference",
+      "hasSeo": true,
+      "wordCount": 917,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 166,
+      "slug": "material-design-color-reference",
+      "name": "Material Design Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MaterialColorReference",
+      "hasSeo": true,
+      "wordCount": 876,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 167,
+      "slug": "bootstrap-color-reference",
+      "name": "Bootstrap Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "BootstrapColorReference",
+      "hasSeo": true,
+      "wordCount": 892,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 168,
+      "slug": "ant-design-color-reference",
+      "name": "Ant Design Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AntColorReference",
+      "hasSeo": true,
+      "wordCount": 854,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 169,
+      "slug": "fluent-ui-color-reference",
+      "name": "Fluent UI Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "FluentColorReference",
+      "hasSeo": true,
+      "wordCount": 836,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 170,
+      "slug": "chakra-ui-color-reference",
+      "name": "Chakra UI Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ChakraColorReference",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 171,
+      "slug": "radix-color-reference",
+      "name": "Radix Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RadixColorReference",
+      "hasSeo": true,
+      "wordCount": 846,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 172,
+      "slug": "open-color-reference",
+      "name": "Open Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "OpenColorReference",
+      "hasSeo": true,
+      "wordCount": 834,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 173,
+      "slug": "ibm-carbon-color-reference",
+      "name": "IBM Carbon Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CarbonColorReference",
+      "hasSeo": true,
+      "wordCount": 839,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 174,
+      "slug": "adobe-spectrum-color-reference",
+      "name": "Adobe Spectrum Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SalesforceColorReference",
+      "hasSeo": true,
+      "wordCount": 808,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 175,
+      "slug": "github-primer-color-reference",
+      "name": "GitHub Primer Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SalesforceColorReference",
+      "hasSeo": true,
+      "wordCount": 800,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 176,
+      "slug": "atlassian-design-color-reference",
+      "name": "Atlassian Design Color Reference",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SalesforceColorReference",
+      "hasSeo": true,
+      "wordCount": 796,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 177,
+      "slug": "color-json-generator",
+      "name": "Color JSON Generator",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorJsonGenerator",
+      "hasSeo": true,
+      "wordCount": 899,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 178,
+      "slug": "color-token-generator",
+      "name": "Color Token Generator",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorTokenGenerator",
+      "hasSeo": true,
+      "wordCount": 908,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 179,
+      "slug": "color-format-converter",
+      "name": "Color Format Converter",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorConverter",
+      "hasSeo": true,
+      "wordCount": 949,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 180,
+      "slug": "color-csv-exporter",
+      "name": "Color CSV Exporter",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 925,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 181,
+      "slug": "color-array-generator",
+      "name": "Color Array Generator",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorJsonGenerator",
+      "hasSeo": true,
+      "wordCount": 799,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 182,
+      "slug": "color-object-generator",
+      "name": "Color Object Generator",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorJsonGenerator",
+      "hasSeo": true,
+      "wordCount": 852,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 183,
+      "slug": "color-palette-json-exporter",
+      "name": "Color Palette JSON Exporter",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 837,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 184,
+      "slug": "color-palette-css-exporter",
+      "name": "Color Palette CSS Exporter",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssVariablesExporter",
+      "hasSeo": true,
+      "wordCount": 873,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 185,
+      "slug": "color-palette-svg-exporter",
+      "name": "Color Palette SVG Exporter",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 854,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 186,
+      "slug": "color-palette-png-generator",
+      "name": "Color Palette PNG Generator",
+      "category": "data",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteExport",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 187,
+      "slug": "random-color-generator",
+      "name": "Random Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RandomColor",
+      "hasSeo": true,
+      "wordCount": 839,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 188,
+      "slug": "random-accessible-color-generator",
+      "name": "Random Accessible Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AccessiblePaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 839,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 189,
+      "slug": "lucky-color-generator",
+      "name": "Lucky Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "LuckyColorGenerator",
+      "hasSeo": true,
+      "wordCount": 832,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 190,
+      "slug": "daily-color-generator",
+      "name": "Daily Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "RandomColor",
+      "hasSeo": true,
+      "wordCount": 772,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 191,
+      "slug": "color-of-the-year-browser",
+      "name": "Color of the Year Browser",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorOfTheYear",
+      "hasSeo": true,
+      "wordCount": 950,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 192,
+      "slug": "color-name-generator",
+      "name": "Color Name Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NameGen",
+      "hasSeo": true,
+      "wordCount": 832,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 193,
+      "slug": "flag-color-extractor",
+      "name": "Flag Color Extractor",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "FlagExplorer",
+      "hasSeo": true,
+      "wordCount": 868,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 194,
+      "slug": "brand-color-library",
+      "name": "Brand Color Library",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "BrandColorLibrary",
+      "hasSeo": true,
+      "wordCount": 826,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 195,
+      "slug": "hair-color-reference",
+      "name": "Hair Color Reference",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 928,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 196,
+      "slug": "eye-color-reference",
+      "name": "Eye Color Reference",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 872,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 197,
+      "slug": "cultural-color-palettes",
+      "name": "Cultural Color Palettes",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CulturalPalettes",
+      "hasSeo": true,
+      "wordCount": 862,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 198,
+      "slug": "rgb-cube-visualizer",
+      "name": "RGB Cube Visualizer",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "InteractiveColorWheel",
+      "hasSeo": true,
+      "wordCount": 892,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 199,
+      "slug": "hue-circle-interactive",
+      "name": "Hue Circle Interactive",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorWheel",
+      "hasSeo": true,
+      "wordCount": 864,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 200,
+      "slug": "color-blending-art-tool",
+      "name": "Color Blending Art Tool",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorBlender",
+      "hasSeo": true,
+      "wordCount": 834,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 201,
+      "slug": "color-memory-game",
+      "name": "Color Memory Game",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorMemoryGame",
+      "hasSeo": true,
+      "wordCount": 831,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 202,
+      "slug": "pastel-color-generator",
+      "name": "Pastel Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PastelPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 931,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 203,
+      "slug": "neon-color-generator",
+      "name": "Neon Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NeonPaletteGenerator",
+      "hasSeo": true,
+      "wordCount": 864,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 204,
+      "slug": "muted-color-generator",
+      "name": "Muted Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "StyledColor",
+      "hasSeo": true,
+      "wordCount": 904,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 205,
+      "slug": "warm-color-generator",
+      "name": "Warm Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "StyledColor",
+      "hasSeo": true,
+      "wordCount": 850,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 206,
+      "slug": "cool-color-generator",
+      "name": "Cool Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "StyledColor",
+      "hasSeo": true,
+      "wordCount": 1016,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 207,
+      "slug": "earth-tone-color-generator",
+      "name": "Earth Tone Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ThemedPalette",
+      "hasSeo": true,
+      "wordCount": 956,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 208,
+      "slug": "color-matching-game",
+      "name": "Color Matching Game",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorMatchingGame",
+      "hasSeo": true,
+      "wordCount": 788,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 209,
+      "slug": "color-harmony-generator",
+      "name": "Color Harmony Generator",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HarmonyVisualizer",
+      "hasSeo": true,
+      "wordCount": 821,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 210,
+      "slug": "color-wheel-theory-guide",
+      "name": "Color Wheel Theory Guide",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorWheel",
+      "hasSeo": true,
+      "wordCount": 839,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 211,
+      "slug": "simultaneous-contrast-visualizer",
+      "name": "Simultaneous Contrast Visualizer",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SimultaneousContrast",
+      "hasSeo": true,
+      "wordCount": 917,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 212,
+      "slug": "bezold-effect-visualizer",
+      "name": "Bezold Effect Visualizer",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SimultaneousContrast",
+      "hasSeo": true,
+      "wordCount": 809,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 213,
+      "slug": "color-afterimage-tool",
+      "name": "Color Afterimage Tool",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AfterimageSimulator",
+      "hasSeo": true,
+      "wordCount": 819,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 214,
+      "slug": "color-context-simulator",
+      "name": "Color Context Simulator",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorContext",
+      "hasSeo": true,
+      "wordCount": 810,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 215,
+      "slug": "just-noticeable-difference-calculator",
+      "name": "Just Noticeable Difference Calculator",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorDistance",
+      "hasSeo": true,
+      "wordCount": 849,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 216,
+      "slug": "color-rendering-index-reference",
+      "name": "Color Rendering Index Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPsychology",
+      "hasSeo": true,
+      "wordCount": 862,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 217,
+      "slug": "munsell-color-system-reference",
+      "name": "Munsell Color System Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HtmlColorReference",
+      "hasSeo": true,
+      "wordCount": 833,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 218,
+      "slug": "natural-color-system-reference",
+      "name": "Natural Color System Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HtmlColorReference",
+      "hasSeo": true,
+      "wordCount": 792,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 219,
+      "slug": "pantone-to-hex-reference",
+      "name": "Pantone to HEX Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NearestColorFinder",
+      "hasSeo": true,
+      "wordCount": 864,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 220,
+      "slug": "ral-to-hex-reference",
+      "name": "RAL to HEX Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NearestColorFinder",
+      "hasSeo": true,
+      "wordCount": 830,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 221,
+      "slug": "color-gamut-visualizer",
+      "name": "Color Gamut Visualizer",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorGamutChecker",
+      "hasSeo": true,
+      "wordCount": 867,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 222,
+      "slug": "color-symbolism-reference",
+      "name": "Color Symbolism Reference",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPsychology",
+      "hasSeo": true,
+      "wordCount": 813,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 223,
+      "slug": "color-naming-history-tool",
+      "name": "Color Naming History Tool",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "HtmlColorReference",
+      "hasSeo": true,
+      "wordCount": 831,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 224,
+      "slug": "color-trend-analyzer",
+      "name": "Color Trend Analyzer",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorOfTheYear",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 225,
+      "slug": "color-from-text-mood-tool",
+      "name": "Color from Text/Mood Tool",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "MoodColorGenerator",
+      "hasSeo": true,
+      "wordCount": 826,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 226,
+      "slug": "color-blindness-test-ishihara",
+      "name": "Color Blindness Test (Ishihara-style)",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorBlindnessSim",
+      "hasSeo": true,
+      "wordCount": 830,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 227,
+      "slug": "css-named-colors-reference",
+      "name": "CSS Named Colors Reference",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "NamedColors",
+      "hasSeo": true,
+      "wordCount": 861,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 228,
+      "slug": "web-safe-color-palette",
+      "name": "Web Safe Color Palette",
+      "category": "designsys",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "WebSafeColors",
+      "hasSeo": true,
+      "wordCount": 871,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 229,
+      "slug": "color-format-validator",
+      "name": "Color Format Validator",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorFormatValidator",
+      "hasSeo": true,
+      "wordCount": 872,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 230,
+      "slug": "image-recolor-tool",
+      "name": "Image Recolor Tool",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ImageRecolor",
+      "hasSeo": true,
+      "wordCount": 911,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 231,
+      "slug": "color-histogram",
+      "name": "Color Histogram",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorHistogram",
+      "hasSeo": true,
+      "wordCount": 846,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 232,
+      "slug": "dominant-color-finder",
+      "name": "Dominant Color Finder",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "DominantColor",
+      "hasSeo": true,
+      "wordCount": 993,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 233,
+      "slug": "additive-color-mixer",
+      "name": "Additive Color Mixer",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AdditiveMixer",
+      "hasSeo": true,
+      "wordCount": 849,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 234,
+      "slug": "subtractive-color-mixer",
+      "name": "Subtractive Color Mixer",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "SubtractiveMixer",
+      "hasSeo": true,
+      "wordCount": 862,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 235,
+      "slug": "cmyk-channel-mixer",
+      "name": "CMYK Channel Mixer",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CMYKChannelMixer",
+      "hasSeo": true,
+      "wordCount": 863,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 236,
+      "slug": "palette-importer",
+      "name": "Palette Importer",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteImporter",
+      "hasSeo": true,
+      "wordCount": 820,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 237,
+      "slug": "palette-sorter",
+      "name": "Palette Sorter",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteSorter",
+      "hasSeo": true,
+      "wordCount": 828,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 238,
+      "slug": "palette-comparison",
+      "name": "Palette Comparison",
+      "category": "palettes",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteComparison",
+      "hasSeo": true,
+      "wordCount": 798,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 239,
+      "slug": "palette-balance-analyzer",
+      "name": "Palette Balance Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteBalance",
+      "hasSeo": true,
+      "wordCount": 922,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 240,
+      "slug": "palette-accessibility-checker",
+      "name": "Palette Accessibility Checker",
+      "category": "accessibility",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PaletteAccessibility",
+      "hasSeo": true,
+      "wordCount": 1000,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 241,
+      "slug": "visual-weight-analyzer",
+      "name": "Visual Weight Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "VisualWeight",
+      "hasSeo": true,
+      "wordCount": 861,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 242,
+      "slug": "warm-cool-analyzer",
+      "name": "Warm vs Cool Analyzer",
+      "category": "analysis",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "WarmCoolAnalyzer",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 243,
+      "slug": "gradient-interpolator",
+      "name": "Gradient Interpolator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientInterpolator",
+      "hasSeo": true,
+      "wordCount": 899,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 244,
+      "slug": "text-gradient-generator",
+      "name": "Text Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TextGradient",
+      "hasSeo": true,
+      "wordCount": 896,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 245,
+      "slug": "transparent-gradient-generator",
+      "name": "Transparent Gradient Generator",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "TransparentGradient",
+      "hasSeo": true,
+      "wordCount": 876,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 246,
+      "slug": "gradient-reverser",
+      "name": "Gradient Reverser",
+      "category": "gradients",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "GradientReverser",
+      "hasSeo": true,
+      "wordCount": 950,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 247,
+      "slug": "css-border-color-generator",
+      "name": "CSS Border Color Generator",
+      "category": "css",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssBorderGenerator",
+      "hasSeo": true,
+      "wordCount": 1011,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 248,
+      "slug": "css-filter-generator",
+      "name": "CSS Filter Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssFilterGenerator",
+      "hasSeo": true,
+      "wordCount": 886,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 249,
+      "slug": "css-backdrop-filter-generator",
+      "name": "CSS Backdrop Filter Generator",
+      "category": "effects",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "CssBackdropFilter",
+      "hasSeo": true,
+      "wordCount": 919,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 250,
+      "slug": "alpha-color-generator",
+      "name": "Alpha Color Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "AlphaColorGenerator",
+      "hasSeo": true,
+      "wordCount": 908,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 251,
+      "slug": "color-variations-generator",
+      "name": "Color Variations Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorVariations",
+      "hasSeo": true,
+      "wordCount": 1018,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 252,
+      "slug": "color-shift-generator",
+      "name": "Color Shift Generator",
+      "category": "manipulation",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorShiftGenerator",
+      "hasSeo": true,
+      "wordCount": 952,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 253,
+      "slug": "primary-secondary-tertiary-colors",
+      "name": "Primary, Secondary & Tertiary Colors",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "PrimarySecondaryTertiary",
+      "hasSeo": true,
+      "wordCount": 942,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 254,
+      "slug": "oklch-color-playground",
+      "name": "OKLCH Color Playground",
+      "category": "theory",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ColorPlayground",
+      "hasSeo": true,
+      "wordCount": 958,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 255,
+      "slug": "zodiac-color-generator",
+      "name": "Zodiac Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "ZodiacColor",
+      "hasSeo": true,
+      "wordCount": 822,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 256,
+      "slug": "birth-month-color-generator",
+      "name": "Birth Month Color Generator",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "BirthMonthColor",
+      "hasSeo": true,
+      "wordCount": 843,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 257,
+      "slug": "emotion-color-finder",
+      "name": "Emotion Color Finder",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "EmotionColorFinder",
+      "hasSeo": true,
+      "wordCount": 842,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    },
+    {
+      "idx": 258,
+      "slug": "lucky-number-color",
+      "name": "Lucky Number Color",
+      "category": "fun",
+      "status": "live",
+      "isLive": true,
+      "hasComponent": true,
+      "compName": "LuckyNumberColor",
+      "hasSeo": true,
+      "wordCount": 853,
+      "inSitemap": true,
+      "crossDomain": {
+        "isNonCanonical": false,
+        "canonicalDomain": "colors"
+      },
+      "heldBack": false
+    }
+  ]
+}

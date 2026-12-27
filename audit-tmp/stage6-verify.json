@@ -1,0 +1,25 @@
+{
+  "adsenseChecks": {
+    "rawKeepHasScript": false,
+    "rawHoldHasScript": false,
+    "rawPrivacyHasScript": false,
+    "raw404HasScript": false,
+    "clientKeepHasScript": true,
+    "clientNavPrivacyHasScript": false,
+    "clientHoldHasScript": false,
+    "clientHoldNoAdsAttr": true,
+    "client404HasScript": false
+  },
+  "trustStatuses": {
+    "/privacy-policy": 200,
+    "/terms-of-service": 200,
+    "/about": 200,
+    "/contact": 200,
+    "/ads.txt": 200,
+    "/robots.txt": 200
+  },
+  "adsTxt": "google.com, pub-2583149493013973, DIRECT, f08c47fec0942fa0",
+  "robotsAllowsAdsTxt": true,
+  "colorSitemapFiles": 12,
+  "colorSitemapUrls": 120
+}
