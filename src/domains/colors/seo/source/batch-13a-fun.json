@@ -15,7 +15,7 @@
       "Copy any value you want to keep from its swatch.",
       "Press the button to replace the whole set with ten new colours."
     ],
-    "whenToUse": "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}.",
+    "whenToUse": "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{birth-month-color-generator|birth month color generator}}, or pair it with the {{color-matching-game|color matching game}}, or pair it with the {{color-memory-game|color memory game}}, or pair it with the {{cool-color-generator|cool color generator}}, or pair it with the {{earth-tone-color-generator|earth tone color generator}}, or pair it with the {{emotion-color-finder|emotion color finder}}, or pair it with the {{lucky-color-generator|lucky color generator}}, or pair it with the {{lucky-number-color|lucky number color}}, or pair it with the {{muted-color-generator|muted color generator}}, or pair it with the {{neon-color-generator|neon color generator}}, or pair it with the {{pastel-color-generator|pastel color generator}}, or pair it with the {{rgb-cube-visualizer|rgb cube visualizer}}, or pair it with the {{warm-color-generator|warm color generator}}, or pair it with the {{zodiac-color-generator|zodiac color generator}}.",
     "faqs": [
       {
         "q": "How many colours are generated?",
@@ -94,7 +94,7 @@
       "Read the swatch and its hex value.",
       "Copy the value if you want to keep it — rolling again replaces it with no way back."
     ],
-    "whenToUse": "Use this when you need an arbitrary colour quickly or want to break out of a decision loop. Use a themed, palette or accessible generator when the colour has to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}.",
+    "whenToUse": "Use this when you need an arbitrary colour quickly or want to break out of a decision loop. Use a themed, palette or accessible generator when the colour has to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{random-color-generator|random color generator}}.",
     "faqs": [
       {
         "q": "Is the colour constrained in any way?",

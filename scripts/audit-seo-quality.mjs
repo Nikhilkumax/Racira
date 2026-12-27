@@ -425,7 +425,9 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [], 
     if (em > 0) bad(`${em} emphasis tag(s) in the SEO band`);
     if (/\{\{/.test(band)) bad("unresolved {{slug|display}} syntax in the SEO band");
     if (publishedSlugs) {
-      const proseLinks = [...band.matchAll(/href="\/audio\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+      const proseLinks = [...band.matchAll(/href="\/(audio|colors)\/([a-z0-9-]+)"/g)]
+        .filter((match) => match[1] === cfg.marker)
+        .map((match) => match[2]);
       const allowedProseLinks = [...(e.whenToUse || "").matchAll(/\{\{([a-z0-9-]+)\|/g)]
         .map((match) => match[1])
         .filter((slug) => publishedSlugs.has(slug));
@@ -805,20 +807,20 @@ async function run() {
       `inventory: ${liveRegistry.length} live registry slugs = ${slugs.length} authored entries; ${soonCount} soon tool(s) excluded`,
     );
 
-    const publishedSlugs = cfg.marker === "audio"
-      ? new Set(JSON.parse(readFileSync(join(ROOT, "src/generated/live-manifest.json"), "utf8")).audio.tools)
+    const publishedSlugs = cfg.marker === "audio" || cfg.marker === "colors"
+      ? new Set(JSON.parse(readFileSync(join(ROOT, "src/generated/live-manifest.json"), "utf8"))[cfg.marker].tools)
       : undefined;
     const publishedEntries = publishedSlugs ? entries.filter((entry) => publishedSlugs.has(entry.slug)) : entries;
     if (publishedSlugs) {
       for (const slug of publishedSlugs) {
         if (!authored.has(slug)) {
-          console.error(`Audio: published tool "${slug}" has no authored SEO entry`);
+          console.error(`${cfg.label}: published tool "${slug}" has no authored SEO entry`);
           hardFailures++;
         }
       }
       for (const slug of slugs) {
         if (!publishedSlugs.has(slug) && existsSync(join(ROOT, cfg.builtDir, `${slug}.html`))) {
-          console.error(`Audio: hidden tool "${slug}" has built HTML`);
+          console.error(`${cfg.label}: hidden tool "${slug}" has built HTML`);
           hardFailures++;
         }
       }
@@ -850,9 +852,11 @@ async function run() {
         })();
     const catVerify = OPTS.pagesOnly ? null : verifyCategoryMethod({ entries: publishedEntries, pages, bySlug });
 
-    const graphFailures =
-      (graph?.problems.length ?? 0) +
-      (cfg.gateGraph ? (graph?.orphans.length ?? 0) + (graph?.thin.length ?? 0) : 0);
+    // Hidden Colors entries retain valid authored links. Public pages can stop
+    // linking to them without failing the inbound coverage gate.
+    const graphGaps = [...(graph?.orphans ?? []), ...(graph?.thin ?? [])]
+      .filter((slug) => cfg.marker !== "colors" || publishedSlugs?.has(slug));
+    const graphFailures = (graph?.problems.length ?? 0) + (cfg.gateGraph ? graphGaps.length : 0);
     const parityFailures = pagesResult?.findings.length ?? 0;
     const catFailures = catVerify?.findings.filter((f) => !f.includes("no category breadcrumb")).length ?? 0;
     hardFailures += graphFailures + parityFailures + catFailures;

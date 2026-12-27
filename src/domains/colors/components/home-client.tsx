@@ -2,23 +2,12 @@
 
 import { CategorySearch } from "@/components/CategorySearch";
 import { CategorySection } from "@/components/shared/CategorySection";
-import { TOOLS } from "@/domains/colors/registry";
+import { publicColorTools, publicColorCategories } from "@/domains/colors/registry";
 import { COLORS_SITE } from "@/domains/colors/site";
-import { onlyLive } from "@/lib/tools/liveToolFilters";
 import { CATEGORY_META } from "@/domains/colors/registry/types";
-import type { ToolCategory } from "@/domains/colors/registry/types";
 
 export function HomeClient() {
-  const order: ToolCategory[] = [
-    "pickers", "palettes", "accessibility", "analysis", "manipulation",
-    "gradients", "effects", "css", "designsys", "data", "fun", "theory",
-  ];
-  
-  const grouped = order.map((cat) => ({
-    cat,
-    tools: TOOLS.filter((t) => t.category === cat),
-  }));
-  const liveColorCount = onlyLive(TOOLS, "colors").length;
+  const liveColorCount = publicColorTools.length;
 
   return (
     <div className="min-h-screen bg-background">
@@ -35,7 +24,7 @@ export function HomeClient() {
             <CategorySearch 
               categorySlug="colors" 
               placeholder={liveColorCount > 0 ? `Search ${liveColorCount} color tools...` : "Search color tools..."} 
-              registry={TOOLS.map(t => ({ 
+              registry={publicColorTools.map(t => ({
                 name: t.name, 
                 description: t.description, 
                 slug: t.slug, 
@@ -48,13 +37,12 @@ export function HomeClient() {
         </section>
 
         <div className="racira-page-container space-y-14 pb-16">
-          {grouped.map(({ cat, tools }) => {
-            const meta = CATEGORY_META[cat];
+          {publicColorCategories.map(({ key, label, tools }) => {
             return (
               <CategorySection
-                key={cat}
+                key={key}
                 section={{
-                  title: meta.label,
+                  title: label,
                   tools: tools
                 }}
                 basePath="/colors"

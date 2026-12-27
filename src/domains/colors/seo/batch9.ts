@@ -114,7 +114,7 @@ export const SEO_BATCH_9: Record<string, ToolSeo> = {
       { step: "Reach for the tint or tone generator when the ramp should get lighter or duller instead." },
     ],
     whenToUse:
-      "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the {{palette-importer|palette importer}} is the route in when the base arrives as a list.",
+      "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the palette importer is the route in when the base arrives as a list, or pair it with the {{color-inverter|color inverter}}, or pair it with the {{color-mixer-2|color mixer (2 colors)}}.",
     faqs: [
       {
         q: "How many shades are produced?",

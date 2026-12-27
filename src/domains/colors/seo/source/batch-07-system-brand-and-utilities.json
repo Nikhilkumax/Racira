@@ -55,7 +55,7 @@
       "Copy the tailwind.config.js snippet from the output panel.",
       "Paste it into the theme's extend block and keep the generated values under source control."
     ],
-    "whenToUse": "Use this when a Tailwind project needs a brand scale from a single hue. The {{css-color-variables-generator|CSS variables generator}} writes custom properties instead, the {{material-palette-generator|Material palette generator}} produces a ten-step ramp with conventional step names, and the {{palette-accessibility-checker|palette accessibility checker}} shows which steps can carry text.",
+    "whenToUse": "Use this when a Tailwind project needs a brand scale from a single hue. The {{css-color-variables-generator|CSS variables generator}} writes custom properties instead, the Material palette generator produces a ten-step ramp with conventional step names, and the palette accessibility checker shows which steps can carry text.",
     "faqs": [
       {
         "q": "Why are the steps not evenly spaced in lightness?",
@@ -95,7 +95,7 @@
       "Copy the hex values, and keep the name with them so the palette can be regenerated.",
       "Add tonal steps from the shade tools if the product needs more than five values."
     ],
-    "whenToUse": "Use this when a project needs plausible brand colours before a brand exists. The {{random-palette-generator|random palette generator}} rolls without a tie to any input, the {{palette-comparison|palette comparison}} tool measures how far a generated set sits from the real one, and the {{color-shades-generator|shades generator}} extends any slot into a usable tonal ladder.",
+    "whenToUse": "Use this when a project needs plausible brand colours before a brand exists. The {{random-palette-generator|random palette generator}} rolls without a tie to any input, the palette comparison tool measures how far a generated set sits from the real one, and the {{color-shades-generator|shades generator}} extends any slot into a usable tonal ladder.",
     "faqs": [
       {
         "q": "Is the palette random?",

@@ -6,6 +6,8 @@ import { isTierHeldBack } from "./guideTiers";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 import { isAudioAllowed } from "@/domains/audio/allowlist";
+import { isColorAllowed } from "@/domains/colors/allowlist";
+import { isColorHeld } from "@/domains/colors/hold";
 
 const holdbackMap: Record<string, Set<string>> = {};
 for (const [domain, slugs] of Object.entries(
@@ -25,6 +27,7 @@ export function getCrossDomainCanonical(slug: string) {
   const entry = crossDomainMap[slug];
   if (entry?.canonicalDomain === "developers" && !isDeveloperAllowed(slug)) return undefined;
   if (entry?.canonicalDomain === "audio" && !isAudioAllowed(slug)) return undefined;
+  if (entry?.canonicalDomain === "colors" && !isColorAllowed(slug)) return undefined;
   return entry;
 }
 
@@ -51,6 +54,7 @@ export function isAdEligible(
   if (!isLiveTool(tool, domain)) return false;
   if (!isPublicCategory(domain)) return false;
   if (domain === "calculator" && isAliasSlug(tool.slug)) return false;
+  if (domain === "colors" && isColorHeld(tool.slug)) return false;
   const crossEntry = getCrossDomainCanonical(tool.slug);
   if (crossEntry && crossEntry.nonCanonicalDomains.includes(domain)) return false;
   if (isHeldBack(domain, tool.slug)) return false;

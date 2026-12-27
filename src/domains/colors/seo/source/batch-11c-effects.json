@@ -16,7 +16,7 @@
       "Raise Blur until the backdrop softens; check that text on the panel still reads.",
       "Copy the block — the tint, blur, prefixed blur, hairline border and radius all come with it."
     ],
-    "whenToUse": "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the {{frosted-glass-generator|frosted glass generator}} treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the {{shadow-color-generator|shadow color generator}} derives.",
+    "whenToUse": "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the frosted glass generator treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the shadow color generator derives, or pair it with the {{neumorphism-generator|neumorphism generator}}.",
     "faqs": [
       {
         "q": "Why is the tint written as an eight-digit hex?",
@@ -57,7 +57,7 @@
       "Adjust Blur for softness; a blur much larger than the distance gives the pillow-like look.",
       "Copy the block and add an inset variant by hand if you need a pressed state."
     ],
-    "whenToUse": "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the {{shadow-color-generator|shadow color generator}} derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
+    "whenToUse": "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the shadow color generator derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
     "faqs": [
       {
         "q": "Why does the element need the same colour as its background?",
@@ -137,7 +137,7 @@
       "Adjust blur to soften the edge and spread to grow or shrink the silhouette.",
       "Copy the generated box-shadow declaration into your stylesheet."
     ],
-    "whenToUse": "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the {{css-border-color-generator|CSS border color generator}} covers width, style and radius, and a washed shadow that has to be softened further is the {{frosted-glass-generator|frosted glass generator}}'s kind of surface.",
+    "whenToUse": "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the CSS border color generator covers width, style and radius, and a washed shadow that has to be softened further is the frosted glass generator's kind of surface, or pair it with the {{color-overlay-generator|color overlay generator}}.",
     "faqs": [
       {
         "q": "Why is the shadow always semi-transparent?",
@@ -215,7 +215,7 @@
       "Choose the overlay color, its opacity, and a blend mode — multiply for depth, screen for lift, hue for recoloring.",
       "Tune until text readability and image visibility balance, then copy the CSS recipe."
     ],
-    "whenToUse": "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the {{gradient-overlay-generator|gradient overlay generator}} builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
+    "whenToUse": "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the gradient overlay generator builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
     "faqs": [
       {
         "q": "Which blend mode should I start with?",
@@ -296,7 +296,7 @@
       "Set the overlay's opacity with the slider.",
       "Pick a blend mode and judge the result in the preview."
     ],
-    "whenToUse": "Use this tool to preview how an overlay color and blend mode will look over an image before writing the CSS. Use an image recolouring tool when the pixels themselves need to change. When the effect should be a whole-image treatment rather than a layer, the {{duotone-generator|duotone generator}} maps the photograph onto two colours, and a tint that only has to fade is the {{transparent-gradient-generator|transparent gradient generator}}'s scrim.",
+    "whenToUse": "Use this tool to preview how an overlay color and blend mode will look over an image before writing the CSS. Use an image recolouring tool when the pixels themselves need to change. When the effect should be a whole-image treatment rather than a layer, the {{duotone-generator|duotone generator}} maps the photograph onto two colours, and a tint that only has to fade is the transparent gradient generator's scrim.",
     "faqs": [
       {
         "q": "How many blend modes are available?",
@@ -495,7 +495,7 @@
       "Copy the single-line declaration from the CSS card.",
       "Paste it into your stylesheet and delete any functions left at their neutral values."
     ],
-    "whenToUse": "Use this when you need a filter applied to an existing element you cannot recolour, such as a photograph or a vendor logo. Use the backdrop-filter generator when the goal is to blur or tint whatever sits behind an element instead. When the hue shift has to be precise rather than approximate, the {{hue-rotator|hue rotator}} works on the colour itself; when the target is what sits behind an element rather than inside it, the {{css-backdrop-filter-generator|CSS backdrop filter generator}} is the sibling property.",
+    "whenToUse": "Use this when you need a filter applied to an existing element you cannot recolour, such as a photograph or a vendor logo. Use the backdrop-filter generator when the goal is to blur or tint whatever sits behind an element instead. When the hue shift has to be precise rather than approximate, the hue rotator works on the colour itself; when the target is what sits behind an element rather than inside it, the {{css-backdrop-filter-generator|CSS backdrop filter generator}} is the sibling property.",
     "faqs": [
       {
         "q": "Why does the output always contain all five functions?",

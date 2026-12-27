@@ -95,7 +95,7 @@
       "Copy the hex values worth keeping before rolling again, since the old set is not recoverable.",
       "Build the rest deliberately — neutrals, shades and an order — from the keepers."
     ],
-    "whenToUse": "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the {{palette-locker|palette locker}} is where keepers go while the rest of the set is re-rolled.",
+    "whenToUse": "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the palette locker is where keepers go while the rest of the set is re-rolled.",
     "faqs": [
       {
         "q": "Are the five colours coordinated in any way?",
@@ -295,7 +295,7 @@
       "Copy the swatches worth keeping into a note or an imported palette, since the roll is not recoverable.",
       "Curate the collection later and develop one keeper with the tonal tools."
     ],
-    "whenToUse": "Use this as a lightweight habit for collecting colours you would not otherwise try. The {{random-palette-generator|random palette generator}} is the identical roll without the daily framing, the {{palette-importer|palette importer}} is where the keepers belong if the series should survive, and the {{seasonal-palette-generator|seasonal palette generator}} is the themed option when the palette should follow the calendar rather than the dice.",
+    "whenToUse": "Use this as a lightweight habit for collecting colours you would not otherwise try. The {{random-palette-generator|random palette generator}} is the identical roll without the daily framing, the palette importer is where the keepers belong if the series should survive, and the {{seasonal-palette-generator|seasonal palette generator}} is the themed option when the palette should follow the calendar rather than the dice.",
     "faqs": [
       {
         "q": "Is the palette tied to today's date?",
@@ -335,7 +335,7 @@
       "Copy the hex values that fit the design; regenerate by nudging the background if the roll is unpromising.",
       "Confirm each pair with the contrast checker, and add an APCA read if you need more than compliance."
     ],
-    "whenToUse": "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the {{10-color-palette-generator|10 colour palette generator}} builds a related hue family instead of a contrast-filtered set, and the {{wcag-21-aaa-checker|WCAG AAA checker}} is the tool when the requirement is 7:1 rather than 4.5:1.",
+    "whenToUse": "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the 10 colour palette generator builds a related hue family instead of a contrast-filtered set, and the WCAG AAA checker is the tool when the requirement is 7:1 rather than 4.5:1.",
     "faqs": [
       {
         "q": "What contrast threshold does it target?",

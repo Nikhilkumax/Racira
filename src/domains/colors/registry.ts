@@ -1,15 +1,17 @@
 import { Accessibility, AlignJustify, AlignLeft, AlignVerticalSpaceBetween, Aperture, Apple, ArrowLeftRight, Atom, Award, BarChart3, Blend, Book, BookOpen, Bookmark, Box, Boxes, Braces, Brain, Briefcase, Brush, Calculator, Calendar, Camera, CheckCircle2, CheckSquare, Circle, CircleDot, CircleFadingPlus, Clock, CloudRain, Code, Code2, Combine, Compass, Contrast, Cpu, Crosshair, Crown, Database, Download, Droplet, Eye, EyeOff, FileCode, FileCode2, FileDigit, FileImage, FileJson, FileText, Flame, FlaskConical, Flower2, Gamepad2, Gauge, Github, Glasses, Globe, Grid3x3, Hash, Heart, Hexagon, History, Image, Image as ImageIcon, ImagePlus, Kanban, Layers, Layers3, LayoutGrid, LayoutTemplate, Leaf, Lightbulb, List, ListChecks, ListFilter, ListOrdered, Map, Merge, Moon, Mountain, MousePointer2, MousePointerClick, Music, Package, PaintBucket, PaintRoller, Palette, Pencil, Pipette, Puzzle, Repeat, Replace, Rocket, RotateCcw, Ruler, ScanEye, ScanLine, Search, Settings2, Shuffle, Sigma, Skull, SlidersHorizontal, Smartphone, SmartphoneNfc, Smile, Snowflake, Sparkles, Spline, Square, Star, Stethoscope, Sun, SunDim, Sunrise, Sunset, Sword, Tag, Target, TreePine, TrendingDown, TrendingUp, Triangle, Type as TypeIcon, Unlock, Variable, View, Wand2, Waves, Wind, Zap, ZoomIn } from "lucide-react";
-import type { ToolDef } from "./registry/types";
+import { CATEGORY_META, type ToolCategory, type ToolDef } from "./registry/types";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { toSlug } from "@/lib/utils/slug";
 
 import {
-  ColorConverter, ColorInfo, NamedColors, RandomColor, ColorFormatValidator,
+  ColorConverter, ColorInfo, RelativeLuminanceCalculator, NamedColors, RandomColor, ColorFormatValidator,
   ColorMixer, ShadesGenerator, TintGenerator, ToneGenerator, LightenTool, DarkenTool,
   SaturationAdjuster, SaturationBooster, SaturationReducer, HueShift, HslChannelAdjuster, OpacityCalculator, ColorInverter, ColorReplacer, ImageRecolor,
-  ColorPicker, ImageColorPicker, MultiColorPicker, PixelColorPicker,
+  ColorPicker, ImageColorPicker, WebcamColorPicker, MultiColorPicker, PixelColorPicker,
   PaletteGenerator, makeHarmony,
   GradientGenerator, GradientPreviewer, GradientAngleCalc, CSSGradientExporter, makeGradient,
   SVGGradientExporter, CanvasGradientExporter, GradientImageExporter,
-  ContrastChecker, AccessiblePairFinder, ReadabilityChecker, ColorBlindnessSim, DuotoneGenerator,
+  ContrastChecker, AccessiblePairFinder, ReadabilityChecker, ColorBlindnessSim, IshiharaColorBlindnessTest, DuotoneGenerator,
   ExtractColors, PaletteFromImage, GradientFromImage, ImageTheme, ColorHistogram, DominantColor, AverageColor,
 } from "./registry/impl";
 import {
@@ -39,7 +41,7 @@ import {
   CVDProtanopia, CVDDeuteranopia, CVDTritanopia, CVDAchromatopsia,
   ColorTemperature, ColorGamutChecker, PrintColorAccuracy,
   CssShadowGenerator, CssBorderGenerator, CssFilterGenerator, CssBackdropFilter, ColorOnBackgroundPreview,
-  TailwindClassGenerator, makeVarGenerator, makeNativeColorExport,
+  TailwindClassGenerator, MaterialUiColorExporter, makeVarGenerator, makeNativeColorExport,
   GradientStopEditor, MeshGradient, GradientPresets, GradientInterpolator,
   GradientPaletteGenerator, TransparentGradient, TextGradient, BackgroundGradient,
   AnimatedGradient, GradientReverser, GradientNoise, GradientCollection,
@@ -82,7 +84,7 @@ const TOOLS_BASE: ToolDef[] = [
   { slug: "color-comparison-tool", name: "Color Comparison Tool", description: "Compare two colors side-by-side", category: "pickers", icon: ArrowLeftRight, component: ColorDistance, status: "live" },
   { slug: "color-stack-viewer", name: "Color Stack Viewer", description: "Stack colors and inspect them together", category: "pickers", icon: Layers3, component: MultiColorPicker, status: "live" },
   { slug: "image-color-picker", name: "Image Color Picker", description: "Pick colors directly from an image", category: "pickers", icon: ImageIcon, component: ImageColorPicker, status: "live" },
-  { slug: "webcam-color-picker", name: "Webcam Color Picker", description: "Pick colors from a webcam snapshot", category: "pickers", icon: Camera, component: ImageColorPicker, status: "live" },
+  { slug: "webcam-color-picker", name: "Webcam Color Picker", description: "Pick colors from a webcam snapshot", category: "pickers", icon: Camera, component: WebcamColorPicker, status: "live" },
   { slug: "color-preview-on-background", name: "Color Preview on Background", description: "Preview a color on any background", category: "pickers", icon: PaintBucket, component: ColorOnBackgroundPreview, status: "live" },
 
   // ===== Palette Tools (32) =====
@@ -148,7 +150,7 @@ const TOOLS_BASE: ToolDef[] = [
   { slug: "color-psychology-reference", name: "Color Psychology Reference", description: "Explore the psychology of any color", category: "analysis", icon: Lightbulb, component: ColorPsychology, status: "live" },
   { slug: "seasonal-color-finder", name: "Seasonal Color Finder", description: "Find the season a color belongs to", category: "analysis", icon: Leaf, component: SeasonalPaletteGenerator, status: "live" },
   { slug: "skin-tone-color-finder", name: "Skin Tone Color Finder", description: "Match a color to a skin tone scale", category: "analysis", icon: Heart, component: skinTones, status: "live" },
-  { slug: "relative-luminance-calculator", name: "Relative Luminance Calculator", description: "Compute relative luminance of any color", category: "analysis", icon: Sun, component: ColorInfo, status: "live" },
+  { slug: "relative-luminance-calculator", name: "Relative Luminance Calculator", description: "Compute relative luminance of any color", category: "analysis", icon: Sun, component: RelativeLuminanceCalculator, status: "live" },
   { slug: "perceptual-lightness-calculator", name: "Perceptual Lightness Calculator", description: "Compute OKLCH perceptual lightness", category: "analysis", icon: Sunset, component: ColorInfo, status: "live" },
   { slug: "color-distance-calculator", name: "Color Distance Calculator", description: "Compute perceptual distance between two colors", category: "analysis", icon: Ruler, component: ColorDistance, status: "live" },
   { slug: "color-gamut-checker", name: "Color Gamut Checker", description: "Check if a color sits inside common gamuts", category: "analysis", icon: ScanLine, component: ColorGamutChecker, status: "live" },
@@ -243,7 +245,7 @@ const TOOLS_BASE: ToolDef[] = [
   { slug: "figma-token-generator", name: "Figma Token Generator", description: "Export design tokens for Figma plugins", category: "css", icon: Pencil, component: FigmaExport, status: "live" },
   { slug: "style-dictionary-format-generator", name: "Style Dictionary Format Generator", description: "Export tokens in Style Dictionary format", category: "css", icon: Book, component: DesignTokenGenerator, status: "live" },
   { slug: "tailwind-css-color-exporter", name: "Tailwind CSS Color Exporter", description: "Export a palette as Tailwind config", category: "css", icon: Wind, component: TailwindColorExporter, status: "live" },
-  { slug: "material-ui-color-exporter", name: "Material UI Color Exporter", description: "Export a palette in Material UI format", category: "css", icon: LayoutTemplate, component: TailwindClassGenerator, status: "live" },
+  { slug: "material-ui-color-exporter", name: "Material UI Color Exporter", description: "Export a palette in Material UI format", category: "css", icon: LayoutTemplate, component: MaterialUiColorExporter, status: "live" },
   { slug: "chakra-ui-color-exporter", name: "Chakra UI Color Exporter", description: "Export a palette for Chakra UI", category: "css", icon: Zap, component: TailwindClassGenerator, status: "live" },
   { slug: "shadcn-ui-color-exporter", name: "Shadcn/ui Color Exporter", description: "Export shadcn/ui CSS variables", category: "css", icon: Box, component: CssVariablesExporter, status: "live" },
   { slug: "bootstrap-color-exporter", name: "Bootstrap Color Exporter", description: "Export a palette as Bootstrap colors", category: "css", icon: Package, component: CssVariablesExporter, status: "live" },
@@ -319,7 +321,7 @@ const TOOLS_BASE: ToolDef[] = [
   { slug: "color-naming-history-tool", name: "Color Naming History Tool", description: "Browse the history of color names", category: "theory", icon: Clock, component: HtmlColorReference, status: "live" },
   { slug: "color-trend-analyzer", name: "Color Trend Analyzer", description: "Analyze the trends in color over time", category: "theory", icon: BarChart3, component: ColorOfTheYear, status: "live" },
   { slug: "color-from-text-mood-tool", name: "Color from Text/Mood Tool", description: "Generate a palette from a text mood", category: "theory", icon: Sparkles, component: MoodColorGenerator, status: "live" },
-  { slug: "color-blindness-test-ishihara", name: "Color Blindness Test (Ishihara-style)", description: "Take an Ishihara-style color blindness test", category: "theory", icon: CircleFadingPlus, component: ColorBlindnessSim, status: "live" },
+  { slug: "color-blindness-test-ishihara", name: "Color Blindness Test (Ishihara-style)", description: "Take an Ishihara-style color blindness test", category: "theory", icon: CircleFadingPlus, component: IshiharaColorBlindnessTest, status: "live" },
 
   // ===== Newly registered tools (audit easy-tier) =====
   { slug: "css-named-colors-reference", name: "CSS Named Colors Reference", description: "Browse and search the full CSS named-color list", category: "analysis", icon: Tag, component: NamedColors, status: "live" },
@@ -370,10 +372,19 @@ export const TOOLS_BY_SLUG: Record<string, ToolDef> = Object.fromEntries(
   TOOLS.map((t) => [(t as any).slug, t]),
 );
 
-export function toolsByCategory(): Record<string, ToolDef[]> {
+export function toolsByCategory(tools = TOOLS): Record<string, ToolDef[]> {
   const out: Record<string, ToolDef[]> = {};
-  for (const t of TOOLS) {
-    (out[(t as any).category] ||= []).push(t);
+  for (const tool of tools) {
+    (out[tool.category] ||= []).push(tool);
   }
   return out;
 }
+
+export const publicColorTools = TOOLS.filter((tool) => isLiveTool(tool, "colors") && tool.component);
+const publicToolsByCategory = toolsByCategory(publicColorTools);
+
+export const publicColorCategories = (Object.keys(CATEGORY_META) as ToolCategory[]).flatMap((key) => {
+  const tools = publicToolsByCategory[key];
+  const { label } = CATEGORY_META[key];
+  return tools?.length ? [{ key, label, slug: toSlug(label), tools }] : [];
+});

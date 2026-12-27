@@ -68,7 +68,7 @@ export const SEO_BATCH_1: Record<string, ToolSeo> = {
       { step: "Confirm each pair with the contrast checker, and add an APCA read if you need more than compliance." },
     ],
     whenToUse:
-      "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the {{10-color-palette-generator|10 colour palette generator}} builds a related hue family instead of a contrast-filtered set, and the {{wcag-21-aaa-checker|WCAG AAA checker}} is the tool when the requirement is 7:1 rather than 4.5:1.",
+      "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the 10 colour palette generator builds a related hue family instead of a contrast-filtered set, and the WCAG AAA checker is the tool when the requirement is 7:1 rather than 4.5:1.",
     faqs: [
       {
         q: "What contrast threshold does it target?",
@@ -239,7 +239,7 @@ export const SEO_BATCH_1: Record<string, ToolSeo> = {
       { step: "Copy the hex value from any swatch you want to keep." },
     ],
     whenToUse:
-      "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} if the strip needs an order.",
+      "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the strip needs an order.",
     faqs: [
       {
         q: "Why is the base in the middle of the strip?",

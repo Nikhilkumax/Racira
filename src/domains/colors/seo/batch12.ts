@@ -27,7 +27,7 @@ export const SEO_BATCH_12: Record<string, ToolSeo> = {
       { step: "Judge the preview block as well as the numbers, since a pair can pass at 4.5 to 1 and still read thinly at small sizes." },
     ],
     whenToUse:
-      "Use the contrast checker as the general-purpose gate for a single text-and-background pair, because it answers every WCAG 2.x threshold at once and does not commit you to one level. Reach for the {{contrast-ratio-calculator|contrast ratio calculator}} when the ratio itself is the deliverable, and the {{wcag-21-aa-checker|WCAG 2.1 AA checker}} or {{wcag-21-aaa-checker|WCAG 2.1 AAA checker}} when a project has already committed to one level and you want a single verdict. Pairs that involve a visible boundary rather than text belong with the {{ui-component-contrast-checker|UI component contrast checker}} and {{focus-indicator-contrast-checker|focus indicator contrast checker}}, and any pair you suspect survives contrast but fails real reading should go through the {{text-readability-checker|text readability checker}}.",
+      "Use the contrast checker as the general-purpose gate for a single text-and-background pair, because it answers every WCAG 2.x threshold at once and does not commit you to one level. Reach for the contrast ratio calculator when the ratio itself is the deliverable, and the WCAG 2.1 AA checker or WCAG 2.1 AAA checker when a project has already committed to one level and you want a single verdict. Pairs that involve a visible boundary rather than text belong with the UI component contrast checker and focus indicator contrast checker, and any pair you suspect survives contrast but fails real reading should go through the text readability checker, or pair it with the {{minimum-contrast-auto-fixer|minimum contrast auto-fixer}}, or pair it with the {{color-blindness-simulator|color blindness simulator}}.",
     faqs: [
       {
         q: "Why does a pair pass AA but fail AAA?",
@@ -113,7 +113,7 @@ export const SEO_BATCH_12: Record<string, ToolSeo> = {
       { step: "Add a near-black ink and, if needed, a tonal ladder from the shade tools." },
     ],
     whenToUse:
-      "Use this when trust and legibility outrank memorability — finance, health, government and enterprise products. The {{dark-mode-palette-generator|dark mode palette generator}} adapts the same surfaces for a night theme, the {{color-shades-generator|shades generator}} builds the extra tonal steps a status system needs, and the {{palette-accessibility-checker|palette accessibility checker}} audits the values that end up carrying text.",
+      "Use this when trust and legibility outrank memorability — finance, health, government and enterprise products. The {{dark-mode-palette-generator|dark mode palette generator}} adapts the same surfaces for a night theme, the {{color-shades-generator|shades generator}} builds the extra tonal steps a status system needs, and the palette accessibility checker audits the values that end up carrying text.",
     faqs: [
       {
         q: "Why is the palette almost entirely blue?",

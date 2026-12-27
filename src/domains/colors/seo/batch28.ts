@@ -35,7 +35,7 @@ export const SEO_BATCH_28: Record<string, ToolSeo> = {
       { step: "Take the hex printed under the step, or use the anchor colour that the family is built from." },
     ],
     whenToUse:
-      "Use this when a project follows Fluent UI and a family's values are needed, or when the framework's three blues have to be compared. Use the Tailwind or Material references when a different system is in play. The two neutral ramps invite a direct comparison with the {{ibm-carbon-color-reference|IBM Carbon color reference}}, and a borrowed family that has to be formalised is what the {{design-token-generator|design token generator}} carries.",
+      "Use this when a project follows Fluent UI and a family's values are needed, or when the framework's three blues have to be compared. Use the Tailwind or Material references when a different system is in play. The two neutral ramps invite a direct comparison with the {{ibm-carbon-color-reference|IBM Carbon color reference}}, and a borrowed family that has to be formalised is what the design token generator carries.",
     faqs: [
       {
         q: "Why are there three blue families?",
@@ -78,7 +78,7 @@ export const SEO_BATCH_28: Record<string, ToolSeo> = {
       { step: "Note the printed hex, or use the anchor colour that the family is anchored on." },
     ],
     whenToUse:
-      "Use this when a project follows Chakra UI and a family's values are needed, or when comparing its ten families while choosing an accent. Use the Chakra exporter when the output should be component configuration rather than a reference to read. Step spacing is easiest to compare against the {{radix-color-reference|Radix color reference}}, and the alpha scales a ten-step ramp does not list are a single value away in the {{alpha-color-generator|alpha color generator}}.",
+      "Use this when a project follows Chakra UI and a family's values are needed, or when comparing its ten families while choosing an accent. Use the Chakra exporter when the output should be component configuration rather than a reference to read. Step spacing is easiest to compare against the {{radix-color-reference|Radix color reference}}, and the alpha scales a ten-step ramp does not list are a single value away in the alpha color generator.",
     faqs: [
       {
         q: "How many families are there?",

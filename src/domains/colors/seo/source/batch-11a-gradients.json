@@ -14,7 +14,7 @@
       "Drag the angle slider until the direction reads right in the live preview.",
       "Copy the CSS line — it is the exact declaration the preview is rendering."
     ],
-    "whenToUse": "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it.",
+    "whenToUse": "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it, or pair it with the {{image-theme-generator|image theme generator}}, or pair it with the {{text-gradient-generator|text gradient generator}}.",
     "faqs": [
       {
         "q": "How do CSS gradient angles work here?",
@@ -55,7 +55,7 @@
       "Add further stops if the gradient needs rings rather than a simple ramp.",
       "Copy the background declaration, adding a position clause by hand if the centre should move."
     ],
-    "whenToUse": "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the {{noise-grain-texture-generator|noise & grain texture generator}} is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
+    "whenToUse": "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the noise & grain texture generator is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
     "faqs": [
       {
         "q": "Why is there no angle control?",
@@ -95,7 +95,7 @@
       "Watch the preview repaint as the stops change.",
       "Copy the background declaration from the CSS panel."
     ],
-    "whenToUse": "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the {{gradient-color-stop-editor|gradient color stop editor}} turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
+    "whenToUse": "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the gradient color stop editor turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
     "faqs": [
       {
         "q": "How is a conic gradient different from a linear one?",
@@ -297,7 +297,7 @@
       "Add the class to the element that should carry the animated background.",
       "Wrap the animation property in a prefers-reduced-motion query if the effect is decorative."
     ],
-    "whenToUse": "Use this when you want a ready-made drifting gradient and are happy with its fixed palette and timing. Use the linear or radial gradient generators when you need your own colours and will add the animation yourself. Where the drift has to exist without CSS animation — an email header, a slide background, a static mock — the {{css-gradient-to-image-exporter|CSS gradient to image exporter}} writes a gradient of your own out as a PNG, and a hand-edited version of the snippet's background value can be checked in the {{gradient-previewer|gradient previewer}} before it goes back into the keyframes.",
+    "whenToUse": "Use this when you want a ready-made drifting gradient and are happy with its fixed palette and timing. Use the linear or radial gradient generators when you need your own colours and will add the animation yourself. Where the drift has to exist without CSS animation — an email header, a slide background, a static mock — the CSS gradient to image exporter writes a gradient of your own out as a PNG, and a hand-edited version of the snippet's background value can be checked in the {{gradient-previewer|gradient previewer}} before it goes back into the keyframes.",
     "faqs": [
       {
         "q": "Can I change the colours or the speed?",
@@ -338,7 +338,7 @@
       "Place it over a solid background colour if the result needs to be opaque.",
       "Keep text off the busy areas, or give it its own backing panel."
     ],
-    "whenToUse": "Use this when a page needs a soft, multi-coloured decorative background — hero sections, headers, empty states. Use a linear or conic gradient generator when the direction and stops need to be controlled precisely. Where one blob needs its centre and its reach controlled rather than randomised, the {{radial-gradient-generator|radial gradient generator}} is the deliberate version; where the mesh has to carry text, the {{opacity-layering-calculator|opacity layering calculator}} flattens the translucent stack into the single effective colour contrast should be measured against.",
+    "whenToUse": "Use this when a page needs a soft, multi-coloured decorative background — hero sections, headers, empty states. Use a linear or conic gradient generator when the direction and stops need to be controlled precisely. Where one blob needs its centre and its reach controlled rather than randomised, the {{radial-gradient-generator|radial gradient generator}} is the deliberate version; where the mesh has to carry text, the opacity layering calculator flattens the translucent stack into the single effective colour contrast should be measured against.",
     "faqs": [
       {
         "q": "How is a mesh gradient built here?",
@@ -460,7 +460,7 @@
       "Watch the panel below render it — any browser-supported syntax works.",
       "Edit the value in place to compare variants without leaving the page."
     ],
-    "whenToUse": "Use this when a gradient value exists already and you want to see it — checking output from another generator, reviewing a layered background, or testing unfamiliar syntax. Use the builders when you are creating the gradient from colours rather than from code, and when a batch of preset ramps needs scanning rather than rendering one value, the {{gradient-collection-browser|gradient collection browser}} lists the whole library. If the value needs flipping rather than looking at, the {{gradient-reverser|gradient reverser}} mirrors its stops while keeping its angle; if it needs to go into a stylesheet, the {{gradient-to-css-exporter|gradient to CSS exporter}} returns it in the three forms a stylesheet consumes.",
+    "whenToUse": "Use this when a gradient value exists already and you want to see it — checking output from another generator, reviewing a layered background, or testing unfamiliar syntax. Use the builders when you are creating the gradient from colours rather than from code, and when a batch of preset ramps needs scanning rather than rendering one value, the {{gradient-collection-browser|gradient collection browser}} lists the whole library. If the value needs flipping rather than looking at, the {{gradient-reverser|gradient reverser}} mirrors its stops while keeping its angle; if it needs to go into a stylesheet, the gradient to CSS exporter returns it in the three forms a stylesheet consumes.",
     "faqs": [
       {
         "q": "Which gradient types can it preview?",

@@ -67,7 +67,7 @@ export const SEO_BATCH_4: Record<string, ToolSeo> = {
       { step: "Cross-check a second notation only where a document quotes both, so the pair cannot drift." },
     ],
     whenToUse:
-      "Use this when one color has to leave in a notation you do not have. The {{color-format-validator|format validator}} is the reverse direction — it checks a string you already have; the {{css-color-formatter|CSS color formatter}} gives the five CSS-ready spellings without the lab, lch and integer rows; the {{css-hex-color-generator|HEX generator}} is the shortest route when only the token form matters; and the {{alpha-color-generator|alpha generator}} covers the translucency this panel deliberately omits.",
+      "Use this when one color has to leave in a notation you do not have. The format validator is the reverse direction — it checks a string you already have; the CSS color formatter gives the five CSS-ready spellings without the lab, lch and integer rows; the HEX generator is the shortest route when only the token form matters; and the alpha generator covers the translucency this panel deliberately omits, or pair it with the {{eyedropper-tool|eyedropper tool}}.",
     faqs: [
       {
         q: "Why is the CMYK row written as cmyk(...) rather than as four plain numbers?",

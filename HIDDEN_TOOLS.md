@@ -53,7 +53,7 @@ This flag only takes effect when `NODE_ENV === "development"` and has **no effec
 
 To keep Racira's `/colors` category focused on verified, high-quality tools, only the **120** slugs listed in [`src/domains/colors/allowlist.ts`](src/domains/colors/allowlist.ts) (`COLORS_ALLOWLIST`) are publicly visible.
 
-All **138** hidden color tools remain intact in the codebase (`src/domains/colors/registry.ts`, `src/domains/colors/registry/impl/`, and `src/domains/colors/seo/`). Hidden tool URLs return a real HTTP `404` in production (except 9 slugs with temporary `307` redirects in `src/middleware.ts` to live equivalents) and are excluded from grids, category pages, search, related tools, sitemaps, and `src/generated/live-manifest.json`.
+All **138** hidden color tools remain intact in the codebase (`src/domains/colors/registry.ts`, `src/domains/colors/registry/impl/`, and `src/domains/colors/seo/`). Hidden tool URLs return a real HTTP `404` in production, including the nine slugs that previously had temporary redirects and are excluded from grids, category pages, search, related tools, sitemaps, and `src/generated/live-manifest.json`.
 
 ## Local Preview
 
@@ -69,7 +69,7 @@ This flag only takes effect when `NODE_ENV === "development"` and has **no effec
 
 1. **Fix & verify the tool** — Ensure its component in `src/domains/colors/registry/impl/` works accurately with no hydration or console errors, handles invalid/empty inputs cleanly, and is usable at 375px mobile width.
 2. **Verify SEO content** — Confirm its authored SEO entry in `src/domains/colors/seo/source/*.json` and `src/domains/colors/seo/batch*.ts` accurately describes what the tool does (500+ words, no links to hidden tools).
-3. **Mark live & add to allow-list** — Set `status: "live"` for the slug in `src/domains/colors/registry.ts` and add the exact slug to `COLORS_ALLOWLIST` in `src/domains/colors/allowlist.ts`. (If the slug is in `COLORS_TEMP_REDIRECTS` in `src/middleware.ts`, remove its redirect entry.)
+3. **Mark live & add to allow-list** — Set `status: "live"` for the slug in `src/domains/colors/registry.ts` and add the exact slug to `COLORS_ALLOWLIST` in `src/domains/colors/allowlist.ts`.
 4. **Sync `registry-meta.ts` if needed** — Ensure the slug is present in `src/domains/colors/registry/registry-meta.ts`.
 5. **Verify & deploy** — Run `npm run build` (which regenerates `src/generated/live-manifest.json` via `prebuild` and runs `audit-seo-quality.mjs` via `postbuild`), verify `/colors/<slug>` returns HTTP `200`, and deploy.
 

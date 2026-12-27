@@ -3,17 +3,17 @@ import { Providers } from "@/domains/writing/components/Providers";
 import { LegalLinks } from "@/components/LegalLinks";
 import { WRITING_SITE } from "@/domains/writing/site";
 import { copyrightLine } from "@/lib/site-identity";
-import { totalToolCount } from "@/domains/writing/registry";
+import { publicWritingToolCount } from "@/domains/writing/registry";
 
-// Counts derive from the registry (totalToolCount) — the old hardcoded "150+"
+// Counts derive from the registry (publicWritingToolCount) — the old hardcoded "150+"
 // could drift from the actual catalog.
 export const metadata: Metadata = {
   title: WRITING_SITE.title,
-  description: `AI writing, grammar, paraphrasing, summarizing and content tools. ${totalToolCount} free writing tools in your browser. No signup required.`,
+  description: `AI writing, grammar, paraphrasing, summarizing and content tools. ${publicWritingToolCount} free writing tools in your browser. No signup required.`,
   authors: [{ name: "Racira" }],
   openGraph: {
     title: WRITING_SITE.title,
-    description: `${totalToolCount} free writing tools in your browser. No signup required.`,
+    description: `${publicWritingToolCount} free writing tools in your browser. No signup required.`,
     type: "website",
   },
   twitter: {

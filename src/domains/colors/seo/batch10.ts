@@ -159,7 +159,7 @@ export const SEO_BATCH_10: Record<string, ToolSeo> = {
       { step: "Use the saturation reducer instead when a single chosen amount is wanted." },
     ],
     whenToUse:
-      "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The {{saturation-reducer|saturation reducer}} mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
+      "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The saturation reducer mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
     faqs: [
       {
         q: "What stays the same across the ten tones?",

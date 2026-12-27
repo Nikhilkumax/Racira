@@ -15,7 +15,7 @@
       "Copy the hex of the step that fits the job.",
       "Reach for the tint or tone generator when the ramp should get lighter or duller instead."
     ],
-    "whenToUse": "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the {{palette-importer|palette importer}} is the route in when the base arrives as a list.",
+    "whenToUse": "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the palette importer is the route in when the base arrives as a list, or pair it with the {{color-inverter|color inverter}}, or pair it with the {{color-mixer-2|color mixer (2 colors)}}.",
     "faqs": [
       {
         "q": "How many shades are produced?",
@@ -55,7 +55,7 @@
       "Read the strip of ten swatches, which run from a subtle lift to almost white.",
       "Copy individual values from the swatches for surface layers, hovers and disabled states."
     ],
-    "whenToUse": "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the {{color-lighten-tool|lighten tool}} handles a single one-off step.",
+    "whenToUse": "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the lighten tool handles a single one-off step.",
     "faqs": [
       {
         "q": "What is the difference between a tint and a shade?",
@@ -95,7 +95,7 @@
       "Pick the muted step that fits; the far end is nearly grey.",
       "Use the saturation reducer instead when a single chosen amount is wanted."
     ],
-    "whenToUse": "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The {{saturation-reducer|saturation reducer}} mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
+    "whenToUse": "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The saturation reducer mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
     "faqs": [
       {
         "q": "What stays the same across the ten tones?",
@@ -375,7 +375,7 @@
       "Read the fifty percent result and the twenty-five, fifty and seventy-five percent previews.",
       "Choose the ratio that behaves the way the design needs and copy its hex."
     ],
-    "whenToUse": "Use it to find an intermediate value between two colors, or to preview how a half-strength overlay will read. Use the palette mixer when you need the midpoints between every adjacent pair in a longer list. The {{color-mixer-3plus|palette mixer}} blends a whole list by adjacent pairs, and the {{additive-color-mixer|additive}} and {{subtractive-color-mixer|subtractive}} mixers work in light and pigment rather than in channels.",
+    "whenToUse": "Use it to find an intermediate value between two colors, or to preview how a half-strength overlay will read. Use the palette mixer when you need the midpoints between every adjacent pair in a longer list. The palette mixer blends a whole list by adjacent pairs, and the additive and subtractive mixers work in light and pigment rather than in channels, or pair it with the {{opacity-calculator|opacity calculator}}.",
     "faqs": [
       {
         "q": "Does it mix like paint?",

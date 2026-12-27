@@ -255,7 +255,7 @@ export const SEO_BATCH_18: Record<string, ToolSeo> = {
       { step: "Check contrast between the text and surface pairings you intend to use." },
     ],
     whenToUse:
-      "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the {{palette-accessibility-checker|palette accessibility checker}} is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the {{single-color-to-full-palette|single color to full palette}} builds.",
+      "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the palette accessibility checker is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the single color to full palette builds, or pair it with the {{css-gradient-animation-generator|css gradient animation generator}}.",
     faqs: [
       {
         q: "How are the roles decided?",

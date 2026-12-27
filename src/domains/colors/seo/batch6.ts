@@ -33,7 +33,7 @@ export const SEO_BATCH_6: Record<string, ToolSeo> = {
       { step: "Choose the ratio that behaves the way the design needs and copy its hex." },
     ],
     whenToUse:
-      "Use it to find an intermediate value between two colors, or to preview how a half-strength overlay will read. Use the palette mixer when you need the midpoints between every adjacent pair in a longer list. The {{color-mixer-3plus|palette mixer}} blends a whole list by adjacent pairs, and the {{additive-color-mixer|additive}} and {{subtractive-color-mixer|subtractive}} mixers work in light and pigment rather than in channels.",
+      "Use it to find an intermediate value between two colors, or to preview how a half-strength overlay will read. Use the palette mixer when you need the midpoints between every adjacent pair in a longer list. The palette mixer blends a whole list by adjacent pairs, and the additive and subtractive mixers work in light and pigment rather than in channels, or pair it with the {{opacity-calculator|opacity calculator}}.",
     faqs: [
       {
         q: "Does it mix like paint?",
@@ -161,7 +161,7 @@ export const SEO_BATCH_6: Record<string, ToolSeo> = {
       { step: "Copy the hex for code, or quote the name when a human-readable label is what is needed." },
     ],
     whenToUse:
-      "Use this when a colour needs a name for humans rather than a value for a compiler. The {{nearest-named-color-finder|nearest named colour finder}} is the same lookup framed as a snapping step, the {{css-named-colors-reference|CSS named colours reference}} is the table to read from when the exact name matters, and the {{color-distance-calculator|colour distance calculator}} measures the gap between two chosen colours instead of naming one.",
+      "Use this when a colour needs a name for humans rather than a value for a compiler. The nearest named colour finder is the same lookup framed as a snapping step, the {{css-named-colors-reference|CSS named colours reference}} is the table to read from when the exact name matters, and the colour distance calculator measures the gap between two chosen colours instead of naming one, or pair it with the {{color-memory-test|color memory test}}, or pair it with the {{relative-luminance-calculator|relative luminance calculator}}.",
     faqs: [
       {
         q: "How is the nearest name chosen?",

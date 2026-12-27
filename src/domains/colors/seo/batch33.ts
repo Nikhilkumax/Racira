@@ -235,7 +235,7 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
       { step: "Copy the CSS line — it is the exact declaration the preview is rendering." },
     ],
     whenToUse:
-      "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it.",
+      "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it, or pair it with the {{image-theme-generator|image theme generator}}, or pair it with the {{text-gradient-generator|text gradient generator}}.",
     faqs: [
       {
         q: "How do CSS gradient angles work here?",
@@ -361,7 +361,7 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
       { step: "Tune until text readability and image visibility balance, then copy the CSS recipe." },
     ],
     whenToUse:
-      "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the {{gradient-overlay-generator|gradient overlay generator}} builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
+      "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the gradient overlay generator builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
     faqs: [
       {
         q: "Which blend mode should I start with?",
@@ -691,36 +691,37 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
       "mui colors export",
     ],
     intro:
-      "The Material UI color exporter derives a full MUI-style shade ramp from one color — 50 through 900 — and emits the theme snippet Material palettes expect.",
+      "The Material UI color exporter derives light, main, dark, and contrastText tokens from any base color and outputs a ready-to-paste MUI createTheme() snippet.",
     content:
-      "- Material Design's palette contract is a shade ramp: one hue expressed as eleven steps named 50 through 900, each with a job — 50 for surfaces, 500 for the primary, 700 and up for text-on-light.\n- The Material UI color exporter builds that ramp from any single color: set the base hex, and the tool derives the eleven shades in the base's hue, emits the theme snippet Material expects, and previews the ramp as swatches labelled with both their step names and the bg-brand-N classes that consume them.\n\nThe derivation respects what makes a Material ramp feel coherent: every step holds the base's hue, so the family is unmistakably one color at eleven lightnesses — the ramp that Material's elevation and state systems assume. The lightness ladder follows the canonical Material spacing, dark steps anchored near the base's depth, light steps opened toward the 50 surface. The result is a Material palette from hex that lands in the theme file without hand-tuning: the mui colors export is the full ramp, formatted as the config snippet the framework consumes.\n\n- The tool's honesty is in what it does not claim: a derived ramp is a starting point that matches the base exactly at its anchor and approximates Material's official ramps elsewhere.\n- Official Pantone-specified Material palettes exist for the standard hues; for a brand color outside that set, derivation is the only honest path, and the ramp it produces is internally consistent even where it differs from Google's hand-tuned steps.\n- The Tailwind exporter produces the equivalent ramp for Tailwind's naming; the contrast checker verifies which steps may carry text on which surfaces.\n\nMaterial's palette convention is opinionated in a way that rewards reading before generating. A hue becomes an object of eleven steps carrying textual roles — main, dark, light, contrast text — and the framework's components are written against those names rather than against the numbers. The interesting decision is therefore not which values to include but which value is main: contrast text is derived from it, the other steps are read as directional variations, and the lightest and darkest entries are usually reserved for hover and disabled treatments rather than used as fills. A ramp that gets main wrong produces a theme whose buttons look plausible in isolation and wrong in every state. Generating the ramp from one brand colour gives the eleven steps; choosing which of them carries main is the step an eye still has to make.\n\nAs an mui theme palette generator it is deliberately single-hue: one color in, the full eleven-step ramp out, theme-ready. For a whole theme's worth of hues, each brand color takes one pass — the Material palette from hex workflow that turns a brand guideline into a theme file in as many pastes as the brand has colors.\n\nWhere the brand supplies more than one hue, each takes its own pass and its own main value, and the theme's coherence comes from the naming rather than from the ramp arithmetic.",
+      "Material UI (MUI) organizes theme colors around four semantic slots per palette key: main for primary interactive surfaces, light and dark for hover or emphasis states, and contrastText for legible foreground copy. Manually picking those four hex values and checking whether white or black text passes contrast on top of your brand color takes repetitive trial and error.\n\nThe Material UI color exporter generates all four tokens from one base hex color and formats them as a valid createTheme() configuration using @mui/material/styles. Enter your primary color in the hex input or color picker, inspect the four preview swatches, and copy the TypeScript or JavaScript theme object straight into your React application.\n\nHow the four tokens are derived:\n\n- main is your selected base hex color, normalized to uppercase 6-digit HEX so it matches standard MUI palette definitions.\n- light shifts OKLCH lightness upward by 0.14 (capped at 0.96) while preserving hue and chroma, producing a consistent lighter tint for hover states and subtle surfaces.\n- dark shifts OKLCH lightness downward by 0.14 (floored at 0.15) while keeping the same hue and chroma, giving you a reliable darker shade for active and pressed states.\n- contrastText automatically compares the WCAG contrast ratio of #FFFFFF and #000000 against main and selects whichever yields higher contrast.\n\nWhy OKLCH lightness shifts matter for mui theme palette generator workflows: naive RGB or HSL lightening often muddies yellows, shifts purples toward pink, or desaturates blues. Working in OKLCH keeps perceptual hue steady across light, main, and dark so the exported material palette from hex feels cohesive on MUI buttons, chips, switches, and app bars without manual hue tweaking.\n\nChecking contrastText automatically is especially helpful when working with bright brand colors like amber, cyan, or lime. Instead of guessing whether white text is readable on a saturated button, the exporter evaluates both #FFFFFF and #000000 against your chosen main hex using WCAG relative luminance and locks in the higher-contrast foreground color.\n\nWhat this tool exports and what to keep in mind:\n\n- The generated snippet targets MUI v5 and v6 via the named createTheme export from \"@mui/material/styles\" and defines palette.primary.\n- If your design system also needs secondary, error, warning, info, or success keys, run each brand or status hex through the exporter and add those keys alongside primary in createTheme().\n- The tool focuses on the four-token MUI PaletteColor object (light, main, dark, contrastText) rather than a 50-to-900 tonal scale.\n- All calculations run locally in your browser with zero network calls or server processing.\n\nFor full 50-to-900 tonal ramps, use the Tailwind palette generator or Material Design color reference; use this mui colors export tool when you want a drop-in createTheme() configuration ready to pass into ThemeProvider.\n\nBecause MUI components automatically read theme.palette.primary.main, light, dark, and contrastText across buttons, text fields, tabs, and badges, copying the four-token block eliminates manual hex guessing and keeps interactive hover, focus, and disabled states visually balanced across both light and dark application surfaces.",
     howTo: [
-      { step: "Set the base color the ramp must derive from." },
-      { step: "Review the eleven-step ramp — 50 through 900 — in the swatch preview." },
-      { step: "Copy the theme snippet into your Material theme configuration." },
+      { step: "Enter or pick your primary brand color in the hex input." },
+      { step: "Inspect the generated light, main, dark, and contrastText swatches." },
+      { step: "Review the createTheme() code block and click Copy to place it on your clipboard." },
+      { step: "Paste the theme object into your MUI ThemeProvider setup." },
     ],
     whenToUse:
-      "Use this to materialise a brand color as a Material shade ramp. Use the Tailwind exporter for Tailwind naming, the contrast checker for step-role assignment, and the token exporters when the ramp joins a token pipeline instead of a theme file. The framework's own families are laid out in the {{material-design-color-reference|Material Design color reference}} for comparison, and a ramp drawn from a brand colour without the theme wrapper is what the {{material-palette-generator|Material palette generator}} produces.",
+      "Use this to turn a brand color into the four primary palette tokens. Use the Tailwind exporter for Tailwind naming, the contrast checker for step-role assignment, and the token exporters when the colors belong in a token pipeline instead of a theme file. The framework's own families are laid out in the {{material-design-color-reference|Material Design color reference}} for comparison, and a ramp drawn from a brand colour without the theme wrapper is what the Material palette generator produces.",
     faqs: [
       {
-        q: "Will the ramp match Google's official Material colors?",
-        a: "At your base color's step, yes by construction; elsewhere it approximates, since official ramps are hand-tuned. For standard hues, official palettes exist; for brand colors, derivation is the honest path.",
+        q: "Does this reproduce Google's official Material palettes?",
+        a: "Use the official references for framework palettes. This exporter derives four theme tokens from your own base color.",
       },
       {
-        q: "Which step is my primary color?",
-        a: "The step closest to your input — conventionally 500 for mid-tone brands. The swatch preview marks each step so the anchor is visible.",
+        q: "Which value is my primary color?",
+        a: "The main token preserves the input color. The light and dark tokens are derived variants.",
       },
       {
         q: "Can I export multiple hues at once?",
         a: "The tool derives one hue per pass — run each brand color through and combine the snippets in your theme.",
       },
       {
-        q: "Does the output include the class names too?",
-        a: "The preview labels each swatch with its step and class name for reference; the copied snippet is the theme configuration itself.",
+        q: "Does the output include class names?",
+        a: "The preview labels the four palette tokens, and the copied code configures them through createTheme. It does not emit CSS classes.",
       },
       {
-        q: "How do I decide which step a role should use?",
-        a: "Work from the light end for surfaces and the dark end for text on light, then check the pair rather than trusting the number — a step label is a position in the ramp, not a contrast guarantee.",
+        q: "How is contrastText chosen?",
+        a: "The exporter compares black and white against main and uses the higher-contrast option. Check contrast again where the theme uses other backgrounds.",
       },
     ],
   },
@@ -784,7 +785,7 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
       { step: "Copy the block into your theme file; the components consume it as-is." },
     ],
     whenToUse:
-      "Use this to bootstrap or rebrand a shadcn/ui theme from a palette. Use the generic CSS variables exporter for non-shadcn projects, the token exporters for pipelines, and the dark-mode palette generator for the values of the dark scope. Once the block is in place, the {{palette-accessibility-checker|palette accessibility checker}} is where the pairs a real interface depends on get audited, and the other framework whose hook is a short list of named roles is covered by the {{bootstrap-color-exporter|bootstrap color exporter}}.",
+      "Use this to bootstrap or rebrand a shadcn/ui theme from a palette. Use the generic CSS variables exporter for non-shadcn projects, the token exporters for pipelines, and the dark-mode palette generator for the values of the dark scope. Once the block is in place, the palette accessibility checker is where the pairs a real interface depends on get audited, and the other framework whose hook is a short list of named roles is covered by the bootstrap color exporter, or pair it with the {{webcam-color-picker|webcam color picker}}.",
     faqs: [
       {
         q: "Does the output use shadcn's exact variable names?",

@@ -1,4 +1,4 @@
-import { TOOLS_BY_SLUG } from "@/domains/colors/registry";
+import { TOOLS_BY_SLUG, publicColorTools } from "@/domains/colors/registry";
 import type { ToolCategory, ToolDef } from "@/domains/colors/registry/types";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { ToolCard } from "./tool-card";
@@ -1652,8 +1652,8 @@ function functionalScore(current: ToolDef, candidate: ToolDef): number {
 
 /** Same-category live tools, best functional match first, registry order on ties. */
 function rankedSameCategory(current: ToolDef | undefined, category: ToolCategory, taken: Set<string>): ToolDef[] {
-  const candidates = Object.values(TOOLS_BY_SLUG).filter(
-    (tool) => tool.category === category && isLiveTool(tool, "colors") && !taken.has(tool.slug),
+  const candidates = publicColorTools.filter(
+    (tool) => tool.category === category && !taken.has(tool.slug),
   );
   if (!current) return candidates;
   return candidates
@@ -1675,19 +1675,10 @@ export function RelatedTools({ currentSlug, category }: RelatedToolsProps) {
     .map((slug) => TOOLS_BY_SLUG[slug])
     .filter((tool) => tool !== undefined && tool.slug !== currentSlug && isLiveTool(tool, "colors"));
 
-  const pool =
-    curated.length >= MAX_RELATED
-      ? curated
-      : [
-          ...curated,
-          ...rankedSameCategory(
-            TOOLS_BY_SLUG[currentSlug],
-            category,
-            new Set([currentSlug, ...curated.map((c) => c.slug)]),
-          ),
-        ];
-
-  const related = pool.slice(0, MAX_RELATED);
+  const taken = new Set([currentSlug, ...curated.map((tool) => tool.slug)]);
+  const sameCategory = rankedSameCategory(TOOLS_BY_SLUG[currentSlug], category, taken);
+  const fallback = publicColorTools.filter((tool) => tool.category !== category && !taken.has(tool.slug));
+  const related = [...curated, ...sameCategory, ...fallback].slice(0, MAX_RELATED);
   if (related.length === 0) return null;
 
   return (

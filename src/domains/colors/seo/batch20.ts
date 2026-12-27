@@ -249,7 +249,7 @@ export const SEO_BATCH_20: Record<string, ToolSeo> = {
       { step: "Copy the block and add an inset variant by hand if you need a pressed state." },
     ],
     whenToUse:
-      "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the {{shadow-color-generator|shadow color generator}} derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
+      "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the shadow color generator derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
     faqs: [
       {
         q: "Why does the element need the same colour as its background?",

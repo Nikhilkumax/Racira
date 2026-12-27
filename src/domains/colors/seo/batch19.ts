@@ -162,7 +162,7 @@ export const SEO_BATCH_19: Record<string, ToolSeo> = {
       { step: "Copy the value if you want to keep it — rolling again replaces it with no way back." },
     ],
     whenToUse:
-      "Use this when you need an arbitrary colour quickly or want to break out of a decision loop. Use a themed, palette or accessible generator when the colour has to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}.",
+      "Use this when you need an arbitrary colour quickly or want to break out of a decision loop. Use a themed, palette or accessible generator when the colour has to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{random-color-generator|random color generator}}.",
     faqs: [
       {
         q: "Is the colour constrained in any way?",
@@ -292,7 +292,7 @@ export const SEO_BATCH_19: Record<string, ToolSeo> = {
       { step: "Keep text off the busy areas, or give it its own backing panel." },
     ],
     whenToUse:
-      "Use this when a page needs a soft, multi-coloured decorative background — hero sections, headers, empty states. Use a linear or conic gradient generator when the direction and stops need to be controlled precisely. Where one blob needs its centre and its reach controlled rather than randomised, the {{radial-gradient-generator|radial gradient generator}} is the deliberate version; where the mesh has to carry text, the {{opacity-layering-calculator|opacity layering calculator}} flattens the translucent stack into the single effective colour contrast should be measured against.",
+      "Use this when a page needs a soft, multi-coloured decorative background — hero sections, headers, empty states. Use a linear or conic gradient generator when the direction and stops need to be controlled precisely. Where one blob needs its centre and its reach controlled rather than randomised, the {{radial-gradient-generator|radial gradient generator}} is the deliberate version; where the mesh has to carry text, the opacity layering calculator flattens the translucent stack into the single effective colour contrast should be measured against.",
     faqs: [
       {
         q: "How is a mesh gradient built here?",

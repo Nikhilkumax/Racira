@@ -94,7 +94,7 @@
       "Use Add variable for extra tokens, and the delete button to drop any you do not need.",
       "Copy the generated :root block from the CSS panel."
     ],
-    "whenToUse": "Use this when the token names are already decided and you need the custom-property syntax written correctly. Use the palette exporters when you want names derived from a generated palette instead, or the SCSS and LESS generators for preprocessor syntax. When the set has to travel as a document rather than a stylesheet, the {{design-token-generator|design token generator}} is the carrier, and one common dialect of the same syntax is written out by the {{shadcn-ui-color-exporter|shadcn/ui color exporter}}.",
+    "whenToUse": "Use this when the token names are already decided and you need the custom-property syntax written correctly. Use the palette exporters when you want names derived from a generated palette instead, or the SCSS and LESS generators for preprocessor syntax. When the set has to travel as a document rather than a stylesheet, the design token generator is the carrier, and one common dialect of the same syntax is written out by the {{shadcn-ui-color-exporter|shadcn/ui color exporter}}.",
     "faqs": [
       {
         "q": "Do I type the double dash in the name field?",

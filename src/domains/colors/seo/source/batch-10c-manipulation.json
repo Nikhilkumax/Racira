@@ -295,7 +295,7 @@
       "Try hunting for neutral greys by setting all three of cyan, magenta and yellow to the same value.",
       "Carry the value to the print accuracy checker when a margin verdict is wanted."
     ],
-    "whenToUse": "Use this mixer to explore or reason about ink channel values and see their RGB equivalent. For predicting real print output, use a colour-managed workflow with an ICC profile; for on-screen colour work, stay in the RGB and HSL tools. The {{color-gamut-checker|gamut checker}} and the {{print-color-accuracy-checker|print accuracy checker}} look at the same conversion from the print side, and the {{rgb-channel-adjuster|RGB channel adjuster}} edits the screen-side channels.",
+    "whenToUse": "Use this mixer to explore or reason about ink channel values and see their RGB equivalent. For predicting real print output, use a colour-managed workflow with an ICC profile; for on-screen colour work, stay in the RGB and HSL tools. The gamut checker and the print accuracy checker look at the same conversion from the print side, and the {{rgb-channel-adjuster|RGB channel adjuster}} edits the screen-side channels.",
     "faqs": [
       {
         "q": "Why does CMYK sometimes give a muddy black?",

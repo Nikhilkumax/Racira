@@ -241,7 +241,7 @@ export const SEO_BATCH_25: Record<string, ToolSeo> = {
       { step: "Type the value into your file, since the swatches themselves do not copy." },
     ],
     whenToUse:
-      "Use this when you need a fixed, evenly spaced palette for a reference or a constrained system — retro interfaces, quick ramps, teaching the cube. Use the colour picker or the palette generators when the requirement is a modern colour rather than a browser safe one. The nearest value in another fixed set is what the {{nearest-named-color-finder|nearest named color finder}} answers, and the other classic fixed reference is the {{css-named-colors-reference|CSS named colors reference}}.",
+      "Use this when you need a fixed, evenly spaced palette for a reference or a constrained system — retro interfaces, quick ramps, teaching the cube. Use the colour picker or the palette generators when the requirement is a modern colour rather than a browser safe one. The nearest value in another fixed set is what the nearest named color finder answers, and the other classic fixed reference is the {{css-named-colors-reference|CSS named colors reference}}.",
     faqs: [
       {
         q: "Why exactly 216 colours?",

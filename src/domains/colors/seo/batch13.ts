@@ -80,7 +80,7 @@ export const SEO_BATCH_13: Record<string, ToolSeo> = {
       { step: "Copy the generated :root block from the CSS panel." },
     ],
     whenToUse:
-      "Use this when the token names are already decided and you need the custom-property syntax written correctly. Use the palette exporters when you want names derived from a generated palette instead, or the SCSS and LESS generators for preprocessor syntax. When the set has to travel as a document rather than a stylesheet, the {{design-token-generator|design token generator}} is the carrier, and one common dialect of the same syntax is written out by the {{shadcn-ui-color-exporter|shadcn/ui color exporter}}.",
+      "Use this when the token names are already decided and you need the custom-property syntax written correctly. Use the palette exporters when you want names derived from a generated palette instead, or the SCSS and LESS generators for preprocessor syntax. When the set has to travel as a document rather than a stylesheet, the design token generator is the carrier, and one common dialect of the same syntax is written out by the {{shadcn-ui-color-exporter|shadcn/ui color exporter}}.",
     faqs: [
       {
         q: "Do I type the double dash in the name field?",
@@ -123,7 +123,7 @@ export const SEO_BATCH_13: Record<string, ToolSeo> = {
       { step: "Paste it into your stylesheet and delete any functions left at their neutral values." },
     ],
     whenToUse:
-      "Use this when you need a filter applied to an existing element you cannot recolour, such as a photograph or a vendor logo. Use the backdrop-filter generator when the goal is to blur or tint whatever sits behind an element instead. When the hue shift has to be precise rather than approximate, the {{hue-rotator|hue rotator}} works on the colour itself; when the target is what sits behind an element rather than inside it, the {{css-backdrop-filter-generator|CSS backdrop filter generator}} is the sibling property.",
+      "Use this when you need a filter applied to an existing element you cannot recolour, such as a photograph or a vendor logo. Use the backdrop-filter generator when the goal is to blur or tint whatever sits behind an element instead. When the hue shift has to be precise rather than approximate, the hue rotator works on the colour itself; when the target is what sits behind an element rather than inside it, the {{css-backdrop-filter-generator|CSS backdrop filter generator}} is the sibling property.",
     faqs: [
       {
         q: "Why does the output always contain all five functions?",
@@ -166,7 +166,7 @@ export const SEO_BATCH_13: Record<string, ToolSeo> = {
       { step: "Wrap the animation property in a prefers-reduced-motion query if the effect is decorative." },
     ],
     whenToUse:
-      "Use this when you want a ready-made drifting gradient and are happy with its fixed palette and timing. Use the linear or radial gradient generators when you need your own colours and will add the animation yourself. Where the drift has to exist without CSS animation — an email header, a slide background, a static mock — the {{css-gradient-to-image-exporter|CSS gradient to image exporter}} writes a gradient of your own out as a PNG, and a hand-edited version of the snippet's background value can be checked in the {{gradient-previewer|gradient previewer}} before it goes back into the keyframes.",
+      "Use this when you want a ready-made drifting gradient and are happy with its fixed palette and timing. Use the linear or radial gradient generators when you need your own colours and will add the animation yourself. Where the drift has to exist without CSS animation — an email header, a slide background, a static mock — the CSS gradient to image exporter writes a gradient of your own out as a PNG, and a hand-edited version of the snippet's background value can be checked in the {{gradient-previewer|gradient previewer}} before it goes back into the keyframes.",
     faqs: [
       {
         q: "Can I change the colours or the speed?",
@@ -253,7 +253,7 @@ export const SEO_BATCH_13: Record<string, ToolSeo> = {
       { step: "Clear the filter to read the list in alphabetical order when browsing rather than searching." },
     ],
     whenToUse:
-      "Use this when the name is the question — spelling it correctly, finding its value, or checking whether a colour has a name at all. The {{color-name-lookup|colour name lookup}} does the reverse by naming a colour you already have, the {{nearest-named-color-finder|nearest named colour finder}} snaps a value into this table and reports what the snap cost, and the {{color-format-validator|format validator}} checks whether a name you have written will actually be accepted.",
+      "Use this when the name is the question — spelling it correctly, finding its value, or checking whether a colour has a name at all. The {{color-name-lookup|colour name lookup}} does the reverse by naming a colour you already have, the nearest named colour finder snaps a value into this table and reports what the snap cost, and the format validator checks whether a name you have written will actually be accepted.",
     faqs: [
       {
         q: "How many names does the table hold?",

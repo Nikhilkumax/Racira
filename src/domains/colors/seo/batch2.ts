@@ -63,7 +63,7 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
       { step: "Copy the generated box-shadow declaration into your stylesheet." },
     ],
     whenToUse:
-      "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the {{css-border-color-generator|CSS border color generator}} covers width, style and radius, and a washed shadow that has to be softened further is the {{frosted-glass-generator|frosted glass generator}}'s kind of surface.",
+      "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the CSS border color generator covers width, style and radius, and a washed shadow that has to be softened further is the frosted glass generator's kind of surface, or pair it with the {{color-overlay-generator|color overlay generator}}.",
     faqs: [
       {
         q: "Why is the shadow always semi-transparent?",
@@ -106,7 +106,7 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
       { step: "Copy the hex values you want to keep and verify key text pairs for contrast." },
     ],
     whenToUse:
-      "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the {{palette-importer|palette importer}} takes a list back in by hand.",
+      "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the palette importer takes a list back in by hand.",
     faqs: [
       {
         q: "How many colors can it find?",
@@ -192,7 +192,7 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
       { step: "Add tonal steps from the shade tools if the product needs more than five values." },
     ],
     whenToUse:
-      "Use this when a project needs plausible brand colours before a brand exists. The {{random-palette-generator|random palette generator}} rolls without a tie to any input, the {{palette-comparison|palette comparison}} tool measures how far a generated set sits from the real one, and the {{color-shades-generator|shades generator}} extends any slot into a usable tonal ladder.",
+      "Use this when a project needs plausible brand colours before a brand exists. The {{random-palette-generator|random palette generator}} rolls without a tie to any input, the palette comparison tool measures how far a generated set sits from the real one, and the {{color-shades-generator|shades generator}} extends any slot into a usable tonal ladder.",
     faqs: [
       {
         q: "Is the palette random?",
@@ -235,7 +235,7 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
       { step: "Carry the value to the print accuracy checker when a margin verdict is wanted." },
     ],
     whenToUse:
-      "Use this mixer to explore or reason about ink channel values and see their RGB equivalent. For predicting real print output, use a colour-managed workflow with an ICC profile; for on-screen colour work, stay in the RGB and HSL tools. The {{color-gamut-checker|gamut checker}} and the {{print-color-accuracy-checker|print accuracy checker}} look at the same conversion from the print side, and the {{rgb-channel-adjuster|RGB channel adjuster}} edits the screen-side channels.",
+      "Use this mixer to explore or reason about ink channel values and see their RGB equivalent. For predicting real print output, use a colour-managed workflow with an ICC profile; for on-screen colour work, stay in the RGB and HSL tools. The gamut checker and the print accuracy checker look at the same conversion from the print side, and the {{rgb-channel-adjuster|RGB channel adjuster}} edits the screen-side channels.",
     faqs: [
       {
         q: "Why does CMYK sometimes give a muddy black?",

@@ -159,7 +159,7 @@ export const SEO_BATCH_8: Record<string, ToolSeo> = {
       { step: "Copy the hex value from the field when you are ready to use it." },
     ],
     whenToUse:
-      "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the {{color-picker-with-favorites|favorites picker}} when the set should be curated rather than merely recent.",
+      "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the favorites picker when the set should be curated rather than merely recent.",
     faqs: [
       {
         q: "How many recent colors are kept?",

@@ -75,7 +75,7 @@ export const SEO_BATCH_22: Record<string, ToolSeo> = {
       { step: "Copy any hex value from its swatch." },
     ],
     whenToUse:
-      "Use this as a reference when explaining or checking colour relationships, or when a design needs a wheel-derived starting point. Use the harmony tools when you want a scheme generated from a base colour rather than the textbook sets. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the {{bezold-effect-visualizer|bezold effect visualizer}}.",
+      "Use this as a reference when explaining or checking colour relationships, or when a design needs a wheel-derived starting point. Use the harmony tools when you want a scheme generated from a base colour rather than the textbook sets. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the bezold effect visualizer.",
     faqs: [
       {
         q: "Why are the secondaries yellow, magenta and cyan?",
@@ -162,7 +162,7 @@ export const SEO_BATCH_22: Record<string, ToolSeo> = {
       { step: "Copy the background declaration, adding a position clause by hand if the centre should move." },
     ],
     whenToUse:
-      "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the {{noise-grain-texture-generator|noise & grain texture generator}} is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
+      "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the noise & grain texture generator is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
     faqs: [
       {
         q: "Why is there no angle control?",
@@ -205,7 +205,7 @@ export const SEO_BATCH_22: Record<string, ToolSeo> = {
       { step: "Press the button to replace the whole set with ten new colours." },
     ],
     whenToUse:
-      "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}.",
+      "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{birth-month-color-generator|birth month color generator}}, or pair it with the {{color-matching-game|color matching game}}, or pair it with the {{color-memory-game|color memory game}}, or pair it with the {{cool-color-generator|cool color generator}}, or pair it with the {{earth-tone-color-generator|earth tone color generator}}, or pair it with the {{emotion-color-finder|emotion color finder}}, or pair it with the {{lucky-color-generator|lucky color generator}}, or pair it with the {{lucky-number-color|lucky number color}}, or pair it with the {{muted-color-generator|muted color generator}}, or pair it with the {{neon-color-generator|neon color generator}}, or pair it with the {{pastel-color-generator|pastel color generator}}, or pair it with the {{rgb-cube-visualizer|rgb cube visualizer}}, or pair it with the {{warm-color-generator|warm color generator}}, or pair it with the {{zodiac-color-generator|zodiac color generator}}.",
     faqs: [
       {
         q: "How many colours are generated?",

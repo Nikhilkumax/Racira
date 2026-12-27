@@ -66,7 +66,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Copy the returned hex value, shown on a full-size swatch beside the image." },
     ],
     whenToUse:
-      "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the {{multi-color-picker|multi-color picker}} collects a series of single samples into one palette.",
+      "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the multi-color picker collects a series of single samples into one palette.",
     faqs: [
       {
         q: "How exact is the value it returns?",
@@ -318,7 +318,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Copy the hex value from either swatch." },
     ],
     whenToUse:
-      "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the {{10-color-palette-generator|10-color palette generator}} lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} when the strip needs an order.",
+      "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the 10-color palette generator lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the palette sorters when the strip needs an order, or pair it with the {{brand-palette-generator|brand palette generator}}, or pair it with the {{color-format-converter|color format converter}}, or pair it with the {{corporate-palette-generator|corporate palette generator}}.",
     faqs: [
       {
         q: "Why do the two colors look evenly matched in weight?",
@@ -360,7 +360,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Copy the hex value of any swatch." },
     ],
     whenToUse:
-      "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the {{palette-sorter|palette sorters}} when the strip needs an order.",
+      "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the palette sorters when the strip needs an order.",
     faqs: [
       {
         q: "Why are the three colors equally vivid?",
@@ -402,7 +402,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Split the rectangle into two pairs and assign roles before copying values." },
     ],
     whenToUse:
-      "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the {{10-color-palette-generator|10-color palette generator}} lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} to expose the structure of the strip.",
+      "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the 10-color palette generator lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the palette sorters to expose the structure of the strip.",
     faqs: [
       {
         q: "Why is it called a double complementary palette?",
@@ -531,7 +531,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Build the rest deliberately — neutrals, shades and an order — from the keepers." },
     ],
     whenToUse:
-      "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the {{palette-locker|palette locker}} is where keepers go while the rest of the set is re-rolled.",
+      "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the palette locker is where keepers go while the rest of the set is re-rolled.",
     faqs: [
       {
         q: "Are the five colours coordinated in any way?",
@@ -918,7 +918,7 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
       { step: "Curate the collection later and develop one keeper with the tonal tools." },
     ],
     whenToUse:
-      "Use this as a lightweight habit for collecting colours you would not otherwise try. The {{random-palette-generator|random palette generator}} is the identical roll without the daily framing, the {{palette-importer|palette importer}} is where the keepers belong if the series should survive, and the {{seasonal-palette-generator|seasonal palette generator}} is the themed option when the palette should follow the calendar rather than the dice.",
+      "Use this as a lightweight habit for collecting colours you would not otherwise try. The {{random-palette-generator|random palette generator}} is the identical roll without the daily framing, the palette importer is where the keepers belong if the series should survive, and the {{seasonal-palette-generator|seasonal palette generator}} is the themed option when the palette should follow the calendar rather than the dice.",
     faqs: [
       {
         q: "Is the palette tied to today's date?",

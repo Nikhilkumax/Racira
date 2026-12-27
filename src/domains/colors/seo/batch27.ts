@@ -37,7 +37,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Take the hex printed under the step you want, which the tiles label as a Tailwind scale number." },
     ],
     whenToUse:
-      "Use this when a Tailwind project needs the framework's own colour values, or when you want to see the whole system at once while choosing a family. Use the Tailwind colour exporter when the output has to be a config block for a brand colour instead of the framework's own palette. A ramp derived from your own brand colour is what the {{tailwind-palette-generator|Tailwind palette generator}} builds, and that ramp leaving as a config block is the {{tailwind-css-color-exporter|Tailwind CSS color exporter}}'s job.",
+      "Use this when a Tailwind project needs the framework's own colour values, or when you want to see the whole system at once while choosing a family. Use the Tailwind colour exporter when the output has to be a config block for a brand colour instead of the framework's own palette. A ramp derived from your own brand colour is what the {{tailwind-palette-generator|Tailwind palette generator}} builds, and that ramp leaving as a config block is the {{tailwind-css-color-exporter|Tailwind CSS color exporter}}'s job, or pair it with the {{ant-design-color-reference|ant design color reference}}, or pair it with the {{chakra-ui-color-reference|chakra ui color reference}}, or pair it with the {{fluent-ui-color-reference|fluent ui color reference}}, or pair it with the {{web-safe-color-palette|web safe color palette}}.",
     faqs: [
       {
         q: "Are these the real Tailwind values?",
@@ -80,7 +80,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Copy the printed hex for the step you need, or take the base value from the family you recognise." },
     ],
     whenToUse:
-      "Use this when a project follows Material and needs a family's anchor colour, or when comparing Material families while choosing one. Use the palette generators when the ramp should come from your own brand colour rather than from the framework's palette. Carrying a brand colour through that ramp structure is what the {{material-ui-color-exporter|Material UI color exporter}} does, and the same ramp without the theme wrapper is the {{material-palette-generator|Material palette generator}}'s output.",
+      "Use this when a project follows Material and needs a family's anchor colour, or when comparing Material families while choosing one. Use the palette generators when the ramp should come from your own brand colour rather than from the framework's palette. Carrying a brand colour through that ramp structure is what the {{material-ui-color-exporter|Material UI color exporter}} does, and the same ramp without the theme wrapper is the Material palette generator's output.",
     faqs: [
       {
         q: "Which Material families are included?",
@@ -123,7 +123,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Use the printed hex, or take the family's base value which is Bootstrap's own published colour." },
     ],
     whenToUse:
-      "Use this when a project is built on Bootstrap and a theme colour's value is needed quickly, or when checking whether a pale step of a token works as a background. Use the Tailwind or Material references when a broader set of hue families is wanted. When the theme values should come from a brand palette instead of the framework's own, the {{bootstrap-color-exporter|bootstrap color exporter}} writes that block, and the state tokens that have to carry text are worth putting through the {{contrast-checker|contrast checker}}.",
+      "Use this when a project is built on Bootstrap and a theme colour's value is needed quickly, or when checking whether a pale step of a token works as a background. Use the Tailwind or Material references when a broader set of hue families is wanted. When the theme values should come from a brand palette instead of the framework's own, the bootstrap color exporter writes that block, and the state tokens that have to carry text are worth putting through the {{contrast-checker|contrast checker}}.",
     faqs: [
       {
         q: "Why only eight colours?",
@@ -166,7 +166,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Take the hex printed under the step, or use the family's base colour if that is what you know." },
     ],
     whenToUse:
-      "Use this when a project uses Open Color and a family's value is needed, or when comparing its thirteen families while narrowing a palette down. Use the Radix or Tailwind references when a system with alpha variants or a wider neutral range is wanted. Step spacing is the thing to compare against the {{radix-color-reference|Radix color reference}}, and a set of these shades that has to reach a stylesheet is the {{color-palette-css-exporter|color palette CSS exporter}}'s output.",
+      "Use this when a project uses Open Color and a family's value is needed, or when comparing its thirteen families while narrowing a palette down. Use the Radix or Tailwind references when a system with alpha variants or a wider neutral range is wanted. Step spacing is the thing to compare against the {{radix-color-reference|Radix color reference}}, and a set of these shades that has to reach a stylesheet is the color palette CSS exporter's output.",
     faqs: [
       {
         q: "Why do the step labels not match the package?",
@@ -209,7 +209,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Note the hex for the step you need, or use the base colour that anchors the family." },
     ],
     whenToUse:
-      "Use this when a project follows Radix and a family's name has to be resolved to values, or when comparing families before choosing one. Use the Radix colour exporter when the output needs to be a token file for a project rather than a reference to read. The nearest system to compare step spacing against is the {{open-color-reference|Open Color reference}}, and the measured lightness and chroma behind any ramp are what the {{palette-balance-analyzer|palette balance analyzer}} reports.",
+      "Use this when a project follows Radix and a family's name has to be resolved to values, or when comparing families before choosing one. Use the Radix colour exporter when the output needs to be a token file for a project rather than a reference to read. The nearest system to compare step spacing against is the {{open-color-reference|Open Color reference}}, and the measured lightness and chroma behind any ramp are what the palette balance analyzer reports.",
     faqs: [
       {
         q: "Why are the families named after objects?",
@@ -252,7 +252,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Note the hex under the step you need, or take the anchor colour the family is built on." },
     ],
     whenToUse:
-      "Use this when a project uses Ant Design and a family name has to be turned into a value, or when comparing the framework's similar hues — blue against geekblue, gold against yellow. Use the Material or Bootstrap references when the system is a different one. A family that has to become tokens is the {{color-token-generator|color token generator}}'s job, and the step that will carry text is worth checking in the {{contrast-checker|contrast checker}}.",
+      "Use this when a project uses Ant Design and a family name has to be turned into a value, or when comparing the framework's similar hues — blue against geekblue, gold against yellow. Use the Material or Bootstrap references when the system is a different one. A family that has to become tokens is the color token generator's job, and the step that will carry text is worth checking in the {{contrast-checker|contrast checker}}.",
     faqs: [
       {
         q: "What is geekblue?",
@@ -295,7 +295,7 @@ export const SEO_BATCH_27: Record<string, ToolSeo> = {
       { step: "Read the hex printed under the step you want, remembering the labels are normalised here." },
     ],
     whenToUse:
-      "Use this when a project follows Carbon and a family's values are needed, or when the two neutral ramps have to be compared directly. Use the Material or Bootstrap references when the system is a different one. Turning a family into tokens is what the {{color-token-generator|color token generator}} does, and the lightness and chroma figures behind the two greys are what the {{palette-balance-analyzer|palette balance analyzer}} reports.",
+      "Use this when a project follows Carbon and a family's values are needed, or when the two neutral ramps have to be compared directly. Use the Material or Bootstrap references when the system is a different one. Turning a family into tokens is what the color token generator does, and the lightness and chroma figures behind the two greys are what the palette balance analyzer reports, or pair it with the {{bootstrap-color-reference|bootstrap color reference}}.",
     faqs: [
       {
         q: "What is the difference between cool-gray and warm-gray?",

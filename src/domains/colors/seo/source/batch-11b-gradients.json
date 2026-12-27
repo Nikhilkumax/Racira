@@ -137,7 +137,7 @@
       "Press copy to take the full background declaration, including the angle and both stops.",
       "Adjust the angle or the stops in a gradient builder if the preset needs adapting."
     ],
-    "whenToUse": "Use this when you want a finished gradient quickly and are happy to work from an existing pair of colours. Use a gradient generator when the colours come from your own palette, or the image gradient tool when they should come from a photograph. A preset whose stops or angle need moving is the {{gradient-color-stop-editor|gradient color stop editor}}'s job, and a ramp that has to be delivered as a file rather than a declaration is what the {{css-gradient-to-image-exporter|CSS gradient to image exporter}} writes out.",
+    "whenToUse": "Use this when you want a finished gradient quickly and are happy to work from an existing pair of colours. Use a gradient generator when the colours come from your own palette, or the image gradient tool when they should come from a photograph. A preset whose stops or angle need moving is the gradient color stop editor's job, and a ramp that has to be delivered as a file rather than a declaration is what the CSS gradient to image exporter writes out, or pair it with the {{conic-gradient-generator|conic gradient generator}}.",
     "faqs": [
       {
         "q": "Can I edit a preset?",
@@ -178,7 +178,7 @@
       "Take the equivalent you need — degrees for a declaration, turns or radians for documentation.",
       "Use the nearest keyword row when you want the readable form in your CSS."
     ],
-    "whenToUse": "Use this when translating a gradient direction between degrees, turns, radians and keywords, or when checking which way an angle points. Use the gradient angle adjuster when you need to build the gradient itself rather than convert its direction. When the answer has to become a gradient rather than a number, the {{gradient-angle-adjuster|gradient angle adjuster}} is the same slider with stops attached, and a ramp that needs flipping without being rebuilt is what the {{gradient-reverser|gradient reverser}} does.",
+    "whenToUse": "Use this when translating a gradient direction between degrees, turns, radians and keywords, or when checking which way an angle points. Use the gradient angle adjuster when you need to build the gradient itself rather than convert its direction. When the answer has to become a gradient rather than a number, the gradient angle adjuster is the same slider with stops attached, and a ramp that needs flipping without being rebuilt is what the {{gradient-reverser|gradient reverser}} does.",
     "faqs": [
       {
         "q": "Why does the dial line point to the right at 0 degrees?",
@@ -300,7 +300,7 @@
       "Reassign the role labels yourself — sort by lightness and reserve the most vivid colour as the accent.",
       "Check contrast between the text and surface pairings you intend to use."
     ],
-    "whenToUse": "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the {{palette-accessibility-checker|palette accessibility checker}} is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the {{single-color-to-full-palette|single color to full palette}} builds.",
+    "whenToUse": "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the palette accessibility checker is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the single color to full palette builds, or pair it with the {{css-gradient-animation-generator|css gradient animation generator}}.",
     "faqs": [
       {
         "q": "How are the roles decided?",
@@ -381,7 +381,7 @@
       "Read the headline preview, which uses the same ninety-degree gradient the snippet will produce.",
       "Copy the five declarations into a stylesheet class and apply it to short display type."
     ],
-    "whenToUse": "Use this when a heading should carry a two-colour gradient and you want the exact declarations. Use the transparent gradient generator for a fade on a surface or overlay, or the gradient generator when the gradient itself needs an angle and stop positions. When the fade belongs to a surface rather than to type, the {{transparent-gradient-generator|transparent gradient generator}} writes the scrim version, and when the ramp needs an angle or extra stops the {{multi-stop-gradient-builder|multi-stop gradient builder}} is where those controls live.",
+    "whenToUse": "Use this when a heading should carry a two-colour gradient and you want the exact declarations. Use the transparent gradient generator for a fade on a surface or overlay, or the gradient generator when the gradient itself needs an angle and stop positions. When the fade belongs to a surface rather than to type, the transparent gradient generator writes the scrim version, and when the ramp needs an angle or extra stops the multi-stop gradient builder is where those controls live, or pair it with the {{gradient-from-image|gradient from image}}.",
     "faqs": [
       {
         "q": "How does the gradient fill the letters?",

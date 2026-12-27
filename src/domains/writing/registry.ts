@@ -259,7 +259,8 @@ export const publicWritingTools = publicWritingCategories.flatMap(({ name, tools
   tools.map((tool) => ({ ...tool, category: name })),
 );
 
-export const totalToolCount = publicWritingTools.length;
+export const publicWritingToolCount = publicWritingTools.length;
+export const totalToolCount = publicWritingToolCount;
 
 export function findTool(slug: string) {
   for (const cat of categories) {

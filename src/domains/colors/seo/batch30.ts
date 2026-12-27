@@ -49,7 +49,7 @@ export const SEO_BATCH_30: Record<string, ToolSeo> = {
       { step: "Read the verdict in the result card, then press Next color — a wrong answer resets the streak." },
     ],
     whenToUse:
-      "Use this to check how well the standard CSS colour names are known, or to settle which of two similar names belongs to a shade. Use the colour memory test when the target is recall of a shade rather than its vocabulary, or the named colour lookup when a list is what is needed. Once the standard names are familiar, the {{color-name-lookup|color name lookup}} answers what a value is called and the {{color-name-generator|name generator}} handles the reverse direction.",
+      "Use this to check how well the standard CSS colour names are known, or to settle which of two similar names belongs to a shade. Use the colour memory test when the target is recall of a shade rather than its vocabulary, or the named colour lookup when a list is what is needed. Once the standard names are familiar, the {{color-name-lookup|color name lookup}} answers what a value is called and the name generator handles the reverse direction.",
     faqs: [
       {
         q: "Where do the four names come from?",

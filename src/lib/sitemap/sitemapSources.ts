@@ -5,8 +5,7 @@ import { allTools as ANIMATOR_TOOLS, categories as ANIMATOR_CATEGORIES } from "@
 import { allTools as AUDIO_TOOLS, categories as AUDIO_CATEGORIES } from "@/domains/audio/registry";
 import { allTools as CAD_TOOLS, categories as CAD_CATEGORIES } from "@/domains/cad/registry";
 import { GDNT_CONCEPTS, GDNT_NOTATION, GDNT_SYMBOLS, gdtSymbolPath } from "@/domains/cad/components/tools/easy/gdnt-shared";
-import { TOOLS as COLORS_TOOLS } from "@/domains/colors/registry";
-import { CATEGORY_META as COLORS_CATEGORIES } from "@/domains/colors/registry/types";
+import { publicColorCategories } from "@/domains/colors/registry";
 // Batch-rollout domains
 import { categories as DESIGN_CATS, allTools as DESIGN_TOOLS } from "@/domains/design/registry";
 import { categories as IMAGE_CATS } from "@/domains/image/registry";
@@ -184,13 +183,9 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "colors",
-    getCategorySlugs: () => Object.values(COLORS_CATEGORIES).map((c: any) => toSlug(c.label)),
+    getCategorySlugs: () => publicColorCategories.map(({ slug }) => slug),
     getEntriesForCategory: (categorySlug) =>
-      COLORS_TOOLS
-        .filter(t => {
-          const meta = (COLORS_CATEGORIES as any)[t.category];
-          return isLiveTool(t) && meta && toSlug(meta.label) === categorySlug;
-        })
+      (publicColorCategories.find(({ slug }) => slug === categorySlug)?.tools ?? [])
         // Cross-domain non-canonicals: css-filter-generator's canonical is in /developers.
         .filter(t => !isNonCanonical("colors", t.slug) && !isHeldBack("colors", t.slug))
         .map(t => ({

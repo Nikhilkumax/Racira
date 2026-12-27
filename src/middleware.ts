@@ -6,6 +6,7 @@ import subcategoryRedirects from "@/domains/calculator/subcategoryRedirects.json
 import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains/developers/allowlist";
 import { isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
+import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -229,11 +230,12 @@ export async function middleware(request: NextRequest) {
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
-  if (domain === "developers" || domain === "audio" || domain === "writing") {
+  if (domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors") {
     const isDeveloper = domain === "developers";
     if (segments.length === 2) {
       const isAllowed = isDeveloper ? isDeveloperAllowed(slug)
         : domain === "audio" ? isAudioAllowed(slug)
+        : domain === "colors" ? isColorAllowed(slug)
         : isWritingAllowed(slug);
       if (isAllowed || domainEntry.categories.includes(slug)) return NextResponse.next();
       if (isDeveloper && isShowHiddenDeveloperToolsEnabled()) return NextResponse.next();
@@ -246,6 +248,9 @@ export async function middleware(request: NextRequest) {
       if (domain === "writing" && isHiddenWritingPreviewEnabled(request.headers.get("host") ?? "")) {
         const { findTool } = await import("@/domains/writing/registry");
         if (findTool(slug)) return NextResponse.next();
+      }
+      if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
+        return NextResponse.next();
       }
     }
     return new NextResponse(`<!doctype html>
@@ -264,7 +269,7 @@ export async function middleware(request: NextRequest) {
   <main class="racira-page-container">
     <h1>404 - Page Not Found</h1>
     <p>The tool or page you are looking for doesn't exist or has been moved.</p>
-    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain} tools</a>
+    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain} tools</a>
   </main>
 </body>
 </html>`, {

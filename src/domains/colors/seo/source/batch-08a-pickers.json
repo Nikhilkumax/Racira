@@ -15,7 +15,7 @@
       "Click any swatch in the row to load that colour back into the chooser.",
       "Copy the hex value from the field when you are ready to use it."
     ],
-    "whenToUse": "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the {{color-picker-with-favorites|favorites picker}} when the set should be curated rather than merely recent.",
+    "whenToUse": "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the favorites picker when the set should be curated rather than merely recent.",
     "faqs": [
       {
         "q": "How many recent colors are kept?",
@@ -212,7 +212,7 @@
       "Click the exact pixel you want — the crosshair cursor marks the read position.",
       "Copy the returned hex value, shown on a full-size swatch beside the image."
     ],
-    "whenToUse": "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the {{multi-color-picker|multi-color picker}} collects a series of single samples into one palette.",
+    "whenToUse": "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the multi-color picker collects a series of single samples into one palette.",
     "faqs": [
       {
         "q": "How exact is the value it returns?",

@@ -215,7 +215,7 @@
       "Copy the CSS block for tokens, or take the hex values across to the gradient tools.",
       "Add a dark ink colour separately, since nothing in this strip can carry text."
     ],
-    "whenToUse": "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The {{gradient-interpolator|gradient interpolator}} turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
+    "whenToUse": "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The gradient interpolator turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
     "faqs": [
       {
         "q": "Why is the hue order so mixed rather than simply warm-first?",

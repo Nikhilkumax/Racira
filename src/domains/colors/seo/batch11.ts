@@ -115,7 +115,7 @@ export const SEO_BATCH_11: Record<string, ToolSeo> = {
       { step: "Move the slider and click again for a lighter or deeper version of the same hue." },
     ],
     whenToUse:
-      "Use the wheel when you want to browse hues at a chosen brightness rather than find a known value. Use a plain colour field for an exact hex, and the harmony tools when you need a specific angular relationship. The {{hue-circle-interactive|hue circle}} and the {{color-harmony-generator|harmony generator}} explore the same ring from a different angle, and the {{color-theory-reference-tool|color theory reference}} is the harmony cheat sheet for checking a relationship.",
+      "Use the wheel when you want to browse hues at a chosen brightness rather than find a known value. Use a plain colour field for an exact hex, and the harmony tools when you need a specific angular relationship. The {{hue-circle-interactive|hue circle}} and the harmony generator explore the same ring from a different angle, and the {{color-theory-reference-tool|color theory reference}} is the harmony cheat sheet for checking a relationship.",
     faqs: [
       {
         q: "What does the lightness slider do?",
@@ -158,7 +158,7 @@ export const SEO_BATCH_11: Record<string, ToolSeo> = {
       { step: "Copy the background declaration from the CSS panel." },
     ],
     whenToUse:
-      "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the {{gradient-color-stop-editor|gradient color stop editor}} turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
+      "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the gradient color stop editor turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
     faqs: [
       {
         q: "How is a conic gradient different from a linear one?",

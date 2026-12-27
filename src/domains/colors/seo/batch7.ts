@@ -76,7 +76,7 @@ export const SEO_BATCH_7: Record<string, ToolSeo> = {
       { step: "Pick a blend mode and judge the result in the preview." },
     ],
     whenToUse:
-      "Use this tool to preview how an overlay color and blend mode will look over an image before writing the CSS. Use an image recolouring tool when the pixels themselves need to change. When the effect should be a whole-image treatment rather than a layer, the {{duotone-generator|duotone generator}} maps the photograph onto two colours, and a tint that only has to fade is the {{transparent-gradient-generator|transparent gradient generator}}'s scrim.",
+      "Use this tool to preview how an overlay color and blend mode will look over an image before writing the CSS. Use an image recolouring tool when the pixels themselves need to change. When the effect should be a whole-image treatment rather than a layer, the {{duotone-generator|duotone generator}} maps the photograph onto two colours, and a tint that only has to fade is the transparent gradient generator's scrim.",
     faqs: [
       {
         q: "How many blend modes are available?",

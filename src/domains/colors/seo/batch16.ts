@@ -33,7 +33,7 @@ export const SEO_BATCH_16: Record<string, ToolSeo> = {
       { step: "Copy the block — the tint, blur, prefixed blur, hairline border and radius all come with it." },
     ],
     whenToUse:
-      "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the {{frosted-glass-generator|frosted glass generator}} treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the {{shadow-color-generator|shadow color generator}} derives.",
+      "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the frosted glass generator treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the shadow color generator derives, or pair it with the {{neumorphism-generator|neumorphism generator}}.",
     faqs: [
       {
         q: "Why is the tint written as an eight-digit hex?",
@@ -121,7 +121,7 @@ export const SEO_BATCH_16: Record<string, ToolSeo> = {
       { step: "Use the nearest keyword row when you want the readable form in your CSS." },
     ],
     whenToUse:
-      "Use this when translating a gradient direction between degrees, turns, radians and keywords, or when checking which way an angle points. Use the gradient angle adjuster when you need to build the gradient itself rather than convert its direction. When the answer has to become a gradient rather than a number, the {{gradient-angle-adjuster|gradient angle adjuster}} is the same slider with stops attached, and a ramp that needs flipping without being rebuilt is what the {{gradient-reverser|gradient reverser}} does.",
+      "Use this when translating a gradient direction between degrees, turns, radians and keywords, or when checking which way an angle points. Use the gradient angle adjuster when you need to build the gradient itself rather than convert its direction. When the answer has to become a gradient rather than a number, the gradient angle adjuster is the same slider with stops attached, and a ramp that needs flipping without being rebuilt is what the {{gradient-reverser|gradient reverser}} does.",
     faqs: [
       {
         q: "Why does the dial line point to the right at 0 degrees?",
@@ -165,7 +165,7 @@ export const SEO_BATCH_16: Record<string, ToolSeo> = {
       { step: "Adjust the angle or the stops in a gradient builder if the preset needs adapting." },
     ],
     whenToUse:
-      "Use this when you want a finished gradient quickly and are happy to work from an existing pair of colours. Use a gradient generator when the colours come from your own palette, or the image gradient tool when they should come from a photograph. A preset whose stops or angle need moving is the {{gradient-color-stop-editor|gradient color stop editor}}'s job, and a ramp that has to be delivered as a file rather than a declaration is what the {{css-gradient-to-image-exporter|CSS gradient to image exporter}} writes out.",
+      "Use this when you want a finished gradient quickly and are happy to work from an existing pair of colours. Use a gradient generator when the colours come from your own palette, or the image gradient tool when they should come from a photograph. A preset whose stops or angle need moving is the gradient color stop editor's job, and a ramp that has to be delivered as a file rather than a declaration is what the CSS gradient to image exporter writes out, or pair it with the {{conic-gradient-generator|conic gradient generator}}.",
     faqs: [
       {
         q: "Can I edit a preset?",

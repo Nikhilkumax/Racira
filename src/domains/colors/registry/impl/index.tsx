@@ -13,9 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
   CSS_NAMED_COLORS, CVD_TYPES, applyCVDToImageData, contrastRatio, darken,
-  dominantColor, fileToImage, harmonyColors, imageFileToPixels, invertColor, isValidColor,
+  dominantColor, fileToImage, getRelativeLuminance, harmonyColors, imageFileToPixels, invertColor, isValidColor,
   kmeansPalette, lighten, mix, parseColor, randomHex, rgbToHex, saturate,
-  shades, shiftHue, simulateCVD, tints, toCmyk, toHex, toHslObj, toHslString,
+  shades, shiftHue, simulateCVD, tints, toCmyk, toHex, toHex8, toHslObj, toHslString,
   toHwbObj, toLabObj, toLchObj, toOklchObj, toOklchString, toRgb255,
   toRgbString, tones, wcag,
 } from "@/domains/colors/lib/color";
@@ -48,14 +48,15 @@ function Row({ label, value }: { label: string; value: string }) {
 export function ColorConverter() {
   const [c, setC] = useState("#3B82F6");
   const rgb = toRgb255(c);
+  const hexOut = (rgb.a < 1 ? toHex8(c) : toHex(c)).toUpperCase();
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_1.5fr]">
       <Section>
-        <ColorField value={c} onChange={setC} />
+        <ColorField value={c} onChange={setC} allowAlpha />
         <div className="mt-4 h-32 rounded-lg border border-border" style={{ backgroundColor: c }} />
       </Section>
       <Section title="Formats">
-        <Row label="HEX" value={toHex(c).toUpperCase()} />
+        <Row label="HEX" value={hexOut} />
         <Row label="RGB" value={toRgbString(c)} />
         <Row label="HSL" value={toHslString(c)} />
         <Row label="OKLCH" value={toOklchString(c)} />
@@ -70,6 +71,32 @@ export function ColorConverter() {
 }
 
 export const ColorInfo = ColorConverter;
+
+/**
+ * Dedicated WCAG 2.x Relative Luminance calculator from linearized sRGB.
+ * L = 0.2126 * R_lin + 0.7152 * G_lin + 0.0722 * B_lin
+ */
+export function RelativeLuminanceCalculator() {
+  const [c, setC] = useState("#3B82F6");
+  const { rLin, gLin, bLin, lum, vsWhite, vsBlack } = getRelativeLuminance(c);
+
+  return (
+    <div className="grid gap-6 md:grid-cols-[1fr_1.5fr]">
+      <Section>
+        <ColorField value={c} onChange={setC} />
+        <div className="mt-4 h-32 rounded-lg border border-border" style={{ backgroundColor: toHex(c) }} />
+      </Section>
+      <Section title="WCAG Relative Luminance">
+        <Row label="Relative Luminance (L)" value={lum.toFixed(4)} />
+        <Row label="Linear R (× 0.2126)" value={rLin.toFixed(4)} />
+        <Row label="Linear G (× 0.7152)" value={gLin.toFixed(4)} />
+        <Row label="Linear B (× 0.0722)" value={bLin.toFixed(4)} />
+        <Row label="Contrast vs White" value={`${vsWhite.toFixed(2)}:1`} />
+        <Row label="Contrast vs Black" value={`${vsBlack.toFixed(2)}:1`} />
+      </Section>
+    </div>
+  );
+}
 
 export function NamedColors() {
   const [q, setQ] = useState("");
@@ -456,6 +483,173 @@ export function ImageColorPicker() {
           <Section title="Picked color"><Swatch color={picked} size="lg" /></Section>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Client-side webcam color picker using getUserMedia.
+ * Handles denied/missing camera errors and stops all stream tracks on exit.
+ */
+export function WebcamColorPicker() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const requestId = useRef(0);
+  const [starting, setStarting] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [active, setActive] = useState(false);
+  const [frozen, setFrozen] = useState(false);
+  const [picked, setPicked] = useState("#3B82F6");
+  const [error, setError] = useState<string | null>(null);
+
+  function stopStream() {
+    requestId.current++;
+    setStarting(false);
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setActive(false);
+    setReady(false);
+  }
+
+  useEffect(() => {
+    return () => {
+      requestId.current++;
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+    };
+  }, []);
+
+  async function startCamera() {
+    setError(null);
+    setFrozen(false);
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setError("Camera access is not supported in this browser or context.");
+      return;
+    }
+    const id = ++requestId.current;
+    setStarting(true);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false,
+      });
+      const video = videoRef.current;
+      if (id !== requestId.current || !video) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      streamRef.current = stream;
+      video.srcObject = stream;
+      setActive(true);
+      await video.play();
+    } catch (err) {
+      if (id !== requestId.current) return;
+      stopStream();
+      const name = err instanceof Error ? err.name : "";
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        setError("Camera permission was denied. Allow camera access in your browser settings and try again.");
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        setError("No camera device was found on this device.");
+      } else {
+        setError(err instanceof Error ? `Could not start camera: ${err.message}` : "Could not start camera.");
+      }
+    } finally {
+      if (id === requestId.current) setStarting(false);
+    }
+  }
+
+  function captureSnapshot() {
+    const v = videoRef.current;
+    const c = canvasRef.current;
+    if (!v || !c || !v.videoWidth || !v.videoHeight) return;
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(v, 0, 0, c.width, c.height);
+    setFrozen(true);
+  }
+
+  function pickFromVideo(e: React.MouseEvent<HTMLVideoElement>) {
+    const v = videoRef.current;
+    const c = canvasRef.current;
+    if (!v || !c || !v.videoWidth || !v.videoHeight) return;
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(v, 0, 0, c.width, c.height);
+    const rect = v.getBoundingClientRect();
+    const x = Math.max(0, Math.min(c.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * c.width)));
+    const y = Math.max(0, Math.min(c.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * c.height)));
+    const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+    setPicked(rgbToHex(r, g, b));
+  }
+
+  function pickFromCanvas(e: React.MouseEvent<HTMLCanvasElement>) {
+    const c = canvasRef.current;
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    const rect = c.getBoundingClientRect();
+    const x = Math.max(0, Math.min(c.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * c.width)));
+    const y = Math.max(0, Math.min(c.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * c.height)));
+    const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+    setPicked(rgbToHex(r, g, b));
+  }
+
+  return (
+    <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
+      <Section title="Camera Feed">
+        <div className="flex flex-wrap gap-2 mb-4">
+          {!active ? (
+            <Button onClick={startCamera} disabled={starting}>{starting ? "Starting Camera…" : "Start Camera"}</Button>
+          ) : (
+            <>
+              <Button onClick={captureSnapshot} variant="secondary" disabled={!ready}>Capture Snapshot</Button>
+              {frozen && <Button onClick={() => setFrozen(false)} variant="outline">Resume Live</Button>}
+              <Button onClick={stopStream} variant="destructive">Stop Camera</Button>
+            </>
+          )}
+        </div>
+        {error && (
+          <p role="alert" className="mb-4 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        {!active && !frozen && (
+          <div className="flex h-56 items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted-foreground">
+            Click &ldquo;Start Camera&rdquo; to sample colors locally in your browser.
+          </div>
+        )}
+        <video
+          ref={videoRef}
+          playsInline
+          muted
+          onPlaying={() => setReady(true)}
+          onClick={pickFromVideo}
+          className={`w-full rounded-lg border border-border cursor-crosshair ${active && !frozen ? "block" : "hidden"}`}
+        />
+        <canvas
+          ref={canvasRef}
+          onClick={pickFromCanvas}
+          className={`w-full rounded-lg border border-border cursor-crosshair ${frozen ? "block" : "hidden"}`}
+        />
+        {(active || frozen) && (
+          <p className="mt-2 text-xs text-muted-foreground">Click anywhere on the feed or snapshot to sample its color.</p>
+        )}
+      </Section>
+      <Section title="Picked Color">
+        <Swatch color={picked} size="lg" />
+      </Section>
     </div>
   );
 }
@@ -890,6 +1084,202 @@ function CVDImage() {
         </div>
       )}
     </Section>
+  );
+}
+
+interface IshiharaPlate {
+  answer: string;
+  label: string;
+  fgColors: string[];
+  bgColors: string[];
+}
+
+const ISHIHARA_PLATES: IshiharaPlate[] = [
+  {
+    answer: "12",
+    label: "Plate 1 — Control",
+    fgColors: ["#E4572E", "#F3722C", "#D64045"],
+    bgColors: ["#4D908E", "#577590", "#43AA8B"],
+  },
+  {
+    answer: "8",
+    label: "Plate 2 — Red-Green screening",
+    fgColors: ["#D9534F", "#C94A4A", "#E06D53"],
+    bgColors: ["#7A9A5B", "#88A464", "#6B8E4E"],
+  },
+  {
+    answer: "29",
+    label: "Plate 3 — Red-Green screening",
+    fgColors: ["#C85A32", "#D46A43", "#B84B28"],
+    bgColors: ["#7D9B55", "#6E8B4A", "#8CA866"],
+  },
+  {
+    answer: "5",
+    label: "Plate 4 — Red-Green screening",
+    fgColors: ["#6C9A5E", "#7CA86E", "#5E8B52"],
+    bgColors: ["#C9624B", "#D67159", "#B9553F"],
+  },
+  {
+    answer: "74",
+    label: "Plate 5 — Red-Green screening",
+    fgColors: ["#749956", "#84A866", "#668A48"],
+    bgColors: ["#C96846", "#D47855", "#B85C3C"],
+  },
+  {
+    answer: "6",
+    label: "Plate 6 — Blue-Yellow screening",
+    fgColors: ["#4B7BB8", "#5A8AC6", "#3D6CA8"],
+    bgColors: ["#7E9E6B", "#8EAD7B", "#6F8E5D"],
+  },
+];
+
+function drawIshiharaPlate(canvas: HTMLCanvasElement, plate: IshiharaPlate, seedIndex: number) {
+  const size = 280;
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.clearRect(0, 0, size, size);
+
+  const mask = document.createElement("canvas");
+  mask.width = size;
+  mask.height = size;
+  const mctx = mask.getContext("2d");
+  if (!mctx) return;
+  mctx.fillStyle = "#000000";
+  mctx.fillRect(0, 0, size, size);
+  mctx.fillStyle = "#FFFFFF";
+  mctx.font = "bold 148px system-ui, -apple-system, sans-serif";
+  mctx.textAlign = "center";
+  mctx.textBaseline = "middle";
+  mctx.fillText(plate.answer, size / 2, size / 2 + 6);
+  const maskData = mctx.getImageData(0, 0, size, size).data;
+
+  let seed = (seedIndex + 1) * 9301 + 49297;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  const cx = size / 2;
+  const cy = size / 2;
+  const plateRadius = size / 2 - 6;
+  const placed: Array<{ x: number; y: number; r: number }> = [];
+
+  for (let attempt = 0; attempt < 2600 && placed.length < 520; attempt++) {
+    const r = 3.2 + rand() * 5.8;
+    const angle = rand() * Math.PI * 2;
+    const dist = Math.sqrt(rand()) * (plateRadius - r - 2);
+    const x = cx + Math.cos(angle) * dist;
+    const y = cy + Math.sin(angle) * dist;
+
+    let overlaps = false;
+    for (let i = 0; i < placed.length; i++) {
+      const p = placed[i];
+      const dx = x - p.x;
+      const dy = y - p.y;
+      if (dx * dx + dy * dy < (r + p.r + 1.4) * (r + p.r + 1.4)) {
+        overlaps = true;
+        break;
+      }
+    }
+    if (overlaps) continue;
+    placed.push({ x, y, r });
+
+    const px = Math.max(0, Math.min(size - 1, Math.round(x)));
+    const py = Math.max(0, Math.min(size - 1, Math.round(y)));
+    const isFg = maskData[(py * size + px) * 4] > 128;
+    const palette = isFg ? plate.fgColors : plate.bgColors;
+    ctx.fillStyle = palette[Math.floor(rand() * palette.length)];
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/**
+ * Original generated Ishihara-style dot-plate screening tool with scoring
+ * and a clear non-medical-diagnosis notice.
+ */
+export function IshiharaColorBlindnessTest() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [step, setStep] = useState(0);
+  const [input, setInput] = useState("");
+  const [answers, setAnswers] = useState<string[]>([]);
+  const finished = step >= ISHIHARA_PLATES.length;
+
+  useEffect(() => {
+    if (finished || !canvasRef.current) return;
+    drawIshiharaPlate(canvasRef.current, ISHIHARA_PLATES[step], step);
+  }, [step, finished]);
+
+  function submitAnswer(val: string) {
+    setAnswers((prev) => [...prev, val.trim()]);
+    setInput("");
+    setStep((s) => s + 1);
+  }
+
+  function reset() {
+    setStep(0);
+    setInput("");
+    setAnswers([]);
+  }
+
+  const score = answers.filter((a, i) => a === ISHIHARA_PLATES[i]?.answer).length;
+
+  return (
+    <div className="grid gap-6">
+      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-foreground">
+        <strong>Notice:</strong> This is an informal browser screening tool only — <strong>not a medical diagnosis</strong>. Consult an eye care professional for clinical color vision testing.
+      </div>
+
+      {!finished ? (
+        <div className="grid gap-6 md:grid-cols-[auto_1fr] items-start">
+          <Section title={ISHIHARA_PLATES[step].label}>
+            <canvas ref={canvasRef} width={280} height={280} className="block h-auto max-w-full rounded-full border border-border bg-background" />
+          </Section>
+          <Section title={`Plate ${step + 1} of ${ISHIHARA_PLATES.length}`}>
+            <Label htmlFor="ishihara-input">What number do you see?</Label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Input
+                id="ishihara-input"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && input.trim()) submitAnswer(input); }}
+                placeholder="Enter number (e.g. 12)"
+                className="max-w-xs font-mono"
+              />
+              <Button onClick={() => submitAnswer(input)} disabled={!input.trim()}>Submit</Button>
+              <Button variant="outline" onClick={() => submitAnswer("none")}>Can&apos;t see a number</Button>
+            </div>
+          </Section>
+        </div>
+      ) : (
+        <Section title="Screening Results">
+          <p className="text-2xl font-bold mb-2">Score: {score} / {ISHIHARA_PLATES.length}</p>
+          <p className="text-sm text-muted-foreground mb-4">
+            {score === ISHIHARA_PLATES.length
+              ? "You identified all plates correctly. Remember that display calibration and ambient lighting affect on-screen tests."
+              : "You missed one or more plates. Display brightness/night-shift filters can affect results; consider a professional exam for a clinical evaluation."}
+          </p>
+          <div className="grid gap-2 mb-4">
+            {ISHIHARA_PLATES.map((pl, i) => {
+              const userAns = answers[i] || "none";
+              const ok = userAns === pl.answer;
+              return (
+                <div key={i} className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
+                  <span>{pl.label}</span>
+                  <span className="font-mono">
+                    Expected: <strong>{pl.answer}</strong> | Yours: <strong>{userAns}</strong> ({ok ? "Match" : "Miss"})
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <Button onClick={reset}>Retake Test</Button>
+        </Section>
+      )}
+    </div>
   );
 }
 

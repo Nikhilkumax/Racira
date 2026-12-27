@@ -3,6 +3,8 @@ import { Pipette, Palette, Image as ImageIcon, Droplet, Shuffle, Hash, ListCheck
 
 
 
+import { CheckCircle2, ImagePlus, Combine, Merge, Settings2, Download, ListOrdered } from "lucide-react";
+
 // ---- Themed palette presets ----
 
 
@@ -322,6 +324,38 @@ export const TOOLS: ToolDef[] = [
   { slug: "color-trend-analyzer", name: "Color Trend Analyzer", description: "Analyze the trends in color over time", category: "theory", icon: BarChart3, status: "live" },
   { slug: "color-from-text-mood-tool", name: "Color from Text/Mood Tool", description: "Generate a palette from a text mood", category: "theory", icon: Sparkles, status: "live" },
   { slug: "color-blindness-test-ishihara", name: "Color Blindness Test (Ishihara-style)", description: "Take an Ishihara-style color blindness test", category: "theory", icon: Eye, status: "live" },
+  { slug: "css-named-colors-reference", name: "CSS Named Colors Reference", description: "Browse and search the full CSS named-color list", category: "analysis", icon: Tag, status: "live" },
+  { slug: "web-safe-color-palette", name: "Web Safe Color Palette", description: "Browse the 216 web-safe colors", category: "designsys", icon: Grid3x3, status: "live" },
+  { slug: "color-format-validator", name: "Color Format Validator", description: "Validate any CSS color string", category: "analysis", icon: CheckCircle2, status: "live" },
+  { slug: "image-recolor-tool", name: "Image Recolor Tool", description: "Recolor an image with a luminance tint", category: "manipulation", icon: ImagePlus, status: "live" },
+  { slug: "color-histogram", name: "Color Histogram", description: "View RGB histograms for any image", category: "analysis", icon: BarChart3, status: "live" },
+  { slug: "dominant-color-finder", name: "Dominant Color Finder", description: "Find the dominant color of an image", category: "analysis", icon: Target, status: "live" },
+  { slug: "additive-color-mixer", name: "Additive Color Mixer", description: "Mix two light colors additively", category: "manipulation", icon: Combine, status: "live" },
+  { slug: "subtractive-color-mixer", name: "Subtractive Color Mixer", description: "Mix two pigments subtractively", category: "manipulation", icon: Merge, status: "live" },
+  { slug: "cmyk-channel-mixer", name: "CMYK Channel Mixer", description: "Adjust C, M, Y and K channels independently", category: "manipulation", icon: Settings2, status: "live" },
+  { slug: "palette-importer", name: "Palette Importer", description: "Import a palette from JSON or pasted text", category: "palettes", icon: Download, status: "live" },
+  { slug: "palette-sorter", name: "Palette Sorter", description: "Sort a palette by hue, lightness or chroma", category: "palettes", icon: ListOrdered, status: "live" },
+  { slug: "palette-comparison", name: "Palette Comparison", description: "Compare two palettes side by side", category: "palettes", icon: ArrowLeftRight, status: "live" },
+  { slug: "palette-balance-analyzer", name: "Palette Balance Analyzer", description: "Measure a palette's average lightness and chroma", category: "analysis", icon: Gauge, status: "live" },
+  { slug: "palette-accessibility-checker", name: "Palette Accessibility Checker", description: "Check every palette color against white", category: "accessibility", icon: Accessibility, status: "live" },
+  { slug: "visual-weight-analyzer", name: "Visual Weight Analyzer", description: "Rank palette colors by visual weight", category: "analysis", icon: Layers3, status: "live" },
+  { slug: "warm-cool-analyzer", name: "Warm vs Cool Analyzer", description: "Classify a color as warm or cool", category: "analysis", icon: Flame, status: "live" },
+  { slug: "gradient-interpolator", name: "Gradient Interpolator", description: "Interpolate discrete steps between two colors", category: "gradients", icon: SlidersHorizontal, status: "live" },
+  { slug: "text-gradient-generator", name: "Text Gradient Generator", description: "Create CSS gradient text", category: "gradients", icon: TypeIcon, status: "live" },
+  { slug: "transparent-gradient-generator", name: "Transparent Gradient Generator", description: "Fade any color to transparent", category: "gradients", icon: Waves, status: "live" },
+  { slug: "gradient-reverser", name: "Gradient Reverser", description: "Reverse the stops of a linear gradient", category: "gradients", icon: RotateCcw, status: "live" },
+  { slug: "css-border-color-generator", name: "CSS Border Color Generator", description: "Design CSS borders with custom colors", category: "css", icon: Square, status: "live" },
+  { slug: "css-filter-generator", name: "CSS Filter Generator", description: "Compose CSS filter() color formulas", category: "effects", icon: Wand2, status: "live" },
+  { slug: "css-backdrop-filter-generator", name: "CSS Backdrop Filter Generator", description: "Generate backdrop-filter CSS", category: "effects", icon: Aperture, status: "live" },
+  { slug: "alpha-color-generator", name: "Alpha Color Generator", description: "Generate rgba() and 8-digit hex values", category: "manipulation", icon: EyeOff, status: "live" },
+  { slug: "color-variations-generator", name: "Color Variations Generator", description: "Show tints, shades and tones together", category: "manipulation", icon: Palette, status: "live" },
+  { slug: "color-shift-generator", name: "Color Shift Generator", description: "Shift hue and preview every variant", category: "manipulation", icon: Shuffle, status: "live" },
+  { slug: "primary-secondary-tertiary-colors", name: "Primary, Secondary & Tertiary Colors", description: "Reference the classic color wheel groups", category: "theory", icon: Triangle, status: "live" },
+  { slug: "oklch-color-playground", name: "OKLCH Color Playground", description: "Explore OKLCH lightness, chroma and hue", category: "theory", icon: SlidersHorizontal, status: "live" },
+  { slug: "zodiac-color-generator", name: "Zodiac Color Generator", description: "Get a color palette for your zodiac sign", category: "fun", icon: Star, status: "live" },
+  { slug: "birth-month-color-generator", name: "Birth Month Color Generator", description: "Get a color palette for your birth month", category: "fun", icon: Calendar, status: "live" },
+  { slug: "emotion-color-finder", name: "Emotion Color Finder", description: "Find a color palette for an emotion", category: "fun", icon: Smile, status: "live" },
+  { slug: "lucky-number-color", name: "Lucky Number Color", description: "Turn a lucky number into a palette", category: "fun", icon: Sparkles, status: "live" },
 ];
 
 export const TOOLS_BY_SLUG: Record<string, ToolDef> = Object.fromEntries(

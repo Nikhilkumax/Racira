@@ -76,7 +76,7 @@ export const SEO_BATCH_21: Record<string, ToolSeo> = {
       { step: "Copy the hex value from the result swatch." },
     ],
     whenToUse:
-      "Use this when you need to control lightness and vividness independently — building scales, levelling a palette, or understanding what a perceptual model does. Use HSL-based tools when you specifically want the older model's behaviour. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the {{bezold-effect-visualizer|bezold effect visualizer}}.",
+      "Use this when you need to control lightness and vividness independently — building scales, levelling a palette, or understanding what a perceptual model does. Use HSL-based tools when you specifically want the older model's behaviour. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the bezold effect visualizer.",
     faqs: [
       {
         q: "What does chroma mean here?",
@@ -120,7 +120,7 @@ export const SEO_BATCH_21: Record<string, ToolSeo> = {
       { step: "Copy the result as a solid colour, or the declaration underneath as a hex value with alpha." },
     ],
     whenToUse:
-      "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The {{opacity-layering-calculator|opacity layering calculator}} is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
+      "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The opacity layering calculator is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
     faqs: [
       {
         q: "What does the eight-digit hex value mean?",

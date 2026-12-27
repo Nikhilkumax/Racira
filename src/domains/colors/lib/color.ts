@@ -1,5 +1,5 @@
 import {
-  parse, converter, formatHex, formatRgb, formatHsl, formatCss, wcagContrast,
+  parse, converter, formatHex, formatHex8, formatRgb, formatHsl, wcagContrast,
   random as randomColor, type Color,
 } from "culori";
 
@@ -38,6 +38,10 @@ export function isCompleteHex(input: string): boolean {
   return /^#?[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(input.trim());
 }
 
+export function isCompleteHex8(input: string): boolean {
+  return /^#?[0-9a-f]{8}$/i.test(input.trim());
+}
+
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 const round = (n: number, p = 0) => Math.round(n * 10 ** p) / 10 ** p;
 
@@ -45,6 +49,11 @@ export function toHex(c: Color | string | undefined): string {
   const p = typeof c === "string" ? parseColor(c) : c;
   if (!p) return "#000000";
   return formatHex(p) ?? "#000000";
+}
+
+export function toHex8(c: Color | string | undefined): string {
+  const p = typeof c === "string" ? parseColor(c) : c;
+  return (p && formatHex8(p)) || "#000000ff";
 }
 
 export function toRgbString(c: Color | string | undefined): string {
@@ -62,7 +71,9 @@ export function toHslString(c: Color | string | undefined): string {
 export function toOklchString(c: Color | string | undefined): string {
   const p = typeof c === "string" ? parseColor(c) : c;
   if (!p) return "oklch(0 0 0)";
-  return formatCss(toOklch(p)!);
+  const { l, c: chroma, h } = toOklchObj(p);
+  const alpha = p.alpha ?? 1;
+  return `oklch(${l} ${chroma} ${h}${alpha < 1 ? ` / ${round(alpha, 3)}` : ""})`;
 }
 
 export function toRgb255(c: Color | string | undefined) {
@@ -322,35 +333,73 @@ export function fileToImage(file: File): Promise<HTMLImageElement> {
   });
 }
 
-// Color blindness simulation matrices (Brettel/Machado approximations)
+// Brettel/Viénot approximations and Machado et al. (2009) severity-0.6 matrices.
 const CVD_MATRICES: Record<string, number[]> = {
   protanopia: [0.567, 0.433, 0, 0.558, 0.442, 0, 0, 0.242, 0.758],
   deuteranopia: [0.625, 0.375, 0, 0.7, 0.3, 0, 0, 0.3, 0.7],
   tritanopia: [0.95, 0.05, 0, 0, 0.433, 0.567, 0, 0.475, 0.525],
+  protanomaly: [0.458064, 0.679578, -0.137642, 0.092785, 0.846313, 0.060902, -0.007494, -0.016807, 1.024301],
+  deuteranomaly: [0.547494, 0.607765, -0.155259, 0.181692, 0.781742, 0.036566, -0.01041, 0.027275, 0.983136],
   achromatopsia: [0.299, 0.587, 0.114, 0.299, 0.587, 0.114, 0.299, 0.587, 0.114],
 };
+
+function srgbToLinear(channel: number): number {
+  const s = clamp01(channel / 255);
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+function linearToSrgb255(channel: number): number {
+  const c = clamp01(channel);
+  return Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055));
+}
+
+export function getRelativeLuminance(color: string) {
+  const { r, g, b } = toRgb255(color);
+  const rLin = srgbToLinear(r);
+  const gLin = srgbToLinear(g);
+  const bLin = srgbToLinear(b);
+  const lum = 0.2126 * rLin + 0.7152 * gLin + 0.0722 * bLin;
+  return { rLin, gLin, bLin, lum, vsWhite: 1.05 / (lum + 0.05), vsBlack: (lum + 0.05) / 0.05 };
+}
+
+export function getMaterialUiPalette(color: string) {
+  const main = toHex(color).toUpperCase();
+  const { l, c, h } = toOklchObj(color);
+  const light = toHex(`oklch(${Math.min(0.96, l + 0.14)} ${c} ${h})`).toUpperCase();
+  const dark = toHex(`oklch(${Math.max(0.15, l - 0.14)} ${c} ${h})`).toUpperCase();
+  const contrastText = contrastRatio(main, "#FFFFFF") >= contrastRatio(main, "#000000") ? "#FFFFFF" : "#000000";
+  return { main, light, dark, contrastText };
+}
+
+function simulateRgb(m: number[], r: number, g: number, b: number): [number, number, number] {
+  const lr = srgbToLinear(r);
+  const lg = srgbToLinear(g);
+  const lb = srgbToLinear(b);
+  return [
+    linearToSrgb255(m[0] * lr + m[1] * lg + m[2] * lb),
+    linearToSrgb255(m[3] * lr + m[4] * lg + m[5] * lb),
+    linearToSrgb255(m[6] * lr + m[7] * lg + m[8] * lb),
+  ];
+}
 
 export function simulateCVD(hex: string, type: keyof typeof CVD_MATRICES): string {
   const m = CVD_MATRICES[type];
   if (!m) return hex;
   const { r, g, b } = toRgb255(hex);
-  return rgbToHex(
-    m[0] * r + m[1] * g + m[2] * b,
-    m[3] * r + m[4] * g + m[5] * b,
-    m[6] * r + m[7] * g + m[8] * b,
-  );
+  return rgbToHex(...simulateRgb(m, r, g, b));
 }
 
 export const CVD_TYPES = Object.keys(CVD_MATRICES) as Array<keyof typeof CVD_MATRICES>;
 
 export function applyCVDToImageData(data: ImageData, type: keyof typeof CVD_MATRICES): ImageData {
   const m = CVD_MATRICES[type];
+  if (!m) return data;
   const d = data.data;
   for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i + 1], b = d[i + 2];
-    d[i] = Math.max(0, Math.min(255, m[0] * r + m[1] * g + m[2] * b));
-    d[i + 1] = Math.max(0, Math.min(255, m[3] * r + m[4] * g + m[5] * b));
-    d[i + 2] = Math.max(0, Math.min(255, m[6] * r + m[7] * g + m[8] * b));
+    const [r, g, b] = simulateRgb(m, d[i], d[i + 1], d[i + 2]);
+    d[i] = r;
+    d[i + 1] = g;
+    d[i + 2] = b;
   }
   return data;
 }

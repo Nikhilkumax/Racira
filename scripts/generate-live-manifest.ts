@@ -19,8 +19,8 @@ import { calculatorRegistry } from "@/domains/calculator/registry";
 import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
 import { DEVELOPER_ALLOWLIST } from "@/domains/developers/allowlist";
 import { tools as devTools, publicTools as devPublicTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
-import { TOOLS_BY_SLUG as colorToolsMap, toolsByCategory } from "@/domains/colors/registry";
-import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
+import { TOOLS_BY_SLUG as colorToolsMap, publicColorTools, publicColorCategories } from "@/domains/colors/registry";
+import { COLORS_ALLOWLIST } from "@/domains/colors/allowlist";
 import { allTools as audioTools, audioInventory, categories as audioCategories } from "@/domains/audio/registry";
 import { AUDIO_ALLOWLIST } from "@/domains/audio/allowlist";
 import { hasAudioToolImplementation } from "@/domains/audio/components/tools/implemented";
@@ -86,23 +86,18 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 3. Colors
-  const colorLiveTools = Array.from(new Set(
-    Object.values(colorToolsMap)
-      .filter((t) => isLiveTool(t, "colors"))
-      .map((t) => t.slug)
-  )).sort();
-  const colorCats: string[] = [];
-  const colorToolsByCat = toolsByCategory();
-  for (const key of Object.keys(CATEGORY_META) as ToolCategory[]) {
-    const meta = CATEGORY_META[key];
-    if (!meta) continue;
-    const list = colorToolsByCat[key] || [];
-    const hasLive = list.some((t) => isLiveTool(t, "colors"));
-    if (hasLive) colorCats.push(toSlug(meta.label));
+  if (new Set(COLORS_ALLOWLIST).size !== COLORS_ALLOWLIST.length) {
+    throw new Error("The Colors allow-list contains duplicate slugs.");
   }
-  manifest["colors"] = {
-    tools: colorLiveTools,
-    categories: Array.from(new Set(colorCats)).sort(),
+  for (const slug of COLORS_ALLOWLIST) {
+    const tool = colorToolsMap[slug];
+    if (!isLiveTool(tool, "colors") || !tool?.component) {
+      throw new Error(`Colors allow-list slug "${slug}" must exist and have a live implementation.`);
+    }
+  }
+  manifest.colors = {
+    tools: publicColorTools.map(({ slug }) => slug).sort(),
+    categories: publicColorCategories.map(({ slug }) => slug).sort(),
   };
 
   // 4. Audio

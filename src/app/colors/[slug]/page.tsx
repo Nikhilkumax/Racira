@@ -2,15 +2,14 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight } from "lucide-react";
-import { TOOLS_BY_SLUG, toolsByCategory } from "@/domains/colors/registry";
+import { ChevronRight } from "lucide-react";
+import { TOOLS_BY_SLUG, publicColorCategories, publicColorTools } from "@/domains/colors/registry";
+import { COLORS_ALLOWLIST, isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
 import { COLORS_SITE } from "@/domains/colors/site";
-import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
-import { toSlug } from "@/lib/utils/slug";
-import { isComingSoonToolPage, isLiveTool, onlyLive } from "@/lib/tools/liveToolFilters";
+import { CATEGORY_META } from "@/domains/colors/registry/types";
 import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
+import { isColorHeld } from "@/domains/colors/hold";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
-import Header from "@/components/Header";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
 import { RelatedTools } from "@/domains/colors/components/related-tools";
@@ -19,6 +18,12 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+function findRouteTool(slug: string) {
+  if (!isColorAllowed(slug) && !isShowHiddenColorToolsEnabled()) return undefined;
+  const tool = TOOLS_BY_SLUG[slug];
+  return tool?.status === "live" && tool.component ? tool : undefined;
+}
+
 // ==========================================
 // METADATA
 // ==========================================
@@ -26,17 +31,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   // 1. Check Category
-  const categoryKeys = Object.keys(CATEGORY_META) as ToolCategory[];
-  const foundCategoryKey = categoryKeys.find(key => {
-    const live = onlyLive(toolsByCategory()[key] || [], "colors");
-    return CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug && live.length > 0;
-  });
+  const category = publicColorCategories.find((entry) => entry.slug === slug);
   
-  if (foundCategoryKey) {
-    const meta = CATEGORY_META[foundCategoryKey];
+  if (category) {
     return {
-      title: `${meta.label} — ${COLORS_SITE.copyrightName}`,
-      description: `Explore free color tools for ${meta.label} directly in your browser.`,
+      title: `${category.label} — ${COLORS_SITE.copyrightName}`,
+      description: `Explore free color tools for ${category.label} directly in your browser.`,
       alternates: {
         canonical: `/colors/${slug}`,
       },
@@ -44,8 +44,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // 2. Check Tool
-  const tool = TOOLS_BY_SLUG[slug];
+  const tool = findRouteTool(slug);
   if (tool) {
+    if (!isColorAllowed(slug)) {
+      return { title: tool.name, description: tool.description, robots: { index: false, follow: false } };
+    }
     // Cross-domain duplicate: css-filter-generator has its canonical in /developers.
     const crossEntry = getCrossDomainCanonical(tool.slug);
     const isNonCanonical = crossEntry && crossEntry.nonCanonicalDomains.includes("colors");
@@ -58,11 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: {
         canonical: canonicalHref,
       },
-      robots: isComingSoonToolPage(tool, "colors")
-        ? { index: false, follow: false }
-        : isHeldBack("colors", tool.slug)
-          ? { index: false, follow: true }
-          : undefined,
+      ...(isHeldBack("colors", tool.slug) ? { robots: { index: false, follow: true } } : {}),
     };
   }
 
@@ -70,28 +69,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export async function generateStaticParams() {
-  const params: { slug: string }[] = [];
-  
-  const categoryKeys = Object.keys(CATEGORY_META || {}) as ToolCategory[];
-  for (const key of categoryKeys) {
-    if (CATEGORY_META[key] && onlyLive(toolsByCategory()[key] || [], "colors").length > 0) {
-      params.push({ slug: toSlug(CATEGORY_META[key].label) });
-    }
-  }
-  
-  for (const slug of Object.keys(TOOLS_BY_SLUG)) {
-    if (isLiveTool(TOOLS_BY_SLUG[slug], "colors")) params.push({ slug });
-  }
-
-  return params;
+  return [...publicColorCategories, ...publicColorTools].map(({ slug }) => ({ slug }));
 }
 
 // ==========================================
 // VIEWS
 // ==========================================
-function CategoryView({ categoryKey }: { categoryKey: ToolCategory }) {
-  const meta = CATEGORY_META[categoryKey];
-  const toolsList = onlyLive(toolsByCategory()[categoryKey] || [], "colors");
+function CategoryView({ category }: { category: (typeof publicColorCategories)[number] }) {
+  const { label, tools } = category;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -102,24 +87,24 @@ function CategoryView({ categoryKey }: { categoryKey: ToolCategory }) {
             <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
             <Link href="/colors" className="hover:text-foreground transition-colors">Colors</Link>
             <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
-            <span className="text-foreground font-medium">{meta.label}</span>
+            <span className="text-foreground font-medium">{label}</span>
           </nav>
         </div>
 
         <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
           <div className="racira-page-container text-center">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
-              {meta.label}
+              {label}
             </h1>
             <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-              Explore free browser-based tools for {meta.label}.
+              Explore free browser-based tools for {label}.
             </p>
           </div>
         </section>
 
         <div className="racira-page-container pb-16 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {toolsList.map((tool: any) => {
+            {tools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <SubcategoryCard
@@ -129,7 +114,6 @@ function CategoryView({ categoryKey }: { categoryKey: ToolCategory }) {
                   count={0}
                   basePath={`/colors/${tool.slug}`}
                   label="tool"
-                  soon={!isLiveTool(tool, "colors")}
                 />
               );
             })}
@@ -145,19 +129,21 @@ function CategoryView({ categoryKey }: { categoryKey: ToolCategory }) {
   );
 }
 
-function ToolView({ tool, categoryKey }: { tool: any, categoryKey: ToolCategory }) {
-  const meta = CATEGORY_META[categoryKey];
-  const categorySlug = toSlug(meta.label);
+function ToolView({ tool }: { tool: NonNullable<ReturnType<typeof findRouteTool>> }) {
+  const meta = CATEGORY_META[tool.category];
+  const category = publicColorCategories.find(({ key }) => key === tool.category);
   const Cmp = tool.component;
+  if (!Cmp) return notFound();
+  const noAds = isColorHeld(tool.slug) || !isColorAllowed(tool.slug) || isHeldBack("colors", tool.slug);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col" data-no-ads={noAds ? "true" : undefined}>
       <main className="flex-1">
         <ToolPageHeader
           breadcrumbItems={[
             { label: "Home", href: "/" },
             { label: "Colors", href: "/colors" },
-            { label: meta.label, href: `/colors/${categorySlug}` },
+            { label: meta.label, href: category ? `/colors/${category.slug}` : null },
             { label: tool.name, href: null },
           ]}
           title={tool.name}
@@ -169,7 +155,14 @@ function ToolView({ tool, categoryKey }: { tool: any, categoryKey: ToolCategory 
           {/* Related tools — a separate full-width row, not part of the SEO block. */}
           <RelatedTools currentSlug={tool.slug} category={tool.category} />
           {/* Editorial SEO block — full container width, unboxed, only when authored. */}
-          {tool.seo && <SeoContent seo={tool.seo} toolName={tool.name} />}
+          {tool.seo && (
+            <SeoContent
+              seo={tool.seo}
+              toolName={tool.name}
+              linkableToolSlugs={COLORS_ALLOWLIST}
+              includeStructuredData={isColorAllowed(tool.slug)}
+            />
+          )}
         </div>
       </main>
       <footer className="border-t border-border py-8 mt-16">
@@ -188,19 +181,16 @@ export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
   // 1. Is it a category with live tools?
-  const categoryKeys = Object.keys(CATEGORY_META || {}) as ToolCategory[];
-  const foundCategoryKey = categoryKeys.find(
-    key => CATEGORY_META[key] && toSlug(CATEGORY_META[key].label) === slug && onlyLive(toolsByCategory()[key] || [], "colors").length > 0
-  );
+  const category = publicColorCategories.find((entry) => entry.slug === slug);
   
-  if (foundCategoryKey) {
-    return <CategoryView categoryKey={foundCategoryKey} />;
+  if (category) {
+    return <CategoryView category={category} />;
   }
 
   // 2. Is it a genuinely-live tool?
-  const tool = TOOLS_BY_SLUG[slug];
-  if (tool && isLiveTool(tool, "colors")) {
-    return <ToolView tool={tool} categoryKey={tool.category} />;
+  const tool = findRouteTool(slug);
+  if (tool) {
+    return <ToolView tool={tool} />;
   }
 
   // 3. Not found

@@ -175,7 +175,7 @@
       "Reserve either the red or the orange for alerts, not both.",
       "Add a near-black ink and, if needed, a tonal ladder from the shade tools."
     ],
-    "whenToUse": "Use this when trust and legibility outrank memorability — finance, health, government and enterprise products. The {{dark-mode-palette-generator|dark mode palette generator}} adapts the same surfaces for a night theme, the {{color-shades-generator|shades generator}} builds the extra tonal steps a status system needs, and the {{palette-accessibility-checker|palette accessibility checker}} audits the values that end up carrying text.",
+    "whenToUse": "Use this when trust and legibility outrank memorability — finance, health, government and enterprise products. The {{dark-mode-palette-generator|dark mode palette generator}} adapts the same surfaces for a night theme, the {{color-shades-generator|shades generator}} builds the extra tonal steps a status system needs, and the palette accessibility checker audits the values that end up carrying text.",
     "faqs": [
       {
         "q": "Why is the palette almost entirely blue?",

@@ -111,7 +111,7 @@ export const SEO_BATCH_32: Record<string, ToolSeo> = {
       { step: "Re-run the threshold check with the replacement in place to confirm the pairing now clears AA." },
     ],
     whenToUse:
-      "Use the minimum contrast auto-fixer when a pairing has already failed a check and one side of it cannot move. Confirming the failure itself belongs with the {{contrast-checker|contrast checker}} or the {{wcag-21-aa-checker|WCAG 2.1 AA checker}}, building a fresh set of pairings from a new base is the {{accessible-color-pair-finder|accessible color pair finder}}, and checking that the replacement reads well once applied is the {{text-readability-checker|text readability checker}}.",
+      "Use the minimum contrast auto-fixer when a pairing has already failed a check and one side of it cannot move. Confirming the failure itself belongs with the {{contrast-checker|contrast checker}} or the WCAG 2.1 AA checker, building a fresh set of pairings from a new base is the accessible color pair finder, and checking that the replacement reads well once applied is the text readability checker.",
     faqs: [
       {
         q: "Does this tool change my color to make it pass?",
@@ -410,7 +410,7 @@ export const SEO_BATCH_32: Record<string, ToolSeo> = {
       { step: "Use the placement: wardrobe matching, brand-system alignment, or palette selection." },
     ],
     whenToUse:
-      "Use this to place a single color in the seasonal taxonomy. Use the seasonal palette generators to produce full sets per season, the warm-cool analyzer for temperature alone, and the skin-tone finder when the matching target is a complexion rather than a system. For complete sets in one register the {{seasonal-palette-generator|seasonal palette generators}} produce five-colour schemes, the {{warm-cool-analyzer|warm-cool analyzer}} reads temperature alone, and the {{skin-tone-color-finder|skin-tone finder}} handles the complexion case.",
+      "Use this to place a single color in the seasonal taxonomy. Use the seasonal palette generators to produce full sets per season, the warm-cool analyzer for temperature alone, and the skin-tone finder when the matching target is a complexion rather than a system. For complete sets in one register the {{seasonal-palette-generator|seasonal palette generators}} produce five-colour schemes, the warm-cool analyzer reads temperature alone, and the {{skin-tone-color-finder|skin-tone finder}} handles the complexion case.",
     faqs: [
       {
         q: "What determines a color's season?",
@@ -494,7 +494,7 @@ export const SEO_BATCH_32: Record<string, ToolSeo> = {
       { step: "Feed it into contrast reasoning, or read the same color's other formats from the panel." },
     ],
     whenToUse:
-      "Use this when a single color's WCAG luminance is the question — headroom checks, achromatopsia reasoning, formula verification. Use the contrast checkers for two-color verdicts, and the perceptual lightness calculator when the question is perceived lightness rather than the WCAG figure. For a two-colour verdict the {{contrast-ratio-calculator|contrast ratio calculator}} turns the figure into a ratio, and the {{perceptual-lightness-calculator|perceptual lightness calculator}} answers the appearance question that luminance alone does not.",
+      "Use this when a single color's WCAG luminance is the question — headroom checks, achromatopsia reasoning, formula verification. Use the contrast checkers for two-color verdicts, and the perceptual lightness calculator when the question is perceived lightness rather than the WCAG figure. For a two-colour verdict the contrast ratio calculator turns the figure into a ratio, and the perceptual lightness calculator answers the appearance question that luminance alone does not, or pair it with the {{brand-color-extractor|brand color extractor}}.",
     faqs: [
       {
         q: "How is relative luminance different from lightness?",
@@ -620,7 +620,7 @@ export const SEO_BATCH_32: Record<string, ToolSeo> = {
       { step: "Hand the chosen relationship to the matching harmony generator to compute values." },
     ],
     whenToUse:
-      "Use this as the mid-project wheel check — what opposes, what neighbours, what triangles. Use the interactive wheel for deeper exploration with lightness control, the harmony generators to execute a chosen relationship, and the theory guide for the full lesson. The {{color-wheel-interactive|interactive wheel}} offers a deeper dive with lightness control, the {{oklch-color-playground|OKLCH playground}} wraps the theory in guided exploration, and the {{color-harmony-generator|harmony generator}} applies the relationships to a palette.",
+      "Use this as the mid-project wheel check — what opposes, what neighbours, what triangles. Use the interactive wheel for deeper exploration with lightness control, the harmony generators to execute a chosen relationship, and the theory guide for the full lesson. The {{color-wheel-interactive|interactive wheel}} offers a deeper dive with lightness control, the {{oklch-color-playground|OKLCH playground}} wraps the theory in guided exploration, and the harmony generator applies the relationships to a palette.",
     faqs: [
       {
         q: "Which color model is the wheel based on?",

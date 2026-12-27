@@ -15,7 +15,7 @@
       "Check the RGB distance underneath to judge how close the match actually is.",
       "Copy the hex for code, or quote the name when a human-readable label is what is needed."
     ],
-    "whenToUse": "Use this when a colour needs a name for humans rather than a value for a compiler. The {{nearest-named-color-finder|nearest named colour finder}} is the same lookup framed as a snapping step, the {{css-named-colors-reference|CSS named colours reference}} is the table to read from when the exact name matters, and the {{color-distance-calculator|colour distance calculator}} measures the gap between two chosen colours instead of naming one.",
+    "whenToUse": "Use this when a colour needs a name for humans rather than a value for a compiler. The nearest named colour finder is the same lookup framed as a snapping step, the {{css-named-colors-reference|CSS named colours reference}} is the table to read from when the exact name matters, and the colour distance calculator measures the gap between two chosen colours instead of naming one, or pair it with the {{color-memory-test|color memory test}}, or pair it with the {{relative-luminance-calculator|relative luminance calculator}}.",
     "faqs": [
       {
         "q": "How is the nearest name chosen?",
@@ -95,7 +95,7 @@
       "Use the copy button on a card to take its hex value for a stylesheet or a token file.",
       "Clear the filter to read the list in alphabetical order when browsing rather than searching."
     ],
-    "whenToUse": "Use this when the name is the question — spelling it correctly, finding its value, or checking whether a colour has a name at all. The {{color-name-lookup|colour name lookup}} does the reverse by naming a colour you already have, the {{nearest-named-color-finder|nearest named colour finder}} snaps a value into this table and reports what the snap cost, and the {{color-format-validator|format validator}} checks whether a name you have written will actually be accepted.",
+    "whenToUse": "Use this when the name is the question — spelling it correctly, finding its value, or checking whether a colour has a name at all. The {{color-name-lookup|colour name lookup}} does the reverse by naming a colour you already have, the nearest named colour finder snaps a value into this table and reports what the snap cost, and the format validator checks whether a name you have written will actually be accepted.",
     "faqs": [
       {
         "q": "How many names does the table hold?",

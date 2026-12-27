@@ -34,7 +34,7 @@ export const SEO_BATCH_24: Record<string, ToolSeo> = {
       { step: "Paste it into the theme's extend block and keep the generated values under source control." },
     ],
     whenToUse:
-      "Use this when a Tailwind project needs a brand scale from a single hue. The {{css-color-variables-generator|CSS variables generator}} writes custom properties instead, the {{material-palette-generator|Material palette generator}} produces a ten-step ramp with conventional step names, and the {{palette-accessibility-checker|palette accessibility checker}} shows which steps can carry text.",
+      "Use this when a Tailwind project needs a brand scale from a single hue. The {{css-color-variables-generator|CSS variables generator}} writes custom properties instead, the Material palette generator produces a ten-step ramp with conventional step names, and the palette accessibility checker shows which steps can carry text.",
     faqs: [
       {
         q: "Why are the steps not evenly spaced in lightness?",
@@ -77,7 +77,7 @@ export const SEO_BATCH_24: Record<string, ToolSeo> = {
       { step: "Copy the five declarations into a stylesheet class and apply it to short display type." },
     ],
     whenToUse:
-      "Use this when a heading should carry a two-colour gradient and you want the exact declarations. Use the transparent gradient generator for a fade on a surface or overlay, or the gradient generator when the gradient itself needs an angle and stop positions. When the fade belongs to a surface rather than to type, the {{transparent-gradient-generator|transparent gradient generator}} writes the scrim version, and when the ramp needs an angle or extra stops the {{multi-stop-gradient-builder|multi-stop gradient builder}} is where those controls live.",
+      "Use this when a heading should carry a two-colour gradient and you want the exact declarations. Use the transparent gradient generator for a fade on a surface or overlay, or the gradient generator when the gradient itself needs an angle and stop positions. When the fade belongs to a surface rather than to type, the transparent gradient generator writes the scrim version, and when the ramp needs an angle or extra stops the multi-stop gradient builder is where those controls live, or pair it with the {{gradient-from-image|gradient from image}}.",
     faqs: [
       {
         q: "How does the gradient fill the letters?",

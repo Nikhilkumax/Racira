@@ -15,7 +15,7 @@
       "Read the selected value in the Swatch card and copy the hex.",
       "Move the slider and click again for a lighter or deeper version of the same hue."
     ],
-    "whenToUse": "Use the wheel when you want to browse hues at a chosen brightness rather than find a known value. Use a plain colour field for an exact hex, and the harmony tools when you need a specific angular relationship. The {{hue-circle-interactive|hue circle}} and the {{color-harmony-generator|harmony generator}} explore the same ring from a different angle, and the {{color-theory-reference-tool|color theory reference}} is the harmony cheat sheet for checking a relationship.",
+    "whenToUse": "Use the wheel when you want to browse hues at a chosen brightness rather than find a known value. Use a plain colour field for an exact hex, and the harmony tools when you need a specific angular relationship. The {{hue-circle-interactive|hue circle}} and the harmony generator explore the same ring from a different angle, and the {{color-theory-reference-tool|color theory reference}} is the harmony cheat sheet for checking a relationship.",
     "faqs": [
       {
         "q": "What does the lightness slider do?",
@@ -55,7 +55,7 @@
       "Inspect the swatches and identify which ones are intentional brand colors.",
       "Copy the hex values you want to keep and verify key text pairs for contrast."
     ],
-    "whenToUse": "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the {{palette-importer|palette importer}} takes a list back in by hand.",
+    "whenToUse": "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the palette importer takes a list back in by hand.",
     "faqs": [
       {
         "q": "How many colors can it find?",
@@ -134,7 +134,7 @@
       "Read its relationships from the geometry — neighbours, opposite, triangles.",
       "Hand the chosen relationship to the matching harmony generator to compute values."
     ],
-    "whenToUse": "Use this as the mid-project wheel check — what opposes, what neighbours, what triangles. Use the interactive wheel for deeper exploration with lightness control, the harmony generators to execute a chosen relationship, and the theory guide for the full lesson. The {{color-wheel-interactive|interactive wheel}} offers a deeper dive with lightness control, the {{oklch-color-playground|OKLCH playground}} wraps the theory in guided exploration, and the {{color-harmony-generator|harmony generator}} applies the relationships to a palette.",
+    "whenToUse": "Use this as the mid-project wheel check — what opposes, what neighbours, what triangles. Use the interactive wheel for deeper exploration with lightness control, the harmony generators to execute a chosen relationship, and the theory guide for the full lesson. The {{color-wheel-interactive|interactive wheel}} offers a deeper dive with lightness control, the {{oklch-color-playground|OKLCH playground}} wraps the theory in guided exploration, and the harmony generator applies the relationships to a palette.",
     "faqs": [
       {
         "q": "Which color model is the wheel based on?",
@@ -174,7 +174,7 @@
       "Pick the one you believe is the standard CSS name for that colour.",
       "Read the verdict in the result card, then press Next color — a wrong answer resets the streak."
     ],
-    "whenToUse": "Use this to check how well the standard CSS colour names are known, or to settle which of two similar names belongs to a shade. Use the colour memory test when the target is recall of a shade rather than its vocabulary, or the named colour lookup when a list is what is needed. Once the standard names are familiar, the {{color-name-lookup|color name lookup}} answers what a value is called and the {{color-name-generator|name generator}} handles the reverse direction.",
+    "whenToUse": "Use this to check how well the standard CSS colour names are known, or to settle which of two similar names belongs to a shade. Use the colour memory test when the target is recall of a shade rather than its vocabulary, or the named colour lookup when a list is what is needed. Once the standard names are familiar, the {{color-name-lookup|color name lookup}} answers what a value is called and the name generator handles the reverse direction.",
     "faqs": [
       {
         "q": "Where do the four names come from?",
@@ -214,7 +214,7 @@
       "Pick the swatch you believe is the exact shade from the five offered.",
       "Press Next round to continue — the score and accuracy build up as rounds accumulate."
     ],
-    "whenToUse": "Use this when you want to test shade recall rather than colour knowledge, or to see how much of a difference a few degrees of hue actually makes. Use the naming challenge when the vocabulary is the subject, or the sequence game when order rather than shade is being tested. The {{simultaneous-contrast-visualizer|simultaneous contrast visualizer}} shows why a remembered shade shifts, and the {{color-naming-challenge|naming challenge}} is the other game in this corner of the catalogue.",
+    "whenToUse": "Use this when you want to test shade recall rather than colour knowledge, or to see how much of a difference a few degrees of hue actually makes. Use the naming challenge when the vocabulary is the subject, or the sequence game when order rather than shade is being tested. The simultaneous contrast visualizer shows why a remembered shade shifts, and the {{color-naming-challenge|naming challenge}} is the other game in this corner of the catalogue.",
     "faqs": [
       {
         "q": "How long is the colour shown?",

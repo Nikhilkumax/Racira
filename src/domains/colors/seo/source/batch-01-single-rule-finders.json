@@ -14,7 +14,7 @@
       "Read the two swatches: the base, then its 180° complement.",
       "Copy the hex value from either swatch."
     ],
-    "whenToUse": "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the {{10-color-palette-generator|10-color palette generator}} lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} when the strip needs an order.",
+    "whenToUse": "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the 10-color palette generator lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the palette sorters when the strip needs an order, or pair it with the {{brand-palette-generator|brand palette generator}}, or pair it with the {{color-format-converter|color format converter}}, or pair it with the {{corporate-palette-generator|corporate palette generator}}.",
     "faqs": [
       {
         "q": "Why do the two colors look evenly matched in weight?",
@@ -53,7 +53,7 @@
       "Read the three swatches: the -30° hue, the base, then the +30° hue.",
       "Copy the hex value from any swatch you want to keep."
     ],
-    "whenToUse": "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} if the strip needs an order.",
+    "whenToUse": "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the strip needs an order.",
     "faqs": [
       {
         "q": "Why is the base in the middle of the strip?",
@@ -92,7 +92,7 @@
       "Read the three swatches: base, +120°, +240°.",
       "Copy the hex value of any swatch."
     ],
-    "whenToUse": "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the {{palette-sorter|palette sorters}} when the strip needs an order.",
+    "whenToUse": "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the palette sorters when the strip needs an order.",
     "faqs": [
       {
         "q": "Why are the three colors equally vivid?",
@@ -131,7 +131,7 @@
       "Read the four swatches: base, +90°, +180°, +270°.",
       "Split the rectangle into two pairs and assign roles before copying values."
     ],
-    "whenToUse": "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the {{10-color-palette-generator|10-color palette generator}} lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} to expose the structure of the strip.",
+    "whenToUse": "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the 10-color palette generator lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the palette sorters to expose the structure of the strip.",
     "faqs": [
       {
         "q": "Why is it called a double complementary palette?",
@@ -170,7 +170,7 @@
       "Read the three swatches: base, +150°, +210°.",
       "Copy the hex value of any swatch."
     ],
-    "whenToUse": "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} if the three hues need an order.",
+    "whenToUse": "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the three hues need an order.",
     "faqs": [
       {
         "q": "How is this different from a complementary pair?",

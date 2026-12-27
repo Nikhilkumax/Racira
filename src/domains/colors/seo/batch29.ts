@@ -288,7 +288,7 @@ export const SEO_BATCH_29: Record<string, ToolSeo> = {
       { step: "Press Next round to continue — the score and accuracy build up as rounds accumulate." },
     ],
     whenToUse:
-      "Use this when you want to test shade recall rather than colour knowledge, or to see how much of a difference a few degrees of hue actually makes. Use the naming challenge when the vocabulary is the subject, or the sequence game when order rather than shade is being tested. The {{simultaneous-contrast-visualizer|simultaneous contrast visualizer}} shows why a remembered shade shifts, and the {{color-naming-challenge|naming challenge}} is the other game in this corner of the catalogue.",
+      "Use this when you want to test shade recall rather than colour knowledge, or to see how much of a difference a few degrees of hue actually makes. Use the naming challenge when the vocabulary is the subject, or the sequence game when order rather than shade is being tested. The simultaneous contrast visualizer shows why a remembered shade shifts, and the {{color-naming-challenge|naming challenge}} is the other game in this corner of the catalogue.",
     faqs: [
       {
         q: "How long is the colour shown?",

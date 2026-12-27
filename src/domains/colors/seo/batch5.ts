@@ -109,7 +109,7 @@ export const SEO_BATCH_5: Record<string, ToolSeo> = {
       { step: "Check the contrast if the inverted value will carry text — the inversion is arithmetic and can take the pair too close." },
     ],
     whenToUse:
-      "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The {{color-complement-finder|complement finder}} produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
+      "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The complement finder produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
     faqs: [
       {
         q: "How is the inversion calculated?",

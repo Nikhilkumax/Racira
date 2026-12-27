@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
-  CSS_NAMED_COLORS, contrastRatio, darken, lighten, mix, randomHex, rgbToHex, shiftHue, simulateCVD, toHex,
+  CSS_NAMED_COLORS, contrastRatio, darken, getMaterialUiPalette, lighten, mix, randomHex, rgbToHex, shiftHue, simulateCVD, toHex,
   toHslObj, toHslString, toOklchObj, toOklchString, toRgb255, toRgbString, toCmyk,
 } from "@/domains/colors/lib/color";
 
@@ -1472,6 +1472,45 @@ export function TailwindClassGenerator() {
         ))}
       </div>
       <Card title="Config"><pre className="overflow-auto rounded-md bg-muted p-3 font-mono text-xs">{config}</pre><CopyButton value={config} className="mt-2" /></Card>
+    </div>
+  );
+}
+
+/**
+ * Generates valid Material UI (MUI) createTheme() palette configuration
+ * with main, light, dark, and contrastText chosen via WCAG contrast.
+ */
+export function MaterialUiColorExporter() {
+  const [c, setC] = useState("#3B82F6");
+  const { main, light, dark, contrastText } = getMaterialUiPalette(c);
+
+  const code = `import { createTheme } from "@mui/material/styles";\n\nexport const theme = createTheme({\n  palette: {\n    primary: {\n      main: "${main}",\n      light: "${light}",\n      dark: "${dark}",\n      contrastText: "${contrastText}",\n    },\n  },\n});`;
+
+  const tokens: Array<[string, string]> = [
+    ["light", light],
+    ["main", main],
+    ["dark", dark],
+    ["contrastText", contrastText],
+  ];
+
+  return (
+    <div className="grid gap-6">
+      <Card><ColorField value={c} onChange={setC} /></Card>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {tokens.map(([name, hex]) => (
+          <div key={name} className="overflow-hidden rounded-md border border-border">
+            <div className="h-14" style={{ background: hex }} />
+            <div className="bg-card px-3 py-2">
+              <p className="text-xs font-semibold">{name}</p>
+              <p className="font-mono text-xs text-muted-foreground">{hex}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <Card title="MUI createTheme()">
+        <pre className="overflow-auto rounded-md bg-muted p-3 font-mono text-xs">{code}</pre>
+        <CopyButton value={code} className="mt-2" />
+      </Card>
     </div>
   );
 }

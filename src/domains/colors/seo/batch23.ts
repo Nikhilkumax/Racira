@@ -25,7 +25,7 @@ export const SEO_BATCH_23: Record<string, ToolSeo> = {
       { step: "Copy individual values from the swatches for surface layers, hovers and disabled states." },
     ],
     whenToUse:
-      "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the {{color-lighten-tool|lighten tool}} handles a single one-off step.",
+      "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the lighten tool handles a single one-off step.",
     faqs: [
       {
         q: "What is the difference between a tint and a shade?",
@@ -153,7 +153,7 @@ export const SEO_BATCH_23: Record<string, ToolSeo> = {
       { step: "Copy the hex value of any swatch." },
     ],
     whenToUse:
-      "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the {{palette-sorter|palette sorters}} if the three hues need an order.",
+      "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the three hues need an order.",
     faqs: [
       {
         q: "How is this different from a complementary pair?",
@@ -239,7 +239,7 @@ export const SEO_BATCH_23: Record<string, ToolSeo> = {
       { step: "Add a dark ink colour separately, since nothing in this strip can carry text." },
     ],
     whenToUse:
-      "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The {{gradient-interpolator|gradient interpolator}} turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
+      "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The gradient interpolator turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
     faqs: [
       {
         q: "Why is the hue order so mixed rather than simply warm-first?",

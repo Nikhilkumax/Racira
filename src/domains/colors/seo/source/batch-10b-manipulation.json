@@ -255,7 +255,7 @@
       "Drag the opacity slider until the flattened result looks right.",
       "Copy the result as a solid colour, or the declaration underneath as a hex value with alpha."
     ],
-    "whenToUse": "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The {{opacity-layering-calculator|opacity layering calculator}} is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
+    "whenToUse": "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The opacity layering calculator is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
     "faqs": [
       {
         "q": "What does the eight-digit hex value mean?",
@@ -334,7 +334,7 @@
       "Copy the hex value for the transformation you are building.",
       "Check the contrast if the inverted value will carry text — the inversion is arithmetic and can take the pair too close."
     ],
-    "whenToUse": "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The {{color-complement-finder|complement finder}} produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
+    "whenToUse": "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The complement finder produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
     "faqs": [
       {
         "q": "How is the inversion calculated?",
