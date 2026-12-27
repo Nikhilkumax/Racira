@@ -4,26 +4,15 @@ import Header from "@/components/Header";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, PenLine } from "lucide-react";
-import { categories } from "@/domains/writing/registry";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
-import { WRITING_TOOL_COMPONENTS } from "@/domains/writing/components/tools/registry";
-
-const isWiredLiveTool = (tool: (typeof categories)[number]["tools"][number]) =>
-  isLiveTool(tool, "writing") && Boolean(WRITING_TOOL_COMPONENTS[tool.slug]);
-
-const LIVE_CATEGORIES = categories
-  .map((c) => ({ ...c, tools: c.tools.filter(isWiredLiveTool) }))
-  .filter((c) => c.tools.length > 0);
-
-const LIVE_WRITING_COUNT = LIVE_CATEGORIES.flatMap((c) => c.tools).length;
+import { publicWritingCategories, totalToolCount } from "@/domains/writing/registry";
 
 export default function Index() {
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return LIVE_CATEGORIES;
-    return LIVE_CATEGORIES
+    if (!q) return publicWritingCategories;
+    return publicWritingCategories
       .map((c) => ({
         ...c,
         tools: c.tools.filter(
@@ -55,7 +44,7 @@ export default function Index() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 type="text"
-                placeholder={LIVE_WRITING_COUNT > 0 ? `Search ${LIVE_WRITING_COUNT} writing tools...` : "Search writing tools..."}
+                placeholder={`Search ${totalToolCount} writing tools...`}
                 className="w-full h-11 pl-10 pr-16 rounded-lg border border-border bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 transition-shadow"
                 aria-label="Search Writing Tools"
               />
@@ -110,7 +99,7 @@ export default function Index() {
       </main>
 
       <footer className="border-t border-border/70 py-8 text-center text-sm text-muted-foreground">
-        Built with care. {LIVE_WRITING_COUNT} writing tools, one home.
+        Built with care. {totalToolCount} writing tools, one home.
       </footer>
     </div>
   );

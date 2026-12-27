@@ -9,11 +9,11 @@ import { totalToolCount } from "@/domains/writing/registry";
 // could drift from the actual catalog.
 export const metadata: Metadata = {
   title: WRITING_SITE.title,
-  description: `AI writing, grammar, paraphrasing, summarizing and content tools. ${totalToolCount}+ free writing tools in your browser. No signup required.`,
+  description: `AI writing, grammar, paraphrasing, summarizing and content tools. ${totalToolCount} free writing tools in your browser. No signup required.`,
   authors: [{ name: "Racira" }],
   openGraph: {
     title: WRITING_SITE.title,
-    description: `${totalToolCount}+ free writing tools in your browser. No signup required.`,
+    description: `${totalToolCount} free writing tools in your browser. No signup required.`,
     type: "website",
   },
   twitter: {

@@ -22,6 +22,7 @@ export type ToolCategory = {
 
 import type { ToolSeo } from "@/components/shared/seo-types";
 import { toSlug } from "@/lib/utils/slug";
+import { isWritingAllowed } from "./allowlist";
 const slugify = toSlug;
 
 const mk = (name: string, description: string, icon?: any, available = false): Tool => ({
@@ -247,7 +248,18 @@ export const allTools: Tool[] = categories.flatMap((c) =>
   c.tools.map((t) => ({ ...t, category: c.name } as Tool & { category: string })),
 );
 
-export const totalToolCount = allTools.length;
+export const publicWritingCategories = categories
+  .map((category) => ({
+    ...category,
+    tools: category.tools.filter((tool) => tool.status === "live" && isWritingAllowed(tool.slug)),
+  }))
+  .filter((category) => category.tools.length > 0);
+
+export const publicWritingTools = publicWritingCategories.flatMap(({ name, tools }) =>
+  tools.map((tool) => ({ ...tool, category: name })),
+);
+
+export const totalToolCount = publicWritingTools.length;
 
 export function findTool(slug: string) {
   for (const cat of categories) {

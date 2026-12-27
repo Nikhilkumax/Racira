@@ -16,14 +16,14 @@ test("Writing exposes exactly the approved tools and sections", async ({ request
   const routes = [
     ...WRITING_ALLOWLIST.map((slug) => ({ slug, status: 200 })),
     ...publicSections.map((slug) => ({ slug, status: 200 })),
-    ...hiddenSlugs.map((slug) => ({ slug, status: 410 })),
+    ...hiddenSlugs.map((slug) => ({ slug, status: 404 })),
   ];
   for (let offset = 0; offset < routes.length; offset += 12) {
     await Promise.all(routes.slice(offset, offset + 12).map(async ({ slug, status }) => {
       const response = await request.get(`/writing/${slug}`, { maxRedirects: 0 });
       expect(response.status(), slug).toBe(status);
-      if (status === 410) {
-        expect(await response.text()).not.toMatch(/rel="canonical"|application\/ld\+json|adsbygoogle/);
+      if (status === 404) {
+        expect(await response.text()).not.toMatch(/rel="canonical"|application\/ld\+json|adsbygoogle|google-adsense-account/);
       }
     }));
   }
@@ -101,11 +101,11 @@ test("reference-list-generator retains previous and new entries across refreshes
   await expect(second).toHaveValue("Saved Second Reference");
 });
 
-test("client navigation removes AdSense from Writing 410s and app 404s", async ({ page }) => {
+test("client navigation removes AdSense on Writing 404s", async ({ page }) => {
   await page.route("https://pagead2.googlesyndication.com/**", (route) =>
     route.fulfill({ contentType: "application/javascript", body: "" }),
   );
-  const verification = page.locator("[data-adsense-verify]");
+  const verification = page.locator('script[src*="adsbygoogle"], meta[name="google-adsense-account"]');
   const validPath = "/writing/word-count-tool";
   await page.goto(validPath);
   try {
@@ -114,7 +114,7 @@ test("client navigation removes AdSense from Writing 410s and app 404s", async (
     test.skip(true, "Run a build with NEXT_PUBLIC_ADSENSE_VERIFY=snippet to check script removal");
   }
 
-  for (const path of [`/writing/${hiddenSlugs[0]}`, "/writing-audit-missing-page"]) {
+  for (const path of [`/writing/${hiddenSlugs[0]}`, "/writing/visibility-test-missing-page"]) {
     await page.goto(validPath);
     await expect(verification).toHaveCount(1);
     await page.waitForFunction(() => Boolean(
@@ -125,7 +125,7 @@ test("client navigation removes AdSense from Writing 410s and app 404s", async (
       next?.router?.push(destination);
     }, path);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page.getByRole("heading", { name: /410|404/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /404/ })).toBeVisible();
     await expect(verification).toHaveCount(0);
     await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
   }

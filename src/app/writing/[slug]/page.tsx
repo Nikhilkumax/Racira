@@ -2,27 +2,25 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { ChevronRight } from "lucide-react";
-import { categories, allTools, findTool } from "@/domains/writing/registry";
+import { publicWritingCategories, publicWritingTools, findTool, type Tool as WritingTool } from "@/domains/writing/registry";
+import { WRITING_ALLOWLIST, isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
 import { WRITING_SITE } from "@/domains/writing/site";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
-import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
 import { ComingSoonToolPage } from "@/components/shared/ComingSoonToolPage";
-import { INDEX_SOON_PAGES } from "@/domains/writing/indexing";
 import { inferIcon } from "@/components/shared/icon-map";
 import Header from "@/components/Header";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
-import { RelatedTools } from "@/domains/writing/components/related-tools";
+import { getPublicWritingSeo, RelatedTools } from "@/domains/writing/components/related-tools";
 import { WRITING_TOOL_COMPONENTS } from "@/domains/writing/components/tools/registry";
-import { getToolSeo } from "@/domains/writing/registry/tool-seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
-type WritingTool = (typeof categories)[number]["tools"][number];
 
 /**
  * A registry `live` flag is only truthful when the slug has a component in
@@ -35,22 +33,18 @@ function hasComponent(slug: string): boolean {
   return Boolean(WRITING_TOOL_COMPONENTS[slug]);
 }
 
-/** Names repeated among this domain's upcoming tools — used to qualify labels. */
-const SOON_NAME_COUNTS = (() => {
-  const counts = new Map<string, number>();
-  for (const tool of allTools) {
-    if (tool.status === "live") continue;
-    counts.set(tool.name, (counts.get(tool.name) ?? 0) + 1);
+function findRouteTool(slug: string) {
+  if (isWritingAllowed(slug)) return findTool(slug);
+  if (isHiddenWritingPreviewEnabled("localhost") && isHiddenWritingPreviewEnabled(headers().get("host") ?? "")) {
+    return findTool(slug);
   }
-  return counts;
-})();
+  return null;
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const category = categories.find(
-    (c) => toSlug(c.name) === slug && c.tools.some((t) => isLiveTool(t, "writing") && hasComponent(t.slug))
-  );
+  const category = publicWritingCategories.find((category) => toSlug(category.name) === slug);
   if (category) {
     return {
       title: `${category.name} — ${WRITING_SITE.copyrightName}`,
@@ -59,15 +53,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const result = findTool(slug);
+  const result = findRouteTool(slug);
   if (result) {
-    // Upcoming tools keep a self-canonical and real copy; INDEX_SOON_PAGES
-    // controls whether they are also indexable (domains/writing/indexing.ts).
-    if (hasComingSoonPage(result.tool, "writing")) {
-      return buildSoonMetadata(
-        { tool: result.tool, domainKey: "writing", siteName: WRITING_SITE.copyrightName, categoryName: result.category, soonNameCounts: SOON_NAME_COUNTS },
-        INDEX_SOON_PAGES,
-      );
+    if (!isWritingAllowed(slug)) {
+      return { title: result.tool.name, description: result.tool.description, robots: { index: false, follow: false } };
     }
     return {
       title: `${result.tool.name} — ${WRITING_SITE.copyrightName}`,
@@ -82,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
-  for (const category of categories) {
+  for (const category of publicWritingCategories) {
     const liveTools = category.tools.filter((t) => isLiveTool(t, "writing") && hasComponent(t.slug));
     if (liveTools.length === 0) continue;
     params.push({ slug: toSlug(category.name) });
@@ -93,7 +82,7 @@ export async function generateStaticParams() {
   return params;
 }
 
-function CategoryView({ category }: { category: typeof categories[number] }) {
+function CategoryView({ category }: { category: typeof publicWritingCategories[number] }) {
   const liveTools = category.tools.filter(
     (tool: WritingTool) => isLiveTool(tool, "writing") && hasComponent(tool.slug)
   );
@@ -147,9 +136,11 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
   const Component = WRITING_TOOL_COMPONENTS[tool.slug];
   // The tool definition carries its `seo` field; the authored block itself lives
   // in registry/tool-seo.ts so it never ships in a client bundle.
-  const definition: WritingTool = { ...tool, seo: getToolSeo(tool.slug) };
-  const seo = definition.seo;
+  const published = isWritingAllowed(tool.slug);
+  const seo = published ? getPublicWritingSeo(tool.slug, categoryName) : undefined;
   const categorySlug = toSlug(categoryName);
+  const categoryHref = publicWritingCategories.some(({ name }) => name === categoryName)
+    ? `/writing/${categorySlug}` : null;
 
   // Mirrors the visual breadcrumb below, four levels deep, on flat URLs.
   const breadcrumbSchema = {
@@ -176,23 +167,23 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <script
+      {published && <script
         type="application/ld+json"
         id="writing-tool-breadcrumb-schema"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
+      />}
+      {published && <script
         type="application/ld+json"
         id="writing-tool-software-schema"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
-      />
+      />}
       <Header mode="category" categoryName="Writing" />
       <main className="flex-1">
         <ToolPageHeader
           breadcrumbItems={[
             { label: "Home", href: "/" },
             { label: "Writing", href: "/writing" },
-            { label: categoryName, href: `/writing/${toSlug(categoryName)}` },
+            { label: categoryName, href: categoryHref },
             { label: tool.name, href: null },
           ]}
           title={tool.name}
@@ -204,7 +195,7 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
           {/* Editorial SEO block — full container width, unboxed, rendered by the
               shared component so the locked structure stays identical across
               domains. Link targets resolve against /writing. */}
-          {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/writing" />}
+          {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/writing" linkableToolSlugs={WRITING_ALLOWLIST} />}
         </div>
       </main>
     </div>
@@ -214,23 +205,21 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
 export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
-  const category = categories.find(
-    (c) => toSlug(c.name) === slug && c.tools.some((t) => isLiveTool(t, "writing") && hasComponent(t.slug))
-  );
+  const category = publicWritingCategories.find((category) => toSlug(category.name) === slug);
   if (category) return <CategoryView category={category} />;
 
-  const result = findTool(slug);
+  const result = findRouteTool(slug);
   if (result && isLiveTool(result.tool, "writing") && hasComponent(result.tool.slug)) {
     return <ToolView tool={result.tool} categoryName={result.category} />;
   }
 
-  // Upcoming tools render a Coming Soon page instead of 404ing.
+  // A local preview can still open the original stub.
   if (result && hasComingSoonPage(result.tool, "writing")) {
-    const related = pickRelatedTools(allTools, {
+    const related = pickRelatedTools(publicWritingTools, {
       currentSlug: slug,
       basePath: "/writing",
       isLive: (t) => isLiveTool(t, "writing") && hasComponent(t.slug),
-      sameGroup: (t) => (t as any).category === result.category,
+      sameGroup: (t) => t.category === result.category,
     });
     return (
       <ComingSoonToolPage
@@ -241,7 +230,8 @@ export default async function PolymorphicPage({ params }: PageProps) {
         domainLabel="Writing"
         domainHref="/writing"
         categoryName={result.category}
-        categoryHref={`/writing/${toSlug(result.category)}`}
+        categoryHref={publicWritingCategories.some(({ name }) => name === result.category)
+          ? `/writing/${toSlug(result.category)}` : undefined}
         relatedLive={related.live}
         relatedSoon={related.soon}
       />

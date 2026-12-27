@@ -12,7 +12,7 @@ import { categories as DESIGN_CATS, allTools as DESIGN_TOOLS } from "@/domains/d
 import { categories as IMAGE_CATS } from "@/domains/image/registry";
 import { CATEGORIES as PHOTO_CATS, ALL_TOOLS as PHOTO_TOOLS } from "@/domains/photo/registry";
 import { CATEGORIES as SEO_CATS, TOOL_BY_SLUG as SEO_TOOL_MAP } from "@/domains/seo/registry";
-import { categories as WRITING_CATS, allTools as WRITING_TOOLS } from "@/domains/writing/registry";
+import { publicWritingCategories } from "@/domains/writing/registry";
 import { tools as PDF_TOOLS } from "@/domains/pdf/registry/tools";
 import { TOOLS as VIDEO_TOOLS, CATEGORY_ORDER as VIDEO_CAT_ORDER } from "@/domains/video/registry";
 import { publicTools as DEV_TOOLS, categories as DEV_CATS, categorySlug as devCategorySlug } from "@/domains/developers/registry";
@@ -235,11 +235,17 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "writing",
-    getCategorySlugs: () => WRITING_CATS.map((c: any) => toSlug(c.name)),
-    getEntriesForCategory: (categorySlug) =>
-      WRITING_TOOLS
-        .filter((t: any) => isLiveTool(t, "writing") && !isHeldBack("writing", t.slug) && toSlug((t as any).category) === categorySlug)
-        .map((t: any) => ({ loc: `${baseUrl}/writing/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
+    getCategorySlugs: () => publicWritingCategories.map(({ name }) => toSlug(name)),
+    getEntriesForCategory: (categorySlug) => {
+      const category = publicWritingCategories.find(({ name }) => toSlug(name) === categorySlug);
+      if (!category) return [];
+      return [
+        { loc: `${baseUrl}/writing/${categorySlug}`, lastmod: FALLBACK_LASTMOD },
+        ...category.tools.filter(({ slug }) => !isHeldBack("writing", slug)).map(({ slug }) => ({
+          loc: `${baseUrl}/writing/${slug}`, lastmod: FALLBACK_LASTMOD,
+        })),
+      ];
+    },
   },
   {
     key: "pdf",

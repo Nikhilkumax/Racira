@@ -53,6 +53,7 @@
   "exclude": [
     "node_modules",
     "audit",
+    "audit-tmp",
     "audits",
     "scratch",
     "scripts",

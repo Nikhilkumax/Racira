@@ -128,7 +128,7 @@ for (const input of inputs) {
     }
     const holder = holders[0];
     const old = extractBlocks(holder.text).get(slug);
-    if (old.block === gen.block) {
+    if (old.block.replaceAll("\r\n", "\n") === gen.block.replaceAll("\r\n", "\n")) {
       unchanged++;
       continue;
     }

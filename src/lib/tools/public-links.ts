@@ -2,10 +2,13 @@ import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 import { categories as developerCategories, categorySlug } from "@/domains/developers/registry";
 import { isAudioAllowed } from "@/domains/audio/allowlist";
 import { categories as audioCategories } from "@/domains/audio/registry";
+import { isWritingAllowed } from "@/domains/writing/allowlist";
+import { publicWritingCategories } from "@/domains/writing/registry";
 import { toSlug } from "@/lib/utils/slug";
 
 const publicDeveloperCategories = new Set(developerCategories.map(categorySlug));
 const publicAudioCategories = new Set(audioCategories.map(({ name }) => toSlug(name)));
+const publicWritingCategorySlugs = new Set(publicWritingCategories.map(({ name }) => toSlug(name)));
 
 export function stripHiddenToolLinks(html: string): string {
   return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attributes, label) => {
@@ -30,6 +33,10 @@ export function stripHiddenToolLinks(html: string): string {
     }
     if (domain === "audio") {
       return segments.length === 2 && (isAudioAllowed(slug) || publicAudioCategories.has(slug))
+        ? anchor : label;
+    }
+    if (domain === "writing") {
+      return segments.length === 2 && (isWritingAllowed(slug) || publicWritingCategorySlugs.has(slug))
         ? anchor : label;
     }
     return anchor;

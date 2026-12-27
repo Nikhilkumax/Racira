@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { allTools } from "@/domains/writing/registry";
+import { isWritingAllowed } from "@/domains/writing/allowlist";
 import { getToolSeo } from "@/domains/writing/registry/tool-seo";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { inferIcon } from "@/components/shared/icon-map";
@@ -904,23 +905,42 @@ function functionalScore(current: Candidate, candidate: Candidate): number {
   return sameEngine * 2 + overlap(current.words, candidate.words);
 }
 
-/** Same-category live tools, best functional match first, registry order on ties. */
-function rankedSameCategory(
-  current: Candidate | undefined,
-  category: string,
-  taken: Set<string>,
-): Candidate[] {
-  const candidates = ALL_TOOLS.filter(
-    (tool) =>
-      tool.category === category &&
-      isLiveTool(tool, "writing") &&
-      !taken.has(tool.slug),
+function getRelatedWritingTools(currentSlug: string, category: string): Candidate[] {
+  const current = ALL_TOOLS.find((tool) => tool.slug === currentSlug);
+  const available = ALL_TOOLS.filter(
+    (tool) => tool.slug !== currentSlug && isWritingAllowed(tool.slug) && isLiveTool(tool, "writing"),
   );
-  if (!current) return candidates;
-  return candidates
-    .map((tool, index) => ({ tool, index, score: functionalScore(current, tool) }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .map((entry) => entry.tool);
+  const bySlug = new Map(available.map((tool) => [tool.slug, tool]));
+  const curated = (CURATED_RELATED[currentSlug] ?? [])
+    .map((slug) => bySlug.get(slug))
+    .filter((tool): tool is Candidate => tool !== undefined);
+  const selected = new Set(curated.map((tool) => tool.slug));
+  const fallback = available.filter((tool) => !selected.has(tool.slug))
+    .map((tool) => ({ tool, score: current ? functionalScore(current, tool) : 0 }))
+    .sort((a, b) =>
+      Number(b.tool.category === category) - Number(a.tool.category === category) || b.score - a.score,
+    )
+    .map(({ tool }) => tool);
+  return [...curated, ...fallback].slice(0, MAX_RELATED);
+}
+
+export function getPublicWritingSeo(slug: string, category: string) {
+  const seo = getToolSeo(slug);
+  if (!seo) return undefined;
+
+  const linked = new Set<string>();
+  const copy = (seo.whenToUse ?? "").replace(/\{\{([^|{}]+)\|([^{}]+)\}\}/g, (link, target: string, label: string) => {
+    if (target === slug || !isWritingAllowed(target)) return label;
+    linked.add(target);
+    return link;
+  });
+  if (linked.size >= 2) return { ...seo, whenToUse: copy };
+
+  const links = getRelatedWritingTools(slug, category)
+    .filter((tool) => !linked.has(tool.slug))
+    .slice(0, 2 - linked.size)
+    .map((tool) => `{{${tool.slug}|${tool.name}}}`);
+  return { ...seo, whenToUse: [copy, `See also ${links.join(" and ")}.`].filter(Boolean).join("\n\n") };
 }
 
 interface RelatedToolsProps {
@@ -935,28 +955,7 @@ interface RelatedToolsProps {
  * cards inline too, so no client ToolCard crosses the server boundary here).
  */
 export function RelatedTools({ currentSlug, category }: RelatedToolsProps) {
-  const current = ALL_TOOLS.find((tool) => tool.slug === currentSlug);
-
-  const curated = (CURATED_RELATED[currentSlug] ?? [])
-    .map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug))
-    .filter(
-      (tool): tool is Candidate =>
-        tool !== undefined && tool.slug !== currentSlug && isLiveTool(tool, "writing"),
-    );
-
-  const pool =
-    curated.length >= MAX_RELATED
-      ? curated
-      : [
-          ...curated,
-          ...rankedSameCategory(
-            current,
-            category,
-            new Set([currentSlug, ...curated.map((c) => c.slug)]),
-          ),
-        ];
-
-  const related = pool.slice(0, MAX_RELATED);
+  const related = getRelatedWritingTools(currentSlug, category);
   if (related.length === 0) return null;
 
   return (

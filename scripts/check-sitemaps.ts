@@ -45,11 +45,6 @@ async function run() {
     ? JSON.parse(fs.readFileSync(aliasesPath, "utf-8"))
     : {};
 
-  const crossDomainPath = path.resolve(__dirname, "../src/lib/tools/crossDomainCanonical.json");
-  const crossDomain: Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }> = fs.existsSync(crossDomainPath)
-    ? JSON.parse(fs.readFileSync(crossDomainPath, "utf-8"))
-    : {};
-
   const errors: string[] = [];
   const sitemapCounts: Record<string, number> = {};
   const allUrls = new Set<string>();
@@ -169,8 +164,8 @@ async function run() {
           }
 
           // Cross-domain canonical check
-          const cd = getCrossDomainCanonical(domain, slug);
-          if (cd.isNonCanonical) {
+          const cd = getCrossDomainCanonical(slug);
+          if (cd?.nonCanonicalDomains.includes(domain)) {
             errors.push(
               `Non-canonical cross-domain URL in sitemap: ${entry.loc} (canonical is in ${cd.canonicalDomain})`
             );
