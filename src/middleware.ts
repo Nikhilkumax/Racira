@@ -3,6 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import defaultManifest from "@/generated/live-manifest.json";
 import defaultAliases from "@/lib/tools/aliases.json";
 import subcategoryRedirects from "@/domains/calculator/subcategoryRedirects.json";
+import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains/developers/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -223,6 +224,41 @@ export async function middleware(request: NextRequest) {
   }
 
   const slugLower = slug.toLowerCase();
+
+  // HTML makes the App Router perform a document navigation on 404, so the
+  // previous page's ad verification markup is discarded.
+  if (domain === "developers") {
+    if (segments.length === 2 && (
+      isDeveloperAllowed(slug) ||
+      domainEntry.categories.includes(slug) ||
+      isShowHiddenDeveloperToolsEnabled()
+    )) {
+      return NextResponse.next();
+    }
+    return new NextResponse(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Page Not Found</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .racira-page-container { box-sizing: border-box; width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+    main { padding-block: 3rem; }
+  </style>
+</head>
+<body>
+  <main class="racira-page-container">
+    <h1>404 - Page Not Found</h1>
+    <p>The tool or page you are looking for doesn't exist or has been moved.</p>
+    <a href="/developers">Browse developer tools</a>
+  </main>
+</body>
+</html>`, {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
 
   // ── Alias 301 redirect (BEFORE the 410 check) ──────────────────
   // If this domain has an alias map and the decoded slug is an alias,

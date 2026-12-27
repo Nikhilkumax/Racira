@@ -3,9 +3,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Sparkles, Clock, ArrowLeft } from "lucide-react";
-import { categories, tools, categorySlug, categoryFromSlug, type Tool } from "@/domains/developers/registry";
-import { toSlug } from "@/lib/utils/slug";
-import { isComingSoonToolPage, isLiveTool } from "@/lib/tools/liveToolFilters";
+import { tools, publicTools, categories, categorySlug, categoryFromSlug, type Tool } from "@/domains/developers/registry";
+import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains/developers/allowlist";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
 import { inferIcon } from "@/components/shared/icon-map";
 import { ToolPageClient } from "@/components/developers/tools/tool-page-client";
@@ -16,24 +16,17 @@ import SeoContent from "@/domains/developers/components/SeoContent";
 type PageProps = { params: Promise<{ slug: string }> };
 
 function findToolBySlug(slug: string) {
-  return tools.find(t => t.slug === slug);
-}
-
-// Derive categories with live tools from the tools list
-const categoryNames = Array.from(
-  new Set(tools.filter(t => isLiveTool(t, "developers")).map(t => t.category).filter(Boolean))
-) as string[];
-
-function isCategorySlug(slug: string) {
-  return categoryNames.some(c => categorySlug(c) === slug);
+  if (isDeveloperAllowed(slug)) return publicTools.find((tool) => tool.slug === slug);
+  if (isShowHiddenDeveloperToolsEnabled()) return tools.find((tool) => tool.slug === slug);
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const catName = isCategorySlug(slug) ? categoryFromSlug(slug) : null;
+  const catName = categoryFromSlug(slug);
   if (catName) return { title: `${catName} — ${DEVELOPERS_SITE.copyrightName}`, description: `Free browser-based ${catName} tools.`, alternates: { canonical: `/developers/${slug}` } };
   const tool = findToolBySlug(slug);
   if (tool) {
+    if (!isDeveloperAllowed(slug)) return { title: tool.name, robots: { index: false, follow: false } };
     if (tool.status === "soon") return { title: `${tool.name} — Coming Soon — ${DEVELOPERS_SITE.copyrightName}`, description: `${tool.description} This tool is coming soon to Racira.`, robots: { index: false, follow: true } };
     return {
       title: `${tool.name} — ${DEVELOPERS_SITE.copyrightName}`,
@@ -48,12 +41,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export async function generateStaticParams() {
   const params: { slug: string }[] = [];
   // All live-bearing category pages
-  for (const cat of categoryNames) params.push({ slug: categorySlug(cat) });
+  for (const cat of categories) params.push({ slug: categorySlug(cat) });
   // All live tool pages (statically rendered for SEO + performance)
-  for (const tool of tools) {
-    if (isLiveTool(tool, "developers")) params.push({ slug: tool.slug });
-  }
-  // Soon tool pages are rendered on-demand via dynamic rendering
+  for (const tool of publicTools) params.push({ slug: tool.slug });
   return params;
 }
 
@@ -108,7 +98,7 @@ function ComingSoonView({ tool }: { tool: Tool }) {
 }
 
 function CategoryView({ catName }: { catName: string }) {
-  const catTools = tools.filter(t => t.category === catName && isLiveTool(t, "developers"));
+  const catTools = publicTools.filter((tool) => tool.category === catName);
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <main className="flex-1">
@@ -163,7 +153,7 @@ export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
   // Category route (live-bearing only)
-  const catName = isCategorySlug(slug) ? categoryFromSlug(slug) : null;
+  const catName = categoryFromSlug(slug);
   if (catName) return <CategoryView catName={catName} />;
 
   // Tool route — resolve from the registry
@@ -178,8 +168,8 @@ export default async function PolymorphicPage({ params }: PageProps) {
   }
 
   // Live tools render the real, working tool UI
-  const relatedTools = tools
-    .filter(t => t.category === tool.category && t.slug !== tool.slug && isLiveTool(t, "developers"))
+  const relatedTools = publicTools
+    .filter(t => t.category === tool.category && t.slug !== tool.slug)
     .slice(0, 8)
     .map(({ icon: _icon, ...rest }) => rest as any); // strip icon (function) for client boundary
 

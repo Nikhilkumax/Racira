@@ -1,4 +1,5 @@
-import { ToolResult } from "@/components/CategorySearch";
+import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import type { ToolResult } from "@/components/CategorySearch";
 import { toSlug } from "@/lib/utils/slug";
 import { inferIcon } from "@/components/shared/icon-map";
 
@@ -387,7 +388,10 @@ export const tools: Tool[] = Object.entries(groups).flatMap(([category, items]) 
   })
 );
 
-export const categories: string[] = Object.keys(groups);
+export const publicTools = tools.filter((tool) => isLiveTool(tool, "developers"));
+export const categories = Object.keys(groups).filter((category) =>
+  publicTools.some((tool) => tool.category === category)
+);
 
 export function categorySlug(name: string): string {
   return slugify(name);
@@ -398,14 +402,14 @@ export function categoryFromSlug(slug: string): string | undefined {
 }
 
 export function findTool(catSlug: string, toolSlug: string) {
-  const categoryName = categoryFromSlug(catSlug);
+  const categoryName = Object.keys(groups).find((category) => categorySlug(category) === catSlug);
   if (!categoryName) return null;
   const tool = tools.find((t) => t.category === categoryName && t.slug === toolSlug);
   if (!tool) return null;
   return { tool, categoryName };
 }
 
-export const SEARCH_REGISTRY: ToolResult[] = tools.map((t) => ({
+export const SEARCH_REGISTRY: ToolResult[] = publicTools.map((t) => ({
   name: t.name,
   description: t.description,
   slug: t.slug,

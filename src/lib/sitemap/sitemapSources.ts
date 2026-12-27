@@ -15,14 +15,14 @@ import { CATEGORIES as SEO_CATS, TOOL_BY_SLUG as SEO_TOOL_MAP } from "@/domains/
 import { categories as WRITING_CATS, allTools as WRITING_TOOLS } from "@/domains/writing/registry";
 import { tools as PDF_TOOLS } from "@/domains/pdf/registry/tools";
 import { TOOLS as VIDEO_TOOLS, CATEGORY_ORDER as VIDEO_CAT_ORDER } from "@/domains/video/registry";
-import { tools as DEV_TOOLS, categories as DEV_CATS, categorySlug as devCategorySlug } from "@/domains/developers/registry";
+import { publicTools as DEV_TOOLS, categories as DEV_CATS, categorySlug as devCategorySlug } from "@/domains/developers/registry";
 import { CATEGORIES as PRODUCTIVITY_CATS } from "@/domains/productivity/registry";
 import { categories as TYPOGRAPHY_CATS, allTools as TYPOGRAPHY_TOOLS } from "@/domains/typography/registry";
 import { CATEGORIES as GAMES_CATS, slugify as gameSlugify } from "@/domains/games/registry";
 import { CATEGORIES as VOICE_CATS } from "@/domains/voice/registry";
 import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
-import { isHeldBack } from "@/lib/tools/indexability";
+import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { toSlug } from "@/lib/utils/slug";
 import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
@@ -52,7 +52,9 @@ const baseUrl = "https://racira.com";
 // Cross-domain non-canonical slugs should NOT appear in the non-canonical domain's
 // sitemap. Build a lookup: { domain -> Set<slug> } for quick exclusion.
 const crossDomainNonCanonicals: Record<string, Set<string>> = {};
-for (const [slug, entry] of Object.entries(crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)) {
+for (const slug of Object.keys(crossDomainCanonical)) {
+  const entry = getCrossDomainCanonical(slug);
+  if (!entry) continue;
   for (const domain of entry.nonCanonicalDomains) {
     if (!crossDomainNonCanonicals[domain]) crossDomainNonCanonicals[domain] = new Set();
     crossDomainNonCanonicals[domain].add(slug);
@@ -260,7 +262,7 @@ const allSources: SitemapSource[] = [
     getCategorySlugs: () => DEV_CATS.map(c => devCategorySlug(c)),
     getEntriesForCategory: (categorySlug) =>
       DEV_TOOLS
-        .filter(t => isLiveTool(t, "developers") && !isHeldBack("developers", t.slug) && devCategorySlug(t.category) === categorySlug)
+        .filter(t => !isHeldBack("developers", t.slug) && devCategorySlug(t.category) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/developers/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {

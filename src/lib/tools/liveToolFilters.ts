@@ -1,6 +1,7 @@
 import { CALCULATOR_STUB_SLUGS } from "./calculatorStubSlugs";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
+import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 import { isTierHidden } from "./guideTiers";
 
 const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
@@ -59,6 +60,7 @@ export function isLiveTool(
   if (!tool) return false;
   if (tool.status !== "live") return false;
   if (tool.slug && stubSlugs.has(tool.slug)) return false;
+  if (domain === "developers" && !isDeveloperAllowed(tool.slug)) return false;
   if (domain === "calculator") {
     if (isAliasSlug(tool.slug)) return false;
     if (tool.slug && isTierHidden("calculator", tool.slug)) return false;

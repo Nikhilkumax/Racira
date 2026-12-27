@@ -3,8 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
-import { tools, categories, categorySlug, type Tool } from "@/domains/developers/registry";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { publicTools, categories, categorySlug, type Tool } from "@/domains/developers/registry";
 import { fuzzyScore } from "@/lib/developers/fuzzy";
 import { cn } from "@/lib/utils";
 
@@ -44,12 +43,12 @@ export function ToolSearch() {
     return () => document.removeEventListener("keydown", handler);
   }, []);
 
-  const liveToolCount = tools.filter((t) => isLiveTool(t, "developers")).length;
+  const liveToolCount = publicTools.length;
 
   const results = useMemo<Scored[]>(() => {
-    const pool = (activeCategory
-      ? tools.filter((t) => t.category === activeCategory)
-      : tools).filter((t) => isLiveTool(t, "developers"));
+    const pool = activeCategory
+      ? publicTools.filter((tool) => tool.category === activeCategory)
+      : publicTools;
 
     if (!query.trim()) {
       return pool.map((tool) => ({ tool, score: 0 }));

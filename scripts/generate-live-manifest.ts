@@ -17,7 +17,8 @@ import { toSlug } from "@/lib/utils/slug";
 // Domain registries
 import { calculatorRegistry } from "@/domains/calculator/registry";
 import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
-import { tools as devTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
+import { DEVELOPER_ALLOWLIST } from "@/domains/developers/allowlist";
+import { tools as devTools, publicTools as devPublicTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
 import { TOOLS_BY_SLUG as colorToolsMap, toolsByCategory } from "@/domains/colors/registry";
 import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
 import { allTools as audioTools, audioInventory, categories as audioCategories } from "@/domains/audio/registry";
@@ -70,18 +71,18 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 2. Developers
-  const devLiveTools = Array.from(new Set(
-    devTools.filter((t) => isLiveTool(t, "developers")).map((t) => t.slug)
-  )).sort();
-  const devCats: string[] = [];
-  for (const cat of devCategories) {
-    const slug = devCategorySlug(cat);
-    const hasLive = devTools.some((t) => t.category === cat && isLiveTool(t, "developers"));
-    if (hasLive) devCats.push(slug);
+  const devBySlug = new Map(devTools.map((tool) => [tool.slug, tool]));
+  if (new Set(DEVELOPER_ALLOWLIST).size !== DEVELOPER_ALLOWLIST.length) {
+    throw new Error("The Developer allow-list contains duplicate slugs.");
   }
-  manifest["developers"] = {
-    tools: devLiveTools,
-    categories: Array.from(new Set(devCats)).sort(),
+  for (const slug of DEVELOPER_ALLOWLIST) {
+    if (!isLiveTool(devBySlug.get(slug), "developers")) {
+      throw new Error(`Developer allow-list slug "${slug}" must be a live registry entry.`);
+    }
+  }
+  manifest.developers = {
+    tools: devPublicTools.map((tool) => tool.slug).sort(),
+    categories: devCategories.map(devCategorySlug).sort(),
   };
 
   // 3. Colors

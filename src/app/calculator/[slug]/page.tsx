@@ -25,7 +25,7 @@ import { CALCULATOR_SITE } from "@/domains/calculator/site";
 import { CATEGORY_SUMMARY } from "../summaryData";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
-import { isHeldBack } from "@/lib/tools/indexability";
+import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
 import {
   LIVE_CALCULATORS,
   SHOW_SUBCATEGORIES,
@@ -34,7 +34,6 @@ import {
   getLiveCalculatorsForSubcategory,
   hasCalculatorCategoryPage,
 } from "@/domains/calculator/scope";
-import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
 const fullCategoryCount = (cat: string) =>
   getLiveCalculatorsForCategory(cat).length;
@@ -177,7 +176,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const canonicalUrlSlug = isAliasSlug(resolvedParams.slug) ? canonicalSlug(resolvedParams.slug) : toolSlug;
     // Cross-domain duplicate: if this tool has its canonical in another domain,
     // point the calculator's canonical tag to that domain instead.
-    const crossEntry = (crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)[canonicalUrlSlug];
+    const crossEntry = getCrossDomainCanonical(canonicalUrlSlug);
     const canonicalDomain = crossEntry && crossEntry.nonCanonicalDomains.includes("calculator")
       ? crossEntry.canonicalDomain
       : "calculator";

@@ -1,15 +1,12 @@
 import { CategorySearch } from "@/components/CategorySearch";
-import { tools, categories, SEARCH_REGISTRY } from "@/domains/developers/registry";
+import { publicTools, categories, SEARCH_REGISTRY } from "@/domains/developers/registry";
 import { DEVELOPERS_SITE } from "@/domains/developers/site";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
 
-const LIVE_DEVELOPERS_COUNT = tools.filter((t) => isLiveTool(t, "developers")).length;
-const LIVE_CATEGORIES = categories
-  .map((category) => ({
-    name: category,
-    tools: tools.filter((t) => (t as any).category === category && isLiveTool(t, "developers")),
-  }))
-  .filter((c) => c.tools.length > 0);
+const LIVE_DEVELOPERS_COUNT = publicTools.length;
+const LIVE_CATEGORIES = categories.map((category) => ({
+  name: category,
+  tools: publicTools.filter((tool) => tool.category === category),
+}));
 import { ToolCard } from "@/components/developers/tool-card";
 import { ToolSearch } from "@/components/developers/tool-search";
 import { Metadata } from "next";

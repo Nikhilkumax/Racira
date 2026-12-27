@@ -1,0 +1,67 @@
+export const DEVELOPER_ALLOWLIST: readonly string[] = [
+  "backslash-escape",
+  "base64-encoder-decoder",
+  "bcrypt-generator",
+  "box-shadow-generator",
+  "case-converter",
+  "clamp-calculator",
+  "cron-expression-builder",
+  "css-grid-generator",
+  "csv-to-json",
+  "diff-merge-tool",
+  "duplicate-line-remover",
+  "env-to-json-converter",
+  "esm-commonjs-converter",
+  "hash-generator",
+  "hex-encoder-decoder",
+  "hmac-generator",
+  "html-to-markdown",
+  "js-object-to-json",
+  "json-diff",
+  "json-escape-unescape",
+  "json-formatter",
+  "json-path-finder",
+  "json-to-csv",
+  "json-to-typescript",
+  "json-to-yaml",
+  "json-validator",
+  "jwt-decoder",
+  "jwt-generator",
+  "line-sorter",
+  "markdown-previewer",
+  "markdown-table-formatter",
+  "markdown-to-html",
+  "meta-tag-generator",
+  "pkce-generator",
+  "prisma-schema-formatter",
+  "promise-visualizer",
+  "query-string-parser",
+  "quoted-printable-encoder",
+  "random-password-generator",
+  "regex-tester",
+  "source-map-decoder",
+  "sql-formatter",
+  "subnet-calculator",
+  "svg-clip-path-generator",
+  "swagger-to-postman-collection",
+  "timezone-converter",
+  "unix-timestamp-converter",
+  "url-encoder-decoder",
+  "url-parser",
+  "url-slug-generator",
+  "utf-8-encoder-decoder",
+  "uuid-generator",
+  "xml-formatter",
+  "yaml-to-json",
+  "yaml-validator",
+];
+
+export const DEVELOPER_ALLOWLIST_SET = new Set<string>(DEVELOPER_ALLOWLIST);
+
+export function isDeveloperAllowed(slug: string | undefined | null): boolean {
+  return slug != null && DEVELOPER_ALLOWLIST_SET.has(slug);
+}
+
+export function isShowHiddenDeveloperToolsEnabled(): boolean {
+  return process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_SHOW_HIDDEN_TOOLS === "true";
+}

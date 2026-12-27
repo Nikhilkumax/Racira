@@ -4,6 +4,7 @@ import { isLiveTool } from "./liveToolFilters";
 import { isPublicCategory } from "./publicCategories";
 import { isTierHeldBack } from "./guideTiers";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
+import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 
 const holdbackMap: Record<string, Set<string>> = {};
 for (const [domain, slugs] of Object.entries(
@@ -18,6 +19,12 @@ const crossDomainMap = crossDomainCanonical as Record<
   string,
   { canonicalDomain: string; nonCanonicalDomains: string[] }
 >;
+
+export function getCrossDomainCanonical(slug: string) {
+  const entry = crossDomainMap[slug];
+  if (entry?.canonicalDomain === "developers" && !isDeveloperAllowed(slug)) return undefined;
+  return entry;
+}
 
 /**
  * Returns true if the tool slug in the given domain is temporarily held back
@@ -42,7 +49,7 @@ export function isAdEligible(
   if (!isLiveTool(tool, domain)) return false;
   if (!isPublicCategory(domain)) return false;
   if (domain === "calculator" && isAliasSlug(tool.slug)) return false;
-  const crossEntry = crossDomainMap[tool.slug];
+  const crossEntry = getCrossDomainCanonical(tool.slug);
   if (crossEntry && crossEntry.nonCanonicalDomains.includes(domain)) return false;
   if (isHeldBack(domain, tool.slug)) return false;
   return true;

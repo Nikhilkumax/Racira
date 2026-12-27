@@ -8,13 +8,12 @@ import { COLORS_SITE } from "@/domains/colors/site";
 import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
 import { toSlug } from "@/lib/utils/slug";
 import { isComingSoonToolPage, isLiveTool, onlyLive } from "@/lib/tools/liveToolFilters";
-import { isHeldBack } from "@/lib/tools/indexability";
+import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import Header from "@/components/Header";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
 import { RelatedTools } from "@/domains/colors/components/related-tools";
-import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -48,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tool = TOOLS_BY_SLUG[slug];
   if (tool) {
     // Cross-domain duplicate: css-filter-generator has its canonical in /developers.
-    const crossEntry = (crossDomainCanonical as Record<string, { canonicalDomain: string; nonCanonicalDomains: string[] }>)[tool.slug];
+    const crossEntry = getCrossDomainCanonical(tool.slug);
     const isNonCanonical = crossEntry && crossEntry.nonCanonicalDomains.includes("colors");
     const canonicalHref = isNonCanonical
       ? `/${crossEntry.canonicalDomain}/${tool.slug}`

@@ -43,7 +43,7 @@ This flag only takes effect when `NODE_ENV === "development"` and has **no effec
 ## Intentionally Left References & Cross-Domain Notes
 
 - **Privacy Policy (`src/app/(home)/privacy-policy/page.tsx`)**: Plain-text `<code>` references to `/developers/subresource-integrity-generator`, `/developers/websocket-tester`, and `/developers/badge-generator` were intentionally left untouched (they are not `<a>` links).
-- **Vigenère Cipher Redirect (`next.config.mjs`)**: The legacy 301 redirect from `/developers/vigenre-cipher-tool` to `/developers/vigenere-cipher-tool` was intentionally left untouched (`/developers/vigenere-cipher-tool` returns HTTP `404` while hidden).
+- **Vigenère Cipher URLs**: Both `/developers/vigenre-cipher-tool` and `/developers/vigenere-cipher-tool` return HTTP `404` while the tool is hidden.
 - **Cross-Domain Canonicals (`src/lib/tools/crossDomainCanonical.json`)**: `css-filter-generator` (`colors`) and `password-entropy-calculator` (`calculator`) automatically fall back to self-canonical while their `/developers/<slug>` target is hidden, and will automatically restore their `/developers/<slug>` canonical when added back to `DEVELOPER_ALLOWLIST`.
 - **`b64Encode` Audit (`src/lib/developers/tools/`)**: Audited all `b64Encode` callers across live and hidden developer tools. Only `jwt-generator` (live) passed raw binary signature bytes to `b64Encode` (fixed to use `bufToBase64Url`). All hidden callers (`basic-auth-generator` in `security.tsx`, `rsa-key-generator` using `btoa` directly) encode UTF-8 strings or use `btoa` on raw bytes directly; no hidden developer tools have the `b64Encode` raw-byte misuse.
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { Moon, Sun, ChevronDown } from "lucide-react";
-import { tools, categories, categorySlug } from "@/domains/developers/registry";
+import { publicTools, categories, categorySlug } from "@/domains/developers/registry";
 import { useTheme } from "@/hooks/developers/use-theme";
 
 export function SiteNavbar() {
@@ -50,7 +50,7 @@ export function SiteNavbar() {
                       {cat}
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                      {tools
+                      {publicTools
                         .filter((t) => t.category === cat)
                         .map((tool) => {
                           const Icon = tool.icon;
