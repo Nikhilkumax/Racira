@@ -77,7 +77,7 @@ This flag only takes effect when `NODE_ENV === "development"` and has **no effec
 
 # Hidden Writing Tools
 
-Writing exposes the 40 built tools in [the Writing allow-list](src/domains/writing/allowlist.ts). The 104 tools below retain their registry status, components, editorial content, and tests. The production middleware returns HTTP 410 for those routes. The four existing coming-soon entries are outside this demotion.
+Writing exposes the 40 built tools in [the Writing allow-list](src/domains/writing/allowlist.ts). The 104 tools below retain their registry status, components, editorial content, and tests. The production middleware returns HTTP 404 for those routes. The four existing coming-soon entries are outside this demotion.
 
 ## Local preview
 
@@ -88,7 +88,7 @@ $env:SHOW_HIDDEN_WRITING_TOOLS = "true"
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open `http://127.0.0.1:3002/writing/<slug>` directly. The public hub, sitemap and link lists still use the allow-list. Hidden previews omit canonicals, structured data and AdSense verification. Production ignores the flag.
+Open `http://127.0.0.1:3002/writing/<slug>` directly. The public hub, sitemap and link lists still use the allow-list. Hidden previews omit canonicals and structured data. Production ignores the flag.
 
 ## Restore a Writing tool
 
@@ -208,7 +208,7 @@ writing-prompt-generator
 
 ## Existing coming-soon URLs
 
-These four URLs also return HTTP 410 in production. They precede the Writing demotion and are outside the 104-tool count.
+These four URLs also return HTTP 404 in production. They precede the Writing demotion and are outside the 104-tool count.
 
 ```text
 doi-to-citation-converter
