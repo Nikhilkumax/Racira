@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { ToolSeo, SeoContentBlock } from "@/domains/cad/registry/tool-seo";
 import { htmlToReact } from "@/lib/utils/html-to-react";
+import { stripHiddenToolLinks } from "@/lib/tools/public-links";
 
 interface SeoContentProps {
   seo: ToolSeo;
@@ -42,11 +43,11 @@ export default function SeoContent({ seo }: SeoContentProps) {
               block.type === "list" ? (
                 <ol key={j}>
                   {(block.items ?? []).map((item: string, k: number) => (
-                    <li key={k}>{htmlToReact(item)}</li>
+                    <li key={k}>{htmlToReact(stripHiddenToolLinks(item))}</li>
                   ))}
                 </ol>
               ) : (
-                <p key={j}>{htmlToReact(block.text ?? "")}</p>
+                <p key={j}>{htmlToReact(stripHiddenToolLinks(block.text ?? ""))}</p>
               )
             )}
           </Fragment>

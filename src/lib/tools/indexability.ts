@@ -7,6 +7,7 @@ import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 import { isAudioAllowed } from "@/domains/audio/allowlist";
 import { isColorAllowed } from "@/domains/colors/allowlist";
+import { isCadAllowed } from "@/domains/cad/allowlist";
 import { isColorHeld } from "@/domains/colors/hold";
 
 const holdbackMap: Record<string, Set<string>> = {};
@@ -28,6 +29,7 @@ export function getCrossDomainCanonical(slug: string) {
   if (entry?.canonicalDomain === "developers" && !isDeveloperAllowed(slug)) return undefined;
   if (entry?.canonicalDomain === "audio" && !isAudioAllowed(slug)) return undefined;
   if (entry?.canonicalDomain === "colors" && !isColorAllowed(slug)) return undefined;
+  if (entry?.canonicalDomain === "cad" && !isCadAllowed(slug)) return undefined;
   return entry;
 }
 

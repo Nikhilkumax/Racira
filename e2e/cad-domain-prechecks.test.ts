@@ -1,7 +1,7 @@
 /**
  * cad-domain-prechecks.test.ts — the GD&T library's two render pre-checks
  * (invisible shapes, clipped diagram labels) extended to the ENTIRE CAD
- * domain: index, all 10 category pages, and every live tool page.
+ * domain: index, public category pages, and every public tool page.
  *
  * Background: both defect classes were first caught inside the GD&T library
  * (rule-1 envelope shipped with its whole figure invisible; seven label
@@ -9,9 +9,7 @@
  * cad-gdt-library.test.ts sweep the /cad/gdt content routes, but the tool
  * components under src/domains/cad/components/tools/ draw their own SVGs
  * (diagrams, samples, previews) and were only ever covered by one-off audit
- * sweeps. This file makes the sweep permanent and registry-derived: routes
- * are resolved from src/domains/cad/registry.ts ACTIVE_SLUGS at run time, so
- * every future tool batch is automatically covered the day it goes live.
+ * sweeps. The sweep uses the same public routes as the CAD hub.
  *
  * Same rules as the originals:
  *   - invisible shape: a <line> computes to stroke:none (lines paint only via
@@ -29,53 +27,14 @@
  * that carry a viewBox (icon-level text is rare but possible).
  */
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "fs";
-import { resolve } from "path";
+import { publicCadCategories, publicCadTools } from "../src/domains/cad/registry";
 
 const BASE = "http://localhost:3002";
-// Playwright runs from the config directory (racira-nextjs root).
-const ROOT = process.cwd();
-
-// ── Resolve routes from the CAD registry (ground truth, no hardcoded list) ──
-function resolveCadRoutes(): { index: string; cats: string[]; tools: string[] } {
-  const regSrc = readFileSync(resolve(ROOT, "src/domains/cad/registry.ts"), "utf-8");
-  const toSlug = (t: string) =>
-    t.toLowerCase().replace(/&/g, "and").replace(/\//g, "-")
-      .replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
-  const categories: { title: string; tools: string[] }[] = [];
-  let currentCat: { title: string; tools: string[] } | null = null;
-  for (const line of regSrc.split(/\r?\n/)) {
-    const catMatch = line.match(/cat\("([^"]+)",\s*\[/);
-    if (catMatch) {
-      currentCat = { title: catMatch[1], tools: [] };
-      categories.push(currentCat);
-      continue;
-    }
-    const toolMatch = line.match(/\[\s*"([^"]+)",\s*"[^"]*"\s*\]/);
-    if (toolMatch && currentCat) currentCat.tools.push(toSlug(toolMatch[1]));
-  }
-  const activeBody = (regSrc.match(/const ACTIVE_SLUGS = new Set\(\[([\s\S]*?)\]\)/) ?? ["", ""])[1]
-    .replace(/\/\/[^\r\n]*/g, "");
-  const active = new Set(
-    activeBody.split(",").map((s) => s.trim().replace(/["']/g, "")).filter(Boolean)
-  );
-  const cats = categories.map((c) => `/cad/${toSlug(c.title)}`);
-  const tools: string[] = [];
-  for (const c of categories) {
-    for (const slug of c.tools) {
-      if (active.has(slug)) tools.push(`/cad/${slug}`);
-    }
-  }
-  return { index: "/cad", cats, tools };
-}
-
-const { index, cats, tools } = resolveCadRoutes();
-if (tools.length < 60) {
-  // Guard against a parsing regression silently shrinking the sweep.
-  throw new Error(`cad-domain-prechecks: registry parse found only ${tools.length} live tools — refusing to sweep a truncated list`);
-}
-
-const ALL_ROUTES = [index, ...cats, ...tools];
+const ALL_ROUTES = [
+  "/cad",
+  ...publicCadCategories.map(({ key }) => `/cad/${key}`),
+  ...publicCadTools.map(({ slug }) => `/cad/${slug}`),
+];
 
 test.describe("CAD domain-wide render pre-checks", () => {
   test.setTimeout(240_000);

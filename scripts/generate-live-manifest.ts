@@ -28,7 +28,8 @@ import { allTools as writingAllTools, publicWritingCategories } from "@/domains/
 import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
 import { categories as typoCategories } from "@/domains/typography/registry";
 import { tools as pdfTools } from "@/domains/pdf/registry/tools";
-import { allTools as cadTools, categories as cadCategories } from "@/domains/cad/registry";
+import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
+import { TOOLS_BY_SLUG as cadToolsBySlug, publicCadTools, publicCadCategories } from "@/domains/cad/registry";
 import { CATEGORIES as gamesCategories, slugify as gameSlugify } from "@/domains/games/registry";
 import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
 import { ALL_TOOLS as photoTools, CATEGORIES as photoCategories } from "@/domains/photo/registry";
@@ -168,20 +169,17 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 8. CAD
-  const cadLiveTools = Array.from(new Set(
-    cadTools.filter((t) => isLiveTool(t, "cad")).map((t) => t.slug)
-  )).sort();
-  const cadCats: string[] = [];
-  for (const cat of cadCategories) {
-    const slug = cat.key || toSlug(cat.title);
-    const hasLive = cat.tools.some((t) => isLiveTool(t, "cad"));
-    if (hasLive) cadCats.push(slug);
+  if (CAD_ALLOWLIST.length !== 16 || new Set(CAD_ALLOWLIST).size !== 16) {
+    throw new Error("The CAD allow-list must contain exactly 16 distinct slugs.");
   }
-  // Include "gdt" as an allowed CAD sub-route
-  cadCats.push("gdt");
+  for (const slug of CAD_ALLOWLIST) {
+    if (!isLiveTool(cadToolsBySlug.get(slug), "cad")) {
+      throw new Error(`CAD allow-list slug "${slug}" must be a live registry entry.`);
+    }
+  }
   manifest["cad"] = {
-    tools: cadLiveTools,
-    categories: Array.from(new Set(cadCats)).sort(),
+    tools: publicCadTools.map(({ slug }) => slug).sort(),
+    categories: [...publicCadCategories.map(({ key }) => key), "gdt"].sort(),
   };
 
   // 9. Games

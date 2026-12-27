@@ -15,6 +15,7 @@ import {
 } from "@/domains/cad/components/tools/easy/gdnt-shared";
 import { GdntDiagram } from "@/domains/cad/components/tools/easy/gdnt-diagrams";
 import Header from "@/components/Header";
+import { isPublicCadPath } from "@/lib/tools/public-links";
 
 type PageProps = {
   params: Promise<{ symbol: string }>;
@@ -67,6 +68,9 @@ export default async function GdtSymbolPage({ params }: PageProps) {
   const found = gdtEntry(symbol);
   if (!found) notFound();
   const { type, entry, guide } = found;
+  const related = guide.seeAlso?.filter(({ href }) =>
+    !href.startsWith("/cad/") || isPublicCadPath(href.split("/").filter(Boolean))
+  );
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -136,11 +140,11 @@ export default async function GdtSymbolPage({ params }: PageProps) {
                 </Fragment>
               ))}
 
-              {guide.seeAlso && guide.seeAlso.length > 0 && (
+              {related && related.length > 0 && (
                 <div className="mt-8 border-t border-border/60 pt-4">
                   <p>
                     Related:{" "}
-                    {guide.seeAlso.map((ref, i) => (
+                    {related.map((ref, i) => (
                       <span key={ref.href}>
                         {i > 0 && " · "}
                         <Link href={ref.href} className="font-medium text-primary hover:underline">

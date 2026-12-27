@@ -7,6 +7,7 @@ import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains
 import { isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
 import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
+import { isCadAllowed, isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -230,12 +231,16 @@ export async function middleware(request: NextRequest) {
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
-  if (domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors") {
+  if (domain === "cad" || domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors") {
+    if (domain === "cad" && slug === "gdt" && segments.length <= 3) {
+      return NextResponse.next();
+    }
     const isDeveloper = domain === "developers";
     if (segments.length === 2) {
       const isAllowed = isDeveloper ? isDeveloperAllowed(slug)
         : domain === "audio" ? isAudioAllowed(slug)
         : domain === "colors" ? isColorAllowed(slug)
+        : domain === "cad" ? isCadAllowed(slug)
         : isWritingAllowed(slug);
       if (isAllowed || domainEntry.categories.includes(slug)) return NextResponse.next();
       if (isDeveloper && isShowHiddenDeveloperToolsEnabled()) return NextResponse.next();
@@ -251,6 +256,10 @@ export async function middleware(request: NextRequest) {
       }
       if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
         return NextResponse.next();
+      }
+      if (domain === "cad" && isHiddenCadPreviewEnabled(request.headers.get("host") ?? "")) {
+        const { TOOLS_BY_SLUG } = await import("@/domains/cad/registry");
+        if (TOOLS_BY_SLUG.has(slug)) return NextResponse.next();
       }
     }
     return new NextResponse(`<!doctype html>

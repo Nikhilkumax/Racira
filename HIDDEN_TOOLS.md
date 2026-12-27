@@ -216,3 +216,22 @@ isbn-lookup-and-formatter
 text-translation-previewer
 url-to-citation-tool
 ```
+
+---
+
+# Hidden CAD Tools
+
+The [CAD allow-list](src/domains/cad/allowlist.ts) contains the 16 public CAD tools. The other 103 slugs, including Coming Soon entries, retain their registry entries and return HTTP 404 in production. The GD&T reference library remains available at `/cad/gdt`.
+
+## Local preview
+
+In PowerShell, bind the development server to loopback.
+
+```powershell
+$env:SHOW_HIDDEN_CAD_TOOLS = "true"
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open `http://127.0.0.1:3002/cad/<slug>` directly. Built tools open their existing interfaces and planned entries open their Coming Soon pages. The public catalog still uses the allow-list. The flag is limited to development requests on localhost.
+
+To restore a CAD tool publicly, verify its live registry entry and component, then replace an approved slug in `CAD_ALLOWLIST`. The build validates the 16 distinct live slugs and regenerates the public manifest.

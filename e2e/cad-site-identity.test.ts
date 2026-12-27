@@ -8,26 +8,16 @@
  *      twitter:title and the footer copyright — four locations that all read
  *      from one metadata source, so they all broke identically. The fix
  *      routes every one of them through src/domains/cad/site.ts (CAD_SITE).
- *   2. Count drift: the hero search placeholder counted only live-gated
- *      tools ("Search 67 CAD tools...") while the category badges on the same
- *      page summed to the full catalog (119) and the meta description claimed
- *      the same "119+". RESOLUTION (2026-09-15): the two numbers answer
- *      different questions and each is locked to its own source —
- *        - placeholder/aria-label = LIVE-gated count (onlyLive): the search
- *          box only claims what CategorySearch can actually return (it hides
- *          "soon" entries), so a catalog count there would overpromise.
- *        - category badges + meta description = catalog count (totalCount):
- *          marketing copy describing the roadmap/catalog size.
+ *   2. The search placeholder, category badges, and metadata must all report
+ *      the public CAD tool count.
  *
  * Sentinel strings ("CAD is fixed", TODO, TBD, Lorem ipsum, …) are asserted
  * against every identity surface so a placeholder can never ship there again.
  */
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "fs";
-import { resolve } from "path";
+import { CAD_ALLOWLIST } from "../src/domains/cad/allowlist";
 
 const BASE = "http://localhost:3002";
-const ROOT = process.cwd();
 
 // The exact, approved identity strings (must match src/domains/cad/site.ts).
 const CAD_TITLE = "Free CAD Tools — Sketch, Draft & Measure | Racira";
@@ -38,17 +28,6 @@ const SENTINELS = ["CAD is fixed", "TODO", "TBD", "Lorem ipsum", "placeholder", 
 
 function year(): string {
   return String(new Date().getFullYear());
-}
-
-/** Parse the tool count embedded in the registry comment footer ("N+ tools"). */
-function registryTotalCount(): number {
-  const src = readFileSync(resolve(ROOT, "src/domains/cad/registry.ts"), "utf-8");
-  const m = src.match(/export const totalCount = allTools\.length/);
-  if (!m) throw new Error("cad-site-identity: totalCount export missing from registry.ts");
-  // Count the [\"Name\", \"desc\"] entries — same ground truth the app builds from.
-  const entries = src.match(/\[\s*"[^"]+",\s*"[^"]*"\s*\]/g) ?? [];
-  if (entries.length < 60) throw new Error(`cad-site-identity: registry parse found only ${entries.length} tools`);
-  return entries.length;
 }
 
 test.describe("CAD site identity (title / og / twitter / footer)", () => {
@@ -109,7 +88,7 @@ test.describe("CAD site identity (title / og / twitter / footer)", () => {
   });
 });
 
-test.describe("CAD tool-count honesty (placeholder=live vs badges/meta=catalog)", () => {
+test.describe("CAD public tool counts", () => {
   test("/cad: hero placeholder count === LIVE tool count (non-Soon) — the number the search can actually return", async ({ page }) => {
     await page.goto(`${BASE}/cad`, { waitUntil: "domcontentloaded" });
 
@@ -135,24 +114,21 @@ test.describe("CAD tool-count honesty (placeholder=live vs badges/meta=catalog)"
     }
     expect(badgeSum, "category badges must exist to sum against").toBeGreaterThan(0);
 
-    // 3. Meta description "N+ free CAD tools...".
+    // 3. Meta description.
     const desc = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
-    const descMatch = desc.match(/^(\d+)\+ free CAD tools in your browser\. No signup required\.$/);
+    const descMatch = desc.match(/^(\d+) free CAD tools in your browser\. No signup required\.$/);
     expect(descMatch, `meta description "${desc}" must embed the tool count`).toBeTruthy();
     const descCount = Number(descMatch![1]);
 
-    const registryCount = registryTotalCount();
-
-    // Anti-drift locks, per source: placeholder=live cards; badges/meta=registry catalog.
-    expect(placeholderCount).toBe(liveCards);
-    expect(badgeSum).toBe(registryCount);
-    expect(descCount).toBe(registryCount);
+    expect(placeholderCount).toBe(CAD_ALLOWLIST.length);
+    expect(badgeSum).toBe(CAD_ALLOWLIST.length);
+    expect(descCount).toBe(CAD_ALLOWLIST.length);
   });
 
-  test("the meta description count stays truthful to the registry over time", async ({ page }) => {
+  test("the meta description count follows the allow-list", async ({ page }) => {
     await page.goto(`${BASE}/cad`, { waitUntil: "domcontentloaded" });
     const desc = (await page.locator('meta[name="description"]').getAttribute("content")) ?? "";
-    const claimed = Number(desc.match(/^(\d+)\+/)?.[1] ?? NaN);
-    expect(claimed).toBe(registryTotalCount());
+    const claimed = Number(desc.match(/^(\d+) free CAD tools/)?.[1] ?? NaN);
+    expect(claimed).toBe(CAD_ALLOWLIST.length);
   });
 });
