@@ -1,8 +1,9 @@
 import { inferIcon } from "@/components/shared/icon-map";
 import { Tool } from "@/domains/_types";
 import { toSlug } from "@/lib/utils/slug";
+import { isAudioAllowed } from "./allowlist";
 
-export const categories: { name: string; tools: Tool[] }[] = [
+export const audioInventory: { name: string; tools: Tool[] }[] = [
   {
     name: "Audio Conversion",
     tools: [
@@ -626,9 +627,16 @@ export const categories: { name: string; tools: Tool[] }[] = [
 ];
 
 // Decorate tools with their parent category name
-categories.forEach(cat => {
+audioInventory.forEach(cat => {
   cat.tools = cat.tools.map(t => ({ ...t, category: cat.name }));
 });
+
+export const categories = audioInventory
+  .map((category) => ({
+    ...category,
+    tools: category.tools.filter((tool) => tool.status === "live" && isAudioAllowed(tool.slug)),
+  }))
+  .filter((category) => category.tools.length > 0);
 
 export const allTools = categories.flatMap(c => c.tools);
 export const TOOLS_BY_SLUG = new Map(allTools.map(t => [t.slug, t]));

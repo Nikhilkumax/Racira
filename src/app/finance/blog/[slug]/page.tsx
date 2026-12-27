@@ -12,7 +12,7 @@ import { SourcesAccordion } from "@/domains/finance/blog/sources-accordion";
 import { ArticleCard } from "@/domains/finance/blog/article-card";
 import { getPostBySlug, getRelated } from "@/domains/finance/data/posts";
 import { resolveExplicitDescription } from "@/domains/finance/lib/content-sanitizer";
-import { stripHiddenDeveloperLinks } from "@/domains/developers/public-links";
+import { stripHiddenToolLinks } from "@/lib/tools/public-links";
 import { renderMarkdownWithMeta } from "@/domains/finance/lib/markdown";
 import { financeHref } from "@/domains/finance/site-config";
 import type { PostWithRelations, Tag } from "@/types/finance/db";
@@ -324,7 +324,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {/* Article body prose */}
               <div
                 className="article-prose"
-                dangerouslySetInnerHTML={{ __html: stripHiddenDeveloperLinks(html) }}
+                dangerouslySetInnerHTML={{ __html: stripHiddenToolLinks(html) }}
               />
 
               {/* Mobile Related Racira tools (< lg only; desktop lives in sticky rail) */}

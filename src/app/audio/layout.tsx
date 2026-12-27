@@ -6,11 +6,11 @@ import { AUDIO_SITE } from "@/domains/audio/site";
 
 export const metadata: Metadata = {
   title: AUDIO_SITE.title,
-  description: `${AUDIO_SITE.copyrightName} offers ${TOTAL_TOOL_COUNT}+ free online audio tools — convert, trim, record, clean, analyze and generate audio right in your browser.`,
+  description: `${AUDIO_SITE.copyrightName} offers ${TOTAL_TOOL_COUNT} free online audio tools — convert, trim, record, clean, analyze and generate audio right in your browser.`,
   openGraph: {
     siteName: AUDIO_SITE.copyrightName,
     title: AUDIO_SITE.title,
-    description: `${TOTAL_TOOL_COUNT}+ free in-browser audio tools: converters, editors, effects, analyzers and more.`,
+    description: `${TOTAL_TOOL_COUNT} free in-browser audio tools: converters, editors, effects, analyzers and more.`,
     type: "website",
   },
   twitter: {

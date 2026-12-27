@@ -5,6 +5,7 @@ import { isPublicCategory } from "./publicCategories";
 import { isTierHeldBack } from "./guideTiers";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { isDeveloperAllowed } from "@/domains/developers/allowlist";
+import { isAudioAllowed } from "@/domains/audio/allowlist";
 
 const holdbackMap: Record<string, Set<string>> = {};
 for (const [domain, slugs] of Object.entries(
@@ -23,6 +24,7 @@ const crossDomainMap = crossDomainCanonical as Record<
 export function getCrossDomainCanonical(slug: string) {
   const entry = crossDomainMap[slug];
   if (entry?.canonicalDomain === "developers" && !isDeveloperAllowed(slug)) return undefined;
+  if (entry?.canonicalDomain === "audio" && !isAudioAllowed(slug)) return undefined;
   return entry;
 }
 

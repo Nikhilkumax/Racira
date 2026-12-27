@@ -23,6 +23,9 @@ interface SeoContentProps {
    * of this component.
    */
   basePath?: string;
+  /** Optional list of sibling slugs that can be linked from prose. */
+  linkableToolSlugs?: readonly string[];
+  includeStructuredData?: boolean;
 }
 
 const toParagraphs = (value: string): string[] =>
@@ -106,22 +109,24 @@ const TOOL_LINK = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
 const SAFE_SLUG = /^[a-z0-9-]+$/;
 
 /** Splits copy into text/`<Link>` nodes; emphasis is always unwrapped. */
-const renderInline = (text: string, basePath: string): ReactNode[] => {
+const renderInline = (text: string, basePath: string, linkableToolSlugs?: readonly string[]): ReactNode[] => {
   const nodes: ReactNode[] = [];
   let cursor = 0;
   for (const match of text.matchAll(TOOL_LINK)) {
     const at = match.index ?? 0;
     const [raw, slug, label] = match;
     if (at > cursor) nodes.push(plain(text.slice(cursor, at)));
-    nodes.push(
-      SAFE_SLUG.test(slug) ? (
+    if (!SAFE_SLUG.test(slug)) {
+      nodes.push(plain(raw));
+    } else if (linkableToolSlugs && !linkableToolSlugs.includes(slug)) {
+      nodes.push(plain(label));
+    } else {
+      nodes.push(
         <Link key={`tool-link-${at}`} href={`${basePath}/${slug}`}>
           {plain(label)}
-        </Link>
-      ) : (
-        plain(raw)
-      ),
-    );
+        </Link>,
+      );
+    }
     cursor = at + raw.length;
   }
   if (cursor < text.length) nodes.push(plain(text.slice(cursor)));
@@ -154,8 +159,8 @@ const unmark = (text: string) => text.replace(EMPHASIS, "$1");
  *
  * Emits FAQPage JSON-LD from `faqs`, and HowTo JSON-LD when `howTo` is present.
  */
-export default function SeoContent({ seo, toolName, h1, basePath = "/colors" }: SeoContentProps) {
-  const faqJsonLd = seo.faqs?.length
+export default function SeoContent({ seo, toolName, h1, basePath = "/colors", linkableToolSlugs, includeStructuredData = true }: SeoContentProps) {
+  const faqJsonLd = includeStructuredData && seo.faqs?.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -167,7 +172,7 @@ export default function SeoContent({ seo, toolName, h1, basePath = "/colors" }: 
       }
     : null;
 
-  const howToJsonLd = seo.howTo?.length
+  const howToJsonLd = includeStructuredData && seo.howTo?.length
     ? {
         "@context": "https://schema.org",
         "@type": "HowTo",
@@ -230,7 +235,7 @@ export default function SeoContent({ seo, toolName, h1, basePath = "/colors" }: 
           <Fragment>
             <h2>When to use {toolName} vs related tools</h2>
             {whenToUseParas.map((p, i) => (
-              <p key={`when-${i}`}>{renderInline(p, basePath)}</p>
+              <p key={`when-${i}`}>{renderInline(p, basePath, linkableToolSlugs)}</p>
             ))}
           </Fragment>
         )}

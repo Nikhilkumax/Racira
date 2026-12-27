@@ -1192,7 +1192,7 @@ interface Candidate {
   words: Set<string>;
 }
 
-const ALL_TOOLS: Candidate[] = categories.flatMap((cat) =>
+const getCandidates = (sourceCategories: typeof categories): Candidate[] => sourceCategories.flatMap((cat) =>
   cat.tools.map((tool) => ({
     slug: tool.slug,
     name: tool.name,
@@ -1203,6 +1203,7 @@ const ALL_TOOLS: Candidate[] = categories.flatMap((cat) =>
     words: tokens(`${tool.name} ${tool.description}`),
   })),
 );
+const PUBLIC_CANDIDATES = getCandidates(categories);
 
 function overlap(a: Set<string>, b: Set<string>): number {
   let shared = 0;
@@ -1212,18 +1213,19 @@ function overlap(a: Set<string>, b: Set<string>): number {
 
 /** Same-category live tools, best keyword match first, registry order on ties. */
 function rankedSameCategory(
+  candidates: Candidate[],
   current: Candidate | undefined,
   category: string,
   taken: Set<string>,
 ): Candidate[] {
-  const candidates = ALL_TOOLS.filter(
+  const matches = candidates.filter(
     (tool) =>
       tool.category === category &&
       isLiveTool(tool, "audio") &&
       !taken.has(tool.slug),
   );
-  if (!current) return candidates;
-  return candidates
+  if (!current) return matches;
+  return matches
     .map((tool, index) => ({ tool, index, score: overlap(current.words, tool.words) }))
     .sort((a, b) => b.score - a.score || a.index - b.index)
     .map((entry) => entry.tool);
@@ -1232,6 +1234,8 @@ function rankedSameCategory(
 interface RelatedToolsProps {
   currentSlug: string;
   category: string;
+  /** Allows the SEO render audit to validate the authored inventory. */
+  sourceCategories?: typeof categories;
 }
 
 /**
@@ -1239,25 +1243,23 @@ interface RelatedToolsProps {
  * above the SEO block. Every pick is live, never the current tool, and the card
  * markup mirrors the category grid's.
  */
-export function RelatedTools({ currentSlug, category }: RelatedToolsProps) {
-  const current = ALL_TOOLS.find((tool) => tool.slug === currentSlug);
+export function RelatedTools({ currentSlug, category, sourceCategories }: RelatedToolsProps) {
+  const candidates = sourceCategories ? getCandidates(sourceCategories) : PUBLIC_CANDIDATES;
+  const current = candidates.find((tool) => tool.slug === currentSlug);
 
   const curated = (CURATED_RELATED[currentSlug] ?? [])
-    .map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug))
+    .map((slug) => candidates.find((tool) => tool.slug === slug))
     .filter(
       (tool): tool is Candidate =>
         tool !== undefined && tool.slug !== currentSlug && isLiveTool(tool, "audio"),
     );
 
-  const pool =
-    curated.length >= MAX_RELATED
-      ? curated
-      : [
-          ...curated,
-          ...rankedSameCategory(current, category, new Set([currentSlug, ...curated.map((c) => c.slug)])),
-        ];
-
-  const related = pool.slice(0, MAX_RELATED);
+  const taken = new Set([currentSlug, ...curated.map((tool) => tool.slug)]);
+  const sameCategory = rankedSameCategory(candidates, current, category, taken);
+  const fallback = candidates.filter(
+    (tool) => tool.category !== category && !taken.has(tool.slug) && isLiveTool(tool, "audio"),
+  );
+  const related = [...curated, ...sameCategory, ...fallback].slice(0, MAX_RELATED);
   if (related.length === 0) return null;
 
   return (

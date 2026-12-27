@@ -3,14 +3,13 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { categories, TOOLS_BY_SLUG } from "@/domains/audio/registry";
+import { allTools, audioInventory, categories, TOOLS_BY_SLUG } from "@/domains/audio/registry";
+import { AUDIO_ALLOWLIST, isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { AUDIO_SITE } from "@/domains/audio/site";
-import { INDEX_SOON_PAGES } from "@/domains/audio/indexing";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
 import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
-import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
 import { ComingSoonToolPage } from "@/components/shared/ComingSoonToolPage";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
@@ -27,18 +26,11 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-/** Flat view of the registry used for related-tool picks and label qualifiers. */
-const ALL_AUDIO_TOOLS = categories.flatMap((cat) => cat.tools);
-
-/** Names repeated among this domain's upcoming tools — used to qualify labels. */
-const SOON_NAME_COUNTS = (() => {
-  const counts = new Map<string, number>();
-  for (const tool of ALL_AUDIO_TOOLS) {
-    if (tool.status === "live") continue;
-    counts.set(tool.name, (counts.get(tool.name) ?? 0) + 1);
-  }
-  return counts;
-})();
+function getRouteTool(slug: string) {
+  return TOOLS_BY_SLUG.get(slug) ?? (isHiddenAudioPreviewEnabled()
+    ? audioInventory.flatMap((category) => category.tools).find((tool) => tool.slug === slug)
+    : undefined);
+}
 
 // ==========================================
 // METADATA
@@ -63,15 +55,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   // 2. Check Tool
-  const tool = TOOLS_BY_SLUG.get(slug);
+  const tool = getRouteTool(slug);
   if (tool) {
-    // Upcoming tools keep a self-canonical and real copy; INDEX_SOON_PAGES
-    // controls whether they are also indexable (domains/audio/indexing.ts).
-    if (hasComingSoonPage(tool, "audio")) {
-      return buildSoonMetadata(
-        { tool, domainKey: "audio", siteName: AUDIO_SITE.copyrightName, categoryName: tool.category, soonNameCounts: SOON_NAME_COUNTS },
-        INDEX_SOON_PAGES,
-      );
+    if (!isAudioAllowed(slug)) {
+      return { title: tool.name, description: tool.description, robots: { index: false, follow: false } };
     }
     return {
       title: `${tool.name} — ${AUDIO_SITE.copyrightName}`,
@@ -164,6 +151,10 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
 
 function ToolView({ tool, category }: { tool: any, category: typeof categories[0] }) {
   const categorySlug = toSlug(category.name);
+  const published = isAudioAllowed(tool.slug);
+  const categoryHref = categories.some(({ name }) => name === category.name)
+    ? `/audio/${categorySlug}`
+    : null;
   const seo = getToolSeo(tool.slug);
 
   // Mirrors the visual breadcrumb below, four levels deep, on flat URLs.
@@ -207,17 +198,17 @@ function ToolView({ tool, category }: { tool: any, category: typeof categories[0
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <script
+      {published && <script
         type="application/ld+json"
         id="audio-tool-breadcrumb-schema"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
+      />}
+      {published && <script
         type="application/ld+json"
         id="audio-tool-software-schema"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
-      />
-      {faqSchema && (
+      />}
+      {published && faqSchema && (
         <script
           type="application/ld+json"
           id="audio-tool-faq-schema"
@@ -230,7 +221,7 @@ function ToolView({ tool, category }: { tool: any, category: typeof categories[0
           breadcrumbItems={[
             { label: "Home", href: "/" },
             { label: "Audio", href: "/audio" },
-            { label: category.name, href: `/audio/${categorySlug}` },
+            { label: category.name, href: categoryHref },
             { label: tool.name, href: null },
           ]}
           title={tool.name}
@@ -281,7 +272,15 @@ function ToolView({ tool, category }: { tool: any, category: typeof categories[0
           {/* Editorial SEO block — full container width, unboxed, rendered by the
               shared component so the locked structure stays identical across
               domains. Link targets resolve against /audio. */}
-          {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/audio" />}
+          {seo && (
+            <SeoContent
+              seo={seo}
+              toolName={tool.name}
+              basePath="/audio"
+              linkableToolSlugs={AUDIO_ALLOWLIST}
+              includeStructuredData={published}
+            />
+          )}
         </div>
       </main>
       <footer className="border-t border-border py-8 mt-auto">
@@ -310,16 +309,16 @@ export default async function PolymorphicPage({ params }: PageProps) {
   }
 
   // 2. Is it a genuinely-live tool?
-  const tool = TOOLS_BY_SLUG.get(slug);
+  const tool = getRouteTool(slug);
   if (tool && tool.status === "live" && hasAudioToolImplementation(tool.slug)) {
-    const parentCategory = categories.find(c => c.name === tool.category);
+    const parentCategory = audioInventory.find(c => c.name === tool.category);
     return <ToolView tool={tool} category={parentCategory!} />;
   }
 
-  // 3. Upcoming tools render a Coming Soon page instead of 404ing.
+  // 3. Preview a hidden stub when local preview is enabled.
   if (tool && hasComingSoonPage(tool, "audio")) {
     const catName = tool.category ?? "Audio";
-    const related = pickRelatedTools(ALL_AUDIO_TOOLS, {
+    const related = pickRelatedTools(allTools, {
       currentSlug: slug,
       basePath: "/audio",
       isLive: (t) => isLiveTool(t, "audio"),
@@ -334,7 +333,7 @@ export default async function PolymorphicPage({ params }: PageProps) {
         domainLabel="Audio"
         domainHref="/audio"
         categoryName={catName}
-        categoryHref={`/audio/${toSlug(catName)}`}
+        categoryHref={categories.some(({ name }) => name === catName) ? `/audio/${toSlug(catName)}` : undefined}
         relatedLive={related.live}
         relatedSoon={related.soon}
       />

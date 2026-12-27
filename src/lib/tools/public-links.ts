@@ -1,0 +1,37 @@
+import { isDeveloperAllowed } from "@/domains/developers/allowlist";
+import { categories as developerCategories, categorySlug } from "@/domains/developers/registry";
+import { isAudioAllowed } from "@/domains/audio/allowlist";
+import { categories as audioCategories } from "@/domains/audio/registry";
+import { toSlug } from "@/lib/utils/slug";
+
+const publicDeveloperCategories = new Set(developerCategories.map(categorySlug));
+const publicAudioCategories = new Set(audioCategories.map(({ name }) => toSlug(name)));
+
+export function stripHiddenToolLinks(html: string): string {
+  return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attributes, label) => {
+    const href = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attributes);
+    if (!href) return anchor;
+
+    let url: URL;
+    let segments: string[];
+    try {
+      url = new URL(href[1] ?? href[2] ?? href[3], "https://racira.com");
+      segments = url.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    } catch {
+      return anchor;
+    }
+
+    if (!["racira.com", "www.racira.com"].includes(url.hostname)) return anchor;
+    if (segments.length === 1) return anchor;
+    const [domain, slug] = segments;
+    if (domain === "developers") {
+      return segments.length === 2 && (isDeveloperAllowed(slug) || publicDeveloperCategories.has(slug))
+        ? anchor : label;
+    }
+    if (domain === "audio") {
+      return segments.length === 2 && (isAudioAllowed(slug) || publicAudioCategories.has(slug))
+        ? anchor : label;
+    }
+    return anchor;
+  });
+}
