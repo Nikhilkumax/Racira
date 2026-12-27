@@ -13,6 +13,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -38,6 +39,7 @@ test.describe("Writing B6 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -57,6 +59,8 @@ test.describe("Writing B6 — functional results", () => {
   test.setTimeout(60_000);
 
   test("grammar-checker counts issues across its six rules", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("grammar-checker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/grammar-checker`, { waitUntil: "networkidle" });
 
     // repeated "is", "your going", and a lowercase sentence start.
@@ -109,6 +113,8 @@ test.describe("Writing B6 — functional results", () => {
   });
 
   test("tone-analyzer follows the sentiment lexicon", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("tone-analyzer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/tone-analyzer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill("This is a great and wonderful success.");
@@ -120,6 +126,8 @@ test.describe("Writing B6 — functional results", () => {
   });
 
   test("formality-level-detector scores formal prose above informal prose", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("formality-level-detector"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/formality-level-detector`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill(FORMAL);
@@ -131,6 +139,8 @@ test.describe("Writing B6 — functional results", () => {
   });
 
   test("style-guide-adherence-checker applies the selected guide's preference", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("style-guide-adherence-checker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/style-guide-adherence-checker`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("apples, oranges and pears");
 
@@ -149,6 +159,8 @@ test.describe("Writing B6 — functional results", () => {
   });
 
   test("academic-writing-tone-checker flags register conventions", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("academic-writing-tone-checker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/academic-writing-tone-checker`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill("Don't use you here, it's really very big stuff.");

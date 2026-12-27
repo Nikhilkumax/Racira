@@ -13,6 +13,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -37,6 +38,7 @@ test.describe("Writing B13 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -60,6 +62,8 @@ test.describe("Writing B13 — functional results", () => {
   test.setTimeout(90_000);
 
   test("dialogue-practice-tool attributes speeches and lists said-bookisms", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("dialogue-practice-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/dialogue-practice-tool`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-dialogue").fill(PASSAGE);
@@ -73,6 +77,8 @@ test.describe("Writing B13 — functional results", () => {
   });
 
   test("scene-description-builder scores the prompts and flags filter words", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("scene-description-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/scene-description-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-place").fill("the harbour");
@@ -103,6 +109,8 @@ test.describe("Writing B13 — functional results", () => {
   });
 
   test("character-profile-builder scores the sheet and flags thin spots", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("character-profile-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/character-profile-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-want").fill("control");
@@ -114,6 +122,8 @@ test.describe("Writing B13 — functional results", () => {
   });
 
   test("conflict-and-resolution-planner scores the plan and checks the escalation", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("conflict-and-resolution-planner"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/conflict-and-resolution-planner`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("The ledger");

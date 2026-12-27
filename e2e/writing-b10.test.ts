@@ -14,6 +14,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -45,6 +46,7 @@ test.describe("Writing B10 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -68,6 +70,8 @@ test.describe("Writing B10 — functional results", () => {
   test.setTimeout(90_000);
 
   test("bibliography-builder formats an APA book entry, then numbers it", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("bibliography-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/bibliography-builder`, { waitUntil: "networkidle" });
 
     await fillBook(page, "-1");
@@ -87,6 +91,8 @@ test.describe("Writing B10 — functional results", () => {
   });
 
   test("endnote-manager prints Chicago notes and falls back to reference form for APA", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("endnote-manager"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/endnote-manager`, { waitUntil: "networkidle" });
 
     await fillBook(page, "-1");
@@ -143,6 +149,8 @@ test.describe("Writing B10 — functional results", () => {
   });
 
   test("academic-journal-reference-formatter builds the article entry and its checklist", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("academic-journal-reference-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/academic-journal-reference-formatter`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-authors").fill("Smith, John A.");

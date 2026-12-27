@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -31,6 +32,7 @@ test.describe("Writing B22 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -54,6 +56,8 @@ test.describe("Writing B22 — functional results", () => {
   test.setTimeout(90_000);
 
   test("scientific-abstract-builder assembles the roles and checks the band", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("scientific-abstract-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/scientific-abstract-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-context").fill("Remote work has grown quickly since 2020.");
@@ -90,6 +94,8 @@ test.describe("Writing B22 — functional results", () => {
   });
 
   test("literature-review-organizer groups by stance and names the gaps", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("literature-review-organizer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/literature-review-organizer`, { waitUntil: "networkidle" });
 
     await page
@@ -130,6 +136,8 @@ test.describe("Writing B22 — functional results", () => {
   });
 
   test("academic-paper-section-planner splits the budget and flags a short paper", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("academic-paper-section-planner"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/academic-paper-section-planner`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-question").fill("Does remote work change informal knowledge sharing?");
@@ -156,6 +164,8 @@ test.describe("Writing B22 — functional results", () => {
   });
 
   test("grant-proposal-outline assembles a framework and checks the mandate", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("grant-proposal-outline"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/grant-proposal-outline`, { waitUntil: "networkidle" });
 
     await page
@@ -194,6 +204,8 @@ test.describe("Writing B22 — functional results", () => {
   });
 
   test("technical-report-template assembles the report and notices a missing section", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("technical-report-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/technical-report-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("Review of the onboarding pipeline");

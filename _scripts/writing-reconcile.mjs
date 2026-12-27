@@ -194,13 +194,13 @@ for (const tool of allTools.filter((t) => t.live)) {
 
 // ── 8. Counts must come from the registry ────────────────────────────────────
 const layoutSrc = readFileSync(LAYOUT, "utf-8");
-if (!layoutSrc.includes("totalToolCount")) fail("writing layout metadata does not derive its count from the registry.");
+if (!layoutSrc.includes("publicWritingToolCount")) fail("writing layout metadata does not derive its count from the public registry.");
 if (/\b\d{3}\+ *free writing tools/i.test(layoutSrc)) fail("writing layout hardcodes a tool count literal.");
 const indexClientPath = resolve(ROOT, "src/app/writing/WritingIndexClient.tsx");
 const indexSrc =
   readFileSync(INDEX_PAGE, "utf-8") +
   (existsSync(indexClientPath) ? "\n" + readFileSync(indexClientPath, "utf-8") : "");
-if (!indexSrc.includes("categories")) fail("writing index page does not read the registry.");
+if (!indexSrc.includes("publicWritingCategories")) fail("writing index page does not read the public registry.");
 
 // ── Report ───────────────────────────────────────────────────────────────────
 const liveCount = allTools.filter((t) => t.live).length;

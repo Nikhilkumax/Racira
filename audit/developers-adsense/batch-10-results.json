@@ -1,0 +1,448 @@
+[
+  {
+    "slug": "json-formatter",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "JSON Formatter — Racira Developers",
+      "metaDesc": "Pretty print and beautify JSON.",
+      "h1": "JSON Formatter",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 277,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "FAIL (got: Input is empty)",
+      "invalid": "PASS",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": []
+    }
+  },
+  {
+    "slug": "base64-encoder-decoder",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "Base64 Encoder / Decoder — Racira Developers",
+      "metaDesc": "Encode and decode Base64.",
+      "h1": "Base64 Encoder / Decoder",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 221,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": []
+    }
+  },
+  {
+    "slug": "utm-builder",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "UTM Builder — Racira Developers",
+      "metaDesc": "Build UTM tracking URLs.",
+      "h1": "UTM Builder",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 128,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "WARN (no URL validation)",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": [
+        "Invalid URL output: not a valid url?utm_source=test"
+      ]
+    }
+  },
+  {
+    "slug": "readme-generator",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "README Generator — Racira Developers",
+      "metaDesc": "Scaffold README files.",
+      "h1": "README Generator",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 130,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS (escaped in pre)",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": []
+    }
+  },
+  {
+    "slug": "sql-formatter",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "SQL Formatter — Racira Developers",
+      "metaDesc": "Format SQL queries.",
+      "h1": "SQL Formatter",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 170,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "FAIL (got: select\n  a,\n  b\nfrom\n  users\nwhere\n  id = 1)",
+      "empty": "PASS",
+      "invalid": "PASS",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": []
+    }
+  },
+  {
+    "slug": "jwt-decoder",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "JWT Decoder — Racira Developers",
+      "metaDesc": "Inspect JWT payloads.",
+      "h1": "JWT Decoder",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 1709,
+      "hasPrivacyBlock": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasToolSpecificFaq": true,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 20
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS",
+      "large": "PASS",
+      "workedExample": "PASS",
+      "notes": []
+    }
+  },
+  {
+    "slug": "regex-tester",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "Regex Tester — Racira Developers",
+      "metaDesc": "Test regular expressions live.",
+      "h1": "Regex Tester",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 1785,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasToolSpecificFaq": true,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS",
+      "large": "PASS",
+      "workedExample": "PASS",
+      "notes": []
+    }
+  },
+  {
+    "slug": "unix-timestamp-converter",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "Unix Timestamp Converter — Racira Developers",
+      "metaDesc": "Convert Unix timestamps.",
+      "h1": "Unix Timestamp Converter",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 528,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": true,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 13
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS",
+      "large": "PASS (overflow error caught)",
+      "workedExample": "N/A",
+      "notes": []
+    }
+  },
+  {
+    "slug": "markdown-to-html",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "Markdown to HTML — Racira Developers",
+      "metaDesc": "Render Markdown to HTML.",
+      "h1": "Markdown to HTML",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 168,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": false,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "PASS",
+      "empty": "PASS",
+      "invalid": "PASS (outputs raw HTML string)",
+      "large": "PASS",
+      "workedExample": "N/A",
+      "notes": [
+        "Note: marked passes raw <script> through in HTML output"
+      ]
+    }
+  },
+  {
+    "slug": "box-shadow-generator",
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "externalRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "iframeCount": 0,
+    "dialogs": 0,
+    "downloads": 0,
+    "redirected": false,
+    "inputInUrl": false,
+    "mobileCheck": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow": false,
+      "h1Visible": true
+    },
+    "rawAnalysis": {
+      "title": "Box Shadow Generator — Racira Developers",
+      "metaDesc": "Design CSS box-shadows.",
+      "h1": "Box Shadow Generator",
+      "comingSoon": false,
+      "seoPresent": true,
+      "seoWordsExPrivacy": 546,
+      "hasPrivacyBlock": true,
+      "hasHowItWorks": true,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasToolSpecificFaq": true,
+      "hiddenSeoIndicators": [],
+      "internalLinksCount": 17
+    },
+    "brokenLinks": [],
+    "func": {
+      "normal": "FAIL (got: box-shadow:var(--card-shadow))",
+      "empty": "FAIL (got: box-shadow:var(--card-shadow))",
+      "invalid": "FAIL",
+      "large": "FAIL",
+      "workedExample": "N/A",
+      "notes": [
+        "Generator does NOT live-update when options change; requires clicking Generate/Regenerate"
+      ]
+    }
+  }
+]

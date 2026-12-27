@@ -9,15 +9,15 @@
  *   2. the *built static HTML* (duplicate or missing JSON-LD graphs, a second
  *      FAQ section, a related row that does not match the curated picks).
  *
- * Because it reads `.next/server/app/**`, it must run AFTER `next build`. It is
- * wired as the `postbuild` npm script, so `npm run build` now fails when the
+ * This audit reads built HTML from the output directory in the Next.js config.
+ * It runs after `next build` via the npm `postbuild` hook. `npm run build` fails when the
  * audit fails — a regression cannot be merged by ignoring a report file.
  *
  * Usage:
  *   node scripts/audit-seo-quality.mjs [options]
  *
  *   --domain <audio|colors|typography|all>   default: all
- *   --report-only      write reports, always exit 0 (exploration)
+ *   --report-only      write reports without failing on SEO findings
  *   --graph-only       skip the built-page parity checks
  *   --pages-only       skip the link-graph checks
  *   --self-test        run the fixtures that prove the detection works, then exit
@@ -29,6 +29,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import nextEnv from "@next/env";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -57,7 +58,6 @@ const DOMAINS = {
     label: "Audio",
     origin: "src/domains/audio",
     sourceDir: "src/domains/audio/seo/source",
-    builtDir: ".next/server/app/audio",
     relatedFile: "src/domains/audio/components/related-tools.tsx",
     registryFile: "src/domains/audio/registry.ts",
     registryFormat: "blocks", // `name: "Category"` then tools with `slug: "..."`
@@ -73,7 +73,6 @@ const DOMAINS = {
     label: "Colors",
     origin: "src/domains/colors",
     sourceDir: "src/domains/colors/seo/source",
-    builtDir: ".next/server/app/colors",
     relatedFile: "src/domains/colors/components/related-tools.tsx",
     // Colors declares tools in two places: the base table plus a later block
     // appended in registry.ts. Both must be read or 32 slugs lose their category.
@@ -93,7 +92,6 @@ const DOMAINS = {
     label: "Typography",
     origin: "src/domains/typography",
     sourceDir: "src/domains/typography/registry/seo/source",
-    builtDir: ".next/server/app/typography",
     relatedFile: "src/domains/typography/components/related-tools.tsx",
     registryFile: "src/domains/typography/registry.ts",
     registryFormat: "mkBlocks", // `name: "Category"` then mk([[name, desc, icon, live]])
@@ -348,7 +346,7 @@ export function readMinProseLinks(cfg) {
   return m ? Number(m[1]) : 3;
 }
 
-export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [] }) {
+export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [], publishedSlugs }) {
   const findings = [];
   const graphInventory = new Map();
   const optionalMissing = new Map();
@@ -426,6 +424,13 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [] }
     const em = count(band, /<(strong|b|em|mark|i)[\s>/]/gi);
     if (em > 0) bad(`${em} emphasis tag(s) in the SEO band`);
     if (/\{\{/.test(band)) bad("unresolved {{slug|display}} syntax in the SEO band");
+    if (publishedSlugs) {
+      const proseLinks = [...band.matchAll(/href="\/audio\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+      const allowedProseLinks = [...(e.whenToUse || "").matchAll(/\{\{([a-z0-9-]+)\|/g)]
+        .map((match) => match[1])
+        .filter((slug) => publishedSlugs.has(slug));
+      if (JSON.stringify(proseLinks) !== JSON.stringify(allowedProseLinks)) bad("published prose links differ from the visible authored links");
+    }
 
     const marker = html.indexOf(`data-related-tools="${cfg.marker}"`);
     const rowEnd = marker < 0 ? -1 : html.indexOf("</section>", marker);
@@ -433,7 +438,16 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [] }
     else {
       const links = [...html.slice(marker, rowEnd).matchAll(/href="\/[a-z]+\/([a-z0-9-]+)"/g)].map((m) => m[1]);
       const picks = curated[e.slug];
-      if (picks) {
+      if (publishedSlugs) {
+        const visiblePicks = (picks ?? []).filter((slug) => publishedSlugs.has(slug));
+        if (JSON.stringify(links.slice(0, visiblePicks.length)) !== JSON.stringify(visiblePicks)) {
+          bad("published related row changes the order of visible curated links");
+        }
+        if (links.length !== 4 || new Set(links).size !== 4) bad("expected four distinct published related links");
+        for (const slug of links) {
+          if (!publishedSlugs.has(slug) || slug === e.slug) bad(`invalid published related link "${slug}"`);
+        }
+      } else if (picks) {
         // Curated rows must render exactly as authored, in order.
         if (JSON.stringify(links) !== JSON.stringify(picks)) {
           bad(`related row ${JSON.stringify(links)} != curated ${JSON.stringify(picks)}`);
@@ -566,7 +580,7 @@ function reportFor(cfg, { files, entries, graph, pagesResult, catVerify, pageCou
   if (pagesResult) {
     L.push("## B. Built-page parity");
     L.push("");
-    L.push(`Pages checked: ${entries.length - pagesResult.missingCount}. Failures: **${pagesResult.findings.length}**.`);
+    L.push(`Pages checked: ${pagesResult.checkedCount}. Failures: **${pagesResult.findings.length}**.`);
     if (pagesResult.fallbackRows?.length) {
       L.push(`Related rows validated as fallback output (no curated entry): ${pagesResult.fallbackRows.length}.`);
     }
@@ -734,7 +748,7 @@ function selfTest() {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────
-function run() {
+async function run() {
   if (OPTS.selfTest) return selfTest();
 
   const names =
@@ -745,15 +759,22 @@ function run() {
     process.exit(2);
   }
 
+  // Match Next.js production environment loading before evaluating next.config.
+  nextEnv.loadEnvConfig(ROOT, false);
+  const { default: nextConfig } = await import("../next.config.mjs");
+  const builtAppDir = join(nextConfig.distDir, "server", "app");
+
   const outDir = join(ROOT, OPTS.outDir);
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
 
   let hardFailures = 0;
   for (const name of names) {
-    const cfg = DOMAINS[name];
-    const { files, entries } = readSources(cfg.sourceDir);
+    const cfg = { ...DOMAINS[name], builtDir: join(builtAppDir, name) };
+    const { files, entries: allEntries } = readSources(cfg.sourceDir);
     const curated = parseCurated(cfg.relatedFile);
     const { bySlug, liveBySlug, ids, notes } = parseCategories(cfg);
+    // Filter out entries for tools that are currently demoted (`status: "soon"`).
+    const entries = allEntries.filter((e) => liveBySlug[e.slug] !== false);
     const slugs = entries.map((e) => e.slug);
     const authored = new Set(slugs);
 
@@ -784,7 +805,29 @@ function run() {
       `inventory: ${liveRegistry.length} live registry slugs = ${slugs.length} authored entries; ${soonCount} soon tool(s) excluded`,
     );
 
-    const { pages, missing, builtCount } = readPages(cfg, slugs);
+    const publishedSlugs = cfg.marker === "audio"
+      ? new Set(JSON.parse(readFileSync(join(ROOT, "src/generated/live-manifest.json"), "utf8")).audio.tools)
+      : undefined;
+    const publishedEntries = publishedSlugs ? entries.filter((entry) => publishedSlugs.has(entry.slug)) : entries;
+    if (publishedSlugs) {
+      for (const slug of publishedSlugs) {
+        if (!authored.has(slug)) {
+          console.error(`Audio: published tool "${slug}" has no authored SEO entry`);
+          hardFailures++;
+        }
+      }
+      for (const slug of slugs) {
+        if (!publishedSlugs.has(slug) && existsSync(join(ROOT, cfg.builtDir, `${slug}.html`))) {
+          console.error(`Audio: hidden tool "${slug}" has built HTML`);
+          hardFailures++;
+        }
+      }
+    }
+    const { pages, missing, builtCount } = readPages(cfg, publishedEntries.map(({ slug }) => slug));
+    if (!OPTS.graphOnly && pages.size === 0) {
+      console.error(`\n✗ ${cfg.label}: no built tool pages found in ${join(ROOT, cfg.builtDir)}. Run next build before auditing HTML.`);
+      process.exit(1);
+    }
     const minProseLinks = readMinProseLinks(cfg);
     notes.push(`sibling-link minimum taken from ${cfg.validator}: ${minProseLinks}`);
     // Ground-truth related edges: what each page actually renders.
@@ -802,10 +845,10 @@ function run() {
     const pagesResult = OPTS.graphOnly
       ? null
       : (() => {
-          const r = auditPages({ entries, curated, pages, cfg, optionalGraphs: cfg.optionalGraphs });
-          return { ...r, missingCount: missing.length };
+          const r = auditPages({ entries: publishedEntries, curated, pages, cfg, optionalGraphs: cfg.optionalGraphs, publishedSlugs });
+          return { ...r, checkedCount: publishedEntries.length - missing.length };
         })();
-    const catVerify = OPTS.pagesOnly ? null : verifyCategoryMethod({ entries, pages, bySlug });
+    const catVerify = OPTS.pagesOnly ? null : verifyCategoryMethod({ entries: publishedEntries, pages, bySlug });
 
     const graphFailures =
       (graph?.problems.length ?? 0) +
@@ -844,4 +887,4 @@ function run() {
   process.exit(0);
 }
 
-run();
+await run();

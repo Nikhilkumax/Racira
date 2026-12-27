@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -31,6 +32,7 @@ test.describe("Writing B16 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -54,6 +56,8 @@ test.describe("Writing B16 — functional results", () => {
   test.setTimeout(90_000);
 
   test("blog-post-outline-builder numbers the points and counts the sections", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("blog-post-outline-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/blog-post-outline-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("How to run a support desk without burning out");
@@ -76,6 +80,8 @@ test.describe("Writing B16 — functional results", () => {
   });
 
   test("newsletter-template-builder tracks purpose lines and the masthead", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("newsletter-template-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/newsletter-template-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("The Support Desk");
@@ -102,6 +108,8 @@ test.describe("Writing B16 — functional results", () => {
   });
 
   test("email-template-library fills every slot of the follow-up", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("email-template-library"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/email-template-library`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Priya");
@@ -125,6 +133,8 @@ test.describe("Writing B16 — functional results", () => {
   });
 
   test("proposal-template assembles the sections and insists on a figure", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("proposal-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/proposal-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("Support desk audit");
@@ -147,6 +157,8 @@ test.describe("Writing B16 — functional results", () => {
   });
 
   test("faq-generator formats the section and flags duplicates and gaps", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("faq-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/faq-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-topic").fill("refunds");

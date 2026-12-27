@@ -16,6 +16,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -32,6 +33,7 @@ test.describe("Writing B24 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -55,6 +57,8 @@ test.describe("Writing B24 — functional results", () => {
   test.setTimeout(90_000);
 
   test("about-page-builder assembles the six sections and counts the pronouns", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("about-page-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/about-page-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Northfield Repairs");
@@ -81,6 +85,8 @@ test.describe("Writing B24 — functional results", () => {
   });
 
   test("rfp-response-builder numbers the matrix and names the gap", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("rfp-response-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/rfp-response-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-rfp").fill("Council digital services tender 2026");
@@ -116,6 +122,8 @@ test.describe("Writing B24 — functional results", () => {
   });
 
   test("job-description-writer counts the lists and flags coded language", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("job-description-writer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/job-description-writer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("Junior data analyst");
@@ -155,6 +163,8 @@ test.describe("Writing B24 — functional results", () => {
   });
 
   test("product-description-writer pairs the benefits and needs an audience", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("product-description-writer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/product-description-writer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("The Meridian Kettle");
@@ -192,6 +202,8 @@ test.describe("Writing B24 — functional results", () => {
   });
 
   test("terms-of-service-template assembles the switches and pairs payments with refunds", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("terms-of-service-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/terms-of-service-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-service").fill("Ledgerly");

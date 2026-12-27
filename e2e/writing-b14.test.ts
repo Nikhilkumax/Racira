@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -31,6 +32,7 @@ test.describe("Writing B14 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -54,6 +56,8 @@ test.describe("Writing B14 — functional results", () => {
   test.setTimeout(90_000);
 
   test("logical-fallacy-detector finds each cue and names the fallacy", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("logical-fallacy-detector"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/logical-fallacy-detector`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill("Everyone knows the plan is wrong.\nEither we cut the budget or the project fails.");
@@ -87,6 +91,8 @@ test.describe("Writing B14 — functional results", () => {
   });
 
   test("argument-mapping-tool reports the shape and asks for the missing warrant", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("argument-mapping-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/argument-mapping-tool`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-claim").fill("Remote work should be limited");
@@ -111,6 +117,8 @@ test.describe("Writing B14 — functional results", () => {
   });
 
   test("survey-question-builder counts the questions and the wording issues", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("survey-question-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/survey-question-builder`, { waitUntil: "networkidle" });
 
     await page
@@ -128,6 +136,8 @@ test.describe("Writing B14 — functional results", () => {
   });
 
   test("peer-review-checklist tracks progress overall and per section", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("peer-review-checklist"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/peer-review-checklist`, { waitUntil: "networkidle" });
 
     await expect(page.getByTestId("res-progress")).toHaveText("0/12");

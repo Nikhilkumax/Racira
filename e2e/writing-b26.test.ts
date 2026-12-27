@@ -16,6 +16,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -32,6 +33,7 @@ test.describe("Writing B26 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -55,6 +57,8 @@ test.describe("Writing B26 — functional results", () => {
   test.setTimeout(90_000);
 
   test("plot-structure-planner anchors the four facts and follows the structure switch", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("plot-structure-planner"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/plot-structure-planner`, { waitUntil: "networkidle" });
 
     await page
@@ -87,6 +91,8 @@ test.describe("Writing B26 — functional results", () => {
   });
 
   test("genre-blender-idea-tool builds the five scaffolds and refuses one genre twice", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("genre-blender-idea-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/genre-blender-idea-tool`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-first").selectOption("fantasy");
@@ -110,6 +116,8 @@ test.describe("Writing B26 — functional results", () => {
   });
 
   test("ending-generator drafts the six shapes and names a missing obstacle", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("ending-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/ending-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-protagonist").fill("Mara");
@@ -164,6 +172,8 @@ test.describe("Writing B26 — functional results", () => {
   });
 
   test("block-based-editor ticks to-dos, reorders and exports Markdown", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("block-based-editor"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/block-based-editor`, { waitUntil: "networkidle" });
 
     await expect(page.getByTestId("res-blocks")).toHaveText("5");

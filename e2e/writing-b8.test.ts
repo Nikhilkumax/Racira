@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -46,6 +47,7 @@ test.describe("Writing B8 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -73,6 +75,8 @@ test.describe("Writing B8 — functional results", () => {
   test.setTimeout(90_000);
 
   test("jargon-remover replaces listed terms and leaves an unlisted form alone", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("jargon-remover"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/jargon-remover`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill("We should leverage our synergy and reach out to stakeholders.");
@@ -90,6 +94,8 @@ test.describe("Writing B8 — functional results", () => {
   });
 
   test("style-consistency-enforcer reports a mixed family and clears it", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("style-consistency-enforcer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/style-consistency-enforcer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill("He said \"yes\" then \u201cno\u201d and \"maybe\".");
@@ -131,6 +137,8 @@ test.describe("Writing B8 — functional results", () => {
   });
 
   test("key-points-extractor ranks a requested number of quoted points", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("key-points-extractor"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/key-points-extractor`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill(TEN_SENTENCES);
@@ -148,6 +156,8 @@ test.describe("Writing B8 — functional results", () => {
   });
 
   test("tldr-generator respects the character cap and flags an impossible one", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("tldr-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/tldr-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-text").fill(TEN_SENTENCES);

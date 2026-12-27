@@ -14,6 +14,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -30,6 +31,7 @@ test.describe("Writing B15 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -110,6 +112,8 @@ test.describe("Writing B15 — functional results", () => {
   });
 
   test("bio-generator builds all three lengths from the same facts", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("bio-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/bio-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Ada Lovelace");
@@ -134,6 +138,8 @@ test.describe("Writing B15 — functional results", () => {
   });
 
   test("author-profile-writer assembles the works list and flags a missing year", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("author-profile-writer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/author-profile-writer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Ada Lovelace");
@@ -160,6 +166,8 @@ test.describe("Writing B15 — functional results", () => {
   });
 
   test("press-release-template assembles the lead, quote and contact", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("press-release-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/press-release-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-organisation").fill("Acme Analytics");

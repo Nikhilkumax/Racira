@@ -13,6 +13,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -29,6 +30,7 @@ test.describe("Writing B11 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -52,6 +54,8 @@ test.describe("Writing B11 — functional results", () => {
   test.setTimeout(90_000);
 
   test("legal-citation-formatter builds a Bluebook case, a supra short form and a table", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("legal-citation-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/legal-citation-formatter`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("Smith v. Jones");
@@ -78,6 +82,8 @@ test.describe("Writing B11 — functional results", () => {
   });
 
   test("newspaper-article-citation-maker formats APA and appends the year for MLA", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("newspaper-article-citation-maker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/newspaper-article-citation-maker`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-authors").fill("Smith, John A.");

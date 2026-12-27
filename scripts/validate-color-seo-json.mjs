@@ -78,7 +78,7 @@ if (arg && arg !== "--all") {
 
 const registryText = fs.readFileSync(REGISTRY, "utf8");
 const liveSlugs = new Set(
-  [...registryText.matchAll(/slug:\s*"([^"]+)"[^}]*status:\s*"live"/g)].map((m) => m[1]),
+  [...registryText.matchAll(/slug:\s*"([^"]+)"[^}]*status:\s*"(?:live|soon)"/g)].map((m) => m[1]),
 );
 
 const errors = [];

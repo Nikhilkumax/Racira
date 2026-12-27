@@ -14,6 +14,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -30,6 +31,7 @@ test.describe("Writing B17 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -71,6 +73,8 @@ test.describe("Writing B17 — functional results", () => {
   });
 
   test("cta-button-copy-generator composes five variants and flags a weak verb", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("cta-button-copy-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/cta-button-copy-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-verb").fill("Download");
@@ -87,6 +91,8 @@ test.describe("Writing B17 — functional results", () => {
   });
 
   test("tagline-generator composes the patterns and flags two benefits", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("tagline-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/tagline-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-brand").fill("Northwind");
@@ -120,6 +126,8 @@ test.describe("Writing B17 — functional results", () => {
   });
 
   test("value-proposition-builder assembles the pitch and asks for a figure", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("value-proposition-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/value-proposition-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-audience").fill("support teams");

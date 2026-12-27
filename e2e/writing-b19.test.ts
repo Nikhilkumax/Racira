@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -31,6 +32,7 @@ test.describe("Writing B19 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -54,6 +56,8 @@ test.describe("Writing B19 — functional results", () => {
   test.setTimeout(90_000);
 
   test("story-idea-generator assembles the premise and spins the variants", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("story-idea-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/story-idea-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-genre").fill("noir");
@@ -78,6 +82,8 @@ test.describe("Writing B19 — functional results", () => {
   });
 
   test("world-building-template assembles the bible and counts the areas", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("world-building-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/world-building-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Vess");
@@ -104,6 +110,8 @@ test.describe("Writing B19 — functional results", () => {
   });
 
   test("writing-prompt-generator serves the fixed bank in order", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("writing-prompt-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/writing-prompt-generator`, { waitUntil: "networkidle" });
 
     await expect(page.getByTestId("res-count")).toHaveText("6");
@@ -122,6 +130,8 @@ test.describe("Writing B19 — functional results", () => {
   });
 
   test("villain-motivation-builder assembles the profile and asks for the limit", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("villain-motivation-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/villain-motivation-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-villain").fill("Councillor Voss");
@@ -145,6 +155,8 @@ test.describe("Writing B19 — functional results", () => {
   });
 
   test("first-line-generator composes candidates and checks a borrowed move", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("first-line-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/first-line-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-character").fill("Mara");

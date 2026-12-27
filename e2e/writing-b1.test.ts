@@ -12,6 +12,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -42,6 +43,7 @@ test.describe("Writing B1 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -102,6 +104,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("average-word-length-calculator: a bb ccc → avg 2, median 2, 6 letters", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("average-word-length-calculator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/average-word-length-calculator`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("a bb ccc");
     await expect(page.getByTestId("res-words")).toHaveText("3");
@@ -111,6 +115,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("number-format-checker flags mixed decimal separators", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("number-format-checker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/number-format-checker`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("The total is 1,234.56 and the subtotal is 1.234,56.");
     await expect(page.getByTestId("findings")).toContainText("decimal separator");
@@ -118,6 +124,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("locale-date-formatter renders en-US medium/short for a fixed instant", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("locale-date-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/locale-date-formatter`, { waitUntil: "networkidle" });
     await page.getByTestId("in-date").fill("2026-09-29T13:45");
     await expect(page.getByTestId("res-formatted")).toContainText("Sep 29, 2026");
@@ -128,6 +136,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("number-locale-formatter switches grouping conventions with the locale", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("number-locale-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/number-locale-formatter`, { waitUntil: "networkidle" });
     await page.getByTestId("in-number").fill("1234567.89");
     await expect(page.getByTestId("res-formatted")).toHaveText("1,234,567.89");
@@ -136,6 +146,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("rtl-text-tester detects a right-to-left paragraph", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("rtl-text-tester"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/rtl-text-tester`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("مرحبا world");
     await expect(page.getByTestId("res-direction")).toContainText("Right-to-left");
@@ -144,6 +156,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("bidirectional-text-tester wraps a segment in a first-strong isolate", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("bidirectional-text-tester"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/bidirectional-text-tester`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("Hello مرحبا world");
     await page.getByTestId("in-segment").fill("مرحبا");
@@ -165,6 +179,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("locale-aware-sort-tool collates differently from code-point order", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("locale-aware-sort-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/locale-aware-sort-tool`, { waitUntil: "networkidle" });
     await page.getByTestId("in-lines").fill("Zebra\napple\nÄrger");
 
@@ -198,6 +214,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("flash-fiction-timer enforces the word limit", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("flash-fiction-timer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/flash-fiction-timer`, { waitUntil: "networkidle" });
     await expect(page.getByTestId("res-countdown")).toHaveText("05:00");
     await page.getByTestId("in-draft").fill("one two three");
@@ -207,6 +225,8 @@ test.describe("Writing B1 — functional results", () => {
   });
 
   test("focus-sentence-highlighter steps through sentences", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("focus-sentence-highlighter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/focus-sentence-highlighter`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("One sentence. Two sentences.");
     await expect(page.getByTestId("res-focused")).toHaveText("One sentence.");

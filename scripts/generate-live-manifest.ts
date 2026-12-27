@@ -20,8 +20,11 @@ import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
 import { tools as devTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
 import { TOOLS_BY_SLUG as colorToolsMap, toolsByCategory } from "@/domains/colors/registry";
 import { CATEGORY_META, ToolCategory } from "@/domains/colors/registry/types";
-import { categories as audioCategories } from "@/domains/audio/registry";
-import { categories as writingCategories, allTools as writingAllTools } from "@/domains/writing/registry";
+import { allTools as audioTools, audioInventory, categories as audioCategories } from "@/domains/audio/registry";
+import { AUDIO_ALLOWLIST } from "@/domains/audio/allowlist";
+import { hasAudioToolImplementation } from "@/domains/audio/components/tools/implemented";
+import { allTools as writingAllTools, publicWritingCategories } from "@/domains/writing/registry";
+import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
 import { categories as typoCategories } from "@/domains/typography/registry";
 import { tools as pdfTools } from "@/domains/pdf/registry/tools";
 import { allTools as cadTools, categories as cadCategories } from "@/domains/cad/registry";
@@ -102,36 +105,36 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 4. Audio
-  const audioLiveTools = Array.from(new Set(
-    audioCategories
-      .flatMap((c) => c.tools)
-      .filter((t) => isLiveTool(t, "audio"))
-      .map((t) => t.slug)
-  )).sort();
-  const audioCats: string[] = [];
-  for (const cat of audioCategories) {
-    const slug = cat.slug || toSlug(cat.name);
-    const hasLive = cat.tools.some((t) => isLiveTool(t, "audio"));
-    if (hasLive) audioCats.push(slug);
+  const audioBySlug = new Map(audioInventory.flatMap(({ tools }) => tools.map((tool) => [tool.slug, tool])));
+  if (new Set(AUDIO_ALLOWLIST).size !== AUDIO_ALLOWLIST.length) {
+    throw new Error("The Audio allow-list contains duplicate slugs.");
+  }
+  for (const slug of AUDIO_ALLOWLIST) {
+    if (!isLiveTool(audioBySlug.get(slug), "audio") || !hasAudioToolImplementation(slug)) {
+      throw new Error(`Audio allow-list slug "${slug}" must exist and have a live implementation.`);
+    }
   }
   manifest["audio"] = {
-    tools: audioLiveTools,
-    categories: Array.from(new Set(audioCats)).sort(),
+    tools: audioTools.map((tool) => tool.slug).sort(),
+    categories: audioCategories.map(({ name }) => toSlug(name)).sort(),
   };
 
   // 5. Writing
-  const writingLiveTools = Array.from(new Set(
-    writingAllTools.filter((t) => isLiveTool(t, "writing")).map((t) => t.slug)
-  )).sort();
-  const writingCats: string[] = [];
-  for (const cat of writingCategories) {
-    const slug = toSlug(cat.name);
-    const hasLive = cat.tools.some((t) => isLiveTool(t, "writing"));
-    if (hasLive) writingCats.push(slug);
+  if (WRITING_ALLOWLIST.length !== 40) {
+    throw new Error("The Writing allow-list must contain exactly 40 slugs.");
   }
-  manifest["writing"] = {
-    tools: writingLiveTools,
-    categories: Array.from(new Set(writingCats)).sort(),
+  if (new Set(WRITING_ALLOWLIST).size !== WRITING_ALLOWLIST.length) {
+    throw new Error("The Writing allow-list contains duplicate slugs.");
+  }
+  const writingBySlug = new Map(writingAllTools.map((tool) => [tool.slug, tool]));
+  for (const slug of WRITING_ALLOWLIST) {
+    if (!isLiveTool(writingBySlug.get(slug), "writing")) {
+      throw new Error(`Writing allow-list slug "${slug}" must be a live registry entry.`);
+    }
+  }
+  manifest.writing = {
+    tools: [...WRITING_ALLOWLIST].sort(),
+    categories: publicWritingCategories.map(({ name }) => toSlug(name)).sort(),
   };
 
   // 6. Typography

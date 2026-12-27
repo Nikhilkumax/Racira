@@ -1,0 +1,1568 @@
+[
+  {
+    "slug": "css-grid-generator",
+    "httpStatus": 200,
+    "title": "CSS Grid Generator — Racira Developers",
+    "h1": "CSS Grid Generator",
+    "registryName": "CSS Grid Generator",
+    "registryCategory": "CSS / Frontend",
+    "registryDescription": "Build CSS grid layouts.",
+    "metaDescription": "Build CSS grid layouts.",
+    "demotedLinksInHtml": [
+      "css-frontend",
+      "css-frontend"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 210,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 155,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is CSS Grid Generator",
+          "words": 39,
+          "textPreview": "The CSS Grid Generator creates grid layouts with configurable columns, rows, and gap values. It outputs the complete CSS"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use CSS Grid Generator",
+          "words": 40,
+          "textPreview": "Step 1: Interact with the tool's custom interface to provide input. Step 2: The interface provides specialized controls "
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does CSS Grid Generator handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 2,
+      "faqQuestions": [
+        "How does CSS Grid Generator handle my data?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is CSS Grid Generator The CSS Grid Generator creates grid layouts with configurable columns, rows, and gap values. It outputs the complete CSS including display: grid, grid-template-columns with repeat() function, and gap declaration. The preview shows numbered grid items in the configured layout. How to Use CSS Grid Generator Step 1: Interact with the tool's custom interface to provide input. Step 2: The interface provides specialized controls for this tool. Step 3: Results update in real time as you interact. Step 4: Copy or use the output as needed. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does CSS Grid Generator handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "esm-commonjs-converter",
+    "httpStatus": 200,
+    "title": "ESM ↔ CommonJS Converter — Racira Developers",
+    "h1": "ESM ↔ CommonJS Converter",
+    "registryName": "ESM ↔ CommonJS Converter",
+    "registryCategory": "JavaScript / TypeScript",
+    "registryDescription": "Convert between ESM and CJS.",
+    "metaDescription": "Convert between ESM and CJS.",
+    "demotedLinksInHtml": [
+      "javascript-typescript",
+      "javascript-typescript"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 222,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 167,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is ESM ↔ CommonJS Converter",
+          "words": 21,
+          "textPreview": "The ESM/CommonJS Converter transforms between ES module syntax (import/export) and CommonJS syntax (require/module.expor"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use ESM ↔ CommonJS Converter",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does ESM ↔ CommonJS Converter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does ESM ↔ CommonJS Converter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is ESM ↔ CommonJS Converter The ESM/CommonJS Converter transforms between ES module syntax (import/export) and CommonJS syntax (require/module.exports), handling default exports, named exports, and dynamic imports. How to Use ESM ↔ CommonJS Converter Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does ESM ↔ CommonJS Converter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "clamp-calculator",
+    "httpStatus": 200,
+    "title": "Clamp Calculator — Racira Developers",
+    "h1": "Clamp Calculator",
+    "registryName": "Clamp Calculator",
+    "registryCategory": "CSS / Frontend",
+    "registryDescription": "Calculate clamp() values.",
+    "metaDescription": "Calculate clamp() values.",
+    "demotedLinksInHtml": [
+      "css-frontend",
+      "css-frontend"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 254,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 199,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Clamp Calculator",
+          "words": 59,
+          "textPreview": "The Clamp Calculator generates CSS clamp() expressions for fluid typography and spacing. It takes minimum and maximum va"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Clamp Calculator",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Clamp Calculator handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Clamp Calculator handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Clamp Calculator The Clamp Calculator generates CSS clamp() expressions for fluid typography and spacing. It takes minimum and maximum values in pixels plus minimum and maximum viewport widths, then computes the preferred value using linear interpolation (slope and intercept calculation). The output is a ready-to-use clamp() declaration like clamp(16px, 1.5vw + 10px, 32px) that smoothly scales between the min and max. How to Use Clamp Calculator Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Clamp Calculator handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "jwt-decoder",
+    "httpStatus": 200,
+    "title": "JWT Decoder — Racira Developers",
+    "h1": "JWT Decoder",
+    "registryName": "JWT Decoder",
+    "registryCategory": "Security",
+    "registryDescription": "Inspect JWT payloads.",
+    "metaDescription": "Inspect JWT payloads.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "A JWT must have at least header.payload",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 1763,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 1708,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What the JWT Decoder Does",
+          "words": 138,
+          "textPreview": "The JWT Decoder takes a JSON Web Token and prints what is actually inside it. Paste the token into the input panel and r"
+        },
+        {
+          "tag": "H2",
+          "heading": "How the JWT Decoder Works",
+          "words": 287,
+          "textPreview": "A compact JWT — the form every Authorization: Bearer header carries — is three strings joined by dots: header.payload.si"
+        },
+        {
+          "tag": "H2",
+          "heading": "Using the JWT Decoder",
+          "words": 207,
+          "textPreview": "Step 1 — Paste the complete token. Copy the whole JWT from your browser's devtools (Network tab, request headers), your "
+        },
+        {
+          "tag": "H2",
+          "heading": "Common Use Cases",
+          "words": 179,
+          "textPreview": "Debugging a 401 or 403. Decode the token and read the claims: is sub the user you authenticated as, is the role or scope"
+        },
+        {
+          "tag": "H2",
+          "heading": "Worked Example",
+          "words": 168,
+          "textPreview": "Take the canonical demonstration token, signed with HS256 under the secret secret : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+        },
+        {
+          "tag": "H2",
+          "heading": "Tips and Common Mistakes",
+          "words": 248,
+          "textPreview": "Decoding is not verification. The tool will happily show you a token whose signature is garbage, whose payload was edite"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "Decoding a JWT happens entirely in your browser using client-side Base64URL and JSON parsing. Because JWT payloads often"
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "Does the JWT Decoder verify the signature?",
+          "words": 69,
+          "textPreview": "No. It decodes the header and payload and describes the signature, but performs no cryptographic check — verification ne"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why does my token produce a JSON parse error?",
+          "words": 61,
+          "textPreview": "Each of the first two segments must Base64Url-decode to valid JSON. Common causes: you pasted only part of the token (a "
+        },
+        {
+          "tag": "H3",
+          "heading": "Is it safe to paste a real production token?",
+          "words": 64,
+          "textPreview": "The decode runs entirely in your browser — no network request is made, nothing is stored, and closing the tab clears eve"
+        },
+        {
+          "tag": "H3",
+          "heading": "What does it do with an alg:none token?",
+          "words": 72,
+          "textPreview": "It decodes normally and reports (unsigned) , because such a token genuinely carries no signature segment — the header sa"
+        },
+        {
+          "tag": "H3",
+          "heading": "My token has five segments — why won't it decode?",
+          "words": 66,
+          "textPreview": "Five segments is the compact JWE form: an encrypted JWT whose payload is ciphertext meant to be unreadable without the r"
+        },
+        {
+          "tag": "H2",
+          "heading": "Related Tools",
+          "words": 78,
+          "textPreview": "JWT Validator checks structure and temporal claims — three segments, parseable JSON, exp and nbf against the clock, pres"
+        }
+      ],
+      "faqCount": 5,
+      "faqQuestions": [
+        "Does the JWT Decoder verify the signature?",
+        "Why does my token produce a JSON parse error?",
+        "Is it safe to paste a real production token?",
+        "What does it do with an alg:none token?",
+        "My token has five segments — why won't it decode?"
+      ],
+      "hasWhatItIs": false,
+      "hasHowToUse": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What the JWT Decoder Does The JWT Decoder takes a JSON Web Token and prints what is actually inside it. Paste the token into the input panel and run the transform — there are no options to configure — and the output panel shows a small JSON report with the decoded header , the decoded payload , and a description of the signature segment. An info line under the output names the token's algorithm and, if the payload carries an exp claim, whether it has already expired. The tool is deliberately decode-only. It never asks for a secret or a public key, and it does not attempt signature verification — that job belongs to the JWT HS256 Verifier (for HMAC tokens) rather than asymmetric RSA checks. Decoding is the read-the-token step; verification is the trust-the-token step, and the two should not be confused. How the JWT Decoder Works A compact JWT — the form every Authorization: Bearer header carries — is three strings joined by dots: header.payload.signature . Each string is Base64Url-encoded: standard Base64 with + swapped for - , / for _ , and the = padding stripped, so the token survives inside URLs, headers, and cookies without escaping. The encoding is transport, not encryption — anyone who has the token can read every byte of the header and payload, which is precisely why this tool can exist. The decode path is short and mechanical. The input is trimmed and split on . ; the first segment is Base64Url-decoded and parsed as JSON to yield the header, then the same runs on the second segment for the payload. The header normally names the signing algorithm ( alg ) and the token type ( typ ); the payload carries the claims — sub for the subject, iss for the issuer, exp for expiry as seconds since the Unix epoch, iat for issued-at, plus whatever custom claims your service adds. The signature segment is handled differently, and the difference is the point. The tool never decodes it — the signature is raw hashed bytes, not JSON — and instead reports the first 16 characters followed by its total length, so you can compare two tokens at a glance or confirm a signature is present without pretending to read it. A two-segment token reports (unsigned) , which is the shape an alg:none token takes. The info line assembles the quick answers: it always names the algorithm from the header, and if the payload defines exp it converts the epoch-seconds value to an ISO timestamp and appends EXPIRED or valid as of the moment you ran the tool. Using the JWT Decoder Step 1 — Paste the complete token. Copy the whole JWT from your browser's devtools (Network tab, request headers), your application logs, or your storage inspector. Leading and trailing whitespace is fine; the tool trims it. A token shorter than two segments is rejected with an explicit error. Step 2 — Run the transform. There are no options, no algorithm selector, and no key fields. The absence is deliberate: decoding needs nothing but the token. Step 3 — Read the JSON report. The output is pretty-printed JSON with three keys. header shows the algorithm and token type; payload shows every claim verbatim; signature shows the 16-character prefix and the full length, or (unsigned) for a two-segment token. Step 4 — Check the info line. Below the output, the info line reads like Algorithm: HS256 , plus · exp 2026-01-01T00:00:00.000Z (EXPIRED) or (valid) when an expiry claim exists. This is the fastest answer to \"why did my request start failing?\" Step 5 — Escalate to verification when it matters. If the payload claims matter — a role, a tenant ID, a session identity — take the same token to the HS256 or RS256 verifier with the corresponding key. Decode first to learn the algorithm; verify before you trust. Common Use Cases Debugging a 401 or 403. Decode the token and read the claims: is sub the user you authenticated as, is the role or scope claim what you expected, has exp passed, does the issuer match what the API verifies. A surprising number of auth bugs are visible in the payload alone. Inspecting a third-party identity token. OAuth and OIDC providers hand your application an id_token . Before wiring code around it, decode one and see exactly which claims the provider populates — the answer differs between Google, Auth0, Azure AD, and in-house issuers, and the claim names you assume are often not the ones you receive. Auditing what your own tokens leak. Payloads are readable by anyone who intercepts the token, so paste a production-shaped token here and check whether someone put email addresses, names, or internal identifiers into claims. Anything you would not print on a lanyard does not belong in an unencrypted payload. Reading iat and exp side by side also shows the effective session length your auth service issues — the input to sensible refresh-token design. Worked Example Take the canonical demonstration token, signed with HS256 under the secret secret : eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkphbmUgRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.1VAmegkQOBsQ-iSZU96z6c8NY7QR9OhhYWYHwHTeGT4 Paste it and run the transform. The output panel shows: { \"header\": { \"alg\": \"HS256\", \"typ\": \"JWT\" }, \"payload\": { \"sub\": \"1234567890\", \"name\": \"Jane Doe\", \"iat\": 1516239022 }, \"signature\": \"1VAmegkQOBsQ-iSZ… (43 chars)\" } The info line reads Algorithm: HS256 — no exp claim exists in this payload, so no expiry status is appended. Every value above is now readable: the token was issued in January 2018 (per iat ), names subject 1234567890 , and carries a plain name claim — exactly the kind of personal data a leak audit would flag. The signature prefix matches the first 16 characters of the original third segment. Two failure shapes are worth seeing once. Drop the third segment and the tool still decodes, reporting (unsigned) . Replace a payload character before the final dot and the payload still decodes — to different claims. Neither produces an error, and that is the lesson: decoding validates shape, not truth. Tips and Common Mistakes Decoding is not verification. The tool will happily show you a token whose signature is garbage, whose payload was edited after signing, or whose alg is none . Treat decoded claims as unverified until a verifier has checked the signature with the right key. Do not paste high-value tokens into tools you do not control. This one runs entirely in your browser and transmits nothing — but that reasoning must hold for every tool you paste a live token into. When in doubt, mint a short-lived test token with the same shape. exp is seconds, not milliseconds. A payload with \"exp\": 1735689600000 encodes a date roughly 55,000 years out. If an expiry looks absurd, check the units before blaming the library. Encrypted JWTs will not decode. A JWE (encrypted JWT) has five dot-separated segments, not three, and its payload is ciphertext. If your token has five parts, this decoder is the wrong tool — the payload is not meant to be readable without the decryption key. The truncated signature is for reading, not for verifying. Only 16 characters are shown. Copy the original token from its source when you move to a verifier — never re-type or reconstruct a signature from the display. A parse error usually means it is not a JWT. Opaque session IDs, base64 blobs, and SAML fragments all fail with an explicit JSON error. For a friendly best-effort attempt at arbitrary tokens — JWT first, then plain Base64 — use the Session Token Decoder. Privacy & Security Decoding a JWT happens entirely in your browser using client-side Base64URL and JSON parsing. Because JWT payloads often contain user identifiers, roles, or session claims, no token is ever uploaded, logged, or shared with any server. Note that decoding inspects the header and payload only and does not verify the cryptographic signature. Frequently Asked Questions Does the JWT Decoder verify the signature? No. It decodes the header and payload and describes the signature, but performs no cryptographic check — verification needs the signing key, which the tool deliberately never requests. There is no key input anywhere on the page, by design. For HMAC tokens use the JWT HS256 Verifier with the shared secret; for RSA-signed tokens decode and inspect the header before verifying with your public key in your backend service. Why does my token produce a JSON parse error? Each of the first two segments must Base64Url-decode to valid JSON. Common causes: you pasted only part of the token (a line break in the middle of a segment), the token is actually plain Base64 rather than a JWT, or a segment was altered so its bytes no longer form JSON. Check that the pasted string has exactly the header.payload.signature shape. Is it safe to paste a real production token? The decode runs entirely in your browser — no network request is made, nothing is stored, and closing the tab clears everything. The habit worth keeping is scoping what you paste: a long-lived token for a production system deserves more caution than a short-lived test token, and the safest practice anywhere is to paste tokens that are already expired or minted specifically for testing. What does it do with an alg:none token? It decodes normally and reports (unsigned) , because such a token genuinely carries no signature segment — the header says alg\":\"none\" and the tool shows you that honestly. Whether that is a problem is context: most JWT libraries refuse alg:none by default precisely because accepting unsigned tokens historically caused serious vulnerabilities, so finding one in the wild is worth a raised eyebrow, and a server that accepts one deserves a security review. My token has five segments — why won't it decode? Five segments is the compact JWE form: an encrypted JWT whose payload is ciphertext meant to be unreadable without the recipient's key. This tool handles the three-segment JWS form, where header and payload are readable by design. A five-segment token is not broken — it is a different standard (encryption rather than signing) doing a different job, and decryption, not decoding, is the intended way in. Related Tools JWT Validator checks structure and temporal claims — three segments, parseable JSON, exp and nbf against the clock, presence of iss and sub . JWT Generator mints HS256-signed test tokens you can safely paste anywhere. JWT Expiry Checker gives the precise time remaining on an exp claim. Session Token Decoder is the best-effort reader for tokens that may not be JWTs at all. And JWT HS256 Verifier is the step this tool stops short of: proving the signature."
+    }
+  },
+  {
+    "slug": "regex-tester",
+    "httpStatus": 200,
+    "title": "Regex Tester — Racira Developers",
+    "h1": "Regex Tester",
+    "registryName": "Regex Tester",
+    "registryCategory": "Regex",
+    "registryDescription": "Test regular expressions live.",
+    "metaDescription": "Test regular expressions live.",
+    "demotedLinksInHtml": [
+      "regex",
+      "regex"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 1842,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 1787,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What the Regex Tester Does",
+          "words": 187,
+          "textPreview": "The Regex Tester runs one regular expression against a block of text and prints a match report: every match it found, th"
+        },
+        {
+          "tag": "H2",
+          "heading": "How the Regex Tester Works",
+          "words": 311,
+          "textPreview": "Underneath, the tool calls JavaScript's built-in RegExp constructor with your pattern and the flags you toggled, then wa"
+        },
+        {
+          "tag": "H2",
+          "heading": "Using the Regex Tester",
+          "words": 224,
+          "textPreview": "Step 1 — Load your subject text. Paste the text you want to search into the main input area. In this tool the textarea h"
+        },
+        {
+          "tag": "H2",
+          "heading": "Common Use Cases",
+          "words": 199,
+          "textPreview": "Shaping a pattern before it ships. Write the expression here, run it against representative input, and confirm the group"
+        },
+        {
+          "tag": "H2",
+          "heading": "Worked Example",
+          "words": 190,
+          "textPreview": "Suppose you are pulling order identifiers out of a queue report. Paste this into the subject textarea: order 1042 shippe"
+        },
+        {
+          "tag": "H2",
+          "heading": "Tips and Common Mistakes",
+          "words": 252,
+          "textPreview": "In source code, double the backslashes. The pattern field takes a raw pattern, so you type \\d here. In a JavaScript stri"
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "Which regex flavour does this tester use?",
+          "words": 52,
+          "textPreview": "ECMAScript, via the browser's own RegExp engine. That is deliberate: it is the same engine your shipped JavaScript will "
+        },
+        {
+          "tag": "H3",
+          "heading": "Why does my pattern fail here but work in another tool?",
+          "words": 46,
+          "textPreview": "The other tool probably uses a different dialect. Most online regex testers offer a flavour selector and quietly default"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why does ^ not match the second line of my input?",
+          "words": 28,
+          "textPreview": "Because the m flag is off. Without it, ^ and $ treat the whole subject as a single string and anchor only at its absolut"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I paste a JavaScript literal like /\\d+/gi ?",
+          "words": 29,
+          "textPreview": "No. Split it first: the pattern body \\d+ goes in the Pattern field and the modifiers go in the Flags row. Tester fields "
+        },
+        {
+          "tag": "H3",
+          "heading": "Does the tester show named capture groups by name?",
+          "words": 47,
+          "textPreview": "It prints capture groups positionally, as a JSON array, so a named group appears as its value in array order rather than"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why do I see zero matches for a pattern I am certain is correct?",
+          "words": 37,
+          "textPreview": "Three causes cover almost every case: the subject text was pasted into the Pattern field by mistake, the flags are missi"
+        },
+        {
+          "tag": "H2",
+          "heading": "Related Tools",
+          "words": 96,
+          "textPreview": "Once a pattern matches correctly here, the Regex Replace Tester shows what it would transform using the same engine and "
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        }
+      ],
+      "faqCount": 6,
+      "faqQuestions": [
+        "Which regex flavour does this tester use?",
+        "Why does my pattern fail here but work in another tool?",
+        "Why does ^ not match the second line of my input?",
+        "Can I paste a JavaScript literal like /\\d+/gi ?",
+        "Does the tester show named capture groups by name?",
+        "Why do I see zero matches for a pattern I am certain is correct?"
+      ],
+      "hasWhatItIs": false,
+      "hasHowToUse": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What the Regex Tester Does The Regex Tester runs one regular expression against a block of text and prints a match report: every match it found, the character index where each one starts, and the contents of every capture group. It is deliberately a reporting tool rather than a highlighter. You get one line per match in the form [0] \"matched text\" at index 12 , with a second line listing capture groups as a JSON array whenever the pattern contains parentheses. That distinction matters. A highlighter shows you where matches are; a match report also tells you what your groups actually captured , which is the part developers usually get wrong. A pattern like (\\d{4})-(\\d{2}) can look correct on screen while the first group silently swallows a different span than you intended. Seeing the group array printed next to the match is the fastest way to catch that. The tester is useful at two moments: while you are still shaping a pattern and need fast feedback, and after a pattern has already shipped and is misbehaving in production, when you need to run it against the exact input that broke it. How the Regex Tester Works Underneath, the tool calls JavaScript's built-in RegExp constructor with your pattern and the flags you toggled, then walks the subject text with matchAll() . Nothing is reimplemented, which is the most important fact about this tool: you are testing the exact engine that will run your pattern in production — V8's Irregexp in Chrome and Edge, SpiderMonkey in Firefox, JavaScriptCore in Safari. Because it targets ECMAScript, the dialect differs from what you may expect from other ecosystems. This is an ECMAScript pattern, not PCRE, Python or .NET. Lookarounds are supported, named capture groups use (? < name>...) , and Unicode property escapes like \\p{Letter} require the u flag. Possessive quantifiers and atomic groups do not exist, and neither do \\A or \\Z . A pattern pasted from a PHP or Python codebase frequently fails here for exactly those reasons — and it will fail in your JavaScript too, which is the point. One implementation detail is worth knowing before you trust a sticky-flag result. Matching is done through matchAll() , an API that only exists for global regexes, so the tool appends g to your flag set internally. That is why the default flags read g and why results keep coming after the first match even if you toggle g off. The reported index is a UTF-16 code-unit offset, the same unit String.prototype.indexOf returns. For text outside the Basic Multilingual Plane — emoji, some CJK extensions, mathematical alphanumerics — one visible character occupies two offsets, so an index of 14 may be the eleventh visible glyph. An invalid pattern does not return a report. The constructor throws and the tool surfaces the engine's own message, prefixed with Invalid regex: . Those messages are precise and worth reading closely — Invalid regular expression: /a{2,1}/: numbers out of order in {} quantifier tells you the engine rejected the pattern before matching ever began. Using the Regex Tester Step 1 — Load your subject text. Paste the text you want to search into the main input area. In this tool the textarea holds the subject , not the pattern. Paste the wrong thing into this box and you will see 0 matches no matter how correct your pattern is. Step 2 — Type the pattern. In the options bar, use the field labelled Pattern (its placeholder is \\d+ ). Enter the pattern body only. Do not wrap it in slashes and do not append flags here; a pasted /\\d+/g becomes a literal slash match. Step 3 — Toggle flags. The Flags row offers six buttons — g , i , m , s , u , y . Active flags render filled. Clicking one adds or removes it, and the set is re-sorted alphabetically after each click, so the toggle order does not matter. Step 4 — Read the report. Each match produces a line numbered from [0] , showing the matched text in quotes and its start index. Patterns with capture groups add an indented groups: line holding the array of captured values. Step 5 — Read the count. The info line reports the total as N match(es) , or 0 matches . Use the copy control to take the whole report into a bug ticket or a code review comment. Common Use Cases Shaping a pattern before it ships. Write the expression here, run it against representative input, and confirm the group array contains what you expect before embedding it in a parser, a validator or a router. Extracting values from pasted output. When a log excerpt, an API response dump or a database export reaches you as a blob of text and you need one field out of every line — request IDs, status codes, timestamps, order numbers — a single pattern with a capture group gives you the full list at once. Debugging a pattern that regressed. Pin down the smallest input that fails and run it here. Because the report names the index, you can tell immediately whether the failure is about what matched or merely where it matched. Porting a pattern between languages. Paste the foreign pattern, watch it throw or misbehave, and adjust it to ECMAScript syntax. Reading the engine's rejection message is faster than consulting a flavour-comparison table. Checking greediness on realistic data. A pattern that behaves on a three-word sample can consume an entire line on a real payload. Testing against the real shape of the data before release catches that class of bug cheaply. Worked Example Suppose you are pulling order identifiers out of a queue report. Paste this into the subject textarea: order 1042 shipped, order 2077 pending Set Pattern to order (\\d+) and leave the default g flag active. The report reads: [0] \"order 1042\" at index 0 groups: [\"1042\"] [1] \"order 2077\" at index 20 groups: [\"2077\"] The count line reports 2 match(es) . Both matches include the word order because the whole pattern is the match; only the parenthesised part became group one. If you want the numbers alone, capture the digits and ignore the full match — or change the pattern to \\b\\d{4}\\b , which yields [0] \"1042\" at index 6 and [1] \"2077\" at index 26 with no groups at all. A third variant shows the value of the flags row. Change the pattern to ^order\\s+(\\d+) with only g active and you get one match, because ^ anchors to the start of the subject. Toggle m as well and the behaviour is unchanged here, since the subject is a single line; the moment your paste contains newlines, m is what lets ^ treat each of them as a separate beginning. Tips and Common Mistakes In source code, double the backslashes. The pattern field takes a raw pattern, so you type \\d here. In a JavaScript string literal the same pattern must be written \"\\\\d\" , because the string parser consumes one backslash before the regex engine ever sees it. A pattern that works in this tester and fails in your file is almost always this. Overlapping matches do not exist. Matching resumes after the end of the previous match, so the pattern ana finds one match in banana , not two. If you need overlaps you must scan with an explicit advancing index instead. Sticky y is stricter than you may expect. With y active, every match must begin exactly where the previous one ended, so \\d+ with gy only matches a run of digits at the very start of the subject. Catastrophic backtracking is a real risk. This is a backtracking engine with no step limit and no timeout. A pattern like (a+)+$ tested against a long non-matching string can lock the tab. Prefer explicit alternatives and possessive-style rewrites such as (?:a+)+ avoidance, and test with the largest realistic input. The s flag changes what a dot means. Without it, . will not cross a newline. A multiline pattern that quietly returns no matches is very often missing either s or m . The u flag makes the engine stricter, not just smarter. It enables code-point semantics — surrogate pairs behave as one character — and simultaneously turns some previously tolerated escapes into syntax errors. Frequently Asked Questions Which regex flavour does this tester use? ECMAScript, via the browser's own RegExp engine. That is deliberate: it is the same engine your shipped JavaScript will use. Lookarounds and named groups work in current Chrome, Firefox and Safari. Possessive quantifiers, atomic groups (?>...) and Python's (?P < name>...) group syntax will not, and neither will \\A or \\Z . Why does my pattern fail here but work in another tool? The other tool probably uses a different dialect. Most online regex testers offer a flavour selector and quietly default to something PCRE-like. If a pattern relies on a Perl-only construct it will pass there and throw here — and throw in your production JavaScript as well. Why does ^ not match the second line of my input? Because the m flag is off. Without it, ^ and $ treat the whole subject as a single string and anchor only at its absolute beginning and end. Can I paste a JavaScript literal like /\\d+/gi ? No. Split it first: the pattern body \\d+ goes in the Pattern field and the modifiers go in the Flags row. Tester fields take the bare pattern, without delimiters. Does the tester show named capture groups by name? It prints capture groups positionally, as a JSON array, so a named group appears as its value in array order rather than under its name. Use the array position to identify it, or test the pattern with the Regex Explainer if you need the structure spelled out. Why do I see zero matches for a pattern I am certain is correct? Three causes cover almost every case: the subject text was pasted into the Pattern field by mistake, the flags are missing m or s , or the pattern was copied with its slashes and flags still attached. Related Tools Once a pattern matches correctly here, the Regex Replace Tester shows what it would transform using the same engine and the same flag toggles. If you need the pattern's components spelled out rather than its results, the Regex Explainer lists the token types it recognises. To build an initial pattern from sample lines, start with the Regex Generator and verify the result back here. For ready-made starting points covering email addresses, URLs, IPv4 addresses, phone numbers, hex colours and ISO dates, the Regex Cheatsheet Search returns a recipe you can paste straight into the Pattern field. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears."
+    }
+  },
+  {
+    "slug": "json-formatter",
+    "httpStatus": 200,
+    "title": "JSON Formatter — Racira Developers",
+    "h1": "JSON Formatter",
+    "registryName": "JSON Formatter",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Pretty print and beautify JSON.",
+    "metaDescription": "Pretty print and beautify JSON.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 332,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 277,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON Formatter",
+          "words": 143,
+          "textPreview": "The JSON Formatter is a client-side code beautifier that parses minified, compressed, or poorly formatted JSON and outpu"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON Formatter",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON Formatter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON Formatter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON Formatter The JSON Formatter is a client-side code beautifier that parses minified, compressed, or poorly formatted JSON and outputs prettified, properly indented JSON. It uses a streaming JSON parser to handle documents of any size, applying consistent two-space indentation, logical line breaks after each property, and proper comma placement. Unlike simple text processors, this formatter understands JSON grammar — it preserves the complete data structure while reorganizing whitespace for maximum readability. The formatter also validates JSON syntax in real time, reporting parse errors with exact line and column numbers when the input is invalid. This dual functionality makes it useful both for formatting valid JSON and for identifying syntax problems in broken data. The tool handles all JSON types including strings, numbers, booleans, null, arrays, and nested objects, with special attention to formatting edge cases like empty objects, null arrays, and deeply nested structures. How to Use JSON Formatter Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON Formatter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-validator",
+    "httpStatus": 200,
+    "title": "JSON Validator — Racira Developers",
+    "h1": "JSON Validator",
+    "registryName": "JSON Validator",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Validate JSON syntax instantly.",
+    "metaDescription": "Validate JSON syntax instantly.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 321,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 266,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON Validator",
+          "words": 132,
+          "textPreview": "The JSON Validator checks whether input text conforms to the ECMA-404 JSON specification. It parses the input using a st"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON Validator",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON Validator handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON Validator handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON Validator The JSON Validator checks whether input text conforms to the ECMA-404 JSON specification. It parses the input using a strict JSON parser and reports errors with exact line and column positions, including specific descriptions of what went wrong — trailing commas after the last property, unquoted keys, missing colons between key-value pairs, mismatched brackets and braces, and invalid escape sequences. The validator goes beyond basic syntax checking by identifying common problems: duplicate keys (which are technically valid but often indicate bugs), deeply nested structures that could cause stack overflow, and encoding issues with non-ASCII characters. It displays validation results in real time as you type, making it easy to fix errors incrementally rather than fixing the entire document at once. The tool also shows a character count and line count for reference. How to Use JSON Validator Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON Validator handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-diff",
+    "httpStatus": 200,
+    "title": "JSON Diff — Racira Developers",
+    "h1": "JSON Diff",
+    "registryName": "JSON Diff",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Compare two JSON payloads.",
+    "metaDescription": "Compare two JSON payloads.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text/dual",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 299,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 244,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON Diff",
+          "words": 132,
+          "textPreview": "The JSON Diff tool compares two JSON documents side by side and produces a structured report of every difference between"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON Diff",
+          "words": 39,
+          "textPreview": "Step 1: Enter the first input in the left textarea. Step 2: Enter the second input in the right textarea. Step 3: Click "
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON Diff handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 2,
+      "faqQuestions": [
+        "How does JSON Diff handle my data?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON Diff The JSON Diff tool compares two JSON documents side by side and produces a structured report of every difference between them. It identifies added keys, removed keys, modified values, and array element changes at the exact JSON path where each change occurs. Unlike text-based diff tools that show line-level changes, this tool understands JSON structure — it can detect that a value was modified (not deleted and re-added) and can match array elements by content when possible. The output uses color-coded highlighting (green for additions, red for deletions, yellow for modifications) to make differences visually obvious. It supports both formatted and minified input by automatically normalizing both sides before comparison. The tool handles edge cases like null vs missing keys, empty arrays vs empty objects, and type changes between strings and numbers. How to Use JSON Diff Step 1: Enter the first input in the left textarea. Step 2: Enter the second input in the right textarea. Step 3: Click Transform to process both inputs together. Step 4: The combined result appears in the output panel. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON Diff handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-to-typescript",
+    "httpStatus": 200,
+    "title": "JSON to TypeScript — Racira Developers",
+    "h1": "JSON to TypeScript",
+    "registryName": "JSON to TypeScript",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Generate TS interfaces from JSON.",
+    "metaDescription": "Generate TS interfaces from JSON.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 243,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 188,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON to TypeScript",
+          "words": 45,
+          "textPreview": "The JSON to TypeScript Interface Generator analyzes a JSON document and produces TypeScript interface definitions with i"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON to TypeScript",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON to TypeScript handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON to TypeScript handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON to TypeScript The JSON to TypeScript Interface Generator analyzes a JSON document and produces TypeScript interface definitions with inferred types. It generates separate interfaces for nested objects, creates typed array annotations, adds optional markers for nullable fields, and produces a complete type hierarchy with proper naming conventions. How to Use JSON to TypeScript Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON to TypeScript handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-to-yaml",
+    "httpStatus": 200,
+    "title": "JSON to YAML — Racira Developers",
+    "h1": "JSON to YAML",
+    "registryName": "JSON to YAML",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Convert JSON documents into YAML.",
+    "metaDescription": "Convert JSON documents into YAML.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 276,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 221,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON to YAML",
+          "words": 84,
+          "textPreview": "The JSON to YAML Converter transforms JSON data into YAML format, replacing JSON syntax (braces, brackets, colons, comma"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON to YAML",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON to YAML handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON to YAML handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON to YAML The JSON to YAML Converter transforms JSON data into YAML format, replacing JSON syntax (braces, brackets, colons, commas) with YAML's indentation-based structure. It handles nested objects as indented blocks, arrays as dash-prefixed items, and scalar values with appropriate YAML type indicators. The converter produces clean, readable YAML that follows community conventions — using block style for structures and flow style for simple arrays. This is essential for configuration files (Kubernetes, Docker Compose), documentation, and any system that prefers YAML over JSON for human readability. How to Use JSON to YAML Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON to YAML handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "yaml-to-json",
+    "httpStatus": 200,
+    "title": "YAML to JSON — Racira Developers",
+    "h1": "YAML to JSON",
+    "registryName": "YAML to JSON",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Convert YAML files into JSON.",
+    "metaDescription": "Convert YAML files into JSON.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 260,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 205,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is YAML to JSON",
+          "words": 68,
+          "textPreview": "The YAML to JSON Converter parses YAML markup and outputs valid JSON. It handles nested mappings, sequences, scalar type"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use YAML to JSON",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does YAML to JSON handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does YAML to JSON handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is YAML to JSON The YAML to JSON Converter parses YAML markup and outputs valid JSON. It handles nested mappings, sequences, scalar types (strings, numbers, booleans, null), multi-line strings (literal | and folded >), anchors and aliases (& and *), and the full YAML 1.2 specification. The converter ensures the output is valid JSON by quoting keys, properly escaping special characters, and converting YAML-specific types (like dates) to their JSON string representations. How to Use YAML to JSON Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does YAML to JSON handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-to-csv",
+    "httpStatus": 200,
+    "title": "JSON to CSV — Racira Developers",
+    "h1": "JSON to CSV",
+    "registryName": "JSON to CSV",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Flatten JSON arrays into CSV.",
+    "metaDescription": "Flatten JSON arrays into CSV.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 252,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 197,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON to CSV",
+          "words": 60,
+          "textPreview": "The JSON to CSV Converter transforms an array of JSON objects into comma-separated values format. It flattens nested obj"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON to CSV",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON to CSV handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON to CSV handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON to CSV The JSON to CSV Converter transforms an array of JSON objects into comma-separated values format. It flattens nested objects into dot-notation column headers (e.g., address.city), handles missing fields with empty values, properly quotes values containing commas or quotes, and escapes special characters. The output is RFC 4180 compliant CSV that can be imported into Excel, Google Sheets, and database tools. How to Use JSON to CSV Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON to CSV handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "csv-to-json",
+    "httpStatus": 200,
+    "title": "CSV to JSON — Racira Developers",
+    "h1": "CSV to JSON",
+    "registryName": "CSV to JSON",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Convert CSV rows into JSON.",
+    "metaDescription": "Convert CSV rows into JSON.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "CSV needs a header row",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 263,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 208,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is CSV to JSON",
+          "words": 71,
+          "textPreview": "The CSV to JSON Converter parses comma-separated data and converts each row into a JavaScript object, using the first ro"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use CSV to JSON",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does CSV to JSON handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does CSV to JSON handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is CSV to JSON The CSV to JSON Converter parses comma-separated data and converts each row into a JavaScript object, using the first row as property names. It handles quoted fields with embedded commas, multiline values, different delimiter characters (auto-detected), and varying column counts between rows. The output is a JSON array of objects where each object represents one data row, with column headers as property names and proper type inference for numbers and booleans. How to Use CSV to JSON Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does CSV to JSON handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "json-path-finder",
+    "httpStatus": 200,
+    "title": "JSON Path Finder — Racira Developers",
+    "h1": "JSON Path Finder",
+    "registryName": "JSON Path Finder",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Find the path to a value in JSON.",
+    "metaDescription": "Find the path to a value in JSON.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Input is empty",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 258,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 203,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is JSON Path Finder",
+          "words": 47,
+          "textPreview": "The JSON Path Finder lets you find the path to a value inside a nested JSON document. Paste your JSON, enter the exact v"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use JSON Path Finder",
+          "words": 49,
+          "textPreview": "Step 1: Paste your JSON document into the input textarea. Step 2: Enter the value you want to locate in the Find the pat"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does JSON Path Finder handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "How does value matching work?",
+          "words": 26,
+          "textPreview": "The tool converts each node in the parsed JSON tree with String(value) and returns the path of every node whose string r"
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does JSON Path Finder handle my data?",
+        "How does value matching work?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is JSON Path Finder The JSON Path Finder lets you find the path to a value inside a nested JSON document. Paste your JSON, enter the exact value you are looking for, and the tool walks the entire structure and lists every matching dot-notation and bracket-notation path (for example, $.store.book[1].title ). How to Use JSON Path Finder Step 1: Paste your JSON document into the input textarea. Step 2: Enter the value you want to locate in the Find the path to a value field above the editor. Step 3: The matching JSON paths appear automatically in the output panel. Copy them using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does JSON Path Finder handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. How does value matching work? The tool converts each node in the parsed JSON tree with String(value) and returns the path of every node whose string representation equals your search value. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "xml-formatter",
+    "httpStatus": 200,
+    "title": "XML Formatter — Racira Developers",
+    "h1": "XML Formatter",
+    "registryName": "XML Formatter",
+    "registryCategory": "JSON & Data",
+    "registryDescription": "Beautify and structure XML.",
+    "metaDescription": "Beautify and structure XML.",
+    "demotedLinksInHtml": [
+      "json-and-data",
+      "json-and-data"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 217,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 162,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is XML Formatter",
+          "words": 28,
+          "textPreview": "The XML Formatter prettifies XML markup with consistent indentation, proper tag alignment, and normalized whitespace. It"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use XML Formatter",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does XML Formatter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does XML Formatter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is XML Formatter The XML Formatter prettifies XML markup with consistent indentation, proper tag alignment, and normalized whitespace. It preserves namespace declarations, attribute ordering, and document structure while making XML human-readable. How to Use XML Formatter Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does XML Formatter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  }
+]

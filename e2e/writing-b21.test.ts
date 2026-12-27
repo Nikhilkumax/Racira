@@ -15,6 +15,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -31,6 +32,7 @@ test.describe("Writing B21 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -54,6 +56,8 @@ test.describe("Writing B21 — functional results", () => {
   test.setTimeout(90_000);
 
   test("headline-rewriter composes the five angles and flags clickbait", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("headline-rewriter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/headline-rewriter`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-subject").fill("headline writing");
@@ -75,6 +79,8 @@ test.describe("Writing B21 — functional results", () => {
   });
 
   test("paragraph-compressor cuts filler and drops a repeated sentence", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("paragraph-compressor"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/paragraph-compressor`, { waitUntil: "networkidle" });
 
     await page
@@ -94,6 +100,8 @@ test.describe("Writing B21 — functional results", () => {
   });
 
   test("email-to-formal-letter-converter rewrites the message and lists the changes", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("email-to-formal-letter-converter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/email-to-formal-letter-converter`, { waitUntil: "networkidle" });
 
     await page
@@ -112,6 +120,8 @@ test.describe("Writing B21 — functional results", () => {
   });
 
   test("bullet-to-prose-converter joins the list with fixed connectors", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("bullet-to-prose-converter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/bullet-to-prose-converter`, { waitUntil: "networkidle" });
 
     await page
@@ -134,6 +144,8 @@ test.describe("Writing B21 — functional results", () => {
   });
 
   test("abstract-generator assembles the parts and checks the shape", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("abstract-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/abstract-generator`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-background").fill("Remote work has grown quickly since 2020.");

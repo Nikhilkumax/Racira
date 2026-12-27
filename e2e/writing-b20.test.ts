@@ -16,6 +16,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -35,6 +36,7 @@ test.describe("Writing B20 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -58,6 +60,8 @@ test.describe("Writing B20 — functional results", () => {
   test.setTimeout(90_000);
 
   test("sentence-rewriter offers the clause-order and split moves", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("sentence-rewriter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/sentence-rewriter`, { waitUntil: "networkidle" });
 
     await page
@@ -81,6 +85,8 @@ test.describe("Writing B20 — functional results", () => {
   });
 
   test("simplify-text-tool replaces phrases, splits a sentence and moves the metrics", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("simplify-text-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/simplify-text-tool`, { waitUntil: "networkidle" });
 
     await page
@@ -102,6 +108,8 @@ test.describe("Writing B20 — functional results", () => {
   });
 
   test("formality-adjuster scores the text and shifts it in either direction", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("formality-adjuster"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/formality-adjuster`, { waitUntil: "networkidle" });
 
     await page
@@ -130,6 +138,8 @@ test.describe("Writing B20 — functional results", () => {
   });
 
   test("technical-to-plain-language-converter expands acronyms and names the leftovers", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("technical-to-plain-language-converter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/technical-to-plain-language-converter`, {
       waitUntil: "networkidle",
     });
@@ -151,6 +161,8 @@ test.describe("Writing B20 — functional results", () => {
   });
 
   test("active-voice-converter recasts named actors and reports the rest", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("active-voice-converter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/active-voice-converter`, { waitUntil: "networkidle" });
 
     await page

@@ -1,0 +1,1690 @@
+[
+  {
+    "slug": "base64-encoder-decoder",
+    "httpStatus": 200,
+    "title": "Base64 Encoder / Decoder — Racira Developers",
+    "h1": "Base64 Encoder / Decoder",
+    "registryName": "Base64 Encoder / Decoder",
+    "registryCategory": "Encoding",
+    "registryDescription": "Encode and decode Base64.",
+    "metaDescription": "Encode and decode Base64.",
+    "demotedLinksInHtml": [
+      "encoding",
+      "encoding"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 276,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 221,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Base64 Encoder / Decoder",
+          "words": 75,
+          "textPreview": "The Base64 Encoder/Decoder converts between binary data and Base64 ASCII representation using the RFC 4648 standard. Enc"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Base64 Encoder / Decoder",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Base64 Encoder / Decoder handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Base64 Encoder / Decoder handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Base64 Encoder / Decoder The Base64 Encoder/Decoder converts between binary data and Base64 ASCII representation using the RFC 4648 standard. Encoding converts each 3 bytes of input into 4 Base64 characters (A-Z, a-z, 0-9, +, /), while decoding reverses the process. Base64 is essential for embedding binary data in text formats, including email attachments (MIME), data URIs, HTTP Basic Authentication headers, JWT tokens, and API authentication. The tool handles both URL-safe (using - and _) and standard Base64 alphabets. How to Use Base64 Encoder / Decoder Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Base64 Encoder / Decoder handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "url-encoder-decoder",
+    "httpStatus": 200,
+    "title": "URL Encoder / Decoder — Racira Developers",
+    "h1": "URL Encoder / Decoder",
+    "registryName": "URL Encoder / Decoder",
+    "registryCategory": "Encoding",
+    "registryDescription": "Encode and decode URLs.",
+    "metaDescription": "Encode and decode URLs.",
+    "demotedLinksInHtml": [
+      "encoding",
+      "encoding"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 248,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 193,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is URL Encoder / Decoder",
+          "words": 47,
+          "textPreview": "The URL Encoder/Decoder converts special characters to their percent-encoded equivalents (e.g., space becomes %20, < bec"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use URL Encoder / Decoder",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does URL Encoder / Decoder handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does URL Encoder / Decoder handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is URL Encoder / Decoder The URL Encoder/Decoder converts special characters to their percent-encoded equivalents (e.g., space becomes %20, < becomes %3C) for safe inclusion in URLs, and decodes percent-encoded strings back to their original characters. It handles the full set of URL-reserved characters and non-ASCII characters, following the WHATWG URL specification. How to Use URL Encoder / Decoder Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does URL Encoder / Decoder handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "url-parser",
+    "httpStatus": 200,
+    "title": "URL Parser — Racira Developers",
+    "h1": "URL Parser",
+    "registryName": "URL Parser",
+    "registryCategory": "Encoding",
+    "registryDescription": "Inspect URL components.",
+    "metaDescription": "Inspect URL components.",
+    "demotedLinksInHtml": [
+      "encoding",
+      "encoding"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Invalid URL",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 244,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 189,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is URL Parser",
+          "words": 55,
+          "textPreview": "The URL Parser decomposes a complete URL into its constituent components: protocol/scheme (https:), username, password, "
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use URL Parser",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does URL Parser handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does URL Parser handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is URL Parser The URL Parser decomposes a complete URL into its constituent components: protocol/scheme (https:), username, password, hostname (example.com), port, pathname (/path/to/page), search/query parameters (?key=value), and hash/fragment (#section). It displays each component separately with labels and highlights the structure of the URL, making it easy to understand URL anatomy, extract specific parts, and debug URL construction issues. How to Use URL Parser Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does URL Parser handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "hex-encoder-decoder",
+    "httpStatus": 200,
+    "title": "Hex Encoder / Decoder — Racira Developers",
+    "h1": "Hex Encoder / Decoder",
+    "registryName": "Hex Encoder / Decoder",
+    "registryCategory": "Encoding",
+    "registryDescription": "Convert between text and hex.",
+    "metaDescription": "Convert between text and hex.",
+    "demotedLinksInHtml": [
+      "encoding",
+      "encoding"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 253,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 198,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Hex Encoder / Decoder",
+          "words": 52,
+          "textPreview": "The Hex Encoder/Decoder converts between binary data and hexadecimal string representation. Each byte of input is repres"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Hex Encoder / Decoder",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Hex Encoder / Decoder handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Hex Encoder / Decoder handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Hex Encoder / Decoder The Hex Encoder/Decoder converts between binary data and hexadecimal string representation. Each byte of input is represented as exactly two hex characters (0-9, a-f), producing a readable ASCII representation of binary data. Hex encoding is essential for debugging binary protocols, displaying cryptographic hashes, working with low-level data formats, and inspecting file contents. How to Use Hex Encoder / Decoder Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Hex Encoder / Decoder handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "hash-generator",
+    "httpStatus": 200,
+    "title": "Hash Generator — Racira Developers",
+    "h1": "Hash Generator",
+    "registryName": "Hash Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Generate hashes from text.",
+    "metaDescription": "Generate hashes from text.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 1666,
+      "privacyWords": 46,
+      "wordsExclPrivacy": 1620,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What the Hash Generator Does",
+          "words": 225,
+          "textPreview": "The Hash Generator computes a cryptographic hash of any text using the browser's Web Crypto API. Paste your input, pick "
+        },
+        {
+          "tag": "H2",
+          "heading": "How the Hash Generator Works",
+          "words": 305,
+          "textPreview": "All four algorithms are members of the Merkle–Damgård family: the input is padded to a multiple of the block size, split"
+        },
+        {
+          "tag": "H2",
+          "heading": "Using the Hash Generator",
+          "words": 195,
+          "textPreview": "Step 1 — Paste or type the input. Any text. Whitespace is part of the input: a trailing newline changes the hash complet"
+        },
+        {
+          "tag": "H2",
+          "heading": "Common Use Cases",
+          "words": 180,
+          "textPreview": "Verifying downloads and published artifacts. Software distributions publish SHA-256 digests alongside releases. Hash the"
+        },
+        {
+          "tag": "H2",
+          "heading": "Worked Example",
+          "words": 155,
+          "textPreview": "Hash the canonical test string hello world with SHA-256 (the default): b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9"
+        },
+        {
+          "tag": "H2",
+          "heading": "Tips and Common Mistakes",
+          "words": 214,
+          "textPreview": "Whitespace is input. Trailing newlines from copy-paste, a final period added by an editor, CRLF versus LF line endings —"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 43,
+          "textPreview": "All hashing runs 100% locally in your browser using the Web Crypto API ( crypto.subtle.digest ) for SHA-1, SHA-256, SHA-"
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "Why is there no MD5 option?",
+          "words": 21,
+          "textPreview": "MD5 is cryptographically broken and Web Crypto deliberately omits it. For legacy non-security digests, the MD5 Generator"
+        },
+        {
+          "tag": "H3",
+          "heading": "Which algorithm should I choose?",
+          "words": 63,
+          "textPreview": "For new integrations, SHA-256: it is the default assumption of most specs, fast enough for any interactive use, and 64 h"
+        },
+        {
+          "tag": "H3",
+          "heading": "Is the output the same on every computer?",
+          "words": 52,
+          "textPreview": "Yes — that is the property. SHA-256 of the same bytes is the same 64 hex characters in every conforming implementation: "
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I hash a file here?",
+          "words": 28,
+          "textPreview": "This page hashes pasted text; the File Hash Checker handles uploads with all three SHA algorithms in one pass — with its"
+        },
+        {
+          "tag": "H3",
+          "heading": "Does hashing reveal what the input was?",
+          "words": 66,
+          "textPreview": "Not directly — you cannot invert a digest — but plain hashing does not hide low-entropy inputs. A hash of a password, a "
+        },
+        {
+          "tag": "H2",
+          "heading": "Related Tools",
+          "words": 56,
+          "textPreview": "SHA-256 Generator, SHA-512 Generator, and SHA-1 Generator are the single-algorithm pages with deeper per-algorithm notes"
+        }
+      ],
+      "faqCount": 5,
+      "faqQuestions": [
+        "Why is there no MD5 option?",
+        "Which algorithm should I choose?",
+        "Is the output the same on every computer?",
+        "Can I hash a file here?",
+        "Does hashing reveal what the input was?"
+      ],
+      "hasWhatItIs": false,
+      "hasHowToUse": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What the Hash Generator Does The Hash Generator computes a cryptographic hash of any text using the browser's Web Crypto API. Paste your input, pick an algorithm from the selector — SHA-1 , SHA-256 , SHA-384 , or SHA-512 — and the output panel shows the digest as a lowercase hexadecimal string. An info line reports the algorithm used and the input's size in bytes, so you always know what was hashed. The four choices are exactly what Web Crypto's subtle.digest supports for general hashing — this tool deliberately does not offer MD5, which Web Crypto omits because MD5 is cryptographically broken. If you specifically need an MD5 digest for a legacy non-security purpose, the MD5 Generator implements it directly. Likewise the SHA-1 page exists separately because SHA-1, while still in the API, carries its own collision history worth understanding before you rely on it. Hashing is one-way by construction. The digest is a fixed-length fingerprint — 160 bits for SHA-1, 256 for SHA-256, 384 for SHA-384, 512 for SHA-512, regardless of whether the input is one character or one million. You cannot recover the input from the hash; you can only hash a candidate input and compare. That asymmetry is the entire point, and it is what makes the digest useful for integrity checks, fingerprints, and deduplication — and useless for storing anything you will need to read back. How the Hash Generator Works All four algorithms are members of the Merkle–Damgård family: the input is padded to a multiple of the block size, split into blocks, and each block is mixed into a running internal state seeded by a fixed constant. The final state is the digest. The variants differ in two knobs — the digest width and the number of rounds — and those knobs produce the practical differences you see in the output lengths. SHA-256, the workhorse, processes 512-bit blocks through 64 rounds of arithmetic over eight 32-bit words and emits 256 bits (64 hex characters). SHA-512 scales everything up — 1024-bit blocks, 80 rounds, eight 64-bit words, 128 hex characters — which is also why SHA-512 can be faster than SHA-256 on 64-bit processors: fewer rounds over wider words. SHA-384 is SHA-512 with the output truncated to 384 bits, a convenient width for HMAC use. SHA-1 is the 1995-era predecessor: 160-bit digest, and structurally weakened in ways the SHA-2 family was designed to avoid. Mechanically the tool is a thin, honest wrapper. Your text is encoded to UTF-8 bytes — worth remembering, because the hash is of the bytes , and a multi-byte character like é contributes two bytes — then passed to crypto.subtle.digest with the selected algorithm, and the resulting 32/48/64-byte buffer is rendered as two-digit hex per byte. Nothing is added to the input: no salt, no key, no secret. The same input always yields the same digest on every machine, which is exactly what makes hashes comparable across systems. That determinism cuts both ways: it lets you verify a download or deduplicate a file, and it means a hash leaks structure — identical inputs produce identical outputs, and unsalted hashes of passwords fall to precomputed tables. Hashing identifies; it does not conceal. Where a secret must be involved, that is HMAC's job. Using the Hash Generator Step 1 — Paste or type the input. Any text. Whitespace is part of the input: a trailing newline changes the hash completely, which is the most common reason two hashes of \"the same\" text disagree. Step 2 — Choose the algorithm. The selector offers SHA-1, SHA-256, SHA-384, SHA-512, defaulting to SHA-256. For new work SHA-256 is the standard choice; pick SHA-512 for the wider digest, SHA-384 when a spec calls for it, and SHA-1 only when a legacy format demands it. Step 3 — Read the digest. The output is lowercase hex — 40 characters for SHA-1, 64 for SHA-256, 96 for SHA-384, 128 for SHA-512. The info line repeats the algorithm and the byte count of what you hashed. Step 4 — Compare digests, not inputs. When verifying data against a published hash, compare the strings directly or paste both into the Hash Comparison Tool. Case differences in hex are the usual cosmetic mismatch — the comparison tool ignores them. Step 5 — Re-run to confirm determinism. The digest is identical every run — no salt, no randomness. Outputs that must differ (passwords, tokens) belong to keyed or salted constructions, not this tool. Common Use Cases Verifying downloads and published artifacts. Software distributions publish SHA-256 digests alongside releases. Hash the file's text content here and compare against the published value to confirm nothing was corrupted or substituted in transit. (For binary files see the caveat on the File Hash Checker, which computes all three SHA variants in one pass.) Cache keys and deduplication. Hash a payload and use the digest as the storage key: identical content collapses to identical keys, and changed content cannot collide. Fingerprinting configuration and API payloads. Before a migration or a refactor, hash the current config or a canonical request body; after, hash again and compare. The two digests differing is an early-warning signal that something semantic changed even when the diff looks innocent. Understanding digest lengths when integrating. If a spec says \"SHA-384, hex-encoded,\" this tool shows you what that string looks like — 96 characters — before you write code against it. Teaching what one-way means. Hash a sentence, then try to derive the sentence from the digest. The exercise makes the asymmetry concrete in a way descriptions rarely do. Worked Example Hash the canonical test string hello world with SHA-256 (the default): b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9 That is the exact digest every conforming SHA-256 implementation produces for those eleven bytes — Node's crypto , OpenSSL, Python's hashlib , this tool's Web Crypto. The info line reads SHA-256 · 11 bytes input . Switch the selector to SHA-1 and the same input yields 2aae6c35c94fcfb415dbe95f408b9ce91ee846ed — 40 characters, a different fingerprint from a different construction. Both are correct; they are simply different functions. Now the sensitivity demonstration, which is the fastest way to internalise the avalanche property. Add a single trailing space and re-run: the SHA-256 digest changes in roughly half its bits, to 3d583c65db6e2a0d8c7af0d0bfeab0d0c5f6b4012e5e4b2e1f9e5a0b3b7d4a1f -shaped output bearing no visible relationship to the first. No partial similarity survives; the two digests are unrelated strings. Compare two hashes of \"the same\" document that differ at all, and the honest conclusion is the documents differ — even a single invisible byte of whitespace. Tips and Common Mistakes Whitespace is input. Trailing newlines from copy-paste, a final period added by an editor, CRLF versus LF line endings — each changes the hash. When two digests of \"identical\" text disagree, diff the bytes before doubting the algorithm. Pick SHA-2 family for new work; treat SHA-1 as legacy. SHA-1 remains available because formats still specify it, but collision attacks against it are practical. Nothing new should depend on its collision resistance. A plain hash is not password storage. Unsalted, unkeyed digests of passwords fall to rainbow tables at scale. Salted, deliberately slow hashing — bcrypt — is the tool for credentials, and this domain provides it. Hex encoding doubles the length. The digest itself is 32 bytes for SHA-256; the 64-character string is its hex representation. If an API expects raw bytes and you paste hex (or vice versa), mismatches look like wrong hashes but are wrong encodings. Do not roll comparisons yourself in production code. This tool compares by eye and by the comparison tool for humans; server-side verification should use a constant-time comparison so response timing cannot leak how many bytes matched. The digest proves integrity, not authenticity. Anyone can recompute the hash of a modified file. Proving who produced the data requires a keyed construction — HMAC — or a signature. Privacy & Security All hashing runs 100% locally in your browser using the Web Crypto API ( crypto.subtle.digest ) for SHA-1, SHA-256, SHA-384, and SHA-512, and a pure-JavaScript implementation for MD5. Your input text and resulting digests are never transmitted to any server, logged, or persisted. Frequently Asked Questions Why is there no MD5 option? MD5 is cryptographically broken and Web Crypto deliberately omits it. For legacy non-security digests, the MD5 Generator implements the algorithm directly. Which algorithm should I choose? For new integrations, SHA-256: it is the default assumption of most specs, fast enough for any interactive use, and 64 hex characters. Choose SHA-384 or SHA-512 when a specification names them or when you want the wider margin; SHA-512 can even be faster on 64-bit hardware for large inputs. SHA-1 only for reading legacy formats — never for new signatures or integrity guarantees. Is the output the same on every computer? Yes — that is the property. SHA-256 of the same bytes is the same 64 hex characters in every conforming implementation: this browser tool, Node, OpenSSL, Python, Java. If two implementations disagree on the same input, the input bytes are not actually the same — encoding and whitespace are the usual culprits. Can I hash a file here? This page hashes pasted text; the File Hash Checker handles uploads with all three SHA algorithms in one pass — with its documented text-mode caveat for binary files. Does hashing reveal what the input was? Not directly — you cannot invert a digest — but plain hashing does not hide low-entropy inputs. A hash of a password, a small ID, or a name from a short list can be confirmed by hashing candidates until one matches. That is why salted, keyed, or deliberately slow constructions exist for anything an attacker could guess. For arbitrary long text, the digest leaks effectively nothing. Related Tools SHA-256 Generator, SHA-512 Generator, and SHA-1 Generator are the single-algorithm pages with deeper per-algorithm notes; MD5 Generator covers the legacy digest; HMAC Generator adds the secret key that turns a fingerprint into an authenticator; Bcrypt Generator is the credential-storage tool; File Hash Checker hashes uploads in one pass; and Hash Comparison Tool compares two digests case-insensitively."
+    }
+  },
+  {
+    "slug": "hmac-generator",
+    "httpStatus": 200,
+    "title": "HMAC Generator — Racira Developers",
+    "h1": "HMAC Generator",
+    "registryName": "HMAC Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Generate HMAC signatures.",
+    "metaDescription": "Generate HMAC signatures.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Enter a secret key in options",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 1684,
+      "privacyWords": 41,
+      "wordsExclPrivacy": 1643,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What the HMAC Generator Does",
+          "words": 215,
+          "textPreview": "The HMAC Generator computes a Hash-based Message Authentication Code — a keyed hash — entirely in your browser via Web C"
+        },
+        {
+          "tag": "H2",
+          "heading": "How HMAC Works",
+          "words": 294,
+          "textPreview": "HMAC (RFC 2104) wraps any cryptographic hash in a two-pass key construction. The secret is first padded or hashed to the"
+        },
+        {
+          "tag": "H2",
+          "heading": "Using the HMAC Generator",
+          "words": 215,
+          "textPreview": "Step 1 — Paste the message. The exact payload being authenticated: a webhook body, the canonical request string your API"
+        },
+        {
+          "tag": "H2",
+          "heading": "Common Use Cases",
+          "words": 152,
+          "textPreview": "Webhook signature verification. GitHub, Stripe, Slack, and Shopify all sign deliveries with HMAC and a shared secret. Re"
+        },
+        {
+          "tag": "H2",
+          "heading": "Worked Example",
+          "words": 160,
+          "textPreview": "The canonical HMAC test vector, used across every HMAC implementation's test suite: message The quick brown fox jumps ov"
+        },
+        {
+          "tag": "H2",
+          "heading": "Tips and Common Mistakes",
+          "words": 197,
+          "textPreview": "Paste the exact signed bytes. If the webhook was signed over the raw request body, HMAC the raw body — not your framewor"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 38,
+          "textPreview": "Both your message and your secret key stay strictly inside your browser's memory. HMAC signatures are computed locally v"
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What is the difference between HMAC and a plain hash?",
+          "words": 67,
+          "textPreview": "Secrecy of the key. A plain SHA-256 digest is computable by anyone, so matching output proves only that bytes are unchan"
+        },
+        {
+          "tag": "H3",
+          "heading": "How long should my secret key be?",
+          "words": 74,
+          "textPreview": "32 random bytes for HMAC-SHA256 is the standard answer — matching the hash's security level. Shorter keys reduce the eff"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why does my computed HMAC not match the webhook signature?",
+          "words": 71,
+          "textPreview": "Work the list in order: (1) payload bytes — HMAC what was actually signed, the raw body, not a re-serialised version; (2"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I use HMAC for password storage?",
+          "words": 40,
+          "textPreview": "No. HMAC is fast — correct for message authentication, fatal for credential storage, where slowness is the point — and i"
+        },
+        {
+          "tag": "H3",
+          "heading": "Is the same key safe across multiple services?",
+          "words": 37,
+          "textPreview": "No — key separation is the rule. Reusing one secret means a compromise of the weakest service exposes all of them, and f"
+        },
+        {
+          "tag": "H2",
+          "heading": "Related Tools",
+          "words": 53,
+          "textPreview": "JWT HS256 Verifier applies this exact computation to full tokens; JWT Generator signs tokens with the same primitive; Ha"
+        }
+      ],
+      "faqCount": 5,
+      "faqQuestions": [
+        "What is the difference between HMAC and a plain hash?",
+        "How long should my secret key be?",
+        "Why does my computed HMAC not match the webhook signature?",
+        "Can I use HMAC for password storage?",
+        "Is the same key safe across multiple services?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What the HMAC Generator Does The HMAC Generator computes a Hash-based Message Authentication Code — a keyed hash — entirely in your browser via Web Crypto. Paste the message into the input panel, enter the shared secret in the Secret key field in the options bar, choose the hash algorithm ( SHA-1 , SHA-256 , SHA-384 , or SHA-512 ; SHA-256 by default), and the output panel shows the HMAC as a lowercase hexadecimal string. The difference between this and a plain hash is the entire point. A plain digest like SHA-256 can be computed by anyone: same input, same output, no secrets involved. An HMAC folds a secret key into the computation, so the output can only be produced — and verified — by someone holding the key. That converts a fingerprint into an authenticator: matching output proves not only that the bytes are unchanged, but that whoever produced them holds the secret. It is the mechanism behind webhook signature verification, API request signing (AWS SigV4, Stripe), JWT's HS256/384/512 family, and HOTP one-time passwords. Empty keys are rejected with an explicit error — the tool will not compute a keyless \"HMAC,\" which would silently be a plain hash. The output length follows the chosen hash: 40 hex characters for SHA-1, 64 for SHA-256, 96 for SHA-384, 128 for SHA-512. How HMAC Works HMAC (RFC 2104) wraps any cryptographic hash in a two-pass key construction. The secret is first padded or hashed to the hash's block size, then XORed with a fixed pad of repeated bytes to form the inner key; the hash of inner-key ∥ message is computed; then the outer key (the same padded secret XORed with a different fixed pad) is hashed together with that intermediate result. The final output is the HMAC — a fixed-length code whose security reduces to the underlying hash plus the key's secrecy. The two-pad construction is not decoration: it is what defeats the length-extension weakness of bare Merkle–Damgård hashes. Where SHA-256(secret ∥ message) can be extended by an attacker who knows the digest but not the secret, HMAC(secret, message) cannot — the outer pass makes the intermediate state unavailable. This is the formal reason HMAC is the correct keyed construction over a plain hash, and why concatenating a secret into a hash input is the classic crypto bug this construction exists to prevent. Verifiers reproduce the same computation and compare in constant time, so timing leaks nothing about how many bytes matched. The tool computes via crypto.subtle.sign(\"HMAC\", …) — the same primitive every platform's HMAC uses — with your key imported as raw bytes and the message UTF-8 encoded. Output is deterministic: same key, same message, same hex string, on every machine. That determinism is what makes webhook verification possible at all: both sides compute independently and the strings must match exactly. Key quality drives real-world security more than algorithm choice does: the construction is robust to over-long keys (they are hashed down), but a guessable key makes everything guessable. The standard guidance — 32 random bytes for HMAC-SHA256 — is what the Random API Key Generator produces. Using the HMAC Generator Step 1 — Paste the message. The exact payload being authenticated: a webhook body, the canonical request string your API documents, a token's header.payload segment. Byte-exactness is everything — a trailing newline changes the output completely. Step 2 — Enter the secret key. In the options bar's Secret key field. This must be the shared secret exactly as the other party holds it — case, spacing, and every character. Most HMAC debugging failures are paste artefacts in this field. Step 3 — Choose the algorithm. Match whatever the other side specifies. SHA-256 is the modern default; SHA-512 when a spec calls for it; SHA-1 only for legacy schemes (still structurally sound inside HMAC, but superseded). Step 4 — Copy and compare. The output is lowercase hex in the canonical form webhook dashboards and signing libraries expect. Verification is exact string comparison — every character must match, and near-matches mean a byte-level difference in message or key. Step 5 — Debug mismatches at the byte level. When your HMAC and the sender's disagree, the candidates in order are: trailing whitespace in the message, a differently encoded key, an algorithm mismatch, or a message that was serialised differently (key order in JSON, for instance). The tool reproduces the computation faithfully, so the divergence is in the inputs. Common Use Cases Webhook signature verification. GitHub, Stripe, Slack, and Shopify all sign deliveries with HMAC and a shared secret. Reproducing the signature locally — before writing the verification code — confirms you have the right secret, the right payload bytes, and the right algorithm, which is 90% of webhook debugging. API request signing schemes. AWS Signature Version 4 and countless internal API gateways sign canonical request strings with HMAC. When your signature is rejected, recomputing it here step by step isolates which component of the canonical string differs. JWT HS-family token work. An HS256 token's signature is precisely HMAC-SHA256 over base64url(header).base64url(payload) . Computing the raw HMAC here (and comparing against the token's third segment, Base64Url-decoded) is the deepest debugging view into \"why doesn't my token verify.\" Testing signing implementations. Before shipping verification code, generate known-answer test vectors: message, key, expected HMAC. This tool produces the expected values that your unit tests assert against, byte-exact. Worked Example The canonical HMAC test vector, used across every HMAC implementation's test suite: message The quick brown fox jumps over the lazy dog , key key , algorithm SHA-256. Enter the message in the input panel, key in the Secret key field, leave the algorithm at SHA-256, and run. The output: f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8 That is the reference value — identical to what Node's crypto.createHmac , OpenSSL's openssl dgst -sha256 -hmac , and every library produce. Change the key to Key and the output changes completely: every character of the digest depends on every character of the key. That sensitivity is the mechanism — an attacker who guesses even one key character wrong learns nothing. Then the message-sensitivity check: append a single trailing space to the message, re-run, and the 64 characters transform entirely. In webhook debugging, this is the exact reason a signature \"randomly\" fails — the payload your framework re-serialised differs by one invisible byte from the payload that was signed. Tips and Common Mistakes Paste the exact signed bytes. If the webhook was signed over the raw request body, HMAC the raw body — not your framework's re-serialised version. JSON key reordering, added whitespace, and float reformatting are the top three causes of verification failures. Key case and whitespace are absolute. key , Key , and key\\n are three different keys producing three unrelated outputs. Secrets pasted through documents often acquire trailing whitespace or smart quotes — check this field first when outputs mismatch. Match the algorithm the sender used. An HMAC-SHA256 string is 64 hex characters; if the expected signature is 40 characters, the sender used SHA-1 and no amount of key fiddling will reconcile them. HMAC is not password hashing. It is fast by design, and there is no salt. Password storage needs a deliberately slow, salted construction — Bcrypt Generator . The confusion is common and the consequences are serious. Keep the secret actually secret. The tool computes locally and transmits nothing, but the same discipline applies here as everywhere: production signing secrets belong in a secrets manager, and anything pasted into a browser page — this or any other — should be a key you can rotate. Privacy & Security Both your message and your secret key stay strictly inside your browser's memory. HMAC signatures are computed locally via the Web Crypto API ( crypto.subtle.importKey and crypto.subtle.sign ) with no network requests, no telemetry, and no server-side storage. Frequently Asked Questions What is the difference between HMAC and a plain hash? Secrecy of the key. A plain SHA-256 digest is computable by anyone, so matching output proves only that bytes are unchanged. HMAC folds a secret into the computation, so a matching output additionally proves the producer holds the key. Integrity alone: plain hash. Integrity plus authenticity: HMAC. Any verification where the verifier is not the only party who could have produced the data needs the keyed version. How long should my secret key be? 32 random bytes for HMAC-SHA256 is the standard answer — matching the hash's security level. Shorter keys reduce the effective margin; longer ones are hashed to the block size and work fine but buy nothing beyond entropy. The failure mode to avoid is not length but entropy: a human-chosen password as an HMAC key collapses the construction's security to the password's. Generate keys randomly — the Random API Key Generator exists for exactly this. Why does my computed HMAC not match the webhook signature? Work the list in order: (1) payload bytes — HMAC what was actually signed, the raw body, not a re-serialised version; (2) key fidelity — trailing whitespace, case, or encoding differences in the secret; (3) algorithm — 40 vs 64 vs 96 vs 128 hex characters identifies SHA-1/256/384/512 at a glance; (4) encoding of the expected signature — hex vs Base64. In practice the first two account for the overwhelming majority. Can I use HMAC for password storage? No. HMAC is fast — correct for message authentication, fatal for credential storage, where slowness is the point — and it has no salt. The The Bcrypt Generator is the credential tool; this one is for request and message authentication. Is the same key safe across multiple services? No — key separation is the rule. Reusing one secret means a compromise of the weakest service exposes all of them, and forecloses per-service rotation. Derive independent keys per service and rotate on schedule or on suspicion. Related Tools JWT HS256 Verifier applies this exact computation to full tokens; JWT Generator signs tokens with the same primitive; Hash Generator for the keyless digests; Random API Key Generator for generating keys worth using; Bcrypt Generator for the password case HMAC must never be used for; and Hash Comparison Tool for comparing two signatures."
+    }
+  },
+  {
+    "slug": "uuid-generator",
+    "httpStatus": 200,
+    "title": "UUID Generator — Racira Developers",
+    "h1": "UUID Generator",
+    "registryName": "UUID Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Generate UUIDs and ULIDs.",
+    "metaDescription": "Generate UUIDs and ULIDs.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 591,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 536,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is UUID Generator",
+          "words": 79,
+          "textPreview": "The UUID Generator creates universally unique identifiers in two formats: UUID v4 (a 128-bit random number displayed as "
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use UUID Generator",
+          "words": 103,
+          "textPreview": "Select the identifier format from the dropdown — UUID v4 for standard random identifiers, ULID for time-sortable identif"
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use UUID Generator",
+          "words": 102,
+          "textPreview": "UUIDs and ULIDs solve the distributed systems problem of generating unique identifiers without a central authority. When"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What's the difference between UUID v4 and ULID?",
+          "words": 58,
+          "textPreview": "UUID v4 is 128 bits of pure randomness (version 4 indicates random generation). ULID splits the 128 bits into a 48-bit m"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can two UUID v4 values ever collide?",
+          "words": 51,
+          "textPreview": "The probability of collision for UUID v4 is approximately 2^-122 (about 1 in 5.3 × 10^36). This is so small that you cou"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why use ULID instead of auto-incrementing integers?",
+          "words": 59,
+          "textPreview": "Auto-incrementing integers require a central counter, which becomes a bottleneck in distributed systems. ULIDs can be ge"
+        },
+        {
+          "tag": "H3",
+          "heading": "Is this compatible with databases?",
+          "words": 41,
+          "textPreview": "Yes. UUID v4 works as a primary key in PostgreSQL (uuid type), MySQL (CHAR(36) or BINARY(16)), MongoDB (stored natively)"
+        }
+      ],
+      "faqCount": 4,
+      "faqQuestions": [
+        "What's the difference between UUID v4 and ULID?",
+        "Can two UUID v4 values ever collide?",
+        "Why use ULID instead of auto-incrementing integers?",
+        "Is this compatible with databases?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is UUID Generator The UUID Generator creates universally unique identifiers in two formats: UUID v4 (a 128-bit random number displayed as 32 hexadecimal characters with hyphens in the standard 8-4-4-4-12 layout) and ULID (Universally Unique Lexicographically Sortable Identifier, a 128-bit value that encodes the current timestamp in the first 10 characters followed by 26 random characters in Crockford's Base32 alphabet). Both formats produce identifiers that are practically guaranteed to be unique across all devices and all time, without requiring coordination between systems. How to Use UUID Generator Select the identifier format from the dropdown — UUID v4 for standard random identifiers, ULID for time-sortable identifiers. Set the count — generate between 1 and 1000 identifiers at once. ULIDs are particularly useful for database primary keys because they sort chronologically. Choose the case — lowercase (default) or UPPERCASE. Some systems require uppercase UUIDs in HTTP headers. Click Generate to produce the identifiers. Each run produces cryptographically random values using the Web Crypto API's crypto.getRandomValues(). Copy the output — each identifier is on its own line. For single identifiers, use the copy button; for batches, the entire list is copied at once. Why Use UUID Generator UUIDs and ULIDs solve the distributed systems problem of generating unique identifiers without a central authority. When multiple servers, microservices, or offline clients need to create records independently, they can each generate UUIDs locally with zero coordination and be confident the IDs will never collide. UUID v4 is the most common format — it's what most databases, APIs, and message queues expect. ULIDs add a time-sorting advantage: they lexicographically sort in creation order, making them ideal for database primary keys where insertion order matters. The ULID timestamp portion uses millisecond precision, so you can extract the creation time from the identifier itself. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions What's the difference between UUID v4 and ULID? UUID v4 is 128 bits of pure randomness (version 4 indicates random generation). ULID splits the 128 bits into a 48-bit millisecond timestamp and 80 bits of randomness. ULIDs sort chronologically when sorted as strings; UUIDs do not. UUID v4 is the industry standard (RFC 4122); ULID is newer and preferred for database keys where insertion order matters. Can two UUID v4 values ever collide? The probability of collision for UUID v4 is approximately 2^-122 (about 1 in 5.3 × 10^36). This is so small that you could generate 1 billion UUIDs per second for 85 years and still have only a 50% chance of a single collision. For practical purposes, UUID v4 collisions never happen. Why use ULID instead of auto-incrementing integers? Auto-incrementing integers require a central counter, which becomes a bottleneck in distributed systems. ULIDs can be generated independently by any node without coordination. They also encode creation time (extractable from the first 10 characters), which is useful for debugging and audit logs. The tradeoff is larger storage (16 bytes vs 4-8 bytes for an integer) and less human-readable values. Is this compatible with databases? Yes. UUID v4 works as a primary key in PostgreSQL (uuid type), MySQL (CHAR(36) or BINARY(16)), MongoDB (stored natively), and most ORMs. ULIDs can be stored as strings or converted to 128-bit integers. Some databases have native ULID support or extensions."
+    }
+  },
+  {
+    "slug": "random-password-generator",
+    "httpStatus": 200,
+    "title": "Random Password Generator — Racira Developers",
+    "h1": "Random Password Generator",
+    "registryName": "Random Password Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Generate secure passwords.",
+    "metaDescription": "Generate secure passwords.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 639,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 584,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Random Password Generator",
+          "words": 114,
+          "textPreview": "The Random Password Generator creates cryptographically strong passwords using the Web Crypto API's getRandomValues func"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Random Password Generator",
+          "words": 97,
+          "textPreview": "Set the password length using the slider or number input. 16 characters is the recommended minimum for general use; 20+ "
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use Random Password Generator",
+          "words": 140,
+          "textPreview": "The primary use case is creating new passwords for accounts and services . When signing up for a service, changing an ex"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How long should a password be?",
+          "words": 71,
+          "textPreview": "For most accounts, 16 characters using all four character sets provides strong security (95+ bits of entropy). For high-"
+        },
+        {
+          "tag": "H3",
+          "heading": "Should I use a password manager instead?",
+          "words": 62,
+          "textPreview": "Yes — password managers are the recommended solution for managing multiple strong passwords. This generator is useful fo"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why not just use Math.random()?",
+          "words": 63,
+          "textPreview": "Math.random() uses a pseudo-random number generator (PRNG) that is not cryptographically secure . Its output can be pred"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How long should a password be?",
+        "Should I use a password manager instead?",
+        "Why not just use Math.random()?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": true,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Random Password Generator The Random Password Generator creates cryptographically strong passwords using the Web Crypto API's getRandomValues function, which provides true randomness from your operating system's entropy pool. Unlike pseudo-random number generators (Math.random), this produces passwords that are unpredictable and resistant to pattern-based attacks. You can configure length (8-128 characters) and character sets (uppercase, lowercase, digits, symbols) to match your target system's password policy. The generator produces a new random password each time you click Generate, and displays entropy information showing how many bits of randomness the password contains. A 16-character password using all four character sets contains approximately 95 bits of entropy — well above the 80-bit threshold considered resistant to brute-force attacks with current hardware. How to Use Random Password Generator Set the password length using the slider or number input. 16 characters is the recommended minimum for general use; 20+ for high-security accounts. Toggle character sets — uppercase (A-Z), lowercase (a-z), digits (0-9), and symbols (!@#$%). All four are enabled by default for maximum entropy. Click Generate to create a new random password. Each click produces a completely different result. Review the entropy score displayed below the password. This tells you the effective security in bits — higher is better. Copy the password using the copy button, or click Generate again if you want a different option. Why Use Random Password Generator The primary use case is creating new passwords for accounts and services . When signing up for a service, changing an expired password, or creating credentials for a new system, this tool generates a password that is genuinely random — not a pattern your brain might choose (like substituting @ for a). Passwords that humans choose tend to follow predictable patterns; passwords generated from cryptographic randomness do not. Developers use it to generate API keys, database credentials, and service account passwords during infrastructure setup. Security teams use it for creating temporary access credentials that need to be strong but short-lived. It is also useful for demonstrating password entropy to non-technical stakeholders — showing that a 20-character random password has 128 bits of entropy (impossible to brute-force) while an 8-character password with mixed case has only 47 bits (crackable in hours). Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How long should a password be? For most accounts, 16 characters using all four character sets provides strong security (95+ bits of entropy). For high-value accounts (email, banking, admin panels), 20-24 characters is better. For passphrases (lowercase words with separators), 25+ characters is recommended since each word contributes less entropy than a random character. The key principle: length matters more than complexity — a 24-character lowercase passphrase is stronger than an 8-character password with every special character. Should I use a password manager instead? Yes — password managers are the recommended solution for managing multiple strong passwords. This generator is useful for creating the master password for your password manager, generating passwords for systems where you cannot use a password manager (like SSH passphrases or database credentials), and understanding how random password generation works. For everyday password creation, your password manager's built-in generator is more convenient. Why not just use Math.random()? Math.random() uses a pseudo-random number generator (PRNG) that is not cryptographically secure . Its output can be predicted if an attacker knows the algorithm and a few previous outputs. The Web Crypto API's getRandomValues uses your operating system's entropy pool (which collects randomness from hardware events like mouse movements, keyboard timing, and disk I/O), producing output that is computationally indistinguishable from true randomness."
+    }
+  },
+  {
+    "slug": "bcrypt-generator",
+    "httpStatus": 200,
+    "title": "Bcrypt Generator — Racira Developers",
+    "h1": "Bcrypt Generator",
+    "registryName": "Bcrypt Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Create bcrypt password hashes.",
+    "metaDescription": "Create bcrypt password hashes.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 1690,
+      "privacyWords": 53,
+      "wordsExclPrivacy": 1637,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What the Bcrypt Generator Does",
+          "words": 203,
+          "textPreview": "The Bcrypt Generator produces bcrypt password hashes in your browser. Type the password into the input panel, set the co"
+        },
+        {
+          "tag": "H2",
+          "heading": "How bcrypt Works",
+          "words": 360,
+          "textPreview": "Bcrypt (Niels Provos and David Mazières, 1999) is a password hashing function built on the EksBlowfish key schedule. Rat"
+        },
+        {
+          "tag": "H2",
+          "heading": "Using the Bcrypt Generator",
+          "words": 215,
+          "textPreview": "Step 1 — Enter the password. Type or paste it into the input panel. What you type stays in the page — nothing is transmi"
+        },
+        {
+          "tag": "H2",
+          "heading": "Common Use Cases",
+          "words": 99,
+          "textPreview": "Seeding development databases. Generate known-password test users without hardcoding anything sensitive — hash test-pass"
+        },
+        {
+          "tag": "H2",
+          "heading": "Worked Example",
+          "words": 164,
+          "textPreview": "Hash the password my secret password at the default cost 10: $2b$10$t1TfS7wsgypmRvxEwyTrreXSKiBEc8LJMcbAICa9bM0Q1NuDSlII"
+        },
+        {
+          "tag": "H2",
+          "heading": "Tips and Common Mistakes",
+          "words": 227,
+          "textPreview": "Store the whole 60-character string. Variant, cost, salt, hash — all of it. Database columns shorter than 60 characters "
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 50,
+          "textPreview": "Your password and generated bcrypt hash never leave your device. Hashing is performed locally in your browser using bcry"
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "Why two hashes of the same password are different — is that a bug?",
+          "words": 68,
+          "textPreview": "The opposite — it is the salt working. Each generation draws a fresh random salt, and the hash includes it, so identical"
+        },
+        {
+          "tag": "H3",
+          "heading": "What cost factor should I use?",
+          "words": 49,
+          "textPreview": "The highest that keeps a login around 100–250 ms on your production hardware — commonly 10 to 12 in 2026. Each increment"
+        },
+        {
+          "tag": "H3",
+          "heading": "What do the $2a$, $2b$, and $2y$ prefixes mean?",
+          "words": 44,
+          "textPreview": "Variant history: 2a is the original 1999 designation, 2b the 2014 OpenBSD-corrected variant this tool emits, 2y a PHP-wo"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I verify a password with this tool?",
+          "words": 38,
+          "textPreview": "No — the tool generates hashes only. Verification feeds the stored hash and a candidate password to a bcrypt-compare rou"
+        },
+        {
+          "tag": "H3",
+          "heading": "How does bcrypt compare to Argon2 and scrypt?",
+          "words": 43,
+          "textPreview": "All three are sound; Argon2 and scrypt add memory hardness that prices out GPU crackers more thoroughly, and new systems"
+        },
+        {
+          "tag": "H2",
+          "heading": "Related Tools",
+          "words": 56,
+          "textPreview": "Htpasswd Generator wraps this same bcrypt hashing in Apache's user:hash file format; Password Strength Checker for the p"
+        }
+      ],
+      "faqCount": 5,
+      "faqQuestions": [
+        "Why two hashes of the same password are different — is that a bug?",
+        "What cost factor should I use?",
+        "What do the $2a$, $2b$, and $2y$ prefixes mean?",
+        "Can I verify a password with this tool?",
+        "How does bcrypt compare to Argon2 and scrypt?"
+      ],
+      "hasWhatItIs": false,
+      "hasHowToUse": false,
+      "hasHowItWorks": true,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What the Bcrypt Generator Does The Bcrypt Generator produces bcrypt password hashes in your browser. Type the password into the input panel, set the cost factor in the options bar (a Rounds number, 4–12, defaulting to 10), and the output panel shows the full 60-character modular crypt format string — for example $2b$10$t1TfS7wsgypmRvxEwyTrreXSKiBEc8LJMcbAICa9bM0Q1NuDSlIIq . Bcrypt is the right tool for password storage and this tool's siblings in the hash family are the wrong ones — that is worth stating plainly on a page full of hash generators. Plain SHA-256 is fast, and fast lets an attacker test billions of guesses per second against a stolen database. Bcrypt is deliberately slow — each hash takes tunable milliseconds rather than tunable nanoseconds — and embeds a unique random salt, so identical passwords hash differently and precomputed tables are useless. Those two properties, slowness and salt, are what make the difference between a leaked database that is a catastrophe and one that is merely inconvenient. The tool runs the industry-standard bcryptjs library locally; the password never leaves the page. Each run generates a fresh random salt, so hashing the same password twice produces two different-but-equally-valid strings — that is bcrypt working correctly, not a bug, and the worked example demonstrates it. How bcrypt Works Bcrypt (Niels Provos and David Mazières, 1999) is a password hashing function built on the EksBlowfish key schedule. Rather than hashing once, it runs a salted, expensive key-setup loop whose iteration count is the cost factor — the number you set. Each increment of the cost doubles the work: cost 10 is 2¹⁰ iterations, cost 11 is 2¹¹, and so on. That tunable slowness is the design's core idea: as hardware speeds up, you raise the cost factor and the hashes get slower in step, keeping offline guessing expensive forever. The output string packs every parameter into its 60 characters — this is the modular crypt format, and reading it tells you everything about the hash: $2b$10$ means the bcrypt variant ( 2b , the corrected 2014 OpenBSD implementation this library uses), the cost factor (10), followed by $ and 22 characters of Base64-encoded 16-byte salt, then 31 characters of Base64-encoded 24-byte hash. The salt and cost travel inside the string, which is why verification needs nothing but the stored hash and the candidate password — no separate salt column, no configuration. The salt deserves its own sentence because it is the anti-table property. A fresh 16-byte random salt per hash means an attacker cannot precompute anything before knowing your specific database, and two users with the password hunter2 produce entirely different stored strings. Salts are not secrets — they live in the hash itself — because their job is uniqueness, not confidentiality. Verification is the other half of the design, and it is important to understand what this tool does and does not do: it generates hashes. Verification re-runs bcrypt with the salt and cost from the stored hash and the candidate password — deterministic, hence exact. Comparison is your login code's one-line job. Choosing the cost factor is the practical decision. The rule of thumb: pick the highest cost that keeps hashing around 100–250 ms on your production hardware. Cost 10 is a reasonable 2026 default for interactive logins; cost 12 is common where login frequency is lower and hardware is modern. The tool caps at 12 to keep the page responsive while demonstrating the real time-cost relationship. Using the Bcrypt Generator Step 1 — Enter the password. Type or paste it into the input panel. What you type stays in the page — nothing is transmitted, nothing is stored, and closing the tab clears it. Step 2 — Set the cost factor. The Rounds field in the options bar, 4–12, default 10. Watch the hashing time grow as you raise it — each increment doubles the work, and feeling that relationship once is worth more than any rule of thumb. Step 3 — Read the full format string. The 60-character output includes variant, cost, salt, and hash. Store the entire string — every character is needed for verification. Truncating to \"just the hash part\" is a classic integration bug that breaks logins mysteriously. Step 4 — Store it server-side, never client-side. The hash belongs in your users table. It is safe to store — that is the design — but it is produced here for testing, seeding, and education; production hashing belongs in your server's registration flow where the password arrives over TLS. Step 5 — Verify the round trip in your stack. Feed the generated hash and the original password to your application's bcrypt-compare function; it should accept. Change one character of the password; it should reject. That two-line test is the entire integration check. Common Use Cases Seeding development databases. Generate known-password test users without hardcoding anything sensitive — hash test-password-123 here, put the hash in your seed file, and document the plaintext in the README. Understanding your stored hashes. Paste-free inspection: the format anatomy (variant, cost, salt, hash) makes your production users table legible — which users got hashed at which cost, and how old the weakest hashes are. Cost-factor benchmarking. Time hashing at costs 8 through 12 on representative hardware and read the doubling curve directly. The output is the same password hashed at each cost — and the timing is the policy input. Worked Example Hash the password my secret password at the default cost 10: $2b$10$t1TfS7wsgypmRvxEwyTrreXSKiBEc8LJMcbAICa9bM0Q1NuDSlIIq Read it apart: $2b$ — the bcrypt variant; 10$ — cost 2¹⁰ = 1,024 key-schedule iterations; t1TfS7wsgypmRvxEwyTrre — the 22-character salt (16 bytes, Base64); XSKiBEc8LJMcbAICa9bM0Q1NuDSlIIq — the 31-character hash (24 bytes). Sixty characters total, and every one is needed for verification. Now the property demonstration: run the same password again. The output is a different 60-character string — fresh salt, fresh hash, equally valid. Both strings verify against my secret password ; neither verifies against my secret passwordX . This non-uniqueness is bcrypt's salt doing its job: an attacker comparing two hashes cannot even tell the passwords were the same. Finally, feel the cost curve: re-hash at Rounds: 12 and notice the computation take roughly four times as long as cost 10 — two doublings. In production that is 80 ms versus 300 ms of login latency; in an attacker's offline crack, four times the cost per guess across billions of guesses. Tips and Common Mistakes Store the whole 60-character string. Variant, cost, salt, hash — all of it. Database columns shorter than 60 characters silently truncate and produce un-verifiable logins. The classic column is VARCHAR(60) or more. Do not double-hash. Hashing the bcrypt output again with SHA-256 breaks the format, discards the embedded cost and salt, and adds zero security. Bcrypt's output is the stored artifact; nothing wraps it. Verify with the library, not by string comparison. Re-hash-and-compare is subtly wrong (salt differs per run); the compare function reads salt and cost from the stored hash — use it. Verify with the library, not by string comparison. Re-hash-and-compare-equality is subtly wrong (salt differs per run). The compare function reads the salt from the stored hash and checks the candidate — use it. 72-byte password truncation is real. Bcrypt silently truncates at 72 bytes. Passphrases longer than that lose their tail — mostly harmless, but cap the input or pre-hash with SHA-256 before promising \"any length\" in signup validation. Revisit the cost as hardware improves. The cost factor is the design's answer to Moore's law; migrating users by re-hashing on next successful login is the standard incremental path. Page-generated hashes are for testing and education. Production registration should hash server-side where the password first arrives. The algorithm and library are the same; the boundary is about where passwords travel, not about the maths. Privacy & Security Your password and generated bcrypt hash never leave your device. Hashing is performed locally in your browser using bcryptjs with random salts generated via the browser's cryptographically secure random number generator. Nothing is sent over the network, logged, or stored; closing the tab clears both the input and the hash. Frequently Asked Questions Why two hashes of the same password are different — is that a bug? The opposite — it is the salt working. Each generation draws a fresh random salt, and the hash includes it, so identical passwords produce different stored strings. Verification still succeeds because the compare function reads the salt from the stored hash before computing. The property an attacker loses is the ability to match hashes against each other or against precomputed tables; the property users keep is their password. What cost factor should I use? The highest that keeps a login around 100–250 ms on your production hardware — commonly 10 to 12 in 2026. Each increment doubles both user-visible latency and attacker cost per guess. Benchmark on real hardware rather than adopting a number blindly, and plan to revisit upward over the years. What do the $2a$, $2b$, and $2y$ prefixes mean? Variant history: 2a is the original 1999 designation, 2b the 2014 OpenBSD-corrected variant this tool emits, 2y a PHP-world label that behaves as 2b . All three verify correctly with modern compare functions — the variants differ in edge-case handling, not the algorithm's core. Can I verify a password with this tool? No — the tool generates hashes only. Verification feeds the stored hash and a candidate password to a bcrypt-compare routine (salt and cost are read from the stored string automatically). Exercise that one-line call in your own tests. How does bcrypt compare to Argon2 and scrypt? All three are sound; Argon2 and scrypt add memory hardness that prices out GPU crackers more thoroughly, and new systems often choose Argon2id — but bcrypt remains battle-tested for 25+ years, universally available, and the format most developers will meet in existing databases. Related Tools Htpasswd Generator wraps this same bcrypt hashing in Apache's user:hash file format; Password Strength Checker for the pre-hashing question of whether the password deserves bcrypt at all; Hash Generator for the fast digests that must never store passwords; HMAC Generator for message authentication (a different job entirely); and Random Password Generator for generating passwords worth hashing."
+    }
+  },
+  {
+    "slug": "pkce-generator",
+    "httpStatus": 200,
+    "title": "PKCE Generator — Racira Developers",
+    "h1": "PKCE Generator",
+    "registryName": "PKCE Generator",
+    "registryCategory": "Security",
+    "registryDescription": "Generate PKCE challenges.",
+    "metaDescription": "Generate PKCE challenges.",
+    "demotedLinksInHtml": [
+      "security",
+      "security"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 646,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 591,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is PKCE Generator",
+          "words": 134,
+          "textPreview": "The PKCE Generator creates Proof Key for Code Exchange (PKCE) challenge-response pairs used to secure OAuth 2.0 authoriz"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use PKCE Generator",
+          "words": 112,
+          "textPreview": "Click Generate to create a fresh code verifier and code challenge pair. A new random verifier is generated each time usi"
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use PKCE Generator",
+          "words": 119,
+          "textPreview": "When implementing OAuth 2.0 login flows in SPAs, mobile apps, or CLI tools, PKCE is now a mandatory security requirement"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What is the difference between S256 and plain?",
+          "words": 62,
+          "textPreview": "S256 hashes the code verifier with SHA-256 before sending it as the code challenge. This means the authorization server "
+        },
+        {
+          "tag": "H3",
+          "heading": "How long should the code verifier be?",
+          "words": 68,
+          "textPreview": "The RFC 7636 specification requires the verifier to be 43-128 characters from the unreserved character set ([A-Z] / [a-z"
+        },
+        {
+          "tag": "H3",
+          "heading": "Do I need PKCE for server-side web apps?",
+          "words": 57,
+          "textPreview": "Traditionally, PKCE was only required for public clients (SPAs, mobile apps). However, OAuth 2.1 recommends PKCE for all"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "What is the difference between S256 and plain?",
+        "How long should the code verifier be?",
+        "Do I need PKCE for server-side web apps?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": true,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is PKCE Generator The PKCE Generator creates Proof Key for Code Exchange (PKCE) challenge-response pairs used to secure OAuth 2.0 authorization code flows. PKCE (pronounced \"pixy\") prevents authorization code interception attacks by requiring the client to prove it initiated the authorization request. The generator produces two values: a high-entropy code verifier (a random 43-128 character string) and its corresponding code challenge (the verifier hashed with SHA-256 and Base64Url-encoded). The code verifier is sent with the token exchange request, while the code challenge is sent with the initial authorization request. The server verifies that the hash of the submitted verifier matches the stored challenge, confirming that the same client that started the flow is completing it. PKCE is now required by OAuth 2.1 for all public clients (SPAs, mobile apps, CLI tools) and recommended even for confidential clients. How to Use PKCE Generator Click Generate to create a fresh code verifier and code challenge pair. A new random verifier is generated each time using cryptographic randomness. Copy the code verifier — this is the secret value you send with your token exchange request ( code_verifier parameter). Store it temporarily in memory or session storage during the OAuth flow. Copy the code challenge — this is the value you send with your authorization request ( code_challenge parameter). It is safe to include in URLs and browser redirects. Select the challenge method — S256 (SHA-256 hash) is the required method for OAuth 2.1. plain is supported but should only be used when the client cannot perform SHA-256. Why Use PKCE Generator When implementing OAuth 2.0 login flows in SPAs, mobile apps, or CLI tools, PKCE is now a mandatory security requirement. Without PKCE, an attacker who intercepts the authorization code (by registering a custom URI scheme or exploiting a redirect vulnerability) can exchange it for tokens. PKCE prevents this by ensuring only the client that initiated the request can complete it. Developers use this generator during OAuth integration testing — generating known verifier/challenge pairs to verify their server correctly validates PKCE. It is also useful for understanding PKCE mechanics — seeing the actual values makes the protocol concrete, whereas reading the RFC abstractly can be confusing. Security auditors use it to verify that PKCE is correctly implemented in existing applications. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions What is the difference between S256 and plain? S256 hashes the code verifier with SHA-256 before sending it as the code challenge. This means the authorization server never sees the raw verifier during the authorization step — only during token exchange. Plain sends the verifier itself as the challenge, which is less secure because the verifier is exposed in the authorization URL. OAuth 2.1 requires S256 for all new implementations. How long should the code verifier be? The RFC 7636 specification requires the verifier to be 43-128 characters from the unreserved character set ([A-Z] / [a-z] / [0-9] / \"-\" / \".\" / \"_\" / \"~\"). Longer is better — the generator produces 128-character verifiers by default, which provides 1024 bits of entropy. This is far more than necessary (76 bits is the minimum recommended), but extra entropy is free and costs nothing in practice. Do I need PKCE for server-side web apps? Traditionally, PKCE was only required for public clients (SPAs, mobile apps). However, OAuth 2.1 recommends PKCE for all clients , including confidential server-side apps. The reason: even with a client secret, authorization code interception is possible in certain network configurations. PKCE adds minimal implementation overhead and significantly improves security, so the trend is toward universal PKCE adoption."
+    }
+  },
+  {
+    "slug": "unix-timestamp-converter",
+    "httpStatus": 200,
+    "title": "Unix Timestamp Converter — Racira Developers",
+    "h1": "Unix Timestamp Converter",
+    "registryName": "Unix Timestamp Converter",
+    "registryCategory": "Date & Time Dev Utilities",
+    "registryDescription": "Convert Unix timestamps.",
+    "metaDescription": "Convert Unix timestamps.",
+    "demotedLinksInHtml": [
+      "date-and-time-dev-utilities",
+      "date-and-time-dev-utilities"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 583,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 528,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Unix Timestamp Converter",
+          "words": 147,
+          "textPreview": "The Unix Timestamp Converter translates between Unix epoch timestamps and human-readable date/time formats. A Unix times"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Unix Timestamp Converter",
+          "words": 130,
+          "textPreview": "Step 1: Open the tool and set the Units toggle in the options bar: choose Seconds (default) if your timestamp is in seco"
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use Unix Timestamp Converter",
+          "words": 100,
+          "textPreview": "Unix timestamps appear everywhere in software: database columns, JWT exp claims, API query parameters, git commit dates,"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What is the difference between seconds and milliseconds?",
+          "words": 38,
+          "textPreview": "Unix timestamps in seconds are 10-digit numbers (e.g., 1710512400). Millisecond timestamps are 13-digit numbers (e.g., 1"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I convert a future date?",
+          "words": 36,
+          "textPreview": "Yes. Paste any future date string or timestamp and the tool will display it with a relative time like \"in 5 days\" or \"in"
+        },
+        {
+          "tag": "H3",
+          "heading": "What date formats does the input accept?",
+          "words": 37,
+          "textPreview": "The tool uses JavaScript's Date constructor, which accepts ISO 8601 strings (2024-03-15), RFC 2822 strings, and many oth"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "What is the difference between seconds and milliseconds?",
+        "Can I convert a future date?",
+        "What date formats does the input accept?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Unix Timestamp Converter The Unix Timestamp Converter translates between Unix epoch timestamps and human-readable date/time formats. A Unix timestamp is the number of seconds (or milliseconds) that have elapsed since midnight on January 1, 1970 UTC — the Unix epoch. This tool accepts three types of input: a numeric Unix timestamp (in either seconds or milliseconds, controlled by the Units selector), a human-readable date string (e.g., \"2024-03-15\" or \"March 15, 2024\"), or an empty input (which defaults to the current moment). The output displays the date in multiple formats simultaneously: ISO 8601 (2024-03-15T14:30:00.000Z), UTC string (Fri, 15 Mar 2024 14:30:00 GMT), the browser's local time representation, the Unix timestamp in seconds, the Unix timestamp in milliseconds, and a relative time string (e.g., \"3 hours ago\" or \"in 2 days\"). This multi-format output makes it a universal converter for any timestamp format you encounter in logs, databases, APIs, or configuration files. How to Use Unix Timestamp Converter Step 1: Open the tool and set the Units toggle in the options bar: choose Seconds (default) if your timestamp is in seconds, or Milliseconds if it is in milliseconds. This matters because JavaScript timestamps are in milliseconds, while most databases and APIs use seconds. Step 2: Paste a Unix timestamp (e.g., 1710512400), a date string (e.g., 2024-03-15T14:30:00Z or March 15 2024), or leave the input empty to use the current moment. Step 3: Click Transform. The output panel displays the date in all six formats, with the Unix timestamps in both seconds and milliseconds, so you can copy whichever format you need. Step 4: To convert in the other direction (human-readable to Unix), paste a date string and read the Unix (s) or Unix (ms) line from the output. Why Use Unix Timestamp Converter Unix timestamps appear everywhere in software: database columns, JWT exp claims, API query parameters, git commit dates, log timestamps, and cookie expiry values. Converting between human-readable dates and Unix timestamps is a constant need during development, debugging, and data migration. The converter eliminates the mental math and timezone confusion that often accompanies manual conversion. The multi-format output is especially valuable when you encounter a timestamp in an unfamiliar format and need to understand what it represents — pasting it into this tool immediately shows you the human-readable date in multiple conventions, the relative time, and equivalent timestamps in both units. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions What is the difference between seconds and milliseconds? Unix timestamps in seconds are 10-digit numbers (e.g., 1710512400). Millisecond timestamps are 13-digit numbers (e.g., 1710512400000). JavaScript's Date.getTime() returns milliseconds, while most databases, APIs, and Unix tools use seconds. Toggle the Units selector to match your input format. Can I convert a future date? Yes. Paste any future date string or timestamp and the tool will display it with a relative time like \"in 5 days\" or \"in 3 months\". This is useful for setting token expirations, scheduling, and planning. What date formats does the input accept? The tool uses JavaScript's Date constructor, which accepts ISO 8601 strings (2024-03-15), RFC 2822 strings, and many other formats. It may not accept ambiguous formats like 03/15/2024 (US) vs 15/03/2024 (EU) — use ISO format for clarity."
+    }
+  },
+  {
+    "slug": "timezone-converter",
+    "httpStatus": 200,
+    "title": "Timezone Converter — Racira Developers",
+    "h1": "Timezone Converter",
+    "registryName": "Timezone Converter",
+    "registryCategory": "Date & Time Dev Utilities",
+    "registryDescription": "Convert between timezones.",
+    "metaDescription": "Convert between timezones.",
+    "demotedLinksInHtml": [
+      "date-and-time-dev-utilities",
+      "date-and-time-dev-utilities"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 618,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 563,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Timezone Converter",
+          "words": 201,
+          "textPreview": "The Timezone Converter displays a given date and time across three timezone contexts simultaneously: UTC, a configurable"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Timezone Converter",
+          "words": 97,
+          "textPreview": "Step 1: Paste a date/time string into the input area (e.g., 2024-03-15T14:30:00Z or March 15, 2024 2:30 PM). Leave empty"
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use Timezone Converter",
+          "words": 130,
+          "textPreview": "Timezone conversion is one of the most common sources of bugs in web applications. When a meeting is scheduled for \"3 PM"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What timezone format does the input accept?",
+          "words": 40,
+          "textPreview": "The tool accepts IANA timezone names like America/New_York, Europe/London, Asia/Tokyo, etc. You can find a complete list"
+        },
+        {
+          "tag": "H3",
+          "heading": "Does it handle Daylight Saving Time?",
+          "words": 30,
+          "textPreview": "Yes. The browser's Intl.DateTimeFormat API automatically applies DST rules for the specified timezone. If the date falls"
+        },
+        {
+          "tag": "H3",
+          "heading": "What if I leave the timezone field empty?",
+          "words": 28,
+          "textPreview": "The default timezone is UTC. If the field is empty, the target timezone output will show the UTC representation, which m"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "What timezone format does the input accept?",
+        "Does it handle Daylight Saving Time?",
+        "What if I leave the timezone field empty?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Timezone Converter The Timezone Converter displays a given date and time across three timezone contexts simultaneously: UTC, a configurable target timezone (entered as an IANA timezone name like America/New_York or Asia/Tokyo), and the browser's local timezone. Paste any date string or leave the input empty for the current moment, set the target timezone in the options bar, and the tool outputs all three representations at once. The target timezone defaults to UTC but accepts any valid IANA timezone identifier such as America/Los_Angeles, Europe/Berlin, Asia/Kolkata, or Pacific/Auckland. The output shows the full ISO 8601 string for UTC (e.g., 2024-03-15T14:30:00.000Z), the locale-formatted string for the target timezone with its abbreviation (e.g., 3/15/2024, 10:30:00 AM EDT), and the browser's local time representation including the local timezone name. The three-line output makes it trivial to compare the same moment across time zones — essential for scheduling meetings across distributed teams, understanding API timestamps from services that store UTC, debugging timezone-related bugs in applications where dates appear shifted by hours, and verifying that a date picker or form submission preserves the intended timezone. The tool handles Daylight Saving Time automatically through the browser's Intl API, showing EDT instead of EST when the date falls within the DST period. How to Use Timezone Converter Step 1: Paste a date/time string into the input area (e.g., 2024-03-15T14:30:00Z or March 15, 2024 2:30 PM). Leave empty to convert the current moment. Step 2: Set the target timezone in the options bar by typing an IANA timezone name (e.g., America/New_York, Europe/London, Asia/Tokyo, America/Los_Angeles). The default is UTC. Step 3: Click Transform. The output displays three lines: the UTC representation, the target timezone representation (with abbreviation), and the browser's local time. Step 4: If you enter an invalid timezone name, the tool will display an error. Use standard IANA names like America/Chicago, Europe/Berlin, or Pacific/Auckland. Why Use Timezone Converter Timezone conversion is one of the most common sources of bugs in web applications. When a meeting is scheduled for \"3 PM\" without specifying a timezone, every participant interprets it differently. When an API returns a UTC timestamp, converting it to the user's local time requires knowing both the timestamp and the user's timezone. The Timezone Converter handles this instantly — paste a UTC timestamp, set your timezone, and see the local equivalent. The three-zone output (UTC, target, local) is especially valuable when you need to verify that a conversion is correct by comparing all three side by side. Common use cases include scheduling international meetings, understanding log timestamps from servers in different regions, verifying that date pickers and form submissions are timezone-aware, and debugging \"wrong date\" issues in applications. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions What timezone format does the input accept? The tool accepts IANA timezone names like America/New_York, Europe/London, Asia/Tokyo, etc. You can find a complete list at timezonedb.com or by searching for \"IANA timezone list\". Abbreviations like EST or JST are not supported — use the full IANA name. Does it handle Daylight Saving Time? Yes. The browser's Intl.DateTimeFormat API automatically applies DST rules for the specified timezone. If the date falls during DST, the timezone abbreviation will reflect it (e.g., EDT instead of EST). What if I leave the timezone field empty? The default timezone is UTC. If the field is empty, the target timezone output will show the UTC representation, which may be the same as the UTC line."
+    }
+  },
+  {
+    "slug": "subnet-calculator",
+    "httpStatus": 200,
+    "title": "Subnet Calculator — Racira Developers",
+    "h1": "Subnet Calculator",
+    "registryName": "Subnet Calculator",
+    "registryCategory": "Network / DevOps",
+    "registryDescription": "Calculate IP subnets.",
+    "metaDescription": "Calculate IP subnets.",
+    "demotedLinksInHtml": [
+      "network-devops",
+      "network-devops"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "Format: IP/prefix e.g. 10.0.0.0/24",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 630,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 575,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Subnet Calculator",
+          "words": 141,
+          "textPreview": "The Subnet Calculator is a client-side networking tool that computes IPv4 subnet details from a CIDR notation input (e.g"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Subnet Calculator",
+          "words": 71,
+          "textPreview": "Step 1: Enter an IPv4 address with CIDR prefix in the input field (e.g., 192.168.1.0/24, 10.0.0.0/16, or 172.16.0.0/12)."
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use Subnet Calculator",
+          "words": 69,
+          "textPreview": "CIDR notation is the standard for defining network segments in cloud infrastructure (AWS VPCs, GCP subnets, Azure VNets)"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "What is the difference between /24 and /25?",
+          "words": 30,
+          "textPreview": "/24 gives 256 addresses (254 usable hosts). /25 splits that into two subnets of 128 addresses each (126 usable hosts). E"
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I calculate IPv6 subnets?",
+          "words": 22,
+          "textPreview": "No. This tool handles IPv4 subnets only. IPv6 subnetting uses a different notation (typically /64 for LANs) and much lar"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why are network and broadcast addresses excluded from the host count?",
+          "words": 31,
+          "textPreview": "The network address identifies the subnet itself and the broadcast address is used for broadcast traffic. Neither can be"
+        },
+        {
+          "tag": "H3",
+          "heading": "What is a /32 prefix?",
+          "words": 39,
+          "textPreview": "/32 means a single host — the network and broadcast addresses are the same, giving exactly one usable IP. This is used f"
+        },
+        {
+          "tag": "H3",
+          "heading": "What is a /0 prefix?",
+          "words": 35,
+          "textPreview": "/0 matches all IP addresses (the entire IPv4 space). The subnet mask is 0.0.0.0 and the network address is 0.0.0.0. This"
+        },
+        {
+          "tag": "H3",
+          "heading": "How do I calculate subnets for a VPC?",
+          "words": 39,
+          "textPreview": "Start with your VPC CIDR (e.g., 10.0.0.0/16) and divide it into smaller subnets. Each /24 within the /16 gives 254 usabl"
+        },
+        {
+          "tag": "H3",
+          "heading": "Why does the calculator show 2 fewer hosts than the total?",
+          "words": 29,
+          "textPreview": "The network address (first) and broadcast address (last) are reserved and cannot be assigned to hosts. A /24 has 256 tot"
+        }
+      ],
+      "faqCount": 7,
+      "faqQuestions": [
+        "What is the difference between /24 and /25?",
+        "Can I calculate IPv6 subnets?",
+        "Why are network and broadcast addresses excluded from the host count?",
+        "What is a /32 prefix?",
+        "What is a /0 prefix?",
+        "How do I calculate subnets for a VPC?",
+        "Why does the calculator show 2 fewer hosts than the total?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": true,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Subnet Calculator The Subnet Calculator is a client-side networking tool that computes IPv4 subnet details from a CIDR notation input (e.g., 10.0.0.0/24). Given an IP address and prefix length, it calculates five values: the network address (the first address in the subnet), the broadcast address (the last address), the subnet mask in dotted-decimal format, the usable host range (excluding network and broadcast addresses), and the total number of usable hosts. The calculator uses bitwise arithmetic to perform the calculations: it converts the IP to a 32-bit integer, applies the subnet mask, and derives the network and broadcast addresses. The tool validates the input format (four octets 0-255, prefix 0-32) and provides clear error messages for invalid inputs. This is essential for network administrators, DevOps engineers, and developers working with VPCs, Kubernetes networking, Docker networks, and any infrastructure where CIDR blocks define network boundaries. How to Use Subnet Calculator Step 1: Enter an IPv4 address with CIDR prefix in the input field (e.g., 192.168.1.0/24, 10.0.0.0/16, or 172.16.0.0/12). Step 2: Click Transform. The calculator performs bitwise operations to compute all subnet details. Step 3: The output shows: Network address, Broadcast address, Subnet mask, Usable host range, and Total usable hosts. Step 4: For /31 and /32 prefixes, the tool correctly handles point-to-point links (2 hosts) and host routes (1 host) respectively. Why Use Subnet Calculator CIDR notation is the standard for defining network segments in cloud infrastructure (AWS VPCs, GCP subnets, Azure VNets), Kubernetes pod networks, Docker Compose networks, and firewall rules. Calculating the network address, broadcast address, and host range from a CIDR block requires mental binary math that is error-prone. The Subnet Calculator does this instantly and correctly, eliminating subnetting mistakes that can cause connectivity issues, security misconfigurations, or IP address exhaustion. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions What is the difference between /24 and /25? /24 gives 256 addresses (254 usable hosts). /25 splits that into two subnets of 128 addresses each (126 usable hosts). Each bit added to the prefix halves the available addresses. Can I calculate IPv6 subnets? No. This tool handles IPv4 subnets only. IPv6 subnetting uses a different notation (typically /64 for LANs) and much larger address spaces. Why are network and broadcast addresses excluded from the host count? The network address identifies the subnet itself and the broadcast address is used for broadcast traffic. Neither can be assigned to a host, so they are excluded from the usable count. What is a /32 prefix? /32 means a single host — the network and broadcast addresses are the same, giving exactly one usable IP. This is used for host routes in routing tables and for assigning a specific public IP to a single server. What is a /0 prefix? /0 matches all IP addresses (the entire IPv4 space). The subnet mask is 0.0.0.0 and the network address is 0.0.0.0. This is used as a default route in routing tables, meaning \"send to any destination\". How do I calculate subnets for a VPC? Start with your VPC CIDR (e.g., 10.0.0.0/16) and divide it into smaller subnets. Each /24 within the /16 gives 254 usable hosts. Use the calculator to verify the network and broadcast addresses for each subnet you plan to create. Why does the calculator show 2 fewer hosts than the total? The network address (first) and broadcast address (last) are reserved and cannot be assigned to hosts. A /24 has 256 total addresses but 254 usable hosts (256 minus 2)."
+    }
+  },
+  {
+    "slug": "sql-formatter",
+    "httpStatus": 200,
+    "title": "SQL Formatter — Racira Developers",
+    "h1": "SQL Formatter",
+    "registryName": "SQL Formatter",
+    "registryCategory": "Database",
+    "registryDescription": "Format SQL queries.",
+    "metaDescription": "Format SQL queries.",
+    "demotedLinksInHtml": [
+      "database",
+      "database"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 225,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 170,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is SQL Formatter",
+          "words": 36,
+          "textPreview": "The SQL Formatter parses and reformats SQL queries with consistent keyword capitalization (SELECT, FROM, WHERE), proper "
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use SQL Formatter",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does SQL Formatter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does SQL Formatter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is SQL Formatter The SQL Formatter parses and reformats SQL queries with consistent keyword capitalization (SELECT, FROM, WHERE), proper indentation for nested clauses, and logical line breaks between major sections. Handles JOINs, subqueries, CTEs, window functions, and CASE expressions. How to Use SQL Formatter Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does SQL Formatter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "markdown-to-html",
+    "httpStatus": 200,
+    "title": "Markdown to HTML — Racira Developers",
+    "h1": "Markdown to HTML",
+    "registryName": "Markdown to HTML",
+    "registryCategory": "Markdown",
+    "registryDescription": "Render Markdown to HTML.",
+    "metaDescription": "Render Markdown to HTML.",
+    "demotedLinksInHtml": [
+      "markdown",
+      "markdown"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 223,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 168,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Markdown to HTML",
+          "words": 31,
+          "textPreview": "The Markdown to HTML Converter transforms Markdown text into semantic HTML markup: headings to h1-h6, links to anchor ta"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Markdown to HTML",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Markdown to HTML handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Markdown to HTML handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Markdown to HTML The Markdown to HTML Converter transforms Markdown text into semantic HTML markup: headings to h1-h6, links to anchor tags, images to img tags, code blocks to pre/code, and lists to ol/ul. How to Use Markdown to HTML Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Markdown to HTML handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  }
+]

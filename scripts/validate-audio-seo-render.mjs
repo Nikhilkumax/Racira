@@ -135,9 +135,9 @@ const { RelatedTools } = loadModule(
 );
 
 const PRIVACY = sharedTypes.PRIVACY_SECURITY_BLOCK;
-const liveSlugs = new Set(
-  [...registry.TOOLS_BY_SLUG.values()].filter((t) => t.status === "live").map((t) => t.slug),
-);
+const inventoryBySlug = new Map(registry.audioInventory.flatMap(({ tools }) => tools.map((tool) => [tool.slug, tool])));
+const liveSlugs = new Set([...inventoryBySlug.values()].filter((tool) => tool.status === "live").map((tool) => tool.slug));
+const publicSlugs = [...registry.TOOLS_BY_SLUG.keys()];
 
 // Authored slugs come from the JSON sources, so new batches are picked up with
 // no edit here.
@@ -156,7 +156,7 @@ if (slugs.length === 0) {
 }
 
 for (const slug of slugs) {
-  const tool = registry.TOOLS_BY_SLUG.get(slug);
+  const tool = inventoryBySlug.get(slug);
   const seo = toolSeo.getToolSeo(slug);
   if (!tool) {
     fail(slug, "not a registry slug");
@@ -171,7 +171,7 @@ for (const slug of slugs) {
     React.createElement(SeoContent, { seo, toolName: tool.name, basePath: "/audio" }),
   );
   const relatedHtml = renderToStaticMarkup(
-    React.createElement(RelatedTools, { currentSlug: slug, category: tool.category }),
+    React.createElement(RelatedTools, { currentSlug: slug, category: tool.category, sourceCategories: registry.audioInventory }),
   );
 
   // 1. FAQ accordion collapsed on initial render (<details> without `open`).
@@ -193,6 +193,27 @@ for (const slug of slugs) {
   for (const target of relatedLinks) {
     if (!liveSlugs.has(target)) fail(slug, `related pick "${target}" is not a live audio slug`);
     if (target === slug) fail(slug, "related row links to itself");
+  }
+
+  if (registry.TOOLS_BY_SLUG.has(slug)) {
+    const publicSeo = renderToStaticMarkup(
+      React.createElement(SeoContent, { seo, toolName: tool.name, basePath: "/audio", linkableToolSlugs: publicSlugs }),
+    );
+    const publicRelated = renderToStaticMarkup(
+      React.createElement(RelatedTools, { currentSlug: slug, category: tool.category }),
+    );
+    const publicLinks = (html) => [...html.matchAll(/href="\/audio\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+    const renderedRelated = publicLinks(publicRelated);
+    const expectedProse = publicLinks(seoHtml).filter((target) => registry.TOOLS_BY_SLUG.has(target));
+    const withoutAnchors = (html) => html.replace(/<\/?a(?:\s[^>]*)?>/g, "");
+    if (withoutAnchors(publicSeo) !== withoutAnchors(seoHtml)) fail(slug, "publication changed the SEO copy");
+    if (JSON.stringify(publicLinks(publicSeo)) !== JSON.stringify(expectedProse)) fail(slug, "publication changed the visible prose links");
+    if (renderedRelated.length !== RELATED_COUNT || new Set(renderedRelated).size !== RELATED_COUNT) {
+      fail(slug, `expected ${RELATED_COUNT} distinct published related links`);
+    }
+    for (const target of renderedRelated) {
+      if (!registry.TOOLS_BY_SLUG.has(target) || target === slug) fail(slug, `invalid published related link "${target}"`);
+    }
   }
 
   // 3. No emphasis markup anywhere in body copy.

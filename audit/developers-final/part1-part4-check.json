@@ -1,0 +1,131 @@
+{
+  "registry": {
+    "total": 316,
+    "built": 312,
+    "allowed": 55,
+    "live": 55,
+    "demoted": 261,
+    "heldBack": []
+  },
+  "categories": [
+    {
+      "name": "JSON & Data",
+      "slug": "json-and-data",
+      "totalCount": 31,
+      "liveCount": 12
+    },
+    {
+      "name": "Encoding",
+      "slug": "encoding",
+      "totalCount": 22,
+      "liveCount": 8
+    },
+    {
+      "name": "Security",
+      "slug": "security",
+      "totalCount": 51,
+      "liveCount": 8
+    },
+    {
+      "name": "CSS / Frontend",
+      "slug": "css-frontend",
+      "totalCount": 39,
+      "liveCount": 4
+    },
+    {
+      "name": "HTML",
+      "slug": "html",
+      "totalCount": 15,
+      "liveCount": 0
+    },
+    {
+      "name": "JavaScript / TypeScript",
+      "slug": "javascript-typescript",
+      "totalCount": 22,
+      "liveCount": 3
+    },
+    {
+      "name": "Regex",
+      "slug": "regex",
+      "totalCount": 9,
+      "liveCount": 1
+    },
+    {
+      "name": "Database",
+      "slug": "database",
+      "totalCount": 14,
+      "liveCount": 2
+    },
+    {
+      "name": "Network / DevOps",
+      "slug": "network-devops",
+      "totalCount": 9,
+      "liveCount": 2
+    },
+    {
+      "name": "Web / SEO Dev",
+      "slug": "web-seo-dev",
+      "totalCount": 16,
+      "liveCount": 1
+    },
+    {
+      "name": "Git & Dev Productivity",
+      "slug": "git-and-dev-productivity",
+      "totalCount": 34,
+      "liveCount": 4
+    },
+    {
+      "name": "Config & Infrastructure",
+      "slug": "config-and-infrastructure",
+      "totalCount": 9,
+      "liveCount": 1
+    },
+    {
+      "name": "Date & Time Dev Utilities",
+      "slug": "date-and-time-dev-utilities",
+      "totalCount": 5,
+      "liveCount": 3
+    },
+    {
+      "name": "Browser / Storage Utilities",
+      "slug": "browser-storage-utilities",
+      "totalCount": 8,
+      "liveCount": 0
+    },
+    {
+      "name": "Browser API Testers",
+      "slug": "browser-api-testers",
+      "totalCount": 12,
+      "liveCount": 0
+    },
+    {
+      "name": "Build & Bundle Tools",
+      "slug": "build-and-bundle-tools",
+      "totalCount": 6,
+      "liveCount": 2
+    },
+    {
+      "name": "Markdown",
+      "slug": "markdown",
+      "totalCount": 11,
+      "liveCount": 4
+    },
+    {
+      "name": "AI / Modern Dev Utilities",
+      "slug": "ai-modern-dev-utilities",
+      "totalCount": 3,
+      "liveCount": 0
+    }
+  ],
+  "demotedBreakdown": {
+    "404|noindex=true|soon=false|404=true|noAds=false|adScript=false": 261
+  },
+  "demotedAnomalies": [],
+  "hubUniqueLinksCount": 55,
+  "hubDemotedLinks": [],
+  "leakedInHub": [],
+  "sitemapCount": 14,
+  "sitemapUrlCount": 55,
+  "demotedInSitemaps": [],
+  "missingFromSitemaps": []
+}

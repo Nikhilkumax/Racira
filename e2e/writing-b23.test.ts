@@ -16,6 +16,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -32,6 +33,7 @@ test.describe("Writing B23 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -55,6 +57,8 @@ test.describe("Writing B23 — functional results", () => {
   test.setTimeout(90_000);
 
   test("counterargument-generator orders the moves and checks the claim", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("counterargument-generator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/counterargument-generator`, { waitUntil: "networkidle" });
 
     await page
@@ -81,6 +85,8 @@ test.describe("Writing B23 — functional results", () => {
   });
 
   test("debate-script-formatter places the cases and swaps the order", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("debate-script-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/debate-script-formatter`, { waitUntil: "networkidle" });
 
     await page
@@ -111,6 +117,8 @@ test.describe("Writing B23 — functional results", () => {
   });
 
   test("irb-consent-form-template assembles the elements and notices an empty risk section", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("irb-consent-form-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/irb-consent-form-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-title").fill("Remote work and informal knowledge sharing");
@@ -148,6 +156,8 @@ test.describe("Writing B23 — functional results", () => {
   });
 
   test("plagiarism-self-check-prep-tool tells cited and uncited quotations apart", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("plagiarism-self-check-prep-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/plagiarism-self-check-prep-tool`, { waitUntil: "networkidle" });
 
     await page
@@ -169,6 +179,8 @@ test.describe("Writing B23 — functional results", () => {
   });
 
   test("writing-portfolio-builder groups the pieces and names the missing year", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("writing-portfolio-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/writing-portfolio-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-name").fill("Maya Chen");

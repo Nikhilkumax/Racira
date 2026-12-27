@@ -84,6 +84,9 @@ const CONTENT = contentModule.COLOR_SEO_CONTENT;
 if (!CONTENT || typeof CONTENT !== "object") fail("COLOR_SEO_CONTENT did not load.");
 
 const registryText = fs.readFileSync(REGISTRY, "utf8");
+const registeredSlugs = new Set(
+  [...registryText.matchAll(/slug:\s*"([^"]+)"[^}]*status:\s*"(?:live|soon)"/g)].map((m) => m[1]),
+);
 const liveSlugs = new Set(
   [...registryText.matchAll(/slug:\s*"([^"]+)"[^}]*status:\s*"live"/g)].map((m) => m[1]),
 );
@@ -93,10 +96,14 @@ if (slugs.length === 0) fail("No authored SEO content found.");
 
 const errors = [];
 
+for (const liveSlug of liveSlugs) {
+  if (!CONTENT[liveSlug]) errors.push(`${liveSlug}: live registry slug is missing authored SEO content.`);
+}
+
 // 1 + 2 + 3 + 4 — per tool
 for (const slug of slugs) {
   const seo = CONTENT[slug];
-  if (!liveSlugs.has(slug)) errors.push(`${slug}: not a live registry slug (orphaned SEO entry).`);
+  if (!registeredSlugs.has(slug)) errors.push(`${slug}: not a registered slug (orphaned SEO entry).`);
 
   const content = seo.content || "";
   const count = words(content).length;

@@ -1,0 +1,998 @@
+[
+  {
+    "slug": "markdown-previewer",
+    "httpStatus": 200,
+    "title": "Markdown Previewer — Racira Developers",
+    "h1": "Markdown Previewer",
+    "registryName": "Markdown Previewer",
+    "registryCategory": "Markdown",
+    "registryDescription": "Live preview Markdown.",
+    "metaDescription": "Live preview Markdown.",
+    "demotedLinksInHtml": [
+      "markdown",
+      "markdown"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 221,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 166,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Markdown Previewer",
+          "words": 32,
+          "textPreview": "The Markdown Previewer renders Markdown text as formatted HTML with a live, synchronized preview. Supports headings, bol"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Markdown Previewer",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Markdown Previewer handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Markdown Previewer handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Markdown Previewer The Markdown Previewer renders Markdown text as formatted HTML with a live, synchronized preview. Supports headings, bold/italic, links, images, code blocks with syntax highlighting, tables, task lists, and GitHub Flavored Markdown extensions. How to Use Markdown Previewer Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Markdown Previewer handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "html-to-markdown",
+    "httpStatus": 200,
+    "title": "HTML to Markdown — Racira Developers",
+    "h1": "HTML to Markdown",
+    "registryName": "HTML to Markdown",
+    "registryCategory": "Markdown",
+    "registryDescription": "Convert HTML to Markdown.",
+    "metaDescription": "Convert HTML to Markdown.",
+    "demotedLinksInHtml": [
+      "markdown",
+      "markdown"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 219,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 164,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is HTML to Markdown",
+          "words": 27,
+          "textPreview": "The HTML to Markdown Converter transforms HTML markup into clean Markdown syntax: heading tags to # notation, links to ["
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use HTML to Markdown",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does HTML to Markdown handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does HTML to Markdown handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is HTML to Markdown The HTML to Markdown Converter transforms HTML markup into clean Markdown syntax: heading tags to # notation, links to [text](url), images to ![alt](url), tables to pipe-delimited format. How to Use HTML to Markdown Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does HTML to Markdown handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "markdown-table-formatter",
+    "httpStatus": 200,
+    "title": "Markdown Table Formatter — Racira Developers",
+    "h1": "Markdown Table Formatter",
+    "registryName": "Markdown Table Formatter",
+    "registryCategory": "Markdown",
+    "registryDescription": "Format Markdown tables.",
+    "metaDescription": "Format Markdown tables.",
+    "demotedLinksInHtml": [
+      "markdown",
+      "markdown"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 212,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 157,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Markdown Table Formatter",
+          "words": 20,
+          "textPreview": "The Markdown Table Formatter aligns columns in Markdown tables with consistent spacing, proper separator lines, and auto"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Markdown Table Formatter",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Markdown Table Formatter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Markdown Table Formatter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Markdown Table Formatter The Markdown Table Formatter aligns columns in Markdown tables with consistent spacing, proper separator lines, and automatic column width adjustment. How to Use Markdown Table Formatter Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Markdown Table Formatter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "box-shadow-generator",
+    "httpStatus": 200,
+    "title": "Box Shadow Generator — Racira Developers",
+    "h1": "Box Shadow Generator",
+    "registryName": "Box Shadow Generator",
+    "registryCategory": "CSS / Frontend",
+    "registryDescription": "Design CSS box-shadows.",
+    "metaDescription": "Design CSS box-shadows.",
+    "demotedLinksInHtml": [
+      "css-frontend",
+      "css-frontend"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 601,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 546,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Box Shadow Generator",
+          "words": 85,
+          "textPreview": "The Box Shadow Generator is an interactive visual tool that builds CSS box-shadow declarations through real-time paramet"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Box Shadow Generator",
+          "words": 172,
+          "textPreview": "Step 1: Adjust the X offset slider to control the horizontal position of the shadow relative to the element — positive v"
+        },
+        {
+          "tag": "H2",
+          "heading": "Why Use Box Shadow Generator",
+          "words": 84,
+          "textPreview": "Box-shadow is one of the most frequently used CSS decorative properties for creating depth, elevation, and visual hierar"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "Can I stack multiple box shadows on one element?",
+          "words": 32,
+          "textPreview": "This tool generates a single box-shadow declaration. For stacked shadows with multiple layers, generate each shadow sepa"
+        },
+        {
+          "tag": "H3",
+          "heading": "Does the color picker support transparency?",
+          "words": 32,
+          "textPreview": "The native HTML color picker outputs hex values without alpha. To add transparency, copy the generated declaration and r"
+        },
+        {
+          "tag": "H3",
+          "heading": "What is the difference between blur and spread?",
+          "words": 53,
+          "textPreview": "Blur controls how soft or sharp the shadow edges are — higher values create more diffusion. Spread controls the shadow's"
+        },
+        {
+          "tag": "H3",
+          "heading": "Is the preview accurate to real browser rendering?",
+          "words": 38,
+          "textPreview": "The preview uses the same CSS box-shadow property that browsers render natively, so what you see matches actual browser "
+        }
+      ],
+      "faqCount": 4,
+      "faqQuestions": [
+        "Can I stack multiple box shadows on one element?",
+        "Does the color picker support transparency?",
+        "What is the difference between blur and spread?",
+        "Is the preview accurate to real browser rendering?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": true,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Box Shadow Generator The Box Shadow Generator is an interactive visual tool that builds CSS box-shadow declarations through real-time parameter adjustment. It controls six properties: horizontal offset (X), vertical offset (Y), blur radius, spread radius, shadow color (via a native color picker), and an optional inset toggle. The tool outputs the exact CSS box-shadow declaration and shows a live preview of the shadow applied to a rounded white sample element against the page background, so you can see exactly how the shadow will look before copying the code. How to Use Box Shadow Generator Step 1: Adjust the X offset slider to control the horizontal position of the shadow relative to the element — positive values move the shadow right, negative values move it left. Step 2: Adjust the Y offset slider to control the vertical position — positive values move the shadow down, negative values move it up. Step 3: Set the Blur radius slider to control shadow softness — a value of 0 creates a hard-edged shadow, while higher values produce increasingly diffused, soft edges. Step 4: Set the Spread radius to expand or contract the shadow size relative to the element — positive values make the shadow larger, negative values shrink it smaller than the element. Step 5: Pick a shadow color using the color picker input. The color is applied with full opacity by default. Step 6: Toggle the inset checkbox to create an inner shadow that appears inside the element's border rather than outside. Step 7: Copy the generated CSS declaration from the output panel and paste it into your stylesheet. Why Use Box Shadow Generator Box-shadow is one of the most frequently used CSS decorative properties for creating depth, elevation, and visual hierarchy in user interfaces. However, its four numeric parameters and color value make it tedious to get right by trial and error. The visual generator lets you iterate on shadow appearance in real time, seeing the effect immediately rather than guessing values, saving the file, and refreshing a browser tab. It is particularly useful for creating Material Design-style elevation levels, card hover effects, and focus ring indicators. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions Can I stack multiple box shadows on one element? This tool generates a single box-shadow declaration. For stacked shadows with multiple layers, generate each shadow separately and combine them in your CSS by separating declarations with commas: box-shadow: shadow1, shadow2, shadow3; Does the color picker support transparency? The native HTML color picker outputs hex values without alpha. To add transparency, copy the generated declaration and replace the hex color with an rgba() or hsla() value with your desired opacity. What is the difference between blur and spread? Blur controls how soft or sharp the shadow edges are — higher values create more diffusion. Spread controls the shadow's size relative to the element — positive values expand it, negative values shrink it. A 0px blur with 5px spread creates a solid shadow exactly 5px larger than the element on all sides. Is the preview accurate to real browser rendering? The preview uses the same CSS box-shadow property that browsers render natively, so what you see matches actual browser output. Minor sub-pixel rendering differences may occur between browser engines, but the visual effect is identical for practical purposes."
+    }
+  },
+  {
+    "slug": "case-converter",
+    "httpStatus": 200,
+    "title": "Case Converter — Racira Developers",
+    "h1": "Case Converter",
+    "registryName": "Case Converter",
+    "registryCategory": "Git & Dev Productivity",
+    "registryDescription": "Switch between casing styles.",
+    "metaDescription": "Switch between casing styles.",
+    "demotedLinksInHtml": [
+      "git-and-dev-productivity",
+      "git-and-dev-productivity"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 210,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 155,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Case Converter",
+          "words": 15,
+          "textPreview": "The Case Converter transforms text between naming conventions: camelCase, PascalCase, snake_case, kebab-case, SCREAMING_"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Case Converter",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Case Converter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Case Converter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Case Converter The Case Converter transforms text between naming conventions: camelCase, PascalCase, snake_case, kebab-case, SCREAMING_SNAKE_CASE, and dot.case. How to Use Case Converter Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Case Converter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "line-sorter",
+    "httpStatus": 200,
+    "title": "Line Sorter — Racira Developers",
+    "h1": "Line Sorter",
+    "registryName": "Line Sorter",
+    "registryCategory": "Git & Dev Productivity",
+    "registryDescription": "Sort text lines.",
+    "metaDescription": "Sort text lines.",
+    "demotedLinksInHtml": [
+      "git-and-dev-productivity",
+      "git-and-dev-productivity"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 214,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 159,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Line Sorter",
+          "words": 19,
+          "textPreview": "The Line Sorter alphabetically sorts lines with options for case sensitivity, reverse order, numeric sorting, and empty "
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Line Sorter",
+          "words": 41,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click T"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Line Sorter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Line Sorter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Line Sorter The Line Sorter alphabetically sorts lines with options for case sensitivity, reverse order, numeric sorting, and empty line removal. How to Use Line Sorter Step 1: Paste your input text into the textarea. Step 2: Configure the available options in the toolbar. Step 3: Click Transform to process the input. Step 4: The result appears in the output panel. Copy it using the copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Line Sorter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "duplicate-line-remover",
+    "httpStatus": 200,
+    "title": "Duplicate Line Remover — Racira Developers",
+    "h1": "Duplicate Line Remover",
+    "registryName": "Duplicate Line Remover",
+    "registryCategory": "Git & Dev Productivity",
+    "registryDescription": "Deduplicate lines.",
+    "metaDescription": "Deduplicate lines.",
+    "demotedLinksInHtml": [
+      "git-and-dev-productivity",
+      "git-and-dev-productivity"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 210,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 155,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Duplicate Line Remover",
+          "words": 18,
+          "textPreview": "The Duplicate Line Remover filters text to remove exact duplicate lines while preserving the first occurrence and order."
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Duplicate Line Remover",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Duplicate Line Remover handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does Duplicate Line Remover handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Duplicate Line Remover The Duplicate Line Remover filters text to remove exact duplicate lines while preserving the first occurrence and order. How to Use Duplicate Line Remover Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Duplicate Line Remover handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "url-slug-generator",
+    "httpStatus": 200,
+    "title": "URL Slug Generator — Racira Developers",
+    "h1": "URL Slug Generator",
+    "registryName": "URL Slug Generator",
+    "registryCategory": "Encoding",
+    "registryDescription": "Create SEO-friendly slugs.",
+    "metaDescription": "Create SEO-friendly slugs.",
+    "demotedLinksInHtml": [
+      "encoding",
+      "encoding"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 251,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 196,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is URL Slug Generator",
+          "words": 59,
+          "textPreview": "The URL Slug Generator converts any text into a URL-friendly slug by lowercasing all characters, removing special charac"
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use URL Slug Generator",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does URL Slug Generator handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does URL Slug Generator handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": true,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is URL Slug Generator The URL Slug Generator converts any text into a URL-friendly slug by lowercasing all characters, removing special characters and punctuation, replacing spaces with hyphens, normalizing unicode characters to ASCII equivalents (e.g., é to e), and collapsing multiple consecutive hyphens. The output is a clean, SEO-friendly URL segment that works correctly in web browsers, search engines, and URL routing systems. How to Use URL Slug Generator Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does URL Slug Generator handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "env-to-json-converter",
+    "httpStatus": 200,
+    "title": ".env to JSON Converter — Racira Developers",
+    "h1": ".env to JSON Converter",
+    "registryName": ".env to JSON Converter",
+    "registryCategory": "Config & Infrastructure",
+    "registryDescription": "Convert .env files to JSON.",
+    "metaDescription": "Convert .env files to JSON.",
+    "demotedLinksInHtml": [
+      "config-and-infrastructure",
+      "config-and-infrastructure"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "text",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "len=0",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 212,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 157,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is .env to JSON Converter",
+          "words": 17,
+          "textPreview": "The .env to JSON Converter transforms .env format (KEY=value) into JSON with multi-line value and comment handling."
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use .env to JSON Converter",
+          "words": 35,
+          "textPreview": "Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The res"
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does .env to JSON Converter handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "What input formats are accepted?",
+          "words": 21,
+          "textPreview": "The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel."
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 3,
+      "faqQuestions": [
+        "How does .env to JSON Converter handle my data?",
+        "What input formats are accepted?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is .env to JSON Converter The .env to JSON Converter transforms .env format (KEY=value) into JSON with multi-line value and comment handling. How to Use .env to JSON Converter Step 1: Paste your input text into the textarea. Step 2: Click the Transform button to process the text. Step 3: The result appears in the output panel. Copy it using the built-in copy button. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does .env to JSON Converter handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. What input formats are accepted? The tool accepts text input pasted into the textarea. It processes the text and displays the result in the output panel. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  },
+  {
+    "slug": "meta-tag-generator",
+    "httpStatus": 200,
+    "title": "Meta Tag Generator — Racira Developers",
+    "h1": "Meta Tag Generator",
+    "registryName": "Meta Tag Generator",
+    "registryCategory": "Web / SEO Dev",
+    "registryDescription": "Generate HTML meta tags.",
+    "metaDescription": "Generate HTML meta tags.",
+    "demotedLinksInHtml": [
+      "web-seo-dev",
+      "web-seo-dev"
+    ],
+    "hasAdScript": false,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "thirdPartyRequests": [
+      "https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css"
+    ],
+    "mobileMetrics": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "overflow375": false
+    },
+    "funcTest": {
+      "mode": "custom/generator",
+      "normalOut": "",
+      "emptyOut": "",
+      "invalidOut": "",
+      "unicodeOut": "",
+      "largeOut": "",
+      "urlChangedWithInput": false
+    },
+    "seo": {
+      "totalWords": 189,
+      "privacyWords": 55,
+      "wordsExclPrivacy": 134,
+      "structure": [
+        {
+          "tag": "H2",
+          "heading": "What is Meta Tag Generator",
+          "words": 18,
+          "textPreview": "The Meta Tag Generator creates HTML meta tags for title, description, keywords, Open Graph, and Twitter Card properties."
+        },
+        {
+          "tag": "H2",
+          "heading": "How to Use Meta Tag Generator",
+          "words": 40,
+          "textPreview": "Step 1: Interact with the tool's custom interface to provide input. Step 2: The interface provides specialized controls "
+        },
+        {
+          "tag": "H2",
+          "heading": "Privacy & Security",
+          "words": 52,
+          "textPreview": "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no "
+        },
+        {
+          "tag": "H2",
+          "heading": "Frequently Asked Questions",
+          "words": 0,
+          "textPreview": ""
+        },
+        {
+          "tag": "H3",
+          "heading": "How does Meta Tag Generator handle my data?",
+          "words": 27,
+          "textPreview": "The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond "
+        },
+        {
+          "tag": "H3",
+          "heading": "Is there a usage limit?",
+          "words": 22,
+          "textPreview": "No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as ne"
+        }
+      ],
+      "faqCount": 2,
+      "faqQuestions": [
+        "How does Meta Tag Generator handle my data?",
+        "Is there a usage limit?"
+      ],
+      "hasWhatItIs": true,
+      "hasHowToUse": true,
+      "hasHowItWorks": false,
+      "hasWorkedExample": false,
+      "hasLimitations": false,
+      "hasWhyUseIt": false,
+      "hasPrivacy": true,
+      "hasFaq": true,
+      "hasHiddenSeo": false,
+      "fullText": "What is Meta Tag Generator The Meta Tag Generator creates HTML meta tags for title, description, keywords, Open Graph, and Twitter Card properties. How to Use Meta Tag Generator Step 1: Interact with the tool's custom interface to provide input. Step 2: The interface provides specialized controls for this tool. Step 3: Results update in real time as you interact. Step 4: Copy or use the output as needed. Privacy & Security This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears. Frequently Asked Questions How does Meta Tag Generator handle my data? The tool processes your input entirely in your browser using JavaScript. No data is sent to any server or stored beyond the current session. Everything is ephemeral. Is there a usage limit? No. The tool runs entirely in your browser with no rate limiting, quotas, or account requirements. Use it as often as needed."
+    }
+  }
+]

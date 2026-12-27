@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path";
 import { sitemapSources, paginate } from "../src/lib/sitemap/sitemapSources";
 import { PUBLIC_CATEGORY_SLUGS } from "../src/lib/tools/publicCategories";
-import { isHeldBack } from "../src/lib/tools/indexability";
+import { isHeldBack, getCrossDomainCanonical } from "../src/lib/tools/indexability";
 import { isTierHidden } from "../src/lib/tools/guideTiers";
 import { GET as getPagesSitemap } from "../src/app/sitemap-pages.xml/route";
 import { GET as getCalcCategoriesSitemap } from "../src/app/sitemap-calculator-categories.xml/route";
@@ -169,13 +169,11 @@ async function run() {
           }
 
           // Cross-domain canonical check
-          if (crossDomain[slug]) {
-            const cd = crossDomain[slug];
-            if (cd.nonCanonicalDomains.includes(domain)) {
-              errors.push(
-                `Non-canonical cross-domain URL in sitemap: ${entry.loc} (canonical is in ${cd.canonicalDomain})`
-              );
-            }
+          const cd = getCrossDomainCanonical(domain, slug);
+          if (cd.isNonCanonical) {
+            errors.push(
+              `Non-canonical cross-domain URL in sitemap: ${entry.loc} (canonical is in ${cd.canonicalDomain})`
+            );
           }
 
           // Holdback & hidden-tier checks
@@ -194,7 +192,10 @@ async function run() {
           const domainManifest = manifest[domain];
           if (!domainManifest) {
             errors.push(`Domain not in manifest: ${domain} (${entry.loc})`);
-          } else if (!domainManifest.tools.includes(slug)) {
+          } else if (
+            !domainManifest.tools.includes(slug)
+            && !(domain === "writing" && slug === categorySlug && domainManifest.categories.includes(slug))
+          ) {
             errors.push(`Tool not in live manifest tools: ${entry.loc}`);
           }
         }

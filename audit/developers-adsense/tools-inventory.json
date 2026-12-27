@@ -1,0 +1,2869 @@
+{
+  "total": 316,
+  "categories": [
+    "JSON & Data",
+    "Encoding",
+    "Security",
+    "CSS / Frontend",
+    "HTML",
+    "JavaScript / TypeScript",
+    "Regex",
+    "Database",
+    "Network / DevOps",
+    "Web / SEO Dev",
+    "Git & Dev Productivity",
+    "Config & Infrastructure",
+    "Date & Time Dev Utilities",
+    "Browser / Storage Utilities",
+    "Browser API Testers",
+    "Build & Bundle Tools",
+    "Markdown",
+    "AI / Modern Dev Utilities"
+  ],
+  "rows": [
+    {
+      "slug": "json-formatter",
+      "name": "JSON Formatter",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Pretty print and beautify JSON.",
+      "hasSeo": true,
+      "seoWords": 277
+    },
+    {
+      "slug": "json-validator",
+      "name": "JSON Validator",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Validate JSON syntax instantly.",
+      "hasSeo": true,
+      "seoWords": 266
+    },
+    {
+      "slug": "json-minifier",
+      "name": "JSON Minifier",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Strip whitespace from JSON.",
+      "hasSeo": true,
+      "seoWords": 249
+    },
+    {
+      "slug": "json-diff",
+      "name": "JSON Diff",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Compare two JSON payloads.",
+      "hasSeo": true,
+      "seoWords": 244
+    },
+    {
+      "slug": "json-escape-unescape",
+      "name": "JSON Escape / Unescape",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Escape or unescape JSON strings.",
+      "hasSeo": true,
+      "seoWords": 221
+    },
+    {
+      "slug": "json-sort-keys",
+      "name": "JSON Sort Keys",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Alphabetically sort JSON keys.",
+      "hasSeo": true,
+      "seoWords": 247
+    },
+    {
+      "slug": "json-flattener",
+      "name": "JSON Flattener",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Flatten nested JSON structures.",
+      "hasSeo": true,
+      "seoWords": 228
+    },
+    {
+      "slug": "json-unflattener",
+      "name": "JSON Unflattener",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Rebuild nested JSON from flat keys.",
+      "hasSeo": true,
+      "seoWords": 207
+    },
+    {
+      "slug": "json-schema-generator",
+      "name": "JSON Schema Generator",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Generate JSON Schema from samples.",
+      "hasSeo": true,
+      "seoWords": 163
+    },
+    {
+      "slug": "json-path-finder",
+      "name": "JSON Path Finder",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Locate values via JSONPath.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "json-tree-viewer",
+      "name": "JSON Tree Viewer",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Expandable JSON inspector.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "json-repair-tool",
+      "name": "JSON Repair Tool",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Fix malformed JSON automatically.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "broken-json-fixer",
+      "name": "Broken JSON Fixer",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Repair common JSON syntax errors.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "large-json-viewer",
+      "name": "Large JSON Viewer",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Browse huge JSON safely.",
+      "hasSeo": true,
+      "seoWords": 167
+    },
+    {
+      "slug": "json-compare-viewer",
+      "name": "JSON Compare Viewer",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Visual side-by-side JSON compare.",
+      "hasSeo": true,
+      "seoWords": 193
+    },
+    {
+      "slug": "json-key-extractor",
+      "name": "JSON Key Extractor",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Extract all keys from JSON.",
+      "hasSeo": true,
+      "seoWords": 161
+    },
+    {
+      "slug": "json-to-typescript",
+      "name": "JSON to TypeScript",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Generate TS interfaces from JSON.",
+      "hasSeo": true,
+      "seoWords": 188
+    },
+    {
+      "slug": "json-to-go-struct",
+      "name": "JSON to Go Struct",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Generate Go structs from JSON.",
+      "hasSeo": true,
+      "seoWords": 212
+    },
+    {
+      "slug": "json-to-xml",
+      "name": "JSON to XML",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert JSON to XML markup.",
+      "hasSeo": true,
+      "seoWords": 203
+    },
+    {
+      "slug": "json-to-yaml",
+      "name": "JSON to YAML",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert JSON documents into YAML.",
+      "hasSeo": true,
+      "seoWords": 221
+    },
+    {
+      "slug": "json-to-csv",
+      "name": "JSON to CSV",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Flatten JSON arrays into CSV.",
+      "hasSeo": true,
+      "seoWords": 197
+    },
+    {
+      "slug": "csv-to-json",
+      "name": "CSV to JSON",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert CSV rows into JSON.",
+      "hasSeo": true,
+      "seoWords": 208
+    },
+    {
+      "slug": "xml-to-json",
+      "name": "XML to JSON",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert XML markup into JSON.",
+      "hasSeo": true,
+      "seoWords": 197
+    },
+    {
+      "slug": "yaml-to-json",
+      "name": "YAML to JSON",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert YAML files into JSON.",
+      "hasSeo": true,
+      "seoWords": 205
+    },
+    {
+      "slug": "toml-to-json",
+      "name": "TOML to JSON",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert TOML config into JSON.",
+      "hasSeo": true,
+      "seoWords": 193
+    },
+    {
+      "slug": "tsv-to-json",
+      "name": "TSV to JSON",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Convert tab-separated values to JSON.",
+      "hasSeo": true,
+      "seoWords": 172
+    },
+    {
+      "slug": "xml-formatter",
+      "name": "XML Formatter",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Beautify and structure XML.",
+      "hasSeo": true,
+      "seoWords": 162
+    },
+    {
+      "slug": "xml-validator",
+      "name": "XML Validator",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Validate XML syntax.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "yaml-validator",
+      "name": "YAML Validator",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Validate YAML documents.",
+      "hasSeo": true,
+      "seoWords": 248
+    },
+    {
+      "slug": "csv-formatter",
+      "name": "CSV Formatter",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Clean up CSV formatting.",
+      "hasSeo": true,
+      "seoWords": 188
+    },
+    {
+      "slug": "csv-viewer",
+      "name": "CSV Viewer",
+      "category": "JSON & Data",
+      "status": "live",
+      "description": "Render CSV in a table view.",
+      "hasSeo": true,
+      "seoWords": 164
+    },
+    {
+      "slug": "base64-encoder-decoder",
+      "name": "Base64 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode Base64.",
+      "hasSeo": true,
+      "seoWords": 221
+    },
+    {
+      "slug": "url-encoder-decoder",
+      "name": "URL Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode URLs.",
+      "hasSeo": true,
+      "seoWords": 160
+    },
+    {
+      "slug": "html-entity-encoder",
+      "name": "HTML Entity Encoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode HTML entities.",
+      "hasSeo": true,
+      "seoWords": 188
+    },
+    {
+      "slug": "hex-encoder-decoder",
+      "name": "Hex Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Convert between text and hex.",
+      "hasSeo": true,
+      "seoWords": 198
+    },
+    {
+      "slug": "binary-encoder-decoder",
+      "name": "Binary Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Convert between text and binary.",
+      "hasSeo": true,
+      "seoWords": 200
+    },
+    {
+      "slug": "unicode-converter",
+      "name": "Unicode Converter",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Convert text to Unicode points.",
+      "hasSeo": true,
+      "seoWords": 196
+    },
+    {
+      "slug": "utf-8-encoder-decoder",
+      "name": "UTF-8 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode UTF-8.",
+      "hasSeo": true,
+      "seoWords": 209
+    },
+    {
+      "slug": "url-parser",
+      "name": "URL Parser",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Inspect URL components.",
+      "hasSeo": true,
+      "seoWords": 189
+    },
+    {
+      "slug": "html-escape-unescape",
+      "name": "HTML Escape / Unescape",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Escape or unescape HTML.",
+      "hasSeo": true,
+      "seoWords": 193
+    },
+    {
+      "slug": "base32-encoder-decoder",
+      "name": "Base32 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode Base32.",
+      "hasSeo": true,
+      "seoWords": 212
+    },
+    {
+      "slug": "base58-encoder-decoder",
+      "name": "Base58 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode Base58.",
+      "hasSeo": true,
+      "seoWords": 204
+    },
+    {
+      "slug": "base85-encoder-decoder",
+      "name": "Base85 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode and decode Base85.",
+      "hasSeo": true,
+      "seoWords": 202
+    },
+    {
+      "slug": "rot13-encoder-decoder",
+      "name": "ROT13 Encoder / Decoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Apply the ROT13 cipher.",
+      "hasSeo": true,
+      "seoWords": 259
+    },
+    {
+      "slug": "ascii-table",
+      "name": "ASCII Table",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Browse the ASCII reference.",
+      "hasSeo": true,
+      "seoWords": 191
+    },
+    {
+      "slug": "unicode-code-point-lookup",
+      "name": "Unicode Code Point Lookup",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Look up Unicode code points.",
+      "hasSeo": true,
+      "seoWords": 262
+    },
+    {
+      "slug": "punycode-converter",
+      "name": "Punycode Converter",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Convert IDNs to Punycode.",
+      "hasSeo": true,
+      "seoWords": 183
+    },
+    {
+      "slug": "backslash-escape",
+      "name": "Backslash Escape",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Escape backslashes in strings.",
+      "hasSeo": true,
+      "seoWords": 186
+    },
+    {
+      "slug": "csv-escape",
+      "name": "CSV Escape",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Escape CSV special characters.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "quoted-printable-encoder",
+      "name": "Quoted Printable Encoder",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Encode quoted printable text.",
+      "hasSeo": true,
+      "seoWords": 186
+    },
+    {
+      "slug": "morse-code-converter",
+      "name": "Morse Code Converter",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Translate text and Morse code.",
+      "hasSeo": true,
+      "seoWords": 225
+    },
+    {
+      "slug": "data-uri-generator",
+      "name": "Data URI Generator",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Convert files to data URIs.",
+      "hasSeo": true,
+      "seoWords": 206
+    },
+    {
+      "slug": "url-slug-generator",
+      "name": "URL Slug Generator",
+      "category": "Encoding",
+      "status": "live",
+      "description": "Create SEO-friendly slugs.",
+      "hasSeo": true,
+      "seoWords": 196
+    },
+    {
+      "slug": "hash-generator",
+      "name": "Hash Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate hashes from text.",
+      "hasSeo": true,
+      "seoWords": 1624
+    },
+    {
+      "slug": "bcrypt-generator",
+      "name": "Bcrypt Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Create bcrypt password hashes.",
+      "hasSeo": true,
+      "seoWords": 1637
+    },
+    {
+      "slug": "uuid-generator",
+      "name": "UUID Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate UUIDs and ULIDs.",
+      "hasSeo": true,
+      "seoWords": 536
+    },
+    {
+      "slug": "password-strength-checker",
+      "name": "Password Strength Checker",
+      "category": "Security",
+      "status": "live",
+      "description": "Measure password strength.",
+      "hasSeo": true,
+      "seoWords": 641
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder",
+      "category": "Security",
+      "status": "live",
+      "description": "Inspect JWT payloads.",
+      "hasSeo": true,
+      "seoWords": 1709
+    },
+    {
+      "slug": "jwt-generator",
+      "name": "JWT Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Sign and create JWTs.",
+      "hasSeo": true,
+      "seoWords": 1658
+    },
+    {
+      "slug": "jwt-expiry-checker",
+      "name": "JWT Expiry Checker",
+      "category": "Security",
+      "status": "live",
+      "description": "Check JWT expiration.",
+      "hasSeo": true,
+      "seoWords": 1659
+    },
+    {
+      "slug": "jwt-visualizer",
+      "name": "JWT Visualizer",
+      "category": "Security",
+      "status": "live",
+      "description": "Visualize JWT structure.",
+      "hasSeo": true,
+      "seoWords": 1517
+    },
+    {
+      "slug": "jwt-rs256-verifier",
+      "name": "JWT RS256 Verifier",
+      "category": "Security",
+      "status": "soon",
+      "description": "Verify RS256-signed JWTs.",
+      "hasSeo": true,
+      "seoWords": 1653
+    },
+    {
+      "slug": "token-strength-analyzer",
+      "name": "Token Strength Analyzer",
+      "category": "Security",
+      "status": "live",
+      "description": "Analyze token entropy.",
+      "hasSeo": true,
+      "seoWords": 1664
+    },
+    {
+      "slug": "random-password-generator",
+      "name": "Random Password Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate secure passwords.",
+      "hasSeo": true,
+      "seoWords": 584
+    },
+    {
+      "slug": "random-api-key-generator",
+      "name": "Random API Key Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate random API keys.",
+      "hasSeo": true,
+      "seoWords": 184
+    },
+    {
+      "slug": "sha-512-generator",
+      "name": "SHA-512 Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute SHA-512 hashes.",
+      "hasSeo": true,
+      "seoWords": 1411
+    },
+    {
+      "slug": "sha-256-generator",
+      "name": "SHA-256 Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute SHA-256 hashes.",
+      "hasSeo": true,
+      "seoWords": 1469
+    },
+    {
+      "slug": "sha-1-generator",
+      "name": "SHA-1 Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute SHA-1 hashes.",
+      "hasSeo": true,
+      "seoWords": 1612
+    },
+    {
+      "slug": "md5-generator",
+      "name": "MD5 Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute MD5 hashes.",
+      "hasSeo": true,
+      "seoWords": 1614
+    },
+    {
+      "slug": "hmac-generator",
+      "name": "HMAC Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate HMAC signatures.",
+      "hasSeo": true,
+      "seoWords": 1643
+    },
+    {
+      "slug": "crc32-calculator",
+      "name": "CRC32 Calculator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute CRC32 checksums.",
+      "hasSeo": true,
+      "seoWords": 1637
+    },
+    {
+      "slug": "htpasswd-generator",
+      "name": "Htpasswd Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate htpasswd entries.",
+      "hasSeo": true,
+      "seoWords": 1626
+    },
+    {
+      "slug": "basic-auth-generator",
+      "name": "Basic Auth Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Build Basic Auth headers.",
+      "hasSeo": true,
+      "seoWords": 513
+    },
+    {
+      "slug": "pkce-generator",
+      "name": "PKCE Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate PKCE challenges.",
+      "hasSeo": true,
+      "seoWords": 591
+    },
+    {
+      "slug": "oauth-url-generator",
+      "name": "OAuth URL Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Build OAuth authorization URLs.",
+      "hasSeo": true,
+      "seoWords": 194
+    },
+    {
+      "slug": "session-token-decoder",
+      "name": "Session Token Decoder",
+      "category": "Security",
+      "status": "live",
+      "description": "Decode session tokens.",
+      "hasSeo": true,
+      "seoWords": 1623
+    },
+    {
+      "slug": "file-hash-checker",
+      "name": "File Hash Checker",
+      "category": "Security",
+      "status": "live",
+      "description": "Verify file hashes.",
+      "hasSeo": true,
+      "seoWords": 1639
+    },
+    {
+      "slug": "api-key-formatter",
+      "name": "API Key Formatter",
+      "category": "Security",
+      "status": "live",
+      "description": "Format API key strings.",
+      "hasSeo": true,
+      "seoWords": 191
+    },
+    {
+      "slug": "qr-code-generator",
+      "name": "QR Code Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate QR codes from text.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "qr-code-decoder",
+      "name": "QR Code Decoder",
+      "category": "Security",
+      "status": "live",
+      "description": "Decode QR codes from images.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "barcode-generator",
+      "name": "Barcode Generator",
+      "category": "Security",
+      "status": "soon",
+      "description": "Generate 1D/2D barcodes.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "barcode-decoder",
+      "name": "Barcode Decoder",
+      "category": "Security",
+      "status": "soon",
+      "description": "Decode barcode images.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "passphrase-generator",
+      "name": "Passphrase Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Diceware-style memorable passphrases.",
+      "hasSeo": true,
+      "seoWords": 197
+    },
+    {
+      "slug": "password-entropy-calculator",
+      "name": "Password Entropy Calculator",
+      "category": "Security",
+      "status": "live",
+      "description": "Compute Shannon entropy in bits.",
+      "hasSeo": true,
+      "seoWords": 186
+    },
+    {
+      "slug": "password-pattern-analyzer",
+      "name": "Password Pattern Analyzer",
+      "category": "Security",
+      "status": "live",
+      "description": "Detect common patterns and weaknesses.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "common-password-checker",
+      "name": "Common Password Checker",
+      "category": "Security",
+      "status": "live",
+      "description": "Check against a list of common passwords.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "password-length-estimator",
+      "name": "Password Length Estimator",
+      "category": "Security",
+      "status": "live",
+      "description": "Estimate crack time by length.",
+      "hasSeo": true,
+      "seoWords": 187
+    },
+    {
+      "slug": "pin-generator",
+      "name": "PIN Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Random PIN codes of any length.",
+      "hasSeo": true,
+      "seoWords": 184
+    },
+    {
+      "slug": "memorable-password-generator",
+      "name": "Memorable Password Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Word + symbol blended passwords.",
+      "hasSeo": true,
+      "seoWords": 195
+    },
+    {
+      "slug": "password-comparison-tool",
+      "name": "Password Comparison Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "Compare two passwords side by side.",
+      "hasSeo": true,
+      "seoWords": 164
+    },
+    {
+      "slug": "aes-encryption-decryption-tool",
+      "name": "AES Encryption/Decryption Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "AES-GCM encrypt/decrypt in browser.",
+      "hasSeo": true,
+      "seoWords": 208
+    },
+    {
+      "slug": "rsa-key-generator",
+      "name": "RSA Key Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate RSA keypair in browser.",
+      "hasSeo": true,
+      "seoWords": 656
+    },
+    {
+      "slug": "elliptic-curve-key-generator",
+      "name": "Elliptic Curve Key Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Generate ECDSA keypair in browser.",
+      "hasSeo": true,
+      "seoWords": 194
+    },
+    {
+      "slug": "caesar-cipher-tool",
+      "name": "Caesar Cipher Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "Classic shift cipher.",
+      "hasSeo": true,
+      "seoWords": 629
+    },
+    {
+      "slug": "vigenere-cipher-tool",
+      "name": "Vigenère Cipher Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "Polyalphabetic key cipher.",
+      "hasSeo": true,
+      "seoWords": 1685
+    },
+    {
+      "slug": "xor-cipher-tool",
+      "name": "XOR Cipher Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "XOR-based stream cipher.",
+      "hasSeo": true,
+      "seoWords": 192
+    },
+    {
+      "slug": "rail-fence-cipher-tool",
+      "name": "Rail Fence Cipher Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "Zig-zag transposition cipher.",
+      "hasSeo": true,
+      "seoWords": 200
+    },
+    {
+      "slug": "zero-width-character-inserter",
+      "name": "Zero-Width Character Inserter",
+      "category": "Security",
+      "status": "live",
+      "description": "Hide messages in zero-width chars.",
+      "hasSeo": true,
+      "seoWords": 189
+    },
+    {
+      "slug": "jwt-validator",
+      "name": "JWT Validator",
+      "category": "Security",
+      "status": "live",
+      "description": "Validate JWT structure & claims.",
+      "hasSeo": true,
+      "seoWords": 1655
+    },
+    {
+      "slug": "hash-comparison-tool",
+      "name": "Hash Comparison Tool",
+      "category": "Security",
+      "status": "live",
+      "description": "Constant-time hash compare.",
+      "hasSeo": true,
+      "seoWords": 1585
+    },
+    {
+      "slug": "csp-validator",
+      "name": "CSP Validator",
+      "category": "Security",
+      "status": "live",
+      "description": "Validate CSP in browser.",
+      "hasSeo": true,
+      "seoWords": 182
+    },
+    {
+      "slug": "subresource-integrity-generator",
+      "name": "Subresource Integrity Generator",
+      "category": "Security",
+      "status": "live",
+      "description": "Build SRI hashes for scripts.",
+      "hasSeo": true,
+      "seoWords": 189
+    },
+    {
+      "slug": "api-key-format-detector",
+      "name": "API Key Format Detector",
+      "category": "Security",
+      "status": "live",
+      "description": "Detect common API key formats.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "jwt-hs256-verifier",
+      "name": "JWT HS256 Verifier",
+      "category": "Security",
+      "status": "live",
+      "description": "Verify HS256-signed JWTs.",
+      "hasSeo": true,
+      "seoWords": 1637
+    },
+    {
+      "slug": "css-formatter",
+      "name": "CSS Formatter",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Beautify CSS code.",
+      "hasSeo": true,
+      "seoWords": 579
+    },
+    {
+      "slug": "css-minifier",
+      "name": "CSS Minifier",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Minify CSS for production.",
+      "hasSeo": true,
+      "seoWords": 208
+    },
+    {
+      "slug": "box-shadow-generator",
+      "name": "Box Shadow Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Design CSS box-shadows.",
+      "hasSeo": true,
+      "seoWords": 546
+    },
+    {
+      "slug": "flexbox-playground",
+      "name": "Flexbox Playground",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Experiment with flexbox layouts.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "css-flexbox-visual-builder",
+      "name": "CSS Flexbox Visual Builder",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build flexbox layouts visually.",
+      "hasSeo": true,
+      "seoWords": 181
+    },
+    {
+      "slug": "css-grid-generator",
+      "name": "CSS Grid Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build CSS grid layouts.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "css-grid-visual-builder",
+      "name": "CSS Grid Visual Builder",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build grids with a visual editor.",
+      "hasSeo": true,
+      "seoWords": 181
+    },
+    {
+      "slug": "css-animation-generator",
+      "name": "CSS Animation Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Create CSS keyframe animations.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "css-animation-playground",
+      "name": "CSS Animation Playground",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Experiment with CSS animations.",
+      "hasSeo": true,
+      "seoWords": 174
+    },
+    {
+      "slug": "css-clamp-generator",
+      "name": "CSS Clamp Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build clamp() expressions.",
+      "hasSeo": true,
+      "seoWords": 329
+    },
+    {
+      "slug": "css-loader-generator",
+      "name": "CSS Loader Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate CSS loaders.",
+      "hasSeo": true,
+      "seoWords": 177
+    },
+    {
+      "slug": "css-clip-path-generator",
+      "name": "CSS Clip Path Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Design clip-path shapes.",
+      "hasSeo": true,
+      "seoWords": 178
+    },
+    {
+      "slug": "css-masking-generator",
+      "name": "CSS Masking Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build CSS mask styles.",
+      "hasSeo": true,
+      "seoWords": 178
+    },
+    {
+      "slug": "css-counter-style-generator",
+      "name": "CSS Counter Style Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Create @counter-style rules.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "css-custom-properties-inspector",
+      "name": "CSS Custom Properties Inspector",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Inspect CSS variables.",
+      "hasSeo": true,
+      "seoWords": 190
+    },
+    {
+      "slug": "tailwind-class-sorter",
+      "name": "Tailwind Class Sorter",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Sort Tailwind classes.",
+      "hasSeo": true,
+      "seoWords": 193
+    },
+    {
+      "slug": "tailwind-class-merger",
+      "name": "Tailwind Class Merger",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Merge conflicting Tailwind classes.",
+      "hasSeo": true,
+      "seoWords": 175
+    },
+    {
+      "slug": "css-to-tailwind-converter",
+      "name": "CSS to Tailwind Converter",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Convert CSS to Tailwind.",
+      "hasSeo": true,
+      "seoWords": 190
+    },
+    {
+      "slug": "border-radius-generator",
+      "name": "Border Radius Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Design custom border radii.",
+      "hasSeo": true,
+      "seoWords": 197
+    },
+    {
+      "slug": "text-shadow-generator",
+      "name": "Text Shadow Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Design CSS text shadows.",
+      "hasSeo": true,
+      "seoWords": 495
+    },
+    {
+      "slug": "css-triangle-generator",
+      "name": "CSS Triangle Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate CSS triangle shapes.",
+      "hasSeo": true,
+      "seoWords": 211
+    },
+    {
+      "slug": "css-filter-generator",
+      "name": "CSS Filter Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Tune CSS filter values.",
+      "hasSeo": true,
+      "seoWords": 207
+    },
+    {
+      "slug": "css-transform-playground",
+      "name": "CSS Transform Playground",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Experiment with CSS transforms.",
+      "hasSeo": true,
+      "seoWords": 166
+    },
+    {
+      "slug": "css-variables-generator",
+      "name": "CSS Variables Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Create CSS custom properties.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "css-specificity-calculator",
+      "name": "CSS Specificity Calculator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Calculate selector specificity.",
+      "hasSeo": true,
+      "seoWords": 176
+    },
+    {
+      "slug": "css-unit-converter",
+      "name": "CSS Unit Converter",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Convert between CSS units.",
+      "hasSeo": true,
+      "seoWords": 204
+    },
+    {
+      "slug": "cubic-bezier-generator",
+      "name": "Cubic Bezier Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Design cubic-bezier easings.",
+      "hasSeo": true,
+      "seoWords": 206
+    },
+    {
+      "slug": "scrollbar-generator",
+      "name": "Scrollbar Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Style custom scrollbars.",
+      "hasSeo": true,
+      "seoWords": 167
+    },
+    {
+      "slug": "svg-blob-generator",
+      "name": "SVG Blob Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate organic SVG blobs.",
+      "hasSeo": true,
+      "seoWords": 176
+    },
+    {
+      "slug": "svg-wave-generator",
+      "name": "SVG Wave Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate SVG wave dividers.",
+      "hasSeo": true,
+      "seoWords": 171
+    },
+    {
+      "slug": "svg-background-generator",
+      "name": "SVG Background Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate SVG backgrounds.",
+      "hasSeo": true,
+      "seoWords": 170
+    },
+    {
+      "slug": "svg-to-jsx",
+      "name": "SVG to JSX",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Convert SVG to JSX components.",
+      "hasSeo": true,
+      "seoWords": 177
+    },
+    {
+      "slug": "svg-path-editor",
+      "name": "SVG Path Editor",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Edit SVG path data visually.",
+      "hasSeo": true,
+      "seoWords": 183
+    },
+    {
+      "slug": "svg-filter-generator",
+      "name": "SVG Filter Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Build SVG filter effects.",
+      "hasSeo": true,
+      "seoWords": 170
+    },
+    {
+      "slug": "svg-clip-path-generator",
+      "name": "SVG Clip Path Generator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Generate SVG clipPath shapes.",
+      "hasSeo": true,
+      "seoWords": 171
+    },
+    {
+      "slug": "rem-px-converter",
+      "name": "REM ↔ PX Converter",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Convert between rem and px.",
+      "hasSeo": true,
+      "seoWords": 207
+    },
+    {
+      "slug": "clamp-calculator",
+      "name": "Clamp Calculator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Calculate clamp() values.",
+      "hasSeo": true,
+      "seoWords": 199
+    },
+    {
+      "slug": "responsive-breakpoint-tester",
+      "name": "Responsive Breakpoint Tester",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Test responsive breakpoints.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "viewport-size-simulator",
+      "name": "Viewport Size Simulator",
+      "category": "CSS / Frontend",
+      "status": "live",
+      "description": "Preview viewport sizes.",
+      "hasSeo": true,
+      "seoWords": 163
+    },
+    {
+      "slug": "html-formatter",
+      "name": "HTML Formatter",
+      "category": "HTML",
+      "status": "live",
+      "description": "Beautify HTML markup.",
+      "hasSeo": true,
+      "seoWords": 189
+    },
+    {
+      "slug": "html-minifier",
+      "name": "HTML Minifier",
+      "category": "HTML",
+      "status": "live",
+      "description": "Minify HTML output.",
+      "hasSeo": true,
+      "seoWords": 172
+    },
+    {
+      "slug": "html-preview",
+      "name": "HTML Preview",
+      "category": "HTML",
+      "status": "live",
+      "description": "Live preview HTML snippets.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "html-to-jsx",
+      "name": "HTML to JSX",
+      "category": "HTML",
+      "status": "live",
+      "description": "Convert HTML into JSX.",
+      "hasSeo": true,
+      "seoWords": 174
+    },
+    {
+      "slug": "html-to-pug",
+      "name": "HTML to PUG",
+      "category": "HTML",
+      "status": "live",
+      "description": "Convert HTML into Pug.",
+      "hasSeo": true,
+      "seoWords": 176
+    },
+    {
+      "slug": "html-linter",
+      "name": "HTML Linter",
+      "category": "HTML",
+      "status": "live",
+      "description": "Lint HTML markup.",
+      "hasSeo": true,
+      "seoWords": 176
+    },
+    {
+      "slug": "html-table-generator",
+      "name": "HTML Table Generator",
+      "category": "HTML",
+      "status": "live",
+      "description": "Generate HTML tables.",
+      "hasSeo": true,
+      "seoWords": 150
+    },
+    {
+      "slug": "html-entity-reference",
+      "name": "HTML Entity Reference",
+      "category": "HTML",
+      "status": "live",
+      "description": "Browse HTML entities.",
+      "hasSeo": true,
+      "seoWords": 165
+    },
+    {
+      "slug": "html-accessibility-checker",
+      "name": "HTML Accessibility Checker",
+      "category": "HTML",
+      "status": "live",
+      "description": "Audit HTML accessibility.",
+      "hasSeo": true,
+      "seoWords": 177
+    },
+    {
+      "slug": "dom-tree-viewer",
+      "name": "DOM Tree Viewer",
+      "category": "HTML",
+      "status": "live",
+      "description": "Inspect HTML DOM tree.",
+      "hasSeo": true,
+      "seoWords": 172
+    },
+    {
+      "slug": "aria-attribute-generator",
+      "name": "ARIA Attribute Generator",
+      "category": "HTML",
+      "status": "live",
+      "description": "Generate ARIA attributes.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "inline-css-generator",
+      "name": "Inline CSS Generator",
+      "category": "HTML",
+      "status": "live",
+      "description": "Inline styles into HTML.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "table-to-div-converter",
+      "name": "Table to Div Converter",
+      "category": "HTML",
+      "status": "live",
+      "description": "Convert tables to divs.",
+      "hasSeo": true,
+      "seoWords": 178
+    },
+    {
+      "slug": "open-graph-preview",
+      "name": "Open Graph Preview",
+      "category": "HTML",
+      "status": "live",
+      "description": "Preview Open Graph cards.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "twitter-card-preview",
+      "name": "Twitter Card Preview",
+      "category": "HTML",
+      "status": "live",
+      "description": "Preview Twitter cards.",
+      "hasSeo": true,
+      "seoWords": 170
+    },
+    {
+      "slug": "javascript-beautifier",
+      "name": "JavaScript Beautifier",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Beautify JavaScript code.",
+      "hasSeo": true,
+      "seoWords": 180
+    },
+    {
+      "slug": "javascript-minifier",
+      "name": "JavaScript Minifier",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Minify JavaScript code.",
+      "hasSeo": true,
+      "seoWords": 164
+    },
+    {
+      "slug": "js-obfuscator",
+      "name": "JS Obfuscator",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Obfuscate JavaScript code.",
+      "hasSeo": true,
+      "seoWords": 165
+    },
+    {
+      "slug": "es6-to-es5-converter",
+      "name": "ES6 to ES5 Converter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Transpile ES6 to ES5.",
+      "hasSeo": true,
+      "seoWords": 163
+    },
+    {
+      "slug": "typescript-to-javascript",
+      "name": "TypeScript to JavaScript",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Strip TS types to JS.",
+      "hasSeo": true,
+      "seoWords": 163
+    },
+    {
+      "slug": "js-console-playground",
+      "name": "JS Console Playground",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Try JavaScript in-browser.",
+      "hasSeo": true,
+      "seoWords": 144
+    },
+    {
+      "slug": "js-array-formatter",
+      "name": "JS Array Formatter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Format JS array literals.",
+      "hasSeo": true,
+      "seoWords": 163
+    },
+    {
+      "slug": "json-to-js-object",
+      "name": "JSON to JS Object",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Convert JSON to JS object.",
+      "hasSeo": true,
+      "seoWords": 279
+    },
+    {
+      "slug": "js-object-to-json",
+      "name": "JS Object to JSON",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Convert JS object to JSON.",
+      "hasSeo": true,
+      "seoWords": 266
+    },
+    {
+      "slug": "js-regex-builder",
+      "name": "JS Regex Builder",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Build JavaScript regex.",
+      "hasSeo": true,
+      "seoWords": 171
+    },
+    {
+      "slug": "lodash-to-native-converter",
+      "name": "Lodash to Native Converter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Replace Lodash with native JS.",
+      "hasSeo": true,
+      "seoWords": 166
+    },
+    {
+      "slug": "promise-visualizer",
+      "name": "Promise Visualizer",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Visualize promise chains.",
+      "hasSeo": true,
+      "seoWords": 176
+    },
+    {
+      "slug": "import-sorter",
+      "name": "Import Sorter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Sort JS/TS imports.",
+      "hasSeo": true,
+      "seoWords": 166
+    },
+    {
+      "slug": "esm-commonjs-converter",
+      "name": "ESM ↔ CommonJS Converter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Convert between ESM and CJS.",
+      "hasSeo": true,
+      "seoWords": 167
+    },
+    {
+      "slug": "async-await-converter",
+      "name": "Async/Await Converter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Convert promises to async/await.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "debounce-throttle-generator",
+      "name": "Debounce/Throttle Generator",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Generate debounce/throttle helpers.",
+      "hasSeo": true,
+      "seoWords": 167
+    },
+    {
+      "slug": "stack-trace-beautifier",
+      "name": "Stack Trace Beautifier",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Format JS stack traces.",
+      "hasSeo": true,
+      "seoWords": 160
+    },
+    {
+      "slug": "error-decoder",
+      "name": "Error Decoder",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Decode framework error codes.",
+      "hasSeo": true,
+      "seoWords": 172
+    },
+    {
+      "slug": "graphql-query-formatter",
+      "name": "GraphQL Query Formatter",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Format GraphQL queries.",
+      "hasSeo": true,
+      "seoWords": 161
+    },
+    {
+      "slug": "graphql-schema-validator",
+      "name": "GraphQL Schema Validator",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Validate GraphQL schemas.",
+      "hasSeo": true,
+      "seoWords": 162
+    },
+    {
+      "slug": "openapi-swagger-validator",
+      "name": "OpenAPI/Swagger Validator",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Validate OpenAPI specs.",
+      "hasSeo": true,
+      "seoWords": 161
+    },
+    {
+      "slug": "websocket-tester",
+      "name": "WebSocket Tester",
+      "category": "JavaScript / TypeScript",
+      "status": "live",
+      "description": "Test WebSocket connections.",
+      "hasSeo": true,
+      "seoWords": 535
+    },
+    {
+      "slug": "regex-tester",
+      "name": "Regex Tester",
+      "category": "Regex",
+      "status": "live",
+      "description": "Test regular expressions live.",
+      "hasSeo": true,
+      "seoWords": 1785
+    },
+    {
+      "slug": "regex-generator",
+      "name": "Regex Generator",
+      "category": "Regex",
+      "status": "live",
+      "description": "Generate regex from samples.",
+      "hasSeo": true,
+      "seoWords": 1571
+    },
+    {
+      "slug": "regex-cheatsheet",
+      "name": "Regex Cheatsheet",
+      "category": "Regex",
+      "status": "live",
+      "description": "Regex syntax reference.",
+      "hasSeo": true,
+      "seoWords": 1653
+    },
+    {
+      "slug": "regex-explainer",
+      "name": "Regex Explainer",
+      "category": "Regex",
+      "status": "live",
+      "description": "Explain regex patterns.",
+      "hasSeo": true,
+      "seoWords": 1599
+    },
+    {
+      "slug": "regex-replace-tester",
+      "name": "Regex Replace Tester",
+      "category": "Regex",
+      "status": "live",
+      "description": "Test regex replacements.",
+      "hasSeo": true,
+      "seoWords": 1667
+    },
+    {
+      "slug": "regex-library",
+      "name": "Regex Library",
+      "category": "Regex",
+      "status": "live",
+      "description": "Browse common regex recipes.",
+      "hasSeo": true,
+      "seoWords": 1630
+    },
+    {
+      "slug": "regex-visualizer",
+      "name": "Regex Visualizer",
+      "category": "Regex",
+      "status": "live",
+      "description": "Visualize regex flow.",
+      "hasSeo": true,
+      "seoWords": 1659
+    },
+    {
+      "slug": "regex-cheatsheet-search",
+      "name": "Regex Cheatsheet Search",
+      "category": "Regex",
+      "status": "live",
+      "description": "Search regex cheatsheet.",
+      "hasSeo": true,
+      "seoWords": 1613
+    },
+    {
+      "slug": "cron-to-regex",
+      "name": "Cron to Regex",
+      "category": "Regex",
+      "status": "live",
+      "description": "Convert cron expressions to regex.",
+      "hasSeo": true,
+      "seoWords": 1602
+    },
+    {
+      "slug": "sql-formatter",
+      "name": "SQL Formatter",
+      "category": "Database",
+      "status": "live",
+      "description": "Format SQL queries.",
+      "hasSeo": true,
+      "seoWords": 170
+    },
+    {
+      "slug": "sql-validator",
+      "name": "SQL Validator",
+      "category": "Database",
+      "status": "live",
+      "description": "Validate SQL syntax.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "sql-minifier",
+      "name": "SQL Minifier",
+      "category": "Database",
+      "status": "live",
+      "description": "Minify SQL queries.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "sql-beautifier",
+      "name": "SQL Beautifier",
+      "category": "Database",
+      "status": "live",
+      "description": "Beautify SQL queries.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "sql-query-builder",
+      "name": "SQL Query Builder",
+      "category": "Database",
+      "status": "live",
+      "description": "Build SQL queries visually.",
+      "hasSeo": true,
+      "seoWords": 147
+    },
+    {
+      "slug": "csv-to-sql",
+      "name": "CSV to SQL",
+      "category": "Database",
+      "status": "live",
+      "description": "Generate SQL inserts from CSV.",
+      "hasSeo": true,
+      "seoWords": 167
+    },
+    {
+      "slug": "json-to-sql",
+      "name": "JSON to SQL",
+      "category": "Database",
+      "status": "live",
+      "description": "Generate SQL inserts from JSON.",
+      "hasSeo": true,
+      "seoWords": 166
+    },
+    {
+      "slug": "sql-to-json",
+      "name": "SQL to JSON",
+      "category": "Database",
+      "status": "live",
+      "description": "Convert SQL results to JSON.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "mongodb-query-builder",
+      "name": "MongoDB Query Builder",
+      "category": "Database",
+      "status": "live",
+      "description": "Build MongoDB queries.",
+      "hasSeo": true,
+      "seoWords": 140
+    },
+    {
+      "slug": "mongodb-json-converter",
+      "name": "MongoDB JSON Converter",
+      "category": "Database",
+      "status": "live",
+      "description": "Convert between Mongo and JSON.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "prisma-schema-formatter",
+      "name": "Prisma Schema Formatter",
+      "category": "Database",
+      "status": "live",
+      "description": "Format Prisma schemas.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "schema-visualizer",
+      "name": "Schema Visualizer",
+      "category": "Database",
+      "status": "live",
+      "description": "Visualize database schemas.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "sql-to-mongodb-query-converter",
+      "name": "SQL to MongoDB Query Converter",
+      "category": "Database",
+      "status": "live",
+      "description": "Convert SQL to Mongo queries.",
+      "hasSeo": true,
+      "seoWords": 164
+    },
+    {
+      "slug": "graphql-to-rest-mapper",
+      "name": "GraphQL to REST Mapper",
+      "category": "Database",
+      "status": "live",
+      "description": "Map GraphQL to REST endpoints.",
+      "hasSeo": true,
+      "seoWords": 162
+    },
+    {
+      "slug": "user-agent-parser",
+      "name": "User Agent Parser",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Parse user agent strings.",
+      "hasSeo": true,
+      "seoWords": 551
+    },
+    {
+      "slug": "query-string-parser",
+      "name": "Query String Parser",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Parse URL query strings.",
+      "hasSeo": true,
+      "seoWords": 544
+    },
+    {
+      "slug": "query-string-builder",
+      "name": "Query String Builder",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Build URL query strings.",
+      "hasSeo": true,
+      "seoWords": 536
+    },
+    {
+      "slug": "http-header-viewer",
+      "name": "HTTP Header Viewer",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Inspect HTTP headers.",
+      "hasSeo": true,
+      "seoWords": 586
+    },
+    {
+      "slug": "mime-type-checker",
+      "name": "MIME Type Checker",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Look up MIME types.",
+      "hasSeo": true,
+      "seoWords": 543
+    },
+    {
+      "slug": "subnet-calculator",
+      "name": "Subnet Calculator",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Calculate IP subnets.",
+      "hasSeo": true,
+      "seoWords": 575
+    },
+    {
+      "slug": "ipv6-validator",
+      "name": "IPv6 Validator",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Validate IPv6 addresses.",
+      "hasSeo": true,
+      "seoWords": 547
+    },
+    {
+      "slug": "url-shortener-preview",
+      "name": "URL Shortener Preview",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Preview shortened URLs.",
+      "hasSeo": true,
+      "seoWords": 544
+    },
+    {
+      "slug": "slug-to-url",
+      "name": "Slug to URL",
+      "category": "Network / DevOps",
+      "status": "live",
+      "description": "Convert slugs to URLs.",
+      "hasSeo": true,
+      "seoWords": 563
+    },
+    {
+      "slug": "meta-tag-generator",
+      "name": "Meta Tag Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate HTML meta tags.",
+      "hasSeo": true,
+      "seoWords": 134
+    },
+    {
+      "slug": "meta-tag-preview",
+      "name": "Meta Tag Preview",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Preview meta tag output.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "canonical-url-generator",
+      "name": "Canonical URL Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate canonical URLs.",
+      "hasSeo": true,
+      "seoWords": 150
+    },
+    {
+      "slug": "robots-txt-generator",
+      "name": "Robots TXT Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate robots.txt files.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "sitemap-generator",
+      "name": "Sitemap Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate XML sitemaps.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "json-ld-generator",
+      "name": "JSON-LD Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate JSON-LD blocks.",
+      "hasSeo": true,
+      "seoWords": 129
+    },
+    {
+      "slug": "schema-org-reference",
+      "name": "Schema Org Reference",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Browse Schema.org types.",
+      "hasSeo": true,
+      "seoWords": 145
+    },
+    {
+      "slug": "http-status-reference",
+      "name": "HTTP Status Reference",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Browse HTTP status codes.",
+      "hasSeo": true,
+      "seoWords": 148
+    },
+    {
+      "slug": "mime-type-reference",
+      "name": "MIME Type Reference",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Browse MIME type list.",
+      "hasSeo": true,
+      "seoWords": 146
+    },
+    {
+      "slug": "cookie-inspector",
+      "name": "Cookie Inspector",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Inspect browser cookies.",
+      "hasSeo": true,
+      "seoWords": 146
+    },
+    {
+      "slug": "cookie-parser",
+      "name": "Cookie Parser",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Parse Set-Cookie headers.",
+      "hasSeo": true,
+      "seoWords": 149
+    },
+    {
+      "slug": "form-schema-builder",
+      "name": "Form Schema Builder",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Design form schemas.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "utm-builder",
+      "name": "UTM Builder",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Build UTM tracking URLs.",
+      "hasSeo": true,
+      "seoWords": 128
+    },
+    {
+      "slug": "csp-header-generator",
+      "name": "CSP Header Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate CSP headers.",
+      "hasSeo": true,
+      "seoWords": 148
+    },
+    {
+      "slug": "hreflang-generator",
+      "name": "Hreflang Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate hreflang tags.",
+      "hasSeo": true,
+      "seoWords": 156
+    },
+    {
+      "slug": "favicons-meta-generator",
+      "name": "Favicons Meta Generator",
+      "category": "Web / SEO Dev",
+      "status": "live",
+      "description": "Generate favicon meta tags.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "gitignore-generator",
+      "name": ".gitignore Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate .gitignore files.",
+      "hasSeo": true,
+      "seoWords": 135
+    },
+    {
+      "slug": "commit-message-formatter",
+      "name": "Commit Message Formatter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Format commit messages.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "semantic-version-generator",
+      "name": "Semantic Version Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Bump semantic versions.",
+      "hasSeo": true,
+      "seoWords": 133
+    },
+    {
+      "slug": "env-formatter",
+      "name": "ENV Formatter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Clean .env files.",
+      "hasSeo": true,
+      "seoWords": 152
+    },
+    {
+      "slug": "branch-name-generator",
+      "name": "Branch Name Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate branch names.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "conventional-commit-builder",
+      "name": "Conventional Commit Builder",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Build conventional commits.",
+      "hasSeo": true,
+      "seoWords": 133
+    },
+    {
+      "slug": "changelog-generator",
+      "name": "Changelog Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate changelogs.",
+      "hasSeo": true,
+      "seoWords": 152
+    },
+    {
+      "slug": "license-picker",
+      "name": "License Picker",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Pick an open-source license.",
+      "hasSeo": true,
+      "seoWords": 132
+    },
+    {
+      "slug": "readme-generator",
+      "name": "README Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Scaffold README files.",
+      "hasSeo": true,
+      "seoWords": 130
+    },
+    {
+      "slug": "badge-generator",
+      "name": "Badge Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate shields.io badges.",
+      "hasSeo": true,
+      "seoWords": 130
+    },
+    {
+      "slug": "package-name-checker",
+      "name": "Package Name Checker",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Check npm package names.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "diff-checker",
+      "name": "Diff Checker",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Compare two text blocks.",
+      "hasSeo": true,
+      "seoWords": 131
+    },
+    {
+      "slug": "code-compare-tool",
+      "name": "Code Compare Tool",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Diff code snippets.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "word-diff-tool",
+      "name": "Word Diff Tool",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Word-level diff viewer.",
+      "hasSeo": true,
+      "seoWords": 133
+    },
+    {
+      "slug": "diff-merge-tool",
+      "name": "Diff Merge Tool",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Merge diffs interactively.",
+      "hasSeo": true,
+      "seoWords": 135
+    },
+    {
+      "slug": "text-hash-compare",
+      "name": "Text Hash Compare",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Compare text by hash.",
+      "hasSeo": true,
+      "seoWords": 134
+    },
+    {
+      "slug": "line-sorter",
+      "name": "Line Sorter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Sort text lines.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "duplicate-line-remover",
+      "name": "Duplicate Line Remover",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Deduplicate lines.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "tabs-spaces-converter",
+      "name": "Tabs ↔ Spaces Converter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Convert tabs and spaces.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "indentation-formatter",
+      "name": "Indentation Formatter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Fix indentation levels.",
+      "hasSeo": true,
+      "seoWords": 150
+    },
+    {
+      "slug": "case-converter",
+      "name": "Case Converter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Switch between casing styles.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "clipboard-history",
+      "name": "Clipboard History",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Track recent clipboard items.",
+      "hasSeo": true,
+      "seoWords": 130
+    },
+    {
+      "slug": "dev-snippet-manager",
+      "name": "Dev Snippet Manager",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Save and reuse snippets.",
+      "hasSeo": true,
+      "seoWords": 131
+    },
+    {
+      "slug": "smart-paste-cleaner",
+      "name": "Smart Paste Cleaner",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Clean pasted text.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "text-column-formatter",
+      "name": "Text Column Formatter",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Align text into columns.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "unicode-normalizer",
+      "name": "Unicode Normalizer",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Normalize Unicode strings.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "code-snapshot-generator",
+      "name": "Code Snapshot Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Create code screenshots.",
+      "hasSeo": true,
+      "seoWords": 152
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "name": "Lorem Ipsum Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate placeholder text.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "fake-user-generator",
+      "name": "Fake User Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate fake user data.",
+      "hasSeo": true,
+      "seoWords": 158
+    },
+    {
+      "slug": "fake-json-data-generator",
+      "name": "Fake JSON Data Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate fake JSON data.",
+      "hasSeo": true,
+      "seoWords": 161
+    },
+    {
+      "slug": "fake-sql-data-generator",
+      "name": "Fake SQL Data Generator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Generate fake SQL rows.",
+      "hasSeo": true,
+      "seoWords": 160
+    },
+    {
+      "slug": "keyboard-shortcut-cheatsheets",
+      "name": "Keyboard Shortcut Cheatsheets",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Browse keyboard shortcuts.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "package-json-validator",
+      "name": "Package JSON Validator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Validate package.json files.",
+      "hasSeo": true,
+      "seoWords": 151
+    },
+    {
+      "slug": "tsconfig-json-validator",
+      "name": "TSConfig JSON Validator",
+      "category": "Git & Dev Productivity",
+      "status": "live",
+      "description": "Validate tsconfig.json files.",
+      "hasSeo": true,
+      "seoWords": 151
+    },
+    {
+      "slug": "docker-compose-validator",
+      "name": "Docker Compose Validator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Validate docker-compose files.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "kubernetes-yaml-validator",
+      "name": "Kubernetes YAML Validator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Validate Kubernetes manifests.",
+      "hasSeo": true,
+      "seoWords": 155
+    },
+    {
+      "slug": "github-actions-yaml-validator",
+      "name": "GitHub Actions YAML Validator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Validate GitHub Actions workflows.",
+      "hasSeo": true,
+      "seoWords": 156
+    },
+    {
+      "slug": "terraform-hcl-formatter",
+      "name": "Terraform HCL Formatter",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Format Terraform HCL.",
+      "hasSeo": true,
+      "seoWords": 152
+    },
+    {
+      "slug": "env-to-json-converter",
+      "name": ".env to JSON Converter",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Convert .env files to JSON.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "json-to-env-converter",
+      "name": "JSON to .env Converter",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Convert JSON to .env format.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "eslint-config-validator",
+      "name": "ESLint Config Validator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Validate ESLint configs.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "pwa-manifest-generator",
+      "name": "PWA Manifest Generator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Generate PWA manifests.",
+      "hasSeo": true,
+      "seoWords": 134
+    },
+    {
+      "slug": "pwa-manifest-validator",
+      "name": "PWA Manifest Validator",
+      "category": "Config & Infrastructure",
+      "status": "live",
+      "description": "Validate PWA manifests.",
+      "hasSeo": true,
+      "seoWords": 154
+    },
+    {
+      "slug": "cron-expression-builder",
+      "name": "Cron Expression Builder",
+      "category": "Date & Time Dev Utilities",
+      "status": "live",
+      "description": "Build cron expressions.",
+      "hasSeo": true,
+      "seoWords": 552
+    },
+    {
+      "slug": "unix-timestamp-converter",
+      "name": "Unix Timestamp Converter",
+      "category": "Date & Time Dev Utilities",
+      "status": "live",
+      "description": "Convert Unix timestamps.",
+      "hasSeo": true,
+      "seoWords": 528
+    },
+    {
+      "slug": "iso-date-formatter",
+      "name": "ISO Date Formatter",
+      "category": "Date & Time Dev Utilities",
+      "status": "live",
+      "description": "Format ISO dates.",
+      "hasSeo": true,
+      "seoWords": 564
+    },
+    {
+      "slug": "relative-time-generator",
+      "name": "Relative Time Generator",
+      "category": "Date & Time Dev Utilities",
+      "status": "live",
+      "description": "Generate relative time strings.",
+      "hasSeo": true,
+      "seoWords": 540
+    },
+    {
+      "slug": "timezone-converter",
+      "name": "Timezone Converter",
+      "category": "Date & Time Dev Utilities",
+      "status": "live",
+      "description": "Convert between timezones.",
+      "hasSeo": true,
+      "seoWords": 563
+    },
+    {
+      "slug": "local-storage-viewer",
+      "name": "Local Storage Viewer",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Inspect localStorage entries.",
+      "hasSeo": true,
+      "seoWords": 565
+    },
+    {
+      "slug": "local-storage-manager",
+      "name": "Local Storage Manager",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Manage localStorage entries.",
+      "hasSeo": true,
+      "seoWords": 575
+    },
+    {
+      "slug": "session-storage-viewer",
+      "name": "Session Storage Viewer",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Inspect sessionStorage entries.",
+      "hasSeo": true,
+      "seoWords": 541
+    },
+    {
+      "slug": "browser-info-detector",
+      "name": "Browser Info Detector",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Detect browser details.",
+      "hasSeo": true,
+      "seoWords": 564
+    },
+    {
+      "slug": "jwt-local-inspector",
+      "name": "JWT Local Inspector",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Inspect JWTs from storage.",
+      "hasSeo": true,
+      "seoWords": 550
+    },
+    {
+      "slug": "indexeddb-viewer",
+      "name": "IndexedDB Viewer",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Browse IndexedDB stores.",
+      "hasSeo": true,
+      "seoWords": 525
+    },
+    {
+      "slug": "canvas-drawing-tool",
+      "name": "Canvas Drawing Tool",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Draw on an HTML canvas.",
+      "hasSeo": true,
+      "seoWords": 544
+    },
+    {
+      "slug": "webgl-shader-playground",
+      "name": "WebGL Shader Playground",
+      "category": "Browser / Storage Utilities",
+      "status": "live",
+      "description": "Experiment with WebGL shaders.",
+      "hasSeo": true,
+      "seoWords": 581
+    },
+    {
+      "slug": "web-workers-playground",
+      "name": "Web Workers Playground",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Web Worker scripts.",
+      "hasSeo": true,
+      "seoWords": 449
+    },
+    {
+      "slug": "service-worker-inspector",
+      "name": "Service Worker Inspector",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Inspect service workers.",
+      "hasSeo": true,
+      "seoWords": 462
+    },
+    {
+      "slug": "web-share-api-tester",
+      "name": "Web Share API Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Web Share API.",
+      "hasSeo": true,
+      "seoWords": 454
+    },
+    {
+      "slug": "notification-api-tester",
+      "name": "Notification API Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test browser notifications.",
+      "hasSeo": true,
+      "seoWords": 452
+    },
+    {
+      "slug": "geolocation-tester",
+      "name": "Geolocation Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Geolocation API.",
+      "hasSeo": true,
+      "seoWords": 499
+    },
+    {
+      "slug": "device-orientation-tester",
+      "name": "Device Orientation Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test device orientation.",
+      "hasSeo": true,
+      "seoWords": 525
+    },
+    {
+      "slug": "clipboard-api-tester",
+      "name": "Clipboard API Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Clipboard API.",
+      "hasSeo": true,
+      "seoWords": 454
+    },
+    {
+      "slug": "vibration-api-tester",
+      "name": "Vibration API Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Vibration API.",
+      "hasSeo": true,
+      "seoWords": 461
+    },
+    {
+      "slug": "battery-api-checker",
+      "name": "Battery API Checker",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Check Battery API.",
+      "hasSeo": true,
+      "seoWords": 446
+    },
+    {
+      "slug": "network-information-api-tester",
+      "name": "Network Information API Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test Network Information API.",
+      "hasSeo": true,
+      "seoWords": 500
+    },
+    {
+      "slug": "screen-orientation-tester",
+      "name": "Screen Orientation Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test screen orientation API.",
+      "hasSeo": true,
+      "seoWords": 478
+    },
+    {
+      "slug": "picture-in-picture-tester",
+      "name": "Picture-in-Picture Tester",
+      "category": "Browser API Testers",
+      "status": "live",
+      "description": "Test PiP video API.",
+      "hasSeo": true,
+      "seoWords": 468
+    },
+    {
+      "slug": "source-map-decoder",
+      "name": "Source Map Decoder",
+      "category": "Build & Bundle Tools",
+      "status": "live",
+      "description": "Decode JavaScript source maps.",
+      "hasSeo": true,
+      "seoWords": 579
+    },
+    {
+      "slug": "bundle-size-analyzer",
+      "name": "Bundle Size Analyzer",
+      "category": "Build & Bundle Tools",
+      "status": "live",
+      "description": "Analyze bundle size.",
+      "hasSeo": true,
+      "seoWords": 583
+    },
+    {
+      "slug": "tree-shaking-analyzer",
+      "name": "Tree Shaking Analyzer",
+      "category": "Build & Bundle Tools",
+      "status": "live",
+      "description": "Analyze tree-shaking output.",
+      "hasSeo": true,
+      "seoWords": 535
+    },
+    {
+      "slug": "npm-package-size-checker",
+      "name": "npm Package Size Checker",
+      "category": "Build & Bundle Tools",
+      "status": "soon",
+      "description": "Check npm package size.",
+      "hasSeo": true,
+      "seoWords": 528
+    },
+    {
+      "slug": "openapi-to-typescript-generator",
+      "name": "OpenAPI to TypeScript Generator",
+      "category": "Build & Bundle Tools",
+      "status": "live",
+      "description": "Generate TS from OpenAPI.",
+      "hasSeo": true,
+      "seoWords": 547
+    },
+    {
+      "slug": "swagger-to-postman-collection",
+      "name": "Swagger to Postman Collection",
+      "category": "Build & Bundle Tools",
+      "status": "live",
+      "description": "Convert Swagger to Postman.",
+      "hasSeo": true,
+      "seoWords": 560
+    },
+    {
+      "slug": "markdown-previewer",
+      "name": "Markdown Previewer",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Live preview Markdown.",
+      "hasSeo": true,
+      "seoWords": 166
+    },
+    {
+      "slug": "markdown-to-html",
+      "name": "Markdown to HTML",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Render Markdown to HTML.",
+      "hasSeo": true,
+      "seoWords": 168
+    },
+    {
+      "slug": "markdown-formatter",
+      "name": "Markdown Formatter",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Format Markdown documents.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "markdown-toc-generator",
+      "name": "Markdown TOC Generator",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Generate Markdown TOC.",
+      "hasSeo": true,
+      "seoWords": 162
+    },
+    {
+      "slug": "html-to-markdown",
+      "name": "HTML to Markdown",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Convert HTML to Markdown.",
+      "hasSeo": true,
+      "seoWords": 164
+    },
+    {
+      "slug": "markdown-cheatsheet",
+      "name": "Markdown Cheatsheet",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Markdown syntax reference.",
+      "hasSeo": true,
+      "seoWords": 153
+    },
+    {
+      "slug": "markdown-word-counter",
+      "name": "Markdown Word Counter",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Count words in Markdown.",
+      "hasSeo": true,
+      "seoWords": 159
+    },
+    {
+      "slug": "markdown-link-checker",
+      "name": "Markdown Link Checker",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Validate Markdown links.",
+      "hasSeo": true,
+      "seoWords": 161
+    },
+    {
+      "slug": "markdown-image-embedder",
+      "name": "Markdown Image Embedder",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Embed images into Markdown.",
+      "hasSeo": true,
+      "seoWords": 138
+    },
+    {
+      "slug": "markdown-diff-viewer",
+      "name": "Markdown Diff Viewer",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Diff Markdown documents.",
+      "hasSeo": true,
+      "seoWords": 137
+    },
+    {
+      "slug": "markdown-table-formatter",
+      "name": "Markdown Table Formatter",
+      "category": "Markdown",
+      "status": "live",
+      "description": "Format Markdown tables.",
+      "hasSeo": true,
+      "seoWords": 157
+    },
+    {
+      "slug": "ai-prompt-formatter",
+      "name": "AI Prompt Formatter",
+      "category": "AI / Modern Dev Utilities",
+      "status": "live",
+      "description": "Format AI prompts cleanly.",
+      "hasSeo": true,
+      "seoWords": 770
+    },
+    {
+      "slug": "log-formatter",
+      "name": "Log Formatter",
+      "category": "AI / Modern Dev Utilities",
+      "status": "live",
+      "description": "Format and highlight logs.",
+      "hasSeo": true,
+      "seoWords": 752
+    },
+    {
+      "slug": "api-response-visualizer",
+      "name": "API Response Visualizer",
+      "category": "AI / Modern Dev Utilities",
+      "status": "live",
+      "description": "Visualize API responses.",
+      "hasSeo": true,
+      "seoWords": 782
+    }
+  ]
+}

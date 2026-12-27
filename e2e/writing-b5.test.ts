@@ -12,6 +12,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -54,6 +55,7 @@ test.describe("Writing B5 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -83,6 +85,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("sentence-complexity-analyzer estimates clauses per sentence", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("sentence-complexity-analyzer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/sentence-complexity-analyzer`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("The cat sat on the mat. Because it rained, the dog stayed inside and slept.");
     await expect(page.getByTestId("res-sentences")).toHaveText("2");
@@ -103,6 +107,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("sentence-variety-checker measures the spread of sentence lengths", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("sentence-variety-checker"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/sentence-variety-checker`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(VARIED);
     await expect(page.getByTestId("res-stdev")).toHaveText("6.4");
@@ -112,6 +118,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("clarity-score-tool blends its four components into one score", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("clarity-score-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/clarity-score-tool`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(PASSAGE);
     await expect(page.getByTestId("res-score")).toHaveText("78.6");
@@ -121,6 +129,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("vocabulary-richness-scorer reports type-token counts", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("vocabulary-richness-scorer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/vocabulary-richness-scorer`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("a b c a b c a");
     await expect(page.getByTestId("res-words")).toHaveText("7");
@@ -140,6 +150,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("flesch-kincaid-score-calculator shows both Flesch formulas", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("flesch-kincaid-score-calculator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/flesch-kincaid-score-calculator`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(PASSAGE);
     await expect(page.getByTestId("res-fk")).toHaveText("8.7");
@@ -149,6 +161,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("gunning-fog-index-calculator counts complex words and lists them", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("gunning-fog-index-calculator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/gunning-fog-index-calculator`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(PASSAGE);
     await expect(page.getByTestId("res-fog")).toHaveText("10.5");
@@ -158,6 +172,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("smog-index-calculator counts polysyllables and warns on a short sample", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("smog-index-calculator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/smog-index-calculator`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(PASSAGE);
     await expect(page.getByTestId("res-smog")).toHaveText("10.9");
@@ -167,6 +183,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("lexical-diversity-calculator separates tokens and types", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("lexical-diversity-calculator"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/lexical-diversity-calculator`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill("a b c a b c a");
     await expect(page.getByTestId("res-tokens")).toHaveText("7");
@@ -175,6 +193,8 @@ test.describe("Writing B5 — functional results", () => {
   });
 
   test("text-fingerprint-analyzer scores identical texts as fully similar", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("text-fingerprint-analyzer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/text-fingerprint-analyzer`, { waitUntil: "networkidle" });
     await page.getByTestId("in-text").fill(PASSAGE);
     await page.getByTestId("in-compare").fill(PASSAGE);

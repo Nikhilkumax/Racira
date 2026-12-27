@@ -16,6 +16,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -32,6 +33,7 @@ test.describe("Writing B25 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -55,6 +57,8 @@ test.describe("Writing B25 — functional results", () => {
   test.setTimeout(90_000);
 
   test("sales-page-copywriting-tool assembles the nine blocks and checks the problem", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("sales-page-copywriting-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/sales-page-copywriting-tool`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-product").fill("Meridian Kettle");
@@ -97,6 +101,8 @@ test.describe("Writing B25 — functional results", () => {
   });
 
   test("testimonial-formatter builds the wall, the carousel and the pull quote", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("testimonial-formatter"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/testimonial-formatter`, { waitUntil: "networkidle" });
 
     await page
@@ -122,6 +128,8 @@ test.describe("Writing B25 — functional results", () => {
   });
 
   test("brand-voice-guide-builder documents the guide and tests the sample", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("brand-voice-guide-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/brand-voice-guide-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-brand").fill("Meridian");
@@ -155,6 +163,8 @@ test.describe("Writing B25 — functional results", () => {
   });
 
   test("microcopy-library drafts the twelve slots and flags jargon", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("microcopy-library"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/microcopy-library`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-product").fill("Meridian");
@@ -177,6 +187,8 @@ test.describe("Writing B25 — functional results", () => {
   });
 
   test("privacy-policy-template assembles the notice and names a missing purpose", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("privacy-policy-template"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/privacy-policy-template`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-service").fill("Ledgerly");

@@ -135,15 +135,17 @@ const requireFull = process.argv.includes("--require-full");
 
 // ── Load the registry, the SEO entries, and the components ────────────────────
 const registry = loadModule(path.join(ROOT, "src", "domains", "writing", "registry.ts"));
-const toolSeo = loadModule(path.join(ROOT, "src", "domains", "writing", "registry", "tool-seo.ts"));
+const { WRITING_ALLOWLIST } = loadModule(path.join(ROOT, "src", "domains", "writing", "allowlist.ts"));
 const sharedTypes = loadModule(path.join(ROOT, "src", "components", "shared", "seo-types.ts"));
 const SeoContent = loadModule(path.join(ROOT, "src", "components", "shared", "SeoContent.tsx")).default;
-const { RelatedTools } = loadModule(
+const { getPublicWritingSeo, RelatedTools } = loadModule(
   path.join(ROOT, "src", "domains", "writing", "components", "related-tools.tsx"),
 );
 
 const PRIVACY = sharedTypes.PRIVACY_SECURITY_BLOCK;
-const liveTools = registry.allTools.filter((t) => t.status === "live");
+const liveTools = registry.publicWritingCategories.flatMap((category) =>
+  category.tools.map((tool) => ({ ...tool, category: category.name })),
+);
 const liveSlugs = new Set(liveTools.map((t) => t.slug));
 
 // Authored slugs come from the JSON sources, so new batches are picked up with
@@ -157,7 +159,8 @@ const authoredSlugs = fs.existsSync(SOURCE_DIR)
   : [];
 
 const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
-const slugs = only.length ? only : authoredSlugs;
+const slugs = only.length ? only : [...liveSlugs];
+const migratedSlugs = new Set(authoredSlugs);
 
 if (slugs.length === 0) {
   if (requireFull) {
@@ -174,7 +177,7 @@ if (slugs.length === 0) {
 
 for (const slug of slugs) {
   const tool = liveTools.find((t) => t.slug === slug);
-  const seo = toolSeo.getToolSeo(slug);
+  const seo = tool && getPublicWritingSeo(slug, tool.category);
   if (!tool) {
     fail(slug, "not a live registry slug");
     continue;
@@ -185,7 +188,7 @@ for (const slug of slugs) {
   }
 
   const seoHtml = renderToStaticMarkup(
-    React.createElement(SeoContent, { seo, toolName: tool.name, basePath: "/writing" }),
+    React.createElement(SeoContent, { seo, toolName: tool.name, basePath: "/writing", linkableToolSlugs: WRITING_ALLOWLIST }),
   );
   const relatedHtml = renderToStaticMarkup(
     React.createElement(RelatedTools, { currentSlug: slug, category: tool.category }),
@@ -195,9 +198,10 @@ for (const slug of slugs) {
   const detailsCount = count(seoHtml, /<details\b/g);
   const openDetails = count(seoHtml, /<details\b[^>]*\bopen(?=[=\s>])/g);
   const answerNodes = count(seoHtml, /leading-relaxed/g);
-  if (detailsCount !== FAQ_COUNT) fail(slug, `expected ${FAQ_COUNT} collapsed FAQ <details> items, found ${detailsCount}`);
+  const expectedFaqCount = migratedSlugs.has(slug) ? FAQ_COUNT : seo.faqs.length;
+  if (detailsCount !== expectedFaqCount) fail(slug, `expected ${expectedFaqCount} collapsed FAQ <details> items, found ${detailsCount}`);
   if (openDetails !== 0) fail(slug, `${openDetails} FAQ item(s) render open on load`);
-  if (answerNodes !== FAQ_COUNT) fail(slug, `expected ${FAQ_COUNT} FAQ answer nodes in SSR HTML, found ${answerNodes}`);
+  if (answerNodes !== expectedFaqCount) fail(slug, `expected ${expectedFaqCount} FAQ answer nodes in SSR HTML, found ${answerNodes}`);
   const collapsed = detailsCount;
 
   // 2. Related row — exactly 4 live, non-self picks.
@@ -210,6 +214,12 @@ for (const slug of slugs) {
   for (const target of relatedLinks) {
     if (!liveSlugs.has(target)) fail(slug, `related pick "${target}" is not a live writing slug`);
     if (target === slug) fail(slug, "related row links to itself");
+  }
+
+  const editorialLinks = [...seoHtml.matchAll(/href="\/writing\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+  if (new Set(editorialLinks).size < 2) fail(slug, "expected at least two distinct editorial links");
+  for (const target of editorialLinks) {
+    if (!liveSlugs.has(target) || target === slug) fail(slug, `invalid editorial link "${target}"`);
   }
 
   // 3. No emphasis markup anywhere in body copy.

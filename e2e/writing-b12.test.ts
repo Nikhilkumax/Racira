@@ -13,6 +13,7 @@
  * Requires the dev/prod server on port 3002 (see playwright.config.ts).
  */
 import { test, expect } from "@playwright/test";
+import { isWritingAllowed } from "../src/domains/writing/allowlist";
 
 const BASE = "http://localhost:3002";
 
@@ -29,6 +30,7 @@ test.describe("Writing B12 — page contract", () => {
 
   for (const { slug, name } of BATCH) {
     test(`${slug} renders with exactly one h1`, async ({ page }) => {
+      test.skip(!isWritingAllowed(slug), "Hidden from the public Writing routes");
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -52,6 +54,8 @@ test.describe("Writing B12 — functional results", () => {
   test.setTimeout(90_000);
 
   test("scene-and-chapter-organizer totals the board and tallies POVs", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("scene-and-chapter-organizer"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/scene-and-chapter-organizer`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-scenes").fill(
@@ -68,6 +72,8 @@ test.describe("Writing B12 — functional results", () => {
   });
 
   test("draft-versioning-tool records a timeline and the latest delta", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("draft-versioning-tool"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/draft-versioning-tool`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-label").fill("Draft one");
@@ -86,6 +92,8 @@ test.describe("Writing B12 — functional results", () => {
   });
 
   test("plot-point-mapper reports coverage against the chosen structure", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("plot-point-mapper"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/plot-point-mapper`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-notes").fill("Hook: Mara alone on the pier.\nInciting incident: the letter arrives.");
@@ -99,6 +107,8 @@ test.describe("Writing B12 — functional results", () => {
   });
 
   test("story-beat-builder tracks a beat sheet's progress", async ({ page }) => {
+
+    test.skip(!isWritingAllowed("story-beat-builder"), "Hidden from the public Writing routes");
     await page.goto(`${BASE}/writing/story-beat-builder`, { waitUntil: "networkidle" });
 
     await page.getByTestId("in-beat-1").check();

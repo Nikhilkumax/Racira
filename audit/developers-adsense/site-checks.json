@@ -1,0 +1,70 @@
+{
+  "robots": {
+    "status": 200,
+    "body": "User-Agent: *\nAllow: /\nDisallow: /finance/admin\n\nUser-Agent: Googlebot\nUser-Agent: Mediapartners-Google\nAllow: /\nAllow: /ads.txt\nDisallow: /finance/admin\n\nSitemap: https://racira.com/sitemap.xml\n"
+  },
+  "ads": {
+    "status": 200,
+    "body": "google.com, pub-2583149493013973, DIRECT, f08c47fec0942fa0\n"
+  },
+  "pages": {
+    "/developers": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/about": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/contact": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/privacy-policy": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/terms-of-service": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/disclaimer": {
+      "status": 200,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    },
+    "/developers/this-does-not-exist-404": {
+      "status": 410,
+      "hasAdsenseScript": false,
+      "hasAdsenseMeta": false
+    }
+  },
+  "footerLinks": [
+    {
+      "text": "About",
+      "href": "/about"
+    },
+    {
+      "text": "Contact",
+      "href": "/contact"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "text": "Terms of Service",
+      "href": "/terms-of-service"
+    },
+    {
+      "text": "Disclaimer",
+      "href": "/disclaimer"
+    }
+  ],
+  "renderedAdElements": 0
+}
