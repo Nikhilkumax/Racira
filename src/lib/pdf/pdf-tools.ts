@@ -1,5 +1,7 @@
-import { PDFDocument, rgb, StandardFonts, degrees, PDFName, PDFString, PDFDict } from "pdf-lib";
+import { PDFDocument, rgb, StandardFonts, degrees, PDFName, PDFString, PDFHexString, PDFDict, type PDFPage } from "pdf-lib";
 import JSZip from "jszip";
+import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
+import { removePdfMetadata } from "./remove-metadata";
 import { addBatesNumbers, changeBackgroundColor, sanitizePdfBytes, flattenAnnotationsInPdf, generateComicInfoXml, changeTextColor, rotatePdfCustom, dividePdfPages, convertXmlToPdfBytes, flattenPdf, removeAnnotationsFromPdf } from "@/domains/pdf/lib/bento/adapters/bento-processing";
 
 /**
@@ -164,6 +166,7 @@ export type ToolOptions = {
   // ── Bento pilot: rotate-custom ──
   rotateCustomAngle?: number;
   rotateCustomPerPage?: number[];
+  rotateCustomRange?: string;
   // ── Bento pilot: divide-pages ──
   divideMode?: 'vertical' | 'horizontal';
   dividePageRange?: string;
@@ -283,6 +286,17 @@ export function parsePageRange(rangeStr: string, total: number): number[] {
     }
   }
   return Array.from(new Set(indices)).sort((a, b) => a - b);
+}
+
+function selectPdfPages(range: string, total: number): number[] {
+  const normalized = range.trim().replace(/\s*([-,])\s*/g, "$1");
+  if (!PAGE_RANGE_REGEX.test(normalized) || normalized.split(",").some(part => {
+    const [start, end = start] = part.split("-").map(Number);
+    return start < 1 || end < start || end > total;
+  })) throw new Error("Enter a valid page range within pages 1 to " + total + ".");
+  const pages = parsePageRange(normalized, total);
+  if (!pages.length) throw new Error("Select at least one page.");
+  return pages;
 }
 
 /** Parse a page-order string (page numbers in a custom order, may omit some). */
@@ -494,23 +508,20 @@ export async function addBlankPages(
   const total = src.getPageCount();
   const doc = await PDFDocument.create();
   const pages = await doc.copyPages(src, Array.from({ length: total }, (_, i) => i));
-  const ref = pages[0]?.getSize() ?? { width: 612, height: 792 };
-  const insertAt = Math.max(0, Math.min(position, total));
-
-  if (insertAt === 0) {
-    for (let c = 0; c < count; c++) doc.addPage([ref.width, ref.height]);
-    pages.forEach((p) => doc.addPage(p));
-  } else {
-    for (let i = 0; i < pages.length; i++) {
-      doc.addPage(pages[i]);
-      if (i === insertAt - 1) {
-        for (let c = 0; c < count; c++) doc.addPage([ref.width, ref.height]);
-      }
-    }
-    if (insertAt >= total) {
-      for (let c = 0; c < count; c++) doc.addPage([ref.width, ref.height]);
-    }
+  if (!Number.isInteger(position) || position < 0 || position > total) {
+    throw new Error("Choose an insertion position from 0 to " + total + ".");
   }
+  if (!Number.isInteger(count) || count < 1 || count > 1000) {
+    throw new Error("Enter a blank page count from 1 to 1000.");
+  }
+  const reference = pages[Math.max(0, position - 1)];
+  const { width, height } = reference?.getSize() ?? { width: 612, height: 792 };
+  for (const page of pages.slice(0, position)) doc.addPage(page);
+  for (let i = 0; i < count; i++) {
+    const page = doc.addPage([width, height]);
+    if (reference) page.setRotation(reference.getRotation());
+  }
+  for (const page of pages.slice(position)) doc.addPage(page);
   return doc.save();
 }
 
@@ -849,10 +860,15 @@ export async function addTextToPDF(
   const pages = doc.getPages();
   if (pages.length > 0) {
     const page = pages[0];
-    const { height } = page.getSize();
+    const { x, y, width, height } = page.getCropBox();
+    const left = xPos ?? Math.min(50, width / 2);
+    const bottom = yPos ?? height - Math.min(50, height / 2);
+    if (left < 0 || left >= width || bottom < 0 || bottom >= height) {
+      throw new Error("Choose a text position inside the first page.");
+    }
     page.drawText(text, {
-      x: xPos ?? 50,
-      y: yPos ?? height - 50,
+      x: x + left,
+      y: y + bottom,
       size: fontSize,
       font,
       color: colorHex ? hexToRgb(colorHex) : rgb(0, 0, 0),
@@ -1170,25 +1186,31 @@ export async function extractLinks(file: File, onProgress?: ProgressFn): Promise
 //  METADATA
 // ─────────────────────────────────────────────────────────
 
-export async function getMetadata(file: File): Promise<Record<string, any>> {
-  const bytes = await fileToBytes(file);
-  const doc = await loadPdf(bytes);
-  const meta: Record<string, any> = {};
-  meta.title = doc.getTitle();
-  meta.author = doc.getAuthor();
-  meta.subject = doc.getSubject();
-  meta.keywords = doc.getKeywords();
-  meta.creator = doc.getCreator();
-  meta.producer = doc.getProducer();
-  meta.creationDate = doc.getCreationDate();
-  meta.modificationDate = doc.getModificationDate();
-  meta.pageCount = doc.getPageCount();
-  const pages = doc.getPages();
-  meta.sizes = pages.map((p) => {
-    const { width, height } = p.getSize();
-    return { width: Math.round(width), height: Math.round(height) };
-  });
-  return meta;
+export async function getMetadata(file: File) {
+  const doc = await PDFDocument.load(await fileToBytes(file), { updateMetadata: false });
+  return {
+    ...readPdfInfo(doc),
+    pageCount: doc.getPageCount(),
+    sizes: doc.getPages().map(page => page.getSize()),
+  };
+}
+
+function readPdfInfo(doc: PDFDocument) {
+  const info = doc.context.lookup(doc.context.trailerInfo.Info);
+  function read(name: string) {
+    const value = info instanceof PDFDict ? info.lookup(PDFName.of(name)) : undefined;
+    return value instanceof PDFHexString || value instanceof PDFString ? value.decodeText() : undefined;
+  }
+  return {
+    title: read("Title"),
+    author: read("Author"),
+    subject: read("Subject"),
+    keywords: read("Keywords"),
+    creator: read("Creator"),
+    producer: read("Producer"),
+    creationDate: read("CreationDate"),
+    modificationDate: read("ModDate"),
+  };
 }
 
 export async function editMetadata(
@@ -1475,20 +1497,50 @@ export async function base64ToPDF(b64: string): Promise<Uint8Array> {
 
 export async function pdfStatistics(file: File): Promise<Uint8Array> {
   const bytes = await fileToBytes(file);
-  const doc = await loadPdf(bytes);
+  const doc = await PDFDocument.load(bytes, { updateMetadata: false });
   const pages = doc.getPages();
+  const { getDocument, OPS, AnnotationMode } = await getPdfjs();
+  const parsed = await getDocument({ data: bytes.slice() }).promise;
+  let textCharacterCount = 0;
+  let imageCount = 0;
+  const fonts = new Set<string>();
+  try {
+    for (let pageNumber = 1; pageNumber <= parsed.numPages; pageNumber++) {
+      const page = await parsed.getPage(pageNumber);
+      const text = await page.getTextContent();
+      for (const item of text.items) {
+        if ("str" in item && item.str.length) {
+          textCharacterCount += Array.from(item.str).length;
+          fonts.add(item.fontName);
+        }
+      }
+      const { fnArray, argsArray } = await page.getOperatorList({ annotationMode: AnnotationMode.DISABLE });
+      for (const [index, operation] of fnArray.entries()) {
+        if (operation === OPS.paintImageXObject || operation === OPS.paintInlineImageXObject) {
+          imageCount++;
+        } else if (operation === OPS.paintImageXObjectRepeat) {
+          imageCount += Math.floor((argsArray[index]?.at(-1)?.length ?? 0) / 2);
+        } else if (operation === OPS.paintInlineImageXObjectGroup) {
+          imageCount += argsArray[index]?.[1]?.length ?? 0;
+        }
+      }
+      page.cleanup();
+    }
+  } finally {
+    await parsed.destroy();
+  }
   const stats = {
+    ...readPdfInfo(doc),
     pageCount: doc.getPageCount(),
     fileSizeBytes: file.size,
-    fileSizeKB: Math.round(file.size / 1024),
-    fileSizeMB: Math.round((file.size / 1024 / 1024) * 100) / 100,
-    title: doc.getTitle(),
-    author: doc.getAuthor(),
-    producer: doc.getProducer(),
-    creator: doc.getCreator(),
-    creationDate: doc.getCreationDate(),
-    modificationDate: doc.getModificationDate(),
-    pageSize: pages[0] ? (() => { const { width, height } = pages[0].getSize(); return { width: Math.round(width), height: Math.round(height) }; })() : null,
+    fileSizeKB: file.size / 1024,
+    fileSizeMB: file.size / 1024 / 1024,
+    textCharacterCount,
+    fontCount: fonts.size,
+    imageCount,
+    annotationCount: pages.reduce((count, page) => count + (page.node.Annots()?.size() ?? 0), 0),
+    formFieldCount: doc.getForm().getFields().length,
+    pageSize: pages[0]?.getSize() ?? null,
     isEncrypted: doc.isEncrypted,
     approxByteSize: bytes.length,
   };
@@ -1545,18 +1597,14 @@ export async function unlockPDF(file: File, password?: string): Promise<Uint8Arr
 
 
 /** Dispatcher invoked by the workflow context for every tool slug. */
-import { toolStatusMap } from "@/domains/pdf/registry/tools";
-
 export async function processFiles(
   slug: string,
   files: File[],
   options: ToolOptions = {},
   onProgress?: ProgressFn
 ): Promise<ProcessResult> {
-  // ── Centralized gate: soon tools return a standard coming-soon response.
-  // Matches the dev-mode exception in src/app/pdf/[slug]/page.tsx so local
-  // testing of soon tools still works in development.
-  if (toolStatusMap.get(slug) !== "live" && process.env.NODE_ENV !== "development") {
+  const localPreview = typeof window !== "undefined" && isHiddenPdfPreviewEnabled(window.location.host);
+  if (!isPdfAllowed(slug) && !localPreview) {
     return { type: "coming-soon", message: `${slug} is not yet available. Check back soon.`, eta: undefined };
   }
 
@@ -1572,10 +1620,8 @@ export async function processFiles(
       return { type: "coming-soon", message: "Merge is not yet available. Check back soon.", eta: undefined };
 
     case "extract-pages": {
-      const total = await getPageCount(file);
-      const indices = parsePageRange(options.splitRange || options.pagesToKeep || "1", total);
-      const bytes = await fileToBytes(file);
-      const src = await loadPdf(bytes);
+      const src = await loadPdf(await fileToBytes(file));
+      const indices = selectPdfPages(options.splitRange || options.pagesToKeep || "1", src.getPageCount());
       const doc = await PDFDocument.create();
       const pages = await doc.copyPages(src, indices);
       pages.forEach((p) => doc.addPage(p));
@@ -1668,9 +1714,12 @@ export async function processFiles(
     // FIXED: Insert another PDF at a specific position
     case "insert-pdf-at": {
       if (!options.insertPdf) throw new Error("No PDF to insert.");
-      const atPage = (options.atPage || 1) - 1;
+      const atPage = (options.atPage ?? 1) - 1;
       const primaryBytes = await fileToBytes(file);
       const primarySrc = await PDFDocument.load(primaryBytes);
+      if (!Number.isInteger(atPage) || atPage < 0 || atPage > primarySrc.getPageCount()) {
+        throw new Error("Choose a page in the main PDF or the next page number to append.");
+      }
       const secondaryBytes = new Uint8Array(options.insertPdf as ArrayBuffer);
       const secondarySrc = await PDFDocument.load(secondaryBytes);
       const out = await PDFDocument.create();
@@ -1703,6 +1752,10 @@ export async function processFiles(
       const primarySrc = await PDFDocument.load(primaryBytes);
       const sourceBytes = new Uint8Array(options.sourcePdf as ArrayBuffer);
       const sourceSrc = await PDFDocument.load(sourceBytes);
+      if (!Number.isInteger(targetPage) || targetPage < 0 || targetPage >= primarySrc.getPageCount()
+        || !Number.isInteger(sourcePage) || sourcePage < 0 || sourcePage >= sourceSrc.getPageCount()) {
+        throw new Error("Choose a valid page in each PDF.");
+      }
       const out = await PDFDocument.create();
       
       const total = primarySrc.getPageCount();
@@ -1724,33 +1777,32 @@ export async function processFiles(
 
     // FIXED: Scale Content
     case "scale-content": {
-      const factor = (options.scale || 90) / 100;
+      const factor = (options.scale ?? 90) / 100;
+      if (!Number.isFinite(factor) || factor < 0.1 || factor > 2) throw new Error("Choose a scale from 10% to 200%.");
       const bytes = await fileToBytes(file);
       const doc = await PDFDocument.load(bytes);
       for (const page of doc.getPages()) {
-        const offsetX = (page.getWidth() * (1 - factor)) / 2;
-        const offsetY = (page.getHeight() * (1 - factor)) / 2;
-        page.translateContent(offsetX, offsetY);
+        const crop = page.getCropBox();
+        const offsetX = (crop.x + crop.width / 2) * (1 - factor);
+        const offsetY = (crop.y + crop.height / 2) * (1 - factor);
         page.scaleContent(factor, factor);
+        page.translateContent(offsetX, offsetY);
       }
       return pdfOut(doc.save(), "scaled.pdf");
     }
 
     // FIXED: Uniform Page Size
     case "uniform-page-size": {
-      const sizeStr = options.pageSize || "A4";
-      const sizeMap: Record<string, [number, number]> = {
-        "A4": [595.28, 841.89], "Letter": [612, 792],
-        "A3": [841.89, 1190.55], "Legal": [612, 1008]
-      };
-      const [w, h] = sizeMap[sizeStr] || sizeMap["A4"];
+      const size = options.pageSize?.toLowerCase() ?? "a4";
+      const [w, h] = PAGE_SIZES[size] ?? PAGE_SIZES.a4;
       const bytes = await fileToBytes(file);
       const doc = await PDFDocument.load(bytes);
       for (const page of doc.getPages()) {
-        const oldW = page.getWidth();
-        const oldH = page.getHeight();
-        page.setSize(w, h);
-        page.translateContent((w - oldW) / 2, (h - oldH) / 2);
+        const box = page.getMediaBox();
+        const quarterTurn = page.getRotation().angle % 180 !== 0;
+        const [width, height] = quarterTurn ? [h, w] : [w, h];
+        page.setSize(width, height);
+        page.translateContent((width - box.width) / 2, (height - box.height) / 2);
       }
       return pdfOut(doc.save(), "uniform-size.pdf");
     }
@@ -1793,7 +1845,8 @@ export async function processFiles(
     }
 
     case "split-every-n": {
-      const n = options.n || 5;
+      const n = options.n ?? 5;
+      if (!Number.isInteger(n) || n < 1) throw new Error("Enter a positive whole number of pages per part.");
       const bytes = await fileToBytes(file);
       const src = await PDFDocument.load(bytes);
       const totalPages = src.getPageCount();
@@ -2034,7 +2087,7 @@ export async function processFiles(
     case "jpeg-to-pdf":
     case "image-to-pdf":
     case "images-to-pdf": {
-      return pdfOut(await imagesToPDF([file]), "converted.pdf");
+      return pdfOut(await imagesToPDF(files), "converted.pdf");
     }
 
     case "svg-to-pdf": {
@@ -2223,7 +2276,7 @@ export async function processFiles(
       return pdfOut(addPageNumbers(file, options.pageNumberPosition, options.pageNumberStart ?? 1, options.pageNumberFormat || "decimal"), "numbered.pdf");
 
     case "headers-footers":
-      return pdfOut(addHeaderFooter(file, options.watermarkText || "", options.addTextContent || ""), "headers-footers.pdf");
+      return pdfOut(addHeaderFooter(file, options.headerText ?? options.watermarkText ?? "", options.footerText ?? options.addTextContent ?? ""), "headers-footers.pdf");
 
     // FIXED: Add Arrow
     case "add-arrow": {
@@ -2441,12 +2494,23 @@ export async function processFiles(
     }
 
     case "add-stamps": {
-      // FIXED: draws rotated text stamp
       const bytes = await fileToBytes(file);
       const doc = await PDFDocument.load(bytes);
       const page = doc.getPages()[0];
-      const text = (options.addTextContent || "APPROVED").toUpperCase();
-      page.drawText(text, { x: 100, y: 100, size: 48, color: text === "REJECTED" ? rgb(1,0,0) : rgb(0,0,1), rotate: degrees(30), opacity: 0.5 });
+      const text = (options.addTextContent ?? "APPROVED").trim().toUpperCase();
+      if (!text) throw new Error("Enter stamp text.");
+      if (!page) throw new Error("The PDF has no pages.");
+      const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      const crop = page.getCropBox();
+      const textWidth = font.widthOfTextAtSize(text, 1);
+      const size = Math.min(48, (crop.width * 0.8) / (textWidth + 1), (crop.height * 0.8) / (textWidth / 2 + 1));
+      const lineWidth = textWidth * size;
+      page.drawText(text, {
+        x: crop.x + crop.width / 2 - lineWidth * Math.sqrt(3) / 4,
+        y: crop.y + crop.height / 2 - lineWidth / 4,
+        font, size, color: text === "REJECTED" ? rgb(1, 0, 0) : rgb(0, 0, 1),
+        rotate: degrees(30), opacity: 0.5,
+      });
       return pdfOut(doc.save(), "stamped.pdf");
     }
 
@@ -2504,10 +2568,17 @@ export async function processFiles(
       // FIXED: draws initials text at specified coordinates
       const bytes = await fileToBytes(file);
       const doc = await PDFDocument.load(bytes);
-      const page = doc.getPages()[(options.initialsPage || 1) - 1];
-      if (page) {
-        page.drawText(options.initials || "Initials", { x: options.initialsX || 50, y: options.initialsY || 50, size: 24 });
+      const page = doc.getPages()[(options.initialsPage ?? 1) - 1];
+      if (!page) throw new Error("Choose a page in the PDF.");
+      const initials = (options.initials ?? "Initials").trim();
+      if (!initials) throw new Error("Enter the initials to add.");
+      const crop = page.getCropBox();
+      const left = options.initialsX ?? 50;
+      const bottom = options.initialsY ?? 50;
+      if (left < 0 || left >= crop.width || bottom < 0 || bottom >= crop.height) {
+        throw new Error("Choose an initials position inside the selected page.");
       }
+      page.drawText(initials, { x: crop.x + left, y: crop.y + bottom, size: 24 });
       return pdfOut(doc.save(), "with-initials.pdf");
     }
 
@@ -2763,16 +2834,14 @@ export async function processFiles(
 
 
     case "metadata-editor": {
-      // FIXED: updates PDF metadata using options
-      const bytes = await fileToBytes(file);
-      const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-      if (options.metaTitle !== undefined) doc.setTitle(options.metaTitle);
-      if (options.metaAuthor !== undefined) doc.setAuthor(options.metaAuthor);
-      if (options.metaSubject !== undefined) doc.setSubject(options.metaSubject);
-      if (options.metaKeywords !== undefined) doc.setKeywords(options.metaKeywords.split(',').map(s => s.trim()));
-      if (options.metaCreator !== undefined) doc.setCreator(options.metaCreator);
-      if (options.metaProducer !== undefined) doc.setProducer(options.metaProducer);
-      return pdfOut(doc.save(), "metadata-updated.pdf");
+      const doc = await PDFDocument.load(await fileToBytes(file), { updateMetadata: false });
+      if (options.metaTitle?.trim()) doc.setTitle(options.metaTitle);
+      if (options.metaAuthor?.trim()) doc.setAuthor(options.metaAuthor);
+      if (options.metaSubject?.trim()) doc.setSubject(options.metaSubject);
+      if (options.metaKeywords?.trim()) doc.setKeywords([options.metaKeywords]);
+      if (options.metaCreator?.trim()) doc.setCreator(options.metaCreator);
+      if (options.metaProducer?.trim()) doc.setProducer(options.metaProducer);
+      return pdfOut(doc.save({ updateFieldAppearances: false }), "metadata-updated.pdf");
     }
 
     // ── ANALYSIS & INSPECTION ───────────────────────────────
@@ -3006,32 +3075,36 @@ export async function processFiles(
       return { type: "coming-soon", message: "PDF Booklet Maker is not yet available. Check back soon.", eta: undefined };
     }
     case "n-up-layout": {
-      const nupCols = options.cols || 2;
-      const nupRows = options.rows || 2;
-      const nupN = nupCols * nupRows;
-      const nupBytes = await fileToBytes(file);
-      const nupSrcDoc = await PDFDocument.load(nupBytes);
-      const nupOutDoc = await PDFDocument.create();
-      const nupPages = nupSrcDoc.getPages();
-      const nupPgW = 595.28; const nupPgH = 841.89;
-      const nupCellW = nupPgW / nupCols; const nupCellH = nupPgH / nupRows;
-      let nupOutPage: any = null;
-      let nupCount = 0;
-      for (let i = 0; i < nupPages.length; i++) {
-        if (nupCount % nupN === 0) nupOutPage = nupOutDoc.addPage([nupPgW, nupPgH]);
-        const r = Math.floor((nupCount % nupN) / nupCols);
-        const c = (nupCount % nupN) % nupCols;
-        const srcPg = nupPages[i];
-        const embedded = await nupOutDoc.embedPage(srcPg);
-        const scale = Math.min(nupCellW / srcPg.getWidth(), nupCellH / srcPg.getHeight());
-        const drawW = srcPg.getWidth() * scale;
-        const drawH = srcPg.getHeight() * scale;
-        const x = c * nupCellW + (nupCellW - drawW) / 2;
-        const y = nupPgH - ((r + 1) * nupCellH) + (nupCellH - drawH) / 2;
-        nupOutPage.drawPage(embedded, { x, y, width: drawW, height: drawH });
-        nupCount++;
+      const grids: Record<number, [number, number]> = { 2: [2, 1], 4: [2, 2], 6: [2, 3], 9: [3, 3], 16: [4, 4] };
+      const [columns, rows] = grids[options.nup ?? 2] ?? grids[2];
+      const perSheet = columns * rows;
+      const input = await PDFDocument.load(await fileToBytes(file));
+      const output = await PDFDocument.create();
+      const [sheetWidth, sheetHeight] = PAGE_SIZES.a4;
+      const cellWidth = sheetWidth / columns;
+      const cellHeight = sheetHeight / rows;
+      let sheet: PDFPage | undefined;
+      for (const [index, page] of input.getPages().entries()) {
+        const slot = index % perSheet;
+        if (!sheet || slot === 0) sheet = output.addPage([sheetWidth, sheetHeight]);
+        if (!page.node.Contents()) continue;
+        const { x, y, width, height } = page.getCropBox();
+        const embedded = await output.embedPage(page, { left: x, bottom: y, right: x + width, top: y + height });
+        const angle = -page.getRotation().angle;
+        const quarterTurn = angle % 180 !== 0;
+        const visibleWidth = quarterTurn ? height : width;
+        const visibleHeight = quarterTurn ? width : height;
+        const scale = Math.min(cellWidth / visibleWidth, cellHeight / visibleHeight);
+        const centerX = ((slot % columns) + 0.5) * cellWidth;
+        const centerY = sheetHeight - (Math.floor(slot / columns) + 0.5) * cellHeight;
+        const radians = angle * Math.PI / 180;
+        sheet.drawPage(embedded, {
+          x: centerX - (width * Math.cos(radians) - height * Math.sin(radians)) * scale / 2,
+          y: centerY - (width * Math.sin(radians) + height * Math.cos(radians)) * scale / 2,
+          xScale: scale, yScale: scale, rotate: degrees(angle),
+        });
       }
-      return pdfOut(nupOutDoc.save(), "n-up.pdf");
+      return pdfOut(output.save(), "n-up.pdf");
     }
     case "interleave": {
       return { type: "coming-soon", message: "PDF Interleave is not yet available. Check back soon.", eta: undefined };
@@ -3228,15 +3301,7 @@ export async function processFiles(
       return { type: "coming-soon", message: "Grayscale PDF is not yet available. Check back soon.", eta: undefined };
 
     case "remove-metadata": {
-      const rmBytes = await fileToBytes(file);
-      const rmDoc = await PDFDocument.load(rmBytes);
-      rmDoc.setTitle("");
-      rmDoc.setAuthor("");
-      rmDoc.setSubject("");
-      rmDoc.setKeywords([]);
-      rmDoc.setCreator("");
-      rmDoc.setProducer("");
-      return pdfOut(rmDoc.save(), "metadata-stripped.pdf");
+      return pdfOut(removePdfMetadata(await fileToBytes(file)), "metadata-stripped.pdf");
     }
 
     case "pdf-statistics":
@@ -3286,14 +3351,24 @@ export async function processFiles(
       return pdfOut(
         flattenAnnotationsInPdf(file),
         "annotations-flattened.pdf"
-      );    case "rotate-custom":
+      );
+    case "rotate-custom": {
+      const angle = options.rotateCustomAngle ?? 45;
+      if (!Number.isFinite(angle) || Math.abs(angle) > 360) throw new Error("Enter an angle from -360 to 360 degrees.");
+      let rotations = options.rotateCustomPerPage;
+      if (options.rotateCustomRange?.trim()) {
+        const count = await getPageCount(file);
+        const selected = new Set(selectPdfPages(options.rotateCustomRange, count));
+        rotations = Array.from({ length: count }, (_, index) => selected.has(index) ? angle : 0);
+      }
       return pdfOut(
         rotatePdfCustom(file, {
-          angle: options.rotateCustomAngle ?? 45,
-          rotations: options.rotateCustomPerPage,
+          angle,
+          rotations,
         }),
         "rotated-custom.pdf"
       );
+    }
 
     case "divide-pages":
       return pdfOut(

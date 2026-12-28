@@ -29,6 +29,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   trailingSlash: false,
+  skipTrailingSlashRedirect: true,
   productionBrowserSourceMaps: false,
   transpilePackages: ['onnxruntime-web', '@mintplex-labs/piper-tts-web'],
   images: {
@@ -164,6 +165,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Let PDF middleware decide availability before canonicalizing a trailing slash.
+      {
+        source: '/:path((?!pdf(?:/|$)|edit-pdf-viewer(?:/|$)|pdfjs-viewer(?:/|$)|api/(?:timestamp|ca-chain)(?:/|$))[^/]+(?:/[^/]+)*)/',
+        destination: '/:path',
+        permanent: true,
+      },
       {
         source: '/terms',
         destination: '/terms-of-service',

@@ -27,7 +27,7 @@ import { hasAudioToolImplementation } from "@/domains/audio/components/tools/imp
 import { allTools as writingAllTools, publicWritingCategories } from "@/domains/writing/registry";
 import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
 import { categories as typoCategories } from "@/domains/typography/registry";
-import { tools as pdfTools } from "@/domains/pdf/registry/tools";
+import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS, validatePdfAllowlist } from "@/domains/pdf/registry/tools";
 import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
 import { TOOLS_BY_SLUG as cadToolsBySlug, publicCadTools, publicCadCategories } from "@/domains/cad/registry";
 import { CATEGORIES as gamesCategories, slugify as gameSlugify } from "@/domains/games/registry";
@@ -153,19 +153,10 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 7. PDF
-  const pdfLiveTools = Array.from(new Set(
-    pdfTools.filter((t) => isLiveTool(t, "pdf")).map((t) => t.slug)
-  )).sort();
-  const pdfSubNames = Array.from(new Set(pdfTools.map((t) => t.subCategory).filter(Boolean)));
-  const pdfCats: string[] = [];
-  for (const sub of pdfSubNames) {
-    const slug = toSlug(sub as string);
-    const hasLive = pdfTools.some((t) => t.subCategory === sub && isLiveTool(t, "pdf"));
-    if (hasLive) pdfCats.push(slug);
-  }
-  manifest["pdf"] = {
-    tools: pdfLiveTools,
-    categories: Array.from(new Set(pdfCats)).sort(),
+  validatePdfAllowlist();
+  manifest.pdf = {
+    tools: LIVE_PDF_TOOLS.map(tool => tool.slug).sort(),
+    categories: [...LIVE_PDF_SUBCATEGORIES.keys()].sort(),
   };
 
   // 8. CAD

@@ -5,6 +5,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useState, useCallback, useRef, type ComponentType } from "react";
 import { tools } from "@/domains/pdf/registry/tools";
+import { isPdfAllowed } from "@/domains/pdf/allowlist";
 import { getToolConfig } from "@/domains/pdf/registry/tool-config";
 import type { ToolSeo } from "@/domains/pdf/registry/tool-seo";
 import { useToolWorkflow } from "@/lib/pdf/ToolWorkflowContext";
@@ -103,10 +104,11 @@ import DefaultToolOptions from "@/domains/pdf/components/tool-options/DefaultToo
  * The tool UI card (ToolWorkArea) manages its own state machine:
  *   IDLE → FILES_SELECTED → PROCESSING → COMPLETE / ERROR
  */
-const ToolPage = ({ seo }: { seo?: ToolSeo }) => {
+const ToolPage = ({ seo, allowPreview = false }: { seo?: ToolSeo; allowPreview?: boolean }) => {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
-  const tool = tools.find((t) => (t as any).slug === slug);
+  const isAvailable = isPdfAllowed(slug) || (process.env.NODE_ENV === "development" && allowPreview);
+  const tool = isAvailable ? tools.find(t => t.slug === slug) : undefined;
 
   const {
     files,
@@ -137,7 +139,7 @@ const ToolPage = ({ seo }: { seo?: ToolSeo }) => {
   }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Editor-tools file loading ──────────────────────────────
-  const isEditorTool = slug
+  const isEditorTool = tool
     ? ["split", "delete-pages", "organize-pages", "rotate", "add-text", "headers-footers", "add-watermark", "crop-pages"].includes(slug)
     : false;
 

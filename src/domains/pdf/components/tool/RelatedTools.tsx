@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { tools, type Tool } from "@/domains/pdf/registry/tools";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
+import { LIVE_PDF_TOOLS, type Tool } from "@/domains/pdf/registry/tools";
 
 interface RelatedToolsProps {
   /** The current tool's slug — excluded from suggestions. */
@@ -12,7 +11,6 @@ interface RelatedToolsProps {
 /** Maximum cards shown. */
 const MAX_RELATED = 6;
 
-const LIVE_PDF_TOOLS = tools.filter((t) => isLiveTool(t, "pdf"));
 const LIVE_SUBCATEGORIES = Array.from(
   new Set(LIVE_PDF_TOOLS.map((t) => t.subCategory).filter(Boolean))
 ) as string[];

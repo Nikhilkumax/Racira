@@ -1,24 +1,21 @@
 import ClientGrid from "@/domains/pdf/components/ClientGrid";
 import { CategorySearch } from "@/components/CategorySearch";
-import { SEARCH_REGISTRY } from "@/domains/pdf/registry/tools";
-import { tools as PDF_TOOLS } from "@/domains/pdf/registry/tools";
-import { onlyLive } from "@/lib/tools/liveToolFilters";
+import { LIVE_PDF_TOOLS, SEARCH_REGISTRY } from "@/domains/pdf/registry/tools";
 
-// Live/discoverable count only — "soon" registry entries are excluded.
-const LIVE_PDF_COUNT = onlyLive(PDF_TOOLS).length;
+const LIVE_PDF_COUNT = LIVE_PDF_TOOLS.length;
 
 const Index = () => {
   return (
     <main>
       {/* Hero */}
       <section className="pt-12 pb-8 sm:pt-16 sm:pb-10">
-        <div className="racira-page-container text-center">
+        <div className="racira-page-container">
           <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
             {LIVE_PDF_COUNT} Free PDF Tools —{" "}
-            <span className="hero-gradient-text">Merge, Split & Compress</span>
+            <span className="hero-gradient-text">Split, Convert & Edit</span>
           </h1>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-            Professional-grade tools to merge, split, compress, and edit PDF documents securely. No signup required.
+          <p className="text-base text-muted-foreground mb-6">
+            Split pages, convert PDFs, and edit documents in your browser without signing up.
           </p>
           <CategorySearch
             categorySlug="pdf"

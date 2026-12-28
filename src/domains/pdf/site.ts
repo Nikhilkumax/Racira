@@ -9,7 +9,7 @@ import { defineSiteIdentity, type SiteIdentity } from "@/lib/site-identity";
 export const PDF_SITE: SiteIdentity = defineSiteIdentity({
   domain: "pdf",
   /** Default <title> / og:title / twitter:title for /pdf. */
-  title: "Racira PDF — Free Online PDF Tools. Merge, Split & Compress",
+  title: "Racira PDF — Free Online PDF Tools. Split, Convert & Edit",
   /** Footer copyright brand name — matches the header brand mark (Racira + PDF). */
   copyrightName: "Racira PDF",
   /** Preserves the footer's existing closing sentence verbatim. */

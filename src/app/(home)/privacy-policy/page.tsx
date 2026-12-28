@@ -37,22 +37,6 @@ const PrivacyPolicy = () => (
       </p>
       <ul>
         <li>
-          <strong>PDF cryptographic timestamping (<code>/api/timestamp</code> &rarr; FreeTSA):</strong>{" "}
-          Our server-side proxy route accepts an RFC 3161 Time Stamp Query containing a
-          SHA-256 hash of a file (not the file contents) and forwards it to{" "}
-          <code>freetsa.org</code> to avoid browser CORS blocks; the standalone TSA
-          timestamp tool is currently marked coming soon, while the live Add Timestamp
-          tool edits PDF metadata locally in your browser.
-        </li>
-        <li>
-          <strong>Certificate authority lookups (<code>/api/ca-chain</code>):</strong>{" "}
-          A server-side proxy route fetches public CA certificate or CRL files over HTTPS
-          from an allowlist of Certificate Authorities (DigiCert, Sectigo/USERTrust/InCommon,
-          Entrust, Microsoft, and GlobalSign) with no user document sent; this route is
-          present for PDF signature validation and is not currently called by active
-          public PDF tools.
-        </li>
-        <li>
           <strong>Admin SEO scraping routes (<code>/api/seo/sieve/*</code>):</strong>{" "}
           Protected by admin authentication and inaccessible to regular visitors, these
           server routes forward admin-initiated scraping jobs to{" "}

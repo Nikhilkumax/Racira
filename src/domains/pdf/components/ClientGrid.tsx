@@ -1,19 +1,15 @@
 "use client";
 
-import { tools } from "@/domains/pdf/registry/tools";
+import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS } from "@/domains/pdf/registry/tools";
 import { CategorySection } from "@/components/shared/CategorySection";
-import { onlyLive } from "@/lib/tools/liveToolFilters";
 import { useMemo } from "react";
-
-/** Only live tools per subcategory — counts always match the hero total. */
-const LIVE_TOOLS = onlyLive(tools);
 
 export default function ClientGrid() {
   const sections = useMemo(() => {
-    return Array.from(new Set(LIVE_TOOLS.map((t) => t.subCategory).filter(Boolean))).map(
+    return Array.from(LIVE_PDF_SUBCATEGORIES.values()).map(
       (subCategory) => ({
-        title: subCategory as string,
-        tools: LIVE_TOOLS.filter((t) => t.subCategory === subCategory) as any,
+        title: subCategory,
+        tools: LIVE_PDF_TOOLS.filter((t) => t.subCategory === subCategory),
       })
     );
   }, []);

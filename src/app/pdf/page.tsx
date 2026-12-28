@@ -4,7 +4,7 @@ import { PDF_SITE } from "@/domains/pdf/site";
 
 export const metadata: Metadata = {
   title: PDF_SITE.title,
-  description: "Free browser-based PDF tools — merge, split, compress, convert, and edit PDFs privately with no signup.",
+  description: "Free browser-based PDF tools — split pages, convert PDFs, and edit documents privately with no signup.",
   alternates: {
     canonical: "/pdf",
   },

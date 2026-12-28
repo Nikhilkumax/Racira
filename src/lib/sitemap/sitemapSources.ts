@@ -12,7 +12,7 @@ import { categories as IMAGE_CATS } from "@/domains/image/registry";
 import { CATEGORIES as PHOTO_CATS, ALL_TOOLS as PHOTO_TOOLS } from "@/domains/photo/registry";
 import { CATEGORIES as SEO_CATS, TOOL_BY_SLUG as SEO_TOOL_MAP } from "@/domains/seo/registry";
 import { publicWritingCategories } from "@/domains/writing/registry";
-import { tools as PDF_TOOLS } from "@/domains/pdf/registry/tools";
+import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS } from "@/domains/pdf/registry/tools";
 import { TOOLS as VIDEO_TOOLS, CATEGORY_ORDER as VIDEO_CAT_ORDER } from "@/domains/video/registry";
 import { publicTools as DEV_TOOLS, categories as DEV_CATS, categorySlug as devCategorySlug } from "@/domains/developers/registry";
 import { CATEGORIES as PRODUCTIVITY_CATS } from "@/domains/productivity/registry";
@@ -244,10 +244,10 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "pdf",
-    getCategorySlugs: () => Array.from(new Set(PDF_TOOLS.map(t => t.subCategory).filter(Boolean))).map(s => toSlug(s as string)),
+    getCategorySlugs: () => [...LIVE_PDF_SUBCATEGORIES.keys()],
     getEntriesForCategory: (categorySlug) =>
-      PDF_TOOLS
-        .filter(t => isLiveTool(t) && !isHeldBack("pdf", t.slug) && t.subCategory && toSlug(t.subCategory) === categorySlug)
+      LIVE_PDF_TOOLS
+        .filter(t => t.subCategory && toSlug(t.subCategory) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/pdf/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {
