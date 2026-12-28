@@ -9,6 +9,7 @@ import { isAudioAllowed } from "@/domains/audio/allowlist";
 import { isColorAllowed } from "@/domains/colors/allowlist";
 import { isCadAllowed } from "@/domains/cad/allowlist";
 import { isColorHeld } from "@/domains/colors/hold";
+import { isRetiredPath } from "./retiredRoutes";
 
 const holdbackMap: Record<string, Set<string>> = {};
 for (const [domain, slugs] of Object.entries(
@@ -26,6 +27,7 @@ const crossDomainMap = crossDomainCanonical as Record<
 
 export function getCrossDomainCanonical(slug: string) {
   const entry = crossDomainMap[slug];
+  if (entry && isRetiredPath(`/${entry.canonicalDomain}`)) return undefined;
   if (entry?.canonicalDomain === "developers" && !isDeveloperAllowed(slug)) return undefined;
   if (entry?.canonicalDomain === "audio" && !isAudioAllowed(slug)) return undefined;
   if (entry?.canonicalDomain === "colors" && !isColorAllowed(slug)) return undefined;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { RelatedToolLink } from "@/types/finance/db";
+import { isRetiredHref } from "@/lib/tools/retiredRoutes";
 
 export function RelatedToolsCard({
   tools,
@@ -9,7 +10,8 @@ export function RelatedToolsCard({
 }) {
   if (!tools || tools.length === 0) return null;
 
-  const items = tools.slice(0, 2);
+  const items = tools.filter((tool) => !isRetiredHref(tool.href)).slice(0, 2);
+  if (items.length === 0) return null;
 
   return (
     <section

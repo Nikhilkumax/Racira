@@ -25,6 +25,7 @@ import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
 import { isAliasSlug } from "@/domains/calculator/canonicalSlugs";
 import { toSlug } from "@/lib/utils/slug";
 import crossDomainCanonical from "@/lib/tools/crossDomainCanonical.json";
+import { isRetiredHref, isRetiredPath } from "@/lib/tools/retiredRoutes";
 
 // Only genuinely-built tools are sitemapped. `isLiveTool` enforces status === "live"
 // AND excludes the known calculator stub slugs (Value A/B template / no wired component).
@@ -63,7 +64,7 @@ const isNonCanonical = (domain: string, slug: string) => crossDomainNonCanonical
 
 // Public sitemap keys — only these domains appear in the sitemap index.
 // Hidden domains (3d, animator, design, image, photo, seo, video, productivity,
-// games) are excluded: their pages are noindexed and should not be crawled.
+// games) are retired: their pages return 404 and should not be crawled.
 const PUBLIC_SITEMAP_KEYS = new Set([
   "calculators",
   "audio",
@@ -323,8 +324,14 @@ const allSources: SitemapSource[] = [
 ];
 
 // Public domains only — hidden domains (3d, animator, design, image, photo, seo,
-// video, productivity, games) are noindexed and must not appear in the sitemap index.
-export const sitemapSources: SitemapSource[] = allSources.filter(s => PUBLIC_SITEMAP_KEYS.has(s.key));
+// video, productivity, games) return 404 and must not appear in the sitemap index.
+export const sitemapSources: SitemapSource[] = allSources
+  .filter(s => PUBLIC_SITEMAP_KEYS.has(s.key) && !isRetiredPath(`/${s.key}`))
+  .map(source => ({
+    ...source,
+    getEntriesForCategory: (categorySlug: string) => source.getEntriesForCategory(categorySlug)
+      .filter(entry => !isRetiredHref(entry.loc)),
+  }));
 
 // Helper: safely convert Map or Array to Array for SEO
 function ARRAY_FROM_CATS(cats: any): any[] {

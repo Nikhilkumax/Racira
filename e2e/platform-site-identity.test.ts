@@ -22,6 +22,7 @@
  * keeps this sweep exhaustive rather than best-effort.
  */
 import { test, expect } from "@playwright/test";
+import { isRetiredPath } from "../src/lib/tools/retiredRoutes";
 
 const BASE = "http://localhost:3002";
 
@@ -87,6 +88,12 @@ test.describe("Platform-wide site-identity sentinel scan", () => {
   for (const { route, copyrightName } of DOMAIN_ROUTES) {
     test(`${route}: identity surfaces carry the brand, never a sentinel string`, async ({ page }) => {
       const res = await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded" });
+      if (isRetiredPath(route)) {
+        expect(res?.status(), `${route} is retired`).toBe(404);
+        await expect(page.locator("h1")).toHaveText("404 - Page Not Found");
+        await expect(page.locator('script[src*="googlesyndication"]')).toHaveCount(0);
+        return;
+      }
       expect(res?.status(), `${route} must respond OK`).toBeLessThan(400);
 
       const title = await page.title();
@@ -136,7 +143,12 @@ test.describe("Platform-wide site-identity sentinel scan", () => {
       { route: "/colors", token: "Racira Colors" },
     ];
     for (const { route, token } of footerBrandChecks) {
-      await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded" });
+      const res = await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded" });
+      if (isRetiredPath(route)) {
+        expect(res?.status(), `${route} is retired`).toBe(404);
+        await expect(page.locator("footer")).toHaveCount(0);
+        continue;
+      }
       const footer = await footerText(page);
       expect(footer, `${route} footer must contain the brand token "${token}"`).toContain(token);
     }

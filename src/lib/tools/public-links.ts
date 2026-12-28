@@ -9,6 +9,7 @@ import { publicColorCategories } from "@/domains/colors/registry";
 import { isCadAllowed } from "@/domains/cad/allowlist";
 import { publicCadCategories } from "@/domains/cad/registry";
 import { toSlug } from "@/lib/utils/slug";
+import { isRetiredPath } from "./retiredRoutes";
 
 const publicDeveloperCategories = new Set(developerCategories.map(categorySlug));
 const publicAudioCategories = new Set(audioCategories.map(({ name }) => toSlug(name)));
@@ -38,6 +39,7 @@ export function stripHiddenToolLinks(html: string): string {
     }
 
     if (!["racira.com", "www.racira.com"].includes(url.hostname)) return anchor;
+    if (isRetiredPath(url.pathname)) return label;
     if (segments.length === 1) return anchor;
     const [domain, slug] = segments;
     if (domain === "developers") {

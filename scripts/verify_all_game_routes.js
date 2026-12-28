@@ -1,4 +1,7 @@
 const http = require('http');
+const assert = require('node:assert/strict');
+require('tsx/cjs');
+const { isRetiredPath } = require('../src/lib/tools/retiredRoutes.ts');
 const { CATEGORIES } = require('../src/data/games/games');
 
 function slugify(name) {
@@ -26,19 +29,20 @@ async function main() {
   // Check all 84 (1 index + 83 subcategories)
   const results = await Promise.all(routes.map(fetchStatus));
 
-  const ok = results.filter(r => r.status === 200);
-  const bad = results.filter(r => r.status !== 200);
+  const expectedStatus = path => isRetiredPath(path) ? 404 : 200;
+  const ok = results.filter(r => r.status === expectedStatus(r.path));
+  const bad = results.filter(r => r.status !== expectedStatus(r.path));
 
   console.log(`Total routes checked: ${results.length}`);
-  console.log(`200 OK: ${ok.length}`);
-  console.log(`Non-200: ${bad.length}`);
+  console.log(`Expected status (${expectedStatus('/games')}): ${ok.length}`);
+  console.log(`Unexpected status: ${bad.length}`);
   if (bad.length > 0) {
     console.log('\nFailing routes:');
     bad.forEach(r => console.log(`  ${r.status}  ${r.path}`));
   }
 
-  // DOM sample: fetch 5 game cards from one subcategory page
-  console.log('\n=== DOM SAMPLE: /games/puzzle-games/number-puzzles (5 game cards) ===');
+  // Retired subcategories must not emit cards or Coming Soon content.
+  console.log('\n=== RETIRED DOM: /games/puzzle-games/number-puzzles ===');
   const domReq = await new Promise((resolve) => {
     http.get('http://localhost:3002/games/puzzle-games/number-puzzles', (res) => {
       let body = '';
@@ -52,6 +56,9 @@ async function main() {
   const badges = [...domReq.matchAll(/Coming Soon/g)];
   console.log(`Game card titles found: ${cardMatches.length}`);
   console.log(`"Coming Soon" badges found: ${badges.length}`);
+  assert.equal(cardMatches.length, 0, 'Retired subcategory must not emit game cards');
+  assert.equal(badges.length, 0, 'Retired subcategory must not emit Coming Soon');
+  assert.equal(bad.length, 0, 'All retired game routes must return 404');
   cardMatches.slice(0, 5).forEach((m, i) => console.log(`  Card ${i+1}: title="${m[1].trim()}"`));
 }
 

@@ -12,18 +12,9 @@ import { GET as getPagesSitemap } from "../src/app/sitemap-pages.xml/route";
 import { GET as getCalcCategoriesSitemap } from "../src/app/sitemap-calculator-categories.xml/route";
 import { GET as getCalcSubcategoriesSitemap } from "../src/app/sitemap-calculator-subcategories.xml/route";
 import { GET as getSitemapIndex } from "../src/app/sitemap.xml/route";
+import { RETIRED_CATEGORY_SLUGS } from "../src/lib/tools/retiredRoutes";
 
-const HIDDEN_DOMAINS = new Set([
-  "3d",
-  "animator",
-  "design",
-  "image",
-  "photo",
-  "seo",
-  "video",
-  "productivity",
-  "games",
-]);
+const HIDDEN_DOMAINS = new Set<string>(RETIRED_CATEGORY_SLUGS);
 
 function extractLocs(xml: string): string[] {
   const matches = xml.matchAll(/<loc>(.*?)<\/loc>/g);

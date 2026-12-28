@@ -7,11 +7,13 @@ import { trackSearchImpression, trackComingSoonClick } from "@/lib/analytics";
 import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
 import { isComponentGatedDomain } from "@/lib/tools/liveToolFilters";
 import { toSlug } from "@/lib/utils/slug";
+import { isRetiredHref, isRetiredPath } from "@/lib/tools/retiredRoutes";
 
 // Never surface stub or unbuilt tools in search: require r.isBuilt === true,
 // hide known calculator stubs, and gate whole domains whose tool pages render "coming soon".
 const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
 function isSearchable(r: ToolResult, categorySlug: string): boolean {
+  if (isRetiredPath(`/${categorySlug}`) || isRetiredHref(r.href)) return false;
   if (isComponentGatedDomain(categorySlug)) return false;
   if (r.isBuilt !== true) return false;
   if (stubSlugs.has(r.slug)) return false;

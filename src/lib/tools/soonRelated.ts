@@ -1,3 +1,5 @@
+import { isRetiredHref, isRetiredPath } from "./retiredRoutes";
+
 export interface RelatedToolItem {
   name: string;
   href: string;
@@ -23,6 +25,7 @@ export function pickRelatedTools<T extends { slug: string; name: string }>(
   },
 ): { live: RelatedToolItem[]; soon: RelatedToolItem[] } {
   const limit = opts.limit ?? 4;
+  if (isRetiredPath(opts.basePath)) return { live: [], soon: [] };
   const pool = tools.filter((tool) => tool.slug !== opts.currentSlug);
   const same = opts.sameGroup ? pool.filter(opts.sameGroup) : pool;
   const rest = opts.sameGroup ? pool.filter((tool) => !opts.sameGroup!(tool)) : [];
@@ -30,7 +33,7 @@ export function pickRelatedTools<T extends { slug: string; name: string }>(
   const toItem = (tool: T): RelatedToolItem => ({ name: tool.name, href: `${opts.basePath}/${tool.slug}` });
 
   return {
-    live: ordered.filter(opts.isLive).slice(0, limit).map(toItem),
+    live: ordered.filter(opts.isLive).map(toItem).filter((tool) => !isRetiredHref(tool.href)).slice(0, limit),
     soon: [],
   };
 }

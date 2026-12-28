@@ -5,6 +5,8 @@ import { isAdEligible, isHeldBack } from "@/lib/tools/indexability";
 import { sitemapSources } from "@/lib/sitemap/sitemapSources";
 import { generateMetadata as generateCalculatorMetadata } from "@/app/calculator/[slug]/page";
 
+import { RETIRED_CATEGORY_SLUGS } from "../src/lib/tools/retiredRoutes";
+
 interface TestCase {
   name: string;
   url: string;
@@ -17,7 +19,7 @@ interface TestCase {
 const BASE = "https://racira.com";
 
 async function runTests() {
-  console.log("=== RUNNING 410 MIDDLEWARE TESTS ===\n");
+  console.log("=== RUNNING MIDDLEWARE STATUS TESTS ===\n");
 
   const stubSlug = CALCULATOR_STUB_SLUGS[0] || "1031-exchange-calculator";
 
@@ -89,32 +91,12 @@ async function runTests() {
       url: `${BASE}/calculator/${stubSlug}`,
       expectedStatus: 410,
     },
-    // 8. Hidden empty roots -> 410
-    {
-      name: "8a. Hidden empty root /animator -> 410",
-      url: `${BASE}/animator`,
-      expectedStatus: 410,
-    },
-    {
-      name: "8b. Hidden empty root /image -> 410",
-      url: `${BASE}/image`,
-      expectedStatus: 410,
-    },
-    {
-      name: "8c. Hidden empty root /productivity -> 410",
-      url: `${BASE}/productivity`,
-      expectedStatus: 410,
-    },
-    {
-      name: "8d. Hidden empty root /video -> 410",
-      url: `${BASE}/video`,
-      expectedStatus: 410,
-    },
-    {
-      name: "8e. Hidden domain tool route /video/some-tool -> 410",
-      url: `${BASE}/video/some-video-tool`,
-      expectedStatus: 410,
-    },
+    // 8. Every retired root and descendant is a real 404.
+    ...RETIRED_CATEGORY_SLUGS.flatMap((domain) => ["", "/some-tool", "/deep/nested"].map((suffix) => ({
+      name: `8. Retired /${domain}${suffix} -> 404`,
+      url: `${BASE}/${domain}${suffix}`,
+      expectedStatus: 404,
+    }))),
     // 9. /voice and /finance pass
     {
       name: "9a. /voice passes through",

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isRetiredPath } from "@/lib/tools/retiredRoutes";
 import { createServerClient } from "@supabase/ssr";
 import defaultManifest from "@/generated/live-manifest.json";
 import defaultAliases from "@/lib/tools/aliases.json";
@@ -38,9 +39,6 @@ function getActiveAliases(): Record<string, Record<string, string>> {
   }
   return defaultAliases as Record<string, Record<string, string>>;
 }
-
-/** Hidden domains whose root /domain is empty/unbuilt and must return 410 Gone */
-const HIDDEN_EMPTY_ROOTS = new Set(["animator", "image", "productivity", "video"]);
 
 const PUBLIC_CATEGORIES = [
   { slug: "calculator", label: "Calculator" },
@@ -140,6 +138,31 @@ const pdfViewerTools = new Map([
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Before aliases, manifest fail-open behavior, auth, or page rendering. HTML
+  // forces a document navigation for App Router clicks, discarding the old shell.
+  if (isRetiredPath(pathname)) {
+    return new NextResponse(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Page Not Found | Racira</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .racira-page-container { box-sizing: border-box; width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+    main { padding-block: 3rem; }
+  </style>
+</head>
+<body><main class="racira-page-container">
+  <h1>404 - Page Not Found</h1>
+  <p>The page you are looking for is unavailable.</p>
+  <a href="/">Return to Racira</a>
+</main></body>
+</html>`, {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
   const pdfPreview = isHiddenPdfPreviewEnabled(request.headers.get("host") ?? "");
   // Decode only for the PDF checks. The legacy routing below keeps its existing normalization.
   let pdfPath = pathname;
@@ -272,12 +295,8 @@ export async function middleware(request: NextRequest) {
 
   const domain = segments[0].toLowerCase();
 
-  // Hidden empty roots: 410 for the bare /domain path
+  // Non-retired domain roots remain valid index pages.
   if (segments.length === 1) {
-    if (HIDDEN_EMPTY_ROOTS.has(domain)) {
-      return create410Response();
-    }
-    // Other domain roots (e.g. /calculator, /pdf, /photo, etc.) are valid index pages
     return NextResponse.next();
   }
 
@@ -417,33 +436,8 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/finance/admin/:path*",
-    // Hidden empty roots (both bare root and any subpaths)
-    "/animator",
-    "/animator/:path*",
-    "/image",
-    "/image/:path*",
-    "/productivity",
-    "/productivity/:path*",
-    "/video",
-    "/video/:path*",
-    // Active tool domains (slug routes)
-    "/calculator/:path*",
-    "/:pdfDomain([pP][dD][fF])/:path*",
-    "/edit-pdf-viewer/:path*",
-    "/pdfjs-viewer/:path*",
-    "/api/timestamp",
-    "/api/ca-chain",
-    "/developers/:path*",
-    "/colors/:path*",
-    "/audio/:path*",
-    "/writing/:path*",
-    "/typography/:path*",
-    "/cad/:path*",
-    "/games/:path*",
-    "/photo/:path*",
-    "/3d/:path*",
-    "/seo/:path*",
-    "/design/:path*",
+    // Next requires literal matchers. Match documents generally so the shared
+    // retirement list also covers encoded roots, case variants and deep paths.
+    "/((?!_next/static|_next/image|favicon.ico).*)",
   ],
 };

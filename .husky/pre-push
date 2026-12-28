@@ -1,3 +1,10 @@
+# Retired namespaces must fail closed before any alias or manifest lookup.
+npx tsx scripts/check-retired-routes.ts
+if [ $? -ne 0 ]; then
+  echo "Retired-route 404 contract failed - push blocked."
+  exit 1
+fi
+
 cross-env NODE_OPTIONS=--max-old-space-size=6144 npx tsc --noEmit
 if [ $? -ne 0 ]; then
   echo ""
@@ -107,12 +114,14 @@ fi
 # AdSense served-response e2e — the static guard proves the file on disk, this
 # proves GET /ads.txt actually answers 200 with the exact bytes and no
 # redirect, and that robots.txt leaves the AdSense crawler alone. Reuses a
-# running dev server on :3002 when one is up.
-npx playwright test e2e/adsense-verification.test.ts
+# running dev server on :3002 when one is up. Also checks retired namespaces
+# over HTTP and App Router navigation, not just the middleware unit contract.
+npx playwright test e2e/adsense-verification.test.ts e2e/retired-routes.test.ts
 if [ $? -ne 0 ]; then
   echo ""
-  echo "❌ AdSense served-response e2e failed — push blocked."
+  echo "❌ Served-response e2e failed — push blocked."
   echo "   GET /ads.txt must return 200 with the exact record and no redirect."
+  echo "   Retired roots and descendants must return a first-response 404."
   echo ""
   exit 1
 fi

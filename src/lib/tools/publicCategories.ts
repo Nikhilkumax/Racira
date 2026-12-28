@@ -1,4 +1,5 @@
 import type { CategorySlug } from "@/data/tools";
+import { isRetiredPath } from "./retiredRoutes";
 
 /**
  * The authoritative list of categories currently public and visible on Racira.
@@ -29,13 +30,12 @@ export const NON_REGISTRY_PUBLIC_CATEGORIES: readonly CategorySlug[] = [
 ] as const;
 
 export function isPublicCategory(slug: string): boolean {
-  return (PUBLIC_CATEGORY_SLUGS as readonly string[]).includes(slug);
+  return !isRetiredPath(`/${slug}`) && (PUBLIC_CATEGORY_SLUGS as readonly string[]).includes(slug);
 }
 
 /**
  * Returns true when a domain's pages should be indexed by search engines.
- * Hidden categories (photo, 3d, games, design, seo, etc.) are live but not
- * yet public — their pages must emit robots: noindex to avoid polluting search.
+ * Retired categories return 404; only public categories may be indexed.
  */
 export function isIndexableDomain(domain: string): boolean {
   return isPublicCategory(domain);

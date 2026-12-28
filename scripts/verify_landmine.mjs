@@ -1,4 +1,8 @@
 import http from 'http';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+require('tsx/cjs');
+const { isRetiredPath } = require('../src/lib/tools/retiredRoutes.ts');
 
 const cb = Math.random().toString(36).substring(7);
 
@@ -14,8 +18,11 @@ urls.forEach(url => {
     res.on('data', chunk => data += chunk);
     res.on('end', () => {
       console.log(`[Verification] ${url} returned status ${res.statusCode}`);
-      if (res.statusCode !== 200) {
+      const retired = isRetiredPath(new URL(url).pathname);
+      const expectedStatus = retired ? 404 : 200;
+      if (res.statusCode !== expectedStatus) {
          console.log(data.substring(0, 1000));
+         if (retired) process.exitCode = 1;
       }
     });
   });
