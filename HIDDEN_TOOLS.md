@@ -510,3 +510,117 @@ wps-to-pdf
 xml-to-pdf
 xps-to-pdf
 ```
+
+
+---
+
+# Hidden Font Tools
+
+To keep Racira's `/typography` (Racira Fonts) category focused on verified, high-quality tools, only the **25** slugs listed in [`src/domains/typography/allowlist.ts`](src/domains/typography/allowlist.ts) (`TYPOGRAPHY_ALLOWLIST`) are publicly visible.
+
+All **83** hidden font tools (**79** previously `live` and **4** `soon`) remain intact in the codebase (`src/domains/typography/registry.ts`, `src/domains/typography/components/tools/`, and `src/domains/typography/registry/seo/`). Hidden tool URLs return a real HTTP `404` in production (no `410`, `noindex`, redirect, Coming Soon page, or ad code) and are excluded from grids, category/subcategory pages, search, related-tool widgets, inline `SeoContent` links, sitemaps, and `src/generated/live-manifest.json`.
+
+## Local Preview
+
+To preview hidden font tools locally without modifying the allow-list, run the dev server with:
+
+```bash
+NEXT_PUBLIC_SHOW_HIDDEN_TOOLS=true npm run dev
+```
+
+This flag only takes effect when `NODE_ENV === "development"` and has **no effect** in production builds.
+
+## How to Restore a Hidden Font Tool
+
+1. **Finish & verify the tool** — Ensure its component in `src/domains/typography/components/tools/` is wired in `src/domains/typography/components/tools/registry.ts`, has `status: "live"` in `src/domains/typography/registry.ts`, renders with zero hydration or console errors, and produces accurate output.
+2. **Verify SEO content** — Confirm its authored SEO entry in `src/domains/typography/registry/seo/` accurately describes the tool.
+3. **Add its slug to the allow-list** — Add the exact registry slug to `TYPOGRAPHY_ALLOWLIST` in `src/domains/typography/allowlist.ts`. (The build will fail if the slug does not exist, is not `live`, or lacks a wired component.)
+4. **Verify & deploy** — Run `npm run build` (which regenerates `src/generated/live-manifest.json` via `prebuild`), verify `/typography/<slug>` returns HTTP `200`, and deploy.
+
+## Hidden Slugs (83)
+
+```text
+font-format-converter
+web-font-subsetter
+font-metadata-editor
+ligature-finder
+web-font-tester
+custom-text-font-preview
+pangram-font-tester
+font-specimen-sheet
+multi-font-comparison
+font-size-preview
+font-line-height-tester
+font-letter-spacing-tester
+font-rendering-preview
+serif-sans-pairing-tool
+display-body-pairing-tool
+heading-caption-pairing
+contrast-pairing-checker
+font-harmony-visualizer
+brand-font-stack-builder
+monospace-pairing-tool
+google-fonts-pairing-picker
+font-style-contrast-analyzer
+modular-scale-calculator
+line-height-optimizer
+letter-spacing-calculator
+paragraph-width-optimizer
+vertical-rhythm-builder
+type-hierarchy-planner
+heading-scale-visualizer
+caption-and-footnote-scale
+css-typography-token-generator
+font-character-extractor
+font-css-generator
+font-face-declaration-builder
+variable-font-axis-exporter
+font-license-inspector
+glyph-browser
+dingbat-and-symbol-explorer
+kerning-pair-inspector
+opentype-feature-explorer
+glyph-comparison-tool
+missing-glyph-detector
+unicode-block-explorer
+emoji-unicode-mapper
+text-justification-previewer
+hyphenation-tester
+widow-and-orphan-detector
+pull-quote-designer
+initial-cap-styler
+running-head-previewer
+text-box-shape-wrapper
+optical-margin-alignment-preview
+dyslexia-font-simulator
+font-accessibility-evaluator
+body-text-legibility-grader
+color-on-color-text-checker
+font-for-elderly-simulator
+low-vision-font-tester
+mobile-font-size-checker
+css-font-stack-builder
+css-variable-font-builder
+font-loading-strategy-builder
+css-fluid-typography-builder
+css-letter-spacing-tool
+css-line-height-tool
+print-type-specification-sheet
+editorial-style-guide-generator
+magazine-column-setter
+newspaper-typography-previewer
+book-interior-layout-preview
+footnote-and-endnote-formatter
+running-head-planner
+chapter-header-designer
+index-page-layout-preview
+lettering-style-previewer
+outlined-text-generator
+shadow-text-generator
+3d-text-effect-preview
+neon-text-previewer
+retro-type-style-maker
+hand-lettering-guide-sheet
+monogram-letter-designer
+logo-type-tester
+```

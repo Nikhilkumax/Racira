@@ -27,7 +27,6 @@ const DOMAINS_WITH_COMING_SOON = new Set([
   "photo",
   "productivity",
   "seo",
-  "typography",
   "video",
   "writing",
 ]);

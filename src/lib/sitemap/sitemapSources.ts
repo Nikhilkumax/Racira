@@ -278,12 +278,17 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "typography",
-    getCategorySlugs: () => TYPOGRAPHY_CATS.map((c: any) => toSlug(c.name)),
+    getCategorySlugs: () =>
+      TYPOGRAPHY_CATS
+        .filter((c: any) =>
+          c.tools.some((t: any) => isLiveTool(t, "typography") && !isHeldBack("typography", t.slug))
+        )
+        .map((c: any) => toSlug(c.name)),
     getEntriesForCategory: (categorySlug) =>
       TYPOGRAPHY_TOOLS
         .filter((t: any) => {
           const cat = TYPOGRAPHY_CATS.find((c: any) => c.tools.some((x: any) => x.slug === t.slug));
-          return isLiveTool(t) && !isHeldBack("typography", t.slug) && cat && toSlug(cat.name) === categorySlug;
+          return isLiveTool(t, "typography") && !isHeldBack("typography", t.slug) && cat && toSlug(cat.name) === categorySlug;
         })
         .map((t: any) => ({ loc: `${baseUrl}/typography/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },

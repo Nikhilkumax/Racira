@@ -9,6 +9,7 @@ import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writi
 import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
 import { isCadAllowed, isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
+import { isTypographyAllowed, isShowHiddenTypographyToolsEnabled } from "@/domains/typography/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -299,7 +300,7 @@ export async function middleware(request: NextRequest) {
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
-  if (domain === "cad" || domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors") {
+  if (domain === "cad" || domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors" || domain === "typography") {
     if (domain === "cad" && slug === "gdt" && segments.length <= 3) {
       return NextResponse.next();
     }
@@ -309,6 +310,7 @@ export async function middleware(request: NextRequest) {
         : domain === "audio" ? isAudioAllowed(slug)
         : domain === "colors" ? isColorAllowed(slug)
         : domain === "cad" ? isCadAllowed(slug)
+        : domain === "typography" ? isTypographyAllowed(slug)
         : isWritingAllowed(slug);
       if (isAllowed || domainEntry.categories.includes(slug)) return NextResponse.next();
       if (isDeveloper && isShowHiddenDeveloperToolsEnabled()) return NextResponse.next();
@@ -324,6 +326,10 @@ export async function middleware(request: NextRequest) {
       }
       if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
         return NextResponse.next();
+      }
+      if (domain === "typography" && isShowHiddenTypographyToolsEnabled()) {
+        const { findTool } = await import("@/domains/typography/registry");
+        if (findTool(slug)) return NextResponse.next();
       }
       if (domain === "cad" && isHiddenCadPreviewEnabled(request.headers.get("host") ?? "")) {
         const { TOOLS_BY_SLUG } = await import("@/domains/cad/registry");
@@ -346,7 +352,7 @@ export async function middleware(request: NextRequest) {
   <main class="racira-page-container">
     <h1>404 - Page Not Found</h1>
     <p>The tool or page you are looking for doesn't exist or has been moved.</p>
-    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain} tools</a>
+    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain === "typography" ? "font" : domain} tools</a>
   </main>
 </body>
 </html>`, {

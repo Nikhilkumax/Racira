@@ -26,7 +26,8 @@ import { AUDIO_ALLOWLIST } from "@/domains/audio/allowlist";
 import { hasAudioToolImplementation } from "@/domains/audio/components/tools/implemented";
 import { allTools as writingAllTools, publicWritingCategories } from "@/domains/writing/registry";
 import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
-import { categories as typoCategories } from "@/domains/typography/registry";
+import { categories as typoCategories, allToolsWithComponents as typoToolsWithComponents } from "@/domains/typography/registry";
+import { TYPOGRAPHY_ALLOWLIST } from "@/domains/typography/allowlist";
 import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS, validatePdfAllowlist } from "@/domains/pdf/registry/tools";
 import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
 import { TOOLS_BY_SLUG as cadToolsBySlug, publicCadTools, publicCadCategories } from "@/domains/cad/registry";
@@ -135,6 +136,16 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 6. Typography
+  if (new Set(TYPOGRAPHY_ALLOWLIST).size !== TYPOGRAPHY_ALLOWLIST.length) {
+    throw new Error("The Typography allow-list contains duplicate slugs.");
+  }
+  const typoBySlug = new Map(typoToolsWithComponents.map((t) => [t.slug, t]));
+  for (const slug of TYPOGRAPHY_ALLOWLIST) {
+    const tool = typoBySlug.get(slug);
+    if (!tool || tool.status !== "live" || !tool.component) {
+      throw new Error(`Typography allow-list slug "${slug}" must exist, be live, and have a wired component.`);
+    }
+  }
   const typoLiveTools = Array.from(new Set(
     typoCategories
       .flatMap((c) => c.tools)

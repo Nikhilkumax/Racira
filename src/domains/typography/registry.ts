@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { TOOL_COMPONENTS } from "./components/tools/registry";
 import { ToolResult } from "@/components/CategorySearch";
 import { toSlug } from "@/lib/utils/slug";
+import { isTypographyAllowed } from "./allowlist";
 
 export type Tool = {
   name: string;
@@ -192,14 +193,16 @@ export function findTool(slug: string) {
 }
 
 export const SEARCH_REGISTRY: ToolResult[] = categories.flatMap((cat) =>
-  cat.tools.map((tool) => ({
-    name: tool.name,
-    description: tool.desc,
-    slug: tool.slug,
-    href: `/typography/${tool.slug}`,
-    category: cat.name,
-    isBuilt: tool.status === "live",
-  }))
+  cat.tools
+    .filter((tool) => tool.status === "live" && isTypographyAllowed(tool.slug))
+    .map((tool) => ({
+      name: tool.name,
+      description: tool.desc,
+      slug: tool.slug,
+      href: `/typography/${tool.slug}`,
+      category: cat.name,
+      isBuilt: true,
+    }))
 );
 
 /**

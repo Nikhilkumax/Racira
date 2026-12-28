@@ -4,6 +4,7 @@ import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
 import { isDeveloperAllowed } from "@/domains/developers/allowlist";
 import { isColorAllowed } from "@/domains/colors/allowlist";
 import { isCadAllowed } from "@/domains/cad/allowlist";
+import { isTypographyAllowed } from "@/domains/typography/allowlist";
 import { isTierHidden } from "./guideTiers";
 
 const stubSlugs = new Set<string>(CALCULATOR_STUB_SLUGS);
@@ -65,6 +66,7 @@ export function isLiveTool(
   if (domain === "developers" && !isDeveloperAllowed(tool.slug)) return false;
   if (domain === "colors" && !isColorAllowed(tool.slug)) return false;
   if (domain === "cad" && !isCadAllowed(tool.slug)) return false;
+  if (domain === "typography" && !isTypographyAllowed(tool.slug)) return false;
   if (domain === "calculator") {
     if (isAliasSlug(tool.slug)) return false;
     if (tool.slug && isTierHidden("calculator", tool.slug)) return false;

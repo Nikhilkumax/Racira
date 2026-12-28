@@ -753,6 +753,14 @@ export function RelatedTools({ currentSlug, category }: RelatedToolsProps) {
           ...rankedSameCategory(current, category, new Set([currentSlug, ...curated.map((c) => c.slug)])),
         ];
 
+  if (pool.length < MAX_RELATED) {
+    const taken = new Set([currentSlug, ...pool.map((c) => c.slug)]);
+    const crossCategory = ALL_TOOLS.filter(
+      (tool) => isLiveTool(tool, "typography") && !taken.has(tool.slug),
+    );
+    pool.push(...crossCategory);
+  }
+
   const related = pool.slice(0, MAX_RELATED);
   if (related.length === 0) return null;
 
