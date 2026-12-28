@@ -2,16 +2,14 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { ChevronRight } from "lucide-react";
-import { categories, allTools, TOOLS_BY_SLUG, totalCount, findCategoryForTool, CAD_SITE } from "@/domains/cad/registry";
-import { toSlug } from "@/lib/utils/slug";
+import { publicCadCategories, publicCadTools, TOOLS_BY_SLUG, totalCount, findCategoryForTool, CAD_SITE, type Category, type Tool } from "@/domains/cad/registry";
+import { isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
-import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
-import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
 import { pickRelatedTools } from "@/lib/tools/soonRelated";
 import { ComingSoonToolPage } from "@/components/shared/ComingSoonToolPage";
-import { INDEX_SOON_PAGES } from "@/domains/cad/indexing";
 import { copyrightLine } from "@/lib/site-identity";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import { inferIcon } from "@/components/shared/icon-map";
@@ -27,15 +25,11 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-/** Names repeated among this domain's upcoming tools — used to qualify labels. */
-const SOON_NAME_COUNTS = (() => {
-  const counts = new Map<string, number>();
-  for (const tool of allTools) {
-    if (tool.status === "live") continue;
-    counts.set(tool.name, (counts.get(tool.name) ?? 0) + 1);
-  }
-  return counts;
-})();
+function canPreviewHiddenCadTool() {
+  return process.env.NODE_ENV === "development"
+    && process.env.SHOW_HIDDEN_CAD_TOOLS === "true"
+    && isHiddenCadPreviewEnabled(headers().get("host") ?? "");
+}
 
 // ==========================================
 // METADATA
@@ -44,9 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
 
   // 1. Check Category
-  const category = categories.find(
-    (c) => toSlug(c.title) === slug && c.tools.some((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]))
-  );
+  const category = publicCadCategories.find((c) => c.key === slug);
   if (category) {
     return {
       title: `${category.title} — ${CAD_SITE.copyrightName}`,
@@ -59,16 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   // 2. Check Tool
   const tool = TOOLS_BY_SLUG.get(slug);
-  if (tool) {
-    // Upcoming tools keep a self-canonical and real copy; INDEX_SOON_PAGES
-    // controls whether they are also indexable (domains/cad/indexing.ts).
-    if (hasComingSoonPage(tool, "cad")) {
-      const cat = findCategoryForTool(slug);
-      return buildSoonMetadata(
-        { tool, domainKey: "cad", siteName: CAD_SITE.copyrightName, categoryName: cat?.title ?? "CAD", soonNameCounts: SOON_NAME_COUNTS },
-        INDEX_SOON_PAGES,
-      );
-    }
+  if (tool && isLiveTool(tool, "cad") && TOOL_COMPONENTS[slug]) {
     return {
       title: `${tool.name} — ${CAD_SITE.copyrightName}`,
       description: tool.description,
@@ -79,29 +62,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  if (tool && canPreviewHiddenCadTool()) {
+    return { title: tool.name, robots: { index: false, follow: false } };
+  }
   return { title: "Not Found — Racira" };
 }
 
 export async function generateStaticParams() {
-  const params: { slug: string }[] = [];
-  
-  for (const cat of categories) {
-    const liveTools = cat.tools.filter((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]));
-    if (liveTools.length === 0) continue;
-    params.push({ slug: toSlug(cat.title) });
-    for (const tool of liveTools) {
-      params.push({ slug: tool.slug });
-    }
-  }
-
-  return params;
+  return [
+    ...publicCadCategories.map(({ key }) => ({ slug: key })),
+    ...publicCadTools.filter(({ slug }) => TOOL_COMPONENTS[slug]).map(({ slug }) => ({ slug })),
+  ];
 }
 
 // ==========================================
 // VIEWS
 // ==========================================
-function CategoryView({ category }: { category: typeof categories[0] }) {
-  const liveTools = category.tools.filter((tool: any) => isLiveTool(tool, "cad") && Boolean(TOOL_COMPONENTS[tool.slug]));
+function CategoryView({ category }: { category: Category }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName="CAD" />
@@ -129,7 +106,7 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
 
         <div className="racira-page-container pb-16 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {liveTools.map((tool: any) => {
+            {category.tools.map((tool) => {
               const Icon = tool.icon || inferIcon(tool.name, tool.slug);
               return (
                 <SubcategoryCard
@@ -164,8 +141,10 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   ...MEDIUM_TOOL_COMPONENTS,
 };
 
-function ToolView({ tool }: { tool: (typeof categories)[number]["tools"][number] }) {
+function ToolView({ tool }: { tool: Tool }) {
   const cat = findCategoryForTool(tool.slug);
+  const publicCategory = publicCadCategories.find(({ key }) => key === cat?.key);
+  const categoryHref = publicCategory ? `/cad/${publicCategory.key}` : "/cad";
   const Component = TOOL_COMPONENTS[tool.slug];
   const seo = getToolSeo(tool.slug);
 
@@ -177,7 +156,7 @@ function ToolView({ tool }: { tool: (typeof categories)[number]["tools"][number]
           breadcrumbItems={[
             { label: "Home", href: "/" },
             { label: "CAD", href: "/cad" },
-            { label: cat?.title ?? "CAD", href: cat ? `/cad/${toSlug(cat.title)}` : "/cad" },
+            { label: cat?.title ?? "CAD", href: categoryHref },
             { label: tool.name, href: null },
           ]}
           title={tool.name}
@@ -201,9 +180,7 @@ export default async function PolymorphicPage({ params }: PageProps) {
   const { slug } = await params;
 
   // 1. Is it a category with live tools?
-  const category = categories.find(
-    (c) => toSlug(c.title) === slug && c.tools.some((t) => isLiveTool(t, "cad") && Boolean(TOOL_COMPONENTS[t.slug]))
-  );
+  const category = publicCadCategories.find((c) => c.key === slug);
   if (category) {
     return <CategoryView category={category} />;
   }
@@ -214,15 +191,18 @@ export default async function PolymorphicPage({ params }: PageProps) {
     return <ToolView tool={tool} />;
   }
 
-  // 3. Upcoming tools render a Coming Soon page instead of 404ing.
-  if (tool && hasComingSoonPage(tool, "cad")) {
+  // Hidden URLs can be opened directly on the local development server.
+  if (tool && canPreviewHiddenCadTool()) {
+    if (tool.status === "live" && TOOL_COMPONENTS[slug]) {
+      return <ToolView tool={tool} />;
+    }
     const cat = findCategoryForTool(slug);
-    const catName = cat?.title ?? "CAD";
-    const related = pickRelatedTools(allTools, {
+    const publicCategory = publicCadCategories.find(({ key }) => key === cat?.key);
+    const related = pickRelatedTools(publicCadTools, {
       currentSlug: slug,
       basePath: "/cad",
       isLive: (t) => isLiveTool(t, "cad"),
-      sameGroup: (t) => findCategoryForTool(t.slug)?.title === catName,
+      sameGroup: (t) => findCategoryForTool(t.slug)?.key === cat?.key,
     });
     return (
       <ComingSoonToolPage
@@ -232,8 +212,8 @@ export default async function PolymorphicPage({ params }: PageProps) {
         siteName={CAD_SITE.copyrightName}
         domainLabel="CAD"
         domainHref="/cad"
-        categoryName={catName}
-        categoryHref={`/cad/${toSlug(catName)}`}
+        categoryName={publicCategory?.title ?? "CAD"}
+        categoryHref={publicCategory ? `/cad/${publicCategory.key}` : "/cad"}
         relatedLive={related.live}
         relatedSoon={related.soon}
       />
@@ -249,7 +229,7 @@ function Footer() {
     <footer className="border-t border-border bg-card/40 mt-auto">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
         <p>{copyrightLine(CAD_SITE)}</p>
-        <p>{totalCount}+ tools · No signup · Runs in your browser</p>
+        <p>{totalCount} tools · No signup · Runs in your browser</p>
       </div>
     </footer>
   );

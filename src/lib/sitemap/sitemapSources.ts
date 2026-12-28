@@ -3,7 +3,7 @@ import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
 import { ALL_TOOLS as THREED_TOOLS, CATEGORIES as THREED_CATEGORIES } from "@/domains/3d/registry";
 import { allTools as ANIMATOR_TOOLS, categories as ANIMATOR_CATEGORIES } from "@/domains/animator/registry";
 import { allTools as AUDIO_TOOLS, categories as AUDIO_CATEGORIES } from "@/domains/audio/registry";
-import { allTools as CAD_TOOLS, categories as CAD_CATEGORIES } from "@/domains/cad/registry";
+import { publicCadCategories } from "@/domains/cad/registry";
 import { GDNT_CONCEPTS, GDNT_NOTATION, GDNT_SYMBOLS, gdtSymbolPath } from "@/domains/cad/components/tools/easy/gdnt-shared";
 import { publicColorCategories } from "@/domains/colors/registry";
 // Batch-rollout domains
@@ -12,7 +12,7 @@ import { categories as IMAGE_CATS } from "@/domains/image/registry";
 import { CATEGORIES as PHOTO_CATS, ALL_TOOLS as PHOTO_TOOLS } from "@/domains/photo/registry";
 import { CATEGORIES as SEO_CATS, TOOL_BY_SLUG as SEO_TOOL_MAP } from "@/domains/seo/registry";
 import { publicWritingCategories } from "@/domains/writing/registry";
-import { tools as PDF_TOOLS } from "@/domains/pdf/registry/tools";
+import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS } from "@/domains/pdf/registry/tools";
 import { TOOLS as VIDEO_TOOLS, CATEGORY_ORDER as VIDEO_CAT_ORDER } from "@/domains/video/registry";
 import { publicTools as DEV_TOOLS, categories as DEV_CATS, categorySlug as devCategorySlug } from "@/domains/developers/registry";
 import { CATEGORIES as PRODUCTIVITY_CATS } from "@/domains/productivity/registry";
@@ -151,10 +151,10 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "cad",
-    getCategorySlugs: () => CAD_CATEGORIES.map(c => toSlug(c.title)),
+    getCategorySlugs: () => publicCadCategories.map(c => c.key),
     getEntriesForCategory: (categorySlug) =>
-      CAD_TOOLS
-        .filter(t => isLiveTool(t, "cad") && !isHeldBack("cad", t.slug) && toSlug((t as any).category) === categorySlug)
+      (publicCadCategories.find(c => c.key === categorySlug)?.tools ?? [])
+        .filter(t => !isHeldBack("cad", t.slug))
         .map(t => ({
           loc: `${baseUrl}/cad/${t.slug}`,
           lastmod: FALLBACK_LASTMOD,
@@ -244,10 +244,10 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "pdf",
-    getCategorySlugs: () => Array.from(new Set(PDF_TOOLS.map(t => t.subCategory).filter(Boolean))).map(s => toSlug(s as string)),
+    getCategorySlugs: () => [...LIVE_PDF_SUBCATEGORIES.keys()],
     getEntriesForCategory: (categorySlug) =>
-      PDF_TOOLS
-        .filter(t => isLiveTool(t) && !isHeldBack("pdf", t.slug) && t.subCategory && toSlug(t.subCategory) === categorySlug)
+      LIVE_PDF_TOOLS
+        .filter(t => t.subCategory && toSlug(t.subCategory) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/pdf/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },
   {
@@ -278,12 +278,17 @@ const allSources: SitemapSource[] = [
   },
   {
     key: "typography",
-    getCategorySlugs: () => TYPOGRAPHY_CATS.map((c: any) => toSlug(c.name)),
+    getCategorySlugs: () =>
+      TYPOGRAPHY_CATS
+        .filter((c: any) =>
+          c.tools.some((t: any) => isLiveTool(t, "typography") && !isHeldBack("typography", t.slug))
+        )
+        .map((c: any) => toSlug(c.name)),
     getEntriesForCategory: (categorySlug) =>
       TYPOGRAPHY_TOOLS
         .filter((t: any) => {
           const cat = TYPOGRAPHY_CATS.find((c: any) => c.tools.some((x: any) => x.slug === t.slug));
-          return isLiveTool(t) && !isHeldBack("typography", t.slug) && cat && toSlug(cat.name) === categorySlug;
+          return isLiveTool(t, "typography") && !isHeldBack("typography", t.slug) && cat && toSlug(cat.name) === categorySlug;
         })
         .map((t: any) => ({ loc: `${baseUrl}/typography/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
   },

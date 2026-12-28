@@ -1,5 +1,7 @@
 import { inferIcon } from "@/components/shared/icon-map";
 import { LucideIcon } from "lucide-react";
+import { isPdfAllowed, PDF_LIVE_SLUGS } from "@/domains/pdf/allowlist";
+import { toSlug } from "@/lib/utils/slug";
 
 export type ToolInput = {
   type: "text" | "number" | "select" | "file" | "textarea";
@@ -19,7 +21,7 @@ export interface Tool {
   description: string;
   category: string;
   icon: LucideIcon;
-  status?: "live" | "soon";
+  status: "live" | "soon";
   subCategory?: string;
   inputs?: ToolInput[];
   licenseNote?: string;
@@ -30,17 +32,18 @@ export const tools: Tool[] = [
    { name: 'PDF Merger', slug: 'merge', icon: inferIcon("PDF Merger", "merge"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
    { name: 'Merge with TOC', slug: 'merge-with-toc', icon: inferIcon("Merge with TOC", "merge-with-toc"), description: 'Merge PDFs with a table of contents',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
    { name: 'PDF Splitter', slug: 'split', icon: inferIcon("PDF Splitter", "split"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
-  { name: 'PDF Rotate Pages', slug: 'rotate', icon: inferIcon("PDF Rotate Pages", "rotate"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Organize PDF' },
+  { name: 'PDF Rotate Pages', slug: 'rotate', icon: inferIcon("PDF Rotate Pages", "rotate"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'PDF Delete Pages', slug: 'delete-pages', icon: inferIcon("PDF Delete Pages", "delete-pages"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
-  { name: "Extract Pages", slug: 'extract-pages', icon: inferIcon("Extract Pages", "extract-pages"), description: "Pull selected pages into a new PDF",  status: "live", category: "pdf", subCategory: 'Organize PDF' },
-  { name: "Rearrange Pages", slug: "organize-pages", icon: inferIcon("Rearrange Pages", "organize-pages"), description: "Reorder pages with drag and drop",  status: "live", category: "pdf", subCategory: 'Organize PDF' },
+  { name: "Extract Pages", slug: 'extract-pages', icon: inferIcon("Extract Pages", "extract-pages"), description: "Pull selected pages into a new PDF",  status: "live", category: "pdf", subCategory: 'Organize PDF',
+    inputs: [{ type: 'text', key: 'pagesToKeep', label: 'Page range', placeholder: '1-3, 5', default: '1' }] },
+  { name: "Rearrange Pages", slug: "organize-pages", icon: inferIcon("Rearrange Pages", "organize-pages"), description: "Reorder pages with drag and drop",  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
   { name: "Add Headers/Footers", slug: "headers-footers", icon: inferIcon("Add Headers/Footers", "headers-footers"), description: "Add headers and footers to pages",  status: "live", category: "pdf", subCategory: 'Organize PDF' },
-  { name: 'Batch PDF Merger', slug: 'batch-merge', icon: inferIcon("Batch PDF Merger", "batch-merge"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },{ name: 'Clone Pages', slug: 'clone-pages', icon: inferIcon("Clone Pages", "clone-pages"), description: 'Duplicate specific pages',  status: "live", category: "pdf", subCategory: 'Organize PDF',
+  { name: 'Batch PDF Merger', slug: 'batch-merge', icon: inferIcon("Batch PDF Merger", "batch-merge"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },{ name: 'Clone Pages', slug: 'clone-pages', icon: inferIcon("Clone Pages", "clone-pages"), description: 'Duplicate specific pages',  status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
       { type: 'text', key: 'pages', label: 'Page numbers to clone (e.g. 1,3)', placeholder: '1,2,3' },
       { type: 'number', key: 'copies', label: 'Number of copies', min: 1, default: 2 }
     ] },
-  { name: 'Keep Nth Page', slug: 'keep-nth-page', icon: inferIcon("Keep Nth Page", "keep-nth-page"), description: 'Keep every Nth page',  status: "live", category: "pdf", subCategory: 'Organize PDF',
+  { name: 'Keep Nth Page', slug: 'keep-nth-page', icon: inferIcon("Keep Nth Page", "keep-nth-page"), description: 'Keep every Nth page',  status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [{ type: 'number', key: 'n', label: 'Keep every Nth page (e.g. 2 = keep 1,3,5...)', min: 2, default: 2 }] },
   { name: 'Move Page', slug: 'move-page', icon: inferIcon("Move Page", "move-page"), description: 'Move a page to a new position',  status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
@@ -48,7 +51,11 @@ export const tools: Tool[] = [
       { type: 'number', key: 'to', label: 'To position', min: 1, default: 2 }
     ] },
   { name: 'Page Range Picker', slug: 'page-range-picker', icon: inferIcon("Page Range Picker", "page-range-picker"), description: 'Visually select pages to extract',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
-  { name: 'PDF Insert Blank Pages', slug: 'insert-blank-pages', icon: inferIcon("PDF Insert Blank Pages", "insert-blank-pages"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Organize PDF' },
+  { name: 'PDF Insert Blank Pages', slug: 'insert-blank-pages', icon: inferIcon("PDF Insert Blank Pages", "insert-blank-pages"), description: 'Insert blank pages before or after existing pages.',  status: "live", category: "pdf", subCategory: 'Organize PDF',
+    inputs: [
+      { type: 'number', key: 'blankPosition', label: 'Insert after page (0 = beginning)', min: 0, default: 0 },
+      { type: 'number', key: 'blankCount', label: 'Number of blank pages', min: 1, max: 1000, default: 1 },
+    ] },
   { name: 'PDF Page Cropper', slug: 'crop-pages', icon: inferIcon("PDF Page Cropper", "crop-pages"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'Remove Blank Pages', slug: 'remove-blank-pages', icon: inferIcon("Remove Blank Pages", "remove-blank-pages"), description: 'Detect and remove empty pages',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'Replace Page', slug: 'replace-page', icon: inferIcon("Replace Page", "replace-page"), description: 'Replace a page with one from another PDF',  status: "live", category: "pdf", subCategory: 'Organize PDF',
@@ -64,7 +71,7 @@ export const tools: Tool[] = [
       { type: 'number', key: 'pageA', label: 'Page A', min: 1, default: 1 },
       { type: 'number', key: 'pageB', label: 'Page B', min: 1, default: 2 }
     ] },
-  { name: 'Tint Pages', slug: 'tint-pages', icon: inferIcon("Tint Pages", "tint-pages"), description: 'Apply a color tint to pages',  status: "live", category: "pdf", subCategory: 'Organize PDF',
+  { name: 'Tint Pages', slug: 'tint-pages', icon: inferIcon("Tint Pages", "tint-pages"), description: 'Apply a color tint to pages',  status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
       { type: 'text', key: 'color', label: 'Tint color (hex)', placeholder: '#ffff00' },
       { type: 'number', key: 'opacity', label: 'Opacity (0–1)', min: 0, max: 1, default: 0.1 }
@@ -79,10 +86,10 @@ export const tools: Tool[] = [
   
 
   // ============ CONVERT FROM PDF (12) ============
-  { name: 'PDF to Image', slug: 'pdf-to-image', icon: inferIcon("PDF to Image", "pdf-to-image"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to Image', slug: 'pdf-to-image', icon: inferIcon("PDF to Image", "pdf-to-image"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: "Extract Embedded Images", slug: "extract-images", icon: inferIcon("Extract Embedded Images", "extract-images"), description: "Pull all images out of a PDF",  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: "PDF to CSV", slug: "pdf-to-csv", icon: inferIcon("PDF to CSV", "pdf-to-csv"), description: "Extract tabular PDF data to CSV",  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
-  { name: "PDF to EPUB", slug: "pdf-to-epub", icon: inferIcon("PDF to EPUB", "pdf-to-epub"), description: "Convert PDFs into EPUB ebooks",  status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: "PDF to EPUB", slug: "pdf-to-epub", icon: inferIcon("PDF to EPUB", "pdf-to-epub"), description: "Convert PDFs into EPUB ebooks",  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: "PDF to HTML", slug: "pdf-to-html", icon: inferIcon("PDF to HTML", "pdf-to-html"), description: "Convert PDF content to HTML",  status: "live", category: "pdf", subCategory: 'Convert from PDF' },
   { name: "PDF to JSON", slug: "pdf-to-json", icon: inferIcon("PDF to JSON", "pdf-to-json"), description: "Export PDF structure as JSON",  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: 'PDF to Long Image', slug: 'pdf-to-long-image', icon: inferIcon("PDF to Long Image", "pdf-to-long-image"), description: 'Combine pages into one long image',  status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
@@ -94,25 +101,25 @@ export const tools: Tool[] = [
 
   // ============ CONVERT TO PDF (11) ============
   { name: 'Word to PDF', slug: 'word-to-pdf', icon: inferIcon("Word to PDF", "word-to-pdf"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: "Image to PDF", slug: "image-to-pdf", icon: inferIcon("Image to PDF", "image-to-pdf"), description: "Convert any image to a PDF",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },   { name: 'Excel to PDF', slug: 'excel-to-pdf', icon: inferIcon("Excel to PDF", "excel-to-pdf"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: 'CSV to PDF', slug: 'csv-to-pdf', icon: inferIcon("CSV to PDF", "csv-to-pdf"), description: 'Convert CSV table to PDF',  status: "live", category: "pdf", subCategory: 'Convert to PDF',
+  { name: "Image to PDF", slug: "image-to-pdf", icon: inferIcon("Image to PDF", "image-to-pdf"), description: "Convert JPG and PNG images to a PDF, one image per page",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },   { name: 'Excel to PDF', slug: 'excel-to-pdf', icon: inferIcon("Excel to PDF", "excel-to-pdf"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: 'CSV to PDF', slug: 'csv-to-pdf', icon: inferIcon("CSV to PDF", "csv-to-pdf"), description: 'Convert CSV table to PDF',  status: "soon", category: "pdf", subCategory: 'Convert to PDF',
     inputs: [{ type: 'select', key: 'orientation', label: 'Page orientation', options: [
       { label: 'Portrait', value: 'portrait' }, { label: 'Landscape', value: 'landscape' }
     ] }] },
   { name: 'EPUB to PDF', slug: 'epub-to-pdf', icon: inferIcon("EPUB to PDF", "epub-to-pdf"), description: 'Convert EPUB ebook to PDF',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: "HTML to PDF", slug: "html-to-pdf", icon: inferIcon("HTML to PDF", "html-to-pdf"), description: "Render HTML markup to a PDF",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: "Markdown to PDF", slug: "markdown-to-pdf", icon: inferIcon("Markdown to PDF", "markdown-to-pdf"), description: "Convert Markdown notes to PDF",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },   { name: 'PowerPoint to PDF', slug: 'powerpoint-to-pdf', icon: inferIcon("PowerPoint to PDF", "powerpoint-to-pdf"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },  { name: 'RTF to PDF', slug: 'rtf-to-pdf', icon: inferIcon("RTF to PDF", "rtf-to-pdf"), description: 'Convert Rich Text to PDF',  status: "live", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: "HTML to PDF", slug: "html-to-pdf", icon: inferIcon("HTML to PDF", "html-to-pdf"), description: "Render HTML markup to a PDF",  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: "Markdown to PDF", slug: "markdown-to-pdf", icon: inferIcon("Markdown to PDF", "markdown-to-pdf"), description: "Convert Markdown notes to PDF",  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },   { name: 'PowerPoint to PDF', slug: 'powerpoint-to-pdf', icon: inferIcon("PowerPoint to PDF", "powerpoint-to-pdf"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },  { name: 'RTF to PDF', slug: 'rtf-to-pdf', icon: inferIcon("RTF to PDF", "rtf-to-pdf"), description: 'Convert Rich Text to PDF',  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: "SVG to PDF", slug: "svg-to-pdf", icon: inferIcon("SVG to PDF", "svg-to-pdf"), description: "Convert SVG vectors to a PDF",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: "Text to PDF", slug: "text-to-pdf", icon: inferIcon("Text to PDF", "text-to-pdf"), description: "Turn plain text into a PDF",  status: "live", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: "Text to PDF", slug: "text-to-pdf", icon: inferIcon("Text to PDF", "text-to-pdf"), description: "Turn plain text into a PDF",  status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   
 
   // ============ SECURITY (6) ============
-  { name: 'PDF Password Protector', slug: 'protect', icon: inferIcon("PDF Password Protector", "protect"), description: 'Add a password to protect a PDF',  status: "live", category: "pdf", subCategory: 'Security' },
-  { name: 'PDF Password Remover', slug: 'unlock', icon: inferIcon("PDF Password Remover", "unlock"), description: 'Remove the password from a PDF you own',  status: "live", category: "pdf", subCategory: 'Security' },
+  { name: 'PDF Password Protector', slug: 'protect', icon: inferIcon("PDF Password Protector", "protect"), description: 'Add a password to protect a PDF',  status: "soon", category: "pdf", subCategory: 'Security' },
+  { name: 'PDF Password Remover', slug: 'unlock', icon: inferIcon("PDF Password Remover", "unlock"), description: 'Remove the password from a PDF you own',  status: "soon", category: "pdf", subCategory: 'Security' },
   { name: 'PDF Redaction Tool', slug: 'redact', icon: inferIcon("PDF Redaction Tool", "redact"), description: 'Redact sensitive content from PDFs with black boxes',  status: "soon", category: "pdf", subCategory: 'Security' },
   { name: 'Extract Form Fields', slug: 'form-field-extract', icon: inferIcon("Extract Form Fields", "form-field-extract"), description: 'Extract and list all interactive form fields from a PDF',  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: "Add Watermark", slug: "add-watermark", icon: inferIcon("Add Watermark", "add-watermark"), description: "Stamp watermarks on PDF pages",  status: "live", category: "pdf", subCategory: 'Security' },
-  { name: 'Batch PDF Watermarker', slug: 'batch-watermark', icon: inferIcon("Batch PDF Watermarker", "batch-watermark"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Security' },{ name: 'Set Owner Password', slug: 'set-owner-password', icon: inferIcon("Set Owner Password", "set-owner-password"), description: 'Set advanced passwords',  status: "live", category: "pdf", subCategory: 'Security',
+  { name: 'Batch PDF Watermarker', slug: 'batch-watermark', icon: inferIcon("Batch PDF Watermarker", "batch-watermark"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Security' },{ name: 'Set Owner Password', slug: 'set-owner-password', icon: inferIcon("Set Owner Password", "set-owner-password"), description: 'Set advanced passwords',  status: "soon", category: "pdf", subCategory: 'Security',
     inputs: [
       { type: 'text', key: 'ownerPassword', label: 'Owner password' },
       { type: 'text', key: 'userPassword', label: 'User password (optional)', placeholder: 'leave blank for none' }
@@ -122,7 +129,7 @@ export const tools: Tool[] = [
   // ============ OCR & TEXT (5) ============
   { name: 'PDF OCR', slug: 'ocr', icon: inferIcon("PDF OCR", "ocr"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'OCR & Text' },
   { name: 'PDF Text Extractor', slug: 'extract-text', icon: inferIcon("PDF Text Extractor", "extract-text"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'OCR & Text' },
-  { name: 'Add Text Box', slug: 'add-text-box', icon: inferIcon("Add Text Box", "add-text-box"), description: 'Add a boxed text annotation',  status: "live", category: "pdf", subCategory: 'OCR & Text',
+  { name: 'Add Text Box', slug: 'add-text-box', icon: inferIcon("Add Text Box", "add-text-box"), description: 'Add a boxed text annotation',  status: "soon", category: "pdf", subCategory: 'OCR & Text',
     inputs: [
       { type: 'text', key: 'text', label: 'Text content' },
       { type: 'number', key: 'page', label: 'Page', min: 1, default: 1 },
@@ -135,38 +142,39 @@ export const tools: Tool[] = [
   
 
  // ============ EDIT PDF (19) ============
- { name: 'Add Text', slug: 'add-text', icon: inferIcon("Add Text", "add-text"), description: 'Insert text anywhere on the PDF',  status: "live", category: "pdf", subCategory: 'Edit PDF' },
+ { name: 'Add Text', slug: 'add-text', icon: inferIcon("Add Text", "add-text"), description: 'Place text on the first page of a PDF',  status: "live", category: "pdf", subCategory: 'Edit PDF' },
  { name: "Add Images", slug: "add-image", icon: inferIcon("Add Images", "add-image"), description: "Place images onto PDF pages",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
-  { name: "Add Shapes", slug: "add-shapes", icon: inferIcon("Add Shapes", "add-shapes"), description: "Draw rectangles, circles and lines",  status: "live", category: "pdf", subCategory: 'Edit PDF' },
+  { name: "Add Shapes", slug: "add-shapes", icon: inferIcon("Add Shapes", "add-shapes"), description: "Draw rectangles, circles and lines",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
   { name: "Draw on PDF", slug: "draw-on-pdf", icon: inferIcon("Draw on PDF", "draw-on-pdf"), description: "Free-draw on top of a PDF",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
   { name: "Highlight Text", slug: "highlight-text", icon: inferIcon("Highlight Text", "highlight-text"), description: "Highlight passages in your PDF",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
   { name: "Add Comments", slug: "add-comments", icon: inferIcon("Add Comments", "add-comments"), description: "Attach comments to the PDF",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
   { name: "Edit Bookmarks", slug: "edit-bookmarks", icon: inferIcon("Edit Bookmarks", "edit-bookmarks"), description: "Add and edit PDF bookmarks",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
-  { name: "Add Background to PDF", slug: "add-background", icon: inferIcon("Add Background to PDF", "add-background"), description: "Add a background color or image",  status: "live", category: "pdf", subCategory: 'Edit PDF' },
-  { name: 'Add Bleed', slug: 'add-bleed', icon: inferIcon("Add Bleed", "add-bleed"), description: 'Add bleed area to pages',  status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: "Add Background to PDF", slug: "add-background", icon: inferIcon("Add Background to PDF", "add-background"), description: "Add a background color or image",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
+  { name: 'Add Bleed', slug: 'add-bleed', icon: inferIcon("Add Bleed", "add-bleed"), description: 'Add bleed area to pages',  status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [
       { type: 'number', key: 'bleedPt', label: 'Bleed size (pt)', min: 1, default: 9 },
       { type: 'text', key: 'fillColor', label: 'Bleed fill color (hex)', placeholder: '#ffffff' }
     ] },
-  { name: 'Add Callout', slug: 'add-callout', icon: inferIcon("Add Callout", "add-callout"), description: 'Add a callout bubble',  status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: 'Add Callout', slug: 'add-callout', icon: inferIcon("Add Callout", "add-callout"), description: 'Add a callout bubble',  status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [
       { type: 'text', key: 'text', label: 'Callout text' },
       { type: 'number', key: 'page', label: 'Page', min: 1, default: 1 },
       { type: 'number', key: 'x', label: 'X', min: 0, default: 100 },
       { type: 'number', key: 'y', label: 'Y', min: 0, default: 400 }
     ] },
-  { name: 'Add Crop Marks', slug: 'add-crop-marks', icon: inferIcon("Add Crop Marks", "add-crop-marks"), description: 'Add printer crop marks',  status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: 'Add Crop Marks', slug: 'add-crop-marks', icon: inferIcon("Add Crop Marks", "add-crop-marks"), description: 'Add printer crop marks',  status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [{ type: 'number', key: 'bleed', label: 'Bleed size (pt)', min: 0, default: 9 }] },
-  { name: "Add Date & Time Stamp", slug: "add-date-stamp", icon: inferIcon("Add Date & Time Stamp", "add-date-stamp"), description: "Stamp dates and times onto a PDF",  status: "live", category: "pdf", subCategory: 'Edit PDF' },
-  { name: 'Add Grid Overlay', slug: 'add-grid-overlay', icon: inferIcon("Add Grid Overlay", "add-grid-overlay"), description: 'Draw a grid on pages',  status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: "Add Date & Time Stamp", slug: "add-date-stamp", icon: inferIcon("Add Date & Time Stamp", "add-date-stamp"), description: "Stamp dates and times onto a PDF",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
+  { name: 'Add Grid Overlay', slug: 'add-grid-overlay', icon: inferIcon("Add Grid Overlay", "add-grid-overlay"), description: 'Draw a grid on pages',  status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [
       { type: 'number', key: 'gridSize', label: 'Grid spacing (pt)', min: 5, default: 50 },
       { type: 'text', key: 'lineColor', label: 'Line color (hex)', placeholder: '#cccccc' }
     ] },
   { name: "Add QR Code to PDF", slug: "add-qr-code", icon: inferIcon("Add QR Code to PDF", "add-qr-code"), description: "Insert a QR code onto pages",  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
-  { name: "Add Stamps", slug: "add-stamps", icon: inferIcon("Add Stamps", "add-stamps"), description: "Apply approval and status stamps",  status: "live", category: "pdf", subCategory: 'Edit PDF' },
-  { name: 'Add Timestamp', slug: 'add-timestamp', icon: inferIcon("Add Timestamp", "add-timestamp"), description: 'Update creation dates',  status: "live", category: "pdf", subCategory: 'Edit PDF' },
-  { name: 'PDF Hyperlink Editor', slug: 'edit-links', icon: inferIcon("PDF Hyperlink Editor", "edit-links"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Edit PDF' },{ name: 'Permission Editor', slug: 'permission-editor', icon: inferIcon("Permission Editor", "permission-editor"), description: 'Edit PDF permissions',  status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: "Add Stamps", slug: "add-stamps", icon: inferIcon("Add Stamps", "add-stamps"), description: "Add a custom text stamp to the first page",  status: "live", category: "pdf", subCategory: 'Edit PDF',
+    inputs: [{ type: 'text', key: 'addTextContent', label: 'Stamp text', default: 'APPROVED' }] },
+  { name: 'Add Timestamp', slug: 'add-timestamp', icon: inferIcon("Add Timestamp", "add-timestamp"), description: 'Update creation dates',  status: "soon", category: "pdf", subCategory: 'Edit PDF' },
+  { name: 'PDF Hyperlink Editor', slug: 'edit-links', icon: inferIcon("PDF Hyperlink Editor", "edit-links"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Edit PDF' },{ name: 'Permission Editor', slug: 'permission-editor', icon: inferIcon("Permission Editor", "permission-editor"), description: 'Edit PDF permissions',  status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [
       { type: 'select', key: 'printing', label: 'Allow printing', options: [{ label: 'Yes', value: 'yes' }, { label: 'No', value: 'no' }] },
       { type: 'select', key: 'copying', label: 'Allow copying', options: [{ label: 'Yes', value: 'yes' }, { label: 'No', value: 'no' }] },
@@ -199,7 +207,7 @@ export const tools: Tool[] = [
   { name: 'PDF Structure Inspector', slug: 'structure-inspector', icon: inferIcon("PDF Structure Inspector", "structure-inspector"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'PDF Table Structure Detector', slug: 'table-structure-detector', icon: inferIcon("PDF Table Structure Detector", "table-structure-detector"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'PDF Vector Path Inspector', slug: 'vector-path-inspector', icon: inferIcon("PDF Vector Path Inspector", "vector-path-inspector"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
-  { name: "PDF Version Detector", slug: "version-detector", icon: inferIcon("PDF Version Detector", "version-detector"), description: "Detect the PDF spec version",  status: "live", category: "pdf", subCategory: 'Info & Inspection' },
+  { name: "PDF Version Detector", slug: "version-detector", icon: inferIcon("PDF Version Detector", "version-detector"), description: "Detect the PDF spec version",  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'PDF Word/Character Counter', slug: 'word-counter', icon: inferIcon("PDF Word/Character Counter", "word-counter"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'Unique Word Count', slug: 'unique-word-count', icon: inferIcon("Unique Word Count", "unique-word-count"), description: 'Count unique words',  status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   
@@ -209,7 +217,15 @@ export const tools: Tool[] = [
   { name: 'Batch PDF Compressor', slug: 'batch-compress', icon: inferIcon("Batch PDF Compressor", "batch-compress"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'PDF Grayscale Converter', slug: 'grayscale', icon: inferIcon("PDF Grayscale Converter", "grayscale"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'Batch Metadata Editor', slug: 'batch-metadata', icon: inferIcon("Batch Metadata Editor", "batch-metadata"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Optimize & Color' },{ name: 'Color Analyser', slug: 'color-analyser', icon: inferIcon("Color Analyser", "color-analyser"), description: 'Analyze dominant colors',  status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
-  { name: "Metadata Editor", slug: "metadata-editor", icon: inferIcon("Metadata Editor", "metadata-editor"), description: "Edit title, author and metadata",  status: "live", category: "pdf", subCategory: 'Optimize & Color' },
+  { name: "Metadata Editor", slug: "metadata-editor", icon: inferIcon("Metadata Editor", "metadata-editor"), description: "Edit PDF document properties. Blank fields keep their current values.",  status: "live", category: "pdf", subCategory: 'Optimize & Color',
+    inputs: [
+      { type: 'text', key: 'metaTitle', label: 'Title' },
+      { type: 'text', key: 'metaAuthor', label: 'Author' },
+      { type: 'text', key: 'metaSubject', label: 'Subject' },
+      { type: 'text', key: 'metaKeywords', label: 'Keywords' },
+      { type: 'text', key: 'metaCreator', label: 'Creator' },
+      { type: 'text', key: 'metaProducer', label: 'Producer' },
+    ] },
   { name: 'Metadata Template', slug: 'metadata-template', icon: inferIcon("Metadata Template", "metadata-template"), description: 'Apply standard metadata',  status: "soon", category: "pdf", subCategory: 'Optimize & Color',
     inputs: [
       { type: 'text', key: 'title', label: 'Title template' },
@@ -223,17 +239,23 @@ export const tools: Tool[] = [
   // ============ FORMS & SIGNATURES (17) ============
   { name: 'PDF Sign', slug: 'sign', icon: inferIcon("PDF Sign", "sign"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: "Draw Signature", slug: "draw-signature", icon: inferIcon("Draw Signature", "draw-signature"), description: "Draw a signature with your mouse",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Upload Signature Image", slug: "upload-signature", icon: inferIcon("Upload Signature Image", "upload-signature"), description: "Use an image as your signature",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Type Signature", slug: "type-signature", icon: inferIcon("Type Signature", "type-signature"), description: "Generate a typed signature",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Fill PDF Forms", slug: "fill-forms", icon: inferIcon("Fill PDF Forms", "fill-forms"), description: "Fill in interactive PDF forms",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Create Form Fields", slug: "create-form-fields", icon: inferIcon("Create Form Fields", "create-form-fields"), description: "Add form fields to a PDF",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Add Initials", slug: "add-initials", icon: inferIcon("Add Initials", "add-initials"), description: "Stamp initials onto a PDF",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Export Form Data", slug: "export-form-data", icon: inferIcon("Export Form Data", "export-form-data"), description: "Export filled form data to JSON",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Upload Signature Image", slug: "upload-signature", icon: inferIcon("Upload Signature Image", "upload-signature"), description: "Use an image as your signature",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Type Signature", slug: "type-signature", icon: inferIcon("Type Signature", "type-signature"), description: "Generate a typed signature",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Fill PDF Forms", slug: "fill-forms", icon: inferIcon("Fill PDF Forms", "fill-forms"), description: "Fill in interactive PDF forms",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Create Form Fields", slug: "create-form-fields", icon: inferIcon("Create Form Fields", "create-form-fields"), description: "Add form fields to a PDF",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Add Initials", slug: "add-initials", icon: inferIcon("Add Initials", "add-initials"), description: "Stamp initials onto a selected PDF page",  status: "live", category: "pdf", subCategory: 'Forms & Signatures',
+    inputs: [
+      { type: 'text', key: 'initials', label: 'Initials', default: 'Initials' },
+      { type: 'number', key: 'initialsPage', label: 'Page number', min: 1, default: 1 },
+      { type: 'number', key: 'initialsX', label: 'From the left (pt)', min: 0, default: 50 },
+      { type: 'number', key: 'initialsY', label: 'From the bottom (pt)', min: 0, default: 50 },
+    ] },
+  { name: "Export Form Data", slug: "export-form-data", icon: inferIcon("Export Form Data", "export-form-data"), description: "Export filled form data to JSON",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: "Flatten Forms", slug: "flatten-forms", icon: inferIcon("Flatten Forms", "flatten-forms"), description: "Flatten form fields into the page",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: "Form Field Inspector", slug: "form-field-inspector", icon: inferIcon("Form Field Inspector", "form-field-inspector"), description: "Inspect every form field",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Form Field Renamer", slug: "form-field-renamer", icon: inferIcon("Form Field Renamer", "form-field-renamer"), description: "Bulk rename PDF form fields",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Form Field Renamer", slug: "form-field-renamer", icon: inferIcon("Form Field Renamer", "form-field-renamer"), description: "Bulk rename PDF form fields",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: 'Form to HTML', slug: 'form-to-html', icon: inferIcon("Form to HTML", "form-to-html"), description: 'Extract form to HTML',  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
-  { name: "Import Form Data", slug: "import-form-data", icon: inferIcon("Import Form Data", "import-form-data"), description: "Import form data from a JSON file",  status: "live", category: "pdf", subCategory: 'Forms & Signatures' },
+  { name: "Import Form Data", slug: "import-form-data", icon: inferIcon("Import Form Data", "import-form-data"), description: "Import form data from a JSON file",  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: 'PDF Signature Presence Checker', slug: 'signature-presence-checker', icon: inferIcon("PDF Signature Presence Checker", "signature-presence-checker"), description: "Upcoming PDF tool", status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },{ name: 'Remove Signatures', slug: 'remove-signatures', icon: inferIcon("Remove Signatures", "remove-signatures"), description: 'Remove signature widgets',  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: 'Signature Booklet', slug: 'signature-booklet', icon: inferIcon("Signature Booklet", "signature-booklet"), description: 'Reorder for saddle-stitch',  status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
   { name: 'Sign PDF', slug: 'sign-pdf', icon: inferIcon("Sign PDF", "sign-pdf"), description: 'Draw, type, or upload a signature and place it on your PDF', status: "soon", category: "pdf", subCategory: 'Forms & Signatures' },
@@ -255,14 +277,14 @@ export const tools: Tool[] = [
 
   // ============ PRINT & LAYOUT (3) ============
   { name: 'PDF Booklet Maker', slug: 'booklet-maker', icon: inferIcon("PDF Booklet Maker", "booklet-maker"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
-   { name: 'PDF N-Up Layout Tool', slug: 'n-up-layout', icon: inferIcon("PDF N-Up Layout Tool", "n-up-layout"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Print & Layout' },{ name: "Print Margin Adjuster", slug: "print-margin-adjuster", icon: inferIcon("Print Margin Adjuster", "print-margin-adjuster"), description: "Adjust margins before printing",  status: "live", category: "pdf", subCategory: 'Print & Layout' },
+   { name: 'PDF N-Up Layout Tool', slug: 'n-up-layout', icon: inferIcon("PDF N-Up Layout Tool", "n-up-layout"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Print & Layout' },{ name: "Print Margin Adjuster", slug: "print-margin-adjuster", icon: inferIcon("Print Margin Adjuster", "print-margin-adjuster"), description: "Adjust margins before printing",  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
    { name: 'Imposition Layout', slug: 'imposition-layout', icon: inferIcon("Imposition Layout", "imposition-layout"), description: 'Arrange pages for professional printing',  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
  
 
    // ============ UTILITIES (51) ============
-  { name: 'PDF Diff Viewer', slug: 'pdf-diff', icon: inferIcon("PDF Diff Viewer", "pdf-diff"), description: 'Compare two PDFs',  status: "live", category: "pdf", subCategory: 'Utilities',
+  { name: 'PDF Diff Viewer', slug: 'pdf-diff', icon: inferIcon("PDF Diff Viewer", "pdf-diff"), description: 'Compare two PDFs',  status: "soon", category: "pdf", subCategory: 'Utilities',
     inputs: [{ type: 'file', key: 'secondPdf', label: 'Second PDF to compare', accept: 'application/pdf' }] },
-  { name: 'Replace Image', slug: 'replace-image', icon: inferIcon("Replace Image", "replace-image"), description: 'Replace an embedded image',  status: "live", category: "pdf", subCategory: 'Utilities',
+  { name: 'Replace Image', slug: 'replace-image', icon: inferIcon("Replace Image", "replace-image"), description: 'Replace an embedded image',  status: "soon", category: "pdf", subCategory: 'Utilities',
     inputs: [
       { type: 'file', key: 'newImage', label: 'Replacement image (PNG/JPG)', accept: 'image/png,image/jpeg' },
       { type: 'number', key: 'imageIndex', label: 'Image index to replace (1 = first)', min: 1, default: 1 }
@@ -281,7 +303,7 @@ export const tools: Tool[] = [
       { type: 'number', key: 'atPage', label: 'Insert at page', min: 1, default: 1 }
     ] },
   { name: 'Mark Required Fields', slug: 'mark-required-fields', icon: inferIcon("Mark Required Fields", "mark-required-fields"), description: 'Add asterisks to required fields',  status: "soon", category: "pdf", subCategory: 'Utilities' },
-  { name: 'Overlay PDF', slug: 'overlay-pdf', icon: inferIcon("Overlay PDF", "overlay-pdf"), description: 'Overlay a PDF on another',  status: "live", category: "pdf", subCategory: 'Utilities',
+  { name: 'Overlay PDF', slug: 'overlay-pdf', icon: inferIcon("Overlay PDF", "overlay-pdf"), description: 'Overlay a PDF on another',  status: "soon", category: "pdf", subCategory: 'Utilities',
     inputs: [
       { type: 'file', key: 'overlayPdf', label: 'Overlay PDF', accept: 'application/pdf' },
       { type: 'number', key: 'opacity', label: 'Opacity (0–1)', min: 0, max: 1, default: 0.3 }
@@ -295,7 +317,7 @@ export const tools: Tool[] = [
   { name: 'PDF Encryption Strength Checker', slug: 'encryption-strength-checker', icon: inferIcon("PDF Encryption Strength Checker", "encryption-strength-checker"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Utilities' },
   { name: 'PDF Filename Sanitizer', slug: 'filename-sanitizer', icon: inferIcon("PDF Filename Sanitizer", "filename-sanitizer"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Utilities' },
   { name: 'PDF Font Size Auditor', slug: 'font-size-auditor', icon: inferIcon("PDF Font Size Auditor", "font-size-auditor"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Utilities' },
-  { name: 'PDF Hash', slug: 'pdf-hash', icon: inferIcon("PDF Hash", "pdf-hash"), description: 'Calculate file hash',  status: "live", category: "pdf", subCategory: 'Utilities',
+  { name: 'PDF Hash', slug: 'pdf-hash', icon: inferIcon("PDF Hash", "pdf-hash"), description: 'Calculate file hash',  status: "soon", category: "pdf", subCategory: 'Utilities',
     inputs: [{ type: 'select', key: 'algorithm', label: 'Hash algorithm', options: [
       { label: 'SHA-256', value: 'SHA-256' }, { label: 'SHA-1', value: 'SHA-1' }, { label: 'MD5', value: 'MD5' }
     ] }] },
@@ -335,7 +357,7 @@ export const tools: Tool[] = [
   // ── Newly registered orphan implementations ────────────────
   { name: 'Split Every N Pages', slug: 'split-every-n', icon: inferIcon("Split Every N Pages", "split-every-n"), description: 'Split a PDF into chunks of N pages each', status: "live", category: "pdf", subCategory: 'Organize PDF',
     inputs: [{ type: 'number', key: 'n', label: 'Pages per chunk', min: 1, default: 5 }] },
-  { name: 'Add Arrow', slug: 'add-arrow', icon: inferIcon("Add Arrow", "add-arrow"), description: 'Draw an arrow on a PDF page', status: "live", category: "pdf", subCategory: 'Edit PDF',
+  { name: 'Add Arrow', slug: 'add-arrow', icon: inferIcon("Add Arrow", "add-arrow"), description: 'Draw an arrow on a PDF page', status: "soon", category: "pdf", subCategory: 'Edit PDF',
     inputs: [
       { type: 'number', key: 'page', label: 'Page', min: 1, default: 1 },
       { type: 'number', key: 'x1', label: 'Start X', min: 0, default: 50 },
@@ -346,7 +368,7 @@ export const tools: Tool[] = [
   { name: 'PDF Booklet Maker', slug: 'create-booklet', icon: inferIcon("PDF Booklet Maker", "create-booklet"), description: 'Reorder pages for saddle-stitch booklet printing', status: "live", category: "pdf", subCategory: 'Print & Layout' },
   { name: 'Add Margin', slug: 'add-margin', icon: inferIcon("Add Margin", "add-margin"), description: 'Add uniform margins around all pages', status: "live", category: "pdf", subCategory: 'Organize PDF',
     inputs: [{ type: 'number', key: 'margin', label: 'Margin (pt)', min: 0, default: 20 }] },
-  { name: 'Duplex Simulator', slug: 'duplex-simulator', icon: inferIcon("Duplex Simulator", "duplex-simulator"), description: 'Flip odd pages for duplex printing simulation', status: "live", category: "pdf", subCategory: 'Print & Layout',
+  { name: 'Duplex Simulator', slug: 'duplex-simulator', icon: inferIcon("Duplex Simulator", "duplex-simulator"), description: 'Flip odd pages for duplex printing simulation', status: "soon", category: "pdf", subCategory: 'Print & Layout',
     inputs: [{ type: 'select', key: 'flipEdge', label: 'Flip edge', options: [
       { label: 'Long edge (portrait)', value: 'long' }, { label: 'Short edge (landscape)', value: 'short' }
     ] }] },
@@ -358,7 +380,7 @@ export const tools: Tool[] = [
       { type: 'text', key: 'subject', label: 'Subject' },
       { type: 'text', key: 'keywords', label: 'Keywords' },
     ] },
-  { name: 'Optimize Fonts', slug: 'optimize-fonts', icon: inferIcon("Optimize Fonts", "optimize-fonts"), description: 'Optimize embedded fonts with object streams', status: "live", category: "pdf", subCategory: 'Optimize & Color' },
+  { name: 'Optimize Fonts', slug: 'optimize-fonts', icon: inferIcon("Optimize Fonts", "optimize-fonts"), description: 'Optimize embedded fonts with object streams', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'Edit PDF Metadata', slug: 'edit-metadata', icon: inferIcon("Edit PDF Metadata", "edit-metadata"), description: 'Edit title, author, subject and keywords', status: "soon", category: "pdf", subCategory: 'Optimize & Color',
     inputs: [
       { type: 'text', key: 'title', label: 'Title' },
@@ -375,8 +397,8 @@ export const tools: Tool[] = [
       { type: 'number', key: 'pageNumberStart', label: 'Start number', min: 0, default: 1 },
     ] },
   { name: 'PDF Attachment Inspector', slug: 'attachment-inspector', icon: inferIcon("PDF Attachment Inspector", "attachment-inspector"), description: 'List file attachments embedded in a PDF', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
-  { name: 'PDF Size Analyzer', slug: 'pdf-size-analyzer', icon: inferIcon("PDF Size Analyzer", "pdf-size-analyzer"), description: 'Analyze PDF file size breakdown', status: "live", category: "pdf", subCategory: 'Info & Inspection' },
-  { name: 'Highlight Form Fields', slug: 'highlight-form-fields', icon: inferIcon("Highlight Form Fields", "highlight-form-fields"), description: 'Draw colored rectangles over form field widgets', status: "live", category: "pdf", subCategory: 'Forms & Signatures',
+  { name: 'PDF Size Analyzer', slug: 'pdf-size-analyzer', icon: inferIcon("PDF Size Analyzer", "pdf-size-analyzer"), description: 'Analyze PDF file size breakdown', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
+  { name: 'Highlight Form Fields', slug: 'highlight-form-fields', icon: inferIcon("Highlight Form Fields", "highlight-form-fields"), description: 'Draw colored rectangles over form field widgets', status: "soon", category: "pdf", subCategory: 'Forms & Signatures',
     inputs: [{ type: 'text', key: 'fillColor', label: 'Highlight color (hex)', placeholder: '#ffff00' }] },
 
   // ── Browser-only orphan implementations (verified via code review) ──
@@ -389,20 +411,20 @@ export const tools: Tool[] = [
   { name: 'PDF to RTF', slug: 'pdf-to-rtf', icon: inferIcon("PDF to RTF", "pdf-to-rtf"), description: 'Convert PDF text to RTF format', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
 
   // ── Newly wired standalone functions ─────────────────────────
-  { name: 'PDF to Base64', slug: 'pdf-to-base64', icon: inferIcon("PDF to Base64", "pdf-to-base64"), description: 'Encode a PDF as Base64 text', status: "live", category: "pdf", subCategory: 'Utilities' },
-  { name: 'Base64 to PDF', slug: 'base64-to-pdf', icon: inferIcon("Base64 to PDF", "base64-to-pdf"), description: 'Decode Base64 text back into a PDF', status: "live", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: 'PDF to Base64', slug: 'pdf-to-base64', icon: inferIcon("PDF to Base64", "pdf-to-base64"), description: 'Encode a PDF as Base64 text', status: "soon", category: "pdf", subCategory: 'Utilities' },
+  { name: 'Base64 to PDF', slug: 'base64-to-pdf', icon: inferIcon("Base64 to PDF", "base64-to-pdf"), description: 'Decode Base64 text back into a PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'Invert Colors', slug: 'invert-colors', icon: inferIcon("Invert Colors", "invert-colors"), description: 'Invert all colors in a PDF', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'PDF Grayscale Converter', slug: 'grayscale-pdf', icon: inferIcon("PDF Grayscale Converter", "grayscale-pdf"), description: 'Convert all pages to grayscale', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'Remove Metadata', slug: 'remove-metadata', icon: inferIcon("Remove Metadata", "remove-metadata"), description: 'Strip title, author and other metadata', status: "live", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'PDF Statistics', slug: 'pdf-statistics', icon: inferIcon("PDF Statistics", "pdf-statistics"), description: 'View page count, file size and metadata stats', status: "live", category: "pdf", subCategory: 'Info & Inspection' },
 
   // ── PDF-to-office (honest descriptions) ──────────────────────
-  { name: 'PDF to Word (Text)', slug: 'pdf-to-word', icon: inferIcon("PDF to Word (Text)", "pdf-to-word"), description: 'Extract PDF text into an HTML document', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to Word (Text)', slug: 'pdf-to-word', icon: inferIcon("PDF to Word (Text)", "pdf-to-word"), description: 'Extract PDF text into an HTML document', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: 'PDF to CSV (Text)', slug: 'pdf-to-excel', icon: inferIcon("PDF to CSV (Text)", "pdf-to-excel"), description: 'Extract PDF text as CSV rows', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
-  { name: 'PDF to Slides (Images)', slug: 'pdf-to-powerpoint', icon: inferIcon("PDF to Slides (Images)", "pdf-to-powerpoint"), description: 'Render each page as a PNG image in a ZIP', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to Slides (Images)', slug: 'pdf-to-powerpoint', icon: inferIcon("PDF to Slides (Images)", "pdf-to-powerpoint"), description: 'Render each page as a PNG image in a ZIP', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
 
   // ── Bento pilot batch (5 tools) ───────────────────────────────
-  { name: 'Bates Numbering', slug: 'bates-numbering', icon: inferIcon("Bates Numbering", "bates-numbering"), description: 'Add sequential bates stamps to PDF pages', status: "live", category: "pdf", subCategory: 'Organize PDF',
+  { name: 'Bates Numbering', slug: 'bates-numbering', icon: inferIcon("Bates Numbering", "bates-numbering"), description: 'Add sequential bates stamps to PDF pages', status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
       { type: 'text', key: 'batesTemplate', label: 'Template', placeholder: '[BATES]', default: '[BATES]' },
       { type: 'number', key: 'batesStart', label: 'Start number', min: 1, default: 1 },
@@ -429,7 +451,7 @@ export const tools: Tool[] = [
     inputs: [
       { type: 'text', key: 'backgroundColor', label: 'Background color (hex)', placeholder: '#FFFFFF', default: '#FFFFFF' },
     ] },
-  { name: 'PDF Sanitizer', slug: 'sanitize-pdf', icon: inferIcon("PDF Sanitizer", "sanitize-pdf"), description: 'Remove metadata, annotations, JS, and other elements from PDFs', status: "live", category: "pdf", subCategory: 'Optimize & Color',
+  { name: 'PDF Sanitizer', slug: 'sanitize-pdf', icon: inferIcon("PDF Sanitizer", "sanitize-pdf"), description: 'Remove metadata, annotations, JS, and other elements from PDFs', status: "soon", category: "pdf", subCategory: 'Optimize & Color',
     inputs: [
       { type: 'select', key: 'sanitizePreset', label: 'Sanitization level', default: 'standard',
         options: [
@@ -438,13 +460,13 @@ export const tools: Tool[] = [
           { label: 'Maximum (all removable elements)', value: 'maximum' },
         ] },
     ] },
-  { name: 'Text Color Changer', slug: 'text-color', icon: inferIcon("Text Color Changer", "text-color"), description: 'Change the color of dark text in a PDF', status: "live", category: "pdf", subCategory: 'Edit & Modify',
+  { name: 'Text Color Changer', slug: 'text-color', icon: inferIcon("Text Color Changer", "text-color"), description: 'Change the color of dark text in a PDF', status: "soon", category: "pdf", subCategory: 'Edit & Modify',
     inputs: [
       { type: 'text', key: 'textColor', label: 'Target color (hex)', placeholder: '#FF0000', default: '#FF0000' },
       { type: 'number', key: 'textColorThreshold', label: 'Darkness threshold (0-255)', min: 0, max: 255, default: 120 },
     ] },
-  { name: 'Flatten Annotations', slug: 'flatten-annotations', icon: inferIcon("Flatten Annotations", "flatten-annotations"), description: 'Flatten all annotations into page content', status: "live", category: "pdf", subCategory: 'Edit & Modify' },
-  { name: 'Comic Info Generator', slug: 'comic-info', icon: inferIcon("Comic Info Generator", "comic-info"), description: 'Generate ComicInfo XML metadata for comic archives', status: "live", category: "pdf", subCategory: 'Utilities',
+  { name: 'Flatten Annotations', slug: 'flatten-annotations', icon: inferIcon("Flatten Annotations", "flatten-annotations"), description: 'Flatten all annotations into page content', status: "soon", category: "pdf", subCategory: 'Edit & Modify' },
+  { name: 'Comic Info Generator', slug: 'comic-info', icon: inferIcon("Comic Info Generator", "comic-info"), description: 'Generate ComicInfo XML metadata for comic archives', status: "soon", category: "pdf", subCategory: 'Utilities',
     inputs: [
       { type: 'text', key: 'comicTitle', label: 'Title', placeholder: 'Comic title' },
       { type: 'text', key: 'comicSeries', label: 'Series', placeholder: 'Series name' },
@@ -459,8 +481,9 @@ export const tools: Tool[] = [
   { name: 'Custom Rotation', slug: 'rotate-custom', icon: inferIcon("Custom Rotation", "rotate-custom"), description: 'Rotate PDF pages by any angle (not limited to 90°)', status: "live", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
       { type: 'number', key: 'rotateCustomAngle', label: 'Rotation angle (degrees)', min: -360, max: 360, default: 45 },
+      { type: 'text', key: 'rotateCustomRange', label: 'Page range (optional)', placeholder: 'All pages, or enter 1-3, 5' },
     ] },
-  { name: 'Divide Pages', slug: 'divide-pages', icon: inferIcon("Divide Pages", "divide-pages"), description: 'Split each page in half vertically or horizontally', status: "live", category: "pdf", subCategory: 'Organize PDF',
+  { name: 'Divide Pages', slug: 'divide-pages', icon: inferIcon("Divide Pages", "divide-pages"), description: 'Split each page in half vertically or horizontally', status: "soon", category: "pdf", subCategory: 'Organize PDF',
     inputs: [
       { type: 'select', key: 'divideMode', label: 'Split direction', default: 'vertical',
         options: [
@@ -471,7 +494,7 @@ export const tools: Tool[] = [
     ] },
   { name: 'XML to PDF', slug: 'xml-to-pdf', icon: inferIcon("XML to PDF", "xml-to-pdf"), description: 'Convert XML files to PDF with auto-detected table structure', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'PDF Flatten Tool', slug: 'flatten', icon: inferIcon("PDF Flatten Tool", "flatten"), description: 'Flatten form fields and annotations into page content', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
-  { name: 'Remove Annotations', slug: 'remove-annotations', icon: inferIcon("Remove Annotations", "remove-annotations"), description: 'Remove annotations from PDF pages', status: "live", category: "pdf", subCategory: 'Edit & Modify',
+  { name: 'Remove Annotations', slug: 'remove-annotations', icon: inferIcon("Remove Annotations", "remove-annotations"), description: 'Remove annotations from PDF pages', status: "soon", category: "pdf", subCategory: 'Edit & Modify',
     inputs: [
       { type: 'text', key: 'removeAnnotationTypes', label: 'Annotation types to remove (comma-separated, empty = all)', placeholder: 'FreeText,Highlight' },
     ] },
@@ -481,23 +504,23 @@ export const tools: Tool[] = [
   { name: 'PNG to PDF', slug: 'png-to-pdf', icon: inferIcon("PNG to PDF", "png-to-pdf"), description: 'Convert PNG images to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'HEIC to PDF', slug: 'heic-to-pdf', icon: inferIcon("HEIC to PDF", "heic-to-pdf"), description: 'Convert HEIC images to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'WebP to PDF', slug: 'webp-to-pdf', icon: inferIcon("WebP to PDF", "webp-to-pdf"), description: 'Convert WebP images to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: 'JSON to PDF', slug: 'json-to-pdf', icon: inferIcon("JSON to PDF", "json-to-pdf"), description: 'Convert JSON data to a formatted PDF', status: "live", category: "pdf", subCategory: 'Convert to PDF' },
+  { name: 'JSON to PDF', slug: 'json-to-pdf', icon: inferIcon("JSON to PDF", "json-to-pdf"), description: 'Convert JSON data to a formatted PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'PDF to PNG', slug: 'pdf-to-png', icon: inferIcon("PDF to PNG", "pdf-to-png"), description: 'Render PDF pages as PNG images', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
-  { name: 'PDF to WebP', slug: 'pdf-to-webp', icon: inferIcon("PDF to WebP", "pdf-to-webp"), description: 'Render PDF pages as WebP images', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
-  { name: 'PDF to BMP', slug: 'pdf-to-bmp', icon: inferIcon("PDF to BMP", "pdf-to-bmp"), description: 'Render PDF pages as BMP images', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
-  { name: 'PDF to TIFF', slug: 'pdf-to-tiff', icon: inferIcon("PDF to TIFF", "pdf-to-tiff"), description: 'Render PDF pages as TIFF images', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to WebP', slug: 'pdf-to-webp', icon: inferIcon("PDF to WebP", "pdf-to-webp"), description: 'Render PDF pages as WebP images', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to BMP', slug: 'pdf-to-bmp', icon: inferIcon("PDF to BMP", "pdf-to-bmp"), description: 'Render PDF pages as BMP images', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to TIFF', slug: 'pdf-to-tiff', icon: inferIcon("PDF to TIFF", "pdf-to-tiff"), description: 'Render PDF pages as TIFF images', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: 'PDF Metadata Viewer', slug: 'view-metadata', icon: inferIcon("PDF Metadata Viewer", "view-metadata"), description: 'View PDF title, author, and other metadata', status: "live", category: "pdf", subCategory: 'Info & Inspection' },
-  { name: 'Fix Page Size', slug: 'fix-page-size', icon: inferIcon("Fix Page Size", "fix-page-size"), description: 'Standardize all pages to a uniform size', status: "live", category: "pdf", subCategory: 'Optimize & Color' },
+  { name: 'Fix Page Size', slug: 'fix-page-size', icon: inferIcon("Fix Page Size", "fix-page-size"), description: 'Standardize all pages to a uniform size', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
 
   // ── Bento batch 2: adapter-only ports ──────────────────────
   { name: 'Scan to PDF', slug: 'scan-to-pdf', icon: inferIcon("Scan to PDF", "scan-to-pdf"), description: 'Convert scanned images to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
   { name: 'Combine to Single Page', slug: 'combine-single-page', icon: inferIcon("Combine to Single Page", "combine-single-page"), description: 'Stitch all pages into one continuous scroll', status: "soon", category: "pdf", subCategory: 'Organize PDF' },
-  { name: 'Posterize PDF', slug: 'posterize', icon: inferIcon("Posterize PDF", "posterize"), description: 'Split large pages into a grid of smaller pages', status: "live", category: "pdf", subCategory: 'Organize PDF' },
+  { name: 'Posterize PDF', slug: 'posterize', icon: inferIcon("Posterize PDF", "posterize"), description: 'Split large pages into a grid of smaller pages', status: "soon", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'Extract Attachments', slug: 'extract-attachments', icon: inferIcon("Extract Attachments", "extract-attachments"), description: 'Extract embedded files from a PDF as a ZIP', status: "soon", category: "pdf", subCategory: 'Utilities' },
 
   // ── Bento batch 3: final adapter ports ──────────────────────
-  { name: 'PDF to ZIP', slug: 'pdf-to-zip', icon: inferIcon("PDF to ZIP", "pdf-to-zip"), description: 'Package multiple PDFs into a ZIP archive', status: "live", category: "pdf", subCategory: 'Utilities' },
-  { name: 'Page Dimensions', slug: 'page-dimensions', icon: inferIcon("Page Dimensions", "page-dimensions"), description: 'Analyze page size, orientation, and units', status: "live", category: "pdf", subCategory: 'Info & Inspection' },
+  { name: 'PDF to ZIP', slug: 'pdf-to-zip', icon: inferIcon("PDF to ZIP", "pdf-to-zip"), description: 'Package multiple PDFs into a ZIP archive', status: "soon", category: "pdf", subCategory: 'Utilities' },
+  { name: 'Page Dimensions', slug: 'page-dimensions', icon: inferIcon("Page Dimensions", "page-dimensions"), description: 'Analyze page size, orientation, and units', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'PDF Text Extractor', slug: 'pdf-to-text', icon: inferIcon("PDF Text Extractor", "pdf-to-text"), description: 'Extract plain text from PDF files', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
 
   // ── Bento Phase 3+4: WASM-backed conversions ──────────────────────
@@ -506,7 +529,7 @@ export const tools: Tool[] = [
   { name: 'Validate Signature', slug: 'validate-signature', icon: inferIcon("Validate Signature", "validate-signature"), description: 'Verify digital signatures on a PDF', status: "soon", category: "pdf", subCategory: 'Security' },
   { name: 'Certificate Inspector', slug: 'certificate-inspector', icon: inferIcon("Certificate Inspector", "certificate-inspector"), description: 'Inspect embedded certificates in a PDF', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'CBZ to PDF', slug: 'cbz-to-pdf', icon: inferIcon("CBZ to PDF", "cbz-to-pdf"), description: 'Convert comic book archives to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
-  { name: 'PDF to CBZ', slug: 'pdf-to-cbz', icon: inferIcon("PDF to CBZ", "pdf-to-cbz"), description: 'Convert PDF pages to comic book archive', status: "live", category: "pdf", subCategory: 'Convert from PDF' },
+  { name: 'PDF to CBZ', slug: 'pdf-to-cbz', icon: inferIcon("PDF to CBZ", "pdf-to-cbz"), description: 'Convert PDF pages to comic book archive', status: "soon", category: "pdf", subCategory: 'Convert from PDF' },
   { name: 'Compress PDF', slug: 'compress-pdf', icon: inferIcon("Compress PDF", "compress-pdf"), description: 'Reduce PDF file size', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'Deskew PDF', slug: 'deskew-pdf', icon: inferIcon("Deskew PDF", "deskew-pdf"), description: 'Straighten tilted scanned pages', status: "soon", category: "pdf", subCategory: 'Optimize & Color' },
   { name: 'Email to PDF', slug: 'email-to-pdf', icon: inferIcon("Email to PDF", "email-to-pdf"), description: 'Convert email files to PDF', status: "soon", category: "pdf", subCategory: 'Convert to PDF' },
@@ -537,11 +560,30 @@ export const categories = Array.from(new Set(tools.map((t) => (t as any).categor
 
 /** Fast slug → status lookup used by the centralized dispatcher gate. */
 export const toolStatusMap = new Map(tools.map((t) => [t.slug, t.status]));
+export const LIVE_PDF_TOOLS = tools.filter(tool => isPdfAllowed(tool.slug));
+
+export const LIVE_PDF_SUBCATEGORIES = new Map(
+  LIVE_PDF_TOOLS.flatMap(({ subCategory }) => subCategory ? [[toSlug(subCategory), subCategory] as const] : [])
+);
+
+export function validatePdfAllowlist() {
+  const allowlistMatchesRegistry = tools.every(tool =>
+    tool.status === (isPdfAllowed(tool.slug) ? "live" : "soon")
+  );
+  if (
+    tools.length !== 277 || toolStatusMap.size !== 277 ||
+    PDF_LIVE_SLUGS.length !== 31 || LIVE_PDF_TOOLS.length !== 31 ||
+    !allowlistMatchesRegistry ||
+    tools.some(tool => LIVE_PDF_SUBCATEGORIES.has(tool.slug))
+  ) {
+    throw new Error("PDF allow-list must match 31 live and 246 soon registry entries with unique routes.");
+  }
+}
 
 // ── Search registry (per-domain SEARCH_REGISTRY pattern) ──────────────
 import type { ToolResult } from "@/components/CategorySearch";
 
-export const SEARCH_REGISTRY: ToolResult[] = tools.map((tool) => ({
+export const SEARCH_REGISTRY: ToolResult[] = LIVE_PDF_TOOLS.map((tool) => ({
   name: tool.name,
   description: tool.description,
   slug: tool.slug,

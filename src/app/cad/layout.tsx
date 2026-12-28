@@ -6,10 +6,10 @@ import { CAD_SITE } from "@/domains/cad/site";
 
 export const metadata: Metadata = {
   title: CAD_SITE.title,
-  description: `${totalCount}+ free CAD tools in your browser. No signup required.`,
+  description: `${totalCount} free CAD tools in your browser. No signup required.`,
   openGraph: {
     title: CAD_SITE.title,
-    description: `${totalCount}+ free CAD tools in your browser.`,
+    description: `${totalCount} free CAD tools in your browser.`,
     type: "website",
   },
   twitter: {

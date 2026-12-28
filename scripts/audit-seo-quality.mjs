@@ -425,7 +425,7 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [], 
     if (em > 0) bad(`${em} emphasis tag(s) in the SEO band`);
     if (/\{\{/.test(band)) bad("unresolved {{slug|display}} syntax in the SEO band");
     if (publishedSlugs) {
-      const proseLinks = [...band.matchAll(/href="\/(audio|colors)\/([a-z0-9-]+)"/g)]
+      const proseLinks = [...band.matchAll(/href="\/(audio|colors|typography)\/([a-z0-9-]+)"/g)]
         .filter((match) => match[1] === cfg.marker)
         .map((match) => match[2]);
       const allowedProseLinks = [...(e.whenToUse || "").matchAll(/\{\{([a-z0-9-]+)\|/g)]
@@ -807,7 +807,7 @@ async function run() {
       `inventory: ${liveRegistry.length} live registry slugs = ${slugs.length} authored entries; ${soonCount} soon tool(s) excluded`,
     );
 
-    const publishedSlugs = cfg.marker === "audio" || cfg.marker === "colors"
+    const publishedSlugs = cfg.marker === "audio" || cfg.marker === "colors" || cfg.marker === "typography"
       ? new Set(JSON.parse(readFileSync(join(ROOT, "src/generated/live-manifest.json"), "utf8"))[cfg.marker].tools)
       : undefined;
     const publishedEntries = publishedSlugs ? entries.filter((entry) => publishedSlugs.has(entry.slug)) : entries;

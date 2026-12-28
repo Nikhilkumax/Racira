@@ -15,7 +15,6 @@ const HeadersFootersOptions = ({ pageCount, onChange, onProcess, onReset, proces
   const [footerText, setFooterText] = useState("");
 
   useEffect(() => {
-    // In a real implementation, you'd pass this to the editor or processor.
     onChange({ headerText, footerText });
   }, [headerText, footerText, onChange]);
 
@@ -37,8 +36,9 @@ const HeadersFootersOptions = ({ pageCount, onChange, onProcess, onReset, proces
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Header Text</h3>
+            <label htmlFor="pdf-header-text" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Header Text</label>
             <input
+              id="pdf-header-text"
               type="text"
               placeholder="e.g. Confidential Document"
               value={headerText}
@@ -48,8 +48,9 @@ const HeadersFootersOptions = ({ pageCount, onChange, onProcess, onReset, proces
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Footer Text</h3>
+            <label htmlFor="pdf-footer-text" className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Footer Text</label>
             <input
+              id="pdf-footer-text"
               type="text"
               placeholder="e.g. Page 1 of 10"
               value={footerText}

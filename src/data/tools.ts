@@ -68,10 +68,10 @@ export const categories: Category[] = [
     title: "PDF Tools",
     tagline: "DOCUMENTS, SIMPLIFIED.",
     description:
-      "Merge, split, compress, and convert PDFs directly in your browser — no uploads required.",
+      "Split pages, convert PDFs, and edit documents directly in your browser — no uploads required.",
     icon: FileText,
     status: "active",
-    highlights: ["Merge", "Split", "Compress", "Convert"],
+    highlights: ["Split", "Convert", "Edit"],
   },
   {
     slug: "image",

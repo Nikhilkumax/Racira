@@ -22,13 +22,11 @@ const DOMAINS_WITH_COMING_SOON = new Set([
   "3d",
   "animator",
   "audio",
-  "cad",
   "design",
   "image",
   "photo",
   "productivity",
   "seo",
-  "typography",
   "video",
   "writing",
 ]);

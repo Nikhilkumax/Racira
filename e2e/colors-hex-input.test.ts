@@ -144,7 +144,7 @@ test.describe("colors hex inputs keep raw partial text", () => {
     if (failures.length) console.log(`failures:\n${failures.join("\n")}`);
 
     expect(failures, `hex-input regressions:\n${failures.join("\n")}`).toEqual([]);
-    // Keep the measured coverage for the current 120-tool public inventory.
-    expect(checked.length, "tools with hex inputs found").toBeGreaterThanOrEqual(33);
+    // Ishihara now has an answer field instead of the simulator's hex input.
+    expect(checked.length, "tools with hex inputs found").toBeGreaterThanOrEqual(32);
   });
 });

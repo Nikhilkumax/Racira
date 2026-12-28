@@ -26,9 +26,11 @@ import { AUDIO_ALLOWLIST } from "@/domains/audio/allowlist";
 import { hasAudioToolImplementation } from "@/domains/audio/components/tools/implemented";
 import { allTools as writingAllTools, publicWritingCategories } from "@/domains/writing/registry";
 import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
-import { categories as typoCategories } from "@/domains/typography/registry";
-import { tools as pdfTools } from "@/domains/pdf/registry/tools";
-import { allTools as cadTools, categories as cadCategories } from "@/domains/cad/registry";
+import { categories as typoCategories, allToolsWithComponents as typoToolsWithComponents } from "@/domains/typography/registry";
+import { TYPOGRAPHY_ALLOWLIST } from "@/domains/typography/allowlist";
+import { LIVE_PDF_SUBCATEGORIES, LIVE_PDF_TOOLS, validatePdfAllowlist } from "@/domains/pdf/registry/tools";
+import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
+import { TOOLS_BY_SLUG as cadToolsBySlug, publicCadTools, publicCadCategories } from "@/domains/cad/registry";
 import { CATEGORIES as gamesCategories, slugify as gameSlugify } from "@/domains/games/registry";
 import { GAME_LIVE_SLUGS } from "@/lib/tools/gameLiveSlugs";
 import { ALL_TOOLS as photoTools, CATEGORIES as photoCategories } from "@/domains/photo/registry";
@@ -134,6 +136,16 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 6. Typography
+  if (new Set(TYPOGRAPHY_ALLOWLIST).size !== TYPOGRAPHY_ALLOWLIST.length) {
+    throw new Error("The Typography allow-list contains duplicate slugs.");
+  }
+  const typoBySlug = new Map(typoToolsWithComponents.map((t) => [t.slug, t]));
+  for (const slug of TYPOGRAPHY_ALLOWLIST) {
+    const tool = typoBySlug.get(slug);
+    if (!tool || tool.status !== "live" || !tool.component) {
+      throw new Error(`Typography allow-list slug "${slug}" must exist, be live, and have a wired component.`);
+    }
+  }
   const typoLiveTools = Array.from(new Set(
     typoCategories
       .flatMap((c) => c.tools)
@@ -152,36 +164,24 @@ export function generateLiveManifest(): LiveManifest {
   };
 
   // 7. PDF
-  const pdfLiveTools = Array.from(new Set(
-    pdfTools.filter((t) => isLiveTool(t, "pdf")).map((t) => t.slug)
-  )).sort();
-  const pdfSubNames = Array.from(new Set(pdfTools.map((t) => t.subCategory).filter(Boolean)));
-  const pdfCats: string[] = [];
-  for (const sub of pdfSubNames) {
-    const slug = toSlug(sub as string);
-    const hasLive = pdfTools.some((t) => t.subCategory === sub && isLiveTool(t, "pdf"));
-    if (hasLive) pdfCats.push(slug);
-  }
-  manifest["pdf"] = {
-    tools: pdfLiveTools,
-    categories: Array.from(new Set(pdfCats)).sort(),
+  validatePdfAllowlist();
+  manifest.pdf = {
+    tools: LIVE_PDF_TOOLS.map(tool => tool.slug).sort(),
+    categories: [...LIVE_PDF_SUBCATEGORIES.keys()].sort(),
   };
 
   // 8. CAD
-  const cadLiveTools = Array.from(new Set(
-    cadTools.filter((t) => isLiveTool(t, "cad")).map((t) => t.slug)
-  )).sort();
-  const cadCats: string[] = [];
-  for (const cat of cadCategories) {
-    const slug = cat.key || toSlug(cat.title);
-    const hasLive = cat.tools.some((t) => isLiveTool(t, "cad"));
-    if (hasLive) cadCats.push(slug);
+  if (CAD_ALLOWLIST.length !== 16 || new Set(CAD_ALLOWLIST).size !== 16) {
+    throw new Error("The CAD allow-list must contain exactly 16 distinct slugs.");
   }
-  // Include "gdt" as an allowed CAD sub-route
-  cadCats.push("gdt");
+  for (const slug of CAD_ALLOWLIST) {
+    if (!isLiveTool(cadToolsBySlug.get(slug), "cad")) {
+      throw new Error(`CAD allow-list slug "${slug}" must be a live registry entry.`);
+    }
+  }
   manifest["cad"] = {
-    tools: cadLiveTools,
-    categories: Array.from(new Set(cadCats)).sort(),
+    tools: publicCadTools.map(({ slug }) => slug).sort(),
+    categories: [...publicCadCategories.map(({ key }) => key), "gdt"].sort(),
   };
 
   // 9. Games

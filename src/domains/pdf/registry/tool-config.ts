@@ -52,7 +52,7 @@ export interface ToolConfig {
 }
 
 /** Advisory size note — kept consistent and advisory-only across tools. */
-const ADVISORY_SIZE = "No size limit — large files welcome";
+const ADVISORY_SIZE = "Large files may take longer to process on your device.";
 
 /** Build a meta description clamped to ~158 chars. */
 const meta = (s: string): string => s;
@@ -219,16 +219,16 @@ const toolConfigs: Record<string, Partial<ToolConfig>> = {
     fileKindLabel: "PDF",
     outputExt: "pdf",
     mode: "default",
-    metaDescription: meta("Crop margins from PDF pages to trim whitespace or borders. Adjust margins per page — all in your browser, fully private. Free, no signup."),
+    metaDescription: meta("Hide the area outside the margins you set on every PDF page. Crop the visible area in your browser."),
   },
   "headers-footers": {
-    actionLabel: "Add Page Numbers",
+    actionLabel: "Apply to PDF",
     accept: ".pdf",
     multiFile: false,
     fileKindLabel: "PDF",
     outputExt: "pdf",
     mode: "default",
-    metaDescription: meta("Add page numbers to a PDF at the position and starting number you choose. Inserted instantly in your browser — private and free, no signup."),
+    metaDescription: meta("Add header and footer text to every page of a PDF. The PDF stays in your browser."),
   },
 
   // ── Convert to PDF (office + images → PDF) ────────────────────
@@ -290,6 +290,15 @@ const toolConfigs: Record<string, Partial<ToolConfig>> = {
     outputExt: "pdf",
     mode: "image-in",
     metaDescription: meta("Convert JPG and PNG images to a PDF instantly in your browser. Free and private — no uploads, no signup."),
+  },
+  "svg-to-pdf": {
+    actionLabel: "Convert to PDF",
+    accept: "image/svg+xml,.svg",
+    multiFile: false,
+    fileKindLabel: "SVG",
+    outputExt: "pdf",
+    mode: "default",
+    metaDescription: meta("Render an SVG as an image and place it on a PDF page in your browser."),
   },
 
   // ── Convert from PDF (PDF → office + images) ──────────────────
@@ -392,7 +401,7 @@ const toolConfigs: Record<string, Partial<ToolConfig>> = {
     fileKindLabel: "PDF",
     outputExt: "pdf",
     mode: "default",
-    metaDescription: meta("Add a text watermark to a PDF. Control text, size and opacity — applied instantly in your browser. Free, private, no signup."),
+    metaDescription: meta("Add a text watermark to each PDF page. Choose the text and opacity. Process the file in your browser."),
   },
   "add-text": {
     actionLabel: "Add Text",

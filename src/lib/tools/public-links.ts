@@ -6,12 +6,22 @@ import { isWritingAllowed } from "@/domains/writing/allowlist";
 import { publicWritingCategories } from "@/domains/writing/registry";
 import { isColorAllowed } from "@/domains/colors/allowlist";
 import { publicColorCategories } from "@/domains/colors/registry";
+import { isCadAllowed } from "@/domains/cad/allowlist";
+import { publicCadCategories } from "@/domains/cad/registry";
 import { toSlug } from "@/lib/utils/slug";
 
 const publicDeveloperCategories = new Set(developerCategories.map(categorySlug));
 const publicAudioCategories = new Set(audioCategories.map(({ name }) => toSlug(name)));
 const publicWritingCategorySlugs = new Set(publicWritingCategories.map(({ name }) => toSlug(name)));
 const publicColorCategorySlugs = new Set(publicColorCategories.map(({ slug }) => slug));
+const publicCadCategorySlugs = new Set(publicCadCategories.map(({ key }) => key));
+
+export function isPublicCadPath(segments: string[]): boolean {
+  const [, slug] = segments;
+  if (segments.length === 1) return true;
+  if (slug === "gdt") return segments.length <= 3;
+  return segments.length === 2 && (isCadAllowed(slug) || publicCadCategorySlugs.has(slug));
+}
 
 export function stripHiddenToolLinks(html: string): string {
   return html.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (anchor, attributes, label) => {
@@ -46,6 +56,7 @@ export function stripHiddenToolLinks(html: string): string {
       return segments.length === 2 && (isColorAllowed(slug) || publicColorCategorySlugs.has(slug))
         ? anchor : label;
     }
+    if (domain === "cad") return isPublicCadPath(segments) ? anchor : label;
     return anchor;
   });
 }

@@ -451,7 +451,7 @@ export interface RotateCustomOptions {
 
 /**
  * Rotate PDF pages by custom angles (not limited to 90° multiples).
- * For non-90° multiples, embeds each page as an image and draws rotated.
+ * For other angles, embeds page content on a resized page and applies a rotation transform.
  * Derived from Bento's rotate-custom-page.ts applyRotations().
  */
 export async function rotatePdfCustom(
@@ -475,14 +475,15 @@ export async function rotatePdfCustom(
       copiedPage.setRotation(degrees(totalRotation));
       newDoc.addPage(copiedPage);
     } else {
-      const embeddedPage = await newDoc.embedPage(originalPage);
-      const { width, height } = embeddedPage.scale(1);
+      const { x: left, y: bottom, width, height } = originalPage.getCropBox();
       const angleRad = (totalRotation * Math.PI) / 180;
       const absCos = Math.abs(Math.cos(angleRad));
       const absSin = Math.abs(Math.sin(angleRad));
       const newWidth = width * absCos + height * absSin;
       const newHeight = width * absSin + height * absCos;
       const newPage = newDoc.addPage([newWidth, newHeight]);
+      if (!originalPage.node.Contents()) continue;
+      const embeddedPage = await newDoc.embedPage(originalPage, { left, bottom, right: left + width, top: bottom + height });
       const x = newWidth / 2 - ((width / 2) * Math.cos(angleRad) - (height / 2) * Math.sin(angleRad));
       const y = newHeight / 2 - ((width / 2) * Math.sin(angleRad) + (height / 2) * Math.cos(angleRad));
       newPage.drawPage(embeddedPage, {

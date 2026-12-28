@@ -7,6 +7,9 @@ import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains
 import { isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
 import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
+import { isCadAllowed, isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
+import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
+import { isTypographyAllowed, isShowHiddenTypographyToolsEnabled } from "@/domains/typography/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -101,8 +104,75 @@ function create410Response(): NextResponse {
   });
 }
 
+function pdfNotFound() {
+  // An HTML response also makes the App Router load a new document on a client navigation.
+  return new NextResponse(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Page Not Found | Racira PDF</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .racira-page-container { box-sizing: border-box; width: 100%; max-width: 80rem; margin-inline: auto; padding: 3rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <main class="racira-page-container">
+    <h1>404 - Page Not Found</h1>
+    <p>This PDF tool or page is unavailable.</p>
+    <a href="/pdf">Browse PDF tools</a>
+  </main>
+</body>
+</html>`, {
+    status: 404,
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+const pdfViewerTools = new Map([
+  ["/pdfjs-viewer/viewer", ["sign-pdf", "fill-forms"]],
+  ["/pdfjs-viewer/sign-viewer", ["sign-pdf"]],
+  ["/pdfjs-viewer/form-viewer", ["fill-forms"]],
+  ["/api/timestamp", ["timestamp-pdf"]],
+  ["/api/ca-chain", ["validate-signature"]],
+]);
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const pdfPreview = isHiddenPdfPreviewEnabled(request.headers.get("host") ?? "");
+  // Decode only for the PDF checks. The legacy routing below keeps its existing normalization.
+  let pdfPath = pathname;
+  try {
+    pdfPath = decodeURIComponent(pathname);
+  } catch {
+    // Malformed slugs cannot match the PDF allow-list.
+  }
+  const canonicalPdfPath = pdfPath.replace(/\/$/, "");
+  const normalizedPdfPath = canonicalPdfPath.toLowerCase();
+  const pdfEntryTools = normalizedPdfPath === "/edit-pdf-viewer" || normalizedPdfPath.startsWith("/edit-pdf-viewer/")
+    ? ["edit-pdf-text"]
+    : pdfViewerTools.get(normalizedPdfPath.replace(/\.html$/, ""));
+  if (pdfEntryTools && !pdfPreview && !pdfEntryTools.some(isPdfAllowed)) return pdfNotFound();
+
+  if (normalizedPdfPath === "/pdf" || normalizedPdfPath.startsWith("/pdf/")) {
+    const slug = canonicalPdfPath.slice("/pdf/".length);
+    const isPublicPath = canonicalPdfPath === "/pdf" || canonicalPdfPath === "/pdf/sitemap.xml"
+      || (canonicalPdfPath.startsWith("/pdf/") && (isPdfAllowed(slug) || defaultManifest.pdf.categories.includes(slug)));
+    if (!isPublicPath && !(pdfPreview && canonicalPdfPath.startsWith("/pdf/") && !slug.includes("/"))) {
+      return pdfNotFound();
+    }
+  }
+  if (
+    pathname.endsWith("/") && pathname !== "/" &&
+    (normalizedPdfPath === "/pdf" || normalizedPdfPath.startsWith("/pdf/") ||
+      normalizedPdfPath === "/pdfjs-viewer" || normalizedPdfPath.startsWith("/pdfjs-viewer/") || pdfEntryTools)
+  ) {
+    const canonicalUrl = new URL(request.url);
+    canonicalUrl.pathname = pathname.slice(0, -1);
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+  if (normalizedPdfPath === "/pdf" || normalizedPdfPath.startsWith("/pdf/")) return NextResponse.next();
 
   // ── Finance Admin Gate ─────────────────────────────────────────
   if (pathname.startsWith("/finance/admin")) {
@@ -230,12 +300,17 @@ export async function middleware(request: NextRequest) {
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
-  if (domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors") {
+  if (domain === "cad" || domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors" || domain === "typography") {
+    if (domain === "cad" && slug === "gdt" && segments.length <= 3) {
+      return NextResponse.next();
+    }
     const isDeveloper = domain === "developers";
     if (segments.length === 2) {
       const isAllowed = isDeveloper ? isDeveloperAllowed(slug)
         : domain === "audio" ? isAudioAllowed(slug)
         : domain === "colors" ? isColorAllowed(slug)
+        : domain === "cad" ? isCadAllowed(slug)
+        : domain === "typography" ? isTypographyAllowed(slug)
         : isWritingAllowed(slug);
       if (isAllowed || domainEntry.categories.includes(slug)) return NextResponse.next();
       if (isDeveloper && isShowHiddenDeveloperToolsEnabled()) return NextResponse.next();
@@ -251,6 +326,14 @@ export async function middleware(request: NextRequest) {
       }
       if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
         return NextResponse.next();
+      }
+      if (domain === "typography" && isShowHiddenTypographyToolsEnabled()) {
+        const { findTool } = await import("@/domains/typography/registry");
+        if (findTool(slug)) return NextResponse.next();
+      }
+      if (domain === "cad" && isHiddenCadPreviewEnabled(request.headers.get("host") ?? "")) {
+        const { TOOLS_BY_SLUG } = await import("@/domains/cad/registry");
+        if (TOOLS_BY_SLUG.has(slug)) return NextResponse.next();
       }
     }
     return new NextResponse(`<!doctype html>
@@ -269,7 +352,7 @@ export async function middleware(request: NextRequest) {
   <main class="racira-page-container">
     <h1>404 - Page Not Found</h1>
     <p>The tool or page you are looking for doesn't exist or has been moved.</p>
-    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain} tools</a>
+    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain === "typography" ? "font" : domain} tools</a>
   </main>
 </body>
 </html>`, {
@@ -346,7 +429,11 @@ export const config = {
     "/video/:path*",
     // Active tool domains (slug routes)
     "/calculator/:path*",
-    "/pdf/:path*",
+    "/:pdfDomain([pP][dD][fF])/:path*",
+    "/edit-pdf-viewer/:path*",
+    "/pdfjs-viewer/:path*",
+    "/api/timestamp",
+    "/api/ca-chain",
     "/developers/:path*",
     "/colors/:path*",
     "/audio/:path*",

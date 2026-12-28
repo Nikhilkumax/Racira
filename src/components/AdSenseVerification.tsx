@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { isColorHeld } from "@/domains/colors/hold";
+import holdback from "@/lib/tools/holdback.json";
 
 const ADSENSE_CLIENT = "ca-pub-2583149493013973";
 
@@ -32,9 +33,19 @@ export function AdSenseVerification() {
         suppressed = true;
       }
     }
+    if (domain === "cad" && rawSlug) {
+      try {
+        suppressed = holdback.cad.includes(decodeURIComponent(rawSlug));
+      } catch {
+        suppressed = true;
+      }
+    }
     if (suppressed) {
+      const hadAdScript = verification.current instanceof HTMLScriptElement;
       verification.current?.remove();
       verification.current = null;
+      // A new document also clears any code the removed script already ran.
+      if (hadAdScript) window.location.reload();
       return;
     }
     if (verification.current) return;

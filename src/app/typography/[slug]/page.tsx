@@ -32,6 +32,8 @@ const SOON_NAME_COUNTS = (() => {
   return counts;
 })();
 
+const LIVE_TYPOGRAPHY_SLUGS = onlyLive(allToolsWithComponents, "typography").map((t) => t.slug);
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = categories.find(
@@ -39,21 +41,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   );
   if (category) return { title: `${category.name} — ${TYPOGRAPHY_SITE.copyrightName}`, description: `Free browser-based ${category.name} tools.`, alternates: { canonical: `/typography/${slug}` } };
   const result = findTool(slug);
-  if (result) {
-    // Upcoming tools keep a self-canonical and real copy; INDEX_SOON_PAGES
-    // controls whether they are also indexable (domains/typography/indexing.ts).
-    if (hasComingSoonPage(result.tool, "typography")) {
-      return buildSoonMetadata(
-        { tool: result.tool, domainKey: "typography", siteName: TYPOGRAPHY_SITE.copyrightName, categoryName: result.category, soonNameCounts: SOON_NAME_COUNTS },
-        INDEX_SOON_PAGES,
-      );
-    }
+  if (result && isLiveTool(result.tool, "typography")) {
     return {
       title: `${result.tool.name} — ${TYPOGRAPHY_SITE.copyrightName}`,
       description: result.tool.desc ?? "",
       alternates: { canonical: `/typography/${slug}` },
       ...(isHeldBack("typography", result.tool.slug) ? { robots: { index: false, follow: true } } : {}),
     };
+  }
+  if (result && hasComingSoonPage(result.tool, "typography")) {
+    return buildSoonMetadata(
+      { tool: result.tool, domainKey: "typography", siteName: TYPOGRAPHY_SITE.copyrightName, categoryName: result.category, soonNameCounts: SOON_NAME_COUNTS },
+      INDEX_SOON_PAGES,
+    );
   }
   return { title: "Not Found — Racira" };
 }
@@ -140,7 +140,7 @@ function ToolView({ tool, categoryName }: { tool: any; categoryName: string }) {
           {/* Editorial SEO block — full container width, unboxed, rendered by the
               shared component so the locked structure stays identical across
               domains. Link targets resolve against /typography. */}
-          {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/typography" />}
+          {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/typography" linkableToolSlugs={LIVE_TYPOGRAPHY_SLUGS} />}
         </div>
       </main>
     </div>

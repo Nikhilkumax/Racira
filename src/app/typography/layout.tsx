@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { LegalLinks } from "@/components/LegalLinks";
 import { TYPOGRAPHY_SITE } from "@/domains/typography/site";
 import { categories } from "@/domains/typography/registry";
+import { onlyLive } from "@/lib/tools/liveToolFilters";
 import { FONT_STYLESHEET } from "@/domains/typography/components/tools/fonts";
 
-const TOTAL_FONT_TOOLS = categories.reduce((n, c) => n + c.tools.length, 0);
+const TOTAL_FONT_TOOLS = onlyLive(categories.flatMap((c) => c.tools), "typography").length;
 
 export const metadata: Metadata = {
   title: TYPOGRAPHY_SITE.title,
