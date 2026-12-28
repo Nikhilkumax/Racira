@@ -133,30 +133,31 @@ for (const c of categories) {
   }
 }
 
-// Soon tools render via ComingSoonToolPage: verify comingSoonPage lists cad as having soon pages.
+// Hidden CAD tools must 404, so cad must not have Coming Soon pages.
 const comingSoonSrc = readFileSync(resolve(ROOT, "src/lib/tools/comingSoonPage.ts"), "utf-8");
-const hasCadSoon = /DOMAINS_WITH_COMING_SOON[\s\S]*?["']cad["']/.test(comingSoonSrc);
-console.log(`  cad in DOMAINS_WITH_COMING_SOON: ${hasCadSoon ? "YES ✔" : "NO ✘"}`);
-if (!hasCadSoon) {
-  console.log("  WARNING: cad missing from DOMAINS_WITH_COMING_SOON.");
-  process.exitCode = 1;
-}
+const soonSet = comingSoonSrc.match(/DOMAINS_WITH_COMING_SOON = new Set\(\[([\s\S]*?)\]\)/);
+const cad404 = !!soonSet && !/["']cad["']/.test(soonSet[1]);
+console.log("  cad has no Coming Soon pages:", cad404 ? "YES" : "NO");
+if (!cad404) process.exitCode = 1;
 
-// ── 5. Dynamic counts ────────────────────────────────────────────
 console.log("\n--- Dynamic count audit ---");
 const layoutDynamic = /totalCount/.test(layoutSrc) && !/description:\s*["']\d+\+/.test(layoutSrc);
 console.log(`  app/cad/layout.tsx metadata uses registry totalCount: ${layoutDynamic ? "YES ✔" : "NO ✘ (hardcoded)"}`);
 if (!layoutDynamic) process.exitCode = 1;
 
-const heroDynamic = /onlyLive\(/.test(indexSrc);
-console.log(`  app/cad/page.tsx hero count computed via onlyLive(): ${heroDynamic ? "YES ✔" : "NO ✘"}`);
+const heroDynamic =
+  /totalCount/.test(indexSrc) &&
+  /totalCount = publicCadTools\.length/.test(regSrc) &&
+  /onlyLive\(category\.tools, "cad"\)/.test(regSrc);
+console.log("  hero count uses allow-listed totalCount:", heroDynamic ? "YES" : "NO");
 if (!heroDynamic) process.exitCode = 1;
 
-const cadGated = /COMPONENT_GATED_DOMAINS[\s\S]*?["']cad["']/.test(filtersSrc);
-console.log(`  "cad" still component-gated in liveToolFilters: ${cadGated ? "YES ✘ (live flag ignored)" : "NO ✔"}`);
-if (cadGated) process.exitCode = 1;
+const gatedSet = filtersSrc.match(/COMPONENT_GATED_DOMAINS = new Set\(\[([\s\S]*?)\]\)/);
+const cadFiltered = !!gatedSet && !/["']cad["']/.test(gatedSet[1]) &&
+  /domain === "cad" && !isCadAllowed/.test(filtersSrc);
+console.log("  cad filtered by allow-list, not component-gated:", cadFiltered ? "YES" : "NO");
+if (!cadFiltered) process.exitCode = 1;
 
-// ── Summary ──────────────────────────────────────────────────────
 console.log("\n=== SUMMARY ===");
 console.log(`Total: ${total} | Live: ${liveTools.length} | Soon: ${soonTools.length}`);
 console.log(`Exit code: ${process.exitCode || 0}`);
