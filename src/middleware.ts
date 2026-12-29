@@ -137,6 +137,32 @@ const pdfViewerTools = new Map([
   ["/api/ca-chain", ["validate-signature"]],
 ]);
 
+function unavailableToolResponse(domain: string, isDeveloper: boolean) {
+    return new NextResponse(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Page Not Found</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .racira-page-container { box-sizing: border-box; width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
+    main { padding-block: 3rem; }
+  </style>
+</head>
+<body>
+  <main class="racira-page-container">
+    <h1>404 - Page Not Found</h1>
+    <p>The tool or page you are looking for doesn't exist or has been moved.</p>
+    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain === "typography" ? "font" : domain} tools</a>
+  </main>
+</body>
+</html>`, {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // Before aliases, manifest fail-open behavior, auth, or page rendering. HTML
@@ -163,6 +189,23 @@ export async function middleware(request: NextRequest) {
       status: 404,
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
     });
+  }
+  // Developer availability precedes slash/alias normalization: unavailable URLs
+  // are real, script-free 404 documents, including newly empty categories.
+  let developerPath = pathname;
+  try { developerPath = decodeURIComponent(pathname); } catch { /* Unknown encoded slugs fail closed below. */ }
+  const developerSegments = developerPath.split("/").filter(Boolean);
+  if (developerSegments[0]?.toLowerCase() === "developers") {
+    const slug = developerSegments[1];
+    const available = developerSegments.length === 1 || (developerSegments.length === 2 &&
+      (isDeveloperAllowed(slug) || defaultManifest.developers.categories.includes(slug) || isShowHiddenDeveloperToolsEnabled()));
+    if (!available) return unavailableToolResponse("developers", true);
+    if (pathname.endsWith("/") && pathname !== "/") {
+      const canonical = new URL(request.url);
+      canonical.pathname = pathname.slice(0, -1);
+      return NextResponse.redirect(canonical, 308);
+    }
+    return NextResponse.next();
   }
   const pdfPreview = isHiddenPdfPreviewEnabled(request.headers.get("host") ?? "");
   // Decode only for the PDF checks. The legacy routing below keeps its existing normalization.
@@ -360,29 +403,7 @@ export async function middleware(request: NextRequest) {
         if (TOOLS_BY_SLUG.has(slug)) return NextResponse.next();
       }
     }
-    return new NextResponse(`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 - Page Not Found</title>
-  <style>
-    body { margin: 0; font-family: system-ui, sans-serif; }
-    .racira-page-container { box-sizing: border-box; width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.5rem; }
-    main { padding-block: 3rem; }
-  </style>
-</head>
-<body>
-  <main class="racira-page-container">
-    <h1>404 - Page Not Found</h1>
-    <p>The tool or page you are looking for doesn't exist or has been moved.</p>
-    <a href="/${domain}">Browse ${isDeveloper ? "developer" : domain === "colors" ? "color" : domain === "typography" ? "font" : domain} tools</a>
-  </main>
-</body>
-</html>`, {
-      status: 404,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
-    });
+    return unavailableToolResponse(domain, isDeveloper);
   }
 
   // ── Alias 301 redirect (BEFORE the 410 check) ──────────────────

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { ToolDefinition, CustomRendererProps } from "@/components/developers/tools/registry";
 import { OptionsBar, OptSelect } from "@/components/developers/tools/options-controls";
+import { convertModules } from "./module-converter";
 
 const jsBeautifier: ToolDefinition = {
   slug: "javascript-beautifier",
@@ -351,19 +352,7 @@ const esmCommonjsConverter: ToolDefinition = {
   ),
   defaultOptions: { dir: "to-cjs" },
   transform: ({ input, options }) => {
-    if (options.dir === "to-cjs") {
-      let out = input.replace(/import\s+(\w+)\s+from\s+['"]([^'"]+)['"]/g, "const $1 = require('$2');");
-      out = out.replace(/import\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"]/g, "const { $1 } = require('$2');");
-      out = out.replace(/import\s+['"]([^'"]+)['"]/g, "require('$1');");
-      out = out.replace(/export\s+default\s+/g, "module.exports = ");
-      out = out.replace(/export\s+(?:const|let|var|function)\s+(\w+)/g, "const $1 = ");
-      return { output: out };
-    }
-    let out = input.replace(/const\s+\{([^}]+)\}\s*=\s*require\(['"]([^'"]+)['"]\)/g, "import { $1 } from '$2'");
-    out = out.replace(/const\s+(\w+)\s*=\s*require\(['"]([^'"]+)['"]\)/g, "import $1 from '$2'");
-    out = out.replace(/require\(['"]([^'"]+)['"]\)/g, "import '$1'");
-    out = out.replace(/module\.exports\s*=\s*/g, "export default ");
-    return { output: out };
+    return { output: convertModules(input, options.dir === "to-esm" ? "to-esm" : "to-cjs") };
   },
 };
 

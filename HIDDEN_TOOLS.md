@@ -19,6 +19,8 @@ To restore a tool publicly, confirm that its registry status is `live` and its r
 
 # Hidden Developer Tools
 
+The Developer allow-list now contains **53 public tools**. In approved Batch 3, `promise-visualizer` and `diff-merge-tool` were removed from the allow-list only. Their implementations, registry entries and authored content remain intact. Both production URLs must return real HTTP 404 responses and stay out of search, related links, sitemaps and the live manifest.
+
 To keep Racira's `/developers` category focused on the highest-quality tools, only the slugs listed in [`src/domains/developers/allowlist.ts`](src/domains/developers/allowlist.ts) are publicly visible.
 
 All hidden developer tools remain intact in the codebase (components, registry entries, and SEO content). Hidden tool URLs return a real HTTP `404` in production and are excluded from grids, search, related tools, sitemaps, and the live manifest.

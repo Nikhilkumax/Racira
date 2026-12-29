@@ -1,3 +1,5 @@
+import { parseExactJson, printExactJson, type ExactJson } from "./exact-json";
+import { exactNumericDate } from "./exact-number";
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
 import { OptionsBar, OptRow, OptNumber, OptSelect } from "@/components/developers/tools/options-controls";
 import { bufToHex, b64Decode, b64Encode, byteLength } from "./helpers";
@@ -381,19 +383,21 @@ const jwtDecoder: ToolDefinition = {
   transform: ({ input }) => {
     const parts = input.trim().split(".");
     if (parts.length < 2) throw new Error("A JWT must have at least header.payload");
-    const header = JSON.parse(b64urlDecode(parts[0]));
-    const payload = JSON.parse(b64urlDecode(parts[1]));
-    const report = {
-      header,
-      payload,
-      signature: parts[2] ? `${parts[2].slice(0, 16)}… (${parts[2].length} chars)` : "(unsigned)",
-    };
-    let info = `Algorithm: ${header.alg ?? "?"}`;
-    if (payload.exp) {
-      const exp = new Date(payload.exp * 1000);
-      info += ` · exp ${exp.toISOString()} (${exp.getTime() < Date.now() ? "EXPIRED" : "valid"})`;
+    const header = parseExactJson(b64urlDecode(parts[0]));
+    const payload = parseExactJson(b64urlDecode(parts[1]));
+    if (header.kind !== "object" || payload.kind !== "object") throw new Error("JWT header and payload must be JSON objects");
+    const signature: ExactJson = { kind: "string", value: parts[2] ? parts[2].slice(0, 16) + "… (" + parts[2].length + " chars)" : "(unsigned)" };
+    const report: ExactJson = { kind: "object", entries: [["header", header], ["payload", payload], ["signature", signature]] };
+    const alg = new Map(header.entries).get("alg");
+    let info = "Algorithm: " + (alg?.kind === "string" ? alg.value : "?");
+    const exp = new Map(payload.entries).get("exp");
+    if (exp) {
+      let date: Date | undefined;
+      try { if (exp.kind === "number") date = exactNumericDate(exp.raw); } catch { /* Claim stays exact in report. */ }
+      info += date ? " · exp " + date.toISOString() + " (" + (date.getTime() < Date.now() ? "EXPIRED" : "valid") + ")"
+        : " · exp preserved; timestamp unavailable (requires an exact millisecond within Date range)";
     }
-    return { output: JSON.stringify(report, null, 2), info };
+    return { output: printExactJson(report, "  "), info };
   },
 };
 
@@ -456,18 +460,18 @@ const jwtGenerator: ToolDefinition = {
   ),
   defaultOptions: { algo: "HS256", secret: "secret" },
   transform: async ({ input, options }) => {
-    // input is treated as payload JSON
-    let payload: Record<string, unknown> = {};
-    if (input.trim()) {
-      try { payload = JSON.parse(input); } catch { throw new Error("Payload must be valid JSON"); }
-    }
+    let payload: ExactJson;
+    try { payload = parseExactJson(input.trim() ? input : "{}"); }
+    catch (error) { throw new Error("Payload must be valid JSON. " + (error instanceof Error ? error.message : String(error))); }
+    if (payload.kind !== "object") throw new Error("Payload must be a JSON object");
     const algo = String(options.algo ?? "HS256");
+    if (algo !== "HS256" && algo !== "none") throw new Error("Supported algorithms: HS256 or none");
     const header = { alg: algo, typ: "JWT" };
-    const data = `${b64urlEncodeObj(header)}.${b64urlEncodeObj(payload)}`;
+    const data = `${b64urlEncodeObj(header)}.${b64Encode(printExactJson(payload)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
     if (algo === "none") return { output: `${data}.` };
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(options.secret ?? "secret")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(data));
-    let sigB64 = b64Encode(String.fromCharCode(...new Uint8Array(sig)));
+    let sigB64 = btoa(String.fromCharCode(...new Uint8Array(sig)));
     sigB64 = sigB64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     return { output: `${data}.${sigB64}` };
   },
