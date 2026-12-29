@@ -1,0 +1,1 @@
+"use strict";exports.id=96958,exports.ids=[96958],exports.modules={996958:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TotalReturnCalculatorDividendsPrice.tsx#default`)}};

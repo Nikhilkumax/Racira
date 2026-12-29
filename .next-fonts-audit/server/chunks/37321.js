@@ -1,0 +1,1 @@
+"use strict";exports.id=37321,exports.ids=[37321],exports.modules={137321:(r,t,s)=>{s.r(t),s.d(t,{default:()=>e});let e=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\microcopy-library.tsx#default`)}};

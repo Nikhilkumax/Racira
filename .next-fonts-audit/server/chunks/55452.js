@@ -1,0 +1,1 @@
+"use strict";exports.id=55452,exports.ids=[55452],exports.modules={855452:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PrePregnancyBMICalculator.tsx#default`)}};

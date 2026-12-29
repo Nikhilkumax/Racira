@@ -1,0 +1,1 @@
+"use strict";exports.id=90473,exports.ids=[90473],exports.modules={990473:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LawOfSinesCalculator.tsx#default`)}};

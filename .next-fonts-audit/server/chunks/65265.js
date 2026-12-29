@@ -1,0 +1,1 @@
+"use strict";exports.id=65265,exports.ids=[65265],exports.modules={865265:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\stress-concentration-factor-reference.tsx#default`)}};

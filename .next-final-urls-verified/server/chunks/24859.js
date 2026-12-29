@@ -1,0 +1,1 @@
+"use strict";exports.id=24859,exports.ids=[24859],exports.modules={724859:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\UltraProcessedFoodPercentageCalculator.tsx#default`)}};

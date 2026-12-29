@@ -1,0 +1,1 @@
+"use strict";exports.id=936,exports.ids=[936],exports.modules={300936:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\number-format-checker.tsx#default`)}};

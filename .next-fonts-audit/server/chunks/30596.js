@@ -1,0 +1,1 @@
+"use strict";exports.id=30596,exports.ids=[30596],exports.modules={430596:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TransmissionRatioCalculator.tsx#default`)}};

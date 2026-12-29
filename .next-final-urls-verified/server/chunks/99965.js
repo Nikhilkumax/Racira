@@ -1,0 +1,1 @@
+"use strict";exports.id=99965,exports.ids=[99965],exports.modules={99965:(e,t,r)=>{r.r(t),r.d(t,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\press-release-template.tsx#default`)}};

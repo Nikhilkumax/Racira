@@ -1,0 +1,1 @@
+"use strict";exports.id=45363,exports.ids=[45363],exports.modules={545363:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\AlcoholCaloriesCalculator.tsx#default`)}};

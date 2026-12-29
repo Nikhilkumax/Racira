@@ -1,0 +1,1 @@
+"use strict";exports.id=7001,exports.ids=[7001],exports.modules={207001:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FranchiseRoiCalculator.tsx#default`)}};

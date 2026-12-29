@@ -1,0 +1,1 @@
+"use strict";exports.id=68236,exports.ids=[68236],exports.modules={468236:(a,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LeanMassCalculator.tsx#default`)}};

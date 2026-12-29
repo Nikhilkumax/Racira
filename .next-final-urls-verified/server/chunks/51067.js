@@ -1,0 +1,1 @@
+"use strict";exports.id=51067,exports.ids=[51067],exports.modules={951067:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\endnote-manager.tsx#default`)}};

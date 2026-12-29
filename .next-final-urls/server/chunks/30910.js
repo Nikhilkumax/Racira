@@ -1,0 +1,1 @@
+"use strict";exports.id=30910,exports.ids=[30910],exports.modules={230910:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CalorieDeficitForWeightLossCalculator.tsx#default`)}};

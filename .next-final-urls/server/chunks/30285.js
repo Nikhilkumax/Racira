@@ -1,0 +1,1 @@
+"use strict";exports.id=30285,exports.ids=[30285],exports.modules={630285:(t,r,a)=>{a.r(r),a.d(r,{default:()=>o});let o=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BloodDonationCalculator.tsx#default`)}};

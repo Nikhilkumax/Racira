@@ -1,0 +1,1 @@
+"use strict";exports.id=57657,exports.ids=[57657],exports.modules={657657:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\MarriageTaxCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=35256,exports.ids=[35256],exports.modules={835256:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WheelHorsepowerCalculator.tsx#default`)}};

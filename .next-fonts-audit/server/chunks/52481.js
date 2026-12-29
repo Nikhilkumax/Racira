@@ -1,0 +1,1 @@
+"use strict";exports.id=52481,exports.ids=[52481],exports.modules={152481:(t,e,r)=>{r.r(e),r.d(e,{default:()=>a});let a=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PetInsuranceCostBenefitCalculator.tsx#default`)}};

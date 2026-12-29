@@ -1,0 +1,1 @@
+"use strict";exports.id=88582,exports.ids=[88582],exports.modules={988582:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BitcoinMiningCalculator.tsx#default`)}};

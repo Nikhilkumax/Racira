@@ -1,0 +1,1 @@
+"use strict";exports.id=24273,exports.ids=[24273],exports.modules={724273:(a,r,t)=>{t.r(r),t.d(r,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\IdealGasLawCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=59347,exports.ids=[59347],exports.modules={59347:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\medium\angle-bisector-tool.tsx#default`)}};

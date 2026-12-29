@@ -1,0 +1,1 @@
+"use strict";exports.id=24308,exports.ids=[24308],exports.modules={24308:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\locale-date-formatter.tsx#default`)}};

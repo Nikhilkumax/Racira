@@ -1,0 +1,1 @@
+"use strict";exports.id=74563,exports.ids=[74563],exports.modules={774563:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\SpeedConverter.tsx#default`)}};

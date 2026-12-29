@@ -1,0 +1,1 @@
+"use strict";exports.id=22716,exports.ids=[22716],exports.modules={422716:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\SportsDrinkCarbConcentrationCalculator.tsx#default`)}};

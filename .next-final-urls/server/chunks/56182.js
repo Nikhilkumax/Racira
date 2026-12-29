@@ -1,0 +1,1 @@
+"use strict";exports.id=56182,exports.ids=[56182],exports.modules={856182:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DeliveryCostPerMileCalculator.tsx#default`)}};

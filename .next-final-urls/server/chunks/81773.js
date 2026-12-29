@@ -1,0 +1,1 @@
+"use strict";exports.id=81773,exports.ids=[81773],exports.modules={688459:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarInsuranceSavingsFromSafetyFeaturesCalculator.tsx#default`)}};

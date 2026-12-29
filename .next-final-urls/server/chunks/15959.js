@@ -1,0 +1,1 @@
+"use strict";exports.id=15959,exports.ids=[15959],exports.modules={415959:(r,s,t)=>{t.r(s),t.d(s,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\ramp-slope-calculator.tsx#default`)}};

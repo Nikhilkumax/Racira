@@ -1,0 +1,1 @@
+"use strict";exports.id=50517,exports.ids=[50517],exports.modules={850517:(e,s,t)=>{t.r(s),t.d(s,{default:()=>r});let r=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\hole-and-slot-dimensioner.tsx#default`)}};

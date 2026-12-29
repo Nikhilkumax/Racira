@@ -1,0 +1,1 @@
+"use strict";exports.id=39888,exports.ids=[39888],exports.modules={139888:(e,t,r)=>{r.r(t),r.d(t,{default:()=>s});var o=r(210326),a=r(446979);function s(){return o.jsx(a.Z,{source:"display",filePrefix:"stream-recording",hint:"In the share dialog pick the tab playing the stream and enable “Also share tab audio”. Record only content you have the right to record."})}}};

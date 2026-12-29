@@ -1,0 +1,1 @@
+"use strict";exports.id=64123,exports.ids=[64123],exports.modules={464123:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CandleBurnTimeCalculator.tsx#default`)}};

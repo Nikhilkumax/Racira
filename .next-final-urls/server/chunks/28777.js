@@ -1,0 +1,1 @@
+"use strict";exports.id=28777,exports.ids=[28777],exports.modules={128777:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\MindfulnessPracticeRoiCalculator.tsx#default`)}};

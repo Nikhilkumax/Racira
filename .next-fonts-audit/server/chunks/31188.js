@@ -1,0 +1,1 @@
+"use strict";exports.id=31188,exports.ids=[31188],exports.modules={231188:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarDepreciationCalculator.tsx#default`)}};

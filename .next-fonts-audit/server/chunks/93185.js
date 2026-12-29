@@ -1,0 +1,1 @@
+"use strict";exports.id=93185,exports.ids=[93185],exports.modules={893185:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\body-text-legibility-grader.tsx#default`)}};

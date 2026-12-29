@@ -1,0 +1,1 @@
+"use strict";exports.id=20910,exports.ids=[20910],exports.modules={520910:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\important-sentence-highlighter.tsx#default`)}};

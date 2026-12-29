@@ -1,0 +1,1 @@
+"use strict";exports.id=59976,exports.ids=[59976],exports.modules={759976:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DirectVariationCalculator.tsx#default`)}};

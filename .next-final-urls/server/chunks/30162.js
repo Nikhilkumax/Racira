@@ -1,0 +1,1 @@
+"use strict";exports.id=30162,exports.ids=[30162],exports.modules={930162:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LifeInsuranceCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=98894,exports.ids=[98894],exports.modules={398894:(t,e,s)=>{s.r(e),s.d(e,{default:()=>r});let r=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\consistent-spelling-checker.tsx#default`)}};

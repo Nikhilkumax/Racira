@@ -1,0 +1,1 @@
+"use strict";exports.id=23215,exports.ids=[23215],exports.modules={223215:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\block-based-editor.tsx#default`)}};

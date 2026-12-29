@@ -1,0 +1,1 @@
+"use strict";exports.id=10969,exports.ids=[10969],exports.modules={810969:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\RefrigeratorEnergyCalculator.tsx#default`)}};

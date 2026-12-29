@@ -1,13 +1,13 @@
 import type { ToolDefinition } from "@/components/developers/tools/registry";
 import { countLines } from "./helpers";
+import { renderSafeMarkdown } from "./safe-markdown";
 
 const markdownPreviewer: ToolDefinition = {
   slug: "markdown-previewer",
   mode: "text",
   placeholder: "# Hello\n\nWrite **markdown** here…",
   transform: async ({ input }) => {
-    const { marked } = await import("marked");
-    const html = await marked.parse(input);
+    const html = await renderSafeMarkdown(input);
     return { output: html, html, info: `${countLines(input)} lines · rendered preview` };
   },
 };

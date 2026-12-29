@@ -1,0 +1,1 @@
+"use strict";exports.id=89095,exports.ids=[89095],exports.modules={689095:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarWashCostCalculator.tsx#default`)}};

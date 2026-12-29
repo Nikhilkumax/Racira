@@ -1,0 +1,1 @@
+"use strict";exports.id=35041,exports.ids=[35041],exports.modules={235041:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\font-for-elderly-simulator.tsx#default`)}};

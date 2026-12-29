@@ -1,0 +1,1 @@
+"use strict";exports.id=28168,exports.ids=[28168],exports.modules={928168:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\ClothingSizeConverter.tsx#default`)}};

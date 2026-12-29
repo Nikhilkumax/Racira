@@ -1,0 +1,1 @@
+"use strict";exports.id=21535,exports.ids=[21535],exports.modules={221535:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\OperatingProfitMarginCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=92103,exports.ids=[92103],exports.modules={192103:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\KineticEnergyCalculator.tsx#default`)}};

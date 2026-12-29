@@ -1,0 +1,1 @@
+"use strict";exports.id=90109,exports.ids=[90109],exports.modules={590109:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CharlesLawCalculator.tsx#default`)}};

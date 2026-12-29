@@ -1,0 +1,1 @@
+"use strict";exports.id=56178,exports.ids=[56178],exports.modules={756178:(r,e,s)=>{s.r(e),s.d(e,{default:()=>t});let t=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\rfp-response-builder.tsx#default`)}};

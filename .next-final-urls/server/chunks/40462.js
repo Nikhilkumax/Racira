@@ -1,0 +1,1 @@
+"use strict";exports.id=40462,exports.ids=[40462],exports.modules={340462:(t,a,e)=>{e.r(a),e.d(a,{default:()=>r});let r=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WeightedAverageCostOfCapitalCalculator.tsx#default`)}};

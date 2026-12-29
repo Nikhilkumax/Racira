@@ -1,0 +1,1 @@
+"use strict";exports.id=40293,exports.ids=[40293],exports.modules={640293:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WilksScoreCalculator.tsx#default`)}};

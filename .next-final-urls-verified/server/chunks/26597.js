@@ -1,0 +1,1 @@
+"use strict";exports.id=26597,exports.ids=[26597],exports.modules={326597:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CalorieToProteinRatioCalculator.tsx#default`)}};

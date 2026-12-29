@@ -1,0 +1,1 @@
+"use strict";exports.id=25969,exports.ids=[25969],exports.modules={225969:(e,s,r)=>{r.r(s),r.d(s,{default:()=>t});let t=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\shaft-design-reference.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=96123,exports.ids=[96123],exports.modules={96123:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BodySurfaceAreaCalculator.tsx#default`)}};

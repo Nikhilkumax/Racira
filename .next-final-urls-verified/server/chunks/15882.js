@@ -1,0 +1,1 @@
+"use strict";exports.id=15882,exports.ids=[15882],exports.modules={715882:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\medium\area-calculator-polygon.tsx#default`)}};

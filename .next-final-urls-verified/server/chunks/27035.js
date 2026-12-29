@@ -1,0 +1,1 @@
+"use strict";exports.id=27035,exports.ids=[27035],exports.modules={227035:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\ForeignTransactionFeeCostCalculator.tsx#default`)}};

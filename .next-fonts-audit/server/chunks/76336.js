@@ -1,0 +1,1 @@
+"use strict";exports.id=76336,exports.ids=[76336],exports.modules={676336:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\RuleOf70Calculator.tsx#default`)}};

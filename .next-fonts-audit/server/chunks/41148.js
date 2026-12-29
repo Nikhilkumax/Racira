@@ -1,0 +1,1 @@
+"use strict";exports.id=41148,exports.ids=[41148],exports.modules={241148:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarbonFootprintPerShipmentCalculator.tsx#default`)}};

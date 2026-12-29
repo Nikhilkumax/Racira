@@ -1,0 +1,1 @@
+"use strict";exports.id=78115,exports.ids=[78115],exports.modules={178115:(t,e,r)=>{r.r(e),r.d(e,{default:()=>a});let a=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\optical-margin-alignment-preview.tsx#default`)}};

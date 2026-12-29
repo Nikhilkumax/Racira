@@ -1,0 +1,1 @@
+"use strict";exports.id=96798,exports.ids=[96798],exports.modules={496798:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\JavelinThrowDistanceCalculator.tsx#default`)}};

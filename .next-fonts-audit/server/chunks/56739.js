@@ -1,0 +1,1 @@
+"use strict";exports.id=56739,exports.ids=[56739],exports.modules={256739:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\RestaurantMealCalorieEstimator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=62757,exports.ids=[62757],exports.modules={762757:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\newspaper-article-citation-maker.tsx#default`)}};

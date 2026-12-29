@@ -1,0 +1,1 @@
+"use strict";exports.id=8703,exports.ids=[8703],exports.modules={108703:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\baseline-grid-calculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=65011,exports.ids=[65011],exports.modules={165011:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\ceiling-height-reference.tsx#default`)}};

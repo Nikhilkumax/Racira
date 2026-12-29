@@ -1,0 +1,1 @@
+"use strict";exports.id=51695,exports.ids=[51695],exports.modules={951695:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\sentence-rewriter.tsx#default`)}};

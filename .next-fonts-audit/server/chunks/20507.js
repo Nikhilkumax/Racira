@@ -1,0 +1,1 @@
+"use strict";exports.id=20507,exports.ids=[20507],exports.modules={420507:(t,r,e)=>{e.r(r),e.d(r,{default:()=>o});let o=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\widow-and-orphan-detector.tsx#default`)}};

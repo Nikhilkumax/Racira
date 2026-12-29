@@ -1,0 +1,1 @@
+"use strict";exports.id=88162,exports.ids=[88162],exports.modules={88162:(t,r,s)=>{s.r(r),s.d(r,{default:()=>e});let e=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\brand-font-stack-builder.tsx#default`)}};

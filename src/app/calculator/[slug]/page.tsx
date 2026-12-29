@@ -40,7 +40,10 @@ const fullCategoryCount = (cat: string) =>
 const fullSubcategoryCount = (cat: string, sub: string) =>
   getLiveCalculatorsForSubcategory(cat, sub).length;
 import CalculatorSkeleton from "@/domains/calculator/components/ui/CalculatorSkeleton";
-import { lazyComponents } from "@/app/calculator/lazyComponents";
+import { CalculatorLoader } from "@/domains/calculator/loading/calculator-loader";
+import { calculatorLoaderManifest } from "@/domains/calculator/loading/manifest.server";
+import { RelatedCalculatorsProvider } from "@/domains/calculator/loading/related-calculators-context";
+import PopularCalculatorCards from "@/components/PopularCalculators.server";
 import SearchCalculators from "@/components/SearchCalculators";
 import { ClientGrid } from "./ClientGrid";
 
@@ -341,7 +344,9 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
 
   const hasCatPage = hasCalculatorCategoryPage(categoryName);
 
-  const CalculatorComponent = lazyComponents[tool.slug || slug as keyof typeof lazyComponents];
+  const componentSlug = tool.slug || slug;
+  const loader = calculatorLoaderManifest[componentSlug];
+  if (!loader) notFound();
 
   const breadcrumbItems = [
     { label: "Home",                    href: "/" },
@@ -431,9 +436,11 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
       `}} />
 
       <div className="tool-wrapper">
-        <Suspense fallback={<CalculatorSkeleton />}>
-          <CalculatorComponent />
-        </Suspense>
+        <RelatedCalculatorsProvider related={<PopularCalculatorCards {...loader.related} />}>
+          <Suspense fallback={<CalculatorSkeleton />}>
+            <CalculatorLoader slug={componentSlug} category={loader.category} />
+          </Suspense>
+        </RelatedCalculatorsProvider>
       </div>
     </div>
   );

@@ -1,0 +1,1 @@
+"use strict";exports.id=72792,exports.ids=[72792],exports.modules={772792:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\grammar-checker.tsx#default`)}};

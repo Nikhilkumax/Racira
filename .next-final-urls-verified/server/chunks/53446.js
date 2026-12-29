@@ -1,0 +1,1 @@
+"use strict";exports.id=53446,exports.ids=[53446],exports.modules={753446:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\academic-writing-tone-checker.tsx#default`)}};

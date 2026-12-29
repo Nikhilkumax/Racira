@@ -1,0 +1,1 @@
+"use strict";exports.id=14466,exports.ids=[14466],exports.modules={814466:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\Vo2MaxCalculator.tsx#default`)}};

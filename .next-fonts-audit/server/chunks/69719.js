@@ -1,0 +1,1 @@
+"use strict";exports.id=69719,exports.ids=[69719],exports.modules={469719:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DragCoefficientCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=96099,exports.ids=[96099],exports.modules={496099:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\HeartAttackRiskCalculator.tsx#default`)}};

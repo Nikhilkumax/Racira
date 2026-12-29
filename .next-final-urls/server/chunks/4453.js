@@ -1,0 +1,1 @@
+"use strict";exports.id=4453,exports.ids=[4453],exports.modules={704453:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\chapter-header-designer.tsx#default`)}};

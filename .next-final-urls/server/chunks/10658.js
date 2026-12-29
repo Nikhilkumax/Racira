@@ -1,0 +1,1 @@
+"use strict";exports.id=10658,exports.ids=[10658],exports.modules={410658:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WavelengthCalculator.tsx#default`)}};

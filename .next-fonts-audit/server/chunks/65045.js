@@ -1,0 +1,1 @@
+"use strict";exports.id=65045,exports.ids=[65045],exports.modules={565045:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\EthereumGasCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=32399,exports.ids=[32399],exports.modules={732399:(t,r,o)=>{o.r(r),o.d(r,{default:()=>s});let s=(0,o(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\multi-font-comparison.tsx#default`)}};

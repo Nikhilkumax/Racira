@@ -1,0 +1,1 @@
+"use strict";exports.id=39890,exports.ids=[39890],exports.modules={239890:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\average-word-length-calculator.tsx#default`)}};

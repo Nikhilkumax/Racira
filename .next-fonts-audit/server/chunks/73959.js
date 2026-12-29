@@ -1,0 +1,1 @@
+"use strict";exports.id=73959,exports.ids=[73959],exports.modules={73959:(t,r,e)=>{e.r(r),e.d(r,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\OlympicLiftPercentageCalculator.tsx#default`)}};

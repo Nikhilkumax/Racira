@@ -1,0 +1,1 @@
+"use strict";exports.id=74960,exports.ids=[74960],exports.modules={474960:(t,r,a)=>{a.r(r),a.d(r,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BinomialDistributionCalculator.tsx#default`)}};

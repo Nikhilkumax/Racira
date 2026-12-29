@@ -1,6 +1,14 @@
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
 import { OptionsBar, OptRow, OptSelect, OptSwitch, OptNumber } from "@/components/developers/tools/options-controls";
 import { b64Decode, b64Encode, byteLength, hexToBuf, bufToHex, stableStringify, tryParseJSON } from "./helpers";
+import { objectLiteralToJson } from "./object-literal";
+import { encodeQuotedPrintable, decodeQuotedPrintable } from "./quoted-printable";
+
+import { parseExactJson, printExactJson, exactJsonInfo, diffExactJson } from "./exact-json";
+import { csvToJsonExact } from "./csv-json";
+import { jsonToTypescriptExact } from "./json-typescript";
+
+import { jsonToYamlExact, yamlToJsonExact, jsonToCsvExact, findExactJsonPaths } from "./exact-converters";
 
 const INDENT_OPTS = [
   { value: "2", label: "2 spaces" },
@@ -49,9 +57,10 @@ const jsonFormatter: ToolDefinition = {
   defaultOptions: { indent: "2" },
   placeholder: '{ "hello": "world" }',
   transform: ({ input, options }) => {
-    const v = tryParseJSON(input);
-    const out = JSON.stringify(v, null, indentSize(String(options.indent ?? "2")));
-    return { output: out, info: jsonInfo(v) };
+    const v = parseExactJson(input);
+    const indent = String(options.indent ?? "2");
+    const out = printExactJson(v, indent === "tab" ? "\t" : indent === "0" ? "" : " ".repeat(indent === "4" ? 4 : 2));
+    return { output: out, info: exactJsonInfo(v, input) };
   },
 };
 
@@ -61,8 +70,8 @@ const jsonValidator: ToolDefinition = {
   live: true,
   placeholder: "Paste JSON to validate…",
   transform: ({ input }) => {
-    const v = tryParseJSON(input);
-    return { output: JSON.stringify(v, null, 2), info: `✓ Valid JSON — ${jsonInfo(v)}` };
+    const v = parseExactJson(input);
+    return { output: printExactJson(v, "  "), info: exactJsonInfo(v, input) };
   },
 };
 
@@ -205,39 +214,8 @@ const jsonToTypescript: ToolDefinition = {
   slug: "json-to-typescript",
   mode: "text",
   transform: ({ input, options }) => {
-    const v = tryParseJSON(input);
-    const rootName = String(options.rootName ?? "Root");
-    const interfaces = new Map<string, string>();
-    const seen = new Map<string, string>();
-
-    const typeOf = (x: unknown, name: string): string => {
-      if (x === null) return "null";
-      if (Array.isArray(x)) {
-        if (x.length === 0) return "unknown[]";
-        const elemTypes = Array.from(new Set(x.map((e) => typeOf(e, name))));
-        return `${elemTypes.join(" | ")}[]`;
-      }
-      switch (typeof x) {
-        case "string": return "string";
-        case "number": return Number.isInteger(x) ? "number" : "number";
-        case "boolean": return "boolean";
-        case "object": {
-          const sig = stableStringify(x).slice(0, 200);
-          if (seen.has(sig)) return seen.get(sig)!;
-          const safeName = name;
-          seen.set(sig, safeName);
-          const obj = x as Record<string, unknown>;
-          const fields = Object.keys(obj).map((k) => `  ${quoteKey(k)}: ${typeOf(obj[k], capitalize(singularize(k)))};`);
-          interfaces.set(safeName, `export interface ${safeName} {\n${fields.join("\n")}\n}`);
-          return safeName;
-        }
-        default: return "unknown";
-      }
-    };
-
-    const root = typeOf(v, rootName);
-    const body = Array.from(interfaces.values()).join("\n\n");
-    return { output: `${body}\n` , info: `Root type: ${root}` };
+    const result = jsonToTypescriptExact(input, String(options.rootName ?? "Root"));
+    return { output: result.output, info: result.info };
   },
   options: ({ options, setOptions }) => (
     <OptionsBar>
@@ -289,19 +267,8 @@ const jsonToCsv: ToolDefinition = {
   slug: "json-to-csv",
   mode: "text",
   transform: ({ input }) => {
-    const v = tryParseJSON(input);
-    const rows: Record<string, unknown>[] = Array.isArray(v) ? (v as Record<string, unknown>[]) : [v as Record<string, unknown>];
-    if (!rows.length) return { output: "" };
-    const cols = new Set<string>();
-    rows.forEach((r) => Object.keys(r).forEach((k) => cols.add(k)));
-    const headers = Array.from(cols);
-    const escape = (val: unknown) => {
-      const s = val === null || val === undefined ? "" : typeof val === "object" ? JSON.stringify(val) : String(val);
-      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
-    const lines = [headers.join(",")];
-    for (const r of rows) lines.push(headers.map((h) => escape(r[h])).join(","));
-    return { output: lines.join("\n"), info: `${rows.length} rows · ${headers.length} columns` };
+    const result = jsonToCsvExact(input);
+    return { output: result.output, info: result.info };
   },
 };
 
@@ -309,33 +276,8 @@ const csvToJson: ToolDefinition = {
   slug: "csv-to-json",
   mode: "text",
   transform: ({ input }) => {
-    const lines = input.split(/\r?\n/).filter((l) => l.trim() !== "");
-    if (lines.length < 1) throw new Error("CSV needs a header row");
-    const parse = (line: string): string[] => {
-      const out: string[] = [];
-      let cur = "";
-      let inQ = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (inQ) {
-          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-          else if (ch === '"') inQ = false;
-          else cur += ch;
-        } else if (ch === '"') inQ = true;
-        else if (ch === ",") { out.push(cur); cur = ""; }
-        else cur += ch;
-      }
-      out.push(cur);
-      return out;
-    };
-    const headers = parse(lines[0]);
-    const rows = lines.slice(1).map((line) => {
-      const cells = parse(line);
-      const obj: Record<string, unknown> = {};
-      headers.forEach((h, i) => { obj[h] = tryCoerce(cells[i]); });
-      return obj;
-    });
-    return { output: JSON.stringify(rows, null, 2), info: `${rows.length} rows parsed` };
+    const result = csvToJsonExact(input);
+    return { output: result.output, info: result.info };
   },
 };
 
@@ -418,21 +360,13 @@ const xmlToJson: ToolDefinition = {
 const jsonToYaml: ToolDefinition = {
   slug: "json-to-yaml",
   mode: "text",
-  transform: async ({ input }) => {
-    const yaml = (await import("js-yaml")).default;
-    const v = tryParseJSON(input);
-    return { output: yaml.dump(v, { indent: 2, lineWidth: 100 }) };
-  },
+  transform: ({ input }) => ({ output: jsonToYamlExact(input) }),
 };
 
 const yamlToJson: ToolDefinition = {
   slug: "yaml-to-json",
   mode: "text",
-  transform: async ({ input }) => {
-    const yaml = (await import("js-yaml")).default;
-    const v = yaml.load(input);
-    return { output: JSON.stringify(v, null, 2) };
-  },
+  transform: ({ input }) => ({ output: yamlToJsonExact(input) }),
 };
 
 // TOML -> JSON (minimal parser for flat + one-level tables)
@@ -586,42 +520,10 @@ const jsonDiff: ToolDefinition = {
   slug: "json-diff",
   mode: "dual",
   transform: ({ input, secondInput }) => {
-    const a = tryParseJSON(input);
-    const b = tryParseJSON(secondInput ?? "");
-    const diffs: string[] = [];
-    const compare = (x: unknown, y: unknown, path: string) => {
-      if (stableStringify(x) === stableStringify(y)) return;
-      if (typeof x !== typeof y || Array.isArray(x) !== Array.isArray(y)) {
-        diffs.push(`${path}: types differ — ${typeName(x)} vs ${typeName(y)}`);
-        return;
-      }
-      if (Array.isArray(x) && Array.isArray(y)) {
-        const max = Math.max(x.length, y.length);
-        for (let i = 0; i < max; i++) {
-          if (i >= x.length) diffs.push(`${path}[${i}]: added`);
-          else if (i >= y.length) diffs.push(`${path}[${i}]: removed`);
-          else compare(x[i], y[i], `${path}[${i}]`);
-        }
-        return;
-      }
-      if (x && y && typeof x === "object" && typeof y === "object") {
-        const ox = x as Record<string, unknown>;
-        const oy = y as Record<string, unknown>;
-        const keys = new Set([...Object.keys(ox), ...Object.keys(oy)]);
-        for (const k of keys) {
-          if (!(k in ox)) diffs.push(`${path}.${k}: added`);
-          else if (!(k in oy)) diffs.push(`${path}.${k}: removed`);
-          else compare(ox[k], oy[k], `${path}.${k}`);
-        }
-        return;
-      }
-      diffs.push(`${path}: ${JSON.stringify(x)} → ${JSON.stringify(y)}`);
-    };
-    compare(a, b, "$");
-    return {
-      output: diffs.length ? diffs.join("\n") : "✓ Identical JSON",
-      info: diffs.length ? `${diffs.length} differences` : "No differences",
-    };
+    const a = parseExactJson(input);
+    const b = parseExactJson(secondInput ?? "");
+    const diffs = diffExactJson(a, b);
+    return { output: diffs.length ? diffs.join("\n") : "✓ Identical JSON", info: diffs.length ? `${diffs.length} differences` : "No differences" };
   },
 };
 
@@ -644,17 +546,8 @@ const jsonPathFinder: ToolDefinition = {
   ),
   defaultOptions: { q: "" },
   transform: ({ input, options }) => {
-    const v = tryParseJSON(input);
-    const q = String(options.q ?? "").trim();
-    if (!q) return { output: "Enter a search value above.", info: "" };
-    const paths: string[] = [];
-    const walk = (x: unknown, path: string) => {
-      if (String(x) === q) paths.push(path || "$");
-      if (Array.isArray(x)) x.forEach((e, i) => walk(e, `${path}[${i}]`));
-      else if (x && typeof x === "object") for (const k of Object.keys(x)) walk((x as Record<string, unknown>)[k], path ? `${path}.${k}` : k);
-    };
-    walk(v, "$");
-    return { output: paths.length ? paths.join("\n") : "No matches", info: `${paths.length} matches` };
+    const result = findExactJsonPaths(input, String(options.q ?? ""));
+    return { output: result.output, info: result.info };
   },
 };
 
@@ -776,13 +669,7 @@ const jsObjectToJson: ToolDefinition = {
   slug: "js-object-to-json",
   mode: "text",
   transform: ({ input }) => {
-    try {
-      // eslint-disable-next-line no-new-func
-      const v = Function(`"use strict";return (${input});`)();
-      return { output: JSON.stringify(v, null, 2) };
-    } catch (e) {
-      throw new Error(`Not a valid JS object literal: ${e instanceof Error ? e.message : String(e)}`);
-    }
+    return { output: objectLiteralToJson(input) };
   },
 };
 
@@ -1132,10 +1019,9 @@ const quotedPrintableEncoder: ToolDefinition = {
   defaultOptions: { mode: "encode" },
   transform: ({ input, options }) => {
     if (options.mode === "decode") {
-      return { output: input.replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/=\r?\n/g, "") };
+      return { output: decodeQuotedPrintable(input) };
     }
-    const bytes = new TextEncoder().encode(input);
-    return { output: Array.from(bytes).map((b) => (b >= 33 && b <= 126 && b !== 61) ? String.fromCharCode(b) : "=" + b.toString(16).toUpperCase().padStart(2, "0")).join("") };
+    return { output: encodeQuotedPrintable(input) };
   },
 };
 

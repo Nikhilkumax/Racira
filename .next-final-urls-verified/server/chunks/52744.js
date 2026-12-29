@@ -1,0 +1,1 @@
+"use strict";exports.id=52744,exports.ids=[52744],exports.modules={352744:(t,r,s)=>{s.r(r),s.d(r,{default:()=>e});let e=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\ReturnOnAssetsCalculator.tsx#default`)}};

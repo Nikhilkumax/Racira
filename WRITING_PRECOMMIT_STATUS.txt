@@ -1,0 +1,164 @@
+# Pre-commit git status
+
+This follow-up changed scripts/audit-seo-quality.mjs within an already modified file.
+
+Writing task only
+ M _scripts/writing-reconcile.mjs
+ M e2e/writing-b1.test.ts
+ M e2e/writing-b10.test.ts
+ M e2e/writing-b11.test.ts
+ M e2e/writing-b12.test.ts
+ M e2e/writing-b13.test.ts
+ M e2e/writing-b14.test.ts
+ M e2e/writing-b15.test.ts
+ M e2e/writing-b16.test.ts
+ M e2e/writing-b17.test.ts
+ M e2e/writing-b18.test.ts
+ M e2e/writing-b19.test.ts
+ M e2e/writing-b20.test.ts
+ M e2e/writing-b21.test.ts
+ M e2e/writing-b22.test.ts
+ M e2e/writing-b23.test.ts
+ M e2e/writing-b24.test.ts
+ M e2e/writing-b25.test.ts
+ M e2e/writing-b26.test.ts
+ M e2e/writing-b5.test.ts
+ M e2e/writing-b6.test.ts
+ M e2e/writing-b7.test.ts
+ M e2e/writing-b8.test.ts
+ M e2e/writing-b9.test.ts
+ M scripts/validate-writing-seo-render.mjs
+ M src/app/writing/WritingIndexClient.tsx
+ M src/app/writing/[slug]/page.tsx
+ M src/app/writing/layout.tsx
+ M src/data/tools.ts
+ M src/domains/writing/components/related-tools.tsx
+ M src/domains/writing/registry.ts
+ M src/domains/writing/site.ts
+?? WRITING_AUDIT.md
+?? e2e/writing-visibility.test.ts
+?? src/domains/writing/allowlist.ts
+
+Writing and older changes in the same files
+ M scripts/audit-seo-quality.mjs
+ M scripts/check-sitemaps.ts
+ M scripts/generate-live-manifest.ts
+ M src/components/AdSenseVerification.tsx
+ M src/generated/live-manifest.json
+ M src/lib/sitemap/sitemapSources.ts
+ M src/lib/tools/liveToolFilters.ts
+ M src/middleware.ts
+?? HIDDEN_TOOLS.md
+
+Older uncommitted changes
+ M package-lock.json
+ M package.json
+ M scripts/validate-audio-seo-render.mjs
+ M scripts/validate-color-seo-json.mjs
+ M scripts/validate-color-seo.mjs
+ M src/app/(home)/privacy-policy/page.tsx
+ M src/app/animator/not-found.tsx
+ M src/app/audio/SearchAudio.tsx
+ M src/app/audio/[slug]/page.tsx
+ M src/app/audio/layout.tsx
+ M src/app/audio/page.tsx
+ M src/app/calculator/[slug]/page.tsx
+ M src/app/colors/[slug]/page.tsx
+ M src/app/developers/[slug]/page.tsx
+ M src/app/finance/privacy/page.tsx
+ M src/app/layout.tsx
+ M src/app/not-found.tsx
+ M src/components/developers/site-navbar.tsx
+ M src/components/shared/SeoContent.tsx
+ M src/domains/audio/components/related-tools.tsx
+ M src/domains/audio/registry.ts
+ M src/domains/colors/components/color-field.tsx
+ M src/domains/colors/components/home-client.tsx
+ M src/domains/colors/components/related-tools.tsx
+ M src/domains/colors/lib/color.ts
+ M src/domains/colors/registry.ts
+ M src/domains/colors/registry/impl/extra2.tsx
+ M src/domains/colors/registry/impl/index.tsx
+ M src/domains/colors/registry/registry-meta.ts
+ M src/domains/colors/seo/batch1.ts
+ M src/domains/colors/seo/batch10.ts
+ M src/domains/colors/seo/batch11.ts
+ M src/domains/colors/seo/batch12.ts
+ M src/domains/colors/seo/batch13.ts
+ M src/domains/colors/seo/batch16.ts
+ M src/domains/colors/seo/batch17.ts
+ M src/domains/colors/seo/batch18.ts
+ M src/domains/colors/seo/batch19.ts
+ M src/domains/colors/seo/batch2.ts
+ M src/domains/colors/seo/batch20.ts
+ M src/domains/colors/seo/batch21.ts
+ M src/domains/colors/seo/batch22.ts
+ M src/domains/colors/seo/batch23.ts
+ M src/domains/colors/seo/batch24.ts
+ M src/domains/colors/seo/batch25.ts
+ M src/domains/colors/seo/batch27.ts
+ M src/domains/colors/seo/batch28.ts
+ M src/domains/colors/seo/batch29.ts
+ M src/domains/colors/seo/batch3.ts
+ M src/domains/colors/seo/batch30.ts
+ M src/domains/colors/seo/batch31.ts
+ M src/domains/colors/seo/batch32.ts
+ M src/domains/colors/seo/batch33.ts
+ M src/domains/colors/seo/batch34.ts
+ M src/domains/colors/seo/batch4.ts
+ M src/domains/colors/seo/batch5.ts
+ M src/domains/colors/seo/batch6.ts
+ M src/domains/colors/seo/batch7.ts
+ M src/domains/colors/seo/batch8.ts
+ M src/domains/colors/seo/batch9.ts
+ M src/domains/colors/seo/source/batch-01-single-rule-finders.json
+ M src/domains/colors/seo/source/batch-02a-contrast-thresholds.json
+ M src/domains/colors/seo/source/batch-02b-nontext-and-pairs.json
+ M src/domains/colors/seo/source/batch-02c-color-vision.json
+ M src/domains/colors/seo/source/batch-03a-notation-converters.json
+ M src/domains/colors/seo/source/batch-04-naming-and-references.json
+ M src/domains/colors/seo/source/batch-05-palette-generators.json
+ M src/domains/colors/seo/source/batch-06a-register-palettes.json
+ M src/domains/colors/seo/source/batch-06b-mode-and-theme-palettes.json
+ M src/domains/colors/seo/source/batch-07-system-brand-and-utilities.json
+ M src/domains/colors/seo/source/batch-08a-pickers.json
+ M src/domains/colors/seo/source/batch-09a-analysis.json
+ M src/domains/colors/seo/source/batch-09b-analysis.json
+ M src/domains/colors/seo/source/batch-10a-manipulation.json
+ M src/domains/colors/seo/source/batch-10b-manipulation.json
+ M src/domains/colors/seo/source/batch-10c-manipulation.json
+ M src/domains/colors/seo/source/batch-11a-gradients.json
+ M src/domains/colors/seo/source/batch-11b-gradients.json
+ M src/domains/colors/seo/source/batch-11c-effects.json
+ M src/domains/colors/seo/source/batch-12a-css.json
+ M src/domains/colors/seo/source/batch-12b-css.json
+ M src/domains/colors/seo/source/batch-12c-designsys.json
+ M src/domains/colors/seo/source/batch-13a-fun.json
+ M src/domains/colors/seo/source/batch-13c-theory.json
+ M src/domains/colors/site.ts
+ M src/domains/developers/components/SeoContent.tsx
+ M src/domains/developers/registry.ts
+ M src/domains/developers/registry/tool-seo.json
+ M src/lib/developers/tools/build.tsx
+ M src/lib/developers/tools/database.tsx
+ M src/lib/developers/tools/git.tsx
+ M src/lib/developers/tools/helpers.tsx
+ M src/lib/developers/tools/javascript.tsx
+ M src/lib/developers/tools/json.tsx
+ M src/lib/developers/tools/security.tsx
+ M src/lib/tools/crossDomainCanonical.json
+ M src/lib/tools/indexability.ts
+ M src/lib/utils/html-to-react.tsx
+ M test-results/.last-run.json
+?? COLOR_AUDIT_REPORT.md
+?? COLOR_CONTENT_INVENTORY.md
+?? audit-tmp/
+?? audit/developers-adsense/
+?? audit/developers-final/
+?? src/app/error.tsx
+?? src/domains/audio/allowlist.ts
+?? src/domains/colors/allowlist.ts
+?? src/domains/colors/hold.ts
+?? src/domains/developers/allowlist.ts
+?? src/lib/developers/tools/__tests__/
+?? src/lib/developers/tools/promise-ast.ts

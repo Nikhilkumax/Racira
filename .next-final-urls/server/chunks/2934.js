@@ -1,0 +1,1 @@
+"use strict";exports.id=2934,exports.ids=[2934],exports.modules={2934:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\InfantMilkCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=49847,exports.ids=[49847],exports.modules={649847:(t,a,r)=>{r.r(a),r.d(a,{default:()=>e});let e=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TowingCapacityCalculator.tsx#default`)}};

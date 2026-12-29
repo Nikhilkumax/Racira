@@ -1,0 +1,1 @@
+"use strict";exports.id=84222,exports.ids=[84222],exports.modules={684222:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BabyFormulaCostCalculator.tsx#default`)}};

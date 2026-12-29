@@ -1,0 +1,1 @@
+"use strict";exports.id=57378,exports.ids=[57378],exports.modules={57378:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CookingTimeCalculator.tsx#default`)}};

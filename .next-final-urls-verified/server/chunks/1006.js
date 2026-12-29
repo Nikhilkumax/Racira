@@ -1,0 +1,1 @@
+"use strict";exports.id=1006,exports.ids=[1006],exports.modules={1006:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\plot-structure-planner.tsx#default`)}};

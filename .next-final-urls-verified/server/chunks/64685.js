@@ -1,0 +1,1 @@
+"use strict";exports.id=64685,exports.ids=[64685],exports.modules={564685:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\style-guide-adherence-checker.tsx#default`)}};

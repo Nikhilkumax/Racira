@@ -1,0 +1,1 @@
+"use strict";exports.id=5094,exports.ids=[5094],exports.modules={105094:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PediatricBmiCalculator.tsx#default`)}};

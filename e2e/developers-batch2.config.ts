@@ -1,0 +1,12 @@
+import { defineConfig } from "@playwright/test";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+export default defineConfig({
+  testDir: ".", testMatch: ["developers-batch1.test.ts", "developers-batch2.test.ts"],
+  workers: 1, timeout: 45000, expect: { timeout: 10000 },
+  outputDir: process.env.RACIRA_TEST_OUTPUT ?? join(tmpdir(), "racira-developers-batch2-playwright"),
+  reporter: "list",
+  use: { baseURL: process.env.RACIRA_TEST_BASE_URL ?? "http://127.0.0.1:3220", viewport: {width:375,height:812},
+    permissions:["clipboard-read","clipboard-write"], acceptDownloads:true, screenshot:"only-on-failure" },
+});

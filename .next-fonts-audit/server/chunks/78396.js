@@ -1,0 +1,1 @@
+"use strict";exports.id=78396,exports.ids=[78396],exports.modules={378396:(t,r,e)=>{e.r(r),e.d(r,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\StudentBudgetCalculator.tsx#default`)}};

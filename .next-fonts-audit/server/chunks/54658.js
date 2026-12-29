@@ -1,0 +1,1 @@
+"use strict";exports.id=54658,exports.ids=[54658],exports.modules={54658:(t,r,e)=>{e.r(r),e.d(r,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\StopLossPercentageCalculator.tsx#default`)}};

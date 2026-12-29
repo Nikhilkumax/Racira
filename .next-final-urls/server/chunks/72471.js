@@ -1,0 +1,1 @@
+"use strict";exports.id=72471,exports.ids=[72471],exports.modules={772471:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BloodPressureCategoryCalculator.tsx#default`)}};

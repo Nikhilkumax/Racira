@@ -1,0 +1,1 @@
+"use strict";exports.id=26047,exports.ids=[26047],exports.modules={26047:(r,t,e)=>{e.r(t),e.d(t,{default:()=>o});let o=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FourRuleRetirementPortfolioCalculator.tsx#default`)}};

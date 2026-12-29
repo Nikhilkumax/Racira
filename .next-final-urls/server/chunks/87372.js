@@ -1,0 +1,1 @@
+"use strict";exports.id=87372,exports.ids=[87372],exports.modules={687372:(t,r,a)=>{a.r(r),a.d(r,{default:()=>o});let o=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CostToIncomeRatioCalculator.tsx#default`)}};

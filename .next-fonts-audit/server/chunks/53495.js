@@ -1,0 +1,1 @@
+"use strict";exports.id=53495,exports.ids=[53495],exports.modules={153495:(e,s,t)=>{t.r(s),t.d(s,{default:()=>r});let r=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\cnc-material-thickness-guide.tsx#default`)}};

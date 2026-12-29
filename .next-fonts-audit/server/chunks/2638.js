@@ -1,0 +1,1 @@
+"use strict";exports.id=2638,exports.ids=[2638],exports.modules={102638:(t,e,o)=>{o.r(e),o.d(e,{default:()=>r});let r=(0,o(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\medium\coordinate-input-tool.tsx#default`)}};

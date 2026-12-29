@@ -1,0 +1,1 @@
+"use strict";exports.id=67610,exports.ids=[67610],exports.modules={867610:(t,e,s)=>{s.r(e),s.d(e,{default:()=>r});let r=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\thesis-statement-builder.tsx#default`)}};

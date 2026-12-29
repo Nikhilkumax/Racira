@@ -1,0 +1,1 @@
+"use strict";exports.id=2531,exports.ids=[2531],exports.modules={102531:(t,r,s)=>{s.r(r),s.d(r,{default:()=>o});let o=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\display-body-pairing-tool.tsx#default`)}};

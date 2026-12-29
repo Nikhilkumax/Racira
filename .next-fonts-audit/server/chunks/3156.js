@@ -1,0 +1,1 @@
+"use strict";exports.id=3156,exports.ids=[3156],exports.modules={603156:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FeverCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=8319,exports.ids=[8319],exports.modules={408319:(t,s,r)=>{r.r(s),r.d(s,{default:()=>e});let e=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\dyslexia-font-simulator.tsx#default`)}};

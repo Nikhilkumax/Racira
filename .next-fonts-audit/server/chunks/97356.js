@@ -1,0 +1,1 @@
+"use strict";exports.id=97356,exports.ids=[97356],exports.modules={97356:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WeightConverter.tsx#default`)}};

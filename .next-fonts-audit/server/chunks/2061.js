@@ -1,0 +1,1 @@
+"use strict";exports.id=2061,exports.ids=[2061],exports.modules={602061:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\GravitationalForceCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=39406,exports.ids=[39406],exports.modules={439406:(r,t,a)=>{a.r(t),a.d(t,{default:()=>o});let o=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FoodColdChainEnergyCostCalculator.tsx#default`)}};

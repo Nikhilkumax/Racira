@@ -1,0 +1,1 @@
+"use strict";exports.id=65759,exports.ids=[65759],exports.modules={765759:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\InterquartileRangeCalculator.tsx#default`)}};

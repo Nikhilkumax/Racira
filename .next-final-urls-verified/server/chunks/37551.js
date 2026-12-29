@@ -1,0 +1,1 @@
+"use strict";exports.id=37551,exports.ids=[37551],exports.modules={237551:(r,e,s)=>{s.r(e),s.d(e,{default:()=>t});let t=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\MortgageLifeInsuranceVsTermLifeComparison.tsx#default`)}};

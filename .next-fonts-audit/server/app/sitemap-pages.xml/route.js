@@ -1,0 +1,9 @@
+"use strict";(()=>{var e={};e.id=93845,e.ids=[93845],e.modules={220399:e=>{e.exports=require("next/dist/compiled/next-server/app-page.runtime.prod.js")},430517:e=>{e.exports=require("next/dist/compiled/next-server/app-route.runtime.prod.js")},786728:(e,t,r)=>{r.r(t),r.d(t,{originalPathname:()=>d,patchFetch:()=>g,requestAsyncStorage:()=>l,routeModule:()=>c,serverHooks:()=>m,staticGenerationAsyncStorage:()=>u});var a={};r.r(a),r.d(a,{GET:()=>n});var o=r(349303),s=r(88716),i=r(60670),p=r(35314);async function n(){let e=["",...p.eI.map(e=>`/${e}`),"/about","/contact","/privacy-policy","/terms-of-service","/disclaimer"],t=`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;return e.forEach(e=>{t+=`
+  <url>
+    <loc>https://racira.com${e}</loc>
+    <lastmod>${new Date().toISOString()}</lastmod>
+    <changefreq>${""===e?"daily":"weekly"}</changefreq>
+    <priority>${""===e?"1.0":"0.8"}</priority>
+  </url>`}),new Response(t+=`
+</urlset>`,{headers:{"Content-Type":"application/xml"}})}let c=new o.AppRouteRouteModule({definition:{kind:s.x.APP_ROUTE,page:"/sitemap-pages.xml/route",pathname:"/sitemap-pages.xml",filename:"route",bundlePath:"app/sitemap-pages.xml/route"},resolvedPagePath:"C:\\Racira\\racira-nextjs\\src\\app\\sitemap-pages.xml\\route.ts",nextConfigOutput:"",userland:a}),{requestAsyncStorage:l,staticGenerationAsyncStorage:u,serverHooks:m}=c,d="/sitemap-pages.xml/route";function g(){return(0,i.patchFetch)({serverHooks:m,staticGenerationAsyncStorage:u})}},349303:(e,t,r)=>{e.exports=r(430517)},35314:(e,t,r)=>{r.d(t,{eI:()=>a});let a=["calculator","developers","finance","colors","audio","writing","typography","pdf","cad","voice"]}};var t=require("../../webpack-runtime.js");t.C(e);var r=e=>t(t.s=e),a=t.X(0,[38948],()=>r(786728));module.exports=a})();

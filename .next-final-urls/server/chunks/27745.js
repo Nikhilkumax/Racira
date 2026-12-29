@@ -1,0 +1,1 @@
+"use strict";exports.id=27745,exports.ids=[27745],exports.modules={227745:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PregnancyWeightGainCalculator.tsx#default`)}};

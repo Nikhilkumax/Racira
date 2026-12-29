@@ -1,0 +1,1 @@
+"use strict";exports.id=38647,exports.ids=[38647],exports.modules={38647:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\RentalPropertyDepreciationCalculator.tsx#default`)}};

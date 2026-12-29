@@ -1,0 +1,1 @@
+"use strict";exports.id=99358,exports.ids=[99358],exports.modules={999358:(a,r,t)=>{t.r(r),t.d(r,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DeadSpaceFractionCalculator.tsx#default`)}};

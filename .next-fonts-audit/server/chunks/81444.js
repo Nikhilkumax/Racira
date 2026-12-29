@@ -1,0 +1,1 @@
+"use strict";exports.id=81444,exports.ids=[81444],exports.modules={181444:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CaloriesBurnedWalking.tsx#default`)}};

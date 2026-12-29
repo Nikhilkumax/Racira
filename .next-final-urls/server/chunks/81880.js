@@ -1,0 +1,1 @@
+"use strict";exports.id=81880,exports.ids=[81880],exports.modules={781880:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LowCarbDietAdherenceScoreCalculator.tsx#default`)}};

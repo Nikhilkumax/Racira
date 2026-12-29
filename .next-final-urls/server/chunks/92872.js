@@ -1,0 +1,1 @@
+"use strict";exports.id=92872,exports.ids=[92872],exports.modules={192872:(r,e,t)=>{t.r(e),t.d(e,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TirePressureCalculator.tsx#default`)}};

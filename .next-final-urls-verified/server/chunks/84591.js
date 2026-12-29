@@ -1,0 +1,1 @@
+"use strict";exports.id=84591,exports.ids=[84591],exports.modules={784591:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PonderalIndexCalculator.tsx#default`)}};

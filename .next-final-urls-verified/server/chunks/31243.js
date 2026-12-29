@@ -1,0 +1,1 @@
+"use strict";exports.id=31243,exports.ids=[31243],exports.modules={431243:(t,a,e)=>{e.r(a),e.d(a,{default:()=>r});let r=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\MeatlessDietImpactCalculator.tsx#default`)}};

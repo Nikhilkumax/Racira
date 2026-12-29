@@ -1,3 +1,5 @@
+import { decodeSourceMap } from "./source-map";
+import { swaggerToPostman } from "./swagger-postman";
 import type { ToolDefinition } from "@/components/developers/tools/registry";
 import { OptionsBar, OptRow } from "@/components/developers/tools/options-controls";
 import { tryParseJSON } from "./helpers";
@@ -7,16 +9,8 @@ const sourceMapDecoder: ToolDefinition = {
   mode: "text",
   placeholder: "Paste a .map JSON (sourceMappingURL content)…",
   transform: ({ input }) => {
-    const v = tryParseJSON(input) as Record<string, unknown>;
-    if (!v.version || !v.sources || !v.mappings) throw new Error("Not a valid source map");
-    const lines: string[] = [
-      `Version: ${v.version}`,
-      `File: ${v.file ?? "—"}`,
-      `Sources: ${(v.sources as string[]).join(", ")}`,
-      `Names: ${(v.names as string[]).length} identifiers`,
-      `Mappings: ${(v.mappings as string).length} chars`,
-    ];
-    return { output: lines.join("\n"), info: "Source map structure (full decoding requires a library)" };
+    const result = decodeSourceMap(input);
+    return { output: result.output, info: result.info };
   },
 };
 
@@ -101,36 +95,8 @@ const swaggerToPostmanCollection: ToolDefinition = {
   slug: "swagger-to-postman-collection",
   mode: "text",
   transform: ({ input }) => {
-    const v = tryParseJSON(input) as Record<string, unknown>;
-    const paths = v.paths as Record<string, Record<string, Record<string, unknown>>> | undefined;
-    if (!paths) throw new Error("No `paths` found");
-    const schemes = (v.schemes as string[] | undefined) ?? [];
-    const host = (v.host as string | undefined) ?? "";
-    const basePath = (v.basePath as string | undefined) ?? "";
-    const base = host
-      ? `https://${host}`
-      : schemes[0]
-        ? `${schemes[0]}://${host}`
-        : "https://api.example.com";
-    const baseUrl = base + basePath;
-    const items: Record<string, unknown>[] = [];
-    for (const [path, methods] of Object.entries(paths)) {
-      for (const [method, spec] of Object.entries(methods)) {
-        items.push({
-          name: `${method.toUpperCase()} ${path}`,
-          request: {
-            method: method.toUpperCase(),
-            url: `${baseUrl}${path}`,
-            description: ((spec as Record<string, unknown>).summary as string) ?? "",
-          },
-        });
-      }
-    }
-    const collection = {
-      info: { name: (v.info as Record<string, string> | undefined)?.name ?? "Imported" },
-      item: items,
-    };
-    return { output: JSON.stringify(collection, null, 2), info: `${items.length} requests` };
+    const result = swaggerToPostman(input);
+    return { output: result.output, info: result.info };
   },
 };
 

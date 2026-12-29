@@ -1,0 +1,1 @@
+"use strict";exports.id=22280,exports.ids=[22280],exports.modules={222280:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarbonDatingCalculator.tsx#default`)}};

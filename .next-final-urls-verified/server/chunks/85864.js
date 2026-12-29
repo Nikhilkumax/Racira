@@ -1,0 +1,1 @@
+"use strict";exports.id=85864,exports.ids=[85864],exports.modules={685864:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TwitchEarningsCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=75926,exports.ids=[75926],exports.modules={575926:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\UnrealizedGainLossCalculator.tsx#default`)}};

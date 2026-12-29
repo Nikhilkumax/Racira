@@ -1,0 +1,1 @@
+"use strict";exports.id=74278,exports.ids=[74278],exports.modules={774278:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\plagiarism-self-check-prep-tool.tsx#default`)}};

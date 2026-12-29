@@ -1,0 +1,1 @@
+"use strict";exports.id=87272,exports.ids=[87272],exports.modules={687272:(t,r,a)=>{a.r(r),a.d(r,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\SpringConstantCalculator.tsx#default`)}};

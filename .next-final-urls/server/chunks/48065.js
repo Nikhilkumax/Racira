@@ -1,0 +1,1 @@
+"use strict";exports.id=48065,exports.ids=[48065],exports.modules={348065:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\HotYogaCalorieCalculator.tsx#default`)}};

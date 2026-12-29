@@ -1,0 +1,1 @@
+"use strict";exports.id=22069,exports.ids=[22069],exports.modules={22069:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TdeeCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=97326,exports.ids=[97326],exports.modules={497326:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\SportSpecificCalorieCalculator.tsx#default`)}};

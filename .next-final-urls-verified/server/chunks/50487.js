@@ -1,0 +1,1 @@
+"use strict";exports.id=50487,exports.ids=[50487],exports.modules={750487:(r,a,e)=>{e.r(a),e.d(a,{default:()=>t});let t=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FreelanceTaxCalculator.tsx#default`)}};

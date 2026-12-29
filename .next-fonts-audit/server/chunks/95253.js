@@ -1,0 +1,1 @@
+"use strict";exports.id=95253,exports.ids=[95253],exports.modules={695253:(s,o,r)=>{r.r(o),r.d(o,{FFmpeg:()=>t});class t{constructor(){throw Error("ffmpeg.wasm does not support nodejs")}}}};

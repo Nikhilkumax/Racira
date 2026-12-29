@@ -1,0 +1,1 @@
+"use strict";exports.id=35477,exports.ids=[35477],exports.modules={35477:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PercentageCalculator.tsx#default`)}};

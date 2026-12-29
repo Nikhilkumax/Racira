@@ -1,0 +1,1 @@
+"use strict";exports.id=52163,exports.ids=[52163],exports.modules={52163:(r,e,t)=>{t.r(e),t.d(e,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WindSpeedPowerCalculator.tsx#default`)}};

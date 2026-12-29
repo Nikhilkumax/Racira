@@ -1,0 +1,1 @@
+"use strict";exports.id=19029,exports.ids=[19029],exports.modules={919029:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\capitalization-checker.tsx#default`)}};

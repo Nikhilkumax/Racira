@@ -1,0 +1,1 @@
+"use strict";exports.id=24048,exports.ids=[24048],exports.modules={224048:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\SnowShovelingCalculator.tsx#default`)}};

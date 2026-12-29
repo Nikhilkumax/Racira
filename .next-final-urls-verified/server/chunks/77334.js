@@ -1,0 +1,1 @@
+"use strict";exports.id=77334,exports.ids=[77334],exports.modules={777334:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\OhmsLawCalculator.tsx#default`)}};

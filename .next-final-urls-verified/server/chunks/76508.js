@@ -1,0 +1,1 @@
+"use strict";exports.id=76508,exports.ids=[76508],exports.modules={676508:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\variable-font-sliders.tsx#default`)}};

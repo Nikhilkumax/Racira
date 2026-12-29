@@ -1,0 +1,1 @@
+"use strict";exports.id=2249,exports.ids=[2249],exports.modules={402249:(e,t,r)=>{r.r(t),r.d(t,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\pull-quote-designer.tsx#default`)}};

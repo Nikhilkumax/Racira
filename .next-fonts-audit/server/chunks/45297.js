@@ -1,0 +1,1 @@
+"use strict";exports.id=45297,exports.ids=[45297],exports.modules={245297:(e,r,o)=>{o.r(r),o.d(r,{default:()=>i});var s=o(210326),t=o(446979);function i(){return s.jsx(t.Z,{source:"mic",filePrefix:"voice-memo",hint:"Recording starts right after you allow microphone access."})}}};

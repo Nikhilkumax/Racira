@@ -1,0 +1,1 @@
+"use strict";exports.id=27113,exports.ids=[27113],exports.modules={527113:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BodyFatSkinfoldCalculator.tsx#default`)}};

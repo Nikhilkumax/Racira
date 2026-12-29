@@ -1,0 +1,1 @@
+"use strict";exports.id=52953,exports.ids=[52953],exports.modules={652953:(t,e,r)=>{r.r(e),r.d(e,{default:()=>u});var s=r(210326),d=r(901169);function u(){return s.jsx(d.default,{})}}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=77687,exports.ids=[77687],exports.modules={977687:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BodyRoundnessIndexCalculator.tsx#default`)}};

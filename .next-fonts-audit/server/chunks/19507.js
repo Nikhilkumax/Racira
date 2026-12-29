@@ -1,0 +1,1 @@
+"use strict";exports.id=19507,exports.ids=[19507],exports.modules={219507:(e,s,r)=>{r.r(s),r.d(s,{default:()=>n});var o=r(210326),t=r(446979);function n(){return o.jsx(t.Z,{source:"display",filePrefix:"system-recording",hint:"In the share dialog choose an entire screen (Chrome/Edge on Windows) so the recording captures all system sound, not one app."})}}};

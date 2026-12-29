@@ -1,0 +1,1 @@
+"use strict";exports.id=31712,exports.ids=[31712],exports.modules={331712:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\StoichiometryCalculator.tsx#default`)}};

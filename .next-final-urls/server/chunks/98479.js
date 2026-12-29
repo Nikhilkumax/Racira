@@ -1,0 +1,1 @@
+"use strict";exports.id=98479,exports.ids=[98479],exports.modules={298479:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\GeothermalGradientCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=95243,exports.ids=[95243],exports.modules={695243:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\abstract-generator.tsx#default`)}};

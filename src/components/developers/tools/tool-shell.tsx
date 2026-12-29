@@ -1,4 +1,5 @@
 "use client";
+import { ResultInfo } from "./result-info";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
@@ -280,6 +281,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
                 isTableOut={isTableOut}
                 outputLabel={toolMeta.name}
               />
+              <ResultInfo info={result.info} running={running} error={result.error} />
             </div>
           </div>
 

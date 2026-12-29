@@ -1,0 +1,1 @@
+"use strict";exports.id=12895,exports.ids=[12895],exports.modules={912895:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PerimeterCalculator.tsx#default`)}};

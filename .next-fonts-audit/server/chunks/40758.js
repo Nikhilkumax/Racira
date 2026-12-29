@@ -1,0 +1,1 @@
+"use strict";exports.id=40758,exports.ids=[40758],exports.modules={240758:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\academic-paper-section-planner.tsx#default`)}};

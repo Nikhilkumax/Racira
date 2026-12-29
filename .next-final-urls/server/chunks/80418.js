@@ -1,0 +1,1 @@
+"use strict";exports.id=80418,exports.ids=[80418],exports.modules={180418:(t,e,o)=>{o.r(e),o.d(e,{default:()=>r});let r=(0,o(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\footnote-and-endnote-formatter.tsx#default`)}};

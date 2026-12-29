@@ -1,0 +1,1 @@
+"use strict";exports.id=49430,exports.ids=[49430],exports.modules={49430:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DataTransferCalculator.tsx#default`)}};

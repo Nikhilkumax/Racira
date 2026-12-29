@@ -1,0 +1,1 @@
+"use strict";exports.id=21832,exports.ids=[21832],exports.modules={921832:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FractionToDecimalConverter.tsx#default`)}};

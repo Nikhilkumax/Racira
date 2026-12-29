@@ -1,0 +1,1 @@
+"use strict";exports.id=99928,exports.ids=[99928],exports.modules={599928:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TokenBurnRateCalculator.tsx#default`)}};

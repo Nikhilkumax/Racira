@@ -1,0 +1,1 @@
+"use strict";exports.id=10237,exports.ids=[10237],exports.modules={510237:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BenefitCostRatioCalculator.tsx#default`)}};

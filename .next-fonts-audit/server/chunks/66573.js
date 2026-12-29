@@ -1,0 +1,1 @@
+"use strict";exports.id=66573,exports.ids=[66573],exports.modules={166573:(e,s,t)=>{t.r(s),t.d(s,{default:()=>i});var a=t(210326),r=t(446979);function i(){return a.jsx(r.Z,{source:"display",filePrefix:"tab-recording",hint:"In the share dialog pick a tab and enable “Also share tab audio” — only that tab's sound is recorded, even if you switch tabs."})}}};

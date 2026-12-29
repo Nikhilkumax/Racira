@@ -1,0 +1,1 @@
+"use strict";exports.id=31978,exports.ids=[31978],exports.modules={431978:(t,a,r)=>{r.r(a),r.d(a,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\WaistToHipRatioCalculator.tsx#default`)}};

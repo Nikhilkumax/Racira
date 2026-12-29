@@ -1,0 +1,1 @@
+"use strict";exports.id=52340,exports.ids=[52340],exports.modules={952340:(r,e,t)=>{t.r(e),t.d(e,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PowerConverter.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=39065,exports.ids=[39065],exports.modules={939065:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LaborCostBurnRateCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=92145,exports.ids=[92145],exports.modules={592145:(r,a,t)=>{t.r(a),t.d(a,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\ClausiusClapeyronCalculator.tsx#default`)}};

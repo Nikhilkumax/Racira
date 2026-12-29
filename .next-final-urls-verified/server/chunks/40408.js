@@ -1,0 +1,1 @@
+"use strict";exports.id=40408,exports.ids=[40408],exports.modules={840408:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\resume-writer.tsx#default`)}};

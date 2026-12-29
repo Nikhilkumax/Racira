@@ -1,0 +1,1 @@
+"use strict";exports.id=95020,exports.ids=[95020],exports.modules={495020:(t,r,s)=>{s.r(r),s.d(r,{default:()=>e});let e=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\font-css-generator.tsx#default`)}};

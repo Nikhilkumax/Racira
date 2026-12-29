@@ -1,0 +1,1 @@
+"use strict";exports.id=78394,exports.ids=[78394],exports.modules={78394:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\ad-copy-framework-builder.tsx#default`)}};

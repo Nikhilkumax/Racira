@@ -1,0 +1,1 @@
+"use strict";exports.id=95486,exports.ids=[95486],exports.modules={641509:(e,r,t)=>{t.r(r),t.d(r,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\running-head-previewer.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=1290,exports.ids=[1290],exports.modules={701290:(a,r,t)=>{t.r(r),t.d(r,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\TabataCalorieCalculator.tsx#default`)}};

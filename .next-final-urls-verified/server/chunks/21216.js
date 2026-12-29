@@ -1,0 +1,1 @@
+"use strict";exports.id=21216,exports.ids=[21216],exports.modules={421216:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FreeFallCalculator.tsx#default`)}};

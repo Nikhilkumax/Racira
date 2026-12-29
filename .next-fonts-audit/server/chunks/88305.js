@@ -1,0 +1,1 @@
+"use strict";exports.id=88305,exports.ids=[88305],exports.modules={907147:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\text-column-layout-builder.tsx#default`)}};

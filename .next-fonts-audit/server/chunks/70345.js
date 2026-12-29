@@ -1,0 +1,1 @@
+"use strict";exports.id=70345,exports.ids=[70345],exports.modules={370345:(a,t,r)=>{r.r(t),r.d(t,{default:()=>e});let e=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CapitalGainsYieldCalculator.tsx#default`)}};

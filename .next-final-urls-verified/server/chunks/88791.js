@@ -1,0 +1,1 @@
+"use strict";exports.id=88791,exports.ids=[88791],exports.modules={988791:(r,e,t)=>{t.r(e),t.d(e,{default:()=>s});let s=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\headline-rewriter.tsx#default`)}};

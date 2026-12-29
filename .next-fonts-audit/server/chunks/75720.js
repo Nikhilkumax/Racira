@@ -1,0 +1,1 @@
+"use strict";exports.id=75720,exports.ids=[75720],exports.modules={175720:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\font-license-inspector.tsx#default`)}};

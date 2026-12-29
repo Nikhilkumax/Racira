@@ -1,0 +1,1 @@
+"use strict";exports.id=32396,exports.ids=[32396],exports.modules={532396:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\medium\kerning-pair-inspector.tsx#default`)}};

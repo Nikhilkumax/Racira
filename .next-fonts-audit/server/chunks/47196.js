@@ -1,0 +1,1 @@
+"use strict";exports.id=47196,exports.ids=[47196],exports.modules={547196:(r,a,t)=>{t.r(a),t.d(a,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CarbohydrateGramsCalculator.tsx#default`)}};

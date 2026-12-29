@@ -1,0 +1,1 @@
+"use strict";exports.id=13135,exports.ids=[13135],exports.modules={413135:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CrossFitWodCalorieCalculator.tsx#default`)}};

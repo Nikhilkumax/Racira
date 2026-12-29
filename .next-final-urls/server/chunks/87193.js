@@ -1,0 +1,1 @@
+"use strict";exports.id=87193,exports.ids=[87193],exports.modules={987193:(r,t,e)=>{e.r(t),e.d(t,{default:()=>o});let o=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\color-on-color-text-checker.tsx#default`)}};

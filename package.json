@@ -5,7 +5,9 @@
   "scripts": {
     "predev": "node scripts/copy-ffmpeg-core.cjs && npx tsx scripts/generate-live-manifest.ts",
     "dev": "next dev -p 3002",
-    "prebuild": "node scripts/copy-ffmpeg-core.cjs && node scripts/check-operator.mjs && node _scripts/adsense-verify-check.mjs && node scripts/validate-color-seo.mjs && node scripts/validate-color-seo-json.mjs && node scripts/color-seo-drift-check.mjs && node scripts/validate-typography-seo.mjs && node scripts/validate-typography-seo-json.mjs && node scripts/typography-seo-drift-check.mjs && node scripts/validate-audio-seo.mjs && node scripts/validate-audio-seo-json.mjs && node scripts/audio-seo-drift-check.mjs && node scripts/validate-audio-seo-render.mjs && node scripts/validate-writing-seo.mjs && node scripts/validate-writing-seo-json.mjs && node scripts/writing-seo-drift-check.mjs && node scripts/validate-writing-seo-render.mjs && npx tsx scripts/generate-live-manifest.ts",
+    "prebuild": "node scripts/copy-ffmpeg-core.cjs && node scripts/check-operator.mjs && node _scripts/adsense-verify-check.mjs && node scripts/validate-color-seo.mjs && node scripts/validate-color-seo-json.mjs && node scripts/color-seo-drift-check.mjs && node scripts/validate-typography-seo.mjs && node scripts/validate-typography-seo-json.mjs && node scripts/typography-seo-drift-check.mjs && node scripts/validate-audio-seo.mjs && node scripts/validate-audio-seo-json.mjs && node scripts/audio-seo-drift-check.mjs && node scripts/validate-audio-seo-render.mjs && node scripts/validate-writing-seo.mjs && node scripts/validate-writing-seo-json.mjs && node scripts/writing-seo-drift-check.mjs && node scripts/validate-writing-seo-render.mjs && npx tsx scripts/generate-live-manifest.ts && npm run calculator:check-loaders",
+    "calculator:generate-loaders": "tsx scripts/generate-calculator-loaders.ts",
+    "calculator:check-loaders": "tsx scripts/generate-calculator-loaders.ts --check && tsx scripts/check-calculator-loading.ts",
     "manifest:check": "npx tsx scripts/generate-live-manifest.ts --check",
     "sitemaps:check": "npx tsx scripts/check-sitemaps.ts",
     "validate:seo": "node scripts/validate-color-seo.mjs",
@@ -156,6 +158,7 @@
     "turndown-plugin-gfm": "^1.0.2",
     "vaul": "^0.9.9",
     "xlsx": "^0.18.5",
+    "yaml": "2.9.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -175,6 +178,7 @@
     "@types/react-dom": "^18.3.0",
     "@types/turndown": "^5.0.6",
     "@webgpu/types": "^0.1.71",
+    "ajv": "6.15.0",
     "autoprefixer": "^10.4.20",
     "cross-env": "^10.1.0",
     "eslint": "^8.57.0",

@@ -1,0 +1,1 @@
+"use strict";exports.id=93708,exports.ids=[93708],exports.modules={793708:(t,s,e)=>{e.r(s),e.d(s,{default:()=>r});let r=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\css-letter-spacing-tool.tsx#default`)}};

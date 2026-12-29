@@ -1,0 +1,1 @@
+"use strict";exports.id=61849,exports.ids=[61849],exports.modules={361849:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BreakBulkCargoCostCalculator.tsx#default`)}};

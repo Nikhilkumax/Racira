@@ -1,0 +1,1 @@
+"use strict";exports.id=80519,exports.ids=[80519],exports.modules={180519:(s,e,t)=>{t.r(e),t.d(e,{default:()=>o});var a=t(210326),r=t(446979);function o(){return a.jsx(r.Z,{source:"display",filePrefix:"sound-capture",hint:"When the browser asks what to share, pick the tab that is playing audio and enable “Also share tab audio”. Recording starts as soon as you confirm."})}}};

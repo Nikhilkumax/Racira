@@ -1,0 +1,1 @@
+"use strict";exports.id=70563,exports.ids=[70563],exports.modules={170563:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\EllipseCalculator.tsx#default`)}};

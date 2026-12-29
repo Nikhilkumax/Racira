@@ -1,0 +1,1 @@
+"use strict";exports.id=24159,exports.ids=[24159],exports.modules={224159:(e,o,r)=>{r.r(o),r.d(o,{default:()=>s});var t=r(210326),i=r(446979);function s(){return t.jsx(i.Z,{source:"mic",filePrefix:"voice-recording",hint:"Recording starts right after you allow microphone access. Stop when done — the WAV downloads automatically."})}}};

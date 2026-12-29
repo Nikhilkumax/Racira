@@ -1,0 +1,1 @@
+"use strict";exports.id=99888,exports.ids=[99888],exports.modules={199888:(t,a,r)=>{r.r(a),r.d(a,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\LongTermCapitalGainsTaxEstimator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=52110,exports.ids=[52110],exports.modules={852110:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\ScaleCalculator.tsx#default`)}};

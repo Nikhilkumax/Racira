@@ -1,0 +1,1 @@
+"use strict";exports.id=24533,exports.ids=[24533],exports.modules={324533:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\CostPerformanceIndexCpiCalculator.tsx#default`)}};

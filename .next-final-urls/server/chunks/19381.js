@@ -1,0 +1,1 @@
+"use strict";exports.id=19381,exports.ids=[19381],exports.modules={419381:(r,t,s)=>{s.r(t),s.d(t,{default:()=>a});let a=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\VesselTurnaroundCostCalculator.tsx#default`)}};

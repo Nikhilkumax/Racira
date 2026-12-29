@@ -1,7 +1,152 @@
-import * as Lucide from "lucide-react";
-import { LucideIcon } from "lucide-react";
+import {
+  Accessibility, Activity, ActivitySquare, AlertTriangle, AlignCenter, AlignEndHorizontal,
+  AlignHorizontalSpaceAround, AlignLeft, AlignStartHorizontal, AlignVerticalDistributeCenter, AlignVerticalJustifyCenter, AppWindow,
+  Apple, Archive, AreaChart, ArrowDown, ArrowDownNarrowWide, ArrowDownToLine,
+  ArrowDownUp, ArrowLeftRight, ArrowRight, ArrowRightLeft, ArrowRightToLine, ArrowUp,
+  ArrowUpDown, ArrowUpFromLine, ArrowUpNarrowWide, ArrowUpRight, Asterisk, Atom,
+  AudioLines, AudioWaveform, Award, Baby, BadgeDollarSign, BadgeHelp,
+  Banknote, BarChart, BarChart2, BarChart3, BarChart4, Barcode,
+  BatteryCharging, Beaker, BellRing, BicepsFlexed, Bike, Binary,
+  Bitcoin, Blend, Blocks, Book, BookOpen, BookTemplate,
+  Bookmark, Bot, Box, BoxSelect, Boxes, Braces,
+  Brain, BrainCircuit, BrickWall, Briefcase, Brush, Building,
+  Building2, Cable, Calculator, Calendar, CalendarClock, CalendarDays,
+  CalendarRange, Camera, CandlestickChart, Captions, Car, Carrot,
+  CassetteTape, CheckCircle, CheckSquare, Circle, CircleDashed, CircleDollarSign,
+  CircleDot, CircuitBoard, ClipboardCheck, ClipboardList, Clock, Cloud,
+  CloudMoon, CloudRain, CloudSnow, Code, Code2, Cog,
+  Columns, Combine, Command, Compass, Component, Contrast,
+  Copy, CornerRightUp, CornerUpLeft, Cpu, CreditCard, Crop,
+  Crosshair, Crown, Cuboid, Cylinder, Database, Diamond,
+  Dices, Diff, Disc, Divide, Dna, DollarSign,
+  DoorOpen, Download, Droplet, Droplets, Dumbbell, Ear,
+  Earth, Edit3, Eraser, Expand, Eye, EyeOff,
+  Factory, Fan, FastForward, FileAudio, FileCheck, FileCode,
+  FileCode2, FileCog, FileDiff, FileDigit, FileDown, FileImage,
+  FileJson, FilePlus, FilePlus2, FileSearch, FileSignature, FileSpreadsheet,
+  FileStack, FileText, FileType, FileVideo, FileX, Film,
+  Filter, Fingerprint, Flag, Flame, FlaskConical, FlipHorizontal,
+  FlipVertical, Focus, Folder, Footprints, FormInput, Frame,
+  FunctionSquare, Gamepad2, Gauge, GaugeCircle, Gem, Gift,
+  GitBranch, GitCommit, GitCompare, GitMerge, GitPullRequest, Glasses,
+  Globe, Globe2, GraduationCap, Grid, Grid3x3, Grip,
+  Guitar, Hammer, Hand, Handshake, HardDrive, HardHat,
+  Hash, Headphones, Heart, HeartPulse, Hexagon, History,
+  Home, Hourglass, Image, ImageIcon, ImagePlus, Info,
+  Inspect, Kanban, Key, KeyRound, Keyboard, Landmark,
+  Languages, Laptop, Layers, Layout, LayoutDashboard, LayoutGrid,
+  LayoutPanelLeft, LayoutTemplate, Leaf, Library, LifeBuoy, Lightbulb,
+  LineChart, Link, Link2, Link2Off, ListChecks, ListMusic,
+  ListOrdered, ListTodo, ListTree, Loader, Loader2, Lock,
+  Magnet, Mail, Map, MapPin, Maximize, Maximize2,
+  Megaphone, Merge, MessageCircle, MessageSquare, Mic, Mic2,
+  MicOff, Microscope, Minimize, Minimize2, Minus, MinusCircle,
+  Monitor, MonitorPlay, Moon, MoreHorizontal, Mountain, MountainSnow,
+  MousePointer, MousePointerClick, Move, Move3d, MoveDownRight, MoveHorizontal,
+  MoveRight, MoveUp, MoveUpRight, Music, Music2, Network,
+  NotebookPen, Orbit, Package, Package2, PackageOpen, PaintBucket,
+  Paintbrush, Palette, PanelLeftOpen, Paperclip, PartyPopper, PenLine,
+  PenTool, Pentagon, Percent, PersonStanding, Phone, Piano,
+  PieChart, PiggyBank, Pill, Pipette, Plane, Play,
+  PlaySquare, Plug, PlusSquare, Podcast, Presentation, Printer,
+  Puzzle, QrCode, Quote, Radar, Radio, Receipt,
+  RectangleHorizontal, Recycle, RefreshCcw, RefreshCw, Repeat, Replace,
+  Rocket, Rotate3D, RotateCcw, RotateCw, Route, Rows,
+  Ruler, Scale, Scan, ScanLine, ScanSearch, Scissors,
+  Search, Send, SeparatorHorizontal, Server, Settings, Settings2,
+  Shapes, Shield, ShieldAlert, ShieldCheck, ShieldPlus, ShieldX,
+  Ship, ShoppingCart, Shrink, Shuffle, Sigma, Signal,
+  Signature, Slice, Sliders, SlidersHorizontal, Smartphone, Smile,
+  Snowflake, Sofa, Sparkles, Speaker, Spline, Split,
+  SplitSquareHorizontal, Sprout, Square, Stamp, StepForward, Stethoscope,
+  StickyNote, StopCircle, StretchHorizontal, Strikethrough, Sun, SunDim,
+  Sunrise, Swords, Table, TableProperties, Tag, Target,
+  Terminal, TextCursorInput, Thermometer, ThermometerSnowflake, Timer, ToggleLeft,
+  ToggleRight, Tractor, Trash2, TreePine, Trees, TrendingDown,
+  TrendingUp, Triangle, Trophy, Truck, Type, Ungroup,
+  User, UserCheck, UserCircle, UserPlus, Users, Utensils,
+  VenetianMask, Video, View, Volume1, Volume2, VolumeX,
+  Wallet, Wand2, Watch, Waves, Weight, Wifi,
+  Wind, Wine, Workflow, WrapText, Wrench, X,
+  XCircle, Zap, ZapOff, ZoomIn, ZoomOut,
+  type LucideIcon,
+} from "lucide-react";
 
-const OVERRIDES: Record<string, string> = {
+// Keep dynamic override lookup finite: importing the package namespace here
+// retains every Lucide export in any client that uses inferIcon.
+const OVERRIDE_ICONS = {
+  Accessibility, Activity, ActivitySquare, AlertTriangle, AlignCenter, AlignEndHorizontal,
+  AlignHorizontalSpaceAround, AlignLeft, AlignStartHorizontal, AlignVerticalDistributeCenter, AlignVerticalJustifyCenter, AppWindow,
+  Apple, Archive, AreaChart, ArrowDown, ArrowDownNarrowWide, ArrowDownToLine,
+  ArrowDownUp, ArrowLeftRight, ArrowRight, ArrowRightLeft, ArrowRightToLine, ArrowUp,
+  ArrowUpDown, ArrowUpFromLine, ArrowUpNarrowWide, ArrowUpRight, Asterisk, Atom,
+  AudioLines, AudioWaveform, Award, Baby, BadgeDollarSign, BadgeHelp,
+  Banknote, BarChart, BarChart2, BarChart3, BarChart4, Barcode,
+  BatteryCharging, Beaker, BellRing, BicepsFlexed, Bike, Binary,
+  Bitcoin, Blend, Blocks, Book, BookOpen, BookTemplate,
+  Bookmark, Bot, Box, BoxSelect, Braces, Brain,
+  BrainCircuit, BrickWall, Briefcase, Brush, Building, Building2,
+  Cable, Calculator, CalendarClock, CalendarDays, Camera, CandlestickChart,
+  Captions, Car, Carrot, CassetteTape, CheckCircle, CheckSquare,
+  Circle, CircleDashed, CircleDollarSign, CircleDot, CircuitBoard, ClipboardCheck,
+  ClipboardList, Clock, Cloud, CloudMoon, CloudRain, CloudSnow,
+  Code, Code2, Cog, Columns, Combine, Command,
+  Compass, Component, Contrast, Copy, CornerRightUp, CornerUpLeft,
+  Cpu, CreditCard, Crop, Crosshair, Crown, Cuboid,
+  Cylinder, Database, Diamond, Dices, Diff, Disc,
+  Divide, Dna, DollarSign, DoorOpen, Download, Droplet,
+  Droplets, Dumbbell, Ear, Earth, Edit3, Eraser,
+  Expand, Eye, EyeOff, Factory, Fan, FastForward,
+  FileAudio, FileCheck, FileCode, FileCode2, FileCog, FileDiff,
+  FileDigit, FileDown, FileImage, FileJson, FilePlus, FilePlus2,
+  FileSearch, FileSignature, FileSpreadsheet, FileStack, FileText, FileType,
+  FileVideo, FileX, Film, Filter, Fingerprint, Flag,
+  Flame, FlaskConical, FlipHorizontal, FlipVertical, Folder, Footprints,
+  FormInput, Frame, FunctionSquare, Gamepad2, Gauge, GaugeCircle,
+  Gem, Gift, GitBranch, GitCommit, GitCompare, GitMerge,
+  GitPullRequest, Glasses, Globe, Globe2, GraduationCap, Grid,
+  Grid3x3, Grip, Guitar, Hammer, Hand, Handshake,
+  HardDrive, HardHat, Hash, Headphones, Heart, HeartPulse,
+  Hexagon, History, Home, Hourglass, Image, ImageIcon,
+  ImagePlus, Info, Inspect, Kanban, Key, KeyRound,
+  Keyboard, Landmark, Languages, Laptop, Layers, Layout,
+  LayoutDashboard, LayoutGrid, LayoutPanelLeft, LayoutTemplate, Leaf, Library,
+  LifeBuoy, Lightbulb, LineChart, Link, Link2, Link2Off,
+  ListChecks, ListMusic, ListOrdered, ListTodo, ListTree, Loader,
+  Loader2, Lock, Magnet, Mail, Map, MapPin,
+  Maximize, Maximize2, Megaphone, Merge, MessageCircle, MessageSquare,
+  Mic, Mic2, MicOff, Microscope, Minimize, Minimize2,
+  Minus, MinusCircle, Monitor, MonitorPlay, Moon, MoreHorizontal,
+  Mountain, MountainSnow, MousePointer, MousePointerClick, Move, Move3d,
+  MoveDownRight, MoveHorizontal, MoveRight, MoveUp, MoveUpRight, Music,
+  Music2, Network, NotebookPen, Orbit, Package, Package2,
+  PackageOpen, PaintBucket, Paintbrush, Palette, PanelLeftOpen, Paperclip,
+  PartyPopper, PenLine, PenTool, Pentagon, Percent, PersonStanding,
+  Phone, Piano, PieChart, PiggyBank, Pill, Pipette,
+  Plane, Play, PlaySquare, Plug, PlusSquare, Podcast,
+  Presentation, Printer, Puzzle, QrCode, Quote, Radar,
+  Radio, Receipt, RectangleHorizontal, Recycle, RefreshCcw, RefreshCw,
+  Repeat, Replace, Rocket, Rotate3D, RotateCcw, RotateCw,
+  Route, Rows, Ruler, Scale, Scan, ScanLine,
+  ScanSearch, Scissors, Search, Send, SeparatorHorizontal, Server,
+  Settings, Settings2, Shapes, Shield, ShieldAlert, ShieldCheck,
+  ShieldPlus, ShieldX, Ship, ShoppingCart, Shrink, Shuffle,
+  Sigma, Signal, Signature, Slice, Sliders, SlidersHorizontal,
+  Smartphone, Smile, Snowflake, Sofa, Sparkles, Speaker,
+  Spline, Split, SplitSquareHorizontal, Sprout, Square, Stamp,
+  StepForward, Stethoscope, StickyNote, StopCircle, StretchHorizontal, Strikethrough,
+  Sun, SunDim, Sunrise, Swords, Table, TableProperties,
+  Tag, Target, Terminal, TextCursorInput, Thermometer, ThermometerSnowflake,
+  Timer, ToggleLeft, ToggleRight, Tractor, Trash2, TreePine,
+  Trees, TrendingDown, TrendingUp, Triangle, Trophy, Truck,
+  Type, Ungroup, User, UserCheck, UserPlus, Users,
+  Utensils, VenetianMask, Video, View, Volume1, Volume2,
+  VolumeX, Wallet, Wand2, Watch, Waves, Weight,
+  Wifi, Wind, Wine, WrapText, Wrench, X,
+  XCircle, Zap, ZapOff, ZoomIn, ZoomOut,
+};
+
+const OVERRIDES: Record<string, keyof typeof OVERRIDE_ICONS> = {
 // Business (Explicit mappings for fallbacks)
   "bonus-pool-allocator": "Banknote",
   "role-responsibility-matrix-builder": "TableProperties",
@@ -1245,55 +1390,55 @@ const OVERRIDES: Record<string, string> = {
 export function inferIcon(toolName: string, slug: string): LucideIcon {
   // Check explicit overrides first to ensure zero duplicates within subcategories
   if (OVERRIDES[slug]) {
-    return (Lucide as any)[OVERRIDES[slug]] as LucideIcon;
+    return OVERRIDE_ICONS[OVERRIDES[slug]];
   }
 
   // Productivity inference
-  if (/time|timer|clock/i.test(toolName)) return Lucide.Clock;
-  if (/schedule|calendar|month|week|day/i.test(toolName)) return Lucide.Calendar;
-  if (/goal|vision|target/i.test(toolName)) return Lucide.Target;
-  if (/focus|deep.?work/i.test(toolName)) return Lucide.Focus;
-  if (/habit|routine/i.test(toolName)) return Lucide.RotateCw;
-  if (/write|blog|content|post|note/i.test(toolName)) return Lucide.PenTool;
-  if (/meeting|team|collaboration|interview/i.test(toolName)) return Lucide.Users;
-  if (/video|youtube/i.test(toolName)) return Lucide.Video;
-  if (/podcast|audio/i.test(toolName)) return Lucide.Mic;
-  if (/project|task|kanban|backlog|workload/i.test(toolName)) return Lucide.ListTodo;
-  if (/plan|roadmap/i.test(toolName)) return Lucide.Map;
-  if (/growth|progress|track/i.test(toolName)) return Lucide.TrendingUp;
-  if (/learn|skill|practice/i.test(toolName)) return Lucide.GraduationCap;
-  if (/life|personal/i.test(toolName)) return Lucide.UserCircle;
+  if (/time|timer|clock/i.test(toolName)) return Clock;
+  if (/schedule|calendar|month|week|day/i.test(toolName)) return Calendar;
+  if (/goal|vision|target/i.test(toolName)) return Target;
+  if (/focus|deep.?work/i.test(toolName)) return Focus;
+  if (/habit|routine/i.test(toolName)) return RotateCw;
+  if (/write|blog|content|post|note/i.test(toolName)) return PenTool;
+  if (/meeting|team|collaboration|interview/i.test(toolName)) return Users;
+  if (/video|youtube/i.test(toolName)) return Video;
+  if (/podcast|audio/i.test(toolName)) return Mic;
+  if (/project|task|kanban|backlog|workload/i.test(toolName)) return ListTodo;
+  if (/plan|roadmap/i.test(toolName)) return Map;
+  if (/growth|progress|track/i.test(toolName)) return TrendingUp;
+  if (/learn|skill|practice/i.test(toolName)) return GraduationCap;
+  if (/life|personal/i.test(toolName)) return UserCircle;
 
   // Flowchart inference
-  if (/flow|process/i.test(toolName)) return Lucide.Workflow;
-  if (/sequence/i.test(toolName)) return Lucide.GitBranch;
-  if (/entity|er.?diagram|database|table|schema|key/i.test(toolName)) return Lucide.Database;
-  if (/mind.?map|brainstorm|concept|mental/i.test(toolName)) return Lucide.Brain;
-  if (/gantt|timeline/i.test(toolName)) return Lucide.CalendarRange;
-  if (/network|topology|cloud|infrastructure/i.test(toolName)) return Lucide.Network;
-  if (/state.?machine/i.test(toolName)) return Lucide.Boxes;
-  if (/org|hierarch|department/i.test(toolName)) return Lucide.Users;
-  if (/uml|class/i.test(toolName)) return Lucide.Box;
-  if (/decision|tree/i.test(toolName)) return Lucide.Network;
-  if (/swimlane/i.test(toolName)) return Lucide.Rows;
-  if (/architecture|system|service/i.test(toolName)) return Lucide.Server;
+  if (/flow|process/i.test(toolName)) return Workflow;
+  if (/sequence/i.test(toolName)) return GitBranch;
+  if (/entity|er.?diagram|database|table|schema|key/i.test(toolName)) return Database;
+  if (/mind.?map|brainstorm|concept|mental/i.test(toolName)) return Brain;
+  if (/gantt|timeline/i.test(toolName)) return CalendarRange;
+  if (/network|topology|cloud|infrastructure/i.test(toolName)) return Network;
+  if (/state.?machine/i.test(toolName)) return Boxes;
+  if (/org|hierarch|department/i.test(toolName)) return Users;
+  if (/uml|class/i.test(toolName)) return Box;
+  if (/decision|tree/i.test(toolName)) return Network;
+  if (/swimlane/i.test(toolName)) return Rows;
+  if (/architecture|system|service/i.test(toolName)) return Server;
 
   // Image inference
-  if (/compress|reduce|optimiz/i.test(toolName)) return Lucide.Minimize2;
-  if (/crop/i.test(toolName)) return Lucide.Crop;
-  if (/resize|scale|extend|canvas/i.test(toolName)) return Lucide.Maximize;
-  if (/convert|to /i.test(toolName)) return Lucide.RefreshCw;
-  if (/rotate/i.test(toolName)) return Lucide.RotateCw;
-  if (/flip/i.test(toolName)) return Lucide.FlipHorizontal;
-  if (/background|remove|eraser/i.test(toolName)) return Lucide.Eraser;
-  if (/enhance|sharp/i.test(toolName)) return Lucide.Sparkles;
-  if (/color|hue|saturation/i.test(toolName)) return Lucide.Sliders;
-  if (/grayscale|palette/i.test(toolName)) return Lucide.Palette;
-  if (/watermark|batch/i.test(toolName)) return Lucide.Layers;
-  if (/metadata|exif|info/i.test(toolName)) return Lucide.FileSearch;
-  if (/compare/i.test(toolName)) return Lucide.GitCompare;
-  if (/blur|editor/i.test(toolName)) return Lucide.Brush;
-  if (/image/i.test(toolName)) return Lucide.Image;
+  if (/compress|reduce|optimiz/i.test(toolName)) return Minimize2;
+  if (/crop/i.test(toolName)) return Crop;
+  if (/resize|scale|extend|canvas/i.test(toolName)) return Maximize;
+  if (/convert|to /i.test(toolName)) return RefreshCw;
+  if (/rotate/i.test(toolName)) return RotateCw;
+  if (/flip/i.test(toolName)) return FlipHorizontal;
+  if (/background|remove|eraser/i.test(toolName)) return Eraser;
+  if (/enhance|sharp/i.test(toolName)) return Sparkles;
+  if (/color|hue|saturation/i.test(toolName)) return Sliders;
+  if (/grayscale|palette/i.test(toolName)) return Palette;
+  if (/watermark|batch/i.test(toolName)) return Layers;
+  if (/metadata|exif|info/i.test(toolName)) return FileSearch;
+  if (/compare/i.test(toolName)) return GitCompare;
+  if (/blur|editor/i.test(toolName)) return Brush;
+  if (/image/i.test(toolName)) return Image;
   
-  return Lucide.Workflow; // fallback
+  return Workflow; // fallback
 }

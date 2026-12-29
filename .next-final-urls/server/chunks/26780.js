@@ -1,0 +1,1 @@
+"use strict";exports.id=26780,exports.ids=[26780],exports.modules={526780:(t,r,s)=>{s.r(r),s.d(r,{default:()=>e});let e=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\grant-proposal-outline.tsx#default`)}};

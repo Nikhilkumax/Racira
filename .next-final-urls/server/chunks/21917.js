@@ -1,0 +1,1 @@
+"use strict";exports.id=21917,exports.ids=[21917],exports.modules={721917:(r,t,e)=>{e.r(t),e.d(t,{default:()=>a});let a=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\AverageReturnCalculator.tsx#default`)}};

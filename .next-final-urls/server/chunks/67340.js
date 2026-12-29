@@ -1,0 +1,1 @@
+"use strict";exports.id=67340,exports.ids=[67340],exports.modules={467340:(t,s,e)=>{e.r(s),e.d(s,{default:()=>r});let r=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\low-vision-font-tester.tsx#default`)}};

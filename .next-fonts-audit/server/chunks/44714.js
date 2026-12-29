@@ -1,0 +1,1 @@
+"use strict";exports.id=44714,exports.ids=[44714],exports.modules={444714:(a,r,t)=>{t.r(r),t.d(r,{default:()=>e});let e=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\GlasgowComaScaleCalculator.tsx#default`)}};

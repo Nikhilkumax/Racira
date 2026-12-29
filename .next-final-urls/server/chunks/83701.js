@@ -1,0 +1,1 @@
+"use strict";exports.id=83701,exports.ids=[83701],exports.modules={783701:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\RentAffordabilityCalculator.tsx#default`)}};

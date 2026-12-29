@@ -1,0 +1,1 @@
+"use strict";exports.id=71147,exports.ids=[71147],exports.modules={571147:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\key-points-extractor.tsx#default`)}};

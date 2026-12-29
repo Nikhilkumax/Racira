@@ -1,0 +1,1 @@
+"use strict";exports.id=90912,exports.ids=[90912],exports.modules={590912:(a,t,r)=>{r.r(t),r.d(t,{default:()=>e});let e=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BaseballBattingAverageCalculator.tsx#default`)}};

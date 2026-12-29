@@ -1,0 +1,1 @@
+"use strict";exports.id=50663,exports.ids=[50663],exports.modules={350663:(t,s,a)=>{a.r(s),a.d(s,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\distance-calculator-2d.tsx#default`)}};

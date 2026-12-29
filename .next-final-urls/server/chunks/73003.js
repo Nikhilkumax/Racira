@@ -1,0 +1,1 @@
+"use strict";exports.id=73003,exports.ids=[73003],exports.modules={673003:(t,r,o)=>{o.r(r),o.d(r,{default:()=>a});let a=(0,o(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BloodGlucoseToCarbRatioEstimator.tsx#default`)}};

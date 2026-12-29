@@ -1,0 +1,1 @@
+"use strict";exports.id=97928,exports.ids=[97928],exports.modules={197928:(e,r,t)=>{t.r(r),t.d(r,{default:()=>a});let a=(0,t(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\PercentageBasedVolumeCalculator.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=97090,exports.ids=[97090],exports.modules={797090:(r,t,e)=>{e.r(t),e.d(t,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\ending-generator.tsx#default`)}};

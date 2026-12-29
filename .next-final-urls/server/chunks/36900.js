@@ -1,0 +1,1 @@
+"use strict";exports.id=36900,exports.ids=[36900],exports.modules={236900:(t,r,a)=>{a.r(r),a.d(r,{default:()=>o});let o=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\DogChocolateToxicityCalculator.tsx#default`)}};

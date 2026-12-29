@@ -1,0 +1,1 @@
+"use strict";exports.id=34512,exports.ids=[34512],exports.modules={334512:(r,t,a)=>{a.r(t),a.d(t,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\HamsterCalorieCalculator.tsx#default`)}};

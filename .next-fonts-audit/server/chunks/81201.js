@@ -1,0 +1,1 @@
+"use strict";exports.id=81201,exports.ids=[81201],exports.modules={581201:(t,r,a)=>{a.r(r),a.d(r,{default:()=>e});let e=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\heading-caption-pairing.tsx#default`)}};

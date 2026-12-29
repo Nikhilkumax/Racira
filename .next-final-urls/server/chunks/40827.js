@@ -1,0 +1,1 @@
+"use strict";exports.id=40827,exports.ids=[40827],exports.modules={840827:(t,e,s)=>{s.r(e),s.d(e,{default:()=>r});let r=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\print-type-specification-sheet.tsx#default`)}};

@@ -1,0 +1,1 @@
+"use strict";exports.id=26013,exports.ids=[26013],exports.modules={826013:(t,r,e)=>{e.r(r),e.d(r,{default:()=>s});let s=(0,e(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\FitnessAgeCalculator.tsx#default`)}};

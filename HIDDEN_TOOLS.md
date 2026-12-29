@@ -19,9 +19,37 @@ To restore a tool publicly, confirm that its registry status is `live` and its r
 
 # Hidden Developer Tools
 
+The Developer allow-list now contains **34 public tools**. In approved Batch 3, `promise-visualizer` and `diff-merge-tool` were removed from the allow-list only. Their implementations, registry entries and authored content remain intact. Both production URLs must return real HTTP 404 responses and stay out of search, related links, sitemaps and the live manifest.
+
 To keep Racira's `/developers` category focused on the highest-quality tools, only the slugs listed in [`src/domains/developers/allowlist.ts`](src/domains/developers/allowlist.ts) are publicly visible.
 
 All hidden developer tools remain intact in the codebase (components, registry entries, and SEO content). Hidden tool URLs return a real HTTP `404` in production and are excluded from grids, search, related tools, sitemaps, and the live manifest.
+
+## Owner-approved demotion: cancelled Batches 4–8
+
+The owner cancelled Batches 4–8 and removed the following 19 tools from public scope. They remain intact. Public inventory: **34 tools**, **282 hidden registry tools**. Restore only after the stated checks and accurate content are reviewed, the owner approves restoration, and the allow-list/manifest/tests are updated. The four now-empty categories (`regex`, `network-devops`, `web-seo-dev`, `config-and-infrastructure`) return real 404s and remain out of discovery.
+
+| Tool | Restore reason / required review |
+|---|---|
+| `backslash-escape` | Owner-withdrawn pending verification: Verify escape/unescape round trips, quotes, backslashes and invalid escapes; align the page claims with the tested behavior. |
+| `case-converter` | Owner-withdrawn pending verification: Verify word boundaries, acronyms and supported Unicode/case conversions; document the actual conversion rules. |
+| `hex-encoder-decoder` | Owner-withdrawn pending verification: Verify independent UTF-8 byte vectors and reject malformed hex without changing data. |
+| `utf-8-encoder-decoder` | Owner-withdrawn pending verification: Verify Unicode byte round trips and malformed byte handling against independent UTF-8 answers. |
+| `query-string-parser` | Owner-withdrawn pending verification: Verify duplicate, reserved and prototype-named keys, plus percent/plus decoding and empty values. |
+| `env-to-json-converter` | Owner-withdrawn pending verification: Verify quoted and multiline values, comments and exact value preservation; document the supported dotenv subset. |
+| `html-to-markdown` | Owner-withdrawn pending verification: Verify supported HTML structures, tables, links and escaping; keep unsupported behavior explicit. |
+| `markdown-table-formatter` | Owner-withdrawn pending verification: Verify escaped pipes, alignment, empty cells and cell-content preservation. |
+| `meta-tag-generator` | Owner-withdrawn pending verification: Verify safe HTML attribute escaping and actual generated metadata fields; remove unsupported claims. |
+| `xml-formatter` | Owner-withdrawn pending verification: Verify strict XML errors and preservation of mixed content, whitespace and text ordering. |
+| `clamp-calculator` | Owner-withdrawn pending verification: Verify equal/reversed viewport bounds, units and known clamp interpolation answers. |
+| `box-shadow-generator` | Owner-withdrawn pending verification: Verify valid CSS units/ranges and nonnegative blur, plus matching preview/export behavior. |
+| `subnet-calculator` | Owner-withdrawn pending verification: Verify supported address families and /0, /24, /31 and /32 reference results; correct family/range claims. |
+| `unix-timestamp-converter` | Owner-withdrawn pending verification: Verify signed timestamps, seconds/milliseconds selection and supported date ranges without silent unit changes. |
+| `url-slug-generator` | Owner-withdrawn pending verification: Verify the declared accent, Unicode, punctuation and separator normalization rules. |
+| `url-parser` | Owner-withdrawn pending verification: Verify duplicate query values and accurate component preservation without silent overwriting. |
+| `regex-tester` | Owner-withdrawn pending verification: Info-line visibility is already closed. Review remaining flag, invalid-pattern and match/zero-length behavior plus page claims. |
+| `bcrypt-generator` | Owner-withdrawn pending verification: Verify independent known-answer interoperability and SSR/hydration behavior; complete accurate tool-specific content. |
+| `cron-expression-builder` | Owner-withdrawn pending verification: Verify the supported cron dialect, field counts/ranges and expression descriptions. |
 
 ## Local Preview
 

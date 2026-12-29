@@ -176,9 +176,9 @@ const nextConfig = {
       { source: '/finance/category/banking', destination: '/finance/topics/banking', permanent: true },
       { source: '/finance/category/fintech', destination: '/finance/topics/fintech', permanent: true },
 
-      // Let PDF middleware decide availability before canonicalizing a trailing slash.
+      // Let Developer and PDF middleware decide availability before canonicalizing a trailing slash.
       {
-        source: '/:path((?!pdf(?:/|$)|edit-pdf-viewer(?:/|$)|pdfjs-viewer(?:/|$)|api/(?:timestamp|ca-chain)(?:/|$))[^/]+(?:/[^/]+)*)/',
+        source: '/:path((?!developers(?:/|$)|pdf(?:/|$)|edit-pdf-viewer(?:/|$)|pdfjs-viewer(?:/|$)|api/(?:timestamp|ca-chain)(?:/|$))[^/]+(?:/[^/]+)*)/',
         destination: '/:path',
         permanent: true,
       },

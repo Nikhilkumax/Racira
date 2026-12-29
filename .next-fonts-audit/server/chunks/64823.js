@@ -1,0 +1,1 @@
+"use strict";exports.id=64823,exports.ids=[64823],exports.modules={864823:(t,e,r)=>{r.r(e),r.d(e,{default:()=>a});let a=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\technical-to-plain-language-converter.tsx#default`)}};

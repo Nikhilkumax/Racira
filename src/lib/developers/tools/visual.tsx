@@ -1,3 +1,5 @@
+import { OptionsBar, OptSelect } from "@/components/developers/tools/options-controls";
+import { generateClipSvg, type ClipShape } from "./svg-clip";
 import type { ToolDefinition, CustomRendererProps } from "@/components/developers/tools/registry";
 import type { ComponentType } from "react";
 
@@ -238,13 +240,11 @@ const svgClipPathGenerator: ToolDefinition = {
   mode: "generator",
   hideInput: true,
   live: true,
-  transform: () => {
-    const shapes = [
-      `<clipPath id="circle-clip"><circle cx="50" cy="50" r="40"/></clipPath>`,
-      `<clipPath id="triangle-clip"><polygon points="50,10 90,90 10,90"/></clipPath>`,
-      `<clipPath id="star-clip"><polygon points="50,5 61,35 95,35 68,57 79,90 50,70 21,90 32,57 5,35 39,35"/></clipPath>`,
-    ];
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n  <defs>\n    ${shapes[Math.floor(Math.random() * shapes.length)]}\n  </defs>\n  <rect width="100" height="100" fill="currentColor" clip-path="url(#circle-clip)"/>\n</svg>`;
+  defaultOptions: { shape: "random" },
+  options: ({ options, setOptions }) => <OptionsBar><OptSelect value={String(options.shape ?? "random")} onChange={shape => setOptions({ ...options, shape })} options={[{value:"random",label:"Random shape"},{value:"circle",label:"Circle"},{value:"triangle",label:"Triangle"},{value:"star",label:"Star"}]} /></OptionsBar>,
+  transform: ({ options }) => {
+    const shape = String(options.shape ?? "random");
+    const svg = generateClipSvg(shape === "random" ? undefined : shape as ClipShape);
     return { output: svg, html: svg };
   },
 };

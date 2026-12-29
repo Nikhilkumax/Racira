@@ -1,0 +1,1 @@
+"use strict";exports.id=88863,exports.ids=[88863],exports.modules={288863:(r,t,a)=>{a.r(t),a.d(t,{default:()=>s});let s=(0,a(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BiomassEnergyCalculator.tsx#default`)}};

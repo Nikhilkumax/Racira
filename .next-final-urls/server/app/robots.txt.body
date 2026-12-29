@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+
+User-Agent: Googlebot
+User-Agent: Mediapartners-Google
+Allow: /
+Allow: /ads.txt
+
+Sitemap: https://racira.com/sitemap.xml

@@ -1,5 +1,5 @@
 import Breadcrumb from "@/components/Breadcrumb";
-import PopularCalculators from "@/components/PopularCalculators";
+import PopularCalculators from "@/components/PopularCalculators.server";
 import {
   CONTACT_EMAIL,
   OPERATOR_COUNTRY,

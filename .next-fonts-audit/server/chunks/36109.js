@@ -1,0 +1,1 @@
+"use strict";exports.id=36109,exports.ids=[36109],exports.modules={436109:(e,t,r)=>{r.r(t),r.d(t,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\material-cutting-reference.tsx#default`)}};

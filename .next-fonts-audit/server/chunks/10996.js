@@ -1,0 +1,1 @@
+"use strict";exports.id=10996,exports.ids=[10996],exports.modules={110996:(e,t,r)=>{r.r(t),r.d(t,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\typography\components\tools\easy\wcag-font-size-checker.tsx#default`)}};

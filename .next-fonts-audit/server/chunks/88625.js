@@ -1,0 +1,1 @@
+"use strict";exports.id=88625,exports.ids=[88625],exports.modules={288625:(t,e,r)=>{r.r(e),r.d(e,{default:()=>s});let s=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\writing\components\tools\formality-level-detector.tsx#default`)}};

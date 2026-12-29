@@ -1,0 +1,1 @@
+"use strict";exports.id=74083,exports.ids=[74083],exports.modules={74083:(e,s,r)=>{r.r(s),r.d(s,{default:()=>t});let t=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\seismic-zone-reference.tsx#default`)}};

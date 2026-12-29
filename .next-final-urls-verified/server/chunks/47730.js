@@ -1,0 +1,1 @@
+"use strict";exports.id=47730,exports.ids=[47730],exports.modules={647730:(t,r,s)=>{s.r(r),s.d(r,{default:()=>a});let a=(0,s(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\cad\components\tools\easy\building-footprint-calculator.tsx#default`)}};

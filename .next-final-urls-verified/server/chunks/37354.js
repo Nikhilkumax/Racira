@@ -1,0 +1,1 @@
+"use strict";exports.id=37354,exports.ids=[37354],exports.modules={137354:(t,e,r)=>{r.r(e),r.d(e,{default:()=>a});let a=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\InvestmentFeeDragCalculator.tsx#default`)}};

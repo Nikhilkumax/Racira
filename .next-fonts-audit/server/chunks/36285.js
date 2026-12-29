@@ -1,0 +1,1 @@
+"use strict";exports.id=36285,exports.ids=[36285],exports.modules={536285:(t,a,r)=>{r.r(a),r.d(a,{default:()=>e});let e=(0,r(768570).createProxy)(String.raw`C:\Racira\racira-nextjs\src\domains\calculator\components\BoatLoanPaymentCalculator.tsx#default`)}};
