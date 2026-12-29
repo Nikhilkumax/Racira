@@ -109,14 +109,14 @@ async function runTests() {
       expectedStatus: 200,
     },
     {
-      name: "9c. /finance/blog/sample-post passes through",
-      url: `${BASE}/finance/blog/sample-post`,
+      name: "9c. /finance/sample-post passes through",
+      url: `${BASE}/finance/sample-post`,
       expectedStatus: 200,
     },
-    // 10. /finance/admin runs existing Supabase logic (redirects to login)
+    // 10. /admin/finance runs existing Supabase logic (redirects to login)
     {
-      name: "10. /finance/admin/posts redirects to login (existing SSR logic)",
-      url: `${BASE}/finance/admin/posts`,
+      name: "10. /admin/finance/posts redirects to login (existing SSR logic)",
+      url: `${BASE}/admin/finance/posts`,
       expectedStatus: 307,
     },
     // 11. Unknown domain passes through

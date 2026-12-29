@@ -8,11 +8,11 @@ import type { ReactNode } from "react";
 import { createClient } from "@/domains/finance/lib/supabase/client";
 
 const nav = [
-  { to: "/finance/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { to: "/finance/admin/posts", label: "Posts", icon: FileText, exact: false },
-  { to: "/finance/admin/categories", label: "Categories", icon: FolderTree, exact: false },
-  { to: "/finance/admin/tags", label: "Tags", icon: Tag, exact: false },
-  { to: "/finance/admin/media", label: "Media", icon: Image, exact: false },
+  { to: "/admin/finance", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { to: "/admin/finance/posts", label: "Posts", icon: FileText, exact: false },
+  { to: "/admin/finance/categories", label: "Categories", icon: FolderTree, exact: false },
+  { to: "/admin/finance/tags", label: "Tags", icon: Tag, exact: false },
+  { to: "/admin/finance/media", label: "Media", icon: Image, exact: false },
 ] as const;
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -23,7 +23,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       await createClient().auth.signOut();
     } finally {
       // Full navigation back to login; middleware takes over from there.
-      window.location.assign("/finance/admin/login");
+      window.location.assign("/admin/finance/login");
     }
   }
   return (

@@ -1,8 +1,8 @@
 /**
- * The single admin gate.
+ * Secret-based gate for the Sieve admin API.
  *
  * Extracted from middleware.ts so a route handler can apply exactly the same
- * rule the /finance/admin pages already use: a bearer token or the
+ * rule used by the Sieve admin API: a bearer token or the
  * `racira_admin` cookie matching ADMIN_SECRET. Fail-closed: with no
  * ADMIN_SECRET configured nothing is authorized.
  *

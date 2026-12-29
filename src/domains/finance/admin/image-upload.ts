@@ -2,8 +2,8 @@
  * image-upload.ts – browser-only upload helper.
  * NO "use server" – runs entirely in the browser.
  *
- * Resizes the image on a canvas, uploads to Supabase Storage under the
- * editor's session, then inserts a row into the media table and returns it.
+ * Resizes the image on a canvas. A guarded server endpoint authorizes the
+ * Storage upload and registers the media row; no allowlist reaches the browser.
  */
 import { createClient } from "@/domains/finance/lib/supabase/client";
 
@@ -17,18 +17,6 @@ const WEBP_SUPPORTED = typeof document !== "undefined" && (() => {
     return false;
   }
 })();
-
-function pad2(n: number) {
-  return String(n).padStart(2, "0");
-}
-
-function storagePath(ext: string): string {
-  const now = new Date();
-  const yyyy = now.getUTCFullYear();
-  const mm = pad2(now.getUTCMonth() + 1);
-  const id = crypto.randomUUID();
-  return `${yyyy}/${mm}/${id}.${ext}`;
-}
 
 async function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -153,47 +141,29 @@ export async function uploadFinanceImage(
     );
   }
 
-  // 3. Upload to Storage
-  const path = storagePath(ext);
-  const supabase = createClient();
-
-  const { error: uploadError } = await supabase.storage
-    .from(BUCKET)
-    .upload(path, blob, {
-      contentType: mimeType,
-      cacheControl: "31536000",
-      upsert: false,
+  // Authorization and media writes stay on the server. Binary data still goes
+  // directly to Storage, preserving the existing 5 MB limit and compression.
+  async function uploadRequest(body: object) {
+    const response = await fetch("/api/admin/finance/uploads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
     });
-
-  if (uploadError) {
-    throw new Error(`Upload failed: ${uploadError.message}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Upload failed.");
+    return data;
   }
 
-  const { data: publicUrlData } = supabase.storage.from(BUCKET).getPublicUrl(path);
-  const url = publicUrlData.publicUrl;
+  const prepared = await uploadRequest({ operation: "prepare", contentType: mimeType, size: blob.size });
+  const supabase = createClient();
+  const { error: uploadError } = await supabase.storage.from(BUCKET)
+    .uploadToSignedUrl(prepared.path, prepared.token, blob, {
+      contentType: mimeType, cacheControl: "31536000",
+    });
+  if (uploadError) throw new Error(`Upload failed: ${uploadError.message}`);
 
-  // 4. Insert media row
-  const safeAlt = alt.trim().slice(0, 200);
-
-  const { data: mediaRow, error: insertError } = await supabase
-    .from("media")
-    .insert({ url, alt: safeAlt, width: w, height: h })
-    .select("id, url, width, height")
-    .single();
-
-  if (insertError || !mediaRow) {
-    // Cleanup the orphaned storage object
-    await supabase.storage.from(BUCKET).remove([path]);
-    throw new Error(
-      "Image uploaded but could not be saved to the library. Please try again.",
-    );
-  }
-
-  return {
-    id: mediaRow.id as string,
-    url: mediaRow.url as string,
-    width: mediaRow.width as number,
-    height: mediaRow.height as number,
-  };
+  return uploadRequest({
+    operation: "complete", path: prepared.path,
+    alt: alt.trim().slice(0, 200), width: w, height: h,
+  });
 }
-

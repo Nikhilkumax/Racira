@@ -36,7 +36,7 @@ export function ArticleCard({
   variant?: ArticleCardVariant;
   className?: string;
 }) {
-  const href = financeHref(`/blog/${post.slug}`);
+  const href = financeHref(`/${post.slug}`);
   const alt = post.hero_alt || post.cover_image_alt || post.title;
   const dateLabel = formatCardDate(post.published_at);
 

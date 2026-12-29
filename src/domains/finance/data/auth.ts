@@ -1,18 +1,27 @@
 import "server-only";
-import { createClient } from "@/domains/finance/lib/supabase/server";
+import { createClient, isSupabaseConfigured } from "@/domains/finance/lib/supabase/server";
+import { isAdminEmail } from "@/domains/finance/lib/admin-emails.server";
+
+export class AdminAuthorizationError extends Error {
+  constructor(public readonly status: 401 | 403) {
+    super(status === 401 ? "Unauthorized" : "Forbidden");
+  }
+}
 
 /**
  * Guard for privileged finance operations.
  * Fails closed unless the user holds a valid Supabase Auth session
- * and their app_metadata.role is strictly "admin".
+ * verified by auth.getUser() and their email is in server-only ADMIN_EMAILS.
+ * An empty allowlist grants nobody access.
  */
 export async function requireAdmin() {
+  if (!isSupabaseConfigured()) throw new AdminAuthorizationError(401);
   const { data, error } = await createClient().auth.getUser();
   if (error || !data.user) {
-    throw new Error("Unauthorized");
+    throw new AdminAuthorizationError(401);
   }
-  if (data.user.app_metadata?.role !== "admin") {
-    throw new Error("Forbidden: Admin role required");
+  if (!isAdminEmail(data.user.email)) {
+    throw new AdminAuthorizationError(403);
   }
   return data.user;
 }

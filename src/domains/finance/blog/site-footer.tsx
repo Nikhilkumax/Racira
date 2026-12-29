@@ -68,7 +68,7 @@ export async function SiteFooter() {
                 {sectionCats.map((c) => (
                   <li key={c.id}>
                     <Link
-                      href={financeHref(`/category/${c.slug}`)}
+                      href={financeHref(`/topics/${c.slug}`)}
                       className={FOCUS_LINK}
                     >
                       {c.name}
@@ -109,7 +109,7 @@ export async function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href={financeHref("/admin/login")} rel="nofollow" className={FOCUS_LINK}>
+                <Link href={"/admin/finance/login"} rel="nofollow" className={FOCUS_LINK}>
                   Admin
                 </Link>
               </li>

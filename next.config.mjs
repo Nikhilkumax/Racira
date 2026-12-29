@@ -165,6 +165,17 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/finance/blog', destination: '/finance', permanent: true },
+      { source: '/finance/blog/:slug', destination: '/finance/:slug', permanent: true },
+      { source: '/finance/admin/:path*', destination: '/admin/finance/:path*', permanent: true },
+      { source: '/finance/category/news', destination: '/finance/topics/news', permanent: true },
+      { source: '/finance/category/investing', destination: '/finance/topics/investing', permanent: true },
+      { source: '/finance/category/personal-finance', destination: '/finance/topics/personal-finance', permanent: true },
+      { source: '/finance/category/economy', destination: '/finance/topics/economy', permanent: true },
+      { source: '/finance/category/crypto', destination: '/finance/topics/crypto', permanent: true },
+      { source: '/finance/category/banking', destination: '/finance/topics/banking', permanent: true },
+      { source: '/finance/category/fintech', destination: '/finance/topics/fintech', permanent: true },
+
       // Let PDF middleware decide availability before canonicalizing a trailing slash.
       {
         source: '/:path((?!pdf(?:/|$)|edit-pdf-viewer(?:/|$)|pdfjs-viewer(?:/|$)|api/(?:timestamp|ca-chain)(?:/|$))[^/]+(?:/[^/]+)*)/',

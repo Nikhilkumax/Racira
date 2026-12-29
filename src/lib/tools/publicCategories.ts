@@ -1,5 +1,6 @@
 import type { CategorySlug } from "@/data/tools";
 import { isRetiredPath } from "./retiredRoutes";
+import { ROOT_RESERVED_SLUGS } from "@/lib/routing/slug-rules";
 
 /**
  * The authoritative list of categories currently public and visible on Racira.
@@ -18,6 +19,12 @@ export const PUBLIC_CATEGORY_SLUGS: readonly CategorySlug[] = [
   "cad",
   "voice",
 ] as const;
+
+for (const slug of PUBLIC_CATEGORY_SLUGS) {
+  if ((ROOT_RESERVED_SLUGS as readonly string[]).includes(slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`Invalid or reserved root category: ${slug}`);
+  }
+}
 
 /**
  * Public categories that do not use a tool registry (e.g., voice uses its own

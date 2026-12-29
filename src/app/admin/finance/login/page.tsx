@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/domains/finance/lib/supabase/client";
+import { verifyAdminSession } from "@/domains/finance/data/admin-session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 /**
- * Finance admin sign-in. Single admin account, provisioned directly in the
- * Supabase project (Dashboard → Authentication → Add user). There is
- * deliberately NO self-signup flow — the only way in is an existing account.
+ * Finance admin sign-in for existing Supabase Auth accounts.
+ * The server verifies ADMIN_EMAILS membership; there is no self-signup flow.
  */
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
         password,
       });
 
-      if (signInError || !data.user || data.user.app_metadata?.role !== "admin") {
+      if (signInError || !data.user || !(await verifyAdminSession())) {
         if (data?.session) {
           await supabase.auth.signOut();
         }
@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
 
       // Session cookies are set client-side by @supabase/ssr; a full
       // navigation lets the middleware see them on the next request.
-      router.replace("/finance/admin");
+      router.replace("/admin/finance");
       router.refresh();
     } catch {
       setError("Invalid email or password.");

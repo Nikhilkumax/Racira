@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isRetiredPath } from "@/lib/tools/retiredRoutes";
 import { createServerClient } from "@supabase/ssr";
+import { matchesAdminEmail } from "@/domains/finance/lib/admin-email-policy";
 import defaultManifest from "@/generated/live-manifest.json";
 import defaultAliases from "@/lib/tools/aliases.json";
 import subcategoryRedirects from "@/domains/calculator/subcategoryRedirects.json";
@@ -198,8 +199,8 @@ export async function middleware(request: NextRequest) {
   if (normalizedPdfPath === "/pdf" || normalizedPdfPath.startsWith("/pdf/")) return NextResponse.next();
 
   // ── Finance Admin Gate ─────────────────────────────────────────
-  if (pathname.startsWith("/finance/admin")) {
-    const isLoginPage = pathname === "/finance/admin/login";
+  if ((pathname === "/admin/finance" || pathname.startsWith("/admin/finance/"))) {
+    const isLoginPage = pathname === "/admin/finance/login";
 
     let response = NextResponse.next({
       request: {
@@ -216,7 +217,7 @@ export async function middleware(request: NextRequest) {
         return response;
       }
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/finance/admin/login";
+      redirectUrl.pathname = "/admin/finance/login";
       const redirectRes = NextResponse.redirect(redirectUrl);
       redirectRes.headers.set("Cache-Control", "no-store");
       return redirectRes;
@@ -243,6 +244,7 @@ export async function middleware(request: NextRequest) {
 
     const {
       data: { user },
+      error: authError,
     } = await supabase.auth.getUser();
 
     const withCookiesAndNoStore = (res: NextResponse) => {
@@ -251,25 +253,28 @@ export async function middleware(request: NextRequest) {
       return res;
     };
 
-    if (!user) {
+    if (authError || !user) {
       if (isLoginPage) {
         return withCookiesAndNoStore(response);
       }
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/finance/admin/login";
+      redirectUrl.pathname = "/admin/finance/login";
       return withCookiesAndNoStore(NextResponse.redirect(redirectUrl));
     }
 
-    if (user.app_metadata?.role !== "admin") {
+    if (!matchesAdminEmail(user.email, process.env.ADMIN_EMAILS)) {
       await supabase.auth.signOut();
+      if (isLoginPage) return withCookiesAndNoStore(response);
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/finance/admin/login";
+      redirectUrl.pathname = "/admin/finance/login";
       return withCookiesAndNoStore(NextResponse.redirect(redirectUrl));
     }
 
-    if (isLoginPage) {
+    // Login verification is a Server Action POST to this URL. Let it reach
+    // its own requireAdmin() guard instead of redirecting its response.
+    if (isLoginPage && request.method === "GET") {
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/finance/admin";
+      redirectUrl.pathname = "/admin/finance";
       return withCookiesAndNoStore(NextResponse.redirect(redirectUrl));
     }
 

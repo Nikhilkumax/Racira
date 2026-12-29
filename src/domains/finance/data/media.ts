@@ -8,11 +8,12 @@
  * deleteMedia: removes the DB row and best-effort cleans the Storage object.
  *
  * File/Blob uploads are intentionally NOT here — they happen in the browser
- * via uploadFinanceImage (image-upload.ts). No exported function in this
+ * via uploadFinanceImage (image-upload.ts) with server-authorized signed URLs.
+ * Media rows are registered by the guarded Finance upload API. No exported function in this
  * module takes a File, Blob, or class instance.
  */
 import { unstable_noStore as noStore } from "next/cache";
-import { createClient, isSupabaseConfigured } from "@/domains/finance/lib/supabase/server";
+import { createClient } from "@/domains/finance/lib/supabase/server";
 import { requireAdmin } from "./auth";
 import type { MediaItem } from "@/types/finance/db";
 
@@ -48,12 +49,6 @@ export async function listMedia(): Promise<{
   error: string | null;
 }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listMedia]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     const { data, error } = await createClient()
@@ -80,12 +75,6 @@ export async function listMediaAdmin(): Promise<{
   error: string | null;
 }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listMediaAdmin]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     const { data, error } = await createClient()

@@ -199,7 +199,7 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
         }
         toast.success("Post created");
       }
-      router.push("/finance/admin/posts");
+      router.push("/admin/finance/posts");
       router.refresh();
     } catch (err) {
       console.error(err);
@@ -229,7 +229,7 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
         return;
       }
       toast.success("Post deleted");
-      router.push("/finance/admin/posts");
+      router.push("/admin/finance/posts");
       router.refresh();
     } catch (err) {
       console.error(err);
@@ -374,7 +374,7 @@ export function PostForm({ initial }: { initial?: PostWithRelations }) {
                 </Button>
               )}
               <Link
-                href="/finance/admin/posts"
+                href="/admin/finance/posts"
                 className="mt-1 text-center text-xs text-muted-foreground hover:text-foreground"
               >
                 Cancel

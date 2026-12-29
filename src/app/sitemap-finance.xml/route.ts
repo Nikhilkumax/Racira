@@ -36,6 +36,10 @@ export async function GET() {
     }
   };
 
+  for (const path of ["", "/about", "/contact", "/privacy", "/terms", "/disclaimer", "/editorial-standards"]) {
+    addEntry(financeHref(path), { changefreq: "monthly", priority: "0.5" });
+  }
+
   addEntry(financeHref("/topics"), {
     changefreq: "weekly",
     priority: "0.7",
@@ -43,7 +47,7 @@ export async function GET() {
 
   for (const cat of visibleCategories) {
     if (cat.slug) {
-      addEntry(financeHref(`/category/${cat.slug}`), {
+      addEntry(financeHref(`/topics/${cat.slug}`), {
         changefreq: "weekly",
         priority: "0.7",
       });
@@ -53,14 +57,14 @@ export async function GET() {
   for (const post of posts) {
     if (!post.slug) continue;
     const lastmod = post.updated_at || post.published_at || undefined;
-    addEntry(financeHref(`/blog/${post.slug}`), {
+    addEntry(financeHref(`/${post.slug}`), {
       lastmod,
       changefreq: "weekly",
       priority: "0.8",
     });
 
     if (post.category?.slug) {
-      addEntry(financeHref(`/category/${post.category.slug}`), {
+      addEntry(financeHref(`/topics/${post.category.slug}`), {
         changefreq: "weekly",
         priority: "0.7",
       });

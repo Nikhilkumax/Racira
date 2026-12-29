@@ -117,7 +117,7 @@ export function FinanceHeader({ categories }: { categories: Category[] }) {
               className="hidden flex-nowrap items-center gap-1 lg:flex"
             >
               {headerCategories.map((c) => {
-                const href = financeHref(`/category/${c.slug}`);
+                const href = financeHref(`/topics/${c.slug}`);
                 const active =
                   pathname === href || pathname.startsWith(`${href}/`);
                 const label = c.nav_label?.trim() || c.name;
@@ -179,7 +179,7 @@ export function FinanceHeader({ categories }: { categories: Category[] }) {
                           </h3>
                           <ul className="space-y-1">
                             {group.categories.map((c) => {
-                              const href = financeHref(`/category/${c.slug}`);
+                              const href = financeHref(`/topics/${c.slug}`);
                               const active =
                                 pathname === href ||
                                 pathname.startsWith(`${href}/`);
@@ -228,7 +228,7 @@ export function FinanceHeader({ categories }: { categories: Category[] }) {
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
-            href={financeHref("/blog")}
+            href={financeHref("")}
             aria-label="Search articles"
             title="Search articles"
             className={cn(
@@ -320,7 +320,7 @@ export function FinanceHeader({ categories }: { categories: Category[] }) {
                           {group.categories.map((c) => (
                             <Link
                               key={c.id}
-                              href={financeHref(`/category/${c.slug}`)}
+                              href={financeHref(`/topics/${c.slug}`)}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
                                 "rounded-md px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-muted hover:text-foreground dark:text-slate-300",
@@ -350,7 +350,7 @@ export function FinanceHeader({ categories }: { categories: Category[] }) {
             )}
 
             <Link
-              href={financeHref("/blog")}
+              href={financeHref("")}
               onClick={() => setMobileOpen(false)}
               className={cn(
                 "flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-muted hover:text-foreground dark:text-slate-300",

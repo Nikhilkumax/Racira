@@ -12,11 +12,11 @@ import {
   createReadClient,
   // Session client for writes and admin reads.
   createClient,
-  isSupabaseConfigured,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
 import { applyPublishedNowFilter } from "@/domains/finance/lib/published-filter";
 import { requireAdmin } from "./auth";
+import { assertSlugAvailable } from "./slug-availability";
 import {
   categorySchema,
   updateCategorySchema,
@@ -56,24 +56,22 @@ function slugify(s: string): string {
 }
 
 function revalidateCategoryPaths(slug?: string): void {
-  revalidatePath("/finance/admin/categories");
-  revalidatePath("/finance/admin");
+  revalidatePath("/admin/finance/categories");
+  revalidatePath("/admin/finance");
   revalidatePath("/finance", "layout");
   revalidatePath("/finance");
-  revalidatePath("/finance/blog");
   revalidatePath("/finance/topics");
   revalidatePath("/sitemap-finance.xml");
   if (slug) {
-    revalidatePath(`/finance/category/${slug}`);
+    revalidatePath(`/finance/topics/${slug}`);
   }
 }
 
 function revalidateTagPaths(slug?: string): void {
-  revalidatePath("/finance/admin/tags");
-  revalidatePath("/finance/admin");
+  revalidatePath("/admin/finance/tags");
+  revalidatePath("/admin/finance");
   revalidatePath("/finance", "layout");
   revalidatePath("/finance");
-  revalidatePath("/finance/blog");
   if (slug) {
     revalidatePath(`/finance/tag/${slug}`);
   }
@@ -136,12 +134,6 @@ export async function listCategoriesAdmin(): Promise<{
   error: string | null;
 }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listCategoriesAdmin]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     const { data, error } = await createClient()
@@ -180,7 +172,7 @@ export async function createCategory(
   try {
     await requireAdmin();
 
-    const normalizedSlug = slugify(input.slug || input.name);
+    const normalizedSlug = input.slug || slugify(input.name);
     const parseResult = categorySchema.safeParse({
       ...input,
       slug: normalizedSlug,
@@ -189,6 +181,8 @@ export async function createCategory(
       return { data: null, error: formatZodError(parseResult.error) };
     }
     const validated = parseResult.data;
+
+    await assertSlugAvailable("categories", validated.slug);
 
     const { data, error } = await createClient()
       .from("categories")
@@ -233,6 +227,20 @@ export async function updateCategory(id: string, patch: Partial<Category>): Prom
     throw new Error(formatZodError(parseResult.error));
   }
   const validated = parseResult.data;
+
+  if (validated.slug !== undefined) {
+    const db = createClient();
+    const { data: previous, error } = await db.from("categories").select("slug").eq("id", id).maybeSingle();
+    if (error) throw new Error("Could not check the existing topic slug.");
+    if (previous && previous.slug !== validated.slug) {
+      const { data: published, error: postError } = await applyPublishedNowFilter(
+        db.from("posts").select("id").eq("category_id", id),
+      ).limit(1);
+      if (postError) throw new Error("Could not check published topic articles.");
+      if (published?.length) throw new Error("Published topic slugs cannot be changed.");
+      await assertSlugAvailable("categories", validated.slug, id);
+    }
+  }
 
   const update: Record<string, unknown> = {};
   if (validated.slug !== undefined) update.slug = validated.slug;
@@ -296,12 +304,6 @@ export async function listTagsAdmin(): Promise<{
   error: string | null;
 }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listTagsAdmin]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     const { data, error } = await createClient()
@@ -424,12 +426,6 @@ export async function listAuthorsAdmin(): Promise<{
   error: string | null;
 }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listAuthorsAdmin]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     const { data, error } = await createClient()

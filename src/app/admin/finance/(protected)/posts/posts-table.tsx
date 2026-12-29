@@ -50,7 +50,7 @@ export function PostsTable({
           <h1 className="font-display text-3xl font-semibold tracking-tight">Posts</h1>
           <p className="mt-1 text-sm text-muted-foreground">{posts.length} shown</p>
         </div>
-        <Link href="/finance/admin/posts/new">
+        <Link href="/admin/finance/posts/new">
           <Button><Plus className="mr-2 h-4 w-4" /> New post</Button>
         </Link>
       </div>
@@ -88,14 +88,14 @@ export function PostsTable({
             {posts.map((p) => (
               <tr key={p.id} className="border-t border-border/60">
                 <td className="px-4 py-3">
-                  <Link href={`/finance/admin/posts/${p.id}/edit`} className="font-medium hover:text-primary">{p.title}</Link>
+                  <Link href={`/admin/finance/posts/${p.id}/edit`} className="font-medium hover:text-primary">{p.title}</Link>
                   <div className="text-xs text-muted-foreground">/{p.slug}</div>
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">{p.category?.name ?? "—"}</td>
                 <td className="px-4 py-3"><span className={"rounded-full px-2 py-0.5 text-xs " + (p.status === "published" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}>{p.status}</span></td>
                 <td className="px-4 py-3 text-muted-foreground">{new Date(p.updated_at).toLocaleDateString()}</td>
                 <td className="px-4 py-3 text-right">
-                  <Link href={`/finance/admin/posts/${p.id}/edit`} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Edit"><Pencil className="h-4 w-4" /></Link>
+                  <Link href={`/admin/finance/posts/${p.id}/edit`} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" aria-label="Edit"><Pencil className="h-4 w-4" /></Link>
                   <button onClick={() => remove(p.id)} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-destructive/10 hover:text-destructive" aria-label="Delete"><Trash2 className="h-4 w-4" /></button>
                 </td>
               </tr>

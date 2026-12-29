@@ -1087,7 +1087,7 @@ test.describe("sieve device login", () => {
 
 // ── the gate that protects the routes from spending credits anonymously ─────
 
-test.describe("admin gate (shared with /finance/admin)", () => {
+test.describe("Sieve API secret-based admin gate", () => {
   const request = (headers: Record<string, string> = {}, cookie?: string) => ({
     headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
     cookies: { get: (name: string) => (name === "racira_admin" && cookie ? { value: cookie } : undefined) },

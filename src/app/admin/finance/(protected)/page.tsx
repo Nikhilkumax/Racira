@@ -29,11 +29,11 @@ export default async function Dashboard() {
   const published = all.filter((p) => p.status === "published");
   const drafts = all.filter((p) => p.status !== "published");
   const stats = [
-    { label: "Published", value: published.length, icon: FileText, to: "/finance/admin/posts" as const },
-    { label: "Drafts", value: drafts.length, icon: FileText, to: "/finance/admin/posts" as const },
-    { label: "Categories", value: categories.length, icon: FolderTree, to: "/finance/admin/categories" as const },
-    { label: "Tags", value: tags.length, icon: Tag, to: "/finance/admin/tags" as const },
-    { label: "Media", value: media.length, icon: Image, to: "/finance/admin/media" as const },
+    { label: "Published", value: published.length, icon: FileText, to: "/admin/finance/posts" as const },
+    { label: "Drafts", value: drafts.length, icon: FileText, to: "/admin/finance/posts" as const },
+    { label: "Categories", value: categories.length, icon: FolderTree, to: "/admin/finance/categories" as const },
+    { label: "Tags", value: tags.length, icon: Tag, to: "/admin/finance/tags" as const },
+    { label: "Media", value: media.length, icon: Image, to: "/admin/finance/media" as const },
   ];
 
   return (
@@ -43,7 +43,7 @@ export default async function Dashboard() {
           <h1 className="font-display text-3xl font-semibold tracking-tight">Dashboard</h1>
           <p className="mt-1 text-sm text-muted-foreground">Welcome back. Here&apos;s what&apos;s in the system.</p>
         </div>
-        <Link href="/finance/admin/posts/new">
+        <Link href="/admin/finance/posts/new">
           <Button><Plus className="mr-2 h-4 w-4" /> New post</Button>
         </Link>
       </div>
@@ -77,7 +77,7 @@ export default async function Dashboard() {
             <tbody>
               {all.slice(0, 6).map((p) => (
                 <tr key={p.id} className="border-t border-border/60">
-                  <td className="px-4 py-3"><Link href={`/finance/admin/posts/${p.id}/edit`} className="font-medium hover:text-primary">{p.title}</Link></td>
+                  <td className="px-4 py-3"><Link href={`/admin/finance/posts/${p.id}/edit`} className="font-medium hover:text-primary">{p.title}</Link></td>
                   <td className="px-4 py-3"><span className={"rounded-full px-2 py-0.5 text-xs " + (p.status === "published" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground")}>{p.status}</span></td>
                   <td className="px-4 py-3 text-muted-foreground">{new Date(p.updated_at).toLocaleDateString()}</td>
                 </tr>

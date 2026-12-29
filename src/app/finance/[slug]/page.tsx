@@ -49,11 +49,11 @@ function isOptimizableImageHost(url: string): boolean {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return {};
+  if (!post) notFound();
 
   const description = resolveExplicitDescription(post.meta_description, post.excerpt);
   const title = post.meta_title || post.title;
-  const canonicalPath = financeHref(`/blog/${slug}`);
+  const canonicalPath = financeHref(`/${slug}`);
 
   return {
     title,
@@ -94,7 +94,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const showUpdated = Boolean(updatedDateLabel && updatedDateLabel !== publishedDateLabel);
   const lastUpdatedLabel = updatedDateLabel || publishedDateLabel;
 
-  const canonicalPath = financeHref(`/blog/${slug}`);
+  const canonicalPath = financeHref(`/${slug}`);
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
   const description = resolveExplicitDescription(post.meta_description, post.excerpt);
   const heroAlt = post.hero_alt || post.cover_image_alt || post.title;
@@ -150,7 +150,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         "@type": "ListItem",
         position: 1,
         name: "Blog",
-        item: `${SITE_ORIGIN}${financeHref("/blog")}`,
+        item: `${SITE_ORIGIN}${financeHref("")}`,
       },
       ...(post.category
         ? [
@@ -158,7 +158,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               "@type": "ListItem",
               position: 2,
               name: post.category.name,
-              item: `${SITE_ORIGIN}${financeHref(`/category/${post.category.slug}`)}`,
+              item: `${SITE_ORIGIN}${financeHref(`/topics/${post.category.slug}`)}`,
             },
           ]
         : []),
@@ -188,7 +188,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400"
             >
               <Link
-                href={financeHref("/blog")}
+                href={financeHref("")}
                 className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Blog
@@ -199,7 +199,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                     /
                   </span>
                   <Link
-                    href={financeHref(`/category/${post.category.slug}`)}
+                    href={financeHref(`/topics/${post.category.slug}`)}
                     className="rounded-sm text-emerald-700 transition-colors hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:text-emerald-400 dark:hover:text-emerald-300"
                   >
                     {post.category.name}
@@ -358,7 +358,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                       ))
                     ) : post.category ? (
                       <Link
-                        href={financeHref(`/category/${post.category.slug}`)}
+                        href={financeHref(`/topics/${post.category.slug}`)}
                         className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-700/50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
                       >
                         {post.category.name}
@@ -438,7 +438,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   Keep reading
                 </h2>
                 <Link
-                  href={financeHref("/blog")}
+                  href={financeHref("")}
                   className="rounded-sm text-sm font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:text-emerald-400"
                 >
                   View all

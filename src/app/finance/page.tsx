@@ -50,7 +50,7 @@ export default async function Index() {
             Racira publishes long-form, evidence-driven writing on investing, the economy, and personal finance — for readers who'd rather understand than react.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/finance/blog">
+            <Link href="/finance">
               <Button size="lg" className="font-medium">
                 Read the latest <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -68,10 +68,10 @@ export default async function Index() {
           <FinanceContainer>
             <div className="mb-8 flex items-end justify-between">
               <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">Featured</h2>
-              <Link href="/finance/blog" className="text-sm font-medium text-primary hover:underline">All articles →</Link>
+              <Link href="/finance" className="text-sm font-medium text-primary hover:underline">All articles →</Link>
             </div>
             <Link
-              href={`/finance/blog/${featured.slug}`}
+              href={`/finance/${featured.slug}`}
               className="group grid gap-8 overflow-hidden rounded-2xl border border-border/60 bg-card md:grid-cols-2"
             >
               {featured.cover_url && (
@@ -113,7 +113,7 @@ export default async function Index() {
               {pillCats.map((c) => (
                 <Link
                   key={c.id}
-                  href={financeHref(`/category/${c.slug}`)}
+                  href={financeHref(`/topics/${c.slug}`)}
                   className="shrink-0 whitespace-nowrap rounded-full border border-border/60 bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   {c.name}

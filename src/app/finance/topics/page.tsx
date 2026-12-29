@@ -57,7 +57,7 @@ export default async function TopicsPage() {
                 No published topics are available yet.
               </p>
               <Link
-                href={financeHref("/blog")}
+                href={financeHref("")}
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400"
               >
                 <span>Browse articles</span>
@@ -75,7 +75,7 @@ export default async function TopicsPage() {
                     {group.categories.map((c) => (
                       <Link
                         key={c.id}
-                        href={financeHref(`/category/${c.slug}`)}
+                        href={financeHref(`/topics/${c.slug}`)}
                         className="group flex flex-col justify-between rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-emerald-700/50 dark:hover:border-emerald-400/50"
                       >
                         <div>

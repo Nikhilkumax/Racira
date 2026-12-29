@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     getCategoryBySlug(slug),
     listPosts({ status: "published", categorySlug: slug }),
   ]);
-  if (!c) return {};
+  if (!c) notFound();
   return {
     title: `${c.name} — ${FINANCE_SITE.copyrightName}`,
     description: c.description,
@@ -25,10 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${c.name} — ${FINANCE_SITE.copyrightName}`,
       description: c.description,
-      url: `/finance/category/${slug}`,
+      url: `/finance/topics/${slug}`,
     },
     alternates: {
-      canonical: `/finance/category/${slug}`,
+      canonical: `/finance/topics/${slug}`,
     },
   };
 }

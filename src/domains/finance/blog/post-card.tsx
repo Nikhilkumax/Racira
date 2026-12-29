@@ -11,7 +11,7 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
   return (
     <article className="group flex flex-col">
       {post.cover_url && (
-        <Link href={`/finance/blog/${post.slug}`} className="overflow-hidden rounded-xl border border-border/60 bg-card">
+        <Link href={`/finance/${post.slug}`} className="overflow-hidden rounded-xl border border-border/60 bg-card">
           <div className="aspect-[16/10] overflow-hidden">
             <img
               src={post.cover_url}
@@ -26,7 +26,7 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
         {post.category && (
           <>
             <Link
-              href={`/finance/category/${post.category.slug}`}
+              href={`/finance/topics/${post.category.slug}`}
               className="font-semibold uppercase tracking-wider text-primary"
             >
               {post.category.name}
@@ -36,7 +36,7 @@ export function PostCard({ post, variant = "default" }: { post: PostWithRelation
         )}
         <span className="text-muted-foreground">{fmt(post.published_at)}</span>
       </div>
-      <Link href={`/finance/blog/${post.slug}`}>
+      <Link href={`/finance/${post.slug}`}>
         <h3
           className={
             "mt-2 font-display font-semibold leading-tight transition-colors group-hover:text-primary " +

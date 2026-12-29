@@ -26,11 +26,11 @@ import {
   createReadClient,
   // Session client for auth checks, writes, and session-aware reads.
   createClient,
-  isSupabaseConfigured,
   UnconfiguredSupabaseError,
 } from "@/domains/finance/lib/supabase/server";
 import { lintArticleBody } from "@/domains/finance/content/lint";
 import { requireAdmin } from "./auth";
+import { assertSlugAvailable } from "./slug-availability";
 import {
   postSchema,
   updatePostSchema,
@@ -124,12 +124,6 @@ export async function listPostsAdmin(
   opts: { status?: PostStatus } = {},
 ): Promise<{ data: PostWithRelations[]; error: string | null }> {
   noStore();
-  if (!isSupabaseConfigured()) {
-    const message =
-      "Supabase is not configured (missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY).";
-    console.error("[listPostsAdmin]", message);
-    return { data: [], error: message };
-  }
   try {
     await requireAdmin();
     let q = createClient()
@@ -246,6 +240,7 @@ async function getPostBySlugInner(slug: string): Promise<PostWithRelations | nul
 }
 
 export async function getPostById(id: string): Promise<PostWithRelations | null> {
+  await requireAdmin();
   try {
     return await getPostByIdInner(id);
   } catch (err) {
@@ -300,20 +295,19 @@ function revalidateFinancePostPaths(
   try {
     revalidatePath("/finance", "layout");
     revalidatePath("/finance");
-    revalidatePath("/finance/blog");
     revalidatePath("/finance/topics");
     revalidatePath("/sitemap-finance.xml");
-    if (post.slug) revalidatePath(`/finance/blog/${post.slug}`);
-    if (post.category?.slug) revalidatePath(`/finance/category/${post.category.slug}`);
+    if (post.slug) revalidatePath(`/finance/${post.slug}`);
+    if (post.category?.slug) revalidatePath(`/finance/topics/${post.category.slug}`);
     if (post.author?.slug) revalidatePath(`/finance/authors/${post.author.slug}`);
     for (const t of post.tags ?? []) {
       if (t.slug) revalidatePath(`/finance/tag/${t.slug}`);
     }
     if (previous?.slug && previous.slug !== post.slug) {
-      revalidatePath(`/finance/blog/${previous.slug}`);
+      revalidatePath(`/finance/${previous.slug}`);
     }
     if (previous?.categorySlug && previous.categorySlug !== post.category?.slug) {
-      revalidatePath(`/finance/category/${previous.categorySlug}`);
+      revalidatePath(`/finance/topics/${previous.categorySlug}`);
     }
   } catch {
     // No-op outside Next.js request/server-action context
@@ -367,6 +361,8 @@ export async function createPost(
     }
 
     const validated = parseResult.data;
+
+    await assertSlugAvailable("posts", validated.slug);
 
     if (validated.status === "published") {
       const lintErrors = lintArticleBody(validated.content, {
@@ -450,6 +446,14 @@ export async function updatePost(
 
     const validated = parseResult.data;
     const previousPost = await getPostByIdInner(id);
+    if (previousPost && validated.slug !== undefined && validated.slug !== previousPost.slug &&
+      previousPost.published_at && new Date(previousPost.published_at).getTime() <= Date.now() &&
+      (previousPost.status === "published" || previousPost.status === "scheduled")) {
+      return { data: null, error: "Published article slugs cannot be changed." };
+    }
+    if (validated.slug !== undefined && validated.slug !== previousPost?.slug) {
+      await assertSlugAvailable("posts", validated.slug, id);
+    }
     const effectiveStatus = validated.status ?? previousPost?.status;
 
     if (effectiveStatus === "published") {

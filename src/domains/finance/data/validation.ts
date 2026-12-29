@@ -1,7 +1,14 @@
 import { z } from "zod";
+import { ARTICLE_RESERVED_SLUGS } from "@/lib/routing/slug-rules";
 
 export const SLUG_REGEX = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
+
+const articleSlugSchema = z.string()
+  .max(120, "Slug must be 120 characters or fewer.")
+  .regex(SLUG_REGEX, "Slug must be lowercase alphanumeric with hyphens (e.g. market-update).")
+  .refine((slug) => !(ARTICLE_RESERVED_SLUGS as readonly string[]).includes(slug),
+    "That article slug is reserved for a fixed Finance page.");
 
 export function formatZodError(error: z.ZodError): string {
   return error.issues[0]?.message || "Validation failed.";
@@ -19,10 +26,7 @@ export function handleDatabaseError(error: unknown, fallbackMessage: string): ne
 
 export const postSchema = z
   .object({
-    slug: z
-      .string()
-      .max(120, "Slug must be 120 characters or fewer.")
-      .regex(SLUG_REGEX, "Slug must be lowercase alphanumeric with hyphens (e.g. market-update)."),
+    slug: articleSlugSchema,
     title: z
       .string()
       .min(1, "Title is required.")
@@ -91,11 +95,7 @@ export const postSchema = z
 
 export const updatePostSchema = z
   .object({
-    slug: z
-      .string()
-      .max(120, "Slug must be 120 characters or fewer.")
-      .regex(SLUG_REGEX, "Slug must be lowercase alphanumeric with hyphens (e.g. market-update).")
-      .optional(),
+    slug: articleSlugSchema.optional(),
     title: z
       .string()
       .min(1, "Title cannot be empty.")
