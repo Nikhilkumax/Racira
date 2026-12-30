@@ -92,7 +92,9 @@ const PrivacyPolicy = () => (
       <h2>4. Advertising</h2>
       <p>
         Racira integrates Google AdSense for site verification and advertising.
-        Google's script may load depending on site configuration and page availability;
+        Google's advertising script loads only on eligible public pages when the
+        certified Google consent integration has been enabled and its consent
+        callback permits advertising. Without that configuration, advertising stays disabled.
         the absence of a visible ad does not mean all ad-related requests are disabled.
         Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this
         website and other websites. Google&apos;s use of advertising cookies enables it and
@@ -100,9 +102,13 @@ const PrivacyPolicy = () => (
         sites on the Internet.
       </p>
       <p>
-        Advertising availability and consent choices can vary by location. Where
-        consent is required, personalized advertising must depend on an applicable
-        consent choice. Changing browser cookie settings or clearing site data can
+        When enabled, Google's certified consent message covers the EEA, UK and
+        Switzerland. Consent Mode v2 starts with ad storage, analytics storage,
+        ad user data and ad personalization denied. Google's configured consent
+        message updates these signals from your choices. The message provider
+        receives ordinary request information such as your IP address to determine
+        which message applies. Advertising scripts and the consent message do not
+        load on legal, unavailable or error pages. Changing browser cookie settings or clearing site data can
         affect stored preferences. Google's privacy information explains its use of
         partner-site data:{" "}
         <a href="https://policies.google.com/technologies/partner-sites" className="text-primary hover:underline">How Google uses information from sites that use its services</a>.
@@ -110,7 +116,7 @@ const PrivacyPolicy = () => (
       <p>
         You may opt out of personalized advertising by visiting Google&apos;s Ads Settings at{" "}
         <a href="https://www.google.com/settings/ads" className="text-primary hover:underline">https://www.google.com/settings/ads</a>{" "}
-        or the opt-out page of the Network Advertising Initiative at{" "}
+        or the Digital Advertising Alliance opt-out page at{" "}
         <a href="https://www.aboutads.info/choices" className="text-primary hover:underline">https://www.aboutads.info/choices</a>.
         You can also control cookies through your browser settings.
       </p>
