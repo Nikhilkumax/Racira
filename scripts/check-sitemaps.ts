@@ -180,7 +180,7 @@ async function run() {
             errors.push(`Domain not in manifest: ${domain} (${entry.loc})`);
           } else if (
             !domainManifest.tools.includes(slug)
-            && !(domain === "writing" && slug === categorySlug && domainManifest.categories.includes(slug))
+            && !(["writing", "developers"].includes(domain) && slug === categorySlug && domainManifest.categories.includes(slug))
           ) {
             errors.push(`Tool not in live manifest tools: ${entry.loc}`);
           }

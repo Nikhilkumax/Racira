@@ -35,6 +35,7 @@ interface CategorySearchProps {
   categorySlug: string; // The base URL route, e.g., "developers", "colors"
   placeholder: string;
   registry: ToolResult[];
+  align?: "start" | "center";
 }
 
 const formatCategory = (cat: string) => {
@@ -43,7 +44,7 @@ const formatCategory = (cat: string) => {
   return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
 };
 
-export const CategorySearch = ({ categorySlug, placeholder, registry }: CategorySearchProps) => {
+export const CategorySearch = ({ categorySlug, placeholder, registry, align = "center" }: CategorySearchProps) => {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -125,7 +126,7 @@ export const CategorySearch = ({ categorySlug, placeholder, registry }: Category
   }, []);
 
   return (
-    <div ref={ref} className="relative w-full max-w-xl mx-auto">
+    <div ref={ref} className={`relative w-full max-w-xl${align === "center" ? " mx-auto" : ""}`}>
       <div className="relative">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-muted-foreground pointer-events-none" />
         <input

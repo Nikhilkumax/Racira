@@ -262,10 +262,15 @@ const allSources: SitemapSource[] = [
   {
     key: "developers",
     getCategorySlugs: () => DEV_CATS.map(c => devCategorySlug(c)),
-    getEntriesForCategory: (categorySlug) =>
-      DEV_TOOLS
+    getEntriesForCategory: (categorySlug) => {
+      if (!DEV_CATS.some(category => devCategorySlug(category) === categorySlug)) return [];
+      return [
+        { loc: `${baseUrl}/developers/${categorySlug}`, lastmod: FALLBACK_LASTMOD },
+        ...DEV_TOOLS
         .filter(t => !isHeldBack("developers", t.slug) && devCategorySlug(t.category) === categorySlug)
         .map(t => ({ loc: `${baseUrl}/developers/${t.slug}`, lastmod: FALLBACK_LASTMOD })),
+      ];
+    },
   },
   {
     key: "productivity",

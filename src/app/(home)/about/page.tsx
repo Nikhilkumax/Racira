@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 const About = () => (
   <>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-    <div className="racira-page-container py-8 max-w-3xl">
+    <div className="racira-page-container py-8">
       <h1 className="text-3xl font-extrabold mb-6">About {SITE_NAME}</h1>
-      <div className="prose-finance">
+      <div className="prose-finance max-w-[70ch]">
         <h2>Who runs {SITE_NAME}</h2>
         <p>
           {`${SITE_NAME} is operated by ${OPERATOR_NAME}, based in ${OPERATOR_COUNTRY}.`}{" "}

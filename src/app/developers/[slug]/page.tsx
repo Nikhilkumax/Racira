@@ -113,9 +113,9 @@ function CategoryView({ catName }: { catName: string }) {
           </nav>
         </div>
         <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
-          <div className="racira-page-container text-center">
+          <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">{catName}</h1>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">{catTools.length} free browser-based {catName.toLowerCase()} tool{catTools.length === 1 ? "" : "s"}.</p>
+            <p className="text-base text-muted-foreground max-w-2xl">{catTools.length} free browser-based {catName.toLowerCase()} tool{catTools.length === 1 ? "" : "s"}.</p>
           </div>
         </section>
         <div className="racira-page-container pb-16">

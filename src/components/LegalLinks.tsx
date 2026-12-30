@@ -12,11 +12,11 @@ const LEGAL_LINKS = [
  * Minimal legal-links row used across domain footers so that
  * About/Contact/Privacy/Terms/Disclaimer are reachable from any page on the site.
  */
-export function LegalLinks({ className = "" }: { className?: string }) {
+export function LegalLinks({ className = "", align = "center" }: { className?: string; align?: "start" | "center" }) {
   return (
     <nav
       aria-label="Legal"
-      className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground ${className}`}
+      className={`flex flex-wrap items-center ${align === "start" ? "justify-start" : "justify-center"} gap-x-5 gap-y-2 text-xs text-muted-foreground ${className}`}
     >
       {LEGAL_LINKS.map((l, i) => (
         <span key={l.href} className="inline-flex items-center gap-x-5">
