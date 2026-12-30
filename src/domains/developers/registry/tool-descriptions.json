@@ -1,5 +1,8 @@
 {
   "pkce-generator": "Generate a 43-character PKCE verifier and its S256 challenge locally for an OAuth authorization-code flow.",
   "random-password-generator": "Create 4–128 character passwords with selectable uppercase, lowercase, digit and symbol alphabets.",
-  "source-map-decoder": "Decode flat source-map v3 VLQ mappings into generated/original positions without fetching source URLs."
+  "source-map-decoder": "Decode flat source-map v3 VLQ mappings into generated/original positions without fetching source URLs.",
+  "swagger-to-postman-collection": "Convert Swagger 2.0 JSON into Postman v2.1 requests with parameters, headers, body examples and local references.",
+  "timezone-converter": "Convert a timestamp to UTC and an Intl timezone such as America/New_York or Asia/Kolkata; show your local browser time.",
+  "jwt-decoder": "Inspect JWT header and payload JSON locally, preserving numeric tokens; decoding does not verify the signature or claims."
 }

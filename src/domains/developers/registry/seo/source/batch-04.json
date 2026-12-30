@@ -1,0 +1,175 @@
+{
+  "batch": 4,
+  "tools": [
+    {
+      "slug": "swagger-to-postman-collection",
+      "name": "Swagger to Postman Collection",
+      "description": "Convert Swagger 2.0 JSON into Postman v2.1 requests with parameters, headers, body examples and local references.",
+      "overview": [
+        "Convert a bundled Swagger 2.0 JSON document into a Postman Collection v2.1 file for manual API testing. The converter creates requests for supported HTTP operations, merges path-level and operation-level parameters, and preserves query, header and whole-segment path parameters. Body schemas produce JSON or supported text examples; formData can produce URL-encoded or multipart bodies.",
+        "Local $ref targets are resolved inside the pasted document. Missing host or schemes become variables that you must configure after import. The generated collection does not send requests, establish authentication or validate responses. OpenAPI 3.x and YAML specifications are not accepted."
+      ],
+      "steps": [
+        "Paste a complete Swagger 2.0 JSON document with info.title and paths.",
+        "Wait for automatic conversion and inspect request URLs, placeholder variables and body samples.",
+        "Download the displayed JSON, import it into Postman and configure credentials and unset server variables before sending any requests."
+      ],
+      "examples": [
+        {
+          "title": "Worked pet-list collection",
+          "explanation": "This spec creates one HTTPS GET request with a limit query parameter. The complete collection below contains no authentication and sends no traffic.",
+          "input": "{\n  \"swagger\": \"2.0\",\n  \"info\": {\n    \"title\": \"Pet lookup\",\n    \"version\": \"1\"\n  },\n  \"host\": \"api.example.test\",\n  \"schemes\": [\n    \"https\"\n  ],\n  \"basePath\": \"/v1\",\n  \"paths\": {\n    \"/pets\": {\n      \"get\": {\n        \"summary\": \"List pets\",\n        \"parameters\": [\n          {\n            \"name\": \"limit\",\n            \"in\": \"query\",\n            \"type\": \"integer\",\n            \"default\": 2\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          }\n        }\n      }\n    }\n  }\n}",
+          "output": "{\n  \"info\": {\n    \"name\": \"Pet lookup\",\n    \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\",\n    \"description\": \"Converted from Swagger 2.0. Examples or placeholders are supplied for parameters and bodies. Configure any unset server variables and authentication in Postman; no request was sent.\"\n  },\n  \"item\": [\n    {\n      \"name\": \"List pets\",\n      \"request\": {\n        \"method\": \"GET\",\n        \"url\": {\n          \"raw\": \"https://api.example.test/v1/pets?limit=2\",\n          \"protocol\": \"https\",\n          \"host\": [\n            \"api\",\n            \"example\",\n            \"test\"\n          ],\n          \"path\": [\n            \"v1\",\n            \"pets\"\n          ],\n          \"query\": [\n            {\n              \"key\": \"limit\",\n              \"value\": \"2\",\n              \"description\": \"\"\n            }\n          ],\n          \"variable\": []\n        },\n        \"header\": [],\n        \"description\": \"List pets\"\n      }\n    }\n  ],\n  \"variable\": []\n}",
+          "options": {}
+        },
+        {
+          "title": "OpenAPI 3 input error",
+          "explanation": "An OpenAPI 3 document must be converted to supported Swagger 2.0 outside this page before import.",
+          "input": "{\n  \"openapi\": \"3.0.0\",\n  \"info\": {\n    \"title\": \"Demo\"\n  },\n  \"paths\": {}\n}",
+          "error": "Supported input: Swagger 2.0 JSON only. OpenAPI 3.x and other versions are not supported.",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "External references are rejected rather than fetched; bundle them into local references first. Circular or unresolved references can also fail.",
+        "Path parameters must match a complete {name} path segment and be required. A body and formData cannot share one operation.",
+        "Generation is bounded to 5,000 requests, 100,000 sampled schema nodes and 64 sample nesting levels, with additional generated-text limits. Recursive schemas need explicit examples."
+      ],
+      "faq": [
+        {
+          "question": "Does the Swagger converter include request parameters and bodies?",
+          "answer": "Yes. It includes supported query, header, path and formData parameters and generates body examples. Review each placeholder and media type after import; it is not a complete implementation of every Swagger feature."
+        }
+      ],
+      "privacy": "Swagger conversion reads only the JSON you paste. External reference URLs are refused, and generated endpoint URLs remain text until you import the collection into an API client.",
+      "details": []
+    },
+    {
+      "slug": "timezone-converter",
+      "name": "Timezone Converter",
+      "description": "Convert a timestamp to UTC and an Intl timezone such as America/New_York or Asia/Kolkata; show your local browser time.",
+      "overview": [
+        "Compare one instant in UTC, a chosen browser-supported timezone and your own local timezone. Timezone is a free-text field for identifiers accepted by the browser’s Intl implementation, such as UTC, America/New_York and Asia/Kolkata. Daylight-saving rules come from that browser’s timezone data.",
+        "A timestamp with Z or an explicit numeric offset identifies an instant unambiguously. A date-time without a zone is interpreted by JavaScript in the browser’s local timezone; date-only YYYY-MM-DD parsing uses UTC. Empty timestamp input means the current time at computation, not an error. The local row varies by device and timezone."
+      ],
+      "steps": [
+        "Paste an ISO timestamp with Z or an explicit offset to avoid local-zone ambiguity.",
+        "Type a supported identifier in Timezone; the three-line result refreshes automatically.",
+        "Read the UTC and named-zone rows together; Copy output or Download includes the browser-dependent Your local row too."
+      ],
+      "examples": [
+        {
+          "title": "New York winter offset",
+          "explanation": "At this UTC instant New York is on standard time. The first two output rows below are fixed; the tool adds a third Your local row based on your browser.",
+          "input": "2024-01-15T12:00:00Z",
+          "output": "UTC:           2024-01-15T12:00:00.000Z\nAmerica/New_York 1/15/2024, 7:00:00 AM EST",
+          "options": {
+            "tz": "America/New_York"
+          },
+          "outputPrefix": true
+        },
+        {
+          "title": "New York summer offset",
+          "explanation": "The same UTC hour in July uses daylight time, one hour ahead of the winter wall-clock value. The local-device row is omitted from this fixed excerpt.",
+          "input": "2024-07-15T12:00:00Z",
+          "output": "UTC:           2024-07-15T12:00:00.000Z\nAmerica/New_York 7/15/2024, 8:00:00 AM EDT",
+          "options": {
+            "tz": "America/New_York"
+          },
+          "outputPrefix": true
+        },
+        {
+          "title": "Kolkata half-hour offset",
+          "explanation": "Kolkata is five and a half hours ahead of UTC at this instant. Locale timezone abbreviations can vary by browser; the tested en-US result uses GMT+5:30.",
+          "input": "2024-01-15T12:00:00Z",
+          "output": "UTC:           2024-01-15T12:00:00.000Z\nAsia/Kolkata   1/15/2024, 5:30:00 PM GMT+5:30",
+          "options": {
+            "tz": "Asia/Kolkata"
+          },
+          "outputPrefix": true
+        },
+        {
+          "title": "Unparseable date",
+          "explanation": "Words that cannot be parsed as a date produce the date error, rather than a timezone conversion.",
+          "input": "not-a-date",
+          "error": "Invalid date",
+          "options": {
+            "tz": "UTC"
+          }
+        },
+        {
+          "title": "Unknown timezone",
+          "explanation": "A valid timestamp with an unsupported identifier produces the timezone error.",
+          "input": "2024-01-15T12:00:00Z",
+          "error": "Invalid timezone IANA name",
+          "options": {
+            "tz": "Mars/Olympus"
+          }
+        }
+      ],
+      "errors": [
+        "A blank timestamp changes the result to the current instant only when computation runs; this page is not a ticking clock.",
+        "A blank or misspelled timezone is not silently treated as UTC. Browser Intl support determines which identifiers are available.",
+        "This is an instant converter, not a scheduler or a detector for ambiguous local wall times around a DST transition."
+      ],
+      "faq": [
+        {
+          "question": "Why does Your local differ from the named timezone result?",
+          "answer": "Your local uses Date.toString in your device timezone. The named row uses the Timezone field, while UTC always identifies the same instant independently of either local display."
+        }
+      ],
+      "privacy": "Timezone conversion uses the browser Date and Intl APIs with the timestamp in memory. It does not request a geolocation service or transmit the entered timestamp.",
+      "details": []
+    },
+    {
+      "slug": "jwt-decoder",
+      "name": "JWT Decoder",
+      "description": "Inspect JWT header and payload JSON locally, preserving numeric tokens; decoding does not verify the signature or claims.",
+      "overview": [
+        "Decode compact-token header and payload segments from Base64url and inspect their JSON without rounding numeric tokens. The result updates as you type. Both decoded segments must be JSON objects. The signature field is a display summary, not a validation result; the decoder does not authenticate the token.",
+        "The page accepts at least header.payload, so an absent signature is displayed as (unsigned). That permissive inspection behavior is broader than a conforming three-segment unsecured compact JWT, which has a trailing dot. A nonempty third segment is summarized as its first 16 characters followed by an ellipsis and the full character count."
+      ],
+      "steps": [
+        "Paste the compact token into the input textarea and wait for automatic decoding.",
+        "Inspect header.alg, payload claims and the signature summary; an expiry label describes time only.",
+        "Verify the token and enforce issuer, audience, permitted algorithm and expiry in your trusted backend or established authentication library."
+      ],
+      "examples": [
+        {
+          "title": "Worked unsigned inspection",
+          "explanation": "This two-segment inspection input decodes to an alg:none header and a demo subject. It is accepted for inspection even without a trailing dot.",
+          "input": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJkZW1vIn0",
+          "output": "{\n  \"header\": {\n    \"alg\": \"none\"\n  },\n  \"payload\": {\n    \"sub\": \"demo\"\n  },\n  \"signature\": \"(unsigned)\"\n}",
+          "options": {}
+        },
+        {
+          "title": "Signature preview length",
+          "explanation": "Appending a 20-character demonstration signature shows exactly its first 16 characters. This deliberately unverified example is not a valid signed credential.",
+          "input": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJkZW1vIn0.abcdefghijklmnopqrst",
+          "output": "{\n  \"header\": {\n    \"alg\": \"none\"\n  },\n  \"payload\": {\n    \"sub\": \"demo\"\n  },\n  \"signature\": \"abcdefghijklmnop… (20 chars)\"\n}",
+          "options": {}
+        },
+        {
+          "title": "Missing payload segment",
+          "explanation": "A one-part string has no header.payload boundary.",
+          "input": "token",
+          "error": "A JWT must have at least header.payload",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Malformed Base64url or invalid JSON in either segment causes a decoding error; fixing punctuation does not establish trust.",
+        "An exp annotation can say EXPIRED or valid relative to the clock, but valid here refers only to that timestamp, not signature or authorization validity.",
+        "Numeric dates that cannot be represented as an exact millisecond in the supported Date range remain preserved, with a timestamp-unavailable note."
+      ],
+      "faq": [
+        {
+          "question": "Does a readable JWT payload prove the user is authenticated?",
+          "answer": "No. Anyone can construct readable header and payload segments. Only your verifier’s signature and claim policy can establish whether a token should be accepted."
+        }
+      ],
+      "privacy": "JWT inspection decodes the supplied token in the browser. Avoid pasting production bearer tokens on shared devices; decoded claims and copied output can still disclose personal or authorization data.",
+      "details": []
+    }
+  ]
+}

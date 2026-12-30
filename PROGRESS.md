@@ -14,6 +14,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 03: PKCE Generator, Random Password Generator, Source Map Decoder — PASS; 5 documented examples executed. Added authored source regeneration, separate small metadata map, safe literal code-block rendering, and duplicate-prose/FAQ plus actual-definition checks. PKCE uses the fixed published verifier/challenge vector; random password uses controlled randomness solely in its fixture. Production generation is unchanged.
 
+- Batch 04: Swagger to Postman Collection, Timezone Converter, JWT Decoder — PASS; 10 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-04-examples.log.
+
 ## Remaining
 
-Old batches 04–14. Batch B / old batch 15: NOT STARTED.
+Old batches 05–14. Batch B / old batch 15: NOT STARTED.
