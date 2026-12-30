@@ -1,0 +1,147 @@
+{
+  "batch": 11,
+  "tools": [
+    {
+      "slug": "line-sorter",
+      "name": "Line Sorter",
+      "description": "Sort text lines ascending or descending with localeCompare; keep duplicates, whitespace and blank lines.",
+      "overview": [
+        "Put a small list of names, labels or identifiers into locale-aware string order. The A→Z and Z→A choices use JavaScript localeCompare rather than numeric comparison. For example, the string 10 sorts before 2 in the sample below. Ordering of accents and some punctuation depends on the browser’s locale data.",
+        "Each full line is a sort key. The sorter does not trim spaces, remove duplicates or discard blank lines. CRLF and LF input are split into lines, and the result joins them with LF. A trailing line break supplies an empty line which also participates in sorting."
+      ],
+      "steps": [
+        "Paste one item per line, retaining only the spaces and blank lines you intend to sort.",
+        "Choose A→Z or Z→A and let the list update automatically.",
+        "Review numeric-looking values as strings before copying or downloading the reordered list."
+      ],
+      "examples": [
+        {
+          "title": "Worked ascending string order",
+          "explanation": "The duplicated 2 remains present and 10 sorts lexically ahead of 2.",
+          "input": "2\n10\n2",
+          "output": "10\n2\n2",
+          "options": {
+            "order": "asc"
+          }
+        },
+        {
+          "title": "Worked descending string order",
+          "explanation": "Reversing the comparison direction keeps duplicates but changes their group position.",
+          "input": "2\n10\n2",
+          "output": "2\n2\n10",
+          "options": {
+            "order": "desc"
+          }
+        },
+        {
+          "title": "Blank lines and retained spaces",
+          "explanation": "The leading and trailing empty lines move to the start. The space after b survives.",
+          "input": "\nb \na\n",
+          "output": "\n\na\nb ",
+          "options": {
+            "order": "asc"
+          }
+        }
+      ],
+      "errors": [
+        "There is no numeric-sort toggle. A list of amounts needs a numeric sorter in your own workflow if numerical magnitude matters.",
+        "A visually identical label with extra whitespace is a different full-line string; trim it deliberately outside this tool if required.",
+        "Arbitrary text has no grammar to validate here. Empty input yields empty output rather than a syntax error."
+      ],
+      "faq": [
+        {
+          "question": "Why does Line Sorter put 10 before 2?",
+          "answer": "It compares strings using localeCompare without numeric mode. The first character 1 sorts before 2; it does not parse either line as a number."
+        }
+      ],
+      "privacy": "Line Sorter compares the supplied lines locally. It does not interpret a line as a command, identifier lookup or network address.",
+      "details": []
+    },
+    {
+      "slug": "duplicate-line-remover",
+      "name": "Duplicate Line Remover",
+      "description": "Remove exact repeated lines while keeping first-occurrence order, case, spaces and one blank line; output uses LF.",
+      "overview": [
+        "Deduplicate a pasted list while preserving the first appearance of each distinct full line. This tool uses exact string equality, so a, A and a followed by a space remain different entries. It does not sort the survivors or normalize their content.",
+        "Both CRLF and LF separators are recognized. Results use LF separators, and repeated empty lines collapse to one empty line at its first occurrence. A retained final empty line therefore appears as a trailing newline in the output."
+      ],
+      "steps": [
+        "Paste the list in the order whose first occurrences you want to preserve.",
+        "Wait for the unique-line result and inspect case/space variants intentionally retained.",
+        "Copy or download the deduplicated text, checking whether the remaining blank line is meaningful to the destination."
+      ],
+      "examples": [
+        {
+          "title": "Worked exact-line deduplication",
+          "explanation": "The second a and second blank line disappear. Uppercase A and a with a trailing space remain distinct; CRLF separators become LF.",
+          "input": "a\r\nA\r\na \r\na\r\n\r\n",
+          "output": "a\nA\na \n",
+          "options": {}
+        },
+        {
+          "title": "First occurrence determines order",
+          "explanation": "Later repetitions do not move their first occurrence or sort the list.",
+          "input": "z\na\nz\nb\na",
+          "output": "z\na\nb",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Invisible trailing spaces commonly explain why a line was retained. This page has no trim or ignore-case option.",
+        "A blank line is a real string in the deduplication set; keeping one is intentional.",
+        "The line-count summary is informational. In particular, empty input can yield an empty output even though the splitting operation represents an empty line."
+      ],
+      "faq": [
+        {
+          "question": "Will Duplicate Line Remover merge case variants or trim spaces?",
+          "answer": "No. Only exactly equal lines are removed. Normalize case or whitespace explicitly before using it if those distinctions should be ignored."
+        }
+      ],
+      "privacy": "Duplicate Line Remover keeps an in-memory set of the current lines. Removing an entry from the displayed result does not delete copies already stored in your source file or clipboard.",
+      "details": []
+    },
+    {
+      "slug": "prisma-schema-formatter",
+      "name": "Prisma Schema Formatter",
+      "description": "Align simple Prisma model field columns locally; this lightweight text formatter does not parse or validate a Prisma schema.",
+      "overview": [
+        "Align field-like lines in simple Prisma model blocks for a quick readability pass. The implementation is a text alignment routine: it splits at model declarations, finds whitespace-separated name/type tokens and pads those columns. It is not prisma format and does not invoke Prisma’s schema parser.",
+        "Because matching is textual, model declaration spacing can also change, and type suffixes such as [] or ? may be separated by extra spaces. This page makes no validity guarantee for those changes or for unsupported constructs. Use the official Prisma CLI with your project configuration before accepting a schema edit."
+      ],
+      "steps": [
+        "Paste the schema excerpt containing simple model blocks you want to align.",
+        "Wait for the automatic text result and inspect declarations, fields and attributes.",
+        "Copy the result only after reviewing the diff and running your project’s Prisma formatter/validator locally."
+      ],
+      "examples": [
+        {
+          "title": "Worked model column alignment",
+          "explanation": "This simple model shows the exact spacing produced, including the model header. Padding is not a semantic schema transformation.",
+          "input": "model Cat {\n  id Int @id\n  name String\n}",
+          "output": "model  Cat     {\n  id     Int     @id\n  name   String\n}",
+          "options": {}
+        },
+        {
+          "title": "Non-model text passes through",
+          "explanation": "A random non-model string is returned unchanged, demonstrating that successful output is not schema validation.",
+          "input": "not a prisma schema",
+          "output": "not a prisma schema",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Enums, datasource/generator configuration, relations and multiline attributes do not receive a full schema-aware formatting pass.",
+        "A nonempty output or lack of an error does not establish a valid model. The formatter can preserve invalid source text.",
+        "Whitespace near optional/list suffixes should be assessed with Prisma’s actual parser; do not infer a syntax error merely from this routine’s spacing style."
+      ],
+      "faq": [
+        {
+          "question": "Does Prisma Schema Formatter check relations and database provider settings?",
+          "answer": "No. It only aligns matching text. Use Prisma’s own project-aware tools to parse and validate relations, attributes and provider-specific rules."
+        }
+      ],
+      "privacy": "Prisma Schema Formatter only rearranges text in this page. It does not connect to a database, inspect your filesystem or run a migration.",
+      "details": []
+    }
+  ]
+}

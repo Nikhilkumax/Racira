@@ -28,6 +28,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 10: Base64 Encoder / Decoder, URL Encoder / Decoder, SQL Formatter — PASS; 19 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-10-examples.log.
 
+- Batch 11: Line Sorter, Duplicate Line Remover, Prisma Schema Formatter — PASS; 7 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-11-examples.log.
+
 ## Remaining
 
-Old batches 11–14. Batch B / old batch 15: NOT STARTED.
+Old batches 12–14. Batch B / old batch 15: NOT STARTED.

@@ -22,5 +22,8 @@
   "yaml-validator": "Check one YAML document with js-yaml’s default schema and show parser errors; this is not validation against an application schema.",
   "base64-encoder-decoder": "Encode UTF-8 text as standard or URL-safe Base64, or decode it back; whitespace and omitted decode padding are handled.",
   "url-encoder-decoder": "Percent-encode a URL component or full URI and decode it with matching rules; plus signs are not treated as form spaces.",
-  "sql-formatter": "Format SQL text using Standard SQL, MySQL, PostgreSQL, SQLite, MariaDB or T-SQL syntax; formatting does not execute or validate queries."
+  "sql-formatter": "Format SQL text using Standard SQL, MySQL, PostgreSQL, SQLite, MariaDB or T-SQL syntax; formatting does not execute or validate queries.",
+  "line-sorter": "Sort text lines ascending or descending with localeCompare; keep duplicates, whitespace and blank lines.",
+  "duplicate-line-remover": "Remove exact repeated lines while keeping first-occurrence order, case, spaces and one blank line; output uses LF.",
+  "prisma-schema-formatter": "Align simple Prisma model field columns locally; this lightweight text formatter does not parse or validate a Prisma schema."
 }
