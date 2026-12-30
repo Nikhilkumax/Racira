@@ -13,6 +13,10 @@ import { RelatedDeveloperTools } from "@/components/developers/related-tools.ser
 import { getToolSeo } from "@/domains/developers/registry/tool-seo";
 import { DEVELOPERS_SITE } from "@/domains/developers/site";
 import SeoContent from "@/domains/developers/components/SeoContent";
+import categoryGuides from "@/domains/developers/category-guides.json";
+
+type CategoryGuide = { description: string; how: string; question: string; answer: string; exampleSlug: string; example: { title: string; input: string; output: string; options?: Record<string, unknown>; outputPrefix?: boolean } };
+const guideFor = (slug: string) => (categoryGuides as Record<string, CategoryGuide>)[slug];
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,7 +28,7 @@ function findToolBySlug(slug: string) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const catName = categoryFromSlug(slug);
-  if (catName) return { title: `${catName} — ${DEVELOPERS_SITE.copyrightName}`, description: `Free browser-based ${catName} tools.`, alternates: { canonical: `/developers/${slug}` } };
+  if (catName) return { title: `${catName} — ${DEVELOPERS_SITE.copyrightName}`, description: guideFor(slug).description, alternates: { canonical: `/developers/${slug}` } };
   const tool = findToolBySlug(slug);
   if (tool) {
     if (!isDeveloperAllowed(slug)) return { title: tool.name, robots: { index: false, follow: false } };
@@ -100,6 +104,7 @@ function ComingSoonView({ tool }: { tool: Tool }) {
 
 function CategoryView({ catName }: { catName: string }) {
   const catTools = publicTools.filter((tool) => tool.category === catName);
+  const guide = guideFor(categorySlug(catName));
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <main className="flex-1">
@@ -116,7 +121,9 @@ function CategoryView({ catName }: { catName: string }) {
           <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">{catName}</h1>
             <p className="text-base text-muted-foreground max-w-2xl">{catTools.length} free browser-based {catName.toLowerCase()} tool{catTools.length === 1 ? "" : "s"}.</p>
+            <p className="mt-4 text-muted-foreground">{guide.description}</p>
           </div>
+
         </section>
         <div className="racira-page-container pb-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -144,6 +151,19 @@ function CategoryView({ catName }: { catName: string }) {
               );
             })}
           </div>
+          <section data-category-guide className="seo-prose mt-10">
+            <h2>Choosing and using {catName} tools</h2>
+            <p>{guide.how}</p>
+            <h2>{guide.example.title}</h2>
+            <p>Run this example in <Link href={`/developers/${guide.exampleSlug}`} className="text-primary underline">{publicTools.find(tool => tool.slug === guide.exampleSlug)?.name}</Link>.</p>
+            {guide.example.options && <pre className="whitespace-pre-wrap break-words text-sm"><code>{JSON.stringify(guide.example.options, null, 2)}</code></pre>}
+            <p>Input:</p>
+            <pre className="whitespace-pre-wrap break-words text-sm"><code>{guide.example.input}</code></pre>
+            <p>{guide.example.outputPrefix ? "Expected first rows (the local-time row depends on your browser):" : "Expected result:"}</p>
+            <pre className="whitespace-pre-wrap break-words text-sm"><code>{guide.example.output}</code></pre>
+            <h2>{guide.question}</h2>
+            <p>{guide.answer}</p>
+          </section>
         </div>
       </main>
     </div>

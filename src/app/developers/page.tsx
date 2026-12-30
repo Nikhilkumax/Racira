@@ -41,6 +41,8 @@ export default function Index() {
             Essential utilities for developers including JSON formatters, Base64 encoders, and decoders. No signup required.
           </p>
           <CategorySearch align="start" categorySlug="developers" placeholder={LIVE_DEVELOPERS_COUNT > 0 ? `Search ${LIVE_DEVELOPERS_COUNT} developer tools...` : "Search developer tools..."} registry={SEARCH_REGISTRY} />
+          <p className="mt-6 text-muted-foreground">Start with JSON &amp; Data for structured documents, Encoding for transport formats, or Security for digests, identifiers and OAuth fixtures. Each tool explains its accepted input, a reproducible example and the limits of the result. A formatted document or decoded token still needs the validation required by your own application.</p>
+          <p className="mt-3 text-muted-foreground">Tool text and UTF-8 file contents are processed in your browser. Copy and Download create copies that remain under your control after you leave the page; Clear and Reset do not erase those copies or all option fields.</p>
         </div>
       </section>
 

@@ -1,0 +1,144 @@
+{
+  "json-and-data": {
+    "description": "Choose a data operation before changing its representation. JSON Validator checks syntax; JSON Formatter changes whitespace; JSON Diff compares values. CSV and YAML conversions have different rules for strings, arrays and nested objects.",
+    "how": "Validate an unfamiliar document first, then format or convert a small sample. Keep identifiers with leading zeros as strings and check the destination format before importing a larger file.",
+    "question": "Will formatting repair invalid JSON?",
+    "answer": "No. Formatting requires valid JSON. A missing quote or trailing comma must be corrected; a successful conversion also does not prove that an application-specific schema is satisfied.",
+    "exampleSlug": "json-formatter",
+    "example": {
+      "title": "Worked 2-space JSON",
+      "input": "{\"id\":9007199254740993,\"scale\":1e+30}",
+      "output": "{\n  \"id\": 9007199254740993,\n  \"scale\": 1e+30\n}",
+      "options": {
+        "indent": "2"
+      }
+    }
+  },
+  "encoding": {
+    "description": "Match the encoding to its transport: Base64 represents bytes, URL encoding protects URI components, and quoted-printable carries UTF-8 message bodies in an ASCII form. These encodings are reversible representations, not encryption.",
+    "how": "Select Encode or Decode explicitly. For a URL, decide whether you have one component or a complete URI; for an email body, use quoted-printable and let the mail library supply MIME headers.",
+    "question": "Why does an accented character become several escapes?",
+    "answer": "The encoders operate on UTF-8 bytes. A character such as U+00E9 occupies two bytes, so quoted-printable represents it as =C3=A9. Guessing a different charset can corrupt the recovered text.",
+    "exampleSlug": "quoted-printable-encoder",
+    "example": {
+      "title": "Worked UTF-8 email body",
+      "input": "café 🚀",
+      "output": "caf=C3=A9=20=F0=9F=9A=80",
+      "options": {
+        "mode": "encode"
+      }
+    }
+  },
+  "security": {
+    "description": "Use a digest to compare content, HMAC to authenticate with a shared key, and PKCE to bind an OAuth authorization attempt. UUIDs identify records; passwords are credentials. JWT Decoder inspects a token, while JWT Generator creates test tokens with a chosen algorithm.",
+    "how": "Choose the primitive your protocol actually specifies. Compare the complete digest or signature, keep secrets private, and retain the matching PKCE verifier until its authorization-code exchange is finished.",
+    "question": "Does decoding a JWT establish that it is trustworthy?",
+    "answer": "No. Decoding does not verify a signature, expiry, audience or issuer. Use the verification and claim-validation functions in your established authentication library before trusting a token.",
+    "exampleSlug": "hash-generator",
+    "example": {
+      "title": "Worked SHA-256 digest",
+      "input": "hello world",
+      "output": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+      "options": {
+        "algo": "SHA-256"
+      }
+    }
+  },
+  "css-frontend": {
+    "description": "CSS Grid Generator previews explicit rows and columns; SVG Clip Path Generator exports a complete shape preview with matching clip-path identifiers. Use the grid for layout and a clip path for controlling which part of an element is visible.",
+    "how": "Start with a small grid or a built-in shape. Copy the generated declarations or SVG into an isolated component, add your own content, and inspect its behavior at the widths your interface supports.",
+    "question": "Does the grid generator produce responsive breakpoints?",
+    "answer": "No. Its column count is fixed and rows are explicitly 48px high. Write your own media queries and content sizing rules when the layout must change across screen widths.",
+    "exampleSlug": "css-grid-generator",
+    "example": {
+      "title": "Three columns and two rows",
+      "input": "Cols: 3; Rows: 2; Gap: 8 px",
+      "output": "display: grid;\ngrid-template-columns: repeat(3, minmax(0, 1fr));\ngrid-template-rows: repeat(2, 48px);\ngap: 8px;"
+    }
+  },
+  "javascript-typescript": {
+    "description": "Convert supported JSON5 object literals into strict JSON or translate the supported subset of ESM and CommonJS module syntax. Object-literal conversion parses data; it does not run pasted JavaScript. Module conversion changes source syntax and requires a runtime check in your project.",
+    "how": "Remove executable expressions before converting an object literal. For modules, pick the direction, convert a small file, and verify its imports and exports under the destination runtime before changing a whole package.",
+    "question": "Can an object containing a function become JSON?",
+    "answer": "No. Functions, getters, constructors and arbitrary expressions are not JSON data. Replace them with serializable values deliberately rather than expecting the converter to evaluate them.",
+    "exampleSlug": "js-object-to-json",
+    "example": {
+      "title": "Worked development configuration",
+      "input": "{port: 8080, label: 'dev', flags: [true, null,],}",
+      "output": "{\n  \"port\": 8080,\n  \"label\": \"dev\",\n  \"flags\": [\n    true,\n    null\n  ]\n}",
+      "options": {}
+    }
+  },
+  "database": {
+    "description": "Format a SQL statement for a selected dialect or tidy a Prisma schema using the supported formatting rules. These tools reorganize text for review; they do not connect to a database, run a query, generate a migration or check a live schema.",
+    "how": "Select the SQL dialect before formatting. Keep the original statement or schema available, inspect the diff, and use your database tooling or Prisma CLI to validate it before execution or migration.",
+    "question": "Does clean formatting prove a query or schema is valid?",
+    "answer": "No. Formatting is not query execution, semantic validation or a migration review. Check names, permissions, indexes and application-specific constraints using the actual database and ORM tooling.",
+    "exampleSlug": "sql-formatter",
+    "example": {
+      "title": "Worked sql query layout",
+      "input": "select id,name from users where active=1 order by id;",
+      "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+      "options": {
+        "lang": "sql"
+      }
+    }
+  },
+  "git-and-dev-productivity": {
+    "description": "Prepare line-oriented lists with lexical sorting or remove duplicate lines while keeping the first occurrence. These utilities can help review a list of paths or labels, but they do not read a Git repository or modify working files.",
+    "how": "Choose sorting when the order may change. Choose duplicate removal when the first-seen order matters. Download the result to a new file and compare it with the original before replacing a list used by another program.",
+    "question": "Should every line-based file be sorted?",
+    "answer": "No. Order can be meaningful in scripts, configuration and patch files. Sorting is lexical, so numeric labels do not necessarily follow numeric order, and removing duplicates can change a document's meaning.",
+    "exampleSlug": "line-sorter",
+    "example": {
+      "title": "Worked ascending string order",
+      "input": "2\n10\n2",
+      "output": "10\n2\n2",
+      "options": {
+        "order": "asc"
+      }
+    }
+  },
+  "date-and-time-dev-utilities": {
+    "description": "Inspect an instant in UTC, your browser's local zone and a selected IANA time zone. The time-zone converter is useful when comparing API timestamps or scheduling across regions; it does not supply a calendar or schedule an event.",
+    "how": "Use an ISO timestamp with Z or an explicit offset when you mean a particular instant, then enter an IANA zone such as America/New_York. Check daylight-saving changes for the actual date rather than assuming a zone has one permanent offset.",
+    "question": "What does a timestamp without a zone mean?",
+    "answer": "The browser's date parser may interpret an offset-free value in the local zone. Include an explicit offset for reproducible comparisons, and prefer an unambiguous ISO form over regional date shorthand.",
+    "exampleSlug": "timezone-converter",
+    "example": {
+      "title": "New York winter offset",
+      "input": "2024-01-15T12:00:00Z",
+      "output": "UTC:           2024-01-15T12:00:00.000Z\nAmerica/New_York 1/15/2024, 7:00:00 AM EST",
+      "options": {
+        "tz": "America/New_York"
+      },
+      "outputPrefix": true
+    }
+  },
+  "build-and-bundle-tools": {
+    "description": "Inspect flat source-map v3 mappings or turn a supported OpenAPI/Swagger document into a Postman collection. The decoder helps locate original source positions; the collection converter prepares requests for later inspection in an API client.",
+    "how": "Provide the complete local map or API document. Inspect source names, base URLs, methods and parameters in the result before opening external files or sending any generated request from another application.",
+    "question": "Will these tools retrieve remote sources or call an API?",
+    "answer": "No. Source URLs and API endpoints are treated as document data. Remote source maps and references are not fetched, and exporting a collection does not execute its requests.",
+    "exampleSlug": "source-map-decoder",
+    "example": {
+      "title": "Worked single-segment source map",
+      "input": "{\n  \"version\": 3,\n  \"file\": \"bundle.js\",\n  \"sources\": [\n    \"src/a.ts\"\n  ],\n  \"names\": [],\n  \"mappings\": \"AAAA\",\n  \"sourcesContent\": [\n    \"const x = 1;\"\n  ]\n}",
+      "output": "{\n  \"version\": 3,\n  \"file\": \"bundle.js\",\n  \"sourceRoot\": null,\n  \"sources\": [\n    {\n      \"source\": \"src/a.ts\",\n      \"resolvedSource\": \"src/a.ts\",\n      \"content\": \"const x = 1;\"\n    }\n  ],\n  \"names\": [],\n  \"mappings\": [\n    {\n      \"generatedLine\": 1,\n      \"generatedColumn\": 0,\n      \"generatedPosition\": \"1:0\",\n      \"source\": \"src/a.ts\",\n      \"originalLine\": 1,\n      \"originalColumn\": 0,\n      \"originalPosition\": \"1:0\",\n      \"name\": null\n    }\n  ]\n}",
+      "options": {}
+    }
+  },
+  "markdown": {
+    "description": "Choose Markdown Previewer for sanitized, resource-free rendering, or Markdown to HTML for source export. The source converter retains raw HTML and resource attributes; it displays that markup as text rather than rendering it.",
+    "how": "Use the preview to inspect supported Markdown visually. When exporting HTML source, review the markup and apply the sanitization required by its destination before rendering untrusted material.",
+    "question": "Why can the preview differ from the exported HTML source?",
+    "answer": "The preview removes unsafe markup and resource-loading elements. The source converter retains raw HTML, links and images as text. Rendering that export in another application can load resources or execute unsafe content, so sanitize it for that destination.",
+    "exampleSlug": "markdown-to-html",
+    "example": {
+      "title": "Simple publication fragment",
+      "input": "## Release\n\nShip **carefully**.",
+      "output": "<h2>Release</h2>\n<p>Ship <strong>carefully</strong>.</p>\n",
+      "options": {}
+    }
+  }
+}
