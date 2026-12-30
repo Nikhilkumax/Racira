@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+const {casesFor,textSlugs}=require('./fixtures/developers-batch-b.cjs');
+test.use({viewport:{width:375,height:812}});
+test('every text tool clears and resets valid, invalid, empty and large input',async({page},info)=>{
+ test.setTimeout(240000);const records=[];
+ const fill=async(index:number,value:string)=>{const el=page.locator('textarea').nth(index);if(value.length<4000)await el.fill(value);else await el.evaluate((node:HTMLTextAreaElement,text:string)=>{Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')!.set!.call(node,text);node.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+ for(const slug of textSlugs){await page.goto('/developers/'+slug,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>{const el=document.querySelector('.racira-page-container.pt-3 textarea');return el&&Object.keys(el).some(k=>k.startsWith('__reactProps'));});const cases=casesFor(slug);
+ for(const kind of ['valid','invalid','empty','large']){const c=cases.find((s:any)=>s.kind===kind);if(!c)continue;await fill(0,c.input);if(c.secondInput!==undefined)await fill(1,c.secondInput);const reset=page.getByRole('button',{name:'Reset',exact:true});const visible=await reset.count();if(visible){const before=await page.getByRole('combobox').allTextContents();await reset.click();for(const el of await page.locator('textarea').all())await expect(el).toHaveValue('');expect(await page.getByRole('combobox').allTextContents()).toEqual(before);}await fill(0,c.input);if(c.secondInput!==undefined)await fill(1,c.secondInput);await page.getByRole('button',{name:'Clear input',exact:true}).click();await expect(page.locator('textarea').first()).toHaveValue('');if(await page.getByRole('button',{name:'Clear',exact:true}).count()){await page.getByRole('button',{name:'Clear',exact:true}).click();await expect(page.locator('textarea').nth(1)).toHaveValue('');}records.push({slug,kind,result:'PASS',reset:visible?'PASS':'N/A when no input/output'});}
+ const empty=cases.find((s:any)=>s.kind==='empty');await page.locator('input[type=file]').setInputFiles({name:'empty.txt',mimeType:'text/plain',buffer:Buffer.alloc(0)});await expect(page.locator('textarea').first()).toHaveValue('');if(empty?.error)await expect(page.locator('.racira-page-container.pt-3 div[class*="border-destructive/40"] pre')).toBeVisible();records.push({slug,emptyFile:'PASS'});
+ }
+ await info.attach('clearing-and-empty-files.json',{body:JSON.stringify(records,null,2),contentType:'application/json'});
+});
