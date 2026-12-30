@@ -36,7 +36,8 @@ export async function GET() {
     }
   };
 
-  for (const path of ["", "/about", "/contact", "/privacy", "/terms", "/disclaimer", "/editorial-standards"]) {
+  // Public category hubs, including /finance, belong to sitemap-pages.xml.
+  for (const path of ["/about", "/contact", "/privacy", "/terms", "/disclaimer", "/editorial-standards"]) {
     addEntry(financeHref(path), { changefreq: "monthly", priority: "0.5" });
   }
 

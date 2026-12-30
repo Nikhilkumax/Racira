@@ -1,6 +1,9 @@
 /**
  * Validates all sitemaps against the live manifest, alias maps, and public domain list.
- * Run with: npx tsx scripts/check-sitemaps.ts
+ * Run after building: npx tsx scripts/check-sitemaps.ts
+ * Finance is server-only/data-backed: inspect its built XML, not a mock of its
+ * data layer. RACIRA_DIST_DIR selects the build; --finance-xml selects a fixture
+ * or an explicit XML snapshot. Missing/empty Finance output fails closed.
  */
 import fs from "fs";
 import path from "path";
@@ -118,6 +121,35 @@ async function run() {
     }
   }
 
+  // Finance has its own indexed, data-backed route rather than a tool registry.
+  // Include its actual output in the SAME occurrence index as every other map.
+  const financeIndexUrl = "https://racira.com/sitemap-finance.xml";
+  if (!indexLocs.includes(financeIndexUrl)) {
+    errors.push("Finance sitemap is missing from sitemap.xml");
+  }
+  const { default: nextConfig } = await import("../next.config.mjs");
+  const financeFlag = process.argv.indexOf("--finance-xml");
+  const financeFile = financeFlag >= 0
+    ? process.argv[financeFlag + 1]
+    : path.resolve(nextConfig.distDir, "server/app/sitemap-finance.xml.body");
+  if (!financeFile || !fs.existsSync(financeFile)) {
+    errors.push(`Finance sitemap XML not found: ${financeFile ?? "missing --finance-xml value"}. Build first or provide --finance-xml.`);
+  } else {
+    const financeXml = fs.readFileSync(financeFile, "utf8");
+    const financeLocs = extractLocs(financeXml);
+    sitemapCounts["sitemap-finance.xml"] = financeLocs.length;
+    if (!/<urlset\b/.test(financeXml) || financeLocs.length === 0) {
+      errors.push("Finance sitemap XML is empty or is not a URL set");
+    }
+    for (const loc of financeLocs) {
+      recordLoc(loc, "sitemap-finance.xml");
+      const url = new URL(loc);
+      if (url.origin !== "https://racira.com" || !(url.pathname === "/finance" || url.pathname.startsWith("/finance/"))) {
+        errors.push(`Non-Finance URL in Finance sitemap: ${loc}`);
+      }
+    }
+  }
+
   // 5. Check all dynamic category sitemaps
   for (const source of sitemapSources) {
     if (HIDDEN_DOMAINS.has(source.key)) {
@@ -188,6 +220,11 @@ async function run() {
       }
     }
     sitemapCounts[`[TOTAL ${source.key}]`] = sourceUrlCount;
+  }
+
+  const financeHubSources = locOccurrences.get("https://racira.com/finance") ?? [];
+  if (financeHubSources.length !== 1 || financeHubSources[0] !== "sitemap-pages.xml") {
+    errors.push("Finance hub must appear exactly once, owned by sitemap-pages.xml");
   }
 
   // Check for duplicate <loc> entries
