@@ -12,3 +12,6 @@ test('a valid re-upload recovers after a rejected encoding even when text is unc
  await file.setInputFiles({name:'legacy.txt',mimeType:'text/plain',buffer:Buffer.from([0xe9])});await expect(pre).toContainText('Upload needs a UTF-8 text file');
  await file.setInputFiles({name:'valid.txt',mimeType:'text/plain',buffer:Buffer.from('abc')});await expect(pre).toHaveText(digest);
 });
+test('server-rendered inputs cannot accept text before tool hydration',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});try{const page=await context.newPage();await page.goto('/developers/json-formatter',{waitUntil:'domcontentloaded'});await expect(page.locator('textarea')).toBeDisabled();await expect(page.getByRole('button',{name:'Copy output',exact:true})).toBeDisabled();}finally{await context.close();}
+});

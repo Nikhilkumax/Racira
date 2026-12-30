@@ -66,7 +66,7 @@ for(const tool of selected) test(`${tool.slug}: every documented example matches
  expect(html).toContain(`What ${tool.name} does`);
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',tool.description);
  await expect(page.locator('.seo-prose h2').first()).toHaveText(`What ${tool.name} does`);
- await page.waitForFunction(()=>{const el=document.querySelector('textarea,input,button');return el&&Object.keys(el).some(k=>k.startsWith('__reactProps'));});
+ await page.waitForFunction(()=>{const el=document.querySelector('.racira-page-container.pt-3 textarea,.racira-page-container.pt-3 input,.racira-page-container.pt-3 button');return el&&Object.keys(el).some(k=>k.startsWith('__reactProps'));});
  const records=[];
  for(const example of tool.examples) {
   await settings(page,tool,example);

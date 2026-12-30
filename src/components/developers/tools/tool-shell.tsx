@@ -38,9 +38,11 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
   const [result, setResult] = useState<ToolResult>(EMPTY);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const [uploadRevision, setUploadRevision] = useState(0);
   const computation = useRef(0);
   const upload = useRef(0);
+  useEffect(() => { setHydrated(true); }, []);
 
   const live = tool.live !== false;
   const isGenerator = tool.mode === "generator";
@@ -154,6 +156,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
 
   return (
     <div className="racira-page-container pt-3 pb-8 lg:pb-12">
+      <fieldset disabled={!hydrated} aria-label="Developer tool controls" className="min-w-0 border-0 p-0 m-0">
       <nav aria-label="breadcrumb" className="md:hidden flex items-center mb-6">
         <Link href={`/developers/${categorySlugStr}`} className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors">
           <span aria-hidden="true">←</span>{categoryName}
@@ -341,6 +344,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
       )}
 
       {relatedTools}
+      </fieldset>
     </div>
   );
 }
