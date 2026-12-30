@@ -13,5 +13,8 @@
   "json-escape-unescape": "Escape raw text as a JSON string body or decode an escaped body; output updates automatically without Transform.",
   "json-diff": "Compare two strict JSON values with exact decimal-number equality, indexed arrays and a readable path-by-path change report.",
   "json-path-finder": "Find paths to exact scalar values in JSON, including arrays and escaped keys; this is value search, not JSONPath evaluation.",
-  "js-object-to-json": "Convert supported JSON5 object or array literals to strict JSON without executing JavaScript expressions, calls or functions."
+  "js-object-to-json": "Convert supported JSON5 object or array literals to strict JSON without executing JavaScript expressions, calls or functions.",
+  "csv-to-json": "Convert delimited text with a header row into JSON objects while retaining quoted, multiline and numeric-looking cells as strings.",
+  "json-to-csv": "Export a JSON object or array of objects to CSV; nested values stay JSON inside quoted cells rather than being flattened.",
+  "json-to-typescript": "Infer TypeScript interfaces and array unions from a JSON sample; customize the root type name and apply it on blur."
 }

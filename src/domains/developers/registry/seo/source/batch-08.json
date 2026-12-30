@@ -1,0 +1,145 @@
+{
+  "batch": 8,
+  "tools": [
+    {
+      "slug": "csv-to-json",
+      "name": "CSV to JSON",
+      "description": "Convert delimited text with a header row into JSON objects while retaining quoted, multiline and numeric-looking cells as strings.",
+      "overview": [
+        "Import a small spreadsheet export into a JSON-only workflow without accidentally changing identifiers into numbers. CSV to JSON treats the first record as column names and retains every cell as a string, including 0012, true and a large integer. A header-only file produces an empty array.",
+        "The parser automatically guesses comma, tab, semicolon or pipe delimiters. There is no delimiter selector or header toggle. Double-quoted cells can contain delimiters, doubled quotation marks and line breaks. All data records must have exactly the header’s field count; malformed rows stop the conversion instead of silently dropping cells."
+      ],
+      "steps": [
+        "Paste delimited text beginning with one nonblank, uniquely named header for each column.",
+        "Wait for JSON output and check the summary’s detected delimiter and row/column counts.",
+        "Copy the JSON or download it, remembering that numeric-looking cells remain strings until your application explicitly converts them."
+      ],
+      "examples": [
+        {
+          "title": "Worked quoted multiline import",
+          "explanation": "The note cell contains both a comma and an actual newline. The second row doubles embedded quotation marks according to CSV rules.",
+          "input": "name,note\nAda,\"hello, team\nnext\"\nLin,\"quote \"\"ok\"\"\"",
+          "output": "[\n  {\n    \"name\": \"Ada\",\n    \"note\": \"hello, team\\nnext\"\n  },\n  {\n    \"name\": \"Lin\",\n    \"note\": \"quote \\\"ok\\\"\"\n  }\n]",
+          "options": {}
+        },
+        {
+          "title": "Semicolon and string retention",
+          "explanation": "This semicolon-separated export keeps a leading zero rather than inferring a number.",
+          "input": "code;active\n0012;true\n0013;false",
+          "output": "[\n  {\n    \"code\": \"0012\",\n    \"active\": \"true\"\n  },\n  {\n    \"code\": \"0013\",\n    \"active\": \"false\"\n  }\n]",
+          "options": {}
+        },
+        {
+          "title": "Short data record",
+          "explanation": "One cell cannot fill a two-column header; no partial conversion is returned.",
+          "input": "a,b\nx",
+          "error": "CSV record 2 has 1 fields; expected 2. No data was converted.",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Blank or duplicate header names are refused. Renaming duplicate spreadsheet columns is safer than letting the last one overwrite the first.",
+        "A stray quote can produce an Invalid CSV parser message with a record number. A field-count error identifies the complete data record, even if quoted cells span physical lines.",
+        "One final record separator is handled as a terminator, but actual blank data rows still need the right number of cells. Delimiter guessing can be ambiguous for sparse samples."
+      ],
+      "faq": [
+        {
+          "question": "Can CSV to JSON infer numbers and booleans automatically?",
+          "answer": "No. Dynamic typing is disabled so leading zeros and identifier digits survive. Convert specific columns deliberately after reviewing the resulting string values."
+        }
+      ],
+      "privacy": "CSV to JSON reads the pasted table locally. Embedded text and quoted resource addresses become JSON string values; they are not requested over the network.",
+      "details": []
+    },
+    {
+      "slug": "json-to-csv",
+      "name": "JSON to CSV",
+      "description": "Export a JSON object or array of objects to CSV; nested values stay JSON inside quoted cells rather than being flattened.",
+      "overview": [
+        "Create a tabular export from one JSON object or an array of objects. Columns are the union of top-level property names in first-seen order. Nested objects and arrays remain compact JSON in a single cell; this tool does not flatten them into dotted columns.",
+        "String cells containing commas, quotes or line breaks are quoted with doubled inner quotes. Rows use CRLF separators. Number tokens are retained exactly, but CSV has no type metadata: missing properties, null and the empty string all become empty fields and cannot be distinguished on a simple round trip."
+      ],
+      "steps": [
+        "Paste a JSON object or an array whose entries are all objects.",
+        "Inspect the generated header, nested JSON cells and blank values before opening the export in a spreadsheet.",
+        "Use Download for the CSV text or Copy output, and configure your destination’s text-column handling for long identifiers."
+      ],
+      "examples": [
+        {
+          "title": "Worked nested-value export",
+          "explanation": "The meta object occupies one quoted cell. The unsafe-sized id stays exact in the exported text, while null/missing meta and empty/missing note collapse to blank fields.",
+          "input": "[{\"id\":9007199254740993,\"meta\":{\"ok\":true},\"note\":\"a,b\"},{\"id\":2,\"meta\":null,\"note\":\"\"},{\"id\":3}]",
+          "output": "id,meta,note\r\n9007199254740993,\"{\"\"ok\"\":true}\",\"a,b\"\r\n2,,\r\n3,,",
+          "options": {}
+        },
+        {
+          "title": "Scalar rows are unsupported",
+          "explanation": "A top-level array of numbers is valid JSON but cannot supply named CSV columns.",
+          "input": "[1,2]",
+          "error": "CSV input must be an object or an array of objects",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Objects with no columns cannot become a meaningful CSV header and are rejected; an empty top-level array returns empty text.",
+        "A spreadsheet can reinterpret long digits, dates or formula-like text even when the CSV bytes are correct. Review imports as text when necessary; this exporter does not neutralize spreadsheet formulas.",
+        "Strict JSON parsing rejects repeated keys, comments and trailing commas, with the shared 2,000,000-character and 256-level limits."
+      ],
+      "faq": [
+        {
+          "question": "Does JSON to CSV flatten nested objects?",
+          "answer": "No. It preserves each nested value as compact JSON within its top-level column. Use a separate explicit transformation if you need nested properties as independent columns."
+        }
+      ],
+      "privacy": "JSON to CSV serializes the document in the browser and saves only when you choose Download. Opening the result in another application subjects that data to the destination application’s behavior.",
+      "details": []
+    },
+    {
+      "slug": "json-to-typescript",
+      "name": "JSON to TypeScript",
+      "description": "Infer TypeScript interfaces and array unions from a JSON sample; customize the root type name and apply it on blur.",
+      "overview": [
+        "Generate a starting TypeScript declaration from an example API response. Objects produce exported interfaces with quoted field names; nested objects receive named interfaces, and mixed arrays produce unions. Numeric sample values become number types, not literal numeric values or a precision guarantee.",
+        "The Root name field applies when it loses focus. Names are normalized into valid identifiers, including a prefix for leading digits and suffixes for reserved built-in names. Inference describes only the sample: it cannot discover omitted fields, runtime constraints, date semantics or every variant your API may return."
+      ],
+      "steps": [
+        "Paste a representative JSON sample containing the nested structures you want to inspect.",
+        "Edit Root name if required, then click outside that field or press Tab to apply the name.",
+        "Copy the declarations into a TypeScript file, compile them and refine optional fields and unions against your actual API contract."
+      ],
+      "examples": [
+        {
+          "title": "Worked nested interface and mixed array",
+          "explanation": "The profile object becomes its own interface, and mixed contains three observed element types. No optional fields are inferred.",
+          "input": "{\"id\":1,\"profile\":{\"active\":true},\"mixed\":[1,\"x\",null]}",
+          "output": "export interface Profile {\n  \"active\": boolean;\n}\n\nexport interface Person {\n  \"id\": number;\n  \"profile\": Profile;\n  \"mixed\": (number | string | null)[];\n}\n",
+          "options": {
+            "rootName": "Person"
+          }
+        },
+        {
+          "title": "Empty-array uncertainty",
+          "explanation": "An empty array supplies no element evidence, so the generated alias is unknown[] rather than an invented item schema.",
+          "input": "[]",
+          "output": "export type Samples = unknown[];\n",
+          "options": {
+            "rootName": "Samples"
+          }
+        }
+      ],
+      "errors": [
+        "Changing Root name without leaving the field does not update the option yet; blur the control before comparing the new declaration.",
+        "Missing fields in other possible responses cannot be inferred from one object. Review required versus optional properties manually.",
+        "The JSON parser preserves large number text, but the generated TypeScript number type cannot express that runtime exactness requirement. Use a deliberate string/bigint policy in your application when needed."
+      ],
+      "faq": [
+        {
+          "question": "Does the generated TypeScript validate an API response at runtime?",
+          "answer": "No. Interfaces and aliases are compile-time declarations inferred from examples. Use an appropriate runtime schema or validation library for untrusted response bodies."
+        }
+      ],
+      "privacy": "JSON to TypeScript infers declarations from the sample in memory without sending that sample to a code-generation API. Generated interfaces may still reveal the field names in your private API schema.",
+      "details": []
+    }
+  ]
+}
