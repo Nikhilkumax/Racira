@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-30",
+  "currentBrowserTests": 129,
+  "currentBrowserTestsWithPassingEvidence": 129,
+  "missing": [],
+  "fullRun": {
+    "passed": 122,
+    "failed": 1,
+    "skipped": 0
+  },
+  "passingRunLogs": [
+    {
+      "file": "browser-final-audit-v3.log",
+      "passed": 122
+    },
+    {
+      "file": "browser-final-latest.log",
+      "passed": 13
+    },
+    {
+      "file": "qp-content-final-audit.log",
+      "passed": 1
+    },
+    {
+      "file": "feedback-final-audit.log",
+      "passed": 1
+    },
+    {
+      "file": "menu-final-audit.log",
+      "passed": 1
+    },
+    {
+      "file": "qp-matrix-final-audit.log",
+      "passed": 1
+    }
+  ],
+  "toolBuildId": "5ssYAo8dYh3XJmFLDdZHC",
+  "latestBuildId": "uR1M3zbJvEN_4Ko_1lewg",
+  "crawl": {
+    "pages": 510,
+    "sitemaps": 80,
+    "links": 9913,
+    "failures": 0,
+    "brokenLinks": 0,
+    "brokenAnchors": 0
+  },
+  "notes": [
+    "Full-run unexpected result was the Windows bare-CR clipboard comparison; corrected assertion passed in qp-content-final-audit.log.",
+    "Passing coverage is aggregated from unmodified console logs; the collection JSON is test-discovery metadata, not an execution report.",
+    "Real AdSense publication, regional flows and racira.com deployment checks are NOT TESTED."
+  ]
+}

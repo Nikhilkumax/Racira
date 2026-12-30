@@ -76,6 +76,7 @@ tests/output/
 /.next-build-test/
 /.next-preview/
 /.next-audit/
+/.next-final/
 /.next-b3/
 /.next-gs/
 /.next-seolive/

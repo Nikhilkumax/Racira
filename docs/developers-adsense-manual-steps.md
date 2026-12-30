@@ -27,7 +27,9 @@ audit does not establish AdSense approval or publication of a certified message.
    `NEXT_PUBLIC_ADSENSE_VERIFY=snippet`, then rebuild. Both are build-time public
    configuration. `NEXT_PUBLIC_ADSENSE_VERIFY=meta` verifies the account without
    loading CMP or advertising scripts. `ads.txt` remains available in every mode.
-6. Check AdSense's page exclusions for all legal pages, unavailable pages and
+6. After site approval, review Auto ads settings and placements if you intend to
+   serve ads. This change does not insert manual ad units. Check AdSense's page
+   exclusions for all legal pages, unavailable pages and
    errors. The application independently refuses tags there and starts a fresh
    document for navigation after third-party execution. Page exclusions are an
    additional account-level safeguard.

@@ -19,16 +19,24 @@ test("all 26 breadcrumb links use current categories, resolve, and fit 375px", a
   for (const { slug, label, href } of BREADCRUMBS) {
     const response = await page.goto(`/calculator/${slug}`, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
-    const links = page.locator('.tool-wrapper nav[aria-label="breadcrumb"] a').filter({ hasText: label });
+    await page.waitForFunction(() => {
+      const input = document.querySelector('.tool-wrapper input');
+      return input && Object.keys(input).some(key => key.startsWith('__reactProps'));
+    });
+    const links = page.locator('main > div > .racira-page-container.pt-3.pb-0 nav[aria-label="breadcrumb"] a').filter({ hasText: label });
     await expect(links).toHaveCount(2);
     for (const link of await links.all()) await expect(link).toHaveAttribute("href", href);
     await expect(page.locator('a[href="/calculator#financial"],a[href="/calculator#automobile"]')).toHaveCount(0);
     expect((await request.get(href)).status()).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
-    const parent = page.locator(`nav[aria-label="breadcrumb"]:visible a[href="${href}"]`);
+    const parent = links.filter({ visible: true });
     await expect(parent).toBeVisible();
-    records.push({ slug, label, href, links: await links.count(), scrollWidth: 375 });
-    checked += await links.count();
+    const count = await links.count();
+    records.push({ slug, label, href, links: count, scrollWidth: 375 });
+    checked += count;
+    await parent.click();
+    await expect(page).toHaveURL(new RegExp(href + '$'));
+    await expect(page.locator('h1')).toBeVisible();
   }
   expect(checked).toBe(26);
   await info.attach("breadcrumb-checks.json", { body: JSON.stringify(records, null, 2), contentType: "application/json" });

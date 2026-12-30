@@ -105,12 +105,12 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero */}
       <section className="pt-12 pb-8 sm:pt-16 sm:pb-10">
-        <div className="racira-page-container text-center">
+        <div className="racira-page-container">
           <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
             {DISPLAY_COUNT} Free Calculators —{" "}
             <span className="hero-gradient-text">Fast, Accurate &amp; Free</span>
           </h1>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
+          <p className="text-base text-muted-foreground mb-6">
             Professional-grade financial, business, health, math, science, engineering, and everyday calculators. Every calculation happens instantly in your browser — no signup, no hidden costs.
           </p>
           <SearchCalculators count={FULL_SCOPE_COUNT} countLabel={DISPLAY_COUNT} />

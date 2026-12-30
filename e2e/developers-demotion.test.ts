@@ -63,7 +63,7 @@ for(const tool of publicTools)test(`${tool.slug}: public production workflow at 
   await expect(page.locator('h1')).toHaveCount(1);
   if(tool.slug==='css-grid-generator'){
     const n=page.locator('input[type=number]');await n.nth(0).fill('4');await n.nth(1).fill('3');await n.nth(2).fill('12');
-    await expect(page.locator('pre').first()).toHaveText('display: grid;\ngrid-template-columns: repeat(4, 1fr);\ngap: 12px;');
+    await expect(page.getByTestId('grid-css')).toHaveText('display: grid;\ngrid-template-columns: repeat(4, minmax(0, 1fr));\ngrid-template-rows: repeat(3, 48px);\ngap: 12px;');
     const grid=page.locator('div[style*="grid-template-columns"]');await expect(grid.locator(':scope > div')).toHaveCount(12);await expect(grid).toHaveCSS('gap','12px');
   }else{
     if(inputs[tool.slug]!==undefined)await page.locator('textarea').first().fill(inputs[tool.slug]);
@@ -74,7 +74,9 @@ for(const tool of publicTools)test(`${tool.slug}: public production workflow at 
     else if(tool.slug==='svg-clip-path-generator')await expect(page.locator('svg[aria-label$="clip-path preview"]')).toBeVisible();
     else await expect(page.locator('.racira-page-container.pt-3 pre').first()).not.toHaveText('');
     // Debounced transforms may still show an earlier default result. Poll the copied result.
-    await expect(async()=>{await page.getByRole('button',{name:'Copy output',exact:true}).click();verify(tool.slug,(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'));}).toPass({timeout:10000});
+    const copy=page.getByRole('button',{name:'Copy output',exact:true});
+    await copy.evaluate(element=>element.scrollIntoView({block:'center'}));
+    await expect(async()=>{await copy.click();verify(tool.slug,(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n'));}).toPass({timeout:10000});
     const clear=page.getByRole('button',{name:'Clear input',exact:true});if(await clear.count()){await clear.click();await expect(page.locator('textarea').first()).toHaveValue('');}
   }
   expect(errors).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);

@@ -9,6 +9,9 @@ const tools:Tool[]=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.tes
 const requested=process.env.DEVELOPER_CONTENT_BATCH;
 const selected=requested ? JSON.parse(fs.readFileSync(path.join(sourceDir,`batch-${requested}.json`),'utf8')).tools as Tool[] : tools;
 const normal=(s:string)=>s.replace(/\r\n/g,'\n');
+// Windows clipboard APIs normalize bare CR as well as CRLF. Preserve exact
+// boundaries in the rendered-output and download checks below.
+const clipboardNormal=(s:string)=>s.replace(/\r\n|\r/g,'\n');
 const selectOptions:Record<string,[string,Record<string,string>][]>= {
   'json-formatter':[['indent',{'2':'2 spaces','4':'4 spaces',tab:'Tabs','0':'Minified'}]],
   'json-escape-unescape':[['mode',{escape:'Escape',unescape:'Unescape'}]],
@@ -88,10 +91,12 @@ for(const tool of selected) test(`${tool.slug}: every documented example matches
     await expect(root.locator('svg[aria-label="'+String(example.options!.shape)+' clip-path preview"]')).toBeVisible();
    } else if(example.outputPrefix)await expect.poll(async()=>normal(await output.textContent()||'')).toContain(normal(example.output));
    else await expect.poll(async()=>normal(await output.textContent()||'')).toBe(normal(example.output));
-   await page.getByRole('button',{name:'Copy output',exact:true}).click();
-   let copied=normal(await page.evaluate(()=>navigator.clipboard.readText()));
+   const copy=page.getByRole('button',{name:'Copy output',exact:true});
+   await copy.evaluate(element=>element.scrollIntoView({block:'center'}));
+   await copy.click();
+   let copied=clipboardNormal(await page.evaluate(()=>navigator.clipboard.readText()));
    if(example.normalizeSvgId){const id=/clipPath id="([^"]+)"/.exec(copied)?.[1];expect(id).toBeTruthy();expect(copied).toContain(`clip-path="url(#${id})"`);copied=copied.replaceAll(id!,'clip-demo');}
-   if(example.outputPrefix)expect(copied).toContain(normal(example.output));else expect(copied).toBe(normal(example.output));
+   if(example.outputPrefix)expect(copied).toContain(clipboardNormal(example.output));else expect(copied).toBe(clipboardNormal(example.output));
    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download',exact:true}).click()]);
    const file=info.outputPath(`${records.length}.txt`);await download.saveAs(file);
    let saved=normal(fs.readFileSync(file,'utf8'));

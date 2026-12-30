@@ -5,6 +5,28 @@ import manifest from '../src/generated/live-manifest.json';
 
 test.use({viewport:{width:375,height:812}, timezoneId:'UTC'});
 
+test('mobile category menus, theme toggle and footer destinations work at 375px', async ({page,request}) => {
+  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+  for(const path of ['/','/developers']) {
+    await page.goto(path);
+    await page.getByRole('button',{name:'Toggle menu',exact:true}).click();
+    await expect(page.getByRole('button',{name:'Toggle Theme',exact:true})).toBeVisible();
+    for(const href of await page.locator('header a,footer a').evaluateAll(links=>links.map(link=>link.getAttribute('href')).filter(Boolean))) {
+      expect(href).not.toMatch(/^\/(games|photo|3d|seo|design|animator|image|productivity|video)(\/|$)/);
+      if(href!.startsWith('/'))expect((await request.get(href!.split('#')[0]||'/')).status()).toBe(200);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(375);
+    const dark=await page.evaluate(()=>document.documentElement.classList.contains('dark'));
+    await page.getByRole('button',{name:'Toggle Theme',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.classList.contains('dark'))).toBe(!dark);
+    for(const href of ['/about','/contact','/privacy-policy','/terms-of-service','/disclaimer'])await expect(page.locator(`footer a[href="${href}"]`)).toHaveCount(1);
+    await page.getByRole('button',{name:'Toggle menu',exact:true}).click();
+    await page.getByRole('button',{name:'Toggle menu',exact:true}).click();
+    await expect(page.getByRole('button',{name:'Toggle Theme',exact:true})).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('Calculator hub breadcrumb and search navigate without client errors', async ({page}) => {
   const errors:string[]=[];
   page.on('pageerror',error=>errors.push(error.message));
