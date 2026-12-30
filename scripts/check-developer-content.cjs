@@ -46,13 +46,43 @@ if(process.argv.includes('--public')) {
    if(example.randomBytes || example.randomWords) Object.defineProperty(globalThis,'crypto',{configurable:true,value:{subtle:webcrypto.subtle,getRandomValues(array){array.set(example.randomBytes?Buffer.from(example.randomBytes,'base64url'):example.randomWords);return array;}}});
    try {
     let actual,error;
-    try {actual=await definition.transform({input:example.input||'',secondInput:example.secondInput||'',options:{...definition.defaultOptions,...example.options}});}catch(e){error=e.message;}
+    try {
+     if(tool.slug==='markdown-previewer') {
+      const {chromium,expect}=require('@playwright/test');
+      const browser=await chromium.launch();
+      try {
+       const context=await browser.newContext({permissions:['clipboard-read','clipboard-write'],viewport:{width:375,height:812}});
+       const page=await context.newPage(),requests=[],errors=[];
+       page.on('request',r=>{if(r.url().includes('resource.example.invalid'))requests.push(r.url());});
+       page.on('pageerror',e=>errors.push(e.message));
+       assert.equal((await page.goto((process.env.DEVELOPER_TEST_BASE_URL||'http://localhost:3105')+'/developers/markdown-previewer',{waitUntil:'domcontentloaded',timeout:180000})).status(),200);
+       await page.waitForFunction(()=>{const el=document.querySelector('textarea');return el&&Object.keys(el).some(k=>k.startsWith('__reactProps'));});
+       await page.locator('textarea').fill(example.input);
+       await expect(page.locator('.racira-page-container.pt-3 div.h-72')).toHaveJSProperty('innerHTML',example.output,{timeout:60000});
+       await page.getByRole('button',{name:'Copy output',exact:true}).click();
+       const output=(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n');
+       assert.deepEqual(requests,[],'Markdown preview requested a pasted resource URL');
+       assert.deepEqual(errors,[],'Markdown preview page errors');
+       actual={output,html:await page.locator('.racira-page-container.pt-3 div.h-72').innerHTML()};
+      } finally {await browser.close();}
+     } else actual=await definition.transform({input:example.input||'',secondInput:example.secondInput||'',options:{...definition.defaultOptions,...example.options}});
+    }catch(e){error=e.message;}
     if(example.error) assert(error && (example.anyError || (example.errorExact ? error===example.error : error.includes(example.error))),`${tool.slug}/${example.title}: expected error ${example.error}, got ${error||JSON.stringify(actual)}`);
     else {
      assert(!error,`${tool.slug}/${example.title}: ${error}`);
+     if(example.normalizeSvgId) {
+      const id=/clipPath id="([^"]+)"/.exec(actual.output)?.[1];
+      assert(id && actual.output.includes(`clip-path="url(#${id})"`),`${tool.slug}: SVG id/reference mismatch`);
+      assert.equal(actual.html,actual.output,'SVG preview and exported SVG differ');
+      actual={...actual,output:actual.output.replaceAll(id,'clip-demo'),html:actual.html.replaceAll(id,'clip-demo')};
+     }
      if(example.outputPrefix) assert(actual.output.startsWith(example.output),`${tool.slug}: output prefix mismatch: ${actual.output}`);
      else assert.equal(actual.output,example.output,`${tool.slug}/${example.title}`);
      if(example.html!==undefined) assert.equal(actual.html,example.html,`${tool.slug}: preview HTML mismatch`);
+     if(tool.slug==='esm-commonjs-converter') {
+      if(example.options.dir==='to-cjs') {const exports={};require('node:vm').runInNewContext(actual.output,{exports});assert.equal(exports.answer,42);}
+      else {const exported=await import('data:text/javascript;base64,'+Buffer.from(actual.output).toString('base64'));assert.equal(exported.default.answer,42);}
+     }
     }
     count++;
    }finally{if(native)Object.defineProperty(globalThis,'crypto',native);}

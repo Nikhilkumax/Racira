@@ -30,6 +30,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 11: Line Sorter, Duplicate Line Remover, Prisma Schema Formatter — PASS; 7 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-11-examples.log.
 
+- Batch 12: ESM / CommonJS Converter, Markdown Previewer, Markdown to HTML — PASS; 7 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-12-examples.log.
+
 ## Remaining
 
-Old batches 12–14. Batch B / old batch 15: NOT STARTED.
+Old batches 13–14. Batch B / old batch 15: NOT STARTED.

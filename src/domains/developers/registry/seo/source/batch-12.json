@@ -1,0 +1,149 @@
+{
+  "batch": 12,
+  "tools": [
+    {
+      "slug": "esm-commonjs-converter",
+      "name": "ESM / CommonJS Converter",
+      "description": "Convert a restricted set of ES module and CommonJS forms using a parser; unsupported semantics produce explicit errors.",
+      "overview": [
+        "Prepare a small Node module migration fixture in either direction: ESM → CommonJS or CommonJS → ESM. The converter parses source and rewrites supported imports/exports; it never runs pasted code. It deliberately rejects forms whose runtime semantics it cannot preserve confidently.",
+        "Supported ESM cases include selected default/named imports and const/function/class exports. CommonJS supports selected literal requires and simple top-level export assignments, including a single final module.exports assignment. Generated helpers and property descriptors preserve the supported export behavior; output may be more verbose than a manual rewrite."
+      ],
+      "steps": [
+        "Select ESM → CommonJS or CommonJS → ESM to match the source module format.",
+        "Paste the complete small module and wait for converted text or an explicit unsupported-syntax error.",
+        "Save the result with the correct extension/package type, then parse and run it in your project’s Node version with benign fixtures."
+      ],
+      "examples": [
+        {
+          "title": "Worked ESM named export",
+          "explanation": "The generated CommonJS module exposes answer as 42 via an enumerable getter. This is a small dependency-free migration fixture.",
+          "input": "export const answer = 42;",
+          "output": "\"use strict\";\nObject.defineProperty(exports, \"__esModule\", { value: true });\nObject.defineProperty(exports, Symbol.toStringTag, { value: \"Module\" });\nObject.defineProperty(exports, \"answer\", { enumerable: true, get: () => answer });\nconst answer = 42;",
+          "options": {
+            "dir": "to-cjs"
+          }
+        },
+        {
+          "title": "Worked CommonJS default export",
+          "explanation": "A single final module.exports object becomes an ES module default export. Its imported default object has answer equal to 42.",
+          "input": "module.exports = { answer: 42 };",
+          "output": "const __raciraModule2 = (0, ({ answer: 42 }));\nexport default __raciraModule2;",
+          "options": {
+            "dir": "to-esm"
+          }
+        },
+        {
+          "title": "Mutable export rejection",
+          "explanation": "A mutable binding is refused rather than converted into a misleading snapshot.",
+          "input": "export let counter = 0;",
+          "error": "Unsupported module syntax: mutable exports; only export const is supported",
+          "options": {
+            "dir": "to-cjs"
+          }
+        }
+      ],
+      "errors": [
+        "Dynamic imports, import.meta, await and ESM re-exports are outside the supported conversion subset. Namespace imports are also rejected.",
+        "Mixed or repeated CommonJS export assignments, wrapper-sensitive behavior and nonliteral requires can fail. This is not a bundler or a whole-project migration tool.",
+        "Dependency resolution and native Node ESM/CJS interoperability still depend on your runtime, package.json and file extensions; text conversion cannot configure those automatically."
+      ],
+      "faq": [
+        {
+          "question": "Does the module converter execute pasted source to discover its exports?",
+          "answer": "No. It uses a parser and static edits. Unsupported forms return errors instead of running the code or guessing at dynamic export behavior."
+        }
+      ],
+      "privacy": "ESM / CommonJS Converter treats pasted code as syntax. It does not execute imports, call require for dependencies named in your input or contact a package registry.",
+      "details": []
+    },
+    {
+      "slug": "markdown-previewer",
+      "name": "Markdown Previewer",
+      "description": "Preview resource-free sanitized Markdown HTML; images become alt text, link labels are non-clickable and raw HTML is escaped.",
+      "overview": [
+        "Inspect Markdown as a live reading preview while keeping pasted resource URLs inactive. Headings, emphasis, lists and other supported Markdown become sanitized HTML. Images become their alt text, links keep only their labels and raw HTML is escaped before sanitization.",
+        "The same sanitized HTML is used for preview, Copy output and Download. This differs deliberately from Markdown to HTML, which returns source HTML without this resource-free preview policy. Use Previewer when reviewing untrusted draft text without loading embedded images or opening its links."
+      ],
+      "steps": [
+        "Paste the Markdown draft into the textarea and wait for the rendered panel to settle.",
+        "Review headings and emphasis alongside image alt text, plain link labels and visibly escaped raw markup.",
+        "Use Copy output or Download to export the sanitized HTML shown by the preview pipeline."
+      ],
+      "examples": [
+        {
+          "title": "Worked resource-free reading preview",
+          "explanation": "The preview shows a Status heading, bold Ready, the text logo and Docs, then Raw <b>bold</b> literally. The exported HTML below contains no img or a element and makes no request to either sample resource URL.",
+          "input": "# Status\n\n**Ready**\n\n![logo](https://resource.example.invalid/logo.png)\n\n[Docs](https://resource.example.invalid/help)\n\nRaw <b>bold</b>",
+          "output": "<h1>Status</h1>\n<p><strong>Ready</strong></p>\n<p>logo</p>\n<p>Docs</p>\n<p>Raw &lt;b&gt;bold&lt;/b&gt;</p>\n",
+          "options": {},
+          "html": "<h1>Status</h1>\n<p><strong>Ready</strong></p>\n<p>logo</p>\n<p>Docs</p>\n<p>Raw &lt;b&gt;bold&lt;/b&gt;</p>\n"
+        },
+        {
+          "title": "Inline raw HTML stays literal",
+          "explanation": "A raw bold tag is escaped instead of granting the input control over preview markup.",
+          "input": "Raw <b>bold</b>",
+          "output": "<p>Raw &lt;b&gt;bold&lt;/b&gt;</p>\n",
+          "options": {},
+          "html": "<p>Raw &lt;b&gt;bold&lt;/b&gt;</p>\n"
+        }
+      ],
+      "errors": [
+        "A missing image is intentional: only its alt text is rendered. A link label is intentionally not clickable in this preview.",
+        "Sanitization removes unsupported tags/attributes and URLs; it is not a promise that exported HTML satisfies every destination’s content policy.",
+        "Empty Markdown produces an empty result. This is a Markdown renderer, not a grammar or spelling validator, so ordinary malformed-looking text may still render as text."
+      ],
+      "faq": [
+        {
+          "question": "Why are Markdown Previewer’s images replaced by text?",
+          "answer": "The renderer converts images to their alt text before a DOM parser sees a resource URL. That avoids embedded-resource requests and keeps the exported HTML consistent with the resource-free preview."
+        }
+      ],
+      "privacy": "Markdown Previewer avoids network fetches from pasted image/link URLs by removing resource elements before sanitization. Ordinary site assets still load independently; this claim concerns the document being previewed.",
+      "details": []
+    },
+    {
+      "slug": "markdown-to-html",
+      "name": "Markdown to HTML",
+      "description": "Convert Markdown automatically to HTML source with marked; raw HTML and resource attributes are retained in the exported text.",
+      "overview": [
+        "Generate HTML source for a document build or an editor integration. This page runs marked.parse and displays the resulting HTML as text, not as a rendered document. It preserves ordinary Markdown links and images as HTML elements and allows raw HTML through the Markdown conversion.",
+        "Unlike Markdown Previewer, this converter does not apply the resource-free sanitization policy. Copying or downloading the source does not render it here, but opening that output as HTML elsewhere can load resources or execute unsafe embedded content. Sanitize untrusted output for its destination before embedding it in a web page."
+      ],
+      "steps": [
+        "Paste Markdown, including any raw HTML you intentionally want retained.",
+        "Wait for automatic HTML source output; there is no Transform button on this page.",
+        "Copy or download the source and apply your publishing pipeline’s sanitization and content policy before rendering untrusted material."
+      ],
+      "examples": [
+        {
+          "title": "Worked HTML source export",
+          "explanation": "This source conversion keeps img, a and raw b markup. The tool displays these bytes as code; resource requests are not triggered by displaying the source text.",
+          "input": "# Status\n\n**Ready**\n\n![logo](https://resource.example.invalid/logo.png)\n\n[Docs](https://resource.example.invalid/help)\n\nRaw <b>bold</b>",
+          "output": "<h1>Status</h1>\n<p><strong>Ready</strong></p>\n<p><img src=\"https://resource.example.invalid/logo.png\" alt=\"logo\"></p>\n<p><a href=\"https://resource.example.invalid/help\">Docs</a></p>\n<p>Raw <b>bold</b></p>\n",
+          "options": {}
+        },
+        {
+          "title": "Simple publication fragment",
+          "explanation": "A short heading and paragraph become a reusable HTML fragment with trailing newlines.",
+          "input": "## Release\n\nShip **carefully**.",
+          "output": "<h2>Release</h2>\n<p>Ship <strong>carefully</strong>.</p>\n",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Raw script, event-handler or other HTML supplied by an untrusted author must not be treated as safe merely because Markdown conversion succeeded.",
+        "This tool is not an HTML document validator or a full site generator. It returns a fragment rather than inserting a doctype, head or publishing metadata.",
+        "A pasted image URL is emitted as an HTML attribute in source output. Later rendering that export is a separate action with different resource behavior."
+      ],
+      "faq": [
+        {
+          "question": "Is Markdown to HTML output sanitized like Markdown Previewer?",
+          "answer": "No. This page returns marked’s source conversion, including raw HTML. Previewer uses a separate restrictive rendering and sanitization pipeline."
+        }
+      ],
+      "privacy": "Markdown to HTML produces source text locally and displays it without rendering pasted resource elements. Review and sanitize the saved HTML before another application renders it.",
+      "details": []
+    }
+  ]
+}
