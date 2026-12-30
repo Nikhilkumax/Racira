@@ -7,5 +7,8 @@
   "jwt-decoder": "Inspect JWT header and payload JSON locally, preserving numeric tokens; decoding does not verify the signature or claims.",
   "hash-generator": "Compute SHA-1, SHA-256, SHA-384 or SHA-512 hexadecimal digests of UTF-8 text, including text loaded with Upload.",
   "hmac-generator": "Generate keyed HMAC hex output from UTF-8 text using SHA-1, SHA-256, SHA-384 or SHA-512 and a nonempty secret.",
-  "jwt-generator": "Create test JWTs with HS256 or none from a strict JSON object while preserving exact numeric tokens and claim order."
+  "jwt-generator": "Create test JWTs with HS256 or none from a strict JSON object while preserving exact numeric tokens and claim order.",
+  "json-formatter": "Pretty-print or minify strict JSON with exact numeric tokens, selectable indentation and duplicate-key errors.",
+  "json-validator": "Check strict JSON syntax and duplicate names automatically; inspect a formatted copy and value/key/UTF-8-byte counts.",
+  "json-escape-unescape": "Escape raw text as a JSON string body or decode an escaped body; output updates automatically without Transform."
 }

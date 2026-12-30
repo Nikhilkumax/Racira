@@ -18,6 +18,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 05: Hash Generator, HMAC Generator, JWT Generator — PASS; 13 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-05-examples.log.
 
+- Batch 06: JSON Formatter, JSON Validator, JSON Escape / Unescape — PASS; 11 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-06-examples.log.
+
 ## Remaining
 
-Old batches 06–14. Batch B / old batch 15: NOT STARTED.
+Old batches 07–14. Batch B / old batch 15: NOT STARTED.

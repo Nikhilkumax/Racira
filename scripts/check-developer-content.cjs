@@ -10,6 +10,7 @@ const files=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.test(s) &&
 const allFiles=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.test(s));
 const all=allFiles.flatMap(s=>JSON.parse(fs.readFileSync(path.join(sourceDir,s),'utf8')).tools);
 const selected=files.flatMap(s=>JSON.parse(fs.readFileSync(path.join(sourceDir,s),'utf8')).tools);
+assert(selected.length>0,'No authored tools selected; missing batch source cannot pass');
 const prose=new Map(),questions=new Map();
 for(const tool of all) {
  for(const text of [...tool.overview,...tool.steps,...tool.errors,...(tool.details||[]),tool.privacy,...tool.faq.map(f=>f.answer)]) {

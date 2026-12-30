@@ -1,0 +1,183 @@
+{
+  "batch": 6,
+  "tools": [
+    {
+      "slug": "json-formatter",
+      "name": "JSON Formatter",
+      "description": "Pretty-print or minify strict JSON with exact numeric tokens, selectable indentation and duplicate-key errors.",
+      "overview": [
+        "Make a compact API fixture readable, or remove layout whitespace before comparing a serialized payload. JSON Formatter accepts one strict JSON value, including an object, array or scalar. It preserves the original number tokens, so 9007199254740993 and 1e+30 are not rounded or rewritten through JavaScript Number.",
+        "Indentation choices are 2 spaces, 4 spaces, Tabs and Minified. Formatting keeps object key order; it is not sorting, schema validation or repair. String escapes may normalize while retaining the same string value. Duplicate decoded keys are rejected, including two names written with equivalent escapes."
+      ],
+      "steps": [
+        "Paste a single JSON document into the input panel.",
+        "Choose 2 spaces, 4 spaces, Tabs or Minified and wait for the output to update automatically.",
+        "Read any line/column error before copying the displayed formatted result or downloading it."
+      ],
+      "examples": [
+        {
+          "title": "Worked 2-space JSON",
+          "explanation": "This API fixture includes an unsafe-sized integer and an exponent token. Both spellings survive the selected formatting mode.",
+          "input": "{\"id\":9007199254740993,\"scale\":1e+30}",
+          "output": "{\n  \"id\": 9007199254740993,\n  \"scale\": 1e+30\n}",
+          "options": {
+            "indent": "2"
+          }
+        },
+        {
+          "title": "Worked 4-space JSON",
+          "explanation": "This API fixture includes an unsafe-sized integer and an exponent token. Both spellings survive the selected formatting mode.",
+          "input": "{\"id\":9007199254740993,\"scale\":1e+30}",
+          "output": "{\n    \"id\": 9007199254740993,\n    \"scale\": 1e+30\n}",
+          "options": {
+            "indent": "4"
+          }
+        },
+        {
+          "title": "Worked tab-indented JSON",
+          "explanation": "This API fixture includes an unsafe-sized integer and an exponent token. Both spellings survive the selected formatting mode.",
+          "input": "{\"id\":9007199254740993,\"scale\":1e+30}",
+          "output": "{\n\t\"id\": 9007199254740993,\n\t\"scale\": 1e+30\n}",
+          "options": {
+            "indent": "tab"
+          }
+        },
+        {
+          "title": "Worked minified JSON",
+          "explanation": "This API fixture includes an unsafe-sized integer and an exponent token. Both spellings survive the selected formatting mode.",
+          "input": "{\"id\":9007199254740993,\"scale\":1e+30}",
+          "output": "{\"id\":9007199254740993,\"scale\":1e+30}",
+          "options": {
+            "indent": "0"
+          }
+        },
+        {
+          "title": "Trailing-comma diagnosis",
+          "explanation": "The comma requests another object key, but the next character closes the object. The location identifies where parsing stops.",
+          "input": "{\"a\":1,}",
+          "error": "Invalid JSON: expected a quoted object key (line 1, column 8)",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Comments, trailing commas and single-quoted property names are not strict JSON and are not repaired by this formatter.",
+        "Input is limited to 2,000,000 JavaScript characters and 256 nesting levels; it is parsed in memory rather than streamed.",
+        "A blank textarea is not a JSON value. To format a blank string value, enter the two quote characters \"\"."
+      ],
+      "faq": [
+        {
+          "question": "Will JSON Formatter round a large identifier or normalize exponent notation?",
+          "answer": "No. Numeric tokens are retained verbatim. Formatting changes whitespace and may normalize equivalent string escapes, but it does not coerce numbers into binary floating-point values."
+        }
+      ],
+      "privacy": "JSON Formatter parses the pasted document in browser memory. Input is not put into the page URL; copied JSON and downloaded output remain wherever you save them.",
+      "details": []
+    },
+    {
+      "slug": "json-validator",
+      "name": "JSON Validator",
+      "description": "Check strict JSON syntax and duplicate names automatically; inspect a formatted copy and value/key/UTF-8-byte counts.",
+      "overview": [
+        "Check whether a response fixture is one syntactically valid JSON document before feeding it into another system. The validator updates automatically, produces a two-space formatted copy and reports values, object keys and UTF-8 input bytes. Large integer and decimal token spellings are preserved in that copy.",
+        "This validator checks grammar and duplicate decoded object keys. It does not apply JSON Schema, enforce required business fields, check an API contract or decide whether a number is safe in your runtime. A syntax-valid document can still be the wrong payload for your application."
+      ],
+      "steps": [
+        "Enter the full response body rather than a JavaScript variable assignment or a code fence.",
+        "Wait for the formatted copy and Valid JSON summary, or use the reported line/column to locate a syntax issue.",
+        "Copy the accepted JSON for the next step only after checking any separate schema or application requirements."
+      ],
+      "examples": [
+        {
+          "title": "Worked validation fixture",
+          "explanation": "A boolean and a list of two counts are valid JSON. The output is a formatted copy, not merely a success message.",
+          "input": "{\"ready\":true,\"counts\":[0,2]}",
+          "output": "{\n  \"ready\": true,\n  \"counts\": [\n    0,\n    2\n  ]\n}",
+          "options": {}
+        },
+        {
+          "title": "Duplicate-name rejection",
+          "explanation": "The second occurrence of x is rejected rather than silently overwriting the first value.",
+          "input": "{\"x\":1,\"x\":2}",
+          "error": "Invalid JSON: duplicate key \"x\" (line 1, column 11)",
+          "options": {}
+        },
+        {
+          "title": "Empty document diagnosis",
+          "explanation": "No document is different from the JSON null literal. Empty input reports a location at the first character.",
+          "input": "",
+          "error": "Invalid JSON: expected a JSON value (line 1, column 1)",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "An object with a quoted key written twice is invalid under this page’s stricter duplicate policy, even though some other parsers accept it.",
+        "The limits are 2,000,000 characters and 256 nesting levels; a very large valid document may need a local streaming validator elsewhere.",
+        "A UTF-8 byte count describes encoded input size. It is not a file encoding detector, and the values count includes the root container."
+      ],
+      "faq": [
+        {
+          "question": "Does Valid JSON mean my API request satisfies its schema?",
+          "answer": "No. It means the document passed this syntax and duplicate-name check. Required fields, field types and application constraints need your API’s schema validation separately."
+        }
+      ],
+      "privacy": "JSON Validator examines the current textarea locally. Its key/value counts describe the document; the tool does not submit it to a remote validation endpoint.",
+      "details": []
+    },
+    {
+      "slug": "json-escape-unescape",
+      "name": "JSON Escape / Unescape",
+      "description": "Escape raw text as a JSON string body or decode an escaped body; output updates automatically without Transform.",
+      "overview": [
+        "Prepare a text value for insertion inside JSON string quotes, or read the contents of an already escaped string body. Escape uses JSON.stringify and removes the outer quotes. Unescape adds those quotes around your input and parses the result. Neither mode is a general JSON document converter.",
+        "Use Escape when a log line contains quotes, backslashes or newlines. Use Unescape when you have only the characters between a JSON string’s outer quotes. Passing a whole quoted JSON string to Unescape supplies an extra pair of quotes and can fail."
+      ],
+      "steps": [
+        "Select Escape for ordinary text, or Unescape for the body of an encoded JSON string.",
+        "Paste the body into the textarea and let the automatic result settle; this page has no Transform button.",
+        "Copy the result, adding JSON’s outer quotes yourself only when embedding escaped output as a complete JSON string value."
+      ],
+      "examples": [
+        {
+          "title": "Worked escaped log text",
+          "explanation": "A real line break and embedded quotation marks become escape sequences without outer JSON quotes.",
+          "input": "Hello \"world\"\nNext",
+          "output": "Hello \\\"world\\\"\\nNext",
+          "options": {
+            "mode": "escape"
+          }
+        },
+        {
+          "title": "Worked unescaped body",
+          "explanation": "Start with the encoded body, not a complete quoted document. The result contains a real newline.",
+          "input": "Hello \\\"world\\\"\\nNext",
+          "output": "Hello \"world\"\nNext",
+          "options": {
+            "mode": "unescape"
+          }
+        },
+        {
+          "title": "Unknown string escape",
+          "explanation": "JSON has no backslash-q escape; the Unescape mode reports its own explicit error.",
+          "input": "\\q",
+          "error": "Not a valid escaped JSON string",
+          "options": {
+            "mode": "unescape"
+          }
+        }
+      ],
+      "errors": [
+        "A literal newline inside an escaped input body is invalid; encode it as backslash-n before using Unescape.",
+        "Escape can return an empty body for empty text. That is a legitimate empty-string body rather than proof that a JSON document was parsed.",
+        "Forward slash escaping is not required by JSON. Unicode characters may remain visible instead of being converted to Unicode escape sequences."
+      ],
+      "faq": [
+        {
+          "question": "Why does the escaped result omit surrounding quotation marks?",
+          "answer": "The tool intentionally returns a JSON string body. Add one pair of quotes only when you need to embed that body as a complete JSON string value; do not add another pair before using Unescape."
+        }
+      ],
+      "privacy": "JSON Escape / Unescape applies browser string encoding and parsing to the supplied text. It does not execute the decoded text as JavaScript or fetch URLs contained in that text.",
+      "details": []
+    }
+  ]
+}
