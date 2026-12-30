@@ -31,10 +31,19 @@ for (const tool of source.tools) {
   content[tool.slug] = {sections};
   descriptions[tool.slug] = tool.description;
 }
+for(const [slug,description] of Object.entries(source.metadata || {})) descriptions[slug]=description;
+for(const amendment of source.amendments || []) {
+  for(const replacement of amendment.replacements) {
+    const index=content[amendment.slug].sections.findIndex(s=>s.heading===replacement.heading && (!replacement.subHeading || s.subHeading===replacement.subHeading));
+    if(index<0) throw Error(`Missing amendment section ${amendment.slug}/${replacement.heading}`);
+    content[amendment.slug].sections[index]=replacement;
+  }
+}
 const nextContent=JSON.stringify(content)+'\n';
 const nextDescriptions=JSON.stringify(descriptions,null,2)+'\n';
 if(process.argv.includes('--check')) {
-  if(fs.readFileSync(contentPath,'utf8')!==nextContent || fs.readFileSync(descriptionsPath,'utf8')!==nextDescriptions) throw Error(`Batch ${batch} generated content drift; regenerate`);
+  const normalized=file=>fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
+  if(normalized(contentPath)!==nextContent || normalized(descriptionsPath)!==nextDescriptions) throw Error(`Batch ${batch} generated content drift; regenerate`);
 } else {
   fs.writeFileSync(contentPath,nextContent);
   fs.writeFileSync(descriptionsPath,nextDescriptions);

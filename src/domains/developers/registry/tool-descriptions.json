@@ -29,5 +29,8 @@
   "esm-commonjs-converter": "Convert a restricted set of ES module and CommonJS forms using a parser; unsupported semantics produce explicit errors.",
   "markdown-previewer": "Preview resource-free sanitized Markdown HTML; images become alt text, link labels are non-clickable and raw HTML is escaped.",
   "markdown-to-html": "Convert Markdown automatically to HTML source with marked; raw HTML and resource attributes are retained in the exported text.",
-  "svg-clip-path-generator": "Generate a complete SVG circle, triangle or star clip-path preview with matching unique IDs and references."
+  "svg-clip-path-generator": "Generate a complete SVG circle, triangle or star clip-path preview with matching unique IDs and references.",
+  "css-grid-generator": "Build a bounded CSS grid with 1–8 columns, 1–6 fixed-height rows and a 0–32px gap; preview and CSS declarations match.",
+  "uuid-generator": "Generate UUID v4 or 26-character ULID identifiers with secure randomness, whole-value case selection and counts from 1 to 1000.",
+  "quoted-printable-encoder": "Encode UTF-8 text as quoted-printable with 76-character line wrapping, or decode valid quoted-printable bytes back to UTF-8."
 }

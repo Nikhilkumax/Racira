@@ -73,7 +73,7 @@
       "examples": [
         {
           "title": "Worked resource-free reading preview",
-          "explanation": "The preview shows a Status heading, bold Ready, the text logo and Docs, then Raw <b>bold</b> literally. The exported HTML below contains no img or a element and makes no request to either sample resource URL.",
+          "explanation": "The preview shows a Status heading, bold Ready, the text logo and Docs, then literal raw bold-tag markup. The exported HTML below contains no image or link element and makes no request to either sample resource URL.",
           "input": "# Status\n\n**Ready**\n\n![logo](https://resource.example.invalid/logo.png)\n\n[Docs](https://resource.example.invalid/help)\n\nRaw <b>bold</b>",
           "output": "<h1>Status</h1>\n<p><strong>Ready</strong></p>\n<p>logo</p>\n<p>Docs</p>\n<p>Raw &lt;b&gt;bold&lt;/b&gt;</p>\n",
           "options": {},

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Disclaimer — Racira",
-  description: "Racira's disclaimer: our tools provide estimates for informational purposes only and do not constitute professional advice.",
+  description: "Understand Racira's tool-specific limits, the difference between exact conversions and estimates, and your responsibility to verify output.",
   alternates: {
     canonical: "/disclaimer",
   },
@@ -13,12 +13,15 @@ export const metadata: Metadata = {
 const Disclaimer = () => (
   <>
 <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Disclaimer" }]} />
-    <div className="racira-page-container py-8 max-w-3xl prose-finance">
+    <div className="racira-page-container py-8 prose-finance">
       <h1 className="text-3xl font-extrabold mb-6 text-foreground">Disclaimer</h1>
-      <p><strong>Last updated:</strong> February 12, 2026</p>
+      <p><strong>Last updated:</strong> December 30, 2026</p>
 
       <h2>General Information Only</h2>
-      <p>The information provided by Racira is for general informational and educational purposes only. Results produced by our tools are estimates based on the data you input and standard formulas.</p>
+      <p>The information provided by Racira is for general informational and educational purposes. Some calculators produce estimates or projections; encoders, parsers and formatters instead implement the specific transformations described on their pages. Their output can still be affected by unsupported input, implementation errors or destination-system behavior.</p>
+
+      <h2>Developer output and credentials</h2>
+      <p>Readable JSON, formatted SQL or a decoded token does not prove an application is correct or a credential is trusted. JWT decoding does not verify a signature; generated tokens and public demonstration keys are for testing. Review generated code, validate it in your project and apply your trusted backend's security checks before using output in production.</p>
 
       <h2>Not Financial Advice</h2>
       <p>Nothing on this website constitutes financial, investment, tax, legal, or other professional advice. You should not rely solely on our calculators to make financial decisions. Always consult with a qualified financial advisor, mortgage broker, or other appropriate professional before making significant financial commitments.</p>

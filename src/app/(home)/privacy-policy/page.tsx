@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 const PrivacyPolicy = () => (
   <>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
-    <div className="racira-page-container py-12 prose-finance max-w-4xl">
+    <div className="racira-page-container py-12 prose-finance">
       <h1 className="text-4xl font-extrabold mb-8 text-foreground">Privacy Policy</h1>
 
-      <p>Last updated: December 5, 2026</p>
+      <p>Last updated: December 30, 2026</p>
 
       <p>
         At Racira, we take your privacy seriously. This policy describes what data is
@@ -32,32 +32,17 @@ const PrivacyPolicy = () => (
         browser on your device without uploading or storing them on our servers.
       </p>
       <p>
-        A small number of features or routes make network requests outside pure
-        local-only processing:
+        Public Developer tools process pasted text and locally selected text files
+        in your browser. They do not add that input to the page URL or submit it
+        to a conversion server. This claim concerns tool input, not ordinary page
+        asset requests. Reset and Clear input do not erase clipboard copies,
+        downloads or all option fields, such as a secret-key option.
+      </p>
+      <p>
+        Some other site features require network activity. The Finance contact form
+        is described below. Voice model downloads are another example:
       </p>
       <ul>
-        <li>
-          <strong>Admin SEO scraping routes (<code>/api/seo/sieve/*</code>):</strong>{" "}
-          Protected by admin authentication and inaccessible to regular visitors, these
-          server routes forward admin-initiated scraping jobs to{" "}
-          <code>scrape.usesieve.com</code> and save job metadata in Supabase.
-        </li>
-        <li>
-          <strong>Subresource Integrity Generator (<code>/developers/subresource-integrity-generator</code>):</strong>{" "}
-          When you enter a resource URL, your browser fetches that URL directly from the
-          host you specify in order to compute its SHA hash locally.
-        </li>
-        <li>
-          <strong>WebSocket Tester (<code>/developers/websocket-tester</code>):</strong>{" "}
-          When you connect, your browser opens a direct WebSocket connection to the{" "}
-          <code>ws://</code> or <code>wss://</code> server URL you enter (pre-filled with{" "}
-          <code>wss://echo.websocket.org</code>) and exchanges only the messages you send.
-        </li>
-        <li>
-          <strong>Badge Generator (<code>/developers/badge-generator</code>):</strong>{" "}
-          Your browser requests a badge SVG image directly from <code>img.shields.io</code>{" "}
-          using the label, status text, and color embedded in the image URL path.
-        </li>
         <li>
           <strong>Voice Synthesis (<code>/voice</code>):</strong> Your browser downloads
           neural voice model files directly from <code>huggingface.co</code> on demand and
@@ -77,12 +62,13 @@ const PrivacyPolicy = () => (
 
       <h2>3. Cookies, Browser Storage, and Analytics</h2>
       <p>
-        Racira currently runs no analytics, advertising trackers, tracking pixels, session
-        recording, or browser fingerprinting scripts. This section will be updated if
-        analytics or advertising trackers are enabled in the future.
+        Racira's own analytics helpers currently do not send events to an external
+        analytics service. Browsing still involves requests to our hosting provider,
+        static asset providers and, where configured, Google's AdSense integration.
+        Those requests can include your IP address, requested URL and browser headers.
       </p>
       <p>
-        Rather than setting tracking cookies, our tools store preferences and working state
+        Our tools store preferences and working state
         locally on your device using your browser&apos;s <code>localStorage</code>,{" "}
         <code>sessionStorage</code>, <code>IndexedDB</code>, or Origin Private File System
         (OPFS) &mdash; including dark/light theme choices (<code>rc-theme</code>,{" "}
@@ -104,13 +90,21 @@ const PrivacyPolicy = () => (
 
       <h2>4. Advertising</h2>
       <p>
-        Ad scripts are currently disabled in our site configuration and no ad trackers are
-        active. If ads are enabled in the future, we may display advertisements on our
-        website, including ads served by Google AdSense. Third-party vendors, including
-        Google, use cookies to serve ads based on a user&apos;s prior visits to this
+        Racira integrates Google AdSense for site verification and advertising.
+        Google's script may load depending on site configuration and page availability;
+        the absence of a visible ad does not mean all ad-related requests are disabled.
+        Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this
         website and other websites. Google&apos;s use of advertising cookies enables it and
         its partners to serve ads to you based on your visits to this site and/or other
         sites on the Internet.
+      </p>
+      <p>
+        Advertising availability and consent choices can vary by location. Where
+        consent is required, personalized advertising must depend on an applicable
+        consent choice. Changing browser cookie settings or clearing site data can
+        affect stored preferences. Google's privacy information explains its use of
+        partner-site data:{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" className="text-primary hover:underline">How Google uses information from sites that use its services</a>.
       </p>
       <p>
         You may opt out of personalized advertising by visiting Google&apos;s Ads Settings at{" "}
@@ -151,10 +145,6 @@ const PrivacyPolicy = () => (
         <li>
           <code>unpkg.com</code> &mdash; Phosphor icon stylesheet inside the PDF editor
           viewer.
-        </li>
-        <li>
-          <code>img.shields.io</code> &mdash; badge SVGs requested by the developer Badge
-          Generator tool.
         </li>
       </ul>
       <p>

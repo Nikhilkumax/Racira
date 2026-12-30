@@ -7,7 +7,7 @@
     "dev": "next dev -p 3002",
     "prebuild": "node scripts/copy-ffmpeg-core.cjs && node scripts/check-operator.mjs && node _scripts/adsense-verify-check.mjs && node scripts/validate-color-seo.mjs && node scripts/validate-color-seo-json.mjs && node scripts/color-seo-drift-check.mjs && node scripts/validate-typography-seo.mjs && node scripts/validate-typography-seo-json.mjs && node scripts/typography-seo-drift-check.mjs && node scripts/validate-audio-seo.mjs && node scripts/validate-audio-seo-json.mjs && node scripts/audio-seo-drift-check.mjs && node scripts/validate-audio-seo-render.mjs && node scripts/validate-writing-seo.mjs && node scripts/validate-writing-seo-json.mjs && node scripts/writing-seo-drift-check.mjs && node scripts/validate-writing-seo-render.mjs && npx tsx scripts/generate-live-manifest.ts && npm run calculator:check-loaders && npm run developers:check-loaders",
     "developers:generate-loaders": "tsx scripts/generate-developer-loaders.ts",
-    "developers:check-loaders": "tsx scripts/generate-developer-loaders.ts --check && tsx scripts/check-developer-loading.ts",
+    "developers:check-loaders": "tsx scripts/generate-developer-loaders.ts --check && tsx scripts/check-developer-loading.ts && npm run developers:check-content",
     "calculator:generate-loaders": "tsx scripts/generate-calculator-loaders.ts",
     "calculator:check-loaders": "tsx scripts/generate-calculator-loaders.ts --check && tsx scripts/check-calculator-loading.ts",
     "manifest:check": "npx tsx scripts/generate-live-manifest.ts --check",
@@ -42,7 +42,8 @@
     "postinstall": "patch-package && node scripts/patch-lamejs.cjs && node scripts/copy-ffmpeg-core.cjs",
     "prepare": "husky",
     "qa:visual": "node _scripts/run-visual-qa-ci.mjs",
-    "gen:voices": "node scripts/generate-voice-catalog.mjs"
+    "gen:voices": "node scripts/generate-voice-catalog.mjs",
+    "developers:check-content": "node scripts/check-developer-content.cjs --public --static"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

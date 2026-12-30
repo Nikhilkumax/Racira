@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 const TermsOfService = () => (
   <>
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]} />
-    <div className="racira-page-container py-8 max-w-3xl prose-finance">
+    <div className="racira-page-container py-8 prose-finance">
       <h1 className="text-3xl font-extrabold mb-6 text-foreground">Terms of Service</h1>
-      <p><strong>Last updated:</strong> August 14, 2026</p>
+      <p><strong>Last updated:</strong> December 30, 2026</p>
 
       <h2>Acceptance of Terms</h2>
       <p>
@@ -26,10 +26,12 @@ const TermsOfService = () => (
       <h2>Use of Our Tools</h2>
       <p>
         Racira provides a suite of browser-based tools across multiple categories,
-        including calculators, PDF utilities, image and design tools, voice synthesis,
-        developer utilities, SEO tools, games, and more. Our tools are provided for
-        informational, educational, and general utility purposes. Results produced by our
-        tools are estimates based on the information you provide and standard formulas.
+        including calculators, PDF, audio, color, typography, writing, CAD, developer
+        utilities and voice synthesis, alongside the Finance editorial section.
+        Only features available on public pages are offered; hidden or retired pages
+        are not promises of an available service. Tools are provided for informational,
+        educational and general utility purposes. Projections may be estimates, while
+        formatters, encoders and parsers follow their stated supported behavior and limits.
         They do not constitute financial, investment, tax, legal, medical, or other
         professional advice.
       </p>
@@ -52,8 +54,11 @@ const TermsOfService = () => (
 
       <h2>Intellectual Property</h2>
       <p>
-        All content, design, and code on Racira is the property of Racira and is
-        protected by applicable intellectual property laws.
+        Racira's original content, design and code are protected by applicable
+        intellectual property laws. Third-party libraries, fonts, assets and other
+        materials retain their respective ownership and license terms. You retain
+        your rights in material you supply; using a converter does not transfer
+        ownership of that input to Racira or remove third-party rights in it.
       </p>
 
       <h2>Limitation of Liability</h2>

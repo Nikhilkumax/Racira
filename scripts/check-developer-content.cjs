@@ -29,13 +29,31 @@ for(const tool of all) {
 if(process.argv.includes('--public')) {
  const {DEVELOPER_ALLOWLIST}=require('../src/domains/developers/allowlist.ts');
  const content=JSON.parse(fs.readFileSync('src/domains/developers/registry/tool-seo.json','utf8'));
- const blocks=new Map();
+ const descriptions=JSON.parse(fs.readFileSync('src/domains/developers/registry/tool-descriptions.json','utf8'));
+ assert.deepEqual(all.map(t=>t.slug).sort(),DEVELOPER_ALLOWLIST.filter(s=>!['css-grid-generator','uuid-generator','quoted-printable-encoder'].includes(s)).sort(),'The 31 Batch A tools must be covered exactly once');
+ assert.equal(new Set(DEVELOPER_ALLOWLIST.map(slug=>descriptions[slug])).size,34,'Public descriptions must be unique');
+ for(const slug of DEVELOPER_ALLOWLIST)assert(descriptions[slug],`Missing useful metadata for ${slug}`);
+ const blocks=new Map(),publicQuestions=new Map();
+ const question=(text,slug)=>{
+  const normalized=text.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  assert(!publicQuestions.has(normalized)||publicQuestions.get(normalized)===slug,`Repeated public FAQ question: ${slug} and ${publicQuestions.get(normalized)}`);
+  publicQuestions.set(normalized,slug);
+ };
+ for(const slug of DEVELOPER_ALLOWLIST)for(const section of content[slug].sections) {
+  if(section.subHeading?.endsWith('?'))question(section.subHeading,slug);
+  for(const block of section.content||[])for(const match of (block.text||'').matchAll(/<h3>(.*?)<\/h3>/gs))question(match[1],slug);
+ }
  for(const slug of DEVELOPER_ALLOWLIST) for(const section of content[slug].sections) for(const block of section.content||[]) {
   if(block.type!=='paragraph')continue;
   const text=block.text.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
   if(text.length<25)continue;
   assert(!blocks.has(text)||blocks.get(text)===slug,`Repeated public paragraph/FAQ: ${slug} and ${blocks.get(text)}`);blocks.set(text,slug);
  }
+ for(const file of allFiles)require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'apply-developer-content-batch.cjs'),file.slice(6,8),'--check'],{stdio:'pipe'});
+}
+if(process.argv.includes('--static')) {
+ console.log(`PASS: authored coverage, distinct metadata, generated-source parity and unique prose/FAQs (${all.length} rewritten tools; 34 public entries when --public is set)`);
+ process.exit(0);
 }
 (async()=>{
  let count=0;
@@ -82,6 +100,14 @@ if(process.argv.includes('--public')) {
      if(tool.slug==='esm-commonjs-converter') {
       if(example.options.dir==='to-cjs') {const exports={};require('node:vm').runInNewContext(actual.output,{exports});assert.equal(exports.answer,42);}
       else {const exported=await import('data:text/javascript;base64,'+Buffer.from(actual.output).toString('base64'));assert.equal(exported.default.answer,42);}
+     }
+     if(tool.slug==='json-to-typescript') {
+      const ts=require('typescript'),file=path.resolve('developer-example.ts').replace(/\\/g,'/');
+      const options={noEmit:true,strict:true,skipLibCheck:true,target:ts.ScriptTarget.ES2020,types:[]};
+      const host=ts.createCompilerHost(options),read=host.getSourceFile.bind(host);
+      host.getSourceFile=(name,version,...rest)=>name.replace(/\\/g,'/')===file?ts.createSourceFile(file,actual.output,version,true):read(name,version,...rest);
+      const diagnostics=ts.getPreEmitDiagnostics(ts.createProgram([file],options,host));
+      assert.equal(diagnostics.length,0,ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCanonicalFileName:n=>n,getCurrentDirectory:()=>process.cwd(),getNewLine:()=> '\n'}));
      }
     }
     count++;

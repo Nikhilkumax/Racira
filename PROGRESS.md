@@ -36,4 +36,22 @@ PASS in this log means the documented examples and content checks passed, not th
 
 ## Remaining
 
-Old batches 14–14. Batch B / old batch 15: NOT STARTED.
+Batch A content work (old batches 03–14) is complete locally. Batch B / old batch 15: NOT STARTED.
+
+## Batch 14 and local integration
+
+- Batch 14 content/metadata: PASS. About qualifies browser processing and Finance contact submissions; Contact requests synthetic reproductions and qualifies response timing; Terms distinguishes original and third-party materials and public scope; Disclaimer distinguishes exact tools from projections; Privacy removes hidden Developer-feature claims and no longer asserts that all ad scripts are disabled. Metadata is distinct and accurate for all 34 public tools. CSS Grid/UUID privacy and stale FAQs/claims were corrected without changing either implementation.
+- `npm run developers:check-content`: PASS. Checks exact coverage of the 31 rewrites, metadata for all 34 public tools, generated/source parity, repeated public paragraphs and FAQ questions. It is part of `developers:check-loaders`, already invoked by prebuild.
+- `node --test src/lib/developers/__tests__/content-validation.test.cjs`: PASS, 5 tests, including negative fixtures for copied paragraphs, repeated FAQ questions and stale metadata, plus CRLF checkout compatibility.
+- `node scripts/check-developer-content.cjs --public`: PASS, all 99 documented examples against the actual definitions; Markdown Previewer uses a real browser because its sanitizer requires a DOM. TypeScript examples compile independently; both module examples execute with the documented exports; SVG IDs/references are checked before normalizing variable IDs for comparison.
+- `e2e/developers-content-batch-a.test.ts`: 31 tool tests plus trust-page test. The final browser run passed all 32 at 375px, including documented outputs, nonempty-result clipboard/download comparisons, metadata, resource-free Markdown behavior, SSR headings and unchanged URLs. An initial run hit an incorrectly escaped CSS selector in this new harness; it was corrected before the passing runs. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/content-browser-final.log and content-browser-results.json.
+- Full `tsc --noEmit`: PASS, exit 0. `developers:check-loaders`: PASS. Logs are under C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/.
+- Isolated committed-tree production build: PASS, 868 generated pages, exit 0, prebuild/postbuild gates passed. Built HTML for all 31 rewritten Developer tools contains its explanations, descriptions and all 99 documented result snippets. Isolated sitemap reconciliation also passed with no duplicates. Evidence: isolated-build.log, production-content-smoke.json and isolated-sitemap-check.log under the audit directory. Validation used commit 9adb37cb before this progress-only update; runtime source is identical. This is normal integration validation, not the deferred full 34-tool Batch B matrix.
+
+## Consent and remaining verification
+
+EEA, UK and Switzerland IP-egress testing, AdSense account-side CMP certification/configuration, acceptance/rejection/preferences/revocation and personalized-request sequencing: NOT TESTED. No verified regional egress or account session is available. Browser locale/geolocation would not establish these facts. A single available-egress observation of the production Developer hub saw no ad script, verification meta, TCF API or consent dialog during the observation window; this does not prove ad/CMP behavior in other regions or a current violation.
+
+Google's current publisher requirements: https://support.google.com/adsense/answer/13554116?hl=en. Google advertising privacy-disclosure guidance: https://support.google.com/adsense/answer/1348695?hl=en. The content changes do not implement a CMP or change ad configuration. Regional/account verification remains open before any claim of consent readiness.
+
+Quoted Printable Encoder remains NOT TESTED for its deferred matrix. CSS Grid/UUID have prior passing live functional regressions; this batch only amends their metadata/disclosures. Full 34-tool release testing, all hidden URLs and re-audit remain Batch B. No email was sent to test delivery. Calculator remains unchanged. Do not push or deploy these local commits.

@@ -1,0 +1,81 @@
+{
+  "batch": 14,
+  "tools": [],
+  "metadata": {
+    "css-grid-generator": "Build a bounded CSS grid with 1–8 columns, 1–6 fixed-height rows and a 0–32px gap; preview and CSS declarations match.",
+    "uuid-generator": "Generate UUID v4 or 26-character ULID identifiers with secure randomness, whole-value case selection and counts from 1 to 1000.",
+    "quoted-printable-encoder": "Encode UTF-8 text as quoted-printable with 76-character line wrapping, or decode valid quoted-printable bytes back to UTF-8."
+  },
+  "amendments": [
+    {
+      "slug": "css-grid-generator",
+      "replacements": [
+        {
+          "heading": "Privacy & Security",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "CSS Grid Generator computes cell counts and CSS from three numeric controls in browser memory. The preview uses built-in numbered cells; it does not load external content or send your grid settings to a generation service."
+            }
+          ]
+        },
+        {
+          "heading": "Frequently Asked Questions",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "<h3>How many cells can CSS Grid Generator preview?</h3><p>At most 48: eight columns multiplied by six rows. Every row is explicitly 48px high, so the CSS reproduces the shown track heights.</p>"
+            },
+            {
+              "type": "paragraph",
+              "text": "<h3>Why did the CSS Grid preview disappear after editing a control?</h3><p>An empty, fractional or out-of-range control is invalid. Restore a whole number within the displayed range to show the preview and exported declarations again.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "uuid-generator",
+      "replacements": [
+        {
+          "heading": "Privacy & Security",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "UUID Generator uses browser randomness and the current clock locally. ULIDs expose their millisecond creation timestamp by design; neither UUIDs nor ULIDs are access credentials. Clipboard copies and downloads can persist after the generator page closes."
+            }
+          ]
+        },
+        {
+          "heading": "Why Use UUID Generator",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "UUIDs and ULIDs let independent clients generate record identifiers without allocating a central counter. Collision probability is very small, not zero; retain database uniqueness constraints where required. ULIDs with a consistent text case sort by timestamp across distinct milliseconds, but this generator does not impose order within the same millisecond. Choose a storage representation that your actual database and API support."
+            }
+          ]
+        },
+        {
+          "heading": "Frequently Asked Questions",
+          "subHeading": "What's the difference between UUID v4 and ULID?",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "UUID v4 has 122 random bits plus fixed version and variant bits. ULID encodes a 48-bit millisecond timestamp and 80 random bits in Crockford Base32. The ULID timestamp supports ordering across milliseconds; the random suffix in this tool is not monotonic."
+            }
+          ]
+        },
+        {
+          "heading": "",
+          "subHeading": "Is this compatible with databases?",
+          "content": [
+            {
+              "type": "paragraph",
+              "text": "Database support depends on the chosen type and client library. Store UUIDs with a supported UUID or binary/text representation; store ULIDs as 26-character text or a deliberately converted 128-bit representation. Confirm collation, case and uniqueness behavior in the destination rather than assuming every database handles both formats identically."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

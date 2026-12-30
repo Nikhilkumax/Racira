@@ -11,7 +11,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us — Racira",
-  description: "Learn more about Racira, our mission, and the tools we build.",
+  description: "Meet Racira's operator, learn how its browser tools process input, and find privacy details and a way to report errors.",
   alternates: {
     canonical: "/about",
   },
@@ -35,9 +35,12 @@ const About = () => (
 
         <h2>How our tools are built and checked</h2>
         <p>
-          All tools on {SITE_NAME} run directly in your browser using client-side code
-          with no login or account required. Inputs, files, and calculations stay on
-          your device. If you spot a bug or calculation error in any tool, please
+          Public Developer utilities on {SITE_NAME} process tool input in your browser
+          without a login. This is not a claim that every part of the website is
+          offline: pages load hosted assets, and the Finance contact form submits
+          the information you choose to send. See our{" "}
+          <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>{" "}
+          for network, storage and advertising disclosures. If you spot a bug or tool error, please
           report it to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
             {CONTACT_EMAIL}
@@ -57,23 +60,25 @@ const About = () => (
         <p>
           Racira spans multiple focused tool ecosystems — calculators for finance, health, math,
           and everyday life; PDF utilities; color and typography tools; voice synthesis;
-          developer utilities; writing tools; and CAD drafting helpers. Each tool is built to
-          work in your browser, with your data staying on your device.
+          developer utilities; writing tools; and CAD drafting helpers. Available tools
+          and supported features are described on their public category and tool pages.
         </p>
 
         <h2>Our Commitment to Accuracy and Quality</h2>
         <p>
           We care about correctness. Our calculators use standard, industry-recognized
           formulas, and we test our tools to keep them reliable. That said, we want to be
-          transparent: results are estimates intended for informational and educational
-          purposes. They do not constitute professional advice, and actual outcomes may
-          differ based on your specific situation.
+          transparent: calculated projections depend on their assumptions, while exact
+          encoders, formatters and parsers have their own supported syntax and limits.
+          Tool output is not professional advice; verify it for your intended use.
         </p>
 
         <h2>Privacy First</h2>
         <p>
-          Your data never has to leave your browser. We do not store, transmit, or share
-          the content you process with our tools. Privacy is a core part of how we build.
+          Local input processing helps avoid unnecessary uploads. It does not prevent
+          ordinary page requests, third-party assets, clipboard retention or files you
+          download. Contact messages and any features with network activity are covered
+          separately in the Privacy Policy. Avoid using real credentials in test examples.
         </p>
 
         <h2>Long-Term Vision</h2>
