@@ -88,6 +88,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
   const onRunClick = () => run();
 
   const copyOutput = async () => {
+    if (running) { toast.error("Wait for processing to finish"); return; }
     const text = result.output ?? "";
     if (!text && !result.html) {
       toast.error("Nothing to copy");
@@ -107,6 +108,9 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
     const file = e.target.files?.[0];
     if (!file) return;
     const version = ++upload.current;
+    computation.current++;
+    setResult(EMPTY);
+    setRunning(true);
     const reader = new FileReader();
     reader.onload = () => {
       if (version !== upload.current) return;
@@ -128,6 +132,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
   };
 
   const download = () => {
+    if (running) { toast.error("Wait for processing to finish"); return; }
     const text = result.output ?? "";
     if (!text && !result.html) {
       toast.error("Nothing to download");

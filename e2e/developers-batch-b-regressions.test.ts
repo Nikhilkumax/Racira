@@ -1,4 +1,24 @@
 import {test,expect} from '@playwright/test';
+
+test('upload immediately invalidates the previous result and shows processing feedback', async ({page}, info) => {
+  await page.addInitScript(() => {
+    const read = FileReader.prototype.readAsArrayBuffer;
+    FileReader.prototype.readAsArrayBuffer = function(file) { setTimeout(() => read.call(this,file),1500); };
+  });
+  await page.goto('/developers/yaml-validator');
+  await page.locator('textarea').fill('a: 1');
+  const root=page.locator('.racira-page-container.pt-3');
+  await expect(root.locator('pre')).toHaveText('✓ Valid YAML');
+  await page.locator('input[type=file]').setInputFiles({name:'next.yaml',mimeType:'text/plain',buffer:Buffer.from('items: [1, 2]')});
+  await expect(root).toContainText('Computing');
+  await expect(root.locator('pre')).toHaveCount(0);
+  await page.getByRole('button',{name:'Copy output',exact:true}).click();
+  await expect(page.getByText('Wait for processing to finish',{exact:true})).toBeVisible();
+  await expect(root.locator('pre')).toHaveText('✓ Valid YAML');
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download',exact:true}).click()]);
+  const file=info.outputPath('validated.txt');await download.saveAs(file);
+  expect((await import('node:fs')).readFileSync(file,'utf8')).toBe('✓ Valid YAML');
+});
 import {createHash} from 'node:crypto';
 test('an older asynchronous hash cannot overwrite the current input',async({page})=>{
  await page.addInitScript(()=>{const digest=crypto.subtle.digest.bind(crypto.subtle);crypto.subtle.digest=async(algorithm,data)=>{const value=await digest(algorithm,data);if(new TextDecoder().decode(data as ArrayBuffer)==='older input'){(window as any).__olderStarted=true;await new Promise(resolve=>setTimeout(resolve,1200));}return value;};});
