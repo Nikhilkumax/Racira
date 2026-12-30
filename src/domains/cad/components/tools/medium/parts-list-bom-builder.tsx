@@ -23,7 +23,8 @@ export default function PartsListBomBuilder() {
 
   const parsed = rows.map((r) => ({ ...r, qtyv: parseFloat(r.qty) }));
   const lines = parsed.filter((r) => r.part.trim() !== "");
-  const total = lines.reduce((s, r) => s + (Number.isFinite(r.qtyv) ? r.qtyv : 0), 0);
+  const hasInvalidQty = lines.some((r) => !Number.isFinite(r.qtyv) || r.qtyv < 0);
+  const total = hasInvalidQty ? NaN : lines.reduce((s, r) => s + r.qtyv, 0);
 
   const setCell = (i: number, k: keyof Row, v: string) =>
     setRows((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
@@ -123,12 +124,17 @@ export default function PartsListBomBuilder() {
           Item numbers are assigned automatically in row order. Empty part names are excluded
           from the totals and the CSV export.
         </p>
+        {hasInvalidQty && (
+          <p data-testid="neg-qty-error" className="mt-2 text-xs font-medium text-destructive">
+            Quantities must be 0 or greater. Fix negative or blank quantities to compute totals.
+          </p>
+        )}
       </Panel>
       <Panel>
         <PanelTitle>Totals & export</PanelTitle>
         <ResBox>
           <Res name="lines" label="Line items" value={String(lines.length)} />
-          <Res name="total" label="Total quantity" value={String(total)} />
+          <Res name="total" label="Total quantity" value={Number.isFinite(total) ? String(total) : "—"} />
         </ResBox>
         <div className="mt-3 flex items-center gap-2">
           <Btn testid="copy-csv" onClick={copy}>Copy CSV</Btn>

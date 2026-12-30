@@ -27,7 +27,8 @@ export default function CoordinateInputTool() {
   const tv = parseFloat(theta);
 
   const cartOk = Number.isFinite(xv) && Number.isFinite(yv);
-  const polOk = Number.isFinite(rv) && Number.isFinite(tv);
+  const negPolarR = mode === "polar" && Number.isFinite(rv) && rv < 0;
+  const polOk = Number.isFinite(rv) && rv >= 0 && Number.isFinite(tv);
 
   const rOut = cartOk ? Math.hypot(xv, yv) : NaN;
   const thetaOut = cartOk ? norm360((Math.atan2(yv, xv) * 180) / Math.PI) : NaN;
@@ -70,6 +71,11 @@ export default function CoordinateInputTool() {
             onChange={setUnit}
             options={["mm", "cm", "m", "in", "ft"].map((u) => ({ value: u, label: u }))}
           />
+          {negPolarR && (
+            <p data-testid="neg-r-error" className="text-xs font-medium text-destructive">
+              Polar radius r must be 0 or greater. To point in the opposite direction, add 180° to the angle.
+            </p>
+          )}
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           The classic check: (30, 40) must give r = 50 and θ = 53.13°; entering r = 50 with

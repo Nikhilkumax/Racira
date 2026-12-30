@@ -8,6 +8,7 @@ import {
 import {
   exportDxf, exportSvg, type Pt, type Shape,
 } from "@/domains/cad/lib/sketch-export";
+import { withPngPhysPixelsPerMeter } from "@/domains/cad/lib/png-phys";
 
 type Tool = "select" | "line" | "rect" | "circle" | "polyline";
 
@@ -322,9 +323,17 @@ export function SketchTool() {
 
   const exportPNG = () => {
     const c = canvasRef.current; if (!c) return;
-    const url = c.toDataURL("image/png");
-    const a = document.createElement("a");
-    a.href = url; a.download = "racira-cad-sketch.png"; a.click();
+    const dpr = window.devicePixelRatio || 1;
+    // 200 CSS px = 100 mm (0.1 m) => 2000 * dpr physical PNG pixels per meter.
+    const ppu = Math.round(2000 * dpr);
+    c.toBlob(async (b) => {
+      if (!b) return;
+      const tagged = await withPngPhysPixelsPerMeter(b, ppu);
+      const url = URL.createObjectURL(tagged);
+      const a = document.createElement("a");
+      a.href = url; a.download = "racira-cad-sketch.png"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }, "image/png");
   };
 
   const downloadText = (content: string, filename: string, mime: string) => {
@@ -397,11 +406,10 @@ export function SketchTool() {
                 <button
                   key={b.id}
                   onClick={() => { setTool(b.id); setDraft(null); }}
-                  className={`flex flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-[11px] transition-colors ${
-                    active
+                  className={`flex flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-[11px] transition-colors ${active
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-background text-foreground hover:bg-accent"
-                  }`}
+                    }`}
                 >
                   <Icon className="h-4 w-4" />
                   {b.label}
@@ -484,4 +492,4 @@ export function SketchTool() {
       </div>
     </div>
   );
-}
+}

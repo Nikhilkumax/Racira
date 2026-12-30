@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
+import { withPngPhysDpi } from "@/domains/cad/lib/png-phys";
 import { FormGrid, Num, NumField, Panel, PanelTitle, Radios, Res, ResBox, Row, SliderNum, fmtTrim } from "./ui";
 import { UNIT_GROUPS, unitOptionLabel } from "../shared/length-units";
 // All scale/geometry math lives in a React-free module so there is exactly one
@@ -35,16 +36,11 @@ function renderBarSvg(
   const h = bar.barHeightMm + 10 + margin * 2; // extra space for labels
   const color = p.color || "#334155";
 
-  // On-screen zoom. The drawing's natural size IS the bar's paper size in mm
-  // (e.g. 104 × 18 units), which renders as a tiny sliver with unreadable
-  // 3-unit tick labels. Scaling the SVG viewport ×4 leaves the geometry (and
-  // every export) untouched while making the preview legible; a bar wider
-  // than the panel scrolls inside its overflow-x-auto wrapper.
-  const ZOOM = 4;
-
+  // The SVG's natural width/height are in mm, matching viewBox (1:1 physical
+  // paper units), so exported SVG files open at true scale in CAD/vector apps.
   const parts: string[] = [];
   const scaleLabel = buildScaleLabel(bar.scale, p);
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${+(w * ZOOM).toFixed(3)}" height="${+(h * ZOOM).toFixed(3)}" role="img" aria-label="Scale bar at ${scaleLabel}">`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${+w.toFixed(3)}mm" height="${+h.toFixed(3)}mm" role="img" aria-label="Scale bar at ${scaleLabel}">`);
 
   if (p.barStyle === "double-row") {
     // Alternating filled blocks — two rows
@@ -115,8 +111,8 @@ function exportPng(svgStr: string, scale = 4) {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0);
-    canvas.toBlob((b) => {
-      if (b) downloadBlob(b, "scale-bar.png");
+    canvas.toBlob(async (b) => {
+      if (b) downloadBlob(await withPngPhysDpi(b, 96 * scale), "scale-bar.png");
       URL.revokeObjectURL(url);
     }, "image/png");
   };
@@ -291,12 +287,16 @@ function exportDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
 
   // ── TEXT labels ──────────────────────────────────────────────────────────
   for (const l of bar.labels) {
+    const just = l.pos === 0 ? 0 : l.pos >= bar.totalPaperMm - 0.1 ? 2 : 1;
     push(0, "TEXT");
     push(8, "SCALE_BAR_OUTLINE");
     push(10, mg + l.pos); push(20, y0 + hh + 3); push(30, 0);
+    if (just !== 0) {
+      push(11, mg + l.pos); push(21, y0 + hh + 3); push(31, 0);
+    }
     push(40, 2.5); // text height in mm
     push(1, l.text);
-    push(72, l.pos === 0 ? 0 : l.pos >= bar.totalPaperMm - 0.1 ? 2 : 1); // justification
+    push(72, just); // justification
   }
 
   endsec();
@@ -398,8 +398,14 @@ export default function ScaleBarTool() {
   // would contradict the bar's own stated bounds and the step count would
   // pretend the divisions fit. So the result — readout, preview and downloads —
   // stays withheld, with an explanation in its place, until the input is fixed.
+  const manualRange = manualRangeMax(unit, bar?.scale ?? null);
+  const manualRowInvalid = stepMode === "manual" && stepRows.some((r) => {
+    if (r.value.trim() === "") return false;
+    const v = parseFloat(r.value);
+    return !Number.isFinite(v) || v <= 0 || (manualRange !== null && v > manualRange);
+  });
   const segInvalid = bar !== null && !bar.segFits;
-  const manualInvalid = bar !== null && !bar.manualFits;
+  const manualInvalid = (bar !== null && !bar.manualFits) || manualRowInvalid;
   const resultInvalid = segInvalid || manualInvalid;
   const svgStr = useMemo(
     () => (bar && !resultInvalid ? renderBarSvg(bar, params) : ""),
@@ -489,7 +495,7 @@ export default function ScaleBarTool() {
   }, [bar]);
 
   // Manual-mode derived values.
-  const manualRange = manualRangeMax(unit, scale);
+  // (`manualRange` is computed above so `manualRowInvalid` can gate exports.)
   const tenSeries = tenStepSeries(bar ? bar.totalRealValue : 0);
   const tenLabel = tenSeries.length
     ? `Add numbers ${fmtTrim(tenSeries[0], 4)}, ${fmtTrim(tenSeries[1], 4)}, ${fmtTrim(tenSeries[2], 4)}, .. till ${fmtTrim(tenSeries[9], 4)}`
@@ -827,10 +833,9 @@ export default function ScaleBarTool() {
                  can outgrow the tool's own paper range; the rows are NOT
                  rewritten — the result and every export are withheld instead. */
               <p data-testid="manual-invalid" className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                The step rows below are preserved when the scale changes, and at {scaleLabel} the largest boundary
-                ({manualMaxLabel}) needs {manualPaperLabel} of paper — more than the {SLIDER_RANGES.width.max} mm a
-                Manual bar can be. Reduce the step values, or change the scale / unit. Rows past the range are marked
-                “out of range”.
+                {bar && !bar.manualFits
+                  ? `The step rows below are preserved when the scale changes, and at ${scaleLabel} the largest boundary (${manualMaxLabel}) needs ${manualPaperLabel} of paper — more than the ${SLIDER_RANGES.width.max} mm a Manual bar can be. Reduce the step values, or change the scale / unit. Rows past the range are marked “out of range”.`
+                  : `One or more Manual step rows are invalid (must be greater than 0 and at most ${manualRange === null ? "—" : fmtTrim(manualRange, 4)} ${unit}). Fix or delete the flagged row(s) to draw and export.`}
               </p>
             )}
           </div>
@@ -857,6 +862,14 @@ export default function ScaleBarTool() {
               dangerouslySetInnerHTML={{ __html: svgStr }} />
             <p className="mt-2 text-center font-mono text-xs text-muted-foreground">
               Scale {scaleLabel} — {bar?.numSteps} steps
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              “One segment equals” sets the base unit on paper ({segPaperMm ? `${fmtTrim(segPaperMm, 3)} mm` : "—"} per{" "}
+              {segVal} {unit}), which determines the total segment count ({bar ? fmtTrim(bar.totalSegments, 2) : "—"}). In
+              exponential mode, the step count is{" "}
+              <span className="font-mono">round(log₂(segments) + 1)</span> — e.g. at default 1:200 with 1 m segments (5 mm
+              each) across 100 mm (20 segments), that gives 5 steps (6.25, 6.25, 12.5, 25, 50 mm on paper = 0, 1.25, 2.5,
+              5, 10, 20 m real).
             </p>
           </div>
         )}

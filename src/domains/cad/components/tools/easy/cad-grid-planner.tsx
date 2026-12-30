@@ -62,7 +62,7 @@ export default function CadGridPlanner() {
           <Res name="minor-lines" label="Minor grid lines (V × H)" value={valid ? `${fmtTrim(minorCols, 0)} × ${fmtTrim(minorRows, 0)}` : "—"} />
         </ResBox>
 
-        {valid && (
+        {valid && cols <= 200 && rows <= 200 ? (
           <div className="mt-4">
             <svg
               viewBox={`0 0 ${W} ${H}`}
@@ -88,7 +88,11 @@ export default function CadGridPlanner() {
               {fmt(W, 0)} × {fmt(H, 0)} mm space · major {fmtTrim(S, 3)} mm (solid) · minor detail (dashed) in the first cell
             </p>
           </div>
-        )}
+        ) : valid ? (
+          <p data-testid="grid-cap-note" className="mt-4 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+            SVG preview is capped at 200 lines per axis ({fmtTrim(cols, 0)} × {fmtTrim(rows, 0)} requested) to keep the browser responsive. All numeric totals above are exact.
+          </p>
+        ) : null}
       </Panel>
     </CalcLayout>
   );

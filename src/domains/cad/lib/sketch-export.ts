@@ -119,7 +119,10 @@ export function exportSvg(shapes: Shape[]): string {
       maxX = Math.max(maxX, p.x * MM_PER_PX);
       maxY = Math.max(maxY, p.y * MM_PER_PX);
     }
-    if (s.type === "circle") maxX = Math.max(maxX, (s.c.x + s.r) * MM_PER_PX);
+    if (s.type === "circle") {
+      maxX = Math.max(maxX, (s.c.x + s.r) * MM_PER_PX);
+      maxY = Math.max(maxY, (s.c.y + s.r) * MM_PER_PX);
+    }
   }
 
   const pad = 2; // mm breathing room so edge strokes aren't clipped

@@ -99,6 +99,7 @@ const coordinate_input_toolSeo: ToolSeo = {
         `<strong>Step 4:</strong> Read the Result panel: in Cartesian mode the radius, the 0–360 angle, the signed −180 to 180 angle and the quadrant; in polar mode the X and Y values.`,
         `<strong>Step 5:</strong> Check the classic case: (30, 40) must return r = 50 and θ = 53.13 degrees, and entering r = 50 with θ = 53.13 must return (30, 40).`,
       ]},
+      { type: "paragraph", text: `Worked example: entering Cartesian coordinates X = 30 mm and Y = 40 mm returns radius r = 50.000 mm, 0–360° angle θ = 53.130°, signed angle 53.130°, and Quadrant I. Switching to Polar mode with r = 50 mm and θ = 53.13° converts right back to X = 30.000 mm and Y = 40.000 mm.` },
       { type: "paragraph", text: `The quadrant row is the fastest sanity check: a point in the third quadrant — both coordinates negative — must report an angle between 180 and 270 degrees, so if your answer comes out near 53 degrees for (−30, −40) something is wrong with the input order. The signed angle output covers users whose workflow expects bearings expressed in the minus 180 to plus 180 convention.` },
     ]},
     { heading: "Why Use Coordinate Input Tool", content: [
@@ -118,7 +119,7 @@ const coordinate_input_toolSeo: ToolSeo = {
       { type: "paragraph", text: `Not directly — the angle fields are in degrees. To convert, multiply the radian value by 180 divided by pi before entering it: 1 radian is about 57.2958 degrees, so a common quarter-turn of pi over 2 radians becomes 90 degrees. The tool then treats the result like any other degree input.` },
     ]},
     { heading: "", subHeading: "What happens if I enter a negative radius in polar mode?", content: [
-      { type: "paragraph", text: `The conversion still runs, and the math works: a negative radius points in the opposite direction, which is the same as adding 180 degrees to a positive radius of the same magnitude. If you did not intend that, flip the sign of the angle instead — the tool accepts either, so check the X and Y signs in the result before using them.` },
+      { type: "paragraph", text: `A negative polar radius is rejected as invalid input and displays an inline error with no coordinates output. In CAD polar input, radius r must be 0 or greater; to point in the opposite direction, keep r positive and add 180 degrees to the angle θ.` },
     ]},
   ],
 };
@@ -220,7 +221,7 @@ const drawing_title_block_generatorSeo: ToolSeo = {
     ]},
     { heading: "Why Use Drawing Title Block Generator", content: [
       { type: "paragraph", text: `The title block is the most-edited part of a drawing set: every revision bumps the date, every new sheet changes the count, and every drawing carries the same company block. Generating the metadata once, in one place, removes the typos that inspection and manufacturing teams actually chase — a wrong drawing number on a released sheet is a quality finding, not a cosmetic one.` },
-      { type: "paragraph", text: `The ISO 7200-style split between identification and administrative fields is also a PDM convention: company, title and number are the fields that route the document, while scale, sheet, units and material describe the content. Keeping them visually separate in the block matches how document-management systems index drawings, which makes the block easier to map when you are setting up a new CAD template or a PDM import.` },
+      { type: "paragraph", text: `The ISO 7200-style split between identification and administrative fields is also a PDM convention: company, title and number are the fields that route the document, while scale, sheet, units and material describe the content. Common mistakes include forgetting to update the sheet count across a multi-sheet set (leaving "1 of 1" on sheet 2), mixing units between the title block and the model, and leaving a stale scale after resizing a viewport.` },
     ]},
     { heading: "Privacy & Security", content: [
       { type: "paragraph", text: `This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears.` },
@@ -258,7 +259,7 @@ const parts_list_bom_builderSeo: ToolSeo = {
     ]},
     { heading: "Why Use Parts List (BOM) Builder", content: [
       { type: "paragraph", text: `A bill of materials is the document every other downstream process reads: purchasing orders from it, the machine shop kites material from it, and assembly counts from it. Building it in a spreadsheet is fine until someone sorts a column and the quantities stop matching their rows — the classic silent BOM failure. This tool keeps the structure fixed and produces the same export format every time.` },
-      { type: "paragraph", text: `The total quantity row is the part that is usually missing from hand-built lists — the sum that tells you at a glance whether you have ordered enough fasteners. And because the tool runs in the browser with no upload, you can build a BOM for a proprietary assembly without the parts list leaving your machine.` },
+      { type: "paragraph", text: `The total quantity row is the part that is usually missing from hand-built lists — the sum that tells you at a glance whether you have ordered enough fasteners. Common mistakes include mixing units on the same line (such as "m" vs "pcs" for bar stock), leaving negative or blank quantities on active rows, and duplicating a part across rows without noting why. Because the tool runs in the browser with no upload, you can build a BOM for a proprietary assembly without the parts list leaving your machine.` },
     ]},
     { heading: "Privacy & Security", content: [
       { type: "paragraph", text: `This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears.` },

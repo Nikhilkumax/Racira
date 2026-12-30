@@ -17,7 +17,8 @@ export default function TruePositionCalculator() {
   const dxv = parseFloat(dx);
   const dyv = parseFloat(dy);
   const tolv = parseFloat(tol);
-  const valid = [dxv, dyv, tolv].every(Number.isFinite);
+  const tolInvalid = tol.trim() !== "" && (!Number.isFinite(tolv) || tolv <= 0);
+  const valid = Number.isFinite(dxv) && Number.isFinite(dyv) && Number.isFinite(tolv) && tolv > 0;
 
   const radial = valid ? Math.hypot(dxv, dyv) : NaN;
   const tp = valid ? 2 * radial : NaN;
@@ -32,6 +33,11 @@ export default function TruePositionCalculator() {
           <Num name="dy" label="ΔY (measured − basic)" unit="mm" value={dy} onChange={setDy} />
           <Num name="tol" label="Positional tolerance Ø" unit="mm" value={tol} onChange={setTol} />
         </FormGrid>
+        {tolInvalid && (
+          <p data-testid="tol-error" className="mt-2 text-xs font-medium text-destructive">
+            Positional tolerance must be greater than 0.
+          </p>
+        )}
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           Position Ø tolerance = 2 × radial deviation, e.g. 0.1 mm off in X and 0.2 mm off in Y is a Ø 0.447 mm
           actual position. (Ø 0.5 would allow ±0.25 per axis at best case.)

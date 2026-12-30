@@ -303,7 +303,46 @@ const engineering_change_order_templateSeo: ToolSeo = {
   ],
 };
 
+const _2d_cad_sketch_toolSeo: ToolSeo = {
+  sections: [
+    { heading: "What is 2D CAD Sketch Tool", content: [
+      { type: "paragraph", text: `2D CAD Sketch Tool is a lightweight browser drafting canvas for sketching lines, rectangles, circles and multi-segment polylines on a calibrated millimetre grid. Every grid cell equals 10 millimetres (20 pixels on screen, with a 0.5 mm-per-pixel model), and major grid lines mark every 50 millimetres so you can judge proportions at a glance. While you draw, the live HUD displays the current cursor coordinates and the active shape's exact dimensions — line length and angle, rectangle width and height, or circle radius and diameter — in millimetres.` },
+      { type: "paragraph", text: `Completed shapes can be selected, dragged to new positions with optional grid snapping, or deleted with Undo support up to 100 steps. When your layout is ready, you can export the geometry directly as a Y-up DXF file in millimetres (with $INSUNITS set to 4) for AutoCAD, QCAD or LibreCAD, as a true-scale SVG in millimetres, or as a PNG image.` },
+    ]},
+    { heading: "How to Use 2D CAD Sketch Tool", content: [
+      { type: "list", items: [
+        `<strong>Step 1:</strong> Choose a drawing tool from the toolbar — Line, Rectangle, Circle, or Polyline — or switch to Select to move or delete existing shapes.`,
+        `<strong>Step 2:</strong> Toggle Snap (on by default) to lock endpoints and corners to 10 mm grid intersections, and toggle Grid if you want a clean background while inspecting.`,
+        `<strong>Step 3:</strong> Click and drag to place a line, rectangle or circle. For a Polyline, click each vertex in sequence and press Enter (or double-click) to commit the chain.`,
+        `<strong>Step 4:</strong> Watch the live measurement bar at the bottom of the canvas to verify exact lengths, widths, heights and diameters in millimetres as you draft.`,
+        `<strong>Step 5:</strong> Export your sketch with Download DXF, Download SVG or Download PNG. DXF and SVG exports preserve exact millimetre dimensions.`,
+      ]},
+      { type: "paragraph", text: `Worked example: to sketch a 100 mm × 50 mm mounting plate with a Ø 20 mm centre hole, enable Snap, select Rectangle, and drag across 10 grid cells horizontally and 5 grid cells vertically until the live readout shows W: 100.0 mm H: 50.0 mm. Switch to Circle, click the centre intersection (5 cells in, 2.5 cells down — turn Snap off temporarily if you need a 5 mm half-cell offset, or use a 100 mm × 60 mm plate), and drag 1 grid cell (20 px) out to read R: 10.0 mm Ø: 20.0 mm. Export to DXF to open the exact 100 × 50 mm geometry in your CAD package.` },
+    ]},
+    { heading: "Why Use 2D CAD Sketch Tool", content: [
+      { type: "paragraph", text: `Opening a full desktop CAD suite just to block out a bracket profile, verify a clearance envelope, or send a quick DXF outline to a laser cutter takes longer than the sketch itself. This tool starts immediately in the browser with no install, no account and no file upload, while still outputting real millimetre DXF and SVG files that downstream CAM and CAD software can read directly.` },
+      { type: "paragraph", text: `Common mistakes to avoid include forgetting to press Enter to finish a Polyline (leaving it as an uncommitted draft), leaving Snap turned on when trying to place a feature at a half-grid offset such as 5 mm, and expecting PNG exports to carry CAD scale — use DXF or SVG whenever dimensional accuracy matters.` },
+    ]},
+    { heading: "Privacy & Security", content: [
+      { type: "paragraph", text: `This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears.` },
+    ]},
+    { heading: "Frequently Asked Questions", subHeading: "What units does the DXF export use?", content: [
+      { type: "paragraph", text: `The DXF exporter sets $INSUNITS to 4 (millimetres) and flips the screen Y-axis to Y-up so the geometry opens right-side-up and at 1:1 millimetre scale in AutoCAD, LibreCAD, QCAD and Fusion.` },
+    ]},
+    { heading: "", subHeading: "How do I finish a Polyline?", content: [
+      { type: "paragraph", text: `Click each vertex along your path, then press Enter or double-click the final point to commit the polyline. Press Escape to cancel an unfinished polyline without adding it to the canvas.` },
+    ]},
+    { heading: "", subHeading: "Can I move or delete a shape after drawing it?", content: [
+      { type: "paragraph", text: `Yes. Choose the Select tool, click any line, rectangle edge/interior, circle rim or polyline segment to select it, then drag to move it or press Delete / Backspace (or click Delete Selected) to remove it. Undo reverses moves and deletions up to 100 steps.` },
+    ]},
+    { heading: "", subHeading: "Why does the exported SVG use mm units?", content: [
+      { type: "paragraph", text: `Setting the SVG width and height attributes in millimetres matching the viewBox ensures vector editors like Inkscape and Illustrator, as well as laser-cutter CAM software, import the drawing at true physical size rather than assuming 96 DPI pixels.` },
+    ]},
+  ],
+};
+
 export const cadSeoBatch1: Record<string, ToolSeo> = {
+  "2d-cad-sketch-tool": _2d_cad_sketch_toolSeo,
   "scale-factor-calculator": scale_factor_calculatorSeo,
   "revision-history-table": revision_history_tableSeo,
   "cad-layer-naming-convention-builder": cad_layer_naming_convention_builderSeo,

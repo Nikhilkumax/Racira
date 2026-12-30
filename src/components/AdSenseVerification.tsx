@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { isColorHeld } from "@/domains/colors/hold";
+import { isTierHeldBack } from "@/lib/tools/guideTiers";
 import holdback from "@/lib/tools/holdback.json";
 
 const ADSENSE_CLIENT = "ca-pub-2583149493013973";
@@ -25,17 +26,19 @@ export function AdSenseVerification() {
   useEffect(() => {
     if (!pathname || (mode !== "snippet" && mode !== "meta")) return;
     const [, domain, rawSlug] = pathname.split("/");
-    let suppressed = false;
-    if (domain === "colors" && rawSlug) {
+    let suppressed = Boolean(document.querySelector('[data-no-ads="true"]'));
+    if (!suppressed && domain === "colors" && rawSlug) {
       try {
-        suppressed = isColorHeld(decodeURIComponent(rawSlug)) || Boolean(document.querySelector('[data-no-ads="true"]'));
+        suppressed = isColorHeld(decodeURIComponent(rawSlug));
       } catch {
         suppressed = true;
       }
     }
-    if (domain === "cad" && rawSlug) {
+    if (!suppressed && domain && rawSlug) {
       try {
-        suppressed = holdback.cad.includes(decodeURIComponent(rawSlug));
+        const decoded = decodeURIComponent(rawSlug);
+        const hb = (holdback as Record<string, string[]>)[domain];
+        suppressed = Boolean(hb?.includes(decoded) || isTierHeldBack(domain, decoded));
       } catch {
         suppressed = true;
       }

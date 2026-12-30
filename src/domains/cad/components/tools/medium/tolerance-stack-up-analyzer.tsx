@@ -19,8 +19,9 @@ export default function ToleranceStackUpAnalyzer() {
     { name: "Shaft", nom: "25", tol: "0.2" },
   ]);
 
-  const dims = rows.map((r) => ({ nom: parseFloat(r.nom), tol: Math.abs(parseFloat(r.tol)) }));
-  const valid = dims.length >= 1 && dims.every((d) => Number.isFinite(d.nom) && Number.isFinite(d.tol));
+  const dims = rows.map((r) => ({ nom: parseFloat(r.nom), tol: parseFloat(r.tol) }));
+  const hasNegTol = dims.some((d) => Number.isFinite(d.tol) && d.tol < 0);
+  const valid = dims.length >= 1 && dims.every((d) => Number.isFinite(d.nom) && Number.isFinite(d.tol) && d.tol >= 0);
 
   const nom = valid ? dims.reduce((s, d) => s + d.nom, 0) : NaN;
   const wc = valid ? dims.reduce((s, d) => s + d.tol, 0) : NaN;
@@ -86,9 +87,14 @@ export default function ToleranceStackUpAnalyzer() {
           </div>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          Every dimension is assumed to act along the same axis. The ± tolerance is taken as
-          absolute. All results are in the same unit as the inputs.
+          Every dimension is assumed to act along the same axis. Tolerances must be 0 or greater.
+          All results are in the same unit as the inputs.
         </p>
+        {hasNegTol && (
+          <p data-testid="neg-tol-error" className="mt-2 text-xs font-medium text-destructive">
+            Tolerance values cannot be negative — enter 0 or a positive ± tolerance.
+          </p>
+        )}
       </Panel>
       <Panel>
         <PanelTitle>Result</PanelTitle>
@@ -103,7 +109,7 @@ export default function ToleranceStackUpAnalyzer() {
           <Res
             name="saving"
             label="RSS vs worst-case"
-            value={valid ? `${fmt(wc - rss)} narrower (${pct(((wc - rss) / wc) * 100)})` : "—"}
+            value={valid ? `${fmt(wc - rss)} narrower (${pct(wc > 0 ? ((wc - rss) / wc) * 100 : 0)})` : "—"}
           />
         </ResBox>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">

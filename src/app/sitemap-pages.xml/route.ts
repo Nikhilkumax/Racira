@@ -14,6 +14,7 @@ export async function GET() {
   const pages = [
     "",
     ...PUBLIC_CATEGORY_SLUGS.map(slug => `/${slug}`),
+    "/cad/gdt",
     ...trustPages
   ];
 

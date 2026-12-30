@@ -39,25 +39,9 @@ test.describe("Medium tier batch 7", () => {
     await expect(page.getByTestId("res-verts")).toContainText("3");
   });
 
-  test("angle-bisector-tool: three-point geometry and angle-value mode", async ({ page }) => {
-    await page.goto(`${BASE}/cad/angle-bisector-tool`, { waitUntil: "networkidle" });
-    // Default A(1,0), B(0,0), C(0,1) → 90° angle, 45° half, 45° bisector.
-    await expect(page.getByTestId("res-angle")).toContainText("90.000°");
-    await expect(page.getByTestId("res-half")).toContainText("45.000°");
-    await expect(page.getByTestId("res-bis")).toContainText("45.000°");
-    // C → (1,1): 45° angle, bisector at 22.5°.
-    await page.getByTestId("in-x3").fill("1");
-    await page.getByTestId("in-y3").fill("1");
-    await expect(page.getByTestId("res-angle")).toContainText("45.000°");
-    await expect(page.getByTestId("res-bis")).toContainText("22.500°");
-    // Angle-value mode: 90 → bisector 45, reflex bisector 225 (opposite ray).
-    await page.getByTestId("in-mode").selectOption("angle");
-    await expect(page.getByTestId("res-bis")).toContainText("45.000°");
-    await expect(page.getByTestId("res-reflex")).toContainText("225.000°");
-    // 450° normalises to 90 → still 45.
-    await page.getByTestId("in-deg").fill("450");
-    await expect(page.getByTestId("res-angle")).toContainText("90.000°");
-    await expect(page.getByTestId("res-bis")).toContainText("45.000°");
+  test("angle-bisector-tool: hidden by CAD_ALLOWLIST returns 404", async ({ page }) => {
+    const resp = await page.goto(`${BASE}/cad/angle-bisector-tool`, { waitUntil: "domcontentloaded" });
+    expect(resp?.status()).toBe(404);
   });
 
   test("coordinate-input-tool: Cartesian ↔ polar with quadrant handling", async ({ page }) => {
@@ -106,27 +90,9 @@ test.describe("Medium tier batch 7", () => {
     await expect(page.getByTestId("res-nom")).toContainText("85.000");
   });
 
-  test("thread-fit-calculator: M12×1.75 6H/6g limits and clearances", async ({ page }) => {
-    await page.goto(`${BASE}/cad/thread-fit-calculator`, { waitUntil: "networkidle" });
-    // Defaults M12 × 1.75, 6H/6g.
-    await expect(page.getByTestId("res-es")).toContainText("34 µm");
-    await expect(page.getByTestId("res-d-ext")).toContainText("11.966 – 11.707");
-    await expect(page.getByTestId("res-d2-ext")).toContainText("10.829 – 10.681");
-    await expect(page.getByTestId("res-d2-int")).toContainText("10.863 – 11.059");
-    await expect(page.getByTestId("res-d1-int")).toContainText("10.106 – 10.446");
-    await expect(page.getByTestId("res-clear-min")).toContainText("0.034 mm");
-    await expect(page.getByTestId("res-clear-max")).toContainText("0.378 mm");
-    await expect(page.getByTestId("res-fit")).toContainText("Clearance fit");
-    // 6h → zero allowance.
-    await page.getByTestId("in-ext-class").selectOption("6h");
-    await expect(page.getByTestId("res-es")).toContainText("0 (position h / H)");
-    await expect(page.getByTestId("res-d2-ext")).toContainText("10.863 – 10.715");
-    // M20 × 2.5, 6g → 42 µm allowance, d2 18.334 – 18.163.
-    await page.getByTestId("in-ext-class").selectOption("6g");
-    await page.getByTestId("in-d").fill("20");
-    await page.getByTestId("in-pitch").selectOption("2.5");
-    await expect(page.getByTestId("res-es")).toContainText("42 µm");
-    await expect(page.getByTestId("res-d2-ext")).toContainText("18.334 – 18.163");
+  test("thread-fit-calculator: hidden by CAD_ALLOWLIST returns 404", async ({ page }) => {
+    const resp = await page.goto(`${BASE}/cad/thread-fit-calculator`, { waitUntil: "domcontentloaded" });
+    expect(resp?.status()).toBe(404);
   });
 
   test("drawing-title-block-generator: fields flow into the preview", async ({ page }) => {

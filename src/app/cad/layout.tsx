@@ -27,9 +27,9 @@ export default function RootLayout({
     
       <>
         <Providers>{children}</Providers>
-        <footer className="border-t border-border/60 py-8">
+        <div className="border-t border-border/60 py-8">
           <LegalLinks />
-        </footer>
+        </div>
       </>
     
   );

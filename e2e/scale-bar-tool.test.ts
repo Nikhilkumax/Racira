@@ -569,9 +569,9 @@ test.describe("Scale Bar Tool", () => {
     await expect(page.getByTestId("bar-summary")).toContainText(
       "The width of the scale bar is 100 mm, representing 20 m in real life.",
     );
-    // The on-screen zoom makes the bar large enough to read (was 104×18 px).
+    // SVG width/height are in mm matching the viewBox (104mm).
     const svg = page.locator('svg[aria-label="Scale bar at 1:200"]');
-    await expect(svg).toHaveAttribute("width", "416");
+    await expect(svg).toHaveAttribute("width", "104mm");
     await expect(svg.locator("text")).toHaveCount(6); // 0…20 over 5 steps
     for (const t of ["0", "1.25", "2.5", "5", "10", "20"]) {
       await expect(svg.locator("text", { hasText: new RegExp(`^${t}$`) })).toBeVisible();

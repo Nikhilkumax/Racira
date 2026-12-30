@@ -150,25 +150,12 @@ test.describe("2D CAD Sketch Tool (live)", () => {
     await page.waitForTimeout(100);
     await expect(page.locator(".font-mono").first()).toContainText("0 object");
 
-    // Export PNG: intercept the anchor click and confirm a PNG data URI.
-    const exportResult = await page.evaluate<{ download: string; prefix: string } | null>(() => {
-      let captured: { download: string; prefix: string } | null = null;
-      const orig = HTMLAnchorElement.prototype.click;
-      HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
-        captured = { download: this.download, prefix: this.href.slice(0, 22) };
-      };
-      return new Promise<{ download: string; prefix: string } | null>((resolve) => {
-        const btns = [...document.querySelectorAll("button")];
-        const btn = btns.find((b) => b.textContent?.includes("Export PNG"));
-        btn?.click();
-        setTimeout(() => {
-          HTMLAnchorElement.prototype.click = orig;
-          resolve(captured);
-        }, 150);
-      });
-    });
-    expect(exportResult?.download).toBe("racira-cad-sketch.png");
-    expect(exportResult?.prefix).toBe("data:image/png;base64,");
+    // Export PNG: triggers a download of racira-cad-sketch.png (blob URL with pHYs chunk).
+    const [pngDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: /Export PNG/i }).click(),
+    ]);
+    expect(pngDownload.suggestedFilename()).toBe("racira-cad-sketch.png");
 
     // Clear all → 0 objects.
     await page.getByRole("button", { name: /clear all/i }).click();

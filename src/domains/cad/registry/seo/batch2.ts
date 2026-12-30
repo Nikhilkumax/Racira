@@ -94,9 +94,11 @@ const arc_length_calculatorSeo: ToolSeo = {
         `<strong>Step 4:</strong> Read the Result panel. Arc length is the distance along the curve, Chord length is the straight line between its endpoints, Sagitta is the arc's height above that chord, and Sector area is the pie-slice area.`,
         `<strong>Step 5:</strong> Verify with a semicircle: a 180-degree arc on a 50 radius must give an arc length of about 157.08 (half of 2πr) and a chord of exactly 100 — the diameter.`,
       ]},
+      { type: "paragraph", text: `Worked example: with the default 50 mm radius and 60-degree included angle, θ in radians is π / 3 ≈ 1.0472, giving an arc length of 52.360 mm, a chord length of 50.000 mm (an equilateral triangle), a sagitta of 6.699 mm and a sector area of 1308.997 mm².` },
     ]},
     { heading: "Why Use Arc Length Calculator", content: [
       { type: "paragraph", text: `Arc length is a quantity you cannot measure with a straight scale: it runs along the curve, so it must be computed from the radius and angle. It is the number behind practical jobs — the length of a curved bend in a sheet-metal part, the developed length of a pipe elbow's centreline, the amount of edge trim around an arched opening, or the tool path length of a profile cut.` },
+      { type: "paragraph", text: `Common mistakes include entering the diameter instead of the radius (which doubles every linear output and quadruples the sector area), entering an angle in radians when the field expects degrees, and confusing the chord length with the arc length on tight bends where the sagitta is significant.` },
       { type: "paragraph", text: `Having the chord, sagitta and sector area in the same pass saves a second round of calculation when the same arc appears in several roles: the chord locates the endpoints for drilling, the sagitta checks the clearance under the arc, and the sector area feeds an area take-off. All four come from the same radius and angle, so they are guaranteed consistent — the chord can never disagree with the arc length the way separately hand-computed values can.` },
     ]},
     { heading: "Privacy & Security", content: [
@@ -168,6 +170,7 @@ const hole_and_slot_dimensionerSeo: ToolSeo = {
         `<strong>Step 4:</strong> Read the Dimension callout panel — the main output is the formatted callout ready to place on the drawing. The rows beneath give the supporting geometry: diameter and section area per hole, or end radius, straight length and area per slot.`,
         `<strong>Step 5:</strong> Confirm the geometry makes sense: a slot must have an overall length at least as long as its width, since the two end radii alone consume one full width of the length.`,
       ]},
+      { type: "paragraph", text: `Worked example: for a single 10 mm wide by 30 mm long slot, the tool outputs 1× 10.0 × 30.0 SLOT, an end radius of R5.0, a straight parallel length of 20.0 mm (30 − 10), and an overall area of 278.54 mm² (200 mm² rectangle plus 78.54 mm² from the two semicircular ends).` },
     ]},
     { heading: "Why Use Hole & Slot Dimensioner", content: [
       { type: "paragraph", text: `Hole callouts follow a strict format convention — quantity, diameter symbol, depth or THRU — and a shop reads that format instantly. Writing it by hand risks exactly the errors that matter most: forgetting the THRU flag, or writing the depth for a hole that is actually through. Generating the callout from structured fields means the format is always right and always consistent across every sheet in the set.` },
@@ -242,6 +245,7 @@ const true_position_calculatorSeo: ToolSeo = {
         `<strong>Step 4:</strong> Read the Result panel. Actual position (Ø) is the diameter of the tolerance zone the measured centre actually falls in, Radial deviation is half of that — the straight-line distance from true position — and Within tolerance? gives the PASS or FAIL verdict.`,
         `<strong>Step 5:</strong> Verify the arithmetic on the classic case: deviations of 0.1 in X and 0.2 in Y give an actual position of about Ø 0.447, which passes a Ø 0.5 tolerance and fails a Ø 0.4 one.`,
       ]},
+      { type: "paragraph", text: `Worked example: a hole measured at ΔX = 0.1 mm and ΔY = 0.2 mm has radial deviation √(0.1² + 0.2²) = 0.224 mm and actual position Ø 0.447 mm. Against a Ø 0.5 mm positional tolerance the part reads PASS ✓; tightening the tolerance to Ø 0.4 mm flips the verdict to FAIL ✗.` },
     ]},
     { heading: "Why Use True Position Calculator", content: [
       { type: "paragraph", text: `True position is a diameter tolerance, but inspection measures linear coordinates — a CMM or a height gauge reports how far the feature drifted in X and Y, not in a convenient radius. Converting those two linear deviations into the position diameter is pure arithmetic that is easy to get wrong under pressure, and getting it wrong decides whether a part that is actually within tolerance gets scrapped, or one that is out gets shipped.` },

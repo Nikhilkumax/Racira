@@ -20,6 +20,7 @@ const cad_grid_plannerSeo: ToolSeo = {
         `<strong>Step 4:</strong> Read the grid totals: the minor snap step, the major vertical and horizontal line counts, the total intersections, the cell grid, and the minor line totals.`,
         `<strong>Step 5:</strong> Build the grid in your CAD tool using those exact counts, and keep features on major-grid intersections where possible so reference lines land cleanly.`,
       ]},
+      { type: "paragraph", text: `Worked example: for an A4 space (297 × 210 mm) with 10 mm major spacing and 4 snap sub-divisions, the minor snap step is 2.5 mm, the major grid has 30 vertical lines × 22 horizontal lines (660 intersections across 29 × 21 cells), and the minor grid totals 119 × 85 lines.` },
       { type: "paragraph", text: `The core relationship is that the minor step is the snap resolution: major spacing divided by the sub-divisions. A 10 millimetre grid divided by 4 snaps to 2.5 millimetres — the drafting default that keeps ordinate dimensions tidy. The line counts follow from division too: a space of 297 millimetres at 10 millimetre spacing holds 29 full cells, so the grid needs 30 vertical lines to close it.` },
     ]},
     { heading: "Why Use CAD Grid Planner", content: [
@@ -455,6 +456,7 @@ const scale_paper_toolSeo: ToolSeo = {
         `<strong>Step 4:</strong> Select the comparison paper from the right dropdown. This is the "to" size — what you want to scale to, or what the recipient's printer accepts.`,
         `<strong>Step 5:</strong> Read the overlay and the four stat rows: width %, height %, diagonal %, and area %. The overlay draws the two sheets to scale from a shared top-left corner so the size relationship is immediately visible. Use the Download SVG or PNG buttons to export the overlay for insertion into a presentation or document.`,
       ]},
+      { type: "paragraph", text: `Worked example: comparing A3 (297 × 420 mm) as the baseline against A4 (210 × 297 mm) as the comparison sheet shows −29.3% on width, height and diagonal (a 0.707× scale factor), and −50.0% on area. Reversing the pair (A4 → A3) gives +41.4% (1.414×) linear enlargement and +100.0% (2×) area.` },
       { type: "paragraph", text: `A common use case: a structural engineer draws on A1 sheets and wants to know the print reduction needed to fit A3 for a client handout. The tool reports width −50%, height −50%, diagonal −50%, area −75% — A3 is exactly half the linear dimensions of A1 (two halves in the ISO series) and one-quarter of the area. The overlay confirms it visually.` },
     ]},
     { heading: "Why Use Scale Paper Tool", content: [

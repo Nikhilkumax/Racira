@@ -8,6 +8,8 @@ import {
   gdtSymbolPath,
 } from "@/domains/cad/components/tools/easy/gdnt-shared";
 import Header from "@/components/Header";
+import { CAD_SITE, totalCount } from "@/domains/cad/registry";
+import { copyrightLine } from "@/lib/site-identity";
 
 export const metadata: Metadata = {
   title: "GD&T Symbol Library — Every Geometric Tolerancing Symbol | Racira",
@@ -21,6 +23,12 @@ export const metadata: Metadata = {
     description:
       "Plain-language GD&T library: the 14 geometric characteristic symbols with definitions, tolerance-zone rules and measurement notes, plus the modifiers, rules, datum concepts and general dimensioning notation behind them.",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "GD&T Symbol Library — Every Geometric Tolerancing Symbol | Racira",
+    description:
+      "Plain-language GD&T library: the 14 geometric characteristic symbols with definitions, tolerance-zone rules and measurement notes, plus modifiers, rules, datum concepts and dimensioning notation.",
   },
 };
 
@@ -173,6 +181,12 @@ export default function GdtLibraryIndex() {
           </div>
         </div>
       </main>
+      <footer className="border-t border-border bg-card/40 mt-auto">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-8 text-xs text-muted-foreground sm:flex-row">
+          <p>{copyrightLine(CAD_SITE)}</p>
+          <p>{totalCount} tools · No signup · Runs in your browser</p>
+        </div>
+      </footer>
     </div>
   );
 }
