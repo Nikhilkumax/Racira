@@ -1,0 +1,157 @@
+{
+  "batch": 7,
+  "tools": [
+    {
+      "slug": "json-diff",
+      "name": "JSON Diff",
+      "description": "Compare two strict JSON values with exact decimal-number equality, indexed arrays and a readable path-by-path change report.",
+      "overview": [
+        "Compare an old and new API fixture without confusing layout changes with data changes. JSON Diff ignores object key order and compares numbers mathematically using exact decimal identities: 1, 1.0 and 1e0 are equal, while distinct large integers remain distinct.",
+        "Arrays compare by index, not by item identity or inferred moves. Missing properties are different from explicit null. Reports use bracket-notation paths with added, removed or old-to-new values. On a narrow screen the two input panes are stacked in source order: first value above second value, followed by the report."
+      ],
+      "steps": [
+        "Paste the baseline document into the first textarea and the replacement into the second.",
+        "Wait for the comparison to update after either input changes; both sides must contain valid strict JSON.",
+        "Read each reported path in context, then copy or download the plain-text differences for a review."
+      ],
+      "examples": [
+        {
+          "title": "Worked API fixture changes",
+          "explanation": "Only the large identifier, array positions and removed null field differ. Changing n from 1 to 1.0 produces no difference.",
+          "input": "{\"n\":1,\"big\":9007199254740993,\"items\":[1,2],\"missing\":null}",
+          "output": "$[\"big\"]: 9007199254740993 → 9007199254740992\n$[\"items\"][0]: 1 → 2\n$[\"items\"][1]: 2 → 1\n$[\"missing\"]: removed null",
+          "options": {},
+          "secondInput": "{\"n\":1.0,\"big\":9007199254740992,\"items\":[2,1]}"
+        },
+        {
+          "title": "Equivalent decimal values",
+          "explanation": "A decimal exponent and a fractional spelling describe the same value in this exact comparison.",
+          "input": "{\"value\":1e0}",
+          "output": "✓ Identical JSON",
+          "options": {},
+          "secondInput": "{\"value\":1.0}"
+        },
+        {
+          "title": "Empty second document",
+          "explanation": "Clearing one side does not mean compare against an empty object; it is an invalid missing document.",
+          "input": "{}",
+          "error": "Invalid JSON: expected a JSON value (line 1, column 1)",
+          "options": {},
+          "secondInput": ""
+        }
+      ],
+      "errors": [
+        "Reordered array entries appear as changed indexes. There is no move detection, merge operation or visual patch application.",
+        "Each side is limited to 2,000,000 characters and 256 nesting levels; invalid syntax or repeated decoded keys stops comparison.",
+        "A report of identical JSON permits different number spellings and object key order, so it is not a byte-for-byte equality test."
+      ],
+      "faq": [
+        {
+          "question": "Does JSON Diff treat a missing property as the same as null?",
+          "answer": "No. A present null is a JSON value and is reported as added or removed when its property exists on only one side."
+        }
+      ],
+      "privacy": "JSON Diff compares both textarea values inside the page. Neither document is used as a query string or sent to a comparison service.",
+      "details": []
+    },
+    {
+      "slug": "json-path-finder",
+      "name": "JSON Path Finder",
+      "description": "Find paths to exact scalar values in JSON, including arrays and escaped keys; this is value search, not JSONPath evaluation.",
+      "overview": [
+        "Locate occurrences of a scalar value in a JSON document, such as every field that contains a customer label or identifier. Enter the value in Search value; the output lists matching paths starting at $. These are result locations, not an evaluated JSONPath query language.",
+        "String matching is exact and case-sensitive after trimming the search field. Numeric queries use exact decimal equality; booleans and null match their textual spellings. A query such as true can therefore match the boolean true and the string \"true\". Arrays use numeric brackets, simple property names use dot notation and other keys use quoted brackets."
+      ],
+      "steps": [
+        "Paste the JSON body to inspect and type the desired scalar in Search value.",
+        "Wait for the path list to refresh; do not enter a JSONPath expression expecting it to be evaluated.",
+        "Use a reported location to inspect the source JSON and copy or download the path list if needed."
+      ],
+      "examples": [
+        {
+          "title": "Worked value search",
+          "explanation": "Ada appears in an object, an array and two keys that need bracket notation. Every returned location points to a value, not a key name.",
+          "input": "{\"user\":{\"name\":\"Ada\"},\"items\":[\"Ada\"],\"a.b\":\"Ada\",\"quote\\\"key\":\"Ada\"}",
+          "output": "$.user.name\n$.items[0]\n$[\"a.b\"]\n$[\"quote\\\"key\"]",
+          "options": {
+            "q": "Ada"
+          }
+        },
+        {
+          "title": "No matching value",
+          "explanation": "Searching for a scalar that is absent produces a clear no-match result rather than an empty report.",
+          "input": "{\"name\":\"Ada\"}",
+          "output": "No matches",
+          "options": {
+            "q": "Grace"
+          }
+        },
+        {
+          "title": "Exact numeric search",
+          "explanation": "A numeric query finds a mathematically equivalent exponent without parsing the source number into a floating-point value.",
+          "input": "{\"count\":1e0,\"other\":2}",
+          "output": "$.count",
+          "options": {
+            "q": "1.0"
+          }
+        }
+      ],
+      "errors": [
+        "An empty Search value prompts for a search term. Because it is trimmed, this control cannot search for an empty string or strings whose leading/trailing spaces are significant.",
+        "JSONPath operators, filters and recursive-descent expressions are not accepted as query syntax; such input is simply a string search term.",
+        "Malformed JSON and duplicate keys are rejected before searching; objects and arrays themselves are not matched as scalar results."
+      ],
+      "faq": [
+        {
+          "question": "Can I type $.user.name into Search value to extract that field?",
+          "answer": "No. The field takes a value to find, not a path to evaluate. If you enter $.user.name, the tool searches for a string with those exact characters."
+        }
+      ],
+      "privacy": "JSON Path Finder traverses the supplied JSON locally and returns textual locations. A URL occurring as a JSON string is treated only as a possible search value.",
+      "details": []
+    },
+    {
+      "slug": "js-object-to-json",
+      "name": "JS Object to JSON",
+      "description": "Convert supported JSON5 object or array literals to strict JSON without executing JavaScript expressions, calls or functions.",
+      "overview": [
+        "Turn a configuration literal copied from a JavaScript file into strict JSON for an API fixture. Supported literal syntax includes unquoted property names, single-quoted strings, comments and trailing commas. Only an object or array literal is accepted; a variable declaration or a general program is not input for this converter.",
+        "The converter parses data syntax rather than evaluating JavaScript. Functions, method definitions, computed properties, shorthand properties, spread syntax, array holes and executable expressions cannot be represented by this tool. JSON5 acceptance does not mean every JavaScript object expression is safe data syntax."
+      ],
+      "steps": [
+        "Copy just the object or array literal, omitting const, a variable name and any export statement.",
+        "Paste it into the textarea and wait for strict two-space JSON output.",
+        "Review converted values before using the result in a JSON-only API or configuration file."
+      ],
+      "examples": [
+        {
+          "title": "Worked development configuration",
+          "explanation": "The data literal uses unquoted names, a single-quoted label and trailing commas. No code needs to execute to convert it.",
+          "input": "{port: 8080, label: 'dev', flags: [true, null,],}",
+          "output": "{\n  \"port\": 8080,\n  \"label\": \"dev\",\n  \"flags\": [\n    true,\n    null\n  ]\n}",
+          "options": {}
+        },
+        {
+          "title": "Reject an executable expression",
+          "explanation": "The result is an error beginning with this explanation, not a calculated port number. Parser details may follow the displayed excerpt.",
+          "input": "{port: 1 + 2}",
+          "error": "Only JSON5 object or array literals are supported; functions, calls and expressions are not allowed.",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "NaN and Infinity do not have JSON number representations and are rejected rather than converted to null.",
+        "Duplicate property names and unsupported property forms fail instead of silently losing fields. Inputs are bounded to 2,000,000 characters and 256 nesting levels.",
+        "JSON numeric tokens stay exact where supported; converting the resulting text into another runtime’s Number type can still lose precision there."
+      ],
+      "faq": [
+        {
+          "question": "Does JS Object to JSON run a pasted function or variable reference?",
+          "answer": "No. Calls, functions and expressions are refused by its literal-only parser. Supply the literal data those constructs would produce instead."
+        }
+      ],
+      "privacy": "JS Object to JSON parses the pasted literal without eval or Function. It performs no module import or request based on a string contained in that literal.",
+      "details": []
+    }
+  ]
+}

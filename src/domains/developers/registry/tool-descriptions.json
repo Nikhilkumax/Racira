@@ -10,5 +10,8 @@
   "jwt-generator": "Create test JWTs with HS256 or none from a strict JSON object while preserving exact numeric tokens and claim order.",
   "json-formatter": "Pretty-print or minify strict JSON with exact numeric tokens, selectable indentation and duplicate-key errors.",
   "json-validator": "Check strict JSON syntax and duplicate names automatically; inspect a formatted copy and value/key/UTF-8-byte counts.",
-  "json-escape-unescape": "Escape raw text as a JSON string body or decode an escaped body; output updates automatically without Transform."
+  "json-escape-unescape": "Escape raw text as a JSON string body or decode an escaped body; output updates automatically without Transform.",
+  "json-diff": "Compare two strict JSON values with exact decimal-number equality, indexed arrays and a readable path-by-path change report.",
+  "json-path-finder": "Find paths to exact scalar values in JSON, including arrays and escaped keys; this is value search, not JSONPath evaluation.",
+  "js-object-to-json": "Convert supported JSON5 object or array literals to strict JSON without executing JavaScript expressions, calls or functions."
 }

@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {webcrypto}=require('node:crypto');
 require('tsx/cjs');
+require('tsx/esm/api').register();
 process.env.TZ='UTC';
 const sourceDir='src/domains/developers/registry/seo/source';
 const batch=process.argv.find(s=>/^\d{2}$/.test(s));
