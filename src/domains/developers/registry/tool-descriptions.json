@@ -4,5 +4,8 @@
   "source-map-decoder": "Decode flat source-map v3 VLQ mappings into generated/original positions without fetching source URLs.",
   "swagger-to-postman-collection": "Convert Swagger 2.0 JSON into Postman v2.1 requests with parameters, headers, body examples and local references.",
   "timezone-converter": "Convert a timestamp to UTC and an Intl timezone such as America/New_York or Asia/Kolkata; show your local browser time.",
-  "jwt-decoder": "Inspect JWT header and payload JSON locally, preserving numeric tokens; decoding does not verify the signature or claims."
+  "jwt-decoder": "Inspect JWT header and payload JSON locally, preserving numeric tokens; decoding does not verify the signature or claims.",
+  "hash-generator": "Compute SHA-1, SHA-256, SHA-384 or SHA-512 hexadecimal digests of UTF-8 text, including text loaded with Upload.",
+  "hmac-generator": "Generate keyed HMAC hex output from UTF-8 text using SHA-1, SHA-256, SHA-384 or SHA-512 and a nonempty secret.",
+  "jwt-generator": "Create test JWTs with HS256 or none from a strict JSON object while preserving exact numeric tokens and claim order."
 }

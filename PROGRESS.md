@@ -16,6 +16,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 04: Swagger to Postman Collection, Timezone Converter, JWT Decoder — PASS; 10 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-04-examples.log.
 
+- Batch 05: Hash Generator, HMAC Generator, JWT Generator — PASS; 13 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-05-examples.log.
+
 ## Remaining
 
-Old batches 05–14. Batch B / old batch 15: NOT STARTED.
+Old batches 06–14. Batch B / old batch 15: NOT STARTED.

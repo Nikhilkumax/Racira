@@ -1,0 +1,230 @@
+{
+  "batch": 5,
+  "tools": [
+    {
+      "slug": "hash-generator",
+      "name": "Hash Generator",
+      "description": "Compute SHA-1, SHA-256, SHA-384 or SHA-512 hexadecimal digests of UTF-8 text, including text loaded with Upload.",
+      "overview": [
+        "Compute a repeatable fingerprint of text with the browser Web Crypto digest API. The selector offers SHA-1, SHA-256, SHA-384 and SHA-512; output is lowercase hexadecimal. Digest lengths are respectively 40, 64, 96 and 128 hex characters. The summary reports the chosen algorithm and UTF-8 byte count.",
+        "Upload is a text-file convenience: FileReader.readAsText decodes the selected file into a string, then TextEncoder hashes that string as UTF-8. It is not a raw binary-file checksum facility. Non-UTF-8 encodings, replacement characters and byte-order-mark handling can make its result differ from a checksum of the original file bytes.",
+        "Use this page for reproducible JSON/text fixtures, text cache keys and comparisons where you control the exact encoding. A hash is not encryption and does not authenticate the source of a message. Use the algorithm required by your established integration, with SHA-256 as this page’s default; do not treat a plain digest as password storage."
+      ],
+      "steps": [
+        "Enter exact text or choose Upload for a text file; include intentional spaces and line endings.",
+        "Select the required SHA algorithm and wait for the digest to refresh without a run button.",
+        "Compare all hexadecimal characters, and use Copy output or Download to preserve the result without retyping."
+      ],
+      "examples": [
+        {
+          "title": "Worked SHA-1 digest",
+          "explanation": "The input is exactly eleven UTF-8 bytes with no trailing newline. These digests are independently checked with Node’s established crypto implementation.",
+          "input": "hello world",
+          "output": "2aae6c35c94fcfb415dbe95f408b9ce91ee846ed",
+          "options": {
+            "algo": "SHA-1"
+          }
+        },
+        {
+          "title": "Worked SHA-256 digest",
+          "explanation": "The input is exactly eleven UTF-8 bytes with no trailing newline. These digests are independently checked with Node’s established crypto implementation.",
+          "input": "hello world",
+          "output": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+          "options": {
+            "algo": "SHA-256"
+          }
+        },
+        {
+          "title": "Worked SHA-384 digest",
+          "explanation": "The input is exactly eleven UTF-8 bytes with no trailing newline. These digests are independently checked with Node’s established crypto implementation.",
+          "input": "hello world",
+          "output": "fdbd8e75a67f29f701a4e040385e2e23986303ea10239211af907fcbb83578b3e417cb71ce646efd0819dd8c088de1bd",
+          "options": {
+            "algo": "SHA-384"
+          }
+        },
+        {
+          "title": "Worked SHA-512 digest",
+          "explanation": "The input is exactly eleven UTF-8 bytes with no trailing newline. These digests are independently checked with Node’s established crypto implementation.",
+          "input": "hello world",
+          "output": "309ecc489c12d6eb4cc40f50c902f2b4d0ed77ee511a7c7a9bcd3ca86d4cd86f989dd35bc5ff499670da34255b45b0cfd830e81f605dcf7dc5542e93ae9cd76f",
+          "options": {
+            "algo": "SHA-512"
+          }
+        },
+        {
+          "title": "Digest of empty text",
+          "explanation": "An empty string is a valid hash input and has a defined SHA-256 digest; empty output is not expected.",
+          "input": "",
+          "output": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "options": {
+            "algo": "SHA-256"
+          }
+        }
+      ],
+      "errors": [
+        "A newline added by an editor changes the digest. CRLF and LF encode different bytes, even when a document looks identical.",
+        "Do not compare a binary artifact’s published checksum to this text-decoding upload path. Hash the raw file with the release publisher’s recommended local checksum utility.",
+        "There is no MD5 dropdown option, no upload-encoding selector and no collision or password-strength analysis in this page."
+      ],
+      "faq": [
+        {
+          "question": "Why does Hash Generator disagree with my terminal file checksum?",
+          "answer": "A terminal file checksum normally reads original bytes. This page hashes the UTF-8 encoding of displayed text, so binary data, a different source encoding, a byte-order mark or changed line endings can produce a different result."
+        }
+      ],
+      "privacy": "Hash Generator processes entered text and decoded uploads in browser memory. The selected file is read locally rather than uploaded for hashing; saved digests and clipboard copies remain outside the page’s clearing controls.",
+      "details": [
+        "For an integration check in Node, crypto.createHash(\"sha256\").update(text, \"utf8\").digest(\"hex\") hashes the same UTF-8 string. In Python, hashlib.sha256(text.encode(\"utf-8\")).hexdigest() gives the equivalent digest. Keep the string literal and newline policy identical.",
+        "A fingerprint can support deduplication, but an equal digest is not mathematical proof of equal contents. Keep full contents or another appropriate comparison when your application requires equality rather than a practical fingerprint.",
+        "For keyed message authentication, the public HMAC Generator accepts a secret and message separately. It solves a different integration need from an unkeyed text digest."
+      ]
+    },
+    {
+      "slug": "hmac-generator",
+      "name": "HMAC Generator",
+      "description": "Generate keyed HMAC hex output from UTF-8 text using SHA-1, SHA-256, SHA-384 or SHA-512 and a nonempty secret.",
+      "overview": [
+        "Compute a Hash-based Message Authentication Code for a message and shared secret. The Secret key field and algorithm selector feed Web Crypto HMAC signing. The output is lowercase hexadecimal; it is not Base64 and does not include an algorithm or key identifier.",
+        "HMAC is a keyed construction, not a plain digest with a key appended. Both participants must agree on the exact message bytes, key bytes, algorithm and output encoding. HMAC’s inner/outer hashing construction is specified by RFC 2104; this page delegates that established primitive to Web Crypto rather than implementing its own cryptographic core.",
+        "Useful tests include a webhook sample message or an API’s documented canonical-request string. This page does not canonicalize JSON, construct a signing string, attach HTTP headers or verify an incoming signature. A correctly computed HMAC alone does not supply freshness or replay protection."
+      ],
+      "steps": [
+        "Paste the message exactly, including required separators or newlines from the integration specification.",
+        "Enter Secret key as text and select the specified SHA algorithm; the result updates as those inputs change.",
+        "Copy the hexadecimal result and compare with your backend implementation using a synthetic shared key."
+      ],
+      "examples": [
+        {
+          "title": "Worked SHA-1 authentication code",
+          "explanation": "The shared demonstration key is key and the message has no trailing newline. This is a public test fixture, not a production secret.",
+          "input": "The quick brown fox jumps over the lazy dog",
+          "output": "de7c9b85b8b78aa6bc8a7a36f70a90701c9db4d9",
+          "options": {
+            "algo": "SHA-1",
+            "key": "key"
+          }
+        },
+        {
+          "title": "Worked SHA-256 authentication code",
+          "explanation": "The shared demonstration key is key and the message has no trailing newline. This is a public test fixture, not a production secret.",
+          "input": "The quick brown fox jumps over the lazy dog",
+          "output": "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8",
+          "options": {
+            "algo": "SHA-256",
+            "key": "key"
+          }
+        },
+        {
+          "title": "Worked SHA-384 authentication code",
+          "explanation": "The shared demonstration key is key and the message has no trailing newline. This is a public test fixture, not a production secret.",
+          "input": "The quick brown fox jumps over the lazy dog",
+          "output": "d7f4727e2c0b39ae0f1e40cc96f60242d5b7801841cea6fc592c5d3e1ae50700582a96cf35e1e554995fe4e03381c237",
+          "options": {
+            "algo": "SHA-384",
+            "key": "key"
+          }
+        },
+        {
+          "title": "Worked SHA-512 authentication code",
+          "explanation": "The shared demonstration key is key and the message has no trailing newline. This is a public test fixture, not a production secret.",
+          "input": "The quick brown fox jumps over the lazy dog",
+          "output": "b42af09057bac1e2d41708e48a902e09b5ff7f12ab428a4fe86653c73dd248fb82f948a549f7b791a5b41915ee4d1ec3935357e4e2317250d0372afa2ebeeb3a",
+          "options": {
+            "algo": "SHA-512",
+            "key": "key"
+          }
+        },
+        {
+          "title": "Blank Secret key error",
+          "explanation": "The current interface deliberately requires a nonempty key. That UI policy does not mean empty-key HMAC is a plain hash.",
+          "input": "message",
+          "error": "Enter a secret key in options",
+          "options": {
+            "algo": "SHA-256",
+            "key": ""
+          }
+        }
+      ],
+      "errors": [
+        "The current UI rejects a blank Secret key. An empty message with a nonempty key is a different case and is accepted.",
+        "The key is interpreted as UTF-8 text, not decoded from hexadecimal or Base64. A key that looks like hex is still used literally.",
+        "Reset clears the message but leaves option values, including Secret key, selected. Replace that field explicitly when finished."
+      ],
+      "faq": [
+        {
+          "question": "Why does my HMAC hex string differ from a webhook signature?",
+          "answer": "Check the protocol’s exact signed bytes, key encoding, hash choice and signature encoding. Some services sign a timestamp plus payload or return Base64. This page signs only the UTF-8 message you enter and displays hexadecimal."
+        }
+      ],
+      "privacy": "HMAC message and key are used locally for Web Crypto signing. The Secret key is an option and is retained by the page’s Reset action, so clear it explicitly and avoid production keys in shared browsing sessions.",
+      "details": [
+        "An equivalent Node fixture is crypto.createHmac(\"sha256\", \"key\").update(message, \"utf8\").digest(\"hex\"). Python’s hmac.new(b\"key\", message.encode(\"utf-8\"), hashlib.sha256).hexdigest() uses the same encoding assumptions.",
+        "Production receivers should use an established constant-time comparison API, enforce timestamp/nonce policies when their protocol defines them, and keep the shared secret on the trusted server. Generating a sample code here does not perform any of those receiving-side checks."
+      ]
+    },
+    {
+      "slug": "jwt-generator",
+      "name": "JWT Generator",
+      "description": "Create test JWTs with HS256 or none from a strict JSON object while preserving exact numeric tokens and claim order.",
+      "overview": [
+        "Create a compact test token from a strict JSON object. The algorithm dropdown supports only HS256 and none. HS256 signs the encoded header.payload bytes with Web Crypto HMAC-SHA256 and your Secret text; none emits an unsigned token with the required empty final segment.",
+        "The parser preserves numeric tokens, including integers larger than JavaScript’s safe integer range. It removes insignificant JSON whitespace, may normalize string escapes and retains object key order. No issuer, audience, subject or expiration is inserted or semantically validated. Empty input supplies an empty object.",
+        "Use synthetic credentials to test a backend’s token handling. A browser-created token is not production identity issuance: authority comes from your trusted issuer, secret custody and verifier policy, not from the token having the correct three-part shape."
+      ],
+      "steps": [
+        "Paste a strict JSON object as the payload; use epoch seconds for NumericDate claims required by your protocol.",
+        "Choose HS256 and replace Secret with a synthetic test key, or choose none specifically for an unsigned test case.",
+        "Wait for automatic output, then decode it with the public JWT Decoder and verify it in your backend’s established JWT library."
+      ],
+      "examples": [
+        {
+          "title": "Worked HS256 token",
+          "explanation": "This preserves the previously verified user-1042/admin payload and signs it with the demonstration secret secret. The complete token is independently checked with Node HMAC.",
+          "input": "{\"sub\":\"user-1042\",\"role\":\"admin\",\"exp\":1798761600}",
+          "output": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEwNDIiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3OTg3NjE2MDB9.UNpi4iFoyJ5E5CiApSI3t8_E0QFlBLDw7dyDDxjY1WI",
+          "options": {
+            "algo": "HS256",
+            "secret": "secret"
+          }
+        },
+        {
+          "title": "Worked unsecured token",
+          "explanation": "The none option emits an empty signature segment. Never accept this algorithm in an authentication verifier merely because this generator can produce it.",
+          "input": "{\"sub\":\"demo\"}",
+          "output": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJkZW1vIn0.",
+          "options": {
+            "algo": "none",
+            "secret": "unused"
+          }
+        },
+        {
+          "title": "Non-object payload error",
+          "explanation": "A syntactically valid JSON array is not a supported JWT claims object.",
+          "input": "[]",
+          "error": "Payload must be a JSON object",
+          "options": {
+            "algo": "HS256",
+            "secret": "secret"
+          }
+        }
+      ],
+      "errors": [
+        "HS256 cannot import an empty Secret as an HMAC key; the error comes from Web Crypto and its wording varies by browser. none does not use the Secret value.",
+        "Duplicate decoded object keys, trailing commas and comments are rejected. The JSON limit is 2,000,000 characters with at most 256 nesting levels.",
+        "A future exp does not make a token trusted, and an expired exp does not stop this generator from signing. Claim enforcement belongs to the verifier."
+      ],
+      "faq": [
+        {
+          "question": "Does JWT Generator support RSA or elliptic-curve signing?",
+          "answer": "No. Its available algorithms are HS256 and none. Use your backend’s established signing library and managed keys when your protocol requires other algorithms."
+        }
+      ],
+      "privacy": "JWT payload and Secret stay in browser-side generation code. Reset clears the payload but retains options, including Secret; replace it manually, and remember that copied tokens or downloads can outlive this tab.",
+      "details": [
+        "To independently reproduce the HS256 fixture, Base64url-encode {\"alg\":\"HS256\",\"typ\":\"JWT\"} and the compact payload, join them with a dot, HMAC that ASCII signing input with UTF-8 secret, then append the Base64url signature. Use a supported JWT library for real issuance rather than hand-assembling production tokens.",
+        "A verifier must pin allowed algorithms and enforce issuer, audience and time rules for its application. The decoder is useful for inspection, but it cannot establish authenticity."
+      ]
+    }
+  ]
+}
