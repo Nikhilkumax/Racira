@@ -1,14 +1,15 @@
-/** UTF-8 quoted-printable. Preserve hard CRLF; encode bare LF/CR as bytes. */
+/** UTF-8 quoted-printable. Preserve hard line endings; soft-wrap at 76 columns. */
 export function encodeQuotedPrintable(input: string): string {
   const bytes = new TextEncoder().encode(input);
   const lines: string[] = [];
   let line = "";
   for (let i = 0; i < bytes.length; i++) {
     const byte = bytes[i];
-    if (byte === 13 && bytes[i + 1] === 10) {
-      lines.push(line + "\r\n");
+    if (byte === 13 || byte === 10) {
+      const crlf = byte === 13 && bytes[i + 1] === 10;
+      lines.push(line + (crlf ? "\r\n" : String.fromCharCode(byte)));
       line = "";
-      i++;
+      if (crlf) i++;
       continue;
     }
     const token = byte >= 33 && byte <= 126 && byte !== 61

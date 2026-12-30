@@ -57,7 +57,7 @@ test("quoted-printable UTF-8 vectors and lowercase escapes", () => {
   assert.equal(decodeQuotedPrintable("=c3=a9 =F0=9f=98=80"), "é 😀");
   assert.equal(decodeQuotedPrintable("hello=\r\nworld"), "helloworld");
   assert.equal(decodeQuotedPrintable("hello=\nworld"), "helloworld");
-  assert.equal(encodeQuotedPrintable("a \t=\n"), "a=20=09=3D=0A");
+  assert.equal(encodeQuotedPrintable("a \t=\n"), "a=20=09=3D\n");
   assert.equal(encodeQuotedPrintable("one\r\ntwo"), "one\r\ntwo");
   assert.equal(decodeQuotedPrintable("=EF=BB=BFhello"), "\uFEFFhello");
   assert.equal(encodeQuotedPrintable(""), "");
@@ -67,8 +67,8 @@ test("quoted-printable wraps at 76 without splitting byte escapes or altering da
   assert.equal(encodeQuotedPrintable("a".repeat(100)), "a".repeat(75) + "=\r\n" + "a".repeat(25));
   for (const input of ["a".repeat(76), "é😀".repeat(20000), "a".repeat(74) + "é\r\nline \t\n"]) {
     const encoded = encodeQuotedPrintable(input);
-    assert.ok(encoded.split("\r\n").every(line => line.length <= 76));
-    assert.ok(encoded.split("\r\n").every(line => !/=[0-9a-f]$/i.test(line)));
+    assert.ok(encoded.split(/\r\n|\r|\n/).every(line => line.length <= 76));
+    assert.ok(encoded.split(/\r\n|\r|\n/).every(line => !/=[0-9a-f]$/i.test(line)));
     assert.equal(decodeQuotedPrintable(encoded), input);
   }
   for (const invalid of ["=", "=X1", "=A", "=FF", "café", "\u0000"]) assert.throws(() => decodeQuotedPrintable(invalid), /Invalid quoted-printable|not valid UTF-8|must be ASCII/);

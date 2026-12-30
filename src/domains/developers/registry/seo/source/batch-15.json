@@ -35,9 +35,9 @@
         },
         {
           "title": "Hard and bare line breaks",
-          "explanation": "Upload a UTF-8 file containing these exact line endings. Upload preserves hard CRLF while a textarea paste may normalize line endings. Bare LF and CR are escaped so decoding the downloaded result recovers the original bytes.",
+          "explanation": "Upload a UTF-8 file containing these exact line endings. Upload preserves CRLF, LF and CR; a textarea paste may normalize line endings. For MIME transport, normalize hard line endings to CRLF in your mail library.",
           "input": "a\r\nb\nc\rd",
-          "output": "a\r\nb=0Ac=0Dd",
+          "output": "a\r\nb\nc\rd",
           "options": {
             "mode": "encode"
           },

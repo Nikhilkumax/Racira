@@ -7,7 +7,7 @@ test('QP file encodings, exact download boundaries, soft breaks and decoding err
  const sample='café\r\n'+ 'é'.repeat(5000)+' \t\n';
  await file.setInputFiles({name:'utf8-bom.txt',mimeType:'text/plain',buffer:Buffer.concat([Buffer.from([0xef,0xbb,0xbf]),Buffer.from(sample)])});await expect(pre).toContainText('caf=C3=A9');
  const[d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download',exact:true}).click()]);const output=info.outputPath('qp-exact.txt');await d.saveAs(output);const encoded=fs.readFileSync(output,'utf8');
- expect(encoded.startsWith('caf=C3=A9\r\n')).toBe(true);for(const line of encoded.split('\r\n'))expect(line.length).toBeLessThanOrEqual(76);expect(encoded.endsWith('=20=09=0A')).toBe(true);
+ expect(encoded.startsWith('caf=C3=A9\r\n')).toBe(true);for(const line of encoded.split(/\r\n|\r|\n/))expect(line.length).toBeLessThanOrEqual(76);expect(encoded.endsWith('=20=09\n')).toBe(true);
  await page.getByRole('combobox').click();await page.getByRole('option',{name:'Decode',exact:true}).click();await file.setInputFiles({name:'message.qp',mimeType:'text/plain',buffer:Buffer.from(encoded)});await expect.poll(async()=>await pre.textContent()).toContain('café');
  const[decodedDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download',exact:true}).click()]);const decoded=info.outputPath('qp-decoded.txt');await decodedDownload.saveAs(decoded);expect(fs.readFileSync(decoded,'utf8')).toBe(sample);
  for(const bytes of [[0x63,0x61,0x66,0xe9],[0xff,0xfe,0x61,0],[0xfe,0xff,0,0x61],[0xc3]]){await file.setInputFiles({name:'unsupported.txt',mimeType:'text/plain',buffer:Buffer.from(bytes)});await expect(pre).toContainText('Upload needs a UTF-8 text file');}
