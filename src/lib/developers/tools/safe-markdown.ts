@@ -1,5 +1,6 @@
 /** Resource-free Markdown HTML for both the preview and its copy/download output. */
 export async function renderSafeMarkdown(input: string): Promise<string> {
+  if (input === "") return "";
   const [{ Marked }, { default: DOMPurify }] = await Promise.all([
     import("marked"),
     import("dompurify"),

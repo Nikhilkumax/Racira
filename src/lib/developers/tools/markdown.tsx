@@ -16,6 +16,7 @@ const markdownToHtml: ToolDefinition = {
   slug: "markdown-to-html",
   mode: "text",
   transform: async ({ input }) => {
+    if (input === "") return { output: "" };
     const { marked } = await import("marked");
     const html = await marked.parse(input);
     return { output: html };

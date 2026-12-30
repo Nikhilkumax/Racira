@@ -1,0 +1,1582 @@
+{
+  "json-formatter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonFormatter"
+  },
+  "json-validator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonValidator"
+  },
+  "json-minifier": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonMinifier"
+  },
+  "json-diff": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonDiff"
+  },
+  "json-escape-unescape": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonEscapeUnescape"
+  },
+  "json-sort-keys": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonSortKeys"
+  },
+  "json-flattener": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonFlattener"
+  },
+  "json-unflattener": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonUnflattener"
+  },
+  "json-schema-generator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonSchemaGenerator"
+  },
+  "json-path-finder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonPathFinder"
+  },
+  "json-tree-viewer": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonTreeViewer"
+  },
+  "json-repair-tool": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonRepairTool"
+  },
+  "broken-json-fixer": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "brokenJsonFixer"
+  },
+  "large-json-viewer": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "largeJsonViewer"
+  },
+  "json-compare-viewer": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonCompareViewer"
+  },
+  "json-key-extractor": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonKeyExtractor"
+  },
+  "json-to-typescript": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToTypescript"
+  },
+  "json-to-go-struct": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToGoStruct"
+  },
+  "json-to-xml": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToXml"
+  },
+  "json-to-yaml": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToYaml"
+  },
+  "json-to-csv": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToCsv"
+  },
+  "csv-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "csvToJson"
+  },
+  "xml-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "xmlToJson"
+  },
+  "yaml-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "yamlToJson"
+  },
+  "toml-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "tomlToJson"
+  },
+  "tsv-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "tsvToJson"
+  },
+  "xml-formatter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "xmlFormatter"
+  },
+  "xml-validator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "xmlValidator"
+  },
+  "yaml-validator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "yamlValidator"
+  },
+  "csv-formatter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "csvFormatter"
+  },
+  "csv-viewer": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "csvViewer"
+  },
+  "json-to-js-object": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsonToJsObject"
+  },
+  "js-object-to-json": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "jsObjectToJson"
+  },
+  "hex-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "hexEncoder"
+  },
+  "base32-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "base32Tool"
+  },
+  "base58-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "base58Tool"
+  },
+  "base85-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "base85Tool"
+  },
+  "binary-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "binaryEncoder"
+  },
+  "unicode-converter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "unicodeConverter"
+  },
+  "utf-8-encoder-decoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "utf8Encoder"
+  },
+  "html-escape-unescape": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "htmlEscapeUnescape"
+  },
+  "html-entity-encoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "htmlEntityEncoder"
+  },
+  "backslash-escape": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "backslashEscape"
+  },
+  "csv-escape": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "csvEscape"
+  },
+  "quoted-printable-encoder": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "quotedPrintableEncoder"
+  },
+  "morse-code-converter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "morseCodeConverter"
+  },
+  "data-uri-generator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "dataUriGenerator"
+  },
+  "url-slug-generator": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "urlSlugGenerator"
+  },
+  "punycode-converter": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "punycodeConverter"
+  },
+  "unicode-code-point-lookup": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "unicodeCodePointLookup"
+  },
+  "ascii-table": {
+    "group": "json",
+    "source": "src/lib/developers/tools/json.tsx",
+    "definition": "asciiTable"
+  },
+  "base64-encoder-decoder": {
+    "group": "encoding",
+    "source": "src/lib/developers/tools/encoding.tsx",
+    "definition": "base64Tool"
+  },
+  "url-encoder-decoder": {
+    "group": "encoding",
+    "source": "src/lib/developers/tools/encoding.tsx",
+    "definition": "urlEncoderDecoder"
+  },
+  "url-parser": {
+    "group": "encoding",
+    "source": "src/lib/developers/tools/encoding.tsx",
+    "definition": "urlParser"
+  },
+  "rot13-encoder-decoder": {
+    "group": "encoding",
+    "source": "src/lib/developers/tools/encoding.tsx",
+    "definition": "rot13Tool"
+  },
+  "hash-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "hashGenerator"
+  },
+  "bcrypt-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "bcryptGenerator"
+  },
+  "uuid-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "uuidGenerator"
+  },
+  "password-strength-checker": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passwordStrengthChecker"
+  },
+  "jwt-decoder": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtDecoder"
+  },
+  "jwt-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtGenerator"
+  },
+  "jwt-expiry-checker": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtExpiryChecker"
+  },
+  "jwt-visualizer": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtVisualizer"
+  },
+  "jwt-rs256-verifier": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtRs256Verifier"
+  },
+  "token-strength-analyzer": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "tokenStrengthAnalyzer"
+  },
+  "random-password-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "randomPasswordGenerator"
+  },
+  "random-api-key-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "randomApiKeyGenerator"
+  },
+  "sha-512-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "sha512"
+  },
+  "sha-256-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "sha256"
+  },
+  "sha-1-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "sha1"
+  },
+  "md5-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "md5Generator"
+  },
+  "hmac-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "hmacGenerator"
+  },
+  "crc32-calculator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "crc32Tool"
+  },
+  "htpasswd-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "htpasswdGenerator"
+  },
+  "basic-auth-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "basicAuthGenerator"
+  },
+  "pkce-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "pkceGenerator"
+  },
+  "oauth-url-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "oauthUrlGenerator"
+  },
+  "session-token-decoder": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "sessionTokenDecoder"
+  },
+  "file-hash-checker": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "fileHashChecker"
+  },
+  "api-key-formatter": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "apiKeyFormatter"
+  },
+  "passphrase-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passphraseGenerator"
+  },
+  "password-entropy-calculator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passwordEntropyCalculator"
+  },
+  "password-pattern-analyzer": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passwordPatternAnalyzer"
+  },
+  "common-password-checker": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "commonPasswordChecker"
+  },
+  "password-length-estimator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passwordLengthEstimator"
+  },
+  "pin-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "pinGenerator"
+  },
+  "memorable-password-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "memorablePasswordGenerator"
+  },
+  "password-comparison-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "passwordComparisonTool"
+  },
+  "aes-encryption-decryption-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "aesTool"
+  },
+  "rsa-key-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "rsaKeyGenerator"
+  },
+  "elliptic-curve-key-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "ecKeyGenerator"
+  },
+  "caesar-cipher-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "caesarCipherTool"
+  },
+  "vigenere-cipher-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "vigenereCipherTool"
+  },
+  "xor-cipher-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "xorCipherTool"
+  },
+  "rail-fence-cipher-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "railFenceCipherTool"
+  },
+  "zero-width-character-inserter": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "zeroWidthInserter"
+  },
+  "jwt-validator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtValidator"
+  },
+  "hash-comparison-tool": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "hashComparisonTool"
+  },
+  "csp-validator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "cspValidator"
+  },
+  "subresource-integrity-generator": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "sriGenerator"
+  },
+  "api-key-format-detector": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "apiKeyFormatDetector"
+  },
+  "jwt-hs256-verifier": {
+    "group": "security",
+    "source": "src/lib/developers/tools/security.tsx",
+    "definition": "jwtHs256Verifier"
+  },
+  "regex-tester": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexTester"
+  },
+  "regex-generator": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexGenerator"
+  },
+  "regex-cheatsheet": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexCheatsheet"
+  },
+  "regex-explainer": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexExplainer"
+  },
+  "regex-replace-tester": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexReplaceTester"
+  },
+  "regex-library": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexLibrary"
+  },
+  "regex-visualizer": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexVisualizer"
+  },
+  "regex-cheatsheet-search": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "regexCheatsheetSearch"
+  },
+  "cron-to-regex": {
+    "group": "regex",
+    "source": "src/lib/developers/tools/regex.tsx",
+    "definition": "cronToRegex"
+  },
+  "case-converter": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "caseConverter"
+  },
+  "line-sorter": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "lineSorter"
+  },
+  "duplicate-line-remover": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "duplicateLineRemover"
+  },
+  "tabs-spaces-converter": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "tabsSpacesConverter"
+  },
+  "indentation-formatter": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "indentationFormatter"
+  },
+  "text-hash-compare": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "textHashCompare"
+  },
+  "text-column-formatter": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "textColumnFormatter"
+  },
+  "unicode-normalizer": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "unicodeNormalizer"
+  },
+  "smart-paste-cleaner": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "smartPasteCleaner"
+  },
+  "lorem-ipsum-generator": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "loremIpsumGenerator"
+  },
+  "fake-user-generator": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "fakeUserGenerator"
+  },
+  "fake-json-data-generator": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "fakeJsonDataGenerator"
+  },
+  "fake-sql-data-generator": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "fakeSqlDataGenerator"
+  },
+  "clipboard-history": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "clipboardHistory"
+  },
+  "dev-snippet-manager": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "devSnippetManager"
+  },
+  "code-snapshot-generator": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "codeSnapshotGenerator"
+  },
+  "keyboard-shortcut-cheatsheets": {
+    "group": "text",
+    "source": "src/lib/developers/tools/text.tsx",
+    "definition": "keyboardShortcutCheatsheet"
+  },
+  "markdown-previewer": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownPreviewer"
+  },
+  "markdown-to-html": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownToHtml"
+  },
+  "markdown-formatter": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownFormatter"
+  },
+  "markdown-toc-generator": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownTocGenerator"
+  },
+  "html-to-markdown": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "htmlToMarkdown"
+  },
+  "markdown-cheatsheet": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownCheatsheet"
+  },
+  "markdown-word-counter": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownWordCounter"
+  },
+  "markdown-link-checker": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownLinkChecker"
+  },
+  "markdown-image-embedder": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownImageEmbedder"
+  },
+  "markdown-diff-viewer": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownDiffViewer"
+  },
+  "markdown-table-formatter": {
+    "group": "markdown",
+    "source": "src/lib/developers/tools/markdown.tsx",
+    "definition": "markdownTableFormatter"
+  },
+  "html-formatter": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlFormatter"
+  },
+  "html-minifier": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlMinifier"
+  },
+  "html-preview": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlPreview"
+  },
+  "html-to-jsx": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlToJsx"
+  },
+  "html-to-pug": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlToPug"
+  },
+  "html-linter": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlLinter"
+  },
+  "html-table-generator": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlTableGenerator"
+  },
+  "html-entity-reference": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlEntityReference"
+  },
+  "html-accessibility-checker": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "htmlAccessibilityChecker"
+  },
+  "dom-tree-viewer": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "domTreeViewer"
+  },
+  "aria-attribute-generator": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "ariaAttributeGenerator"
+  },
+  "inline-css-generator": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "inlineCssGenerator"
+  },
+  "table-to-div-converter": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "tableToDivConverter"
+  },
+  "open-graph-preview": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "openGraphPreview"
+  },
+  "twitter-card-preview": {
+    "group": "html",
+    "source": "src/lib/developers/tools/html.tsx",
+    "definition": "twitterCardPreview"
+  },
+  "css-formatter": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssFormatter"
+  },
+  "css-minifier": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssMinifier"
+  },
+  "box-shadow-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "boxShadowGenerator"
+  },
+  "text-shadow-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "textShadowGenerator"
+  },
+  "border-radius-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "borderRadiusGenerator"
+  },
+  "css-triangle-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssTriangleGenerator"
+  },
+  "css-filter-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssFilterGenerator"
+  },
+  "cubic-bezier-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cubicBezierGenerator"
+  },
+  "css-unit-converter": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssUnitConverter"
+  },
+  "rem-px-converter": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "remPxConverter"
+  },
+  "css-clamp-generator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "clampGenerator"
+  },
+  "clamp-calculator": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "clampCalculator"
+  },
+  "tailwind-class-sorter": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "tailwindClassSorter"
+  },
+  "tailwind-class-merger": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "tailwindClassMerger"
+  },
+  "css-to-tailwind-converter": {
+    "group": "css",
+    "source": "src/lib/developers/tools/css.tsx",
+    "definition": "cssToTailwindConverter"
+  },
+  "qr-code-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "qrCodeGenerator"
+  },
+  "qr-code-decoder": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "qrCodeDecoder"
+  },
+  "barcode-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "barcodeGenerator"
+  },
+  "barcode-decoder": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "barcodeDecoder"
+  },
+  "svg-blob-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgBlobGenerator"
+  },
+  "svg-wave-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgWaveGenerator"
+  },
+  "svg-background-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgBackgroundGenerator"
+  },
+  "svg-to-jsx": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgToJsx"
+  },
+  "svg-path-editor": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgPathEditor"
+  },
+  "svg-filter-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgFilterGenerator"
+  },
+  "svg-clip-path-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "svgClipPathGenerator"
+  },
+  "flexbox-playground": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "flexboxPlayground"
+  },
+  "css-flexbox-visual-builder": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssFlexboxVisualBuilder"
+  },
+  "css-grid-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssGridGenerator"
+  },
+  "css-grid-visual-builder": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssGridVisualBuilder"
+  },
+  "css-animation-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssAnimationGenerator"
+  },
+  "css-animation-playground": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssAnimationPlayground"
+  },
+  "css-loader-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssLoaderGenerator"
+  },
+  "css-clip-path-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssClipPathGenerator"
+  },
+  "css-masking-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssMaskingGenerator"
+  },
+  "css-counter-style-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssCounterStyleGenerator"
+  },
+  "css-custom-properties-inspector": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssCustomPropertiesInspector"
+  },
+  "css-transform-playground": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssTransformPlayground"
+  },
+  "css-variables-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssVariablesGenerator"
+  },
+  "css-specificity-calculator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "cssSpecificityCalculatorTool"
+  },
+  "scrollbar-generator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "scrollbarGenerator"
+  },
+  "responsive-breakpoint-tester": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "responsiveBreakpointTester"
+  },
+  "viewport-size-simulator": {
+    "group": "visual",
+    "source": "src/lib/developers/tools/visual.tsx",
+    "definition": "viewportSizeSimulator"
+  },
+  "unix-timestamp-converter": {
+    "group": "datetime",
+    "source": "src/lib/developers/tools/datetime.tsx",
+    "definition": "unixTimestampConverter"
+  },
+  "iso-date-formatter": {
+    "group": "datetime",
+    "source": "src/lib/developers/tools/datetime.tsx",
+    "definition": "isoDateFormatter"
+  },
+  "relative-time-generator": {
+    "group": "datetime",
+    "source": "src/lib/developers/tools/datetime.tsx",
+    "definition": "relativeTimeGenerator"
+  },
+  "timezone-converter": {
+    "group": "datetime",
+    "source": "src/lib/developers/tools/datetime.tsx",
+    "definition": "timezoneConverter"
+  },
+  "cron-expression-builder": {
+    "group": "datetime",
+    "source": "src/lib/developers/tools/datetime.tsx",
+    "definition": "cronExpressionBuilder"
+  },
+  "javascript-beautifier": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsBeautifier"
+  },
+  "javascript-minifier": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsMinifier"
+  },
+  "typescript-to-javascript": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "tsToJs"
+  },
+  "js-console-playground": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsConsolePlayground"
+  },
+  "js-array-formatter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsArrayFormatter"
+  },
+  "js-regex-builder": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsRegexBuilder"
+  },
+  "lodash-to-native-converter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "lodashToNativeConverter"
+  },
+  "promise-visualizer": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "promiseVisualizer"
+  },
+  "es6-to-es5-converter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "es6ToEs5Converter"
+  },
+  "async-await-converter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "asyncAwaitConverter"
+  },
+  "debounce-throttle-generator": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "debounceThrottleGenerator"
+  },
+  "stack-trace-beautifier": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "stackTraceBeautifier"
+  },
+  "error-decoder": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "errorDecoder"
+  },
+  "graphql-query-formatter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "graphqlQueryFormatter"
+  },
+  "graphql-schema-validator": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "graphqlSchemaValidator"
+  },
+  "openapi-swagger-validator": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "openApiValidator"
+  },
+  "esm-commonjs-converter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "esmCommonjsConverter"
+  },
+  "js-obfuscator": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "jsObfuscator"
+  },
+  "import-sorter": {
+    "group": "javascript",
+    "source": "src/lib/developers/tools/javascript.tsx",
+    "definition": "importSorter"
+  },
+  "sql-formatter": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlFormatter"
+  },
+  "sql-validator": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlValidator"
+  },
+  "sql-minifier": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlMinifier"
+  },
+  "sql-beautifier": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlBeautifier"
+  },
+  "sql-query-builder": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlQueryBuilder"
+  },
+  "csv-to-sql": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "csvToSql"
+  },
+  "json-to-sql": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "jsonToSql"
+  },
+  "sql-to-json": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlToJson"
+  },
+  "mongodb-query-builder": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "mongoQueryBuilder"
+  },
+  "mongodb-json-converter": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "mongoJsonConverter"
+  },
+  "prisma-schema-formatter": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "prismaSchemaFormatter"
+  },
+  "schema-visualizer": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "schemaVisualizer"
+  },
+  "sql-to-mongodb-query-converter": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "sqlToMongoConverter"
+  },
+  "graphql-to-rest-mapper": {
+    "group": "database",
+    "source": "src/lib/developers/tools/database.tsx",
+    "definition": "graphqlToRestMapper"
+  },
+  "user-agent-parser": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "userAgentParser"
+  },
+  "query-string-parser": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "queryStringParser"
+  },
+  "query-string-builder": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "queryStringBuilder"
+  },
+  "http-header-viewer": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "httpHeaderViewer"
+  },
+  "mime-type-checker": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "mimeTypeChecker"
+  },
+  "subnet-calculator": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "subnetCalculator"
+  },
+  "ipv6-validator": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "ipv6Validator"
+  },
+  "url-shortener-preview": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "urlShortenerPreview"
+  },
+  "slug-to-url": {
+    "group": "network",
+    "source": "src/lib/developers/tools/network.tsx",
+    "definition": "slugToUrl"
+  },
+  "meta-tag-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "metaTagGenerator"
+  },
+  "meta-tag-preview": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "metaTagPreview"
+  },
+  "canonical-url-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "canonicalUrlGenerator"
+  },
+  "robots-txt-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "robotsTxtGenerator"
+  },
+  "sitemap-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "sitemapGenerator"
+  },
+  "json-ld-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "jsonLdGenerator"
+  },
+  "schema-org-reference": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "schemaOrgReference"
+  },
+  "http-status-reference": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "httpStatusReference"
+  },
+  "mime-type-reference": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "mimeTypeReference"
+  },
+  "cookie-inspector": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "cookieInspector"
+  },
+  "cookie-parser": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "cookieParser"
+  },
+  "form-schema-builder": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "formSchemaBuilder"
+  },
+  "utm-builder": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "utmBuilder"
+  },
+  "csp-header-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "cspHeaderGenerator"
+  },
+  "hreflang-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "hreflangGenerator"
+  },
+  "favicons-meta-generator": {
+    "group": "seo",
+    "source": "src/lib/developers/tools/seo.tsx",
+    "definition": "faviconsMetaGenerator"
+  },
+  "gitignore-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "gitignoreGenerator"
+  },
+  "commit-message-formatter": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "commitMessageFormatter"
+  },
+  "semantic-version-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "semanticVersionGenerator"
+  },
+  "env-formatter": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "envFormatter"
+  },
+  "branch-name-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "branchNameGenerator"
+  },
+  "conventional-commit-builder": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "conventionalCommitBuilder"
+  },
+  "changelog-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "changelogGenerator"
+  },
+  "license-picker": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "licensePicker"
+  },
+  "readme-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "readmeGenerator"
+  },
+  "badge-generator": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "badgeGenerator"
+  },
+  "package-name-checker": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "packageNameChecker"
+  },
+  "diff-checker": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "diffChecker"
+  },
+  "code-compare-tool": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "codeCompareTool"
+  },
+  "word-diff-tool": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "wordDiffTool"
+  },
+  "diff-merge-tool": {
+    "group": "git",
+    "source": "src/lib/developers/tools/git.tsx",
+    "definition": "diffMergeTool"
+  },
+  "docker-compose-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "dockerComposeValidator"
+  },
+  "kubernetes-yaml-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "kubernetesValidator"
+  },
+  "github-actions-yaml-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "githubActionsValidator"
+  },
+  "terraform-hcl-formatter": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "terraformFormatter"
+  },
+  "env-to-json-converter": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "envToJsonConverter"
+  },
+  "json-to-env-converter": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "jsonToEnvConverter"
+  },
+  "eslint-config-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "eslintConfigValidator"
+  },
+  "pwa-manifest-generator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "pwaManifestGenerator"
+  },
+  "pwa-manifest-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "pwaManifestValidator"
+  },
+  "package-json-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "packageJsonValidator"
+  },
+  "tsconfig-json-validator": {
+    "group": "config",
+    "source": "src/lib/developers/tools/config.tsx",
+    "definition": "tsconfigValidator"
+  },
+  "local-storage-viewer": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "localStorageViewer"
+  },
+  "local-storage-manager": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "localStorageManager"
+  },
+  "session-storage-viewer": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "sessionStorageViewer"
+  },
+  "browser-info-detector": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "browserInfoDetector"
+  },
+  "jwt-local-inspector": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "jwtLocalInspector"
+  },
+  "indexeddb-viewer": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "indexedDbViewer"
+  },
+  "canvas-drawing-tool": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "canvasDrawingTool"
+  },
+  "webgl-shader-playground": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "webglShaderPlayground"
+  },
+  "websocket-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "webSocketTester"
+  },
+  "web-workers-playground": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"web-workers-playground\")"
+  },
+  "service-worker-inspector": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"service-worker-inspector\")"
+  },
+  "web-share-api-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"web-share-api-tester\")"
+  },
+  "notification-api-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"notification-api-tester\")"
+  },
+  "geolocation-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"geolocation-tester\")"
+  },
+  "clipboard-api-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"clipboard-api-tester\")"
+  },
+  "vibration-api-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"vibration-api-tester\")"
+  },
+  "battery-api-checker": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"battery-api-checker\")"
+  },
+  "network-information-api-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"network-information-api-tester\")"
+  },
+  "screen-orientation-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"screen-orientation-tester\")"
+  },
+  "picture-in-picture-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"picture-in-picture-tester\")"
+  },
+  "device-orientation-tester": {
+    "group": "browser",
+    "source": "src/lib/developers/tools/browser.tsx",
+    "definition": "apiTesterSlug(\"device-orientation-tester\")"
+  },
+  "source-map-decoder": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "sourceMapDecoder"
+  },
+  "bundle-size-analyzer": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "bundleSizeAnalyzer"
+  },
+  "tree-shaking-analyzer": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "treeShakingAnalyzer"
+  },
+  "npm-package-size-checker": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "npmPackageSizeChecker"
+  },
+  "openapi-to-typescript-generator": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "openApiToTsGenerator"
+  },
+  "swagger-to-postman-collection": {
+    "group": "build",
+    "source": "src/lib/developers/tools/build.tsx",
+    "definition": "swaggerToPostmanCollection"
+  },
+  "ai-prompt-formatter": {
+    "group": "ai",
+    "source": "src/lib/developers/tools/ai.tsx",
+    "definition": "aiPromptFormatter"
+  },
+  "log-formatter": {
+    "group": "ai",
+    "source": "src/lib/developers/tools/ai.tsx",
+    "definition": "logFormatter"
+  },
+  "api-response-visualizer": {
+    "group": "ai",
+    "source": "src/lib/developers/tools/ai.tsx",
+    "definition": "apiResponseVisualizer"
+  }
+}

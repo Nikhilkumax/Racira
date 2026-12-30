@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { ToolDefinition, CustomRendererProps } from "@/components/developers/tools/registry";
 import { OptionsBar, OptSelect } from "@/components/developers/tools/options-controls";
-import { convertModules } from "./module-converter";
+
 
 const jsBeautifier: ToolDefinition = {
   slug: "javascript-beautifier",
@@ -351,7 +351,8 @@ const esmCommonjsConverter: ToolDefinition = {
     </OptionsBar>
   ),
   defaultOptions: { dir: "to-cjs" },
-  transform: ({ input, options }) => {
+  transform: async ({ input, options }) => {
+    const { convertModules } = await import("./module-converter");
     return { output: convertModules(input, options.dir === "to-esm" ? "to-esm" : "to-cjs") };
   },
 };

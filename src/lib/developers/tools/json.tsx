@@ -1,14 +1,14 @@
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
 import { OptionsBar, OptRow, OptSelect, OptSwitch, OptNumber } from "@/components/developers/tools/options-controls";
 import { b64Decode, b64Encode, byteLength, hexToBuf, bufToHex, stableStringify, tryParseJSON } from "./helpers";
-import { objectLiteralToJson } from "./object-literal";
+
 import { encodeQuotedPrintable, decodeQuotedPrintable } from "./quoted-printable";
 
 import { parseExactJson, printExactJson, exactJsonInfo, diffExactJson } from "./exact-json";
 import { csvToJsonExact } from "./csv-json";
 import { jsonToTypescriptExact } from "./json-typescript";
 
-import { jsonToYamlExact, yamlToJsonExact, jsonToCsvExact, findExactJsonPaths } from "./exact-converters";
+import { jsonToYamlExact, jsonToCsvExact, findExactJsonPaths } from "./exact-converters-core";
 
 const INDENT_OPTS = [
   { value: "2", label: "2 spaces" },
@@ -366,7 +366,11 @@ const jsonToYaml: ToolDefinition = {
 const yamlToJson: ToolDefinition = {
   slug: "yaml-to-json",
   mode: "text",
-  transform: ({ input }) => ({ output: yamlToJsonExact(input) }),
+  transform: async ({ input }) => {
+    if (!input.trim()) throw new Error("Enter a YAML document");
+    const { yamlToJsonExact } = await import("./exact-yaml");
+    return { output: yamlToJsonExact(input) };
+  },
 };
 
 // TOML -> JSON (minimal parser for flat + one-level tables)
@@ -668,7 +672,8 @@ const jsonToJsObject: ToolDefinition = {
 const jsObjectToJson: ToolDefinition = {
   slug: "js-object-to-json",
   mode: "text",
-  transform: ({ input }) => {
+  transform: async ({ input }) => {
+    const { objectLiteralToJson } = await import("./object-literal");
     return { output: objectLiteralToJson(input) };
   },
 };

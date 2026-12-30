@@ -25,6 +25,7 @@ const sqlFormatter: ToolDefinition = {
   options: SqlLangOptions,
   defaultOptions: { lang: "sql" },
   transform: async ({ input, options }) => {
+    if (input === "") return { output: "" };
     const { format } = await import("sql-formatter");
     const out = format(input, { language: String(options.lang ?? "sql") as never });
     return { output: out };

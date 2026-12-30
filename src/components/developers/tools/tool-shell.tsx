@@ -1,7 +1,7 @@
 "use client";
 import { ResultInfo } from "./result-info";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,22 +15,20 @@ import {
   Check,
   ChevronRight,
 } from "lucide-react";
-import { ToolCard } from "@/components/developers/tool-card";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { toSlug } from "@/lib/utils/slug";
 
-interface ToolShellProps {
+export interface ToolShellProps {
   tool: ToolDefinition;
-  toolMeta: { name: string; description: string; icon: React.ComponentType<{ className?: string }> };
+  toolMeta: { name: string; description: string; icon: ReactNode };
   categoryName: string;
-  relatedTools: { name: string; slug: string; description: string; category: string; icon: React.ComponentType<{ className?: string }> }[];
+  relatedTools: ReactNode;
 }
 
 const EMPTY: ToolResult = { output: "" };
 
 export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolShellProps) {
-  const Icon = toolMeta.icon;
   const [input, setInput] = useState("");
   const [secondInput, setSecondInput] = useState("");
   const [options, setOptions] = useState<Record<string, unknown>>(
@@ -156,7 +154,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
 
       <div className="flex items-start gap-4">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Icon className="h-6 w-6" />
+          {toolMeta.icon}
         </div>
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{toolMeta.name}</h1>
@@ -323,16 +321,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
         </div>
       )}
 
-      {relatedTools.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-lg font-bold mb-4">More in {categoryName}</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {relatedTools.map((t) => (
-              <ToolCard key={t.slug} tool={t as never} />
-            ))}
-          </div>
-        </section>
-      )}
+      {relatedTools}
     </div>
   );
 }

@@ -37,7 +37,7 @@ for (const statement of index.statements) {
 }
 
 type Unit = { node: ts.Node; text: string; position: number };
-type Definition = { file: string; name: string; node: ts.VariableDeclaration; group: string };
+type Definition = { file: string; name: string; node: ts.Node; symbol?: ts.Symbol; group: string };
 const definitions = new Map<string, Definition>();
 const fileData = new Map<string, {
   source: ts.SourceFile;
@@ -106,11 +106,21 @@ for (const statement of index.statements) {
   const array = data.variables.get(binding.name)?.initializer;
   assert(array && ts.isArrayLiteralExpression(array), `Registration is not a literal array: ${binding.name}`);
   for (const element of array.elements) {
-    assert(ts.isIdentifier(element), `Unsupported registration entry: ${element.getText()}`);
-    const node = data.variables.get(element.text);
-    assert(node?.initializer, `Missing definition ${element.text}`);
-    const slug = slugOf(node.initializer, binding.file);
-    definitions.set(slug, { file: binding.file, name: element.text, node, group: path.basename(binding.file, ".tsx") });
+    if (ts.isIdentifier(element)) {
+      const node = data.variables.get(element.text);
+      assert(node?.initializer, `Missing definition ${element.text}`);
+      const slug = slugOf(node.initializer, binding.file);
+      definitions.set(slug, { file: binding.file, name: element.text, node,
+        symbol: checker.getSymbolAtLocation(node.name), group: path.basename(binding.file, ".tsx") });
+    } else {
+      // The legacy browser group creates its API-test definitions through this
+      // factory. Preserve the original call and its dependency closure verbatim.
+      assert(ts.isCallExpression(element) && element.expression.getText() === "apiTesterSlug" &&
+        element.arguments[0] && ts.isStringLiteral(element.arguments[0]),
+      `Unsupported registration entry: ${element.getText()}`);
+      definitions.set(element.arguments[0].text, { file: binding.file, name: element.getText(data.source),
+        node: element, group: path.basename(binding.file, ".tsx") });
+    }
   }
 }
 
@@ -156,9 +166,12 @@ for (const [slug, definition] of definitions) {
     }
     ts.forEachChild(node, visit);
   }
-  const rootSymbol = checker.getSymbolAtLocation(definition.node.name)!;
-  const unit = data.units.get(rootSymbol)!;
-  selected.add(unit); used.add(rootSymbol); visit(unit.node);
+  if (definition.symbol) {
+    const unit = data.units.get(definition.symbol)!;
+    selected.add(unit); used.add(definition.symbol); visit(unit.node);
+  } else {
+    visit(definition.node);
+  }
 
   const imports: string[] = [];
   for (const statement of data.imports) {

@@ -9,6 +9,7 @@ import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
 import { inferIcon } from "@/components/shared/icon-map";
 import { ToolPageClient } from "@/components/developers/tools/tool-page-client";
+import { RelatedDeveloperTools } from "@/components/developers/related-tools.server";
 import { getToolSeo } from "@/domains/developers/registry/tool-seo";
 import { DEVELOPERS_SITE } from "@/domains/developers/site";
 import SeoContent from "@/domains/developers/components/SeoContent";
@@ -170,17 +171,18 @@ export default async function PolymorphicPage({ params }: PageProps) {
   // Live tools render the real, working tool UI
   const relatedTools = publicTools
     .filter(t => t.category === tool.category && t.slug !== tool.slug)
-    .slice(0, 8)
-    .map(({ icon: _icon, ...rest }) => rest as any); // strip icon (function) for client boundary
+    .slice(0, 8);
 
   const seo = getToolSeo(slug);
+  const Icon = tool.icon;
 
   return (
     <>
       <ToolPageClient
-        tool={{ ...tool, icon: null as any }} // strip icon (function) for client boundary
+        slug={tool.slug}
+        toolMeta={{ name: tool.name, description: tool.description, icon: <Icon className="h-6 w-6" /> }}
         categoryName={tool.category}
-        relatedTools={relatedTools}
+        relatedTools={<RelatedDeveloperTools tools={relatedTools} categoryName={tool.category} />}
       />
       {seo && (
         <div className="racira-page-container pb-16">
