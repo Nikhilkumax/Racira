@@ -16,5 +16,8 @@
   "js-object-to-json": "Convert supported JSON5 object or array literals to strict JSON without executing JavaScript expressions, calls or functions.",
   "csv-to-json": "Convert delimited text with a header row into JSON objects while retaining quoted, multiline and numeric-looking cells as strings.",
   "json-to-csv": "Export a JSON object or array of objects to CSV; nested values stay JSON inside quoted cells rather than being flattened.",
-  "json-to-typescript": "Infer TypeScript interfaces and array unions from a JSON sample; customize the root type name and apply it on blur."
+  "json-to-typescript": "Infer TypeScript interfaces and array unions from a JSON sample; customize the root type name and apply it on blur.",
+  "json-to-yaml": "Convert strict JSON to quoted-key YAML with two-space nesting and exact numeric tokens.",
+  "yaml-to-json": "Convert a restricted YAML 1.2 core document to strict JSON with exact numbers; reject aliases, merge keys and non-string object keys.",
+  "yaml-validator": "Check one YAML document with js-yaml’s default schema and show parser errors; this is not validation against an application schema."
 }

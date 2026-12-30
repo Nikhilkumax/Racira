@@ -1,0 +1,155 @@
+{
+  "batch": 9,
+  "tools": [
+    {
+      "slug": "json-to-yaml",
+      "name": "JSON to YAML",
+      "description": "Convert strict JSON to quoted-key YAML with two-space nesting and exact numeric tokens.",
+      "overview": [
+        "Turn a JSON application configuration into a YAML representation without losing long numeric identifiers. Object keys and string values are quoted using JSON-compatible syntax, indentation is two spaces, and the output ends with a newline. Arrays become block sequences; empty arrays and objects remain [] and {}.",
+        "This direction starts with strict JSON and therefore has no YAML anchors, merge keys, custom tags or comments to preserve. It does not copy formatting from an existing YAML file or offer an indentation selector. Inspect the destination’s schema independently before using the generated configuration."
+      ],
+      "steps": [
+        "Paste a valid strict JSON configuration rather than an existing YAML document.",
+        "Wait for quoted-key YAML output and inspect nested lists and exact numbers.",
+        "Copy the generated YAML into your configuration workflow or download the displayed text."
+      ],
+      "examples": [
+        {
+          "title": "Worked service configuration",
+          "explanation": "A service name and port array become a quoted scalar and block sequence; the large id remains a full decimal token.",
+          "input": "{\"service\":\"api\",\"ports\":[8080,8081],\"id\":9007199254740993}",
+          "output": "\"service\": \"api\"\n\"ports\":\n  - 8080\n  - 8081\n\"id\": 9007199254740993\n",
+          "options": {}
+        },
+        {
+          "title": "JSON comments are not YAML input",
+          "explanation": "This converter still requires strict JSON on its input side; a JavaScript-style comment is refused.",
+          "input": "// config\n{}",
+          "error": "Invalid JSON: expected a JSON value (line 1, column 1)",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Repeated decoded JSON keys are rejected before YAML generation. Comments and trailing commas must be removed deliberately.",
+        "The shared JSON parser allows 2,000,000 characters and 256 nesting levels; output is generated in memory.",
+        "A downstream YAML consumer may apply a schema or number type with narrower precision than the textual result. Exact output text does not control that consumer."
+      ],
+      "faq": [
+        {
+          "question": "Why does JSON to YAML quote every object key?",
+          "answer": "Quoting prevents keys and string values from accidentally being interpreted as YAML booleans, numbers or punctuation. The output prioritizes unambiguous data over a hand-edited YAML style."
+        }
+      ],
+      "privacy": "JSON to YAML emits a local text representation of the pasted configuration. It neither writes to your project files automatically nor sends configuration values to a YAML service.",
+      "details": []
+    },
+    {
+      "slug": "yaml-to-json",
+      "name": "YAML to JSON",
+      "description": "Convert a restricted YAML 1.2 core document to strict JSON with exact numbers; reject aliases, merge keys and non-string object keys.",
+      "overview": [
+        "Convert one YAML 1.2 core configuration document into strict JSON. This converter uses the yaml parser with a deliberately restricted data model, preserves supported numeric source tokens and requires JSON-compatible string keys. For example, yes remains a string under the core schema while true becomes a boolean.",
+        "Anchors can occur as YAML syntax, but aliases are rejected when values are converted. Plain merge keys, custom/unsupported tags, numeric or complex object keys and multiple documents do not fit this conversion policy. Acceptance by YAML Validator does not promise acceptance here: the validator uses a different library and broader schema."
+      ],
+      "steps": [
+        "Paste one YAML 1.2 document and quote keys that could otherwise be typed as numbers.",
+        "Wait for the two-space JSON result; address unsupported-feature errors rather than accepting a lossy conversion.",
+        "Review numeric tokens and string/boolean values, then copy or download the strict JSON."
+      ],
+      "examples": [
+        {
+          "title": "Worked exact-number YAML conversion",
+          "explanation": "The id stays outside JavaScript’s safe integer range without rounding, rate keeps exponent notation, and yes remains a string.",
+          "input": "id: 9007199254740993\nrate: 1.20e+3\non: true\nlabel: yes",
+          "output": "{\n  \"id\": 9007199254740993,\n  \"rate\": 1.20e+3,\n  \"on\": true,\n  \"label\": \"yes\"\n}",
+          "options": {}
+        },
+        {
+          "title": "Alias conversion error",
+          "explanation": "This is legal YAML syntax that the narrower JSON converter intentionally refuses to expand.",
+          "input": "base: &base {retries: 3}\ncopy: *base",
+          "error": "YAML aliases are not supported; expand the value explicitly",
+          "options": {}
+        },
+        {
+          "title": "Non-string key error",
+          "explanation": "Quote a numeric-looking key if it is intended to be a JSON property name.",
+          "input": "1: one",
+          "error": "JSON object keys must be strings; quote YAML numeric or complex keys",
+          "options": {}
+        },
+        {
+          "title": "Merge key rejection",
+          "explanation": "A plain merge key is not flattened into an ordinary JSON object by this converter.",
+          "input": "job:\n  <<: {retries: 3}",
+          "error": "YAML merge keys are not supported; expand the mapping explicitly",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Blank input reports Enter a YAML document; it does not become an empty JSON object.",
+        "The limits are 2,000,000 input characters and 256 conversion nesting levels. Non-finite numbers cannot be represented as exact JSON numbers.",
+        "Duplicate keys, parser warnings and unsupported schema/version features stop conversion. Expand shared structures into ordinary mappings before retrying."
+      ],
+      "faq": [
+        {
+          "question": "Why can YAML Validator accept a document that YAML to JSON rejects?",
+          "answer": "The validator checks with js-yaml’s default schema. The converter instead enforces a restricted YAML 1.2 core-to-JSON model, including string keys and no alias or merge expansion."
+        }
+      ],
+      "privacy": "YAML to JSON resolves only the structure supplied in the textarea. It does not load configuration includes or contact locations mentioned in YAML scalar values.",
+      "details": []
+    },
+    {
+      "slug": "yaml-validator",
+      "name": "YAML Validator",
+      "description": "Check one YAML document with js-yaml’s default schema and show parser errors; this is not validation against an application schema.",
+      "overview": [
+        "Check YAML syntax before saving an application configuration. The tool calls js-yaml.load with its default schema and displays a success label when that one-document parse succeeds. Unlike the restricted YAML-to-JSON converter, this parser can accept ordinary aliases and additional default-schema types.",
+        "Validation does not produce JSON, inspect an application schema, enforce field names or guarantee another YAML consumer will interpret values identically. Use this page to locate parser errors, then use the destination application’s own configuration validation as a separate step."
+      ],
+      "steps": [
+        "Paste the complete YAML document, preserving indentation and quoting.",
+        "Wait for the success label or the Invalid YAML parser diagnostic.",
+        "Correct the indicated syntax and rerun through your application’s own configuration checks before deploying the file."
+      ],
+      "examples": [
+        {
+          "title": "Worked alias-aware validation",
+          "explanation": "This alias resolves within a single YAML document and is accepted by this validator, even though YAML to JSON refuses alias conversion.",
+          "input": "base: &base {retries: 3}\ncopy: *base",
+          "output": "✓ Valid YAML",
+          "options": {}
+        },
+        {
+          "title": "Empty YAML document",
+          "explanation": "An empty document is accepted by js-yaml.load; the success label does not imply any application-required keys exist.",
+          "input": "",
+          "output": "✓ Valid YAML",
+          "options": {}
+        },
+        {
+          "title": "Multiple-document restriction",
+          "explanation": "The parser accepts one document, so a second document separator produces an error beginning with this excerpt.",
+          "input": "a: 1\n---\nb: 2",
+          "error": "Invalid YAML: expected a single document in the stream",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Indentation mistakes, malformed flow collections and duplicate mapping keys can produce detailed parser errors with line/column context.",
+        "A success result describes this js-yaml parser only. Anchors, timestamps and tags can behave differently under another application’s YAML schema.",
+        "This page does not apply the YAML-to-JSON converter’s explicit two-million-character limit; practical input size depends on browser resources."
+      ],
+      "faq": [
+        {
+          "question": "Does YAML Validator prove that a Kubernetes or CI configuration will run?",
+          "answer": "No. It checks a YAML parse with the default js-yaml schema, not the product’s required fields, supported API versions or operational behavior."
+        }
+      ],
+      "privacy": "YAML Validator parses the textarea in the browser and returns a status. It does not apply the document as configuration or fetch services described by that document.",
+      "details": []
+    }
+  ]
+}

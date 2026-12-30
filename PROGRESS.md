@@ -24,6 +24,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 08: CSV to JSON, JSON to CSV, JSON to TypeScript — PASS; 7 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-08-examples.log.
 
+- Batch 09: JSON to YAML, YAML to JSON, YAML Validator — PASS; 9 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-09-examples.log.
+
 ## Remaining
 
-Old batches 09–14. Batch B / old batch 15: NOT STARTED.
+Old batches 10–14. Batch B / old batch 15: NOT STARTED.
