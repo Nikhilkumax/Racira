@@ -1,0 +1,150 @@
+{
+  "batch": 3,
+  "tools": [
+    {
+      "slug": "pkce-generator",
+      "name": "PKCE Generator",
+      "description": "Generate a 43-character PKCE verifier and its S256 challenge locally for an OAuth authorization-code flow.",
+      "overview": [
+        "PKCE binds an OAuth authorization request to the client that later exchanges its code. This generator creates 32 random bytes with Web Crypto, encodes them as an unpadded Base64url verifier, and hashes the verifier’s UTF-8 text with SHA-256 to produce the challenge. Both encoded strings are 43 characters; code_challenge_method is always S256.",
+        "Use the challenge in the authorization request and retain the matching verifier privately for the token request. A new generation replaces the pair; do not regenerate halfway through a login attempt. There is no length control or plain-method selector, and this page does not contact an authorization server."
+      ],
+      "steps": [
+        "Open PKCE Generator and read the three automatically generated lines.",
+        "Choose Generate or Regenerate when you need a fresh authorization attempt; copy the complete output to keep the pair together.",
+        "Send code_challenge and code_challenge_method with authorization, then send only the saved code_verifier at code exchange as required by your OAuth library."
+      ],
+      "examples": [
+        {
+          "title": "Worked S256 pair",
+          "explanation": "This published PKCE reference pair uses a fixed 32-byte randomness fixture so the example can be reproduced. Normal Generate uses fresh secure randomness, so your strings will differ.",
+          "input": "",
+          "output": "code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\ncode_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\ncode_challenge_method=S256",
+          "options": {},
+          "randomBytes": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+        }
+      ],
+      "errors": [
+        "A verifier from a second click will not match the first challenge; retain one pair per authorization attempt.",
+        "Web Crypto requires a secure browser context. An unavailable crypto API is a browser/environment failure, not an OAuth server response.",
+        "A generated pair is not a token, a login URL or a complete OAuth client; redirect URI and client settings still belong in your application."
+      ],
+      "faq": [
+        {
+          "question": "Can this PKCE page generate a plain challenge or a longer verifier?",
+          "answer": "No. Its implementation fixes the verifier at 43 characters and emits only S256. Choose an established OAuth client library if your integration needs additional protocol configuration."
+        }
+      ],
+      "privacy": "PKCE generation has no pasted-input field: the verifier and challenge are created in browser memory. Copying them moves them to your clipboard, so treat the retained verifier as authorization-session material.",
+      "details": []
+    },
+    {
+      "slug": "random-password-generator",
+      "name": "Random Password Generator",
+      "description": "Create 4–128 character passwords with selectable uppercase, lowercase, digit and symbol alphabets.",
+      "overview": [
+        "Choose a password length with the numeric Length control and select the character sets to sample. The default is 20 characters drawn from uppercase letters, lowercase letters, digits and the displayed symbol set. The result summary reports length and alphabet size; there is no slider or entropy score.",
+        "Generation samples the selected alphabet with Web Crypto random words. Each word is reduced modulo the alphabet length, which introduces a small selection bias when that length does not divide 2³². Selecting a set makes its characters eligible; it does not guarantee every selected set appears in every password. Use a password manager for account storage and reuse prevention."
+      ],
+      "steps": [
+        "Set Length to an integer from 4 through 128 and tick the alphabets your destination accepts.",
+        "Click Generate after changing settings; generator options do not automatically replace an existing password.",
+        "Read the length/alphabet summary, then use Copy output or Download only if the destination allows that handling."
+      ],
+      "examples": [
+        {
+          "title": "Worked digit-only password",
+          "explanation": "Select only 0-9 and Length 8. One possible result is shown here; the reproducible test supplies random words 0 through 7. Real clicks produce different passwords.",
+          "input": "",
+          "output": "01234567",
+          "options": {
+            "len": 8,
+            "upper": false,
+            "lower": false,
+            "digit": true,
+            "sym": false
+          },
+          "randomWords": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "All sets disabled",
+          "explanation": "If all four character sets are unchecked, Generate reports this error instead of a password.",
+          "input": "",
+          "error": "Select at least one character set",
+          "options": {
+            "len": 8,
+            "upper": false,
+            "lower": false,
+            "digit": false,
+            "sym": false
+          }
+        }
+      ],
+      "errors": [
+        "Length is clamped to the supported 4–128 range by the implementation; stay with integer values in that range rather than relying on browser number-input constraints.",
+        "The symbol checkbox permits !@#$%^&*()-_=+[]{}; a destination may reject some of these characters.",
+        "There is no guarantee of one uppercase, one lowercase, one digit and one symbol, and no password-strength analysis is performed."
+      ],
+      "faq": [
+        {
+          "question": "Why can a generated password omit a checked character set?",
+          "answer": "The checkboxes combine eligible characters into one alphabet. Sampling that alphabet does not enforce a per-set minimum, so a short password may omit a selected class."
+        }
+      ],
+      "privacy": "The random password is produced on your device without a server generation request. Clipboard managers and downloaded text files can retain it beyond this tab; prefer direct storage in your password manager.",
+      "details": []
+    },
+    {
+      "slug": "source-map-decoder",
+      "name": "Source Map Decoder",
+      "description": "Decode flat source-map v3 VLQ mappings into generated/original positions without fetching source URLs.",
+      "overview": [
+        "Inspect a JavaScript build’s flat version 3 source map to connect generated positions to original files. The decoder reads the embedded mappings string and reports generated/original line and column coordinates, source names, resolved names and optional sourcesContent. It does not reconstruct absent source code or fetch files from sourceRoot.",
+        "Lines in the report are one-based and columns are zero-based. AAAA represents generated line 1 column 0 mapped to the first source at original line 1 column 0. An indexed map containing sections is rejected instead of loading section URLs."
+      ],
+      "steps": [
+        "Paste the complete .map JSON object, including version, sources, names and mappings.",
+        "Wait for the mapping report to update automatically; inspect generatedPosition alongside originalPosition.",
+        "Use Copy output or Download to save the JSON report for debugging a build artifact."
+      ],
+      "examples": [
+        {
+          "title": "Worked single-segment source map",
+          "explanation": "This complete map links the start of bundle.js to the start of src/a.ts and carries the original source inline.",
+          "input": "{\n  \"version\": 3,\n  \"file\": \"bundle.js\",\n  \"sources\": [\n    \"src/a.ts\"\n  ],\n  \"names\": [],\n  \"mappings\": \"AAAA\",\n  \"sourcesContent\": [\n    \"const x = 1;\"\n  ]\n}",
+          "output": "{\n  \"version\": 3,\n  \"file\": \"bundle.js\",\n  \"sourceRoot\": null,\n  \"sources\": [\n    {\n      \"source\": \"src/a.ts\",\n      \"resolvedSource\": \"src/a.ts\",\n      \"content\": \"const x = 1;\"\n    }\n  ],\n  \"names\": [],\n  \"mappings\": [\n    {\n      \"generatedLine\": 1,\n      \"generatedColumn\": 0,\n      \"generatedPosition\": \"1:0\",\n      \"source\": \"src/a.ts\",\n      \"originalLine\": 1,\n      \"originalColumn\": 0,\n      \"originalPosition\": \"1:0\",\n      \"name\": null\n    }\n  ]\n}",
+          "options": {}
+        },
+        {
+          "title": "Reject a version 2 map",
+          "explanation": "A v2 metadata object is not accepted as a decoded source map.",
+          "input": "{\n  \"version\": 2,\n  \"file\": \"bundle.js\",\n  \"sources\": [\n    \"src/a.ts\"\n  ],\n  \"names\": [],\n  \"mappings\": \"AAAA\",\n  \"sourcesContent\": [\n    \"const x = 1;\"\n  ]\n}",
+          "error": "Only source-map version 3 is supported",
+          "options": {}
+        }
+      ],
+      "errors": [
+        "Indexed source maps with sections must be flattened before use; their remote URLs are never followed.",
+        "Malformed VLQ, an out-of-range source/name index, negative original coordinates and coordinates beyond the supported 32-bit range are rejected.",
+        "At most 100,000 mapping segments are decoded. The shared JSON reader also imposes input/nesting limits; split oversized build maps before inspection."
+      ],
+      "faq": [
+        {
+          "question": "Can Source Map Decoder retrieve missing sourcesContent?",
+          "answer": "No. Missing source content is reported as null. Resolved source paths are labels in the report, not download requests or proof that those files exist."
+        }
+      ],
+      "privacy": "A pasted source map is decoded locally, including any embedded sourcesContent. Source paths and sourceRoot are interpreted as names; the decoder never requests those resources.",
+      "details": []
+    }
+  ]
+}

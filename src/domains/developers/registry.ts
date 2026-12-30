@@ -2,6 +2,7 @@ import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import type { ToolResult } from "@/components/CategorySearch";
 import { toSlug } from "@/lib/utils/slug";
 import { inferIcon } from "@/components/shared/icon-map";
+import authoredDescriptions from "./registry/tool-descriptions.json";
 
 export type ToolStatus = "live" | "soon";
 
@@ -380,7 +381,7 @@ export const tools: Tool[] = Object.entries(groups).flatMap(([category, items]) 
     return {
       name,
       slug,
-      description,
+      description: (authoredDescriptions as Record<string, string>)[slug] ?? description,
       icon: inferIcon(name, slug),
       category,
       status: built.has(slug) ? "live" : "soon",

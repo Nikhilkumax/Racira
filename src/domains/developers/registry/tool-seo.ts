@@ -8,7 +8,7 @@ import path from "path";
  */
 
 export interface SeoContentBlock {
-  type: "paragraph" | "list";
+  type: "paragraph" | "list" | "code";
   text?: string;
   items?: string[];
 }

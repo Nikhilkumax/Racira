@@ -37,7 +37,9 @@ export default function SeoContent({ seo }: SeoContentProps) {
             {section.subHeading && <h3>{section.subHeading}</h3>}
             {section.content
               ? section.content.map((block: SeoContentBlock, j: number) =>
-                  block.type === "list" ? (
+                  block.type === "code" ? (
+                    <pre key={j} className="whitespace-pre-wrap break-words text-sm"><code>{block.text}</code></pre>
+                  ) : block.type === "list" ? (
                     <ol key={j}>
                       {(block.items ?? []).map((item: string, k: number) => (
                         <li key={k}>{htmlToReact(stripHiddenToolLinks(item))}</li>

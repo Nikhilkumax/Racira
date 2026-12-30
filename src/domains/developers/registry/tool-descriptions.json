@@ -1,0 +1,5 @@
+{
+  "pkce-generator": "Generate a 43-character PKCE verifier and its S256 challenge locally for an OAuth authorization-code flow.",
+  "random-password-generator": "Create 4–128 character passwords with selectable uppercase, lowercase, digit and symbol alphabets.",
+  "source-map-decoder": "Decode flat source-map v3 VLQ mappings into generated/original positions without fetching source URLs."
+}

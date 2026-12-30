@@ -1,0 +1,19 @@
+# Developer content Batch A
+
+Base: edd266083bef52cae88d96ddbd4f75ba1961d8bc. Batch A is local only; do not push or deploy. Old Batch 15 is Batch B and remains out of scope.
+
+Production prerequisite: GitHub's Vercel status reports success for edd26608 (deployment https://vercel.com/nikhilkumaxs-projects/racira/4QHMXRkwdgAQkJe2ft9psJxWjaN2). The Developer sitemap passed: 45 unique URLs, comprising the hub, 10 categories and 34 public tools, with all 282 hidden slugs excluded. Ten sampled hidden Developer URLs returned first-response 404s. An initial Playwright sitemap request hit ECONNRESET; a subsequent complete fetch-based reconciliation passed. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/developer-sitemap-results.json and hidden-results.json.
+
+Open item outside Developer scope: the Calculator breadcrumb regression targets inner duplicate links and failed live on Yield to Maturity, although its snapshot showed the visible outer Finance link correctly. Calculator is unchanged and this item does not block Batch A.
+
+Each batch's source is src/domains/developers/registry/seo/source/batch-NN.json. Regenerate using `node scripts/apply-developer-content-batch.cjs NN`; check with `--check`. `node scripts/check-developer-content.cjs NN` executes every documented fixture against the actual generated tool definition and checks unique authored paragraphs and FAQs. `--public` extends duplicate checks to all 34 public entries once replacements are complete.
+
+PASS in this log means the documented examples and content checks passed, not the full Batch B release matrix or an AdSense approval guarantee. Browser and final integration evidence will be appended. Regional consent/account-side CMP checks require separate evidence and remain NOT TESTED until actually verified.
+
+## Completed old batches
+
+- Batch 03: PKCE Generator, Random Password Generator, Source Map Decoder — PASS; 5 documented examples executed. Added authored source regeneration, separate small metadata map, safe literal code-block rendering, and duplicate-prose/FAQ plus actual-definition checks. PKCE uses the fixed published verifier/challenge vector; random password uses controlled randomness solely in its fixture. Production generation is unchanged.
+
+## Remaining
+
+Old batches 04–14. Batch B / old batch 15: NOT STARTED.

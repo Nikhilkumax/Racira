@@ -1,0 +1,61 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {webcrypto}=require('node:crypto');
+require('tsx/cjs');
+process.env.TZ='UTC';
+const sourceDir='src/domains/developers/registry/seo/source';
+const batch=process.argv.find(s=>/^\d{2}$/.test(s));
+const files=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.test(s) && (!batch||s===`batch-${batch}.json`));
+const allFiles=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.test(s));
+const all=allFiles.flatMap(s=>JSON.parse(fs.readFileSync(path.join(sourceDir,s),'utf8')).tools);
+const selected=files.flatMap(s=>JSON.parse(fs.readFileSync(path.join(sourceDir,s),'utf8')).tools);
+const prose=new Map(),questions=new Map();
+for(const tool of all) {
+ for(const text of [...tool.overview,...tool.steps,...tool.errors,...(tool.details||[]),tool.privacy,...tool.faq.map(f=>f.answer)]) {
+  const normalized=text.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  assert(normalized.length>0,`${tool.slug}: empty prose`);
+  assert(!prose.has(normalized)||prose.get(normalized)===tool.slug,`Repeated paragraph: ${tool.slug} and ${prose.get(normalized)}: ${text}`);
+  prose.set(normalized,tool.slug);
+ }
+ for(const faq of tool.faq) {
+  const q=faq.question.toLowerCase().replace(/\s+/g,' ').trim();
+  assert(!questions.has(q),`Repeated FAQ: ${tool.slug} and ${questions.get(q)}`);questions.set(q,tool.slug);
+ }
+ assert(tool.examples.length && tool.errors.length && tool.description,`${tool.slug}: incomplete editorial source`);
+}
+if(process.argv.includes('--public')) {
+ const {DEVELOPER_ALLOWLIST}=require('../src/domains/developers/allowlist.ts');
+ const content=JSON.parse(fs.readFileSync('src/domains/developers/registry/tool-seo.json','utf8'));
+ const blocks=new Map();
+ for(const slug of DEVELOPER_ALLOWLIST) for(const section of content[slug].sections) for(const block of section.content||[]) {
+  if(block.type!=='paragraph')continue;
+  const text=block.text.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  if(text.length<25)continue;
+  assert(!blocks.has(text)||blocks.get(text)===slug,`Repeated public paragraph/FAQ: ${slug} and ${blocks.get(text)}`);blocks.set(text,slug);
+ }
+}
+(async()=>{
+ let count=0;
+ for(const tool of selected) {
+  const {definition}=require(path.resolve(`src/components/developers/tools/definitions/${tool.slug}.tsx`));
+  for(const example of tool.examples) {
+   const native=Object.getOwnPropertyDescriptor(globalThis,'crypto');
+   if(example.randomBytes || example.randomWords) Object.defineProperty(globalThis,'crypto',{configurable:true,value:{subtle:webcrypto.subtle,getRandomValues(array){array.set(example.randomBytes?Buffer.from(example.randomBytes,'base64url'):example.randomWords);return array;}}});
+   try {
+    let actual,error;
+    try {actual=await definition.transform({input:example.input||'',secondInput:example.secondInput||'',options:{...definition.defaultOptions,...example.options}});}catch(e){error=e.message;}
+    if(example.error) assert(error && (example.errorExact ? error===example.error : error.includes(example.error)),`${tool.slug}/${example.title}: expected error ${example.error}, got ${error||JSON.stringify(actual)}`);
+    else {
+     assert(!error,`${tool.slug}/${example.title}: ${error}`);
+     if(example.outputPrefix) assert(actual.output.startsWith(example.output),`${tool.slug}: output prefix mismatch: ${actual.output}`);
+     else assert.equal(actual.output,example.output,`${tool.slug}/${example.title}`);
+     if(example.html!==undefined) assert.equal(actual.html,example.html,`${tool.slug}: preview HTML mismatch`);
+    }
+    count++;
+   }finally{if(native)Object.defineProperty(globalThis,'crypto',native);}
+  }
+  console.log(`PASS ${tool.slug}: ${tool.examples.length} documented examples executed against actual definition`);
+ }
+ console.log(`PASS: ${count} examples, ${selected.length} tools; unique authored prose/FAQs across ${all.length} tools`);
+})().catch(error=>{console.error(error);process.exitCode=1;});
