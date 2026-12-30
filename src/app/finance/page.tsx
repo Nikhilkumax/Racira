@@ -35,7 +35,7 @@ export default async function Index() {
   const pillCats = sortCategoriesFeaturedFirst(await listVisibleCategories()).slice(0, 6);
 
   return (
-    <PageShell>
+    <PageShell advertisingPath={featured || latest.length > 0 ? financeHref("") : undefined}>
       {/* Hero */}
       <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <FinanceContainer className="py-20 lg:py-28">

@@ -168,7 +168,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const safeJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
   return (
-    <PageShell>
+    <PageShell advertisingPath={canonicalPath}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }}

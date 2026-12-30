@@ -129,8 +129,9 @@ No public tool needed hiding. Other Developer tools remain 404, not 410.
 - **NOT TESTED:** mailbox delivery, external link availability as a whole, other
   categories' algorithms, and browsers other than Chromium.
 - The ad gate allows the root and recognized manifest-backed public routes.
-  Non-registry editorial/voice routes remain ad-free under this gate; review any
-  desired expansion separately before enabling ads.
+  The release follow-up also permits published Finance articles and populated
+  topics through a matching server-rendered eligibility marker; Finance admin
+  and legal pages remain ad-free. Other non-registry routes remain ad-free.
 - Windows clipboard normalization can change line-ending bytes; use quoted-printable
   downloads for byte-exact integration fixtures. Markdown to HTML exports raw source;
   sanitize untrusted output before rendering elsewhere. JWT decoding establishes

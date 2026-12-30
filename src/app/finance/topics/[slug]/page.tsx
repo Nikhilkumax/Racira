@@ -40,7 +40,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const posts = await listPosts({ status: "published", categorySlug: slug });
 
   return (
-    <PageShell>
+    <PageShell advertisingPath={posts.length > 0 ? `/finance/topics/${slug}` : undefined}>
       <section className="border-b border-border/60" style={{ background: "var(--gradient-hero)" }}>
         <FinanceContainer className="py-14">
           <div className="text-xs font-semibold uppercase tracking-wider text-primary">Category</div>

@@ -10,6 +10,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  ...(process.env.NEXT_PUBLIC_ADSENSE_VERIFY === "meta" ? { other: { "google-adsense-account": "ca-pub-2583149493013973" } } : {}),
   metadataBase: new URL("https://racira.com"),
   title: ROOT_SITE.title,
   description: "A unified platform for the everyday tools you actually use — fast, private, and built for the browser.",

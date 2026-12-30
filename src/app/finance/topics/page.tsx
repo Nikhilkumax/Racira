@@ -30,7 +30,7 @@ export default async function TopicsPage() {
   const groups = groupVisibleCategories(categories);
 
   return (
-    <PageShell>
+    <PageShell advertisingPath={categories.length > 0 ? financeHref("/topics") : undefined}>
       <section
         className="border-b border-border/60"
         style={{ background: "var(--gradient-hero)" }}
