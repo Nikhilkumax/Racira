@@ -79,9 +79,16 @@ This flag only takes effect when `NODE_ENV === "development"` and has **no effec
 
 # Hidden Color Tools
 
-To keep Racira's `/colors` category focused on verified, high-quality tools, only the **120** slugs listed in [`src/domains/colors/allowlist.ts`](src/domains/colors/allowlist.ts) (`COLORS_ALLOWLIST`) are publicly visible.
+To keep Racira's `/colors` category focused on verified, high-quality tools, only the **74** slugs listed in [`src/domains/colors/allowlist.ts`](src/domains/colors/allowlist.ts) (`COLORS_ALLOWLIST`) are publicly visible.
 
-All **138** hidden color tools remain intact in the codebase (`src/domains/colors/registry.ts`, `src/domains/colors/registry/impl/`, and `src/domains/colors/seo/`). Hidden tool URLs return a real HTTP `404` in production, including the nine slugs that previously had temporary redirects and are excluded from grids, category pages, search, related tools, sitemaps, and `src/generated/live-manifest.json`.
+All **184** hidden color tools remain intact in the codebase (`src/domains/colors/registry.ts`, `src/domains/colors/registry/impl/`, and `src/domains/colors/seo/`). Hidden tool URLs return a real HTTP `404` in production (including any empty category pages such as `color-data`), with no redirects, no Coming Soon pages, and no ad code, and are excluded from grids, category pages, search, related tools, sitemaps, and `src/generated/live-manifest.json`.
+
+### Newly Demoted Batch (46 Tools — `COLORS_AUDIT_V3.md`)
+
+- **Design-system references (9)** — compute OKLCH approximations instead of official published hexes: `tailwind-color-reference`, `material-design-color-reference`, `bootstrap-color-reference`, `ant-design-color-reference`, `fluent-ui-color-reference`, `chakra-ui-color-reference`, `radix-color-reference`, `open-color-reference`, `ibm-carbon-color-reference`.
+- **Other functional failures (2)** — `color-format-converter` (rejects non-hex round-trip inputs), `rgb-cube-visualizer` (renders 2D `InteractiveColorWheel` instead of a 3D RGB cube).
+- **Duplicates (11)** — share identical components with another kept tool: `screen-color-picker`, `daily-color-palette-generator`, `seasonal-color-finder`, `color-overlay-generator`, `daily-color-generator`, `hue-circle-interactive`, `pastel-color-generator`, `neon-color-generator`, `earth-tone-color-generator`, `color-wheel-theory-guide`, `color-trend-analyzer`.
+- **Not verified (24)** — full known-answer, score/restart, or edge-case behaviour not yet proven: `skin-tone-color-finder`, `color-wheel-interactive`, `color-theory-reference-tool`, `color-naming-challenge`, `color-memory-test`, `mesh-gradient-generator`, `gradient-previewer`, `gradient-collection-browser`, `gradient-angle-calculator`, `lucky-color-generator`, `color-of-the-year-browser`, `flag-color-extractor`, `brand-color-library`, `hair-color-reference`, `eye-color-reference`, `cultural-color-palettes`, `color-memory-game`, `color-from-text-mood-tool`, `cmyk-channel-mixer`, `primary-secondary-tertiary-colors`, `zodiac-color-generator`, `birth-month-color-generator`, `emotion-color-finder`, `lucky-number-color`.
 
 ## Local Preview
 
