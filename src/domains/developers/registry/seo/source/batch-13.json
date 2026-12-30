@@ -1,0 +1,64 @@
+{
+  "batch": 13,
+  "tools": [
+    {
+      "slug": "svg-clip-path-generator",
+      "name": "SVG Clip Path Generator",
+      "description": "Generate a complete SVG circle, triangle or star clip-path preview with matching unique IDs and references.",
+      "overview": [
+        "Create a small self-contained SVG demonstrating a fixed clip shape. Shape choices are Random shape, Circle, Triangle and Star. The output defines one clipPath and applies it to a rectangle with a matching url(#id) reference. Preview and exported source come from the same generated SVG.",
+        "The SVG uses a 100 by 100 viewBox, a 100-pixel displayed size and userSpaceOnUse coordinates. It fills the clipped rectangle with currentColor. This is a fixed-shape generator, not a freehand path editor or a CSS polygon builder; the geometry cannot be dragged or customized on this page."
+      ],
+      "steps": [
+        "Choose a shape, then click Generate to apply the selected option.",
+        "Inspect the preview; Regenerate creates another unique ID and, for Random shape, chooses among the three fixed geometries.",
+        "Copy output or Download the complete SVG. When embedding its clipPath elsewhere, retain the matching ID and clip-path reference together."
+      ],
+      "examples": [
+        {
+          "title": "Worked circle clip SVG",
+          "explanation": "Choose circle and Generate. This complete sample uses clip-demo in place of the tool’s fresh generated ID; tests compare the exact geometry and require the original ID/reference to match before normalizing that identifier.",
+          "input": "",
+          "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" aria-label=\"circle clip-path preview\">\n  <defs><clipPath id=\"clip-demo\" clipPathUnits=\"userSpaceOnUse\"><circle cx=\"50\" cy=\"50\" r=\"40\"/></clipPath></defs>\n  <rect width=\"100\" height=\"100\" fill=\"currentColor\" clip-path=\"url(#clip-demo)\"/>\n</svg>",
+          "options": {
+            "shape": "circle"
+          },
+          "normalizeSvgId": true
+        },
+        {
+          "title": "Worked triangle clip SVG",
+          "explanation": "Choose triangle and Generate. This complete sample uses clip-demo in place of the tool’s fresh generated ID; tests compare the exact geometry and require the original ID/reference to match before normalizing that identifier.",
+          "input": "",
+          "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" aria-label=\"triangle clip-path preview\">\n  <defs><clipPath id=\"clip-demo\" clipPathUnits=\"userSpaceOnUse\"><polygon points=\"50,10 90,90 10,90\"/></clipPath></defs>\n  <rect width=\"100\" height=\"100\" fill=\"currentColor\" clip-path=\"url(#clip-demo)\"/>\n</svg>",
+          "options": {
+            "shape": "triangle"
+          },
+          "normalizeSvgId": true
+        },
+        {
+          "title": "Worked star clip SVG",
+          "explanation": "Choose star and Generate. This complete sample uses clip-demo in place of the tool’s fresh generated ID; tests compare the exact geometry and require the original ID/reference to match before normalizing that identifier.",
+          "input": "",
+          "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\" aria-label=\"star clip-path preview\">\n  <defs><clipPath id=\"clip-demo\" clipPathUnits=\"userSpaceOnUse\"><polygon points=\"50,5 61,35 95,35 68,57 79,90 50,70 21,90 32,57 5,35 39,35\"/></clipPath></defs>\n  <rect width=\"100\" height=\"100\" fill=\"currentColor\" clip-path=\"url(#clip-demo)\"/>\n</svg>",
+          "options": {
+            "shape": "star"
+          },
+          "normalizeSvgId": true
+        }
+      ],
+      "errors": [
+        "Changing the dropdown alone does not regenerate the current result. Click Generate before comparing the selected label with the displayed shape.",
+        "An embedding element must reference the clipPath ID exactly, and its coordinates must match the intended 100-unit design space. Renaming only one occurrence breaks clipping.",
+        "Random shape can select the same geometry repeatedly; a new unique identifier does not imply a different silhouette. No arbitrary image upload, SVG import or custom path input is provided."
+      ],
+      "faq": [
+        {
+          "question": "How do I reuse the SVG clip in a component?",
+          "answer": "Embed the complete SVG as a self-contained icon, or move its defs into your SVG and keep the target’s clip-path=\"url(#the-same-id)\" reference. Adjust coordinates deliberately if the target uses a different user-space scale."
+        }
+      ],
+      "privacy": "SVG Clip Path Generator creates built-in geometry locally without fetching an image. The output contains no external image reference; copied SVG IDs should remain unique when several snippets share a document.",
+      "details": []
+    }
+  ]
+}

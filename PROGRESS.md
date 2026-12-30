@@ -32,6 +32,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 12: ESM / CommonJS Converter, Markdown Previewer, Markdown to HTML — PASS; 7 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-12-examples.log.
 
+- Batch 13: SVG Clip Path Generator — PASS; 3 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-13-examples.log.
+
 ## Remaining
 
-Old batches 13–14. Batch B / old batch 15: NOT STARTED.
+Old batches 14–14. Batch B / old batch 15: NOT STARTED.

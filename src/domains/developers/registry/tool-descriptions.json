@@ -28,5 +28,6 @@
   "prisma-schema-formatter": "Align simple Prisma model field columns locally; this lightweight text formatter does not parse or validate a Prisma schema.",
   "esm-commonjs-converter": "Convert a restricted set of ES module and CommonJS forms using a parser; unsupported semantics produce explicit errors.",
   "markdown-previewer": "Preview resource-free sanitized Markdown HTML; images become alt text, link labels are non-clickable and raw HTML is escaped.",
-  "markdown-to-html": "Convert Markdown automatically to HTML source with marked; raw HTML and resource attributes are retained in the exported text."
+  "markdown-to-html": "Convert Markdown automatically to HTML source with marked; raw HTML and resource attributes are retained in the exported text.",
+  "svg-clip-path-generator": "Generate a complete SVG circle, triangle or star clip-path preview with matching unique IDs and references."
 }
