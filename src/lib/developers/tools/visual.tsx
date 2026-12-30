@@ -2,6 +2,7 @@ import { OptionsBar, OptSelect } from "@/components/developers/tools/options-con
 import { generateClipSvg, type ClipShape } from "./svg-clip";
 import type { ToolDefinition, CustomRendererProps } from "@/components/developers/tools/registry";
 import type { ComponentType } from "react";
+import { gridLayout } from "./grid-layout";
 
 // ── QR Code Generator ──
 
@@ -296,21 +297,28 @@ const cssGridGenerator: ToolDefinition = {
 
 function CssGridComp() {
   const React = require("react") as typeof import("react");
-  const [cols, setCols] = React.useState(3);
-  const [rows, setRows] = React.useState(2);
-  const [gap, setGap] = React.useState(8);
-  const n = cols * rows;
+  const [cols, setCols] = React.useState("3");
+  const [rows, setRows] = React.useState("2");
+  const [gap, setGap] = React.useState("8");
+  let layout: ReturnType<typeof gridLayout> | undefined;
+  let error = "";
+  try { layout = gridLayout(cols, rows, gap); }
+  catch (cause) { error = cause instanceof Error ? cause.message : String(cause); }
   return (
     <div className="rounded-2xl border border-border bg-card p-4 space-y-3">
-      <div className="flex gap-3">
-        <label className="text-xs">Cols <input type="number" value={cols} min={1} max={8} onChange={(e) => setCols(Number(e.target.value))} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
-        <label className="text-xs">Rows <input type="number" value={rows} min={1} max={6} onChange={(e) => setRows(Number(e.target.value))} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
-        <label className="text-xs">Gap <input type="number" value={gap} min={0} max={32} onChange={(e) => setGap(Number(e.target.value))} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
+      <div className="flex flex-wrap gap-3">
+        <label className="text-xs">Cols (1-8) <input type="number" value={cols} min={1} max={8} step={1} onChange={(e) => setCols(e.target.value)} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
+        <label className="text-xs">Rows (1-6) <input type="number" value={rows} min={1} max={6} step={1} onChange={(e) => setRows(e.target.value)} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
+        <label className="text-xs">Gap (0-32 px) <input type="number" value={gap} min={0} max={32} step={1} onChange={(e) => setGap(e.target.value)} className="h-8 w-14 rounded-md border border-input bg-background px-2 text-sm" /></label>
       </div>
-      <div className="rounded-md border border-border bg-muted/30 p-4" style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: `${gap}px` }}>
-        {Array.from({ length: n }, (_, i) => <div key={i} className="h-12 rounded bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-mono text-primary">{i + 1}</div>)}
-      </div>
-      <pre className="text-xs font-mono bg-background p-2 rounded-md">{`display: grid;\ngrid-template-columns: repeat(${cols}, 1fr);\ngap: ${gap}px;`}</pre>
+      <p className="text-xs text-muted-foreground">Each row is 48px high. Add one child per cell; at most 48 cells are generated.</p>
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {layout && <>
+        <div data-testid="grid-preview" className="rounded-md border border-border bg-muted/30 p-4" style={layout.style}>
+          {Array.from({ length: layout.cells }, (_, i) => <div key={i} className="min-w-0 rounded bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-mono text-primary">{i + 1}</div>)}
+        </div>
+        <pre data-testid="grid-css" className="text-xs font-mono bg-background p-2 rounded-md overflow-x-auto">{layout.css}</pre>
+      </>}
     </div>
   );
 }

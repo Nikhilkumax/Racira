@@ -1,5 +1,7 @@
 import { parseExactJson, printExactJson, type ExactJson } from "./exact-json";
 import { exactNumericDate } from "./exact-number";
+import { boundedInteger } from "./bounded-integer";
+import { ulid, uuidv4 } from "./identifiers";
 import type { ToolDefinition, ToolResult } from "@/components/developers/tools/registry";
 import { OptionsBar, OptRow, OptNumber, OptSelect } from "@/components/developers/tools/options-controls";
 import { bufToHex, b64Decode, b64Encode, byteLength } from "./helpers";
@@ -206,27 +208,6 @@ const basicAuthGenerator: ToolDefinition = {
 };
 
 // UUID + ULID generator
-function uuidv4(): string {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const h = Array.from(bytes).map((b) => b.toString(16).padStart(2, "0"));
-  return `${h.slice(0, 4).join("")}-${h.slice(4, 6).join("")}-${h.slice(6, 8).join("")}-${h.slice(8, 10).join("")}-${h.slice(10, 16).join("")}`;
-}
-function ulid(): string {
-  const enc = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-  const time = Date.now();
-  let ts = "";
-  for (let i = 9; i >= 0; i--) { ts = enc[(time >> (5 * i)) & 31] + ts; }
-  const rand = new Uint8Array(16);
-  crypto.getRandomValues(rand);
-  let rs = "";
-  for (let i = 0; i < 16; i++) rs += enc[(rand[i] >> 3) & 31] + enc[(rand[i] & 7) << 2];
-  return ts + rs.toLowerCase();
-}
-
 const uuidGenerator: ToolDefinition = {
   slug: "uuid-generator",
   mode: "generator",
@@ -241,11 +222,13 @@ const uuidGenerator: ToolDefinition = {
   ),
   defaultOptions: { kind: "v4", count: 1, case: "lower" },
   transform: ({ options }) => {
-    const count = Math.max(1, Math.min(1000, Number(options.count ?? 1)));
+    const count = boundedInteger(options.count ?? 1, 1, 1000, "Count");
     const kind = String(options.kind ?? "v4");
-    const upper = options.case === "upper";
+    if (kind !== "v4" && kind !== "ulid") throw new Error("Choose UUID v4 or ULID");
+    const letterCase = String(options.case ?? "lower");
+    if (letterCase !== "lower" && letterCase !== "upper") throw new Error("Choose lowercase or UPPERCASE");
     const out = Array.from({ length: count }, () => (kind === "ulid" ? ulid() : uuidv4()));
-    const final = upper ? out.map((s) => s.toUpperCase()) : out;
+    const final = out.map((s) => letterCase === "upper" ? s.toUpperCase() : s.toLowerCase());
     return { output: final.join("\n"), info: `${count} ${kind} generated` };
   },
 };
