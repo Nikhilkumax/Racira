@@ -32,5 +32,5 @@
   "svg-clip-path-generator": "Generate a complete SVG circle, triangle or star clip-path preview with matching unique IDs and references.",
   "css-grid-generator": "Build a bounded CSS grid with 1–8 columns, 1–6 fixed-height rows and a 0–32px gap; preview and CSS declarations match.",
   "uuid-generator": "Generate UUID v4 or 26-character ULID identifiers with secure randomness, whole-value case selection and counts from 1 to 1000.",
-  "quoted-printable-encoder": "Encode UTF-8 text as quoted-printable with 76-character line wrapping, or decode valid quoted-printable bytes back to UTF-8."
+  "quoted-printable-encoder": "Encode UTF-8 text as MIME quoted-printable with 76-character line limits, or decode valid byte escapes and soft breaks back to UTF-8."
 }

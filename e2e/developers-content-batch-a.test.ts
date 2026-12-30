@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-type Example = { title:string; input?:string; secondInput?:string; output?:string; error?:string; anyError?:boolean; options?:Record<string, unknown>; randomBytes?:string; randomWords?:number[]; outputPrefix?:boolean; normalizeSvgId?:boolean };
+type Example = { title:string; input?:string; secondInput?:string; output?:string; error?:string; anyError?:boolean; options?:Record<string, unknown>; randomBytes?:string; randomWords?:number[]; outputPrefix?:boolean; normalizeSvgId?:boolean; viaUpload?:boolean };
 type Tool = { slug:string; name:string; description:string; examples:Example[] };
 const sourceDir=path.join(process.cwd(),'src/domains/developers/registry/seo/source');
 const tools:Tool[]=fs.readdirSync(sourceDir).filter(s=>/^batch-\d{2}\.json$/.test(s)).flatMap(s=>JSON.parse(fs.readFileSync(path.join(sourceDir,s),'utf8')).tools);
@@ -12,6 +12,7 @@ const normal=(s:string)=>s.replace(/\r\n/g,'\n');
 const selectOptions:Record<string,[string,Record<string,string>][]>= {
   'json-formatter':[['indent',{'2':'2 spaces','4':'4 spaces',tab:'Tabs','0':'Minified'}]],
   'json-escape-unescape':[['mode',{escape:'Escape',unescape:'Unescape'}]],
+  'quoted-printable-encoder':[['mode',{encode:'Encode',decode:'Decode'}]],
   'hash-generator':[['algo',{}]], 'hmac-generator':[['algo',{}]], 'jwt-generator':[['algo',{}]],
   'base64-encoder-decoder':[['mode',{encode:'Encode',decode:'Decode'}],['variant',{std:'Standard',url:'URL-safe'}]],
   'url-encoder-decoder':[['mode',{encode:'Encode',decode:'Decode'}],['scope',{component:'Component',full:'Full URL'}]],
@@ -69,7 +70,8 @@ for(const tool of selected) test(`${tool.slug}: every documented example matches
  const records=[];
  for(const example of tool.examples) {
   await settings(page,tool,example);
-  if(example.input!==undefined && await page.locator('textarea').count())await page.locator('textarea').nth(0).fill(example.input);
+  if(example.viaUpload)await page.locator('input[type=file]').setInputFiles({name:'example.txt',mimeType:'text/plain',buffer:Buffer.from(example.input||'')});
+  else if(example.input!==undefined && await page.locator('textarea').count())await page.locator('textarea').nth(0).fill(example.input);
   if(example.secondInput!==undefined)await page.locator('textarea').nth(1).fill(example.secondInput);
   if(await page.getByRole('button',{name:'Generate',exact:true}).count())await page.getByRole('button',{name:'Generate',exact:true}).click();
   const root=page.locator('.racira-page-container.pt-3');

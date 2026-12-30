@@ -1,0 +1,93 @@
+{
+  "batch": 15,
+  "tools": [
+    {
+      "slug": "quoted-printable-encoder",
+      "name": "Quoted Printable Encoder",
+      "description": "Encode UTF-8 text as MIME quoted-printable with 76-character line limits, or decode valid byte escapes and soft breaks back to UTF-8.",
+      "overview": [
+        "Prepare a UTF-8 email body for MIME quoted-printable transport or inspect a body already encoded that way. Encoding emits uppercase =HH byte escapes, encodes spaces and tabs, and inserts soft breaks so physical encoded lines are at most 76 characters including the soft-break equals sign. This page converts the body only; it does not create MIME headers or send email.",
+        "Decoding accepts either case for hexadecimal digits, removes soft breaks and requires the recovered bytes to be valid UTF-8. An escape describes a byte rather than a whole character, so accented characters and emoji need several escapes. This is not an ISO-8859-1, Windows-1252 or arbitrary binary decoder."
+      ],
+      "steps": [
+        "Select Encode for ordinary Unicode text or Decode for an ASCII quoted-printable body.",
+        "Paste the body or use Upload with a UTF-8 text file. Conversion updates automatically without a Transform button.",
+        "Use Copy output or Download to save the displayed text. In an email integration, declare Content-Type with charset=UTF-8 and Content-Transfer-Encoding: quoted-printable separately in your MIME library."
+      ],
+      "examples": [
+        {
+          "title": "Worked UTF-8 email body",
+          "explanation": "The space and UTF-8 bytes of café and the rocket are escaped. Use this exact body as a small MIME integration fixture.",
+          "input": "café 🚀",
+          "output": "caf=C3=A9=20=F0=9F=9A=80",
+          "options": {
+            "mode": "encode"
+          }
+        },
+        {
+          "title": "Worked lowercase escape decoding",
+          "explanation": "Hexadecimal escapes are case-insensitive; these byte escapes recover the same Unicode text.",
+          "input": "caf=c3=a9=20=f0=9f=9a=80",
+          "output": "café 🚀",
+          "options": {
+            "mode": "decode"
+          }
+        },
+        {
+          "title": "Hard and bare line breaks",
+          "explanation": "Upload a UTF-8 file containing these exact line endings. Upload preserves hard CRLF while a textarea paste may normalize line endings. Bare LF and CR are escaped so decoding the downloaded result recovers the original bytes.",
+          "input": "a\r\nb\nc\rd",
+          "output": "a\r\nb=0Ac=0Dd",
+          "options": {
+            "mode": "encode"
+          },
+          "viaUpload": true
+        },
+        {
+          "title": "Soft line-break removal",
+          "explanation": "A soft break changes only the physical transport line, not the decoded message.",
+          "input": "hel=\r\nlo",
+          "output": "hello",
+          "options": {
+            "mode": "decode"
+          }
+        },
+        {
+          "title": "Malformed byte escape",
+          "explanation": "An equals sign must start two hex digits or a supported soft break. A malformed sequence reports this diagnostic.",
+          "input": "=ZZ",
+          "error": "Invalid quoted-printable escape: expected =HH or a soft line break",
+          "options": {
+            "mode": "decode"
+          }
+        },
+        {
+          "title": "Unsupported recovered encoding",
+          "explanation": "A lone E9 byte is not UTF-8 for é. This decoder rejects it rather than guessing a legacy charset.",
+          "input": "=E9",
+          "error": "Decoded bytes are not valid UTF-8 text",
+          "options": {
+            "mode": "decode"
+          }
+        }
+      ],
+      "errors": [
+        "Decoded raw non-ASCII characters must be represented by =HH byte escapes. To decode café directly from a UTF-8 email body, its accented character appears as =C3=A9.",
+        "Upload accepts UTF-8 text, including an optional UTF-8 byte-order mark. Unsupported encodings and malformed UTF-8 are rejected by the uploader; convert a legacy file deliberately before selecting it.",
+        "Copy can normalize clipboard line endings on the operating system. Download retains the generated text; use the downloaded file when checking hard CRLF and soft-break boundaries byte-for-byte.",
+        "The encoder wraps between whole byte escapes, never inside =HH. It is a text utility whose practical size depends on browser resources, not an unlimited-file service."
+      ],
+      "faq": [
+        {
+          "question": "Is a quoted-printable soft break the same as an encoded newline?",
+          "answer": "No. Equals followed by CRLF or LF is removed during decoding. =0A and =0D are actual recovered LF and CR bytes, while an unescaped hard CRLF remains a line break."
+        },
+        {
+          "question": "Does this encoder add email headers or contact a mail server?",
+          "answer": "No. It returns the encoded body text. Your MIME/email library must set the appropriate charset and transfer-encoding headers and handle delivery."
+        }
+      ],
+      "privacy": "Quoted Printable Encoder converts message-body text locally and does not send mail. UTF-8 uploads are read on your device; clipboard copies, saved bodies and any later email transmission remain under the control of the application where you use them."
+    }
+  ]
+}

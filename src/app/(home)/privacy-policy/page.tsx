@@ -33,7 +33,8 @@ const PrivacyPolicy = () => (
       </p>
       <p>
         Public Developer tools process pasted text and locally selected text files
-        in your browser. They do not add that input to the page URL or submit it
+        in your browser. Text uploads require valid UTF-8; unsupported byte
+        encodings are rejected rather than replaced silently. They do not add that input to the page URL or submit it
         to a conversion server. This claim concerns tool input, not ordinary page
         asset requests. Reset and Clear input do not erase clipboard copies,
         downloads or all option fields, such as a secret-key option.

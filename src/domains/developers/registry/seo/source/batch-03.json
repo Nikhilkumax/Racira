@@ -90,7 +90,7 @@
         }
       ],
       "errors": [
-        "Length is clamped to the supported 4–128 range by the implementation; stay with integer values in that range rather than relying on browser number-input constraints.",
+        "Length must be a whole number from 4 through 128. Empty, fractional and out-of-range values produce an error instead of a truncated or padded password.",
         "The symbol checkbox permits !@#$%^&*()-_=+[]{}; a destination may reject some of these characters.",
         "There is no guarantee of one uppercase, one lowercase, one digit and one symbol, and no password-strength analysis is performed."
       ],

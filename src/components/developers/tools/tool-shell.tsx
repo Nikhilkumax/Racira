@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { toSlug } from "@/lib/utils/slug";
+import { decodeUploadedText } from "@/lib/developers/tools/uploaded-text";
 
 export interface ToolShellProps {
   tool: ToolDefinition;
@@ -37,12 +38,16 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
   const [result, setResult] = useState<ToolResult>(EMPTY);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [uploadRevision, setUploadRevision] = useState(0);
+  const computation = useRef(0);
+  const upload = useRef(0);
 
   const live = tool.live !== false;
   const isGenerator = tool.mode === "generator";
   const isCustom = tool.mode === "custom";
 
   const run = useCallback(async () => {
+    const version = ++computation.current;
     if (!tool.transform) {
       setResult(EMPTY);
       return;
@@ -50,12 +55,12 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
     setRunning(true);
     try {
       const out = await tool.transform({ input, secondInput, options });
-      setResult(out ?? EMPTY);
+      if (version === computation.current) setResult(out ?? EMPTY);
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : String(e);
-      setResult({ output: "", error: message });
+      if (version === computation.current) setResult({ output: "", error: message });
     } finally {
-      setRunning(false);
+      if (version === computation.current) setRunning(false);
     }
   }, [tool, input, secondInput, options]);
 
@@ -70,10 +75,13 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
       return;
     }
     if (isCustom || !live) return;
-    const t = setTimeout(run, 200);
-    return () => clearTimeout(t);
+    const scheduledVersion = ++computation.current;
+    setResult(EMPTY);
+    setRunning(true);
+    const t = setTimeout(() => { if (scheduledVersion === computation.current) run(); }, 200);
+    return () => { clearTimeout(t); computation.current++; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [input, secondInput, options, live, isGenerator, isCustom]);
+  }, [input, secondInput, options, live, isGenerator, isCustom, uploadRevision]);
 
   const onRunClick = () => run();
 
@@ -96,13 +104,24 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
   const onUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const version = ++upload.current;
     const reader = new FileReader();
     reader.onload = () => {
-      setInput(String(reader.result ?? ""));
-      toast.success(`Loaded ${file.name}`);
+      if (version !== upload.current) return;
+      try {
+        const text = tool.readAs === "dataurl" ? String(reader.result ?? "") : decodeUploadedText(reader.result as ArrayBuffer);
+        setInput(text);
+        setUploadRevision(value => value + 1);
+        toast.success(`Loaded ${file.name}`);
+      } catch (error) {
+        computation.current++;
+        setRunning(false);
+        setResult({ output: "", error: error instanceof Error ? error.message : String(error) });
+      }
     };
+    reader.onerror = () => { if (version === upload.current) { computation.current++; setRunning(false); setResult({output:"",error:"Could not read the selected file"}); } };
     if (tool.readAs === "dataurl") reader.readAsDataURL(file);
-    else reader.readAsText(file);
+    else reader.readAsArrayBuffer(file);
     e.target.value = "";
   };
 
@@ -203,12 +222,12 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
                     {tool.inputLabel ?? "Input"}
                   </span>
                   <div className="flex items-center gap-1">
-                    <label className="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer" aria-label="Upload">
+                    <label className="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer" aria-label="Upload" title="Upload UTF-8 text">
                       <Upload className="h-3.5 w-3.5" />
                       <input type="file" className="hidden" accept={tool.accept} onChange={onUpload} />
                     </label>
                     <button
-                      onClick={() => { setInput(""); setResult(EMPTY); }}
+                      onClick={() => { computation.current++; upload.current++; setRunning(false); setInput(""); setResult(EMPTY); }}
                       className="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent"
                       aria-label="Clear input"
                     >
@@ -218,7 +237,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
                 </div>
                 <textarea
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={(e) => { upload.current++; setInput(e.target.value); }}
                   placeholder={tool.placeholder ?? `Paste your input for ${toolMeta.name} here…`}
                   className="w-full h-72 lg:h-96 resize-none rounded-xl border border-border bg-background px-3 py-2.5 text-sm font-mono outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/20 transition"
                 />
@@ -292,7 +311,7 @@ export function ToolShell({ tool, toolMeta, categoryName, relatedTools }: ToolSh
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => { setInput(""); setSecondInput(""); setResult(EMPTY); }}
+                  onClick={() => { computation.current++; upload.current++; setRunning(false); setInput(""); setSecondInput(""); setResult(EMPTY); }}
                 >
                   <Eraser className="h-4 w-4" />
                   Reset

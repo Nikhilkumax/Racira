@@ -264,7 +264,7 @@ const randomPasswordGenerator: ToolDefinition = {
     if (options.digit) alphabet += "0123456789";
     if (options.sym) alphabet += "!@#$%^&*()-_=+[]{}";
     if (!alphabet) throw new Error("Select at least one character set");
-    const len = Math.max(4, Math.min(128, Number(options.len ?? 20)));
+    const len = boundedInteger(options.len ?? 20, 4, 128, "Length");
     return { output: randomString(len, alphabet), info: `${len} chars from ${alphabet.length}-char alphabet` };
   },
 };

@@ -30,7 +30,7 @@ if(process.argv.includes('--public')) {
  const {DEVELOPER_ALLOWLIST}=require('../src/domains/developers/allowlist.ts');
  const content=JSON.parse(fs.readFileSync('src/domains/developers/registry/tool-seo.json','utf8'));
  const descriptions=JSON.parse(fs.readFileSync('src/domains/developers/registry/tool-descriptions.json','utf8'));
- assert.deepEqual(all.map(t=>t.slug).sort(),DEVELOPER_ALLOWLIST.filter(s=>!['css-grid-generator','uuid-generator','quoted-printable-encoder'].includes(s)).sort(),'The 31 Batch A tools must be covered exactly once');
+ assert.deepEqual(all.map(t=>t.slug).sort(),DEVELOPER_ALLOWLIST.filter(s=>!['css-grid-generator','uuid-generator'].includes(s)).sort(),'Authored public tools must be covered exactly once');
  assert.equal(new Set(DEVELOPER_ALLOWLIST.map(slug=>descriptions[slug])).size,34,'Public descriptions must be unique');
  for(const slug of DEVELOPER_ALLOWLIST)assert(descriptions[slug],`Missing useful metadata for ${slug}`);
  const blocks=new Map(),publicQuestions=new Map();

@@ -36,7 +36,7 @@ PASS in this log means the documented examples and content checks passed, not th
 
 ## Remaining
 
-Batch A content work (old batches 03–14) is complete locally. Batch B / old batch 15: NOT STARTED.
+Batch A content work (old batches 03–14) was pushed through 6b2fa574 with approval. Vercel reported success for that commit. Batch B / old batch 15 is in progress locally; its fixes must not be pushed without approval.
 
 ## Batch 14 and local integration
 
@@ -55,3 +55,14 @@ EEA, UK and Switzerland IP-egress testing, AdSense account-side CMP certificatio
 Google's current publisher requirements: https://support.google.com/adsense/answer/13554116?hl=en. Google advertising privacy-disclosure guidance: https://support.google.com/adsense/answer/1348695?hl=en. The content changes do not implement a CMP or change ad configuration. Regional/account verification remains open before any claim of consent readiness.
 
 Quoted Printable Encoder remains NOT TESTED for its deferred matrix. CSS Grid/UUID have prior passing live functional regressions; this batch only amends their metadata/disclosures. Full 34-tool release testing, all hidden URLs and re-audit remain Batch B. No email was sent to test delivery. Calculator remains unchanged. Do not push or deploy these local commits.
+
+## Batch B execution record
+
+- Approved push: exactly 12 Batch A commits ending 6b2fa57439b40b0c25afc58b580b513c21fb80f8; no unrelated/uncommitted work. Vercel status: success, deployment https://vercel.com/nikhilkumaxs-projects/racira/36vjeUgGePWyoFozjxpdxXwoEsZG.
+- Live and baseline local crawls: PASS, all 282 hidden Developer URLs return first-response 404 with not-found bodies; exactly 45 Developer sitemap URLs; 837 link occurrences, no broken internal links/anchors. Evidence: C:/RaciraDeveloperAudit-20261230/batch-b/live-crawl.json and local-baseline-crawl.json.
+- Confirmed baseline failures: password Length 4.5 emitted a value ending in undefined; an instrumented delayed Web Crypto operation demonstrated an older hash replacing a newer input's result. Unsupported file encodings were also silently decoded with replacement characters. Fixes validate password length before generation, ignore obsolete computations and decode uploaded text with fatal UTF-8 validation. Data URL readers retain their existing path.
+- Original password definition edited in src/lib/developers/tools/security.tsx and generated definitions regenerated with developers:generate-loaders. No generated-only implementation patch.
+- Added 256 direct-definition matrix cases plus browser matrices for all text tools, generator combinations, every documented example, Copy/Download/Clear/Reset/Upload, and six margin widths. Large text uses a native value setter plus an input event to simulate paste; native browser fill of many Unicode lines was prohibitively slow. Initial URI and margin expectations were corrected after inspecting browser normalization and the existing 48px icon + 16px header gap; these were harness issues, not layout/URI code fixes.
+- Quoted Printable now has an authored MIME use case and verified body examples. Unit coverage includes wrapping limits, CRLF/LF/CR, soft breaks, lowercase escapes, Unicode, malformed data and rejected legacy encodings. Its file-preserving CRLF example explicitly uses Upload, since textarea insertion can normalize line endings.
+- Added exact/near-copy screening with tool-name stripping and synonym normalization plus negative regression tests. No near-copy candidates across the 34 current entries at the documented threshold; this heuristic is combined with editorial review and is not a semantic uniqueness proof.
+- Local fixed production build and complete final browser rerun: pending. Do not treat earlier partial browser runs as the final release verdict. Evidence directory: C:/RaciraDeveloperAudit-20261230/batch-b. No Batch B fixes have been pushed.

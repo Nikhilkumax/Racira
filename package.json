@@ -43,7 +43,7 @@
     "prepare": "husky",
     "qa:visual": "node _scripts/run-visual-qa-ci.mjs",
     "gen:voices": "node scripts/generate-voice-catalog.mjs",
-    "developers:check-content": "node scripts/check-developer-content.cjs --public --static"
+    "developers:check-content": "node scripts/check-developer-content.cjs --public --static && node scripts/check-developer-similarity.cjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

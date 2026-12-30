@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {definition} from '@/components/developers/tools/definitions/random-password-generator';
+import {decodeUploadedText} from '../uploaded-text';
+import {encodeQuotedPrintable as encode,decodeQuotedPrintable as decode} from '../quoted-printable';
+const password=(len:unknown)=>definition.transform!({input:'',options:{len,upper:true,lower:true,digit:true,sym:true}});
+test('password length is validated before generation',()=>{for(const n of ['',0,-1,3,4.5,129,Infinity,NaN,1e9])assert.throws(()=>password(n),/Length must be a whole number from 4 to 128/);for(const n of [4,20,128])assert.equal((password(n) as {output:string}).output.length,n);});
+test('uploaded UTF-8 is exact, BOM-aware and rejects unsupported encodings',()=>{const bytes=(v:number[])=>new Uint8Array(v).buffer;assert.equal(decodeUploadedText(bytes([0xef,0xbb,0xbf,0x63,0x61,0x66,0xc3,0xa9])),'café');assert.equal(decodeUploadedText(new TextEncoder().encode('é🚀'.repeat(100000)).buffer),'é🚀'.repeat(100000));assert.equal(decodeUploadedText(new ArrayBuffer(0)),'');for(const v of [[0xe9],[0xff,0xfe,0x61,0],[0xfe,0xff,0,0x61],[0xc3],[0xc0,0x80]])assert.throws(()=>decodeUploadedText(bytes(v)),/UTF-8/);});
+test('quoted-printable covers byte boundaries, line endings, whitespace and Unicode',()=>{for(const text of ['', 'a'.repeat(74),'a'.repeat(75),'a'.repeat(76),'é'.repeat(13),'é'.repeat(20000),'a\r\nb\nc\rd',' \t\r\n','\uFEFFcafé','🚀😀é\u0000']){const encoded=encode(text);assert.equal(decode(encoded),text);for(const line of encoded.split('\r\n'))assert(line.length<=76);assert(!/=\r?\n[0-9A-F](?:[^0-9A-F]|$)/.test(encoded),'escape split by wrapping');}assert.equal(encode('a\r\nb\nc\rd'),'a\r\nb=0Ac=0Dd');assert.equal(decode('caf=c3=a9'),'café');assert.equal(decode('hel=\nlo'),'hello');assert.equal(decode('hel=\r\nlo'),'hello');});
+test('quoted-printable rejects malformed ASCII escapes and invalid recovered UTF-8',()=>{for(const input of ['=','=A','=ZZ','é','\u007f','=E9','=C0=80','=F0=9F'])assert.throws(()=>decode(input));});
