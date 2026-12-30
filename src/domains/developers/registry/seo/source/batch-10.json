@@ -1,0 +1,275 @@
+{
+  "batch": 10,
+  "tools": [
+    {
+      "slug": "base64-encoder-decoder",
+      "name": "Base64 Encoder / Decoder",
+      "description": "Encode UTF-8 text as standard or URL-safe Base64, or decode it back; whitespace and omitted decode padding are handled.",
+      "overview": [
+        "Represent Unicode text as ASCII Base64 for a test payload, or read a Base64-encoded UTF-8 value. Encode converts the text to UTF-8 bytes first; Decode turns decoded bytes into text with TextDecoder. This is a text converter, not an arbitrary binary-file viewer or an encryption tool.",
+        "Standard output uses +, / and = padding. URL-safe output substitutes - and _ and removes final padding. Decode strips whitespace and adds missing padding; URL-safe mode also translates its alternate alphabet. Malformed Base64 can fail at the browser decoder, while bytes that are not valid UTF-8 can display replacement characters instead of producing an error."
+      ],
+      "steps": [
+        "Choose Encode or Decode, then choose Standard or URL-safe for the intended representation.",
+        "Paste text or encoded data and wait for the automatic conversion; no Transform action is required.",
+        "Use Copy output or Download after checking that Unicode text survived the intended round trip."
+      ],
+      "examples": [
+        {
+          "title": "Worked standard Unicode encoding",
+          "explanation": "The accented character and rocket are encoded from their UTF-8 bytes; the standard result retains two padding characters.",
+          "input": "café 🚀",
+          "output": "Y2Fmw6kg8J+agA==",
+          "options": {
+            "mode": "encode",
+            "variant": "std"
+          }
+        },
+        {
+          "title": "Worked standard decoding",
+          "explanation": "The padded standard value decodes to the original Unicode text.",
+          "input": "Y2Fmw6kg8J+agA==",
+          "output": "café 🚀",
+          "options": {
+            "mode": "decode",
+            "variant": "std"
+          }
+        },
+        {
+          "title": "Worked URL-safe encoding",
+          "explanation": "The URL-safe representation replaces the plus sign and strips padding.",
+          "input": "café 🚀",
+          "output": "Y2Fmw6kg8J-agA",
+          "options": {
+            "mode": "encode",
+            "variant": "url"
+          }
+        },
+        {
+          "title": "Worked URL-safe decoding",
+          "explanation": "The unpadded value is accepted and returns the original string.",
+          "input": "Y2Fmw6kg8J-agA",
+          "output": "café 🚀",
+          "options": {
+            "mode": "decode",
+            "variant": "url"
+          }
+        },
+        {
+          "title": "Malformed Base64 characters",
+          "explanation": "Percent signs are not Base64 alphabet characters. The tool reports a decoding error; the exact text below is a description because browser exception wording differs.",
+          "input": "%%%",
+          "error": "Decoding error (browser-specific message)",
+          "options": {
+            "mode": "decode",
+            "variant": "std"
+          },
+          "anyError": true
+        },
+        {
+          "title": "Empty encoding input",
+          "explanation": "Empty UTF-8 input has an empty Base64 representation, so an empty result is correct here.",
+          "input": "",
+          "output": "",
+          "options": {
+            "mode": "encode",
+            "variant": "std"
+          }
+        }
+      ],
+      "errors": [
+        "Base64 makes data transportable, not secret. Anyone with the encoded text can decode it.",
+        "This decoder is permissive about whitespace and omitted padding; success does not establish that an input uses the canonical encoding required by another protocol.",
+        "Decoded binary bytes may not form UTF-8 text. Use a binary-aware local utility for exact byte recovery rather than saving replacement characters as if they were original data."
+      ],
+      "faq": [
+        {
+          "question": "Why does URL-safe Base64 omit the final equals signs?",
+          "answer": "This tool intentionally removes output padding in URL-safe mode. Its decoder restores padding as needed, but your destination protocol may require its own canonical padded or unpadded form."
+        }
+      ],
+      "privacy": "Base64 conversion encodes or decodes the textarea inside the browser. The resulting text is not uploaded, and URLs appearing after decoding are displayed rather than followed.",
+      "details": []
+    },
+    {
+      "slug": "url-encoder-decoder",
+      "name": "URL Encoder / Decoder",
+      "description": "Percent-encode a URL component or full URI and decode it with matching rules; plus signs are not treated as form spaces.",
+      "overview": [
+        "Prepare one query/path value with Component mode, or preserve URI structure with Full URL mode. Component delegates to encodeURIComponent/decodeURIComponent, while Full URL uses encodeURI/decodeURI. Full URL preserves URI separators such as colon, slash, question mark, equals and ampersand.",
+        "These are URI encoding functions, not application/x-www-form-urlencoded parsing. A plus sign is not converted to a space on decode. Full URL decode also retains escapes for reserved URI separators so it does not accidentally change the structure of an encoded URI."
+      ],
+      "steps": [
+        "Choose Encode or Decode and select Component for an isolated value or Full URL for URI-level handling.",
+        "Enter the value and let the automatic result update after changing either selector.",
+        "Inspect separators and escaped spaces before copying the text into a request or configuration."
+      ],
+      "examples": [
+        {
+          "title": "Worked component value",
+          "explanation": "A space, plus sign and slash all need encoding when treated as one component.",
+          "input": "a b+c/d",
+          "output": "a%20b%2Bc%2Fd",
+          "options": {
+            "mode": "encode",
+            "scope": "component"
+          }
+        },
+        {
+          "title": "Worked full URI",
+          "explanation": "URI structure is kept while the space is encoded. An ampersand remains a separator in Full URL mode.",
+          "input": "https://example.test/a b?q=x&v=1",
+          "output": "https://example.test/a%20b?q=x&v=1",
+          "options": {
+            "mode": "encode",
+            "scope": "full"
+          }
+        },
+        {
+          "title": "Component decoding and literal plus",
+          "explanation": "The percent-encoded slash becomes a slash, but the existing plus sign stays a plus sign.",
+          "input": "a+b%2Fc",
+          "output": "a+b/c",
+          "options": {
+            "mode": "decode",
+            "scope": "component"
+          }
+        },
+        {
+          "title": "Full URI reserved escape",
+          "explanation": "decodeURI leaves the reserved encoded slash intact rather than turning it into a path boundary.",
+          "input": "a%2Fb",
+          "output": "a%2Fb",
+          "options": {
+            "mode": "decode",
+            "scope": "full"
+          }
+        },
+        {
+          "title": "Broken percent escape",
+          "explanation": "An incomplete UTF-8 percent sequence is not a valid decoded URI value.",
+          "input": "%E0%A4%A",
+          "error": "Malformed URI sequence",
+          "options": {
+            "mode": "decode",
+            "scope": "component"
+          }
+        }
+      ],
+      "errors": [
+        "Repeated encoding can turn an existing percent sign into %25. Decide whether your source is raw or already encoded before applying another pass.",
+        "Full URL mode does not validate that a URI exists or that its scheme is safe; it only applies the specified encoding functions.",
+        "A malformed percent sequence reports Malformed URI sequence on decode. Empty text remains empty, and no network lookup is performed."
+      ],
+      "faq": [
+        {
+          "question": "Does URL Decoder change + into a space?",
+          "answer": "No. That behavior belongs to form/query parsers, not decodeURI or decodeURIComponent. A literal plus remains plus in both decoding modes."
+        }
+      ],
+      "privacy": "URL Encoder / Decoder treats addresses as text. Encoding or decoding does not navigate to the entered URL or submit its query parameters.",
+      "details": []
+    },
+    {
+      "slug": "sql-formatter",
+      "name": "SQL Formatter",
+      "description": "Format SQL text using Standard SQL, MySQL, PostgreSQL, SQLite, MariaDB or T-SQL syntax; formatting does not execute or validate queries.",
+      "overview": [
+        "Reformat a query for a code review or a readable test fixture. The dialect dropdown offers Standard SQL, MySQL, PostgreSQL, SQLite, MariaDB and T-SQL. The page uses sql-formatter to add layout around recognized clauses and expressions; it does not connect to a database.",
+        "Formatting is not semantic validation. A neatly formatted query may refer to nonexistent tables or columns, violate permissions or produce an unintended result. Select the dialect that matches your source before interpreting parser errors, and test execution only in your authorized database workflow."
+      ],
+      "steps": [
+        "Choose the dialect that matches the query’s syntax before pasting it.",
+        "Enter SQL and wait for the asynchronously loaded formatter to finish.",
+        "Read the layout or parser diagnostic, then copy or download the formatted text for review."
+      ],
+      "examples": [
+        {
+          "title": "Worked sql query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "sql"
+          }
+        },
+        {
+          "title": "Worked mysql query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "mysql"
+          }
+        },
+        {
+          "title": "Worked postgresql query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "postgresql"
+          }
+        },
+        {
+          "title": "Worked sqlite query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "sqlite"
+          }
+        },
+        {
+          "title": "Worked mariadb query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "mariadb"
+          }
+        },
+        {
+          "title": "Worked tsql query layout",
+          "explanation": "This simple query is supported by each listed dialect and keeps its lowercase keyword spelling; only layout and spacing change.",
+          "input": "select id,name from users where active=1 order by id;",
+          "output": "select\n  id,\n  name\nfrom\n  users\nwhere\n  active = 1\norder by\n  id;",
+          "options": {
+            "lang": "tsql"
+          }
+        },
+        {
+          "title": "Unterminated SQL string",
+          "explanation": "The parser diagnostic begins with this excerpt and may include a dialect hint after it.",
+          "input": "SELECT 'unterminated",
+          "error": "Parse error: Unexpected",
+          "options": {
+            "lang": "sql"
+          }
+        },
+        {
+          "title": "Empty SQL text",
+          "explanation": "Clearing SQL intentionally clears the result rather than reporting a missing-document error.",
+          "input": "",
+          "output": "",
+          "options": {
+            "lang": "sql"
+          }
+        }
+      ],
+      "errors": [
+        "A parser error can be caused by the wrong dialect or by unsupported syntax; it is not proof that your database engine would reject the statement.",
+        "No tables, columns, parameters or permissions are checked, and no EXPLAIN plan is requested.",
+        "Large queries run in browser memory. Formatting output is text and should be reviewed before sending it to any database client."
+      ],
+      "faq": [
+        {
+          "question": "Can SQL Formatter certify that a query is safe to run?",
+          "answer": "No. It only reformats supported syntax and may report parser errors. Execution effects, correctness, permissions and performance require your database’s own review and validation."
+        }
+      ],
+      "privacy": "SQL Formatter operates on the query text without a database connection. Table names and connection strings inside the text are not used to contact a server.",
+      "details": []
+    }
+  ]
+}

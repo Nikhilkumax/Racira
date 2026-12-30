@@ -26,6 +26,8 @@ PASS in this log means the documented examples and content checks passed, not th
 
 - Batch 09: JSON to YAML, YAML to JSON, YAML Validator — PASS; 9 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-09-examples.log.
 
+- Batch 10: Base64 Encoder / Decoder, URL Encoder / Decoder, SQL Formatter — PASS; 19 documented examples executed against actual definitions. Evidence: C:/RaciraDeveloperAudit-20261230/batch-a-live-gate/batch-10-examples.log.
+
 ## Remaining
 
-Old batches 10–14. Batch B / old batch 15: NOT STARTED.
+Old batches 11–14. Batch B / old batch 15: NOT STARTED.

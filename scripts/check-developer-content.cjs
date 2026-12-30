@@ -47,7 +47,7 @@ if(process.argv.includes('--public')) {
    try {
     let actual,error;
     try {actual=await definition.transform({input:example.input||'',secondInput:example.secondInput||'',options:{...definition.defaultOptions,...example.options}});}catch(e){error=e.message;}
-    if(example.error) assert(error && (example.errorExact ? error===example.error : error.includes(example.error)),`${tool.slug}/${example.title}: expected error ${example.error}, got ${error||JSON.stringify(actual)}`);
+    if(example.error) assert(error && (example.anyError || (example.errorExact ? error===example.error : error.includes(example.error))),`${tool.slug}/${example.title}: expected error ${example.error}, got ${error||JSON.stringify(actual)}`);
     else {
      assert(!error,`${tool.slug}/${example.title}: ${error}`);
      if(example.outputPrefix) assert(actual.output.startsWith(example.output),`${tool.slug}: output prefix mismatch: ${actual.output}`);
