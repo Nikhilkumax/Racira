@@ -21,7 +21,7 @@ const ResizePagesOptions = ({ onChange, onProcess, onReset, processing }: Resize
       <div className="flex-1 p-5 space-y-5">
         <div>
           <h2 className="text-lg font-bold text-foreground">Resize Pages</h2>
-          <p className="text-sm text-muted-foreground mt-1">Scale all pages to a standard document size.</p>
+          <p className="text-sm text-muted-foreground mt-1">Resize page dimensions and centre the existing content without scaling it. Content may be clipped on smaller pages.</p>
         </div>
         
         <div className="h-px bg-border" />

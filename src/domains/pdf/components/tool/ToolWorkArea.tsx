@@ -23,6 +23,8 @@ import { outputFilename, type ToolConfig } from "@/domains/pdf/registry/tool-con
 import type { Tool } from "@/domains/pdf/registry/tools";
 import { saveAs } from "file-saver";
 import { Progress } from "@/components/ui/progress";
+import { pdfFileSelectionError } from "@/domains/pdf/file-selection";
+import PdfFeatureWarning from "./PdfFeatureWarning";
 
 interface ToolWorkAreaProps {
   tool: Tool;
@@ -56,6 +58,7 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
   } = useToolWorkflow();
 
   const [dragOver, setDragOver] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const addInputRef = useRef<HTMLInputElement>(null);
 
@@ -64,29 +67,36 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
   const [overIdx, setOverIdx] = useState<number | null>(null);
 
   // ── File handling ────────────────────────────────────────────
+  const queueFiles = useCallback((incoming: FileList | null) => {
+    if (!incoming?.length) return;
+    const selectionError = pdfFileSelectionError(files.length, incoming.length, config.multiFile);
+    setUploadError(selectionError);
+    if (!selectionError) void addFiles(incoming);
+  }, [files.length, config.multiFile, addFiles]);
+
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault();
       setDragOver(false);
-      addFiles(e.dataTransfer.files);
+      queueFiles(e.dataTransfer.files);
     },
-    [addFiles],
+    [queueFiles],
   );
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      addFiles(e.target.files);
+      queueFiles(e.target.files);
       e.target.value = "";
     },
-    [addFiles],
+    [queueFiles],
   );
 
   const handleAddMore = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      addFiles(e.target.files);
+      queueFiles(e.target.files);
       e.target.value = "";
     },
-    [addFiles],
+    [queueFiles],
   );
 
   // ── Drag-reorder handlers ────────────────────────────────────
@@ -134,6 +144,7 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
 
   const handleReset = useCallback(() => {
     reset();
+    setUploadError(null);
     setDragIdx(null);
     setOverIdx(null);
   }, [reset]);
@@ -156,6 +167,8 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
       className="rounded-2xl border border-border bg-card p-6 sm:p-8 animate-fade-in"
       style={{ boxShadow: "var(--card-shadow)" }}
     >
+      {uploadError && <p role="alert" className="mb-4 text-sm text-destructive">{uploadError}</p>}
+      {!done && <PdfFeatureWarning slug={tool.slug} />}
       {/* ── IDLE / UPLOAD ZONE ─────────────────────────────────── */}
       {!done && (
         <div

@@ -1,4 +1,5 @@
 import { PDFArray, PDFDict, PDFDocument, PDFInvalidObject, PDFName, PDFRef, PDFStream, type PDFObject } from "pdf-lib";
+import { loadValidatedPdf } from "./validation";
 
 const metadataName = PDFName.of("Metadata");
 const typeName = PDFName.of("Type");
@@ -11,7 +12,7 @@ const metadataKeys = new Set([
 ]);
 
 export async function removePdfMetadata(bytes: Uint8Array): Promise<Uint8Array> {
-  const document = await PDFDocument.load(bytes, { updateMetadata: false, throwOnInvalidObject: true });
+  const document = await loadValidatedPdf(bytes);
   const { context } = document;
   const infoRef = context.trailerInfo.Info;
   delete context.trailerInfo.Info;

@@ -2,6 +2,7 @@ import { PDFDocument, rgb, StandardFonts, degrees, PDFName, PDFString, PDFHexStr
 import JSZip from "jszip";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
 import { removePdfMetadata } from "./remove-metadata";
+import { loadValidatedPdf, assertStandardText, requireNumber, EMPTY_FILE_MESSAGE, FONT_LIMIT_MESSAGE } from "./validation";
 import { addBatesNumbers, changeBackgroundColor, sanitizePdfBytes, flattenAnnotationsInPdf, generateComicInfoXml, changeTextColor, rotatePdfCustom, dividePdfPages, convertXmlToPdfBytes, flattenPdf, removeAnnotationsFromPdf } from "@/domains/pdf/lib/bento/adapters/bento-processing";
 
 /**
@@ -331,20 +332,28 @@ function toAlpha(n: number): string {
 
 // ── Get page count ────────────────────────────────────────
 export async function getPageCount(file: File): Promise<number> {
-  const bytes = await fileToBytes(file);
-  try {
-    const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
-    return doc.getPageCount();
-  } catch {
-    const pdfjs = await getPdfjs();
-    const pdf = await pdfjs.getDocument({ data: bytes.slice() }).promise;
-    return pdf.numPages;
-  }
+  return (await loadPdf(await fileToBytes(file))).getPageCount();
 }
 
-/** Load a PDF with encryption tolerance. */
+/** Reject unsupported encrypted, corrupt and empty PDFs. */
 async function loadPdf(bytes: Uint8Array): Promise<PDFDocument> {
-  return PDFDocument.load(bytes, { ignoreEncryption: true });
+  return loadValidatedPdf(bytes);
+}
+
+/** Fit the visible, rotated crop into a sheet cell, retaining its aspect ratio. */
+async function drawPageInCell(doc: PDFDocument, sheet: PDFPage, source: PDFPage, left: number, bottom: number, cellWidth: number, cellHeight: number) {
+  if (!source.node.Contents()) return;
+  const { x, y, width, height } = source.getCropBox();
+  const embedded = await doc.embedPage(source, { left: x, bottom: y, right: x + width, top: y + height });
+  const angle = -source.getRotation().angle;
+  const quarterTurn = angle % 180 !== 0;
+  const scale = Math.min(cellWidth / (quarterTurn ? height : width), cellHeight / (quarterTurn ? width : height));
+  const radians = angle * Math.PI / 180;
+  sheet.drawPage(embedded, {
+    x: left + cellWidth / 2 - (width * Math.cos(radians) - height * Math.sin(radians)) * scale / 2,
+    y: bottom + cellHeight / 2 - (width * Math.sin(radians) + height * Math.cos(radians)) * scale / 2,
+    xScale: scale, yScale: scale, rotate: degrees(angle),
+  });
 }
 
 // ─────────────────────────────────────────────────────────
@@ -550,12 +559,16 @@ export async function cropPDF(
   const bytes = await fileToBytes(file);
   const doc = await loadPdf(bytes);
   doc.getPages().forEach((page) => {
-    const { width, height } = page.getSize();
+    const { x, y, width, height } = page.getCropBox();
+    for (const side of ["top", "right", "bottom", "left"] as const) requireNumber(margins[side], `${side} margin`, 0);
+    if (margins.left + margins.right >= width || margins.top + margins.bottom >= height) {
+      throw new Error("Crop margins must leave a positive page area on every page.");
+    }
     page.setCropBox(
-      margins.left,
-      margins.bottom,
-      Math.max(1, width - margins.left - margins.right),
-      Math.max(1, height - margins.top - margins.bottom)
+      x + margins.left,
+      y + margins.bottom,
+      width - margins.left - margins.right,
+      height - margins.top - margins.bottom
     );
   });
   return doc.save();
@@ -563,6 +576,7 @@ export async function cropPDF(
 
 /** N-up: place multiple pages onto one sheet. */
 export async function nupPDF(file: File, n: number): Promise<Uint8Array> {
+  if (![2, 4, 6, 9, 16].includes(n)) throw new Error("Choose 2, 4, 6, 9 or 16 pages per sheet.");
   const bytes = await fileToBytes(file);
   const src = await loadPdf(bytes);
   const doc = await PDFDocument.create();
@@ -670,12 +684,15 @@ export async function addPageNumbers(
   startNum: number = 1,
   format: string = "decimal"
 ): Promise<Uint8Array> {
+  requireNumber(startNum, "Starting page number", 1, 1000000, true);
+  if (!["bottom-center", "bottom-right", "bottom-left", "top-center", "top-right", "top-left"].includes(position ?? "")) throw new Error("Choose a valid page-number position.");
+  if (!["decimal", "roman", "alpha"].includes(format)) throw new Error("Choose a valid page-number format.");
   const bytes = await fileToBytes(file);
   const doc = await loadPdf(bytes);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
   pages.forEach((page, i) => {
-    const { width, height } = page.getSize();
+    const { x: cropX, y: cropY, width, height } = page.getCropBox();
     const text = formatPageNum(startNum + i, format);
     const tw = font.widthOfTextAtSize(text, 11);
     const pad = 30;
@@ -683,7 +700,7 @@ export async function addPageNumbers(
     if (position?.includes("right")) x = width - tw - pad;
     if (position?.includes("left")) x = pad;
     const y = position?.startsWith("top") ? height - pad - 11 : pad;
-    page.drawText(text, { x, y, size: 11, font, color: rgb(0.3, 0.3, 0.3) });
+    page.drawText(text, { x: cropX + x, y: cropY + y, size: 11, font, color: rgb(0.3, 0.3, 0.3) });
   });
   return doc.save();
 }
@@ -724,6 +741,7 @@ export async function addHeaderFooterEnhanced(
   const doc = await PDFDocument.load(bytes);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const fontSize = options.fontSize ?? 10;
+  for (const text of [options.headerLeft, options.headerCenter, options.headerRight, options.footerLeft, options.footerCenter, options.footerRight]) assertStandardText(font, text ?? "");
   const marginTop = options.marginTop ?? 28;
   const marginBottom = options.marginBottom ?? 18;
   const pages = doc.getPages();
@@ -735,24 +753,24 @@ export async function addHeaderFooterEnhanced(
     page: any, text: string, y: number, align: 'left' | 'center' | 'right'
   ) => {
     if (!text) return;
-    const { width } = page.getSize();
+    const { x: cropX, width } = page.getCropBox();
     const tw = font.widthOfTextAtSize(text, fontSize);
     const margin = 50;
     let x: number;
     if (align === 'left') x = margin;
     else if (align === 'right') x = width - margin - tw;
     else x = (width - tw) / 2;
-    page.drawText(text, { x, y, size: fontSize, font, color: rgb(0.3, 0.3, 0.3) });
+    page.drawText(text, { x: cropX + x, y, size: fontSize, font, color: rgb(0.3, 0.3, 0.3) });
   };
 
   for (const page of targetPages) {
-    const { height } = page.getSize();
-    drawAligned(page, options.headerLeft ?? '', height - marginTop, 'left');
-    drawAligned(page, options.headerCenter ?? '', height - marginTop, 'center');
-    drawAligned(page, options.headerRight ?? '', height - marginTop, 'right');
-    drawAligned(page, options.footerLeft ?? '', marginBottom, 'left');
-    drawAligned(page, options.footerCenter ?? '', marginBottom, 'center');
-    drawAligned(page, options.footerRight ?? '', marginBottom, 'right');
+    const { y, height } = page.getCropBox();
+    drawAligned(page, options.headerLeft ?? '', y + height - marginTop, 'left');
+    drawAligned(page, options.headerCenter ?? '', y + height - marginTop, 'center');
+    drawAligned(page, options.headerRight ?? '', y + height - marginTop, 'right');
+    drawAligned(page, options.footerLeft ?? '', y + marginBottom, 'left');
+    drawAligned(page, options.footerCenter ?? '', y + marginBottom, 'center');
+    drawAligned(page, options.footerRight ?? '', y + marginBottom, 'right');
   }
   return doc.save();
 }
@@ -798,9 +816,10 @@ export async function addWatermarkEnhanced(
 
   if (options.text) {
     const text = options.text;
+    assertStandardText(font, text);
     const fontSize = options.fontSize ?? Math.min(pages[0].getSize().width, pages[0].getSize().height) * 0.08;
     for (const page of targetPages) {
-      const { width, height } = page.getSize();
+      const { x: cropX, y: cropY, width, height } = page.getCropBox();
       if (options.tile) {
         // Tile the watermark across the page
         const gapX = (options.tileGapX ?? 200);
@@ -809,7 +828,7 @@ export async function addWatermarkEnhanced(
         for (let y = height * 0.1; y < height * 0.9; y += gapY) {
           for (let x = 0; x < width; x += gapX) {
             page.drawText(text, {
-              x, y, size: fontSize, font,
+              x: cropX + x, y: cropY + y, size: fontSize, font,
               color: rgb(color.r, color.g, color.b),
               opacity, rotate: degrees(angle),
             });
@@ -818,8 +837,8 @@ export async function addWatermarkEnhanced(
       } else {
         const tw = font.widthOfTextAtSize(text, fontSize);
         page.drawText(text, {
-          x: width / 2 - tw / 2,
-          y: height / 2,
+          x: cropX + width / 2 - Math.cos(angle * Math.PI / 180) * tw / 2,
+          y: cropY + height / 2 - Math.sin(angle * Math.PI / 180) * tw / 2,
           size: fontSize, font,
           color: rgb(color.r, color.g, color.b),
           opacity, rotate: degrees(angle),
@@ -858,12 +877,14 @@ export async function addTextToPDF(
   const doc = await loadPdf(bytes);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
+  assertStandardText(font, text);
+  requireNumber(fontSize, "Font size", 1, 1000);
   if (pages.length > 0) {
     const page = pages[0];
     const { x, y, width, height } = page.getCropBox();
     const left = xPos ?? Math.min(50, width / 2);
     const bottom = yPos ?? height - Math.min(50, height / 2);
-    if (left < 0 || left >= width || bottom < 0 || bottom >= height) {
+    if (!Number.isFinite(left) || !Number.isFinite(bottom) || left < 0 || left >= width || bottom < 0 || bottom >= height) {
       throw new Error("Choose a text position inside the first page.");
     }
     page.drawText(text, {
@@ -1603,6 +1624,94 @@ export async function processFiles(
   options: ToolOptions = {},
   onProgress?: ProgressFn
 ): Promise<ProcessResult> {
+  // Keep hidden preview behavior separate from the public tools' input contract.
+  if (!isPdfAllowed(slug)) return processFilesUnchecked(slug, files, options, onProgress);
+  if (!files.length) throw new Error("No file selected.");
+  if (slug !== "image-to-pdf" && files.length !== 1) {
+    throw new Error("This tool accepts one main file at a time. Remove extra files and try again.");
+  }
+  for (const file of files) {
+    if (!file.size) throw new Error(EMPTY_FILE_MESSAGE);
+    const bytes = await fileToBytes(file);
+    const imageInput = slug === "image-to-pdf" || slug === "svg-to-pdf";
+    const isPdf = new TextDecoder().decode(bytes.subarray(0, 8)).startsWith("%PDF-");
+    if (!imageInput || isPdf) await loadValidatedPdf(bytes);
+    if (imageInput) {
+      const png = bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71;
+      const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+      if (slug === "image-to-pdf" && (!png && !jpeg)) throw new Error("Choose a valid JPG or PNG image.");
+      if (slug === "svg-to-pdf" && !/<svg(?:\s|>)/i.test(await file.text())) throw new Error("Choose a valid SVG image.");
+    }
+  }
+  for (const secondary of [options.insertPdf, options.sourcePdf]) {
+    if (secondary !== undefined) {
+      const bytes = secondary instanceof Blob ? await fileToBytes(secondary)
+        : secondary instanceof ArrayBuffer ? new Uint8Array(secondary)
+        : ArrayBuffer.isView(secondary) ? new Uint8Array(secondary.buffer, secondary.byteOffset, secondary.byteLength)
+        : undefined;
+      if (!bytes) throw new Error("Choose a valid secondary PDF.");
+      await loadValidatedPdf(bytes);
+    }
+  }
+  // Check public numeric options before coercion or defaulting can hide bad values.
+  const ranges: Partial<Record<keyof ToolOptions, [number, number, boolean?]>> = {
+    margin: [0, Number.MAX_SAFE_INTEGER], n: [1, Number.MAX_SAFE_INTEGER, true], nup: [2, 16, true],
+    atPage: [1, Number.MAX_SAFE_INTEGER, true], targetPage: [1, Number.MAX_SAFE_INTEGER, true], sourcePage: [1, Number.MAX_SAFE_INTEGER, true],
+    blankPosition: [0, Number.MAX_SAFE_INTEGER, true], blankCount: [1, 1000, true],
+    scale: [10, 200], rotateCustomAngle: [-360, 360],
+    pageNumberStart: [1, 1000000, true], addTextSize: [1, 1000],
+    addTextX: [0, Number.MAX_SAFE_INTEGER], addTextY: [0, Number.MAX_SAFE_INTEGER],
+    initialsPage: [1, Number.MAX_SAFE_INTEGER, true], initialsX: [0, Number.MAX_SAFE_INTEGER], initialsY: [0, Number.MAX_SAFE_INTEGER],
+    watermarkOpacity: [0, 1], watermarkFontSize: [1, 1000], watermarkAngle: [-360, 360],
+  };
+  for (const [key, range] of Object.entries(ranges)) {
+    const value = options[key as keyof ToolOptions];
+    if (value !== undefined) requireNumber(value as number, key, range[0], range[1], range[2]);
+  }
+  if (options.pageSize !== undefined && !Object.hasOwn(PAGE_SIZES, options.pageSize)) throw new Error("Choose a supported page size.");
+  if (options.rotateCustomPerPage) for (const angle of options.rotateCustomPerPage) requireNumber(angle, "Rotation angle", -360, 360);
+  for (const value of [options.backgroundColor, options.addTextColor, options.watermarkColor]) {
+    if (value !== undefined && !/^#?[\da-f]{6}$/i.test(value)) throw new Error("Choose a valid six-digit hex color.");
+  }
+  let result: ProcessResult;
+  try { result = await processFilesUnchecked(slug, files, options, onProgress); }
+  catch (error) {
+    if (error instanceof Error && /WinAnsi cannot encode/.test(error.message)) throw new Error(FONT_LIMIT_MESSAGE);
+    if ((slug === "image-to-pdf" || slug === "svg-to-pdf") && error instanceof Error && !(error instanceof ReferenceError)) {
+      throw new Error("The image could not be decoded. Choose a valid, supported image.");
+    }
+    throw error;
+  }
+  await validateProcessResult(result);
+  return result;
+}
+
+/** Validate actual bytes before the workflow can enter its success state. */
+export async function validateProcessResult(result: ProcessResult): Promise<void> {
+  if (!result.data?.byteLength) throw new Error("No output content was produced. Choose a file with content and try again.");
+  try {
+    if (result.type === "application/pdf") await loadValidatedPdf(result.data);
+    if (result.type === "application/zip") {
+      const zip = await JSZip.loadAsync(result.data);
+      const entries = Object.values(zip.files).filter(entry => !entry.dir);
+      if (!entries.length) throw new Error("Empty archive");
+      for (const entry of entries) {
+        const bytes = await entry.async("uint8array");
+        if (!bytes.length) throw new Error("Empty archive entry");
+        if (entry.name.endsWith(".pdf")) await loadValidatedPdf(bytes);
+      }
+    }
+  } catch {
+    throw new Error("The output could not be validated as a readable file. No download was produced. Try a different input.");
+  }
+}
+
+async function processFilesUnchecked(
+  slug: string,
+  files: File[],
+  options: ToolOptions = {},
+  onProgress?: ProgressFn
+): Promise<ProcessResult> {
   const localPreview = typeof window !== "undefined" && isHiddenPdfPreviewEnabled(window.location.host);
   if (!isPdfAllowed(slug) && !localPreview) {
     return { type: "coming-soon", message: `${slug} is not yet available. Check back soon.`, eta: undefined };
@@ -1654,20 +1763,20 @@ export async function processFiles(
         }
       }
       const firstPage = srcDoc.getPage(0);
-      const srcW = firstPage.getWidth();
-      const srcH = firstPage.getHeight();
+      const firstCrop = firstPage.getCropBox();
+      const quarterTurn = firstPage.getRotation().angle % 180 !== 0;
+      const srcW = quarterTurn ? firstCrop.height : firstCrop.width;
+      const srcH = quarterTurn ? firstCrop.width : firstCrop.height;
       
       for (let i = 0; i < indices.length; i += 2) {
         const outPage = outDoc.addPage([srcW * 2, srcH]);
         const leftIdx = indices[i];
         const rightIdx = indices[i+1];
         if (leftIdx < total) {
-          const emb = await outDoc.embedPage(srcDoc.getPage(leftIdx));
-          outPage.drawPage(emb, { x: 0, y: 0, width: srcW, height: srcH });
+          await drawPageInCell(outDoc, outPage, srcDoc.getPage(leftIdx), 0, 0, srcW, srcH);
         }
         if (rightIdx < total) {
-          const emb = await outDoc.embedPage(srcDoc.getPage(rightIdx));
-          outPage.drawPage(emb, { x: srcW, y: 0, width: srcW, height: srcH });
+          await drawPageInCell(outDoc, outPage, srcDoc.getPage(rightIdx), srcW, 0, srcW, srcH);
         }
       }
       return pdfOut(outDoc.save(), "booklet.pdf");
@@ -1675,7 +1784,8 @@ export async function processFiles(
 
     // FIXED: Add Margin
     case "add-margin": {
-      const m = options.margin || 20;
+      const m = options.margin ?? 20;
+      requireNumber(m, "Margin", 0);
       const bytes = await fileToBytes(file);
       const doc = await PDFDocument.load(bytes);
       for (const page of doc.getPages()) {
@@ -1746,8 +1856,8 @@ export async function processFiles(
     // FIXED: Replace a page with one from another PDF
     case "replace-page": {
       if (!options.sourcePdf) throw new Error("No source PDF provided.");
-      const targetPage = (options.targetPage || 1) - 1;
-      const sourcePage = (options.sourcePage || 1) - 1;
+      const targetPage = (options.targetPage ?? 1) - 1;
+      const sourcePage = (options.sourcePage ?? 1) - 1;
       const primaryBytes = await fileToBytes(file);
       const primarySrc = await PDFDocument.load(primaryBytes);
       const sourceBytes = new Uint8Array(options.sourcePdf as ArrayBuffer);
@@ -2501,6 +2611,7 @@ export async function processFiles(
       if (!text) throw new Error("Enter stamp text.");
       if (!page) throw new Error("The PDF has no pages.");
       const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      assertStandardText(font, text);
       const crop = page.getCropBox();
       const textWidth = font.widthOfTextAtSize(text, 1);
       const size = Math.min(48, (crop.width * 0.8) / (textWidth + 1), (crop.height * 0.8) / (textWidth / 2 + 1));
@@ -2536,6 +2647,15 @@ export async function processFiles(
       const doc = await PDFDocument.load(bytes);
       const form = doc.getForm();
       form.flatten();
+      // pdf-lib can leave a deleted radio-group widget in /Annots. Keep other
+      // annotations, but do not serialize dangling widget references.
+      for (const page of doc.getPages()) {
+        const annotations = page.node.Annots();
+        if (!annotations) continue;
+        for (let index = annotations.size() - 1; index >= 0; index--) {
+          if (!doc.context.lookup(annotations.get(index))) annotations.remove(index);
+        }
+      }
       return pdfOut(doc.save(), "flattened.pdf");
     }
 
@@ -2575,10 +2695,12 @@ export async function processFiles(
       const crop = page.getCropBox();
       const left = options.initialsX ?? 50;
       const bottom = options.initialsY ?? 50;
-      if (left < 0 || left >= crop.width || bottom < 0 || bottom >= crop.height) {
+      if (!Number.isFinite(left) || !Number.isFinite(bottom) || left < 0 || left >= crop.width || bottom < 0 || bottom >= crop.height) {
         throw new Error("Choose an initials position inside the selected page.");
       }
-      page.drawText(initials, { x: crop.x + left, y: crop.y + bottom, size: 24 });
+      const font = await doc.embedFont(StandardFonts.Helvetica);
+      assertStandardText(font, initials);
+      page.drawText(initials, { x: crop.x + left, y: crop.y + bottom, size: 24, font });
       return pdfOut(doc.save(), "with-initials.pdf");
     }
 
@@ -3076,7 +3198,9 @@ export async function processFiles(
     }
     case "n-up-layout": {
       const grids: Record<number, [number, number]> = { 2: [2, 1], 4: [2, 2], 6: [2, 3], 9: [3, 3], 16: [4, 4] };
-      const [columns, rows] = grids[options.nup ?? 2] ?? grids[2];
+      const grid = grids[options.nup ?? 2];
+      if (!grid) throw new Error("Choose 2, 4, 6, 9 or 16 pages per sheet.");
+      const [columns, rows] = grid;
       const perSheet = columns * rows;
       const input = await PDFDocument.load(await fileToBytes(file));
       const output = await PDFDocument.create();
@@ -3087,22 +3211,8 @@ export async function processFiles(
       for (const [index, page] of input.getPages().entries()) {
         const slot = index % perSheet;
         if (!sheet || slot === 0) sheet = output.addPage([sheetWidth, sheetHeight]);
-        if (!page.node.Contents()) continue;
-        const { x, y, width, height } = page.getCropBox();
-        const embedded = await output.embedPage(page, { left: x, bottom: y, right: x + width, top: y + height });
-        const angle = -page.getRotation().angle;
-        const quarterTurn = angle % 180 !== 0;
-        const visibleWidth = quarterTurn ? height : width;
-        const visibleHeight = quarterTurn ? width : height;
-        const scale = Math.min(cellWidth / visibleWidth, cellHeight / visibleHeight);
-        const centerX = ((slot % columns) + 0.5) * cellWidth;
-        const centerY = sheetHeight - (Math.floor(slot / columns) + 0.5) * cellHeight;
-        const radians = angle * Math.PI / 180;
-        sheet.drawPage(embedded, {
-          x: centerX - (width * Math.cos(radians) - height * Math.sin(radians)) * scale / 2,
-          y: centerY - (width * Math.sin(radians) + height * Math.cos(radians)) * scale / 2,
-          xScale: scale, yScale: scale, rotate: degrees(angle),
-        });
+        await drawPageInCell(output, sheet, page, (slot % columns) * cellWidth,
+          sheetHeight - (Math.floor(slot / columns) + 1) * cellHeight, cellWidth, cellHeight);
       }
       return pdfOut(output.save(), "n-up.pdf");
     }

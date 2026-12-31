@@ -151,24 +151,22 @@ export async function changeBackgroundColor(
   const bgColor = hexToRgb(color);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const srcDoc = await PDFDocument.load(bytes);
-  const newDoc = await PDFDocument.create();
   const pages = srcDoc.getPages();
 
-  for (let i = 0; i < pages.length; i++) {
-    const [copiedPage] = await newDoc.copyPages(srcDoc, [i]);
-    const { width, height } = copiedPage.getSize();
-    const newPage = newDoc.addPage([width, height]);
-    // Draw background color rectangle
-    newPage.drawRectangle({
-      x: 0, y: 0, width, height,
-      color: rgb(bgColor.r, bgColor.g, bgColor.b),
-    });
-    // Embed and draw original page content on top
-    const embeddedPage = await newDoc.embedPage(copiedPage);
-    newPage.drawPage(embeddedPage, { x: 0, y: 0, width, height });
+  for (const page of pages) {
+    const { x, y, width, height } = page.getMediaBox();
+    // Prepend an isolated paint stream to the existing page. Rebuilding an
+    // embedded page drops rotation, widgets, annotations and document fields.
+    const background = srcDoc.context.flateStream(
+      `q\n${bgColor.r} ${bgColor.g} ${bgColor.b} rg\n${x} ${y} ${width} ${height} re\nf\nQ\n`
+    );
+    const ref = srcDoc.context.register(background);
+    const { Contents } = page.node.normalizedEntries();
+    if (Contents) Contents.insert(0, ref);
+    else page.node.addContentStream(ref);
   }
 
-  return new Uint8Array(await newDoc.save());
+  return new Uint8Array(await srcDoc.save());
 }
 
 // ── Sanitize PDF ────────────────────────────────────────────
@@ -476,7 +474,8 @@ export async function rotatePdfCustom(
       newDoc.addPage(copiedPage);
     } else {
       const { x: left, y: bottom, width, height } = originalPage.getCropBox();
-      const angleRad = (totalRotation * Math.PI) / 180;
+      // PDF /Rotate is clockwise; drawing operators use counter-clockwise angles.
+      const angleRad = (-totalRotation * Math.PI) / 180;
       const absCos = Math.abs(Math.cos(angleRad));
       const absSin = Math.abs(Math.sin(angleRad));
       const newWidth = width * absCos + height * absSin;
@@ -487,7 +486,7 @@ export async function rotatePdfCustom(
       const x = newWidth / 2 - ((width / 2) * Math.cos(angleRad) - (height / 2) * Math.sin(angleRad));
       const y = newHeight / 2 - ((width / 2) * Math.sin(angleRad) + (height / 2) * Math.cos(angleRad));
       newPage.drawPage(embeddedPage, {
-        x, y, width, height, rotate: degrees(totalRotation),
+        x, y, width, height, rotate: degrees(-totalRotation),
       });
     }
   }
