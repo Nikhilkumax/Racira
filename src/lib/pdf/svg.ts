@@ -39,7 +39,7 @@ export function prepareSvg(source: string): PreparedSvg {
       }
     } else if (local === "style") {
       const css = String(value);
-      if (/@import|@font-face|\\/.test(css) || [...css.matchAll(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi)].some(m => !m[2].trim().startsWith("#"))) throw new Error("External SVG styles, fonts and URL resources are not supported.");
+      if (/@import|@font-face|\\/i.test(css) || [...css.matchAll(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi)].some(m => !m[2].trim().startsWith("#"))) throw new Error("External SVG styles, fonts and URL resources are not supported.");
     }
   };
   visit(root, "svg");

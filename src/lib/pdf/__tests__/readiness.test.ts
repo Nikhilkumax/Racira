@@ -23,6 +23,8 @@ test("SVG accepts internal references and Unicode text without fetching resource
   assert(p.svg.includes("Привет 你好")); assert(p.svg.includes("url(#g)")); assert(p.svg.includes("&amp; café"));
 });
 test("SVG paint, filter and cursor attributes cannot bypass external-resource rejection", () => {
+  for (const css of ['@IMPORT "https://example.invalid/style.css";', '@FONT-FACE { font-family:test; src:local(test); }'])
+    assert.throws(() => prepareSvg(svg('width="10" height="10"', `<style>${css}</style>`)), /External SVG/);
   for (const attribute of ["fill", "stroke", "filter", "clip-path", "cursor"])
     assert.throws(() => prepareSvg(svg('width="10" height="10"', `<rect ${attribute}="url(https://example.invalid/art#p)"/>`)), /External SVG/);
   assert.doesNotThrow(() => prepareSvg(svg('width="10" height="10"', '<rect fill="url(#local)"/>')));
