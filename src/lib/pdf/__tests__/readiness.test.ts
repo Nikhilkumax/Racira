@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { PDFDocument, PDFName, PDFRef } from "pdf-lib";
-import { prepareSvg, renderSvgPng, svgToPdf, type ImagePlatform } from "../svg";
+import { prepareSvg, decodeSvg, renderSvgPng, svgToPdf, type ImagePlatform } from "../svg";
 import { loadValidatedPdf } from "../validation";
 import { pdfPreviewUrl, safeDownloadName, savePdfResult } from "../download";
 import { PDFJS_ASSET_ROOT, PDFJS_DOCUMENT_OPTIONS, configurePdfjs } from "../pdfjs-runtime";
@@ -21,6 +21,19 @@ for (const body of ['<image href="https://example.invalid/p.png"/>', '<image hre
 test("SVG accepts internal references and Unicode text without fetching resources", () => {
   const p = prepareSvg(svg('viewBox="0 0 100 50"', '<defs><linearGradient id="g"/></defs><rect fill="url(#g)"/><text>Привет 你好 &amp; café C:\\notes</text>'));
   assert(p.svg.includes("Привет 你好")); assert(p.svg.includes("url(#g)")); assert(p.svg.includes("&amp; café"));
+});
+test("SVG paint, filter and cursor attributes cannot bypass external-resource rejection", () => {
+  for (const attribute of ["fill", "stroke", "filter", "clip-path", "cursor"])
+    assert.throws(() => prepareSvg(svg('width="10" height="10"', `<rect ${attribute}="url(https://example.invalid/art#p)"/>`)), /External SVG/);
+  assert.doesNotThrow(() => prepareSvg(svg('width="10" height="10"', '<rect fill="url(#local)"/>')));
+});
+test("SVG Unicode decoding follows UTF-8, UTF-16 BOMs and declared source encoding", () => {
+  const text = svg('width="100" height="50"', '<text>Привет café</text>');
+  assert(decodeSvg(new TextEncoder().encode(text)).includes("Привет café"));
+  assert(decodeSvg(Buffer.concat([Buffer.from([255, 254]), Buffer.from(text, "utf16le")])).includes("Привет café"));
+  const legacy = '<?xml version="1.0" encoding="ISO-8859-1"?>' + svg('width="100" height="50"', '<text>café</text>');
+  const prepared = prepareSvg(decodeSvg(Buffer.from(legacy, "latin1"))); assert(prepared.svg.includes("café")); assert(!prepared.svg.includes("ISO-8859-1"));
+  assert.throws(() => decodeSvg(new Uint8Array([255, 100])), /text encoding/);
 });
 test("SVG malformed XML, declarations, and oversized text are rejected before image loading", () => {
   assert.throws(() => prepareSvg("<svg/>"), /width and height|viewBox/);

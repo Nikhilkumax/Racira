@@ -4,11 +4,22 @@ import { PDFDocument } from "pdf-lib";
 export const SVG_LIMITS = { bytes: 5 * 1024 * 1024, dimension: 8192, pixels: 16 * 1024 * 1024, loadMs: 15000 };
 export interface PreparedSvg { svg: string; width: number; height: number }
 
+export function decodeSvg(bytes: Uint8Array): string {
+  if (bytes.length > SVG_LIMITS.bytes) throw new Error("SVG files must be no larger than 5 MiB.");
+  const head = new TextDecoder("ascii").decode(bytes.subarray(0, 256));
+  const declared = head.match(/<\?xml[^?]*encoding\s*=\s*["']([^"']+)["']/i)?.[1];
+  const encoding = bytes[0] === 255 && bytes[1] === 254 ? "utf-16le" : bytes[0] === 254 && bytes[1] === 255 ? "utf-16be" : declared ?? "utf-8";
+  try { return new TextDecoder(encoding, { fatal: true }).decode(bytes); }
+  catch { throw new Error("The SVG text encoding could not be read. Save the artwork as UTF-8 SVG and try again."); }
+}
+
 /** Resolve an SVG's CSS pixel dimensions before allocating a canvas. */
 export function prepareSvg(source: string): PreparedSvg {
   if (new TextEncoder().encode(source).length > SVG_LIMITS.bytes) throw new Error("SVG files must be no larger than 5 MiB.");
   if (/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(source) || XMLValidator.validate(source) !== true) throw new Error("Choose a well-formed SVG without document types, stylesheets or entity declarations.");
   const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", parseTagValue: false, trimValues: false }).parse(source);
+  // The normalized Blob below is UTF-8, regardless of the source's encoding.
+  delete parsed["?xml"];
   if (!Object.hasOwn(parsed, "svg") || Array.isArray(parsed.svg) || Object.keys(parsed).some(k => k !== "svg" && !k.startsWith("?"))) throw new Error("The file must contain one SVG root element.");
   if (typeof parsed.svg !== "object" || !parsed.svg) parsed.svg = { "#text": String(parsed.svg ?? "") };
   const root = parsed.svg;
@@ -22,12 +33,13 @@ export function prepareSvg(source: string): PreparedSvg {
           const attribute = name.slice(1).split(":").pop()!.toLowerCase();
           if (attribute.startsWith("on") || attribute === "base") throw new Error("SVG event handlers and external base URLs are not supported.");
           if (attribute === "href" && !/^#/.test(String(child)) && !(local === "image" && /^data:image\/(?:png|jpeg);base64,[a-z\d+/=\s]+$/i.test(String(child)))) throw new Error("External SVG resources are not supported. Embed PNG/JPEG images as data URLs or use internal references.");
-          if (attribute === "style") visit(String(child), "style");
+          // Paint/filter/cursor attributes can contain URLs just like CSS.
+          if (attribute === "style" || /url\s*\(/i.test(String(child))) visit(String(child), "style");
         } else visit(child, local === "style" && name === "#text" ? "style" : name);
       }
     } else if (local === "style") {
       const css = String(value);
-      if (/@import|@font-face|\\/.test(css) || [...css.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi)].some(m => !m[2].trim().startsWith("#"))) throw new Error("External SVG styles, fonts and URL resources are not supported.");
+      if (/@import|@font-face|\\/.test(css) || [...css.matchAll(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi)].some(m => !m[2].trim().startsWith("#"))) throw new Error("External SVG styles, fonts and URL resources are not supported.");
     }
   };
   visit(root, "svg");
@@ -96,7 +108,7 @@ export async function renderSvgPng(prepared: PreparedSvg, platform = browserPlat
 }
 
 export async function svgToPdf(file: File, renderer = renderSvgPng): Promise<Uint8Array> {
-  const prepared = prepareSvg(await file.text());
+  const prepared = prepareSvg(decodeSvg(new Uint8Array(await file.arrayBuffer())));
   const png = await renderer(prepared);
   const doc = await PDFDocument.create(); const image = await doc.embedPng(png);
   doc.addPage([prepared.width, prepared.height]).drawImage(image, { x: 0, y: 0, width: prepared.width, height: prepared.height });
