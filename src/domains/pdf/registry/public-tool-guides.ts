@@ -321,6 +321,248 @@ export const PUBLIC_PDF_GUIDES: Record<string, PublicPdfGuide> = {
     ]
   ]
 },
+  "background-color": {
+  "name": "Background Color",
+  "purpose": "Paint a colour underneath each PDF page's existing artwork. The operation works on the original page objects, keeping their rotation, crop boxes, form fields and annotations instead of rebuilding the document as page images.",
+  "steps": [
+    "Select the PDF that needs a coloured page background.",
+    "Enter Background color (hex) as a six-digit value such as #FFF0CC.",
+    "Process the file and inspect pages with transparent artwork as well as pages containing white images or fills."
+  ],
+  "example": "Input: five 400 × 600 point pages with a filled name field containing Alex. Options: Background color (hex) = #FFF0CC. Output: all five pages have a pale cream underlay, and the name field still contains Alex as an interactive field.",
+  "limits": "An opaque white scan or rectangle can cover the new background completely; this tool does not recolour the pixels of that artwork. Invalid hex values are rejected. Existing content is isolated above the new paint stream, so a coloured underlay does not replace text or flatten widgets. It also performs no OCR. Complex PDFs can still need substantial memory to load and save, even when the visible change is only a colour.",
+  "privacy": "The underlay is added to locally loaded page streams and saved on the same device. Interface requests may reach Racira, the shared icon-font CDN and enabled advertising or consent providers, but the PDF and its chosen background colour are not submitted to a recolouring service.",
+  "faq": [
+    [
+      "Why is the result still white behind a scanned page?",
+      "The scan can contain opaque white pixels that sit above the new background, leaving the underlay invisible."
+    ],
+    [
+      "Does the background operation lock my existing form fields?",
+      "No: fields and annotations remain attached to their pages rather than being flattened as part of the colour change."
+    ]
+  ]
+},
+  "add-initials": {
+  "name": "Add Initials",
+  "purpose": "Place a short initials string on one selected PDF page. It creates visible page text at the chosen location, suitable for marking a review copy but not for producing a certificate-based digital signature.",
+  "steps": [
+    "Choose the PDF, enter Initials and select Page number using its one-based position.",
+    "Set From the left (pt) and From the bottom (pt) relative to that page's crop box.",
+    "Process the initials and verify the selected page rather than assuming every page is marked."
+  ],
+  "example": "Input: pages P1-P5, each 400 × 600 points. Options: Initials = AB; Page number = 2; From the left (pt) = 50; From the bottom (pt) = 50. Output: AB appears only on page 2, anchored at (50, 50) in its crop frame.",
+  "limits": "The anchor must be inside the chosen page, and long initials can still run beyond its edge. The engine uses fixed 24-point text and supports Latin letters, numbers and common Western European symbols rather than Cyrillic, CJK or emoji. Page 0, a missing page and an empty initials string are errors. It neither verifies the identity of the person typing nor adds a cryptographic signature. A large contract must still fit in local working memory for the save operation.",
+  "privacy": "The initials and coordinate choices stay in the browser's PDF workflow rather than being sent for signing. Opening the tool can load normal site assets, CDN icons and configured consent/ad scripts; those requests are not an identity check or an upload of the contract.",
+  "faq": [
+    [
+      "Can I initial page 2 and page 5 in one run?",
+      "The current panel accepts one Page number; use another run for a different selected page."
+    ],
+    [
+      "Are initials treated like a secure digital signature?",
+      "They are ordinary text artwork and provide no certificate validation, signer authentication or tamper evidence."
+    ]
+  ]
+},
+  "n-up-layout": {
+  "name": "N-Up Layout",
+  "purpose": "Fit several source pages onto each A4 output page, reading across the top row before moving down. This reduces the number of output pages for handouts while keeping each source page's visible proportions and orientation within its cell.",
+  "steps": [
+    "Load the PDF whose pages should become a handout grid.",
+    "Choose Pages per sheet from 2, 4, 6, 9 or 16.",
+    "Process the layout and zoom into a small cell to check whether its text remains usable at print size."
+  ],
+  "example": "Input: five pages labelled P1 through P5. Options: Pages per sheet = 4. Output: two A4 PDF pages measuring 595.28 × 841.89 points; the first has P1-P4 in its four cells and the second has only P5 in the first cell.",
+  "limits": "The output sheet size is fixed A4, and the panel does not expose gutters, custom paper size or reverse-order controls. A partly filled final sheet is normal. Fitting shrinks page artwork, not the number of characters, so a dense document can become hard to read at 9-up or 16-up. Interactive form fields are not preserved in the embedded page artwork, and annotations may be omitted. Images and many source pages can raise memory requirements even though the final page count is smaller.",
+  "privacy": "Grid placement and page fitting are calculated from the PDF on your device. The browser may separately request Racira's UI files, the common icon CDN and any enabled consent or advertising resources, without uploading the handout source or the Pages per sheet choice for processing.",
+  "faq": [
+    [
+      "Does 4-up put four copies of the same page on a sheet?",
+      "It uses four consecutive source pages; it does not duplicate one source page into every cell."
+    ],
+    [
+      "What happens to a landscape source page?",
+      "Its existing rotation is incorporated into the fitted artwork so that its visible orientation is maintained inside the grid."
+    ]
+  ]
+},
+  "create-booklet": {
+  "name": "Create Booklet",
+  "purpose": "Impose consecutive PDF pages into two-up spreads for a saddle-stitch-style booklet. This changes reading order on the output pages so that folding and duplex printing can bring the source sequence together.",
+  "steps": [
+    "Choose the normally ordered PDF you want to impose as a booklet.",
+    "Run Create Booklet; the panel has no printer, binding or duplex selector.",
+    "Inspect the imposed spreads and test-print a small copy before committing a larger print run."
+  ],
+  "example": "Input: P1-P5 on 400 × 600 point pages. Options: automatic booklet ordering. Output: four 800 × 600 point PDF pages with left/right pairs (blank, P1), (P2, blank), (blank, P3), (P4, P5), padding the five-page sequence to eight slots.",
+  "limits": "Output PDF pages are spreads, not a count of physical duplex sheets. The first page's visible size determines the two-up sheet dimensions; differently sized source pages are fitted into that footprint without stretching. Blank slots are inserted to reach a multiple of four. Interactive form fields are lost when artwork is embedded, and annotations need separate review. Browser memory and printer-specific sheet handling are separate limits; this tool cannot confirm a printer's duplex orientation.",
+  "privacy": "Booklet ordering, padding and fitting happen in the local PDF engine without sending the manuscript to a print server. Site delivery can still contact Racira, its icon CDN and enabled ad/consent services; that traffic does not include a print job generated by this tool.",
+  "faq": [
+    [
+      "Why are there blank slots in a five-page booklet?",
+      "Eight positions are needed for this imposed sequence, so the unused positions stay blank rather than repeating a source page."
+    ],
+    [
+      "Which duplex edge should I choose in my printer driver?",
+      "The converter does not configure a driver or test your paper path; inspect and test-print the spreads with your own printer settings."
+    ]
+  ]
+},
+  "uniform-page-size": {
+  "name": "Uniform Page Size",
+  "purpose": "Set PDF page dimensions to a chosen standard and centre the existing page content without changing its scale. This normalises page boxes, which is different from fitting the full artwork onto a smaller sheet.",
+  "steps": [
+    "Load a PDF with page dimensions you want to standardise.",
+    "Choose Target Size from A4, US Letter, US Legal, A3 or A5 in the active size panel.",
+    "Process the resize and inspect the margins or clipping on every originally different-sized page."
+  ],
+  "example": "Input: five upright 400 × 600 point pages with P1 at (40, 80). Options: Target Size = US Letter. Output: 612 × 792 point pages; P1 moves to (146, 176), while its original 12-point text remains 12-point.",
+  "limits": "A target smaller than the original artwork can clip content because no fit-to-page scaling occurs. Existing page rotation is retained, with dimensions adjusted for quarter turns. Page text is translated, but interactive annotations and fields should be checked because their geometry is not recentered along with the content. The operation cannot recover missing scan detail or run OCR. Rewriting a very large document still requires enough local memory even if the new page boxes are small.",
+  "privacy": "The selected standard changes page boxes and content coordinates inside your browser. Racira assets, the external icon-font source and enabled consent or advertising services may still load as part of the website; the document is not sent to a resizing endpoint.",
+  "faq": [
+    [
+      "Does choosing A5 shrink a full A4 page to fit?",
+      "It changes the page dimensions and centres the unscaled artwork, so larger content can lie outside the smaller page."
+    ],
+    [
+      "Can I choose a custom width and height here?",
+      "This panel offers the listed standard sizes rather than arbitrary custom dimensions."
+    ]
+  ]
+},
+  "scale-content": {
+  "name": "Scale Content",
+  "purpose": "Shrink or enlarge the page artwork around the centre of each crop box while leaving PDF page dimensions unchanged. It is useful for adjusting visual space inside an existing page rather than selecting a new paper size.",
+  "steps": [
+    "Open the PDF whose content scale needs adjustment.",
+    "Set Scale % between 10 and 200; 100 keeps the existing scale.",
+    "Process the file and check the edges, especially when using more than 100%."
+  ],
+  "example": "Input: five 400 × 600 point pages with 12-point label P1 at (40, 80). Options: Scale % = 50. Output: pages stay 400 × 600 points, P1 moves to (120, 190), and its drawn text scale becomes 6 points around the same page centre.",
+  "limits": "A percentage is not a target page width: 50 scales both content axes to one half, rather than changing the page to a 50-point sheet. Enlargement can push artwork outside the visible crop. Form widgets and annotations retain their own geometry and are not scaled with page content, so inspect their alignment. The operation does not reflow paragraphs, improve image resolution or recognise scanned text. Complex page streams can increase processing time and memory requirements.",
+  "privacy": "Content transforms are applied locally to the selected page streams and saved to a new PDF download. The page can still obtain UI assets from Racira, icons from the shared CDN and enabled advertising/consent resources; no content-scaling request carries your PDF to another server.",
+  "faq": [
+    [
+      "Does a scale of 100 remove or add margins?",
+      "It leaves the content transform at its original scale and keeps the page dimensions, rather than generating a new margin."
+    ],
+    [
+      "Will text rewrap into shorter lines when I shrink it?",
+      "The engine scales existing artwork as drawn; it does not edit the paragraph layout or line breaks."
+    ]
+  ]
+},
+  "view-metadata": {
+  "name": "View Metadata",
+  "purpose": "Read document-information properties and basic page geometry from a PDF, then download the results as JSON. It helps inspect a file's title, author, creation information and dimensions without intentionally changing the selected PDF.",
+  "steps": [
+    "Choose the PDF whose properties you want to inspect.",
+    "Run View Metadata; this read-only panel has no field-editing inputs.",
+    "Open the JSON download and compare populated properties, dates and page sizes with what you expected."
+  ],
+  "example": "Input: a five-page PDF with document Title = Draft and Author = Alex. Options: read-only inspection. Output: JSON includes title: Draft, author: Alex and pageCount: 5, plus the dimensions for the five pages.",
+  "limits": "Missing document-info fields can be omitted rather than displayed as empty strings. Date values use the stored PDF date notation, not an inferred local-time description. This is not a complete inventory of XMP, attachments, annotations or content embedded inside every PDF object, and author text is not proof of who created a document. A damaged or encrypted input is rejected. Large documents still need a local read even though the output is a short report.",
+  "privacy": "Metadata values are read and JSON-encoded on your device, with no server-side property-inspection call. The website's regular resource traffic may include Racira files, CDN icons and configured consent/ad services; it is not transmission of the JSON report by this tool.",
+  "faq": [
+    [
+      "Why is there no author entry in the JSON?",
+      "The document-information dictionary can lack an Author value; the tool does not guess one from visible page text."
+    ],
+    [
+      "Does viewing the title rename the PDF on my disk?",
+      "Inspection produces a separate JSON download and does not rename or overwrite the input file."
+    ]
+  ]
+},
+  "metadata-editor": {
+  "name": "Metadata Editor",
+  "purpose": "Update selected document-information properties of a PDF, including Title, Author, Subject, Keywords, Creator and Producer. It edits these stored properties rather than changing visible headings or the contents of the pages.",
+  "steps": [
+    "Select the PDF and enter replacements only in the property fields you want to update.",
+    "Use Title, Author, Subject, Keywords, Creator and Producer as needed; a blank field keeps the existing value.",
+    "Run Metadata Editor and inspect the saved PDF's properties in a reader or View Metadata."
+  ],
+  "example": "Input: a PDF with Title = Draft and Author = Alex. Options: Title = Release, with Author and the other fields left blank. Output: the document title becomes Release and the author stays Alex.",
+  "limits": "Blank input is not a request to delete a property. The editor does not update arbitrary XMP fields or guarantee that a PDF reader will display every property. Creator and Producer are descriptive strings, not verified provenance, and changing them does not change how the file was originally created. Existing form values and page content are retained in the tested workflow, but save a separate copy and inspect complex files. Large inputs have the same local-memory limits as other PDF rewrites.",
+  "privacy": "Property replacements are written into a locally loaded PDF rather than sent to a metadata database. Normal page delivery may request Racira code, external icon assets and enabled consent or advertising scripts; the six editing fields are not submitted to those services as conversion inputs.",
+  "faq": [
+    [
+      "Will changing Title alter a heading printed on page 1?",
+      "The document-information Title field is separate from visible page text, which this editor leaves alone."
+    ],
+    [
+      "How do I clear all document properties instead of keeping blank fields?",
+      "Use the separate Remove Metadata operation when you want its broader metadata-stripping behavior rather than selective replacement."
+    ]
+  ]
+},
+  "remove-metadata": {
+  "name": "Remove Metadata",
+  "purpose": "Strip the PDF document-information dictionary and XMP metadata streams, including metadata attached to PDF objects. The operation saves page content and retained document features without their document-level title, author and related information fields.",
+  "steps": [
+    "Choose a readable, unencrypted PDF and keep a source copy if its descriptive properties matter.",
+    "Run Remove Metadata; there are no per-field selectors because stripping acts on the metadata group.",
+    "Inspect the resulting properties and review page text, annotations and attachments separately before sharing."
+  ],
+  "example": "Input: five PDF pages with Title = Draft, Author = Alex and a filled name field. Options: full metadata removal. Output: Title and Author are absent from the document information, while five pages and the filled form value remain.",
+  "limits": "This is not anonymisation or redaction: a visible name, annotation content or an attached file can still disclose personal information. It does not promise to remove all identifiers hidden in page artwork or attachment contents. Rebuilding the reachable object graph also removes unused objects, so corrupt input is rejected rather than presented as a successful repair. Large PDFs may need substantial memory during traversal and saving; confirm the saved result opens normally before distributing it.",
+  "privacy": "Metadata traversal and removal occur in the browser without uploading the source or the stripped result. Loading the surrounding site still involves its own Racira resources, the shared icon CDN and any enabled ad/consent services; removing PDF properties does not erase ordinary website request information.",
+  "faq": [
+    [
+      "Does this also remove a person's name printed in a contract?",
+      "Visible page content remains, so metadata stripping is not a way to erase that printed name."
+    ],
+    [
+      "Can I remove only Author while keeping Title in this panel?",
+      "There is no selective field switch here; the operation removes its supported metadata together."
+    ]
+  ]
+},
+  "flatten-forms": {
+  "name": "Flatten Forms",
+  "purpose": "Turn existing PDF form appearances into page artwork so that the fields are no longer interactive. This can preserve the visible values of a completed form for a reader that does not support filling fields.",
+  "steps": [
+    "Fill and save the original form before selecting it in this tool.",
+    "Process Flatten Forms; it uses the current form values rather than showing a new data-entry panel.",
+    "Open the output and check both the visible entries and the absence of editable form controls."
+  ],
+  "example": "Input: a five-page PDF with one text field named name and its value set to Alex. Options: flatten the existing form. Output: five pages with Alex visible as page content, and zero interactive form fields.",
+  "limits": "Flattening is not reversible field editing: keep the original if you will need to change values later. Text, checkbox, dropdown and radio fixtures are tested, but unusual form implementations and custom appearances still need inspection. The tool does not create OCR text from a scanned form or convert every annotation type into artwork. Non-form annotations can remain. Complex forms, font appearances and large documents can consume local memory or expose unsupported PDF behavior.",
+  "privacy": "The form's existing values are incorporated into page content on your device, without sending the answers to a form service. Racira page assets, its external icon provider and configured consent/advertising resources can still be requested independently of the PDF processing.",
+  "faq": [
+    [
+      "Can I edit the same form fields after downloading the result?",
+      "The resulting fields have been flattened away, so make any future field edits in the retained original instead."
+    ],
+    [
+      "Does flattening guarantee that every unusual form will look identical?",
+      "The tested standard field types retain their visible values, but nonstandard forms and appearances require a visual check of the saved file."
+    ]
+  ]
+},
+  "pdf-statistics": {
+  "name": "PDF Statistics",
+  "purpose": "Create a JSON report of page count, file size, document metadata and selected content counters. It is a structural inspection aid rather than a complete accessibility report, compression diagnosis or font-licensing inventory.",
+  "steps": [
+    "Select the PDF you want to measure.",
+    "Run PDF Statistics; the panel does not offer counter filters or an optimisation step.",
+    "Read the JSON report and interpret image, font, annotation and field counts according to what each measures."
+  ],
+  "example": "Input: five pages containing only the two-character labels P1-P5 and one filled text field. Options: standard statistics report. Output: pageCount = 5, textCharacterCount = 10, imageCount = 0, formFieldCount = 1 and annotationCount = 1.",
+  "limits": "Text characters are counted from extracted page text, not recognised from scans or taken from form answers. Font count reflects text font identifiers encountered during extraction. Image count measures image paint operations, so drawing one image twice counts twice; it is not a unique embedded-file count. Field widgets contribute to annotation count. File size is the selected input's byte size, while reported pageSize describes the first page. Parsing large or complex PDFs can take time and local memory without modifying the source.",
+  "privacy": "The report is assembled locally after PDF.js reads page content with Racira-hosted worker/font/cMap support. Requests for shared CDN icons and any enabled ad or consent integration are website traffic, not an upload of your document or its statistics to an analysis endpoint.",
+  "faq": [
+    [
+      "Why can a scanned document report zero text characters?",
+      "It may contain only image pixels, which this inspection does not recognise using OCR."
+    ],
+    [
+      "Does a high image count mean the file contains that many different pictures?",
+      "Repeated drawing of one image can raise the count because paint operations, rather than distinct picture identities, are measured."
+    ]
+  ]
+},
 };
 
 export function publicGuideSeo(slug: string): ToolSeo | undefined {

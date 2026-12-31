@@ -277,7 +277,7 @@ export const tools: Tool[] = [
 
   // ============ PRINT & LAYOUT (3) ============
   { name: 'PDF Booklet Maker', slug: 'booklet-maker', icon: inferIcon("PDF Booklet Maker", "booklet-maker"), description: 'Free, private, and secure PDF tool.',  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
-   { name: 'PDF N-Up Layout Tool', slug: 'n-up-layout', icon: inferIcon("PDF N-Up Layout Tool", "n-up-layout"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Print & Layout' },{ name: "Print Margin Adjuster", slug: "print-margin-adjuster", icon: inferIcon("Print Margin Adjuster", "print-margin-adjuster"), description: "Adjust margins before printing",  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
+   { name: 'PDF N-Up Layout Tool', slug: 'n-up-layout', icon: inferIcon("PDF N-Up Layout Tool", "n-up-layout"), description: "Fit 2, 4, 6, 9 or 16 PDF pages onto each A4 sheet. Create a local handout layout with preserved page proportions.",  status: "live", category: "pdf", subCategory: 'Print & Layout' },{ name: "Print Margin Adjuster", slug: "print-margin-adjuster", icon: inferIcon("Print Margin Adjuster", "print-margin-adjuster"), description: "Adjust margins before printing",  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
    { name: 'Imposition Layout', slug: 'imposition-layout', icon: inferIcon("Imposition Layout", "imposition-layout"), description: 'Arrange pages for professional printing',  status: "soon", category: "pdf", subCategory: 'Print & Layout' },
  
 

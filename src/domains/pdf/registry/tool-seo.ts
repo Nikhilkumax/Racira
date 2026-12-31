@@ -1,10 +1,9 @@
 /**
  * Editorial SEO content for individual tool pages.
  *
- * Structure is strictly `<h2>` + `<p>` — no lists, no headers formatted as
- * questions. Each tool's content is split into the six required movements:
- * what & why / how it works / understanding output / use cases / tips /
- * FAQ-woven-into-prose. Target 1500–2000 words per tool.
+ * Public tools use public-tool-guides: useful instructions, tested examples,
+ * specific limits, distinct privacy explanations and explicit FAQs. There is
+ * no word-count target or required verbatim privacy paragraph.
  *
  * Content for tools outside the active batches is generated on demand from
  * `genericSeo(tool)` so every tool has a full, non-empty SEO block from day
