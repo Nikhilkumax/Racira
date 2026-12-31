@@ -6,6 +6,7 @@ import path from "node:path";
 import { PDFDocument, PDFName, PDFRef } from "pdf-lib";
 import { prepareSvg, decodeSvg, renderSvgPng, svgToPdf, type ImagePlatform } from "../svg";
 import { loadValidatedPdf } from "../validation";
+import { processFiles } from "../pdf-tools";
 import { pdfPreviewUrl, safeDownloadName, savePdfResult } from "../download";
 import { PDFJS_ASSET_ROOT, PDFJS_DOCUMENT_OPTIONS, configurePdfjs } from "../pdfjs-runtime";
 
@@ -36,6 +37,12 @@ test("SVG Unicode decoding follows UTF-8, UTF-16 BOMs and declared source encodi
   const legacy = '<?xml version="1.0" encoding="ISO-8859-1"?>' + svg('width="100" height="50"', '<text>café</text>');
   const prepared = prepareSvg(decodeSvg(Buffer.from(legacy, "latin1"))); assert(prepared.svg.includes("café")); assert(!prepared.svg.includes("ISO-8859-1"));
   assert.throws(() => decodeSvg(new Uint8Array([255, 100])), /text encoding/);
+});
+test("UTF-16 SVG reaches the rendering boundary through the public dispatcher", async () => {
+  const bytes = Buffer.concat([Buffer.from([255, 254]), Buffer.from(svg('width="100" height="50"', '<text>Привет</text>'), "utf16le")]);
+  // Node has no browser Image constructor. Reaching that boundary demonstrates
+  // that the public preflight used the same decoder instead of File.text().
+  await assert.rejects(() => processFiles("svg-to-pdf", [new File([bytes], "unicode.svg", { type: "image/svg+xml" })]), e => e instanceof ReferenceError && /Image/.test(e.message));
 });
 test("SVG malformed XML, declarations, and oversized text are rejected before image loading", () => {
   assert.throws(() => prepareSvg("<svg/>"), /width and height|viewBox/);

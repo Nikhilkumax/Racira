@@ -3,7 +3,7 @@ import JSZip from "jszip";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
 import { removePdfMetadata } from "./remove-metadata";
 import { configurePdfjs } from "./pdfjs-runtime";
-import { svgToPdf } from "./svg";
+import { decodeSvg, svgToPdf } from "./svg";
 import { loadValidatedPdf, assertStandardText, requireNumber, EMPTY_FILE_MESSAGE, FONT_LIMIT_MESSAGE } from "./validation";
 import { addBatesNumbers, changeBackgroundColor, sanitizePdfBytes, flattenAnnotationsInPdf, generateComicInfoXml, changeTextColor, rotatePdfCustom, dividePdfPages, convertXmlToPdfBytes, flattenPdf, removeAnnotationsFromPdf } from "@/domains/pdf/lib/bento/adapters/bento-processing";
 
@@ -1641,7 +1641,7 @@ export async function processFiles(
       const png = bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71;
       const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
       if (slug === "image-to-pdf" && (!png && !jpeg)) throw new Error("Choose a valid JPG or PNG image.");
-      if (slug === "svg-to-pdf" && !/<svg(?:\s|>)/i.test(await file.text())) throw new Error("Choose a valid SVG image.");
+      if (slug === "svg-to-pdf" && !/<svg(?=[\s/>])/i.test(decodeSvg(bytes))) throw new Error("Choose a valid SVG image.");
     }
   }
   for (const secondary of [options.insertPdf, options.sourcePdf]) {
