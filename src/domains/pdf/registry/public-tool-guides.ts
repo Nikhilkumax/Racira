@@ -101,6 +101,226 @@ export const PUBLIC_PDF_GUIDES: Record<string, PublicPdfGuide> = {
     privacy: "SVG markup is checked before the browser image loader sees it, preventing supported conversion from following external artwork references. The page itself still loads Racira files, shared CDN icons and any enabled consent/ad resources; those website requests do not receive the SVG as a conversion upload.",
     faq: [["Will an SVG with only a viewBox get the browser's default 300 × 150 page?", "No: this converter resolves the viewBox size explicitly before allocating its canvas."], ["Why can a Unicode caption look different in the PDF?", "The rasterisation step relies on available fonts; a character is allowed in the markup without guaranteeing that a suitable local glyph exists."]],
   },
+  "pdf-to-png": {
+  "name": "PDF to PNG",
+  "purpose": "Render each PDF page into a PNG image and collect the images in a ZIP. PNG is useful when a page must be inserted into a slide, reviewed as a picture or opened in an image editor; it does not retain interactive PDF features.",
+  "steps": [
+    "Select the PDF whose pages you want as images.",
+    "Choose Convert to PNG; this panel has no resolution or page-range control.",
+    "Unpack the ZIP and open the numbered page images before sharing them."
+  ],
+  "example": "Input: five upright PDF pages, each 400 × 600 points. Options: none; the renderer uses its fixed 2× scale. Output: five PNG members, each 800 × 1200 pixels, named page-1.png through page-5.png.",
+  "limits": "Page rotation affects the image dimensions, so a sideways 400 × 600 page renders as 1200 × 800 pixels at this scale. Raster output loses selectable text, clickable annotations and editable form controls. The converter renders existing text and artwork rather than recognising lettering in a scan. Large page dimensions and many pages can require much more memory than the original compressed PDF; split the document first if the browser cannot finish. Check fine text and fonts in the images, not just the ZIP's existence.",
+  "privacy": "PDF.js paints the selected pages on local canvases, loading its worker, standard fonts and cMaps from Racira. The website's external icon assets and any enabled advertising/consent requests remain separate from that rendering; the PDF is not posted to an image-conversion service.",
+  "faq": [
+    [
+      "Can I choose a different PNG resolution here?",
+      "The current public panel uses a fixed scale of two image pixels per PDF point; it does not offer a DPI slider."
+    ],
+    [
+      "Will one PDF page become one ZIP member?",
+      "Yes: the page sequence maps to numbered PNG files, including pages that are visually blank."
+    ]
+  ]
+},
+  "pdf-to-text": {
+  "name": "PDF to Text",
+  "purpose": "Extract an existing PDF text layer into a plain .txt download. The output contains page separators and extracted text, making it suitable for copying into a text editor or checking whether a document has readable encoded text.",
+  "steps": [
+    "Choose a PDF with selectable text, rather than expecting a photograph to be recognised.",
+    "Run PDF to Text; there are no language, OCR or layout-reconstruction settings.",
+    "Open the text download and compare reading order, spacing and symbols with the document."
+  ],
+  "example": "Input: five pages with the selectable labels P1, P2, P3, P4 and P5. Options: no extraction settings. Output: a .txt file containing those labels in page order, separated by markers such as --- Page 1 ---.",
+  "limits": "A scanned page without a text layer supplies no recognised words. Columns, tables, ligatures and missing font mappings can make extracted order or characters differ from visual reading. Form-field values are not a substitute for page text and can be absent from extraction. This engine does not correct spelling or infer headings. Very large PDFs and their extracted strings still consume local memory; review a smaller section if the full file is difficult to process.",
+  "privacy": "Text strings are read by PDF.js in the browser using Racira-hosted parsing assets, then encoded for a local text download. Shared CDN icons and configured consent/ad services may load with the page, but the extracted paragraphs and input filename are not added to conversion URLs or submitted as analytics by this tool.",
+  "faq": [
+    [
+      "How is this different from PDF to Markdown?",
+      "For the same PDF, the current engines extract the same text and page markers; this tool uses a .txt extension and plain-text MIME type instead of .md and text/markdown."
+    ],
+    [
+      "Why does a clear-looking scan produce no words?",
+      "Visible pixels do not provide the PDF text layer that this extractor reads; OCR is not part of the operation."
+    ]
+  ]
+},
+  "pdf-to-markdown": {
+  "name": "PDF to Markdown",
+  "purpose": "Export the PDF's extractable text into a .md file for a Markdown-based notes or documentation workflow. This is currently a plain-text export with page separators, not an engine that recreates heading levels, emphasis, lists or tables from visual PDF styling.",
+  "steps": [
+    "Load the PDF you want to bring into a Markdown editor.",
+    "Choose Convert to Markdown without looking for formatting or heading-detection controls; none are exposed.",
+    "Review the downloaded .md text and add the Markdown structure your destination actually needs."
+  ],
+  "example": "Input: selectable page labels P1 through P5 on five pages. Options: no formatting inference. Output: a .md file with P1 through P5 and --- Page 1 --- style separators; these text bytes match the PDF to Text export for the same fixture.",
+  "limits": "Changing the filename extension does not create semantic Markdown. Existing asterisks, hashes or angle brackets in extracted text can be interpreted by a Markdown renderer, so preview and edit before publication. Scanned images are not OCR input here, and interactive form values may not be extracted. Reading order follows the PDF's text information, which can be awkward for multi-column pages. Large extracted documents can also be expensive for the editor that opens the result.",
+  "privacy": "The Markdown download is built from text parsed on your device, with PDF.js support files served by Racira. Loading site icons from the shared CDN or enabled consent/advertising services does not mean that the extracted notes are sent to those services by this converter.",
+  "faq": [
+    [
+      "Does this identify a large bold title as a Markdown heading?",
+      "No: a visually prominent title does not automatically acquire a heading marker such as ##."
+    ],
+    [
+      "Why keep both text and Markdown export pages?",
+      "They serve different file-extension and editor workflows, while honestly sharing the current text-extraction behavior; choose .txt when you do not want Markdown interpretation."
+    ]
+  ]
+},
+  "pdf-to-html": {
+  "name": "PDF to HTML",
+  "purpose": "Put extracted PDF text into an HTML document with line breaks. This offers a simple browser-readable text wrapper, not a faithful recreation of the original page layout, CSS design or interactive PDF controls.",
+  "steps": [
+    "Select a text-based PDF for the HTML export.",
+    "Run Convert to HTML; the tool does not offer a web-layout or stylesheet editor.",
+    "Open the downloaded HTML locally and inspect its text before inserting it into another site."
+  ],
+  "example": "Input: five PDF pages bearing selectable labels P1 to P5. Options: no layout settings. Output: an HTML document whose body includes all five labels and page markers, with line breaks between extracted lines.",
+  "limits": "PDF text is escaped before it enters the HTML body, so literal angle brackets are text rather than executable tags. The file includes a simple document wrapper and legacy Word-compatible namespaces; it does not reconstruct tables, images or heading semantics. A scan without encoded text is not recognised, and unusual font mappings or columns can affect extraction. Large exports may be unwieldy to edit even though the processing is local.",
+  "privacy": "The HTML body is assembled locally from the chosen document's text, and PDF.js requests its worker and font/cMap support from Racira. Ordinary icon-CDN, consent and advertising traffic may still accompany a page visit; the exported HTML is not uploaded to build a hosted webpage.",
+  "faq": [
+    [
+      "Can PDF to HTML publish the result as a website?",
+      "It only creates a download; hosting, links and styling must be handled separately."
+    ],
+    [
+      "What happens to text that looks like an HTML tag?",
+      "Characters such as < and & are escaped in the document, preserving the text rather than treating it as markup."
+    ]
+  ]
+},
+  "add-page-numbers": {
+  "name": "Add Page Numbers",
+  "purpose": "Draw a sequential number on every PDF page without changing its page count. Numbers are ordinary page text, so this is a visual numbering pass rather than an edit to PDF page labels, bookmarks or a table of contents.",
+  "steps": [
+    "Choose the document that needs visible numbering.",
+    "Pick Position from the offered locations and set Start number to a positive whole number.",
+    "Apply Add Page Numbers and inspect the first number, the final number and any cropped or rotated pages."
+  ],
+  "example": "Input: five pages P1-P5. Options: Position = Bottom right; Start number = 7. Output: the pages show 7, 8, 9, 10 and 11 near their bottom-right crop edges.",
+  "limits": "Numbering covers every page, including a cover; there is no skip-cover or page-range control in this panel. Start number cannot be zero and is bounded to 1,000,000. The engine uses an 11-point standard font with an edge inset, so very small crops or existing footer text need inspection. Coordinates follow the PDF crop/page frame; a pre-rotated sheet can display that frame differently. The original document stays intact on disk, but processing large files still needs available device memory.",
+  "privacy": "The new number strings are drawn into a locally loaded PDF and saved as another file. Racira's normal assets, the shared icon CDN and any configured ad/consent services can communicate while the page is open; they are not a numbering upload endpoint and do not receive the chosen Start number from this tool.",
+  "faq": [
+    [
+      "Will this change the page number shown in a PDF reader's navigation box?",
+      "It adds visible artwork; it does not rewrite the reader's separate page-label structure."
+    ],
+    [
+      "Can I put a number on just the last three pages?",
+      "The public numbering panel targets the entire document, so a selective numbering workflow needs a separate preparation step."
+    ]
+  ]
+},
+  "add-watermark": {
+  "name": "Add Watermark",
+  "purpose": "Place a translucent text watermark across the pages of a PDF. The public panel applies one watermark string and opacity to the document, useful for marking a review copy without replacing its underlying page content.",
+  "steps": [
+    "Load the PDF to mark and enter the phrase in Watermark Text.",
+    "Adjust Opacity, checking the displayed percentage rather than assuming the mark is opaque.",
+    "Choose Add Watermark and examine both light and dark page areas in the download."
+  ],
+  "example": "Input: a five-page review copy with 400 × 600 point sheets. Options: Watermark Text = DRAFT; Opacity = 25%. Output: all five pages contain the diagonal DRAFT mark with a PDF opacity value of 0.25.",
+  "limits": "The panel uses the engine's default diagonal angle; it does not expose a custom angle, image-watermark upload or per-page text selector. Added lettering supports Latin letters, numbers and common Western European symbols, with a clear error for unsupported scripts such as Cyrillic. The watermark is removable page artwork, not an access restriction or proof of ownership. Existing opaque artwork and mixed page sizes can change visibility, and browser memory limits still apply to large PDFs.",
+  "privacy": "Watermark text is drawn into browser memory rather than sent to a stamping server. Page previews obtain PDF.js support from Racira itself; shared CDN icons and enabled consent or advertising integrations can still request their own assets without receiving the watermark phrase as a tool input.",
+  "faq": [
+    [
+      "Does 25% opacity mean a solid mark over a quarter of the page?",
+      "It controls transparency across the text; it does not select a quarter-page area."
+    ],
+    [
+      "Can I make a watermark that cannot be removed?",
+      "This operation adds normal PDF artwork and does not promise tamper resistance or editing protection."
+    ]
+  ]
+},
+  "add-text": {
+  "name": "Add Text",
+  "purpose": "Draw new text on the first page of a PDF at a chosen position. It is suited to a short note or reference code, not replacing an existing paragraph or editing the document's original text objects.",
+  "steps": [
+    "Select the PDF and enter Text Content.",
+    "Set Font Size, From the left (pt) and From the bottom (pt); a blank bottom field uses the engine's near-top default.",
+    "Choose Add Text, then check placement on the downloaded first page."
+  ],
+  "example": "Input: a five-page notes document whose pages measure 400 × 600 points. Options: Text Content = NOTE; Font Size = 14; From the left (pt) = 40; From the bottom (pt) = 300. Output: NOTE appears only on page 1 at crop-relative (40, 300), in 14-point type.",
+  "limits": "Point distances refer to the crop frame, with 72 points per inch; they are not mouse coordinates from a scaled preview. The anchor must lie inside the first page, but a long line can still extend beyond an edge. The visible font-size control runs from 8 to 72. Only the standard Western European character set is supported for added text, so Cyrillic, CJK and emoji produce an explanatory limit message. This does not perform OCR or make other scanned words editable; large input PDFs are still loaded locally.",
+  "privacy": "The note and position values are applied in the local PDF engine, with previews using Racira-hosted worker/font assets. The website may also load its icon CDN and consent-enabled ad resources, but the typed annotation is not sent through a conversion API or appended to the page URL.",
+  "faq": [
+    [
+      "Can this replace a typo already on the page?",
+      "It draws additional text over the document; it does not select, erase or rewrite the original word."
+    ],
+    [
+      "Why is the text absent from page 2?",
+      "The current public tool adds text to the first page only, regardless of the preview page count."
+    ]
+  ]
+},
+  "add-stamps": {
+  "name": "Add Stamps",
+  "purpose": "Add a prominent diagonal text stamp to the first PDF page. The tool converts the supplied phrase to uppercase and sizes it against the crop area, which is useful for labels such as a reviewed or rejected status.",
+  "steps": [
+    "Choose the PDF whose front page should carry the stamp.",
+    "Replace the default in Stamp text with the intended status.",
+    "Process the stamp and inspect the first page; this panel has no page, colour or angle selector."
+  ],
+  "example": "Input: five pages P1-P5. Options: Stamp text = reviewed. Output: REVIEWED is stamped on page 1, while pages 2-5 have no added stamp.",
+  "limits": "Whitespace-only stamp text is rejected. The added phrase uses a standard Latin/Western European font, so unsupported characters are reported before a successful download. The engine chooses a diagonal placement, translucent paint and fitted type size; REJECTED uses red while other phrases use blue. A status stamp does not certify approval, sign a document cryptographically or restrict editing. Long source documents can still cost memory even though only their first page is marked.",
+  "privacy": "The status phrase is uppercased and painted on your device, without uploading the PDF to a reviewer or stamp service. Website asset traffic can include Racira downloads, shared icon fonts and any enabled ad/consent provider; those requests are separate from the locally entered stamp text.",
+  "faq": [
+    [
+      "Why did my lowercase stamp turn into capitals?",
+      "Uppercasing is part of the stamp design rather than an option that preserves letter case."
+    ],
+    [
+      "Is the stamp applied to every page?",
+      "This public stamp tool marks the first page, so use a different workflow for repeating a status throughout a document."
+    ]
+  ]
+},
+  "headers-footers": {
+  "name": "Headers and Footers",
+  "purpose": "Add centred header and footer strings to every page of a PDF. It can label a working copy with an organisation or circulation note, while leaving the existing page artwork in place.",
+  "steps": [
+    "Load the document and fill Header Text, Footer Text or both.",
+    "Keep the strings short enough for the narrowest page; there is no width or font selector in this panel.",
+    "Apply the headers and footers, then check page edges for overlap with existing content."
+  ],
+  "example": "Input: five 400 × 600 point report pages labelled P1 through P5. Options: Header Text = ACME; Footer Text = Internal. Output: every page contains ACME with a centred baseline 28 points below its crop top and Internal with a baseline 18 points above its crop bottom.",
+  "limits": "The strings are literal: entering a page-number placeholder does not create automatic numbering. They use a fixed 10-point standard font and do not wrap to fit a narrow page. Unsupported scripts such as Cyrillic or emoji yield a plain character-limit message. Positioning follows the crop/page frame, so pre-rotated pages require checking. The tool does not create extra page margin, recognise text from scans or guarantee that an existing footer is blank; large PDFs can use substantial working memory.",
+  "privacy": "Header and footer strings are merged into the selected PDF inside the browser, using Racira's PDF.js assets for its preview. The surrounding site can still fetch CDN icons and enabled consent/advertising resources; it does not submit these two text fields to a header-generation server.",
+  "faq": [
+    [
+      "Can I leave one of the two fields empty?",
+      "Yes: an empty header or footer adds no text in that location while the other field is applied."
+    ],
+    [
+      "Will the tool remove an old header before adding mine?",
+      "Existing page content remains, so a new header can overlap an old one rather than replacing it."
+    ]
+  ]
+},
+  "add-margin": {
+  "name": "Add Margin",
+  "purpose": "Enlarge each PDF page and move its page content inward by an equal distance on all sides. This creates space around existing artwork without reducing that artwork's text or image scale.",
+  "steps": [
+    "Select the PDF that needs additional surrounding space.",
+    "Set Margin (pt) to a finite nonnegative value; use 0 for no added margin.",
+    "Choose Add Margins and compare the new page dimensions with the source before printing."
+  ],
+  "example": "Input: five 400 × 600 point pages, with label P1 starting at (40, 80). Options: Margin (pt) = 15. Output: pages measure 430 × 630 points, and P1 starts at (55, 95), preserving the original text scale.",
+  "limits": "The chosen value is added to both sides of each dimension, so a 15-point margin increases width by 30, not 15. Negative values are not a cropping shortcut and are rejected. The operation translates page content rather than rebuilding form or annotation geometry; review widgets, links and already-cropped documents carefully. More margin is not the same as shrinking to a printer's paper size. Large page dimensions or files can increase preview and memory costs even when the page count stays unchanged.",
+  "privacy": "Page resizing and the content translation run against locally read PDF bytes. Visits can still request Racira interface assets, the site's icon CDN and conditionally enabled advertising/consent resources; the margin setting does not trigger a file-upload service.",
+  "faq": [
+    [
+      "Does entering 0 secretly apply the default 20 points?",
+      "No: zero is preserved as zero, and the default is used only when no margin value was supplied."
+    ],
+    [
+      "Will this automatically fit an enlarged page onto A4 paper?",
+      "No automatic print fitting is performed; check the resulting PDF dimensions and your printer's scaling settings."
+    ]
+  ]
+},
 };
 
 export function publicGuideSeo(slug: string): ToolSeo | undefined {

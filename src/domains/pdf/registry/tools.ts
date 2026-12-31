@@ -394,7 +394,7 @@ export const tools: Tool[] = [
         { label: 'Bottom center', value: 'bottom-center' }, { label: 'Bottom right', value: 'bottom-right' },
         { label: 'Bottom left', value: 'bottom-left' }, { label: 'Top center', value: 'top-center' },
       ] },
-      { type: 'number', key: 'pageNumberStart', label: 'Start number', min: 0, default: 1 },
+      { type: 'number', key: 'pageNumberStart', label: 'Start number', min: 1, max: 1000000, default: 1 },
     ] },
   { name: 'PDF Attachment Inspector', slug: 'attachment-inspector', icon: inferIcon("PDF Attachment Inspector", "attachment-inspector"), description: 'List file attachments embedded in a PDF', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
   { name: 'PDF Size Analyzer', slug: 'pdf-size-analyzer', icon: inferIcon("PDF Size Analyzer", "pdf-size-analyzer"), description: 'Analyze PDF file size breakdown', status: "soon", category: "pdf", subCategory: 'Info & Inspection' },
