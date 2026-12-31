@@ -2,6 +2,7 @@
 
 import {
   useState,
+  useEffect,
   useCallback,
   useRef,
   type DragEvent,
@@ -25,6 +26,7 @@ import { saveAs } from "file-saver";
 import { Progress } from "@/components/ui/progress";
 import { pdfFileSelectionError } from "@/domains/pdf/file-selection";
 import PdfFeatureWarning from "./PdfFeatureWarning";
+import { pdfPreviewUrl, savePdfResult } from "@/lib/pdf/download";
 
 interface ToolWorkAreaProps {
   tool: Tool;
@@ -59,6 +61,15 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
 
   const [dragOver, setDragOver] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | undefined>();
+  useEffect(() => {
+    setDownloadError(null);
+    if (!result?.pdfBytes) { setPreviewUrl(undefined); return; }
+    const preview = pdfPreviewUrl(result.pdfBytes);
+    setPreviewUrl(preview.url);
+    return () => preview.dispose();
+  }, [result]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const addInputRef = useRef<HTMLInputElement>(null);
 
@@ -134,12 +145,9 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
   }, [tool.slug, process]);
 
   const handleDownload = useCallback(() => {
-    if (!result || !result.data) return;
-    const blob = new Blob([result.data as any], { type: result.type });
-    // Prefer the processor's reported filename/type (authoritative for the
-    // actual bytes); fall back to the slug-derived name only as a default.
-    const name = result.filename || outputFilename(tool.slug, config.outputExt);
-    saveAs(blob, name);
+    if (!result) return;
+    try { savePdfResult(result, outputFilename(tool.slug, config.outputExt), saveAs); setDownloadError(null); }
+    catch (error) { setDownloadError(error instanceof Error ? error.message : "The download could not be started."); }
   }, [result, tool.slug, config.outputExt]);
 
   const handleReset = useCallback(() => {
@@ -166,8 +174,10 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
     <div
       className="rounded-2xl border border-border bg-card p-6 sm:p-8 animate-fade-in"
       style={{ boxShadow: "var(--card-shadow)" }}
+      data-no-ads={error || downloadError ? "true" : undefined}
     >
       {uploadError && <p role="alert" className="mb-4 text-sm text-destructive">{uploadError}</p>}
+      {downloadError && <p role="alert" className="mb-4 text-sm text-destructive">{downloadError}</p>}
       {!done && <PdfFeatureWarning slug={tool.slug} />}
       {/* ── IDLE / UPLOAD ZONE ─────────────────────────────────── */}
       {!done && (
@@ -374,7 +384,7 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
         <div className="mt-4 space-y-4">
            {result.pdfBytes && (
              <iframe 
-               src={URL.createObjectURL(new Blob([result.pdfBytes as any], { type: "application/pdf" }))} 
+               src={previewUrl}
                className="w-full h-[600px] border rounded-lg bg-background"
                title="PDF Viewer"
              />
@@ -395,7 +405,7 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
         <div className="mt-4 space-y-4 text-center">
            {result.pdfBytes && (
              <iframe 
-               src={URL.createObjectURL(new Blob([result.pdfBytes as any], { type: "application/pdf" }))} 
+               src={previewUrl}
                className="hidden"
                title="Print Frame"
                onLoad={(e) => {
@@ -426,7 +436,7 @@ const ToolWorkArea = ({ tool, config, children }: ToolWorkAreaProps) => {
 
       {/* ── ERROR STATE ───────────────────────────────────────── */}
       {error && (
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3" data-no-ads="true">
           <div className="flex items-start gap-3 rounded-lg bg-destructive/5 border border-destructive/20 px-4 py-3">
             <AlertCircle className="h-5 w-5 shrink-0 text-destructive mt-0.5" />
             <p className="text-sm text-destructive">{error}</p>

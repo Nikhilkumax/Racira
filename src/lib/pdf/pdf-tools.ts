@@ -2,6 +2,8 @@ import { PDFDocument, rgb, StandardFonts, degrees, PDFName, PDFString, PDFHexStr
 import JSZip from "jszip";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
 import { removePdfMetadata } from "./remove-metadata";
+import { configurePdfjs } from "./pdfjs-runtime";
+import { svgToPdf } from "./svg";
 import { loadValidatedPdf, assertStandardText, requireNumber, EMPTY_FILE_MESSAGE, FONT_LIMIT_MESSAGE } from "./validation";
 import { addBatesNumbers, changeBackgroundColor, sanitizePdfBytes, flattenAnnotationsInPdf, generateComicInfoXml, changeTextColor, rotatePdfCustom, dividePdfPages, convertXmlToPdfBytes, flattenPdf, removeAnnotationsFromPdf } from "@/domains/pdf/lib/bento/adapters/bento-processing";
 
@@ -200,11 +202,10 @@ export interface ProcessResult {
 
 // ── Small helpers ─────────────────────────────────────────
 
-/** Lazily load pdfjs-dist (worker loaded from CDN matching the lib version). */
+/** Lazily load PDF.js with its version-matched same-origin support assets. */
 async function getPdfjs() {
   const pdfjsLib = await import("pdfjs-dist");
-  pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
-  return pdfjsLib;
+  return configurePdfjs(pdfjsLib);
 }
 
 /** Read a File into a Uint8Array. */
@@ -1677,7 +1678,7 @@ export async function processFiles(
   try { result = await processFilesUnchecked(slug, files, options, onProgress); }
   catch (error) {
     if (error instanceof Error && /WinAnsi cannot encode/.test(error.message)) throw new Error(FONT_LIMIT_MESSAGE);
-    if ((slug === "image-to-pdf" || slug === "svg-to-pdf") && error instanceof Error && !(error instanceof ReferenceError)) {
+    if (slug === "image-to-pdf" && error instanceof Error && !(error instanceof ReferenceError)) {
       throw new Error("The image could not be decoded. Choose a valid, supported image.");
     }
     throw error;
@@ -2201,8 +2202,7 @@ async function processFilesUnchecked(
     }
 
     case "svg-to-pdf": {
-      const png = await reencodeImageToPng(file);
-      return pdfOut(await imagesToPDF([new File([png as any], "svg.png", { type: "image/png" })]), "svg-to-pdf.pdf");
+      return pdfOut(await svgToPdf(file), "svg-to-pdf.pdf");
     }
 
     case "text-to-pdf":

@@ -1,8 +1,9 @@
 import { useState, useCallback, useRef } from "react";
 import { PDFDocument, degrees } from "pdf-lib";
 import * as pdfjsLib from "pdfjs-dist";
+import { configurePdfjs } from "@/lib/pdf/pdfjs-runtime";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+const pdfjs = configurePdfjs(pdfjsLib);
 
 export interface PageThumb {
   id: string;
@@ -47,7 +48,7 @@ export function usePdfEditor() {
     pageRotations: Record<number, number>,
     removedPages: Set<number>
   ): Promise<PageThumb[]> => {
-    const pdf = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+    const pdf = await pdfjs.getDocument({ data: pdfBytes.slice() }).promise;
     const thumbs: PageThumb[] = [];
 
     for (let i = 0; i < pageOrder.length; i++) {

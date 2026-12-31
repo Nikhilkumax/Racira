@@ -9,19 +9,23 @@ export const INVALID_PDF_MESSAGE = "This PDF is damaged or invalid. Choose a val
 export const ENCRYPTED_PDF_MESSAGE = "Encrypted or password-protected PDFs are not supported. Choose an unencrypted PDF.";
 export const FONT_LIMIT_MESSAGE = "Only Latin letters, numbers and common Western European symbols are supported by this tool. Remove unsupported characters such as Cyrillic or emoji.";
 
-/** Load normally, without encryption bypass or silently repaired missing references. */
+/** Load normally; optional unresolved PDF references have PDF's null semantics. */
 export async function loadValidatedPdf(bytes: Uint8Array): Promise<PDFDocument> {
   if (!bytes.byteLength) throw new Error(EMPTY_FILE_MESSAGE);
   const head = new TextDecoder().decode(bytes.subarray(0, 1024));
-  const tail = new TextDecoder().decode(bytes.subarray(Math.max(0, bytes.length - 1024)));
-  if (!/%PDF-\d\.\d/.test(head) || !/%%EOF\s*$/.test(tail)) throw new Error(INVALID_PDF_MESSAGE);
+  // Readers allow trailing bytes and incremental revisions after earlier EOFs.
+  let hasEof = false;
+  for (let i = bytes.length - 5; i >= 0; i--) {
+    if (bytes[i] === 37 && bytes[i + 1] === 37 && bytes[i + 2] === 69 && bytes[i + 3] === 79 && bytes[i + 4] === 70) { hasEof = true; break; }
+  }
+  if (!/%PDF-\d\.\d/.test(head) || !hasEof) throw new Error(INVALID_PDF_MESSAGE);
   let document: PDFDocument;
   try {
     document = await PDFDocument.load(bytes, { updateMetadata: false, throwOnInvalidObject: true });
     if (document.isEncrypted || document.context.trailerInfo.Encrypt) throw new Error(ENCRYPTED_PDF_MESSAGE);
     if (document.catalog.get(PDFName.of("Type")) !== PDFName.of("Catalog")) throw new Error(INVALID_PDF_MESSAGE);
-    // Inspect the reachable graph, not only the page count: missing objects can
-    // otherwise survive a save and produce an unreadable "successful" result.
+    // Required catalog/page-tree structure is checked by getPages below.
+    // Optional references (for example an unused appearance) may resolve to null.
     const seen = new Set<PDFObject>();
     const pending: PDFObject[] = [document.catalog];
     while (pending.length) {
@@ -30,8 +34,7 @@ export async function loadValidatedPdf(bytes: Uint8Array): Promise<PDFDocument> 
       seen.add(object);
       if (object instanceof PDFRef) {
         const resolved = document.context.lookup(object);
-        if (!resolved) throw new Error(INVALID_PDF_MESSAGE);
-        pending.push(resolved);
+        if (resolved) pending.push(resolved);
       } else if (object instanceof PDFStream) pending.push(object.dict);
       else if (object instanceof PDFDict) pending.push(...object.values());
       else if (object instanceof PDFArray) pending.push(...object.asArray());
