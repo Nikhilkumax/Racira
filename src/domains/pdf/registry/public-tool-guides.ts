@@ -263,7 +263,7 @@ export const PUBLIC_PDF_GUIDES: Record<string, PublicPdfGuide> = {
     "Replace the default in Stamp text with the intended status.",
     "Process the stamp and inspect the first page; this panel has no page, colour or angle selector."
   ],
-  "example": "Input: five pages P1-P5. Options: Stamp text = reviewed. Output: REVIEWED is stamped on page 1, while pages 2-5 have no added stamp.",
+  "example": "Input: five review pages labelled P1-P5. Options: Stamp text = reviewed. Output: REVIEWED is stamped on page 1, while pages 2-5 have no added stamp.",
   "limits": "Whitespace-only stamp text is rejected. The added phrase uses a standard Latin/Western European font, so unsupported characters are reported before a successful download. The engine chooses a diagonal placement, translucent paint and fitted type size; REJECTED uses red while other phrases use blue. A status stamp does not certify approval, sign a document cryptographically or restrict editing. Long source documents can still cost memory even though only their first page is marked.",
   "privacy": "The status phrase is uppercased and painted on your device, without uploading the PDF to a reviewer or stamp service. Website asset traffic can include Racira downloads, shared icon fonts and any enabled ad/consent provider; those requests are separate from the locally entered stamp text.",
   "faq": [

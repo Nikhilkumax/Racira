@@ -10,7 +10,7 @@ for(const tool of LIVE_PDF_TOOLS){
   const texts=sections.flatMap(s=>[...(s.paragraphs??[]),...(s.content??[]).flatMap(c=>c.items??[c.text??""])]);
   for(const text of texts)for(const sentence of text.replace(/<[^>]*>/g,"").split(/(?<=[.!?])\s+(?=[A-Z])/)){
     const normalized=sentence.trim().replace(/\s+/g," ").toLowerCase();
-    if(normalized.length<25 || /^(input|options|output): none\.?$/.test(normalized))continue;
+    if(normalized.length<2 || /^(input|options|output): none\.?$/.test(normalized))continue;
     sentences.set(normalized,new Set([...(sentences.get(normalized)??[]),tool.slug]));
   }
 }
