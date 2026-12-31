@@ -23,8 +23,8 @@ const PRESET_KEYS = [
 ] as const;
 
 export default function InstrumentTuner() {
-  const [presetKey, setPresetKey] = useState<string | null>("guitar");
-  const { hz, confidence, listening, error, start, stop } = useLivePitch(55, 1000);
+  const [presetKey, setPresetKey] = useState<string | null>(null);
+  const { hz, confidence, listening, requesting, error, start, stop } = useLivePitch(55, 1000);
 
   const nearest = useMemo(() => (hz > 0 ? nearestNote(hz) : null), [hz]);
   const presetReading = useMemo(
@@ -70,14 +70,14 @@ export default function InstrumentTuner() {
 
         <button
           type="button"
-          onClick={() => (listening ? stop() : void start())}
+          onClick={() => (listening || requesting ? stop() : void start())}
           className={
             "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors " +
             (listening ? "bg-secondary text-secondary-foreground" : "bg-primary text-primary-foreground")
           }
         >
           {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-          {listening ? "Stop" : "Start listening"}
+          {requesting ? "Cancel microphone request" : listening ? "Stop" : "Start listening"}
         </button>
       </div>
 

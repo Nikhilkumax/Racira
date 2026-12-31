@@ -8,10 +8,10 @@
  * nightcore (1.15–1.35×), which skips the reverb.
  */
 
-import { useMemo, useState } from "react";
-import { UploadCloud, Download, Loader2 } from "lucide-react";
+import { useState } from "react";
+import EditToolShell, { type EditTransform } from "@/domains/audio/components/tools/shared/EditToolShell";
 
-import { decodeFileToChannels, encodeWav, resampleLinear } from "@/domains/audio/lib/edit";
+import { resampleLinear } from "@/domains/audio/lib/edit";
 import { schroederReverb } from "@/domains/audio/lib/reverb";
 
 type Mode = "slowed" | "nightcore";
@@ -20,77 +20,37 @@ export default function SlowedReverbNightcore() {
   const [mode, setMode] = useState<Mode>("slowed");
   const [speed, setSpeed] = useState(85); // percent
   const [reverbMix, setReverbMix] = useState(35); // percent, slowed mode only
-  const [file, setFile] = useState<File | null>(null);
-  const [audio, setAudio] = useState<{ channels: Float32Array[]; sampleRate: number } | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [result, setResult] = useState<{ url: string; name: string; report: string } | null>(null);
-
-  const load = useMemo(
-    () => async (f: File | undefined) => {
-      if (!f) return;
-      setBusy(true);
-      setError("");
-      try {
-        const decoded = await decodeFileToChannels(f);
-        setFile(f);
-        setAudio(decoded);
-        setResult(null);
-      } catch {
-        setError("Could not decode that file.");
-      } finally {
-        setBusy(false);
-      }
-    },
-    [],
-  );
-
-  const run = useMemo(
-    () => async () => {
-      if (!audio || busy) return;
-      setBusy(true);
-      setError("");
-      try {
-        const factor = speed / 100; // resampleLinear: pitch × factor, length ÷ factor
-        const pitchShiftCents = Math.round(1200 * Math.log2(factor));
-        const out = audio.channels.map((ch) => {
-          const sped = resampleLinear(ch, factor);
-          if (mode === "nightcore") return sped;
-          return schroederReverb(sped, audio.sampleRate, {
-            size: 1.2,
-            feedback: 0.78,
-            dampHz: 3500,
-            mix: reverbMix / 100,
-            tailSec: 2,
-          });
-        });
-        const blob = encodeWav(out, audio.sampleRate, out[0].length);
-        const url = URL.createObjectURL(blob);
-        const secs = out[0].length / audio.sampleRate;
-        setResult({
-          url,
-          name: file?.name.replace(/\.[^.]+$/, "") + (mode === "nightcore" ? "-nightcore.wav" : "-slowed.wav") || "edit.wav",
-          report:
-            `${speed}% speed (${pitchShiftCents >= 0 ? "+" : ""}${pitchShiftCents} cents) · ` +
+  const [report, setReport] = useState("");
+  const transform: EditTransform = ({ channels, sampleRate }) => {
+    const factor = speed / 100; // resampleLinear: pitch × factor, length ÷ factor
+    const pitchShiftCents = Math.round(1200 * Math.log2(factor));
+    const out = channels.map((ch) => {
+      const sped = resampleLinear(ch, factor);
+      if (mode === "nightcore") return sped;
+      return schroederReverb(sped, sampleRate, {
+        size: 1.2,
+        feedback: 0.78,
+        dampHz: 3500,
+        mix: reverbMix / 100,
+        tailSec: 2,
+      });
+    });
+    const secs = out[0].length / sampleRate;
+    setReport(`${speed}% speed (${pitchShiftCents >= 0 ? "+" : ""}${pitchShiftCents} cents) · ` +
             (mode === "nightcore" ? "dry" : `reverb mix ${reverbMix}% · 2 s tail`) +
-            ` · ${secs.toFixed(1)} s`,
-        });
-      } catch {
-        setError("Edit failed.");
-      } finally {
-        setBusy(false);
-      }
-    },
-    [audio, busy, mode, speed, reverbMix, file],
-  );
+            ` · ${secs.toFixed(1)} s`);
+    return { channels: out, sampleRate, length: out[0].length };
+  };
 
   return (
-    <div className="space-y-4">
-      <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
-        <UploadCloud className="size-4" /> {file ? file.name : "Choose an audio file…"}
-        <input type="file" accept="audio/*" className="hidden" onChange={(e) => void load(e.target.files?.[0])} />
-      </label>
-
+    <EditToolShell
+      settingsKey={[mode, speed, reverbMix].join(":")}
+      transform={transform}
+      processLabel="Create edit"
+      outputSuffix={mode === "nightcore" ? "-nightcore.wav" : "-slowed.wav"}
+      showPreview={false}
+      footer={<p className="text-xs text-muted-foreground">{report}</p>}
+    >
       <div>
         <p className="text-sm font-medium text-foreground">Style</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -98,7 +58,11 @@ export default function SlowedReverbNightcore() {
             <button
               key={m}
               type="button"
-              onClick={() => setMode(m)}
+              onClick={() => {
+                if (m === mode) return;
+                setMode(m);
+                setSpeed(m === "slowed" ? 85 : 120);
+              }}
               className={
                 "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors " +
                 (mode === m
@@ -136,21 +100,6 @@ export default function SlowedReverbNightcore() {
         )}
       </div>
 
-      <button onClick={() => void run()} disabled={!audio || busy}
-        className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">
-        {busy ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
-        Create edit
-      </button>
-      {error && <p className="text-sm text-destructive">{error}</p>}
-      {result && (
-        <div className="space-y-2">
-          <a href={result.url} download={result.name}
-            className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm hover:bg-accent">
-            <Download className="size-4" /> {result.name}
-          </a>
-          <p className="text-xs text-muted-foreground">{result.report}</p>
-        </div>
-      )}
-    </div>
+    </EditToolShell>
   );
 }

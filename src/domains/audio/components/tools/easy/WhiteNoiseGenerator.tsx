@@ -24,6 +24,8 @@ export default function WhiteNoiseGenerator() {
 
   return (
     <GeneratorToolShell
+      settingsKey={[durationSec, amplitudePct, seed].join(":")}
+      hearingWarning
       generate={generate}
       filePrefix="white-noise"
       renderInfo={(g) => (
@@ -33,7 +35,7 @@ export default function WhiteNoiseGenerator() {
         </p>
       )}
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 min-[440px]:grid-cols-2 sm:grid-cols-3">
         <label className="space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">Amplitude ({amplitudePct}%)</span>
           <input

@@ -20,13 +20,14 @@ export default function AudioTrimmer() {
     () =>
       ({ channels, sampleRate, length }: EditInput): EditOutput => {
         const r = trimToSpan(channels, sampleRate, startSec, endSec);
+        if (!r.length) throw new Error("Choose a start and end that keep some audio.");
         return { channels: r.channels, sampleRate, length: r.length };
       },
     [startSec, endSec],
   );
 
   return (
-    <EditToolShell transform={transform} outputSuffix="trimmed">
+    <EditToolShell transform={transform} outputSuffix="trimmed" settingsKey={`${startSec}:${endSec}`}>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">Keep from (seconds)</span>

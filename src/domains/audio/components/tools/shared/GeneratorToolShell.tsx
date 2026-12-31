@@ -11,11 +11,12 @@
  * valid until the next Generate click.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Play, Download, Loader2, RefreshCw } from "lucide-react";
 
 import { encodeWav } from "@/domains/audio/lib/edit";
 import type { Generated } from "@/domains/audio/lib/generate";
+import { HEARING_WARNING, useAudioDownloads, useAudioOperation, yieldForAudioWork } from "./audioOperations";
 import { formatSeconds } from "@/domains/audio/components/tools/shared/EditToolShell";
 
 export interface GeneratorToolShellProps {
@@ -31,6 +32,8 @@ export interface GeneratorToolShellProps {
   sampleRates?: number[];
   /** Generate button label (default "Generate"). */
   buttonLabel?: string;
+  settingsKey?: string;
+  hearingWarning?: boolean;
 }
 
 type Stage = "idle" | "generating" | "done" | "error";
@@ -42,6 +45,8 @@ export default function GeneratorToolShell({
   filePrefix = "generated",
   sampleRates = [44100, 48000],
   buttonLabel = "Generate",
+  settingsKey,
+  hearingWarning = false,
 }: GeneratorToolShellProps) {
   const [sampleRate, setSampleRate] = useState(sampleRates[0]);
   const [result, setResult] = useState<Generated | null>(null);
@@ -49,50 +54,45 @@ export default function GeneratorToolShell({
   const [downloadName, setDownloadName] = useState("");
   const [stage, setStage] = useState<Stage>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const runTokenRef = useRef(0);
-  const previewCtxRef = useRef<AudioContext | null>(null);
-  const previewSrcRef = useRef<AudioBufferSourceNode | null>(null);
+  const { start, cancel } = useAudioOperation();
+  const { create, clear } = useAudioDownloads();
+
+  const clearOutput = useCallback(() => {
+    cancel();
+    clear();
+    setResult(null);
+    setDownloadUrl(null);
+    setErrorMsg("");
+    setStage("idle");
+  }, [cancel, clear]);
 
   useEffect(() => {
-    return () => {
-      previewSrcRef.current?.stop();
-      void previewCtxRef.current?.close();
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-    };
-  }, [downloadUrl]);
+    clearOutput();
+  }, [settingsKey, sampleRate, clearOutput]);
 
-  const run = useCallback(() => {
-    const token = ++runTokenRef.current;
-    previewSrcRef.current?.stop();
+  const run = async () => {
+    clearOutput();
+    const current = start();
     setStage("generating");
-    setErrorMsg("");
-    // Yield a frame so the button paints its generating state before the
-    // (synchronous, potentially long) synthesis blocks the main thread.
-    window.setTimeout(() => {
-      try {
-        if (runTokenRef.current !== token) return;
-        const g = generate(sampleRate);
-        if (runTokenRef.current !== token) return;
-        setResult(g);
-        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-        const url = URL.createObjectURL(encodeWav(g.channels, g.sampleRate, g.length));
-        setDownloadUrl(url);
-        setDownloadName(
-          `${filePrefix}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.wav`,
-        );
-        setStage("done");
-      } catch (err) {
-        console.error(err);
-        setErrorMsg(err instanceof Error ? err.message : "Generation failed with these parameters.");
-        setStage("error");
-      }
-    }, 30);
-  }, [generate, sampleRate, downloadUrl, filePrefix]);
+    await yieldForAudioWork();
+    if (!current()) return;
+    try {
+      const generated = generate(sampleRate);
+      const url = create(encodeWav(generated.channels, generated.sampleRate, generated.length));
+      setResult(generated);
+      setDownloadUrl(url);
+      setDownloadName(`${filePrefix}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.wav`);
+      setStage("done");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Generation failed with these parameters.");
+      setStage("error");
+    }
+  };
 
   const busy = stage === "generating";
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-[var(--shadow-card)]">
       {children}
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -132,8 +132,9 @@ export default function GeneratorToolShell({
         )}
       </div>
 
+      {busy && <p role="status" className="mt-4 text-sm text-muted-foreground">Generating audio…</p>}
       {errorMsg && (
-        <p className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        <p role="alert" className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {errorMsg}
         </p>
       )}
@@ -148,14 +149,12 @@ export default function GeneratorToolShell({
               {result.sampleRate.toLocaleString()} Hz · 16-bit WAV
             </span>
           </div>
+          {hearingWarning && <p className="text-sm font-medium">{HEARING_WARNING}</p>}
           <audio
             controls
             src={downloadUrl ?? undefined}
             className="w-full"
-            onPlay={() => {
-              // Keep the <audio> element as the only playback path.
-              previewSrcRef.current?.stop();
-            }}
+            onError={() => setErrorMsg("Could not play this audio in the browser. The WAV is still available to download.")}
           />
           {renderInfo?.(result)}
         </div>

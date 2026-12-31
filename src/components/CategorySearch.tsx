@@ -36,6 +36,7 @@ interface CategorySearchProps {
   placeholder: string;
   registry: ToolResult[];
   align?: "start" | "center";
+  maxResults?: number;
 }
 
 const formatCategory = (cat: string) => {
@@ -44,7 +45,7 @@ const formatCategory = (cat: string) => {
   return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
 };
 
-export const CategorySearch = ({ categorySlug, placeholder, registry, align = "center" }: CategorySearchProps) => {
+export const CategorySearch = ({ categorySlug, placeholder, registry, align = "center", maxResults = 10 }: CategorySearchProps) => {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -98,7 +99,7 @@ export const CategorySearch = ({ categorySlug, placeholder, registry, align = "c
           // Fallback: Sort alphabetically by name
           return a.name.localeCompare(b.name);
         })
-        .slice(0, 10)
+        .slice(0, maxResults)
     : [];
 
   useEffect(() => {

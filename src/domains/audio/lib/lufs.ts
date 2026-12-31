@@ -106,6 +106,8 @@ function blockLoudnessLufs(meanSquares: number[]): number {
   return -0.691 + 10 * Math.log10(meanSquares.reduce((a, b) => a + b, 0));
 }
 
+export const MIN_INTEGRATED_LOUDNESS_SECONDS = 0.4;
+
 export interface IntegratedLoudness {
   /** Integrated loudness in LUFS (gated). */
   lufs: number;
@@ -124,9 +126,9 @@ export function integratedLoudness(
   sampleRate: number,
 ): IntegratedLoudness {
   const weighted = channels.map((ch) => kWeightChannel(ch, sampleRate));
-  const blockLen = Math.round(0.4 * sampleRate);
-  const step = Math.round(0.1 * sampleRate); // 75 % overlap
-  const n = weighted[0].length;
+  const blockLen = Math.round(MIN_INTEGRATED_LOUDNESS_SECONDS * sampleRate);
+  const step = Math.max(1, Math.round(0.1 * sampleRate)); // 75 % overlap
+  const n = weighted[0]?.length ?? 0;
   const loudnesses: number[] = [];
   let momentaryMax = -Infinity;
   let shortTermMax = -Infinity;
@@ -144,16 +146,9 @@ export function integratedLoudness(
       loudnesses.push(l);
     }
 
-    // Short-term: same frames but 3 s windows (approximated as the max over
-    // any 30-consecutive-block span = 3 s at 75 % overlap).
-    const shortBlocks = 30;
-    for (let i = 0; i + shortBlocks <= loudnesses.length; i++) {
-      // mean square domain: average the linear powers, then to LUFS
-      let powSum = 0;
-      for (let k = 0; k < shortBlocks; k++) powSum += Math.pow(10, (loudnesses[i + k] + 0.691) / 10);
-      const l = -0.691 + 10 * Math.log10(powSum / shortBlocks);
-      if (l > shortTermMax) shortTermMax = l;
-    }
+  }
+  for (const point of shortTermFromWeighted(weighted, sampleRate)) {
+    shortTermMax = Math.max(shortTermMax, point.lufs);
   }
 
   // Gate 1: absolute −70 LUFS.
@@ -205,23 +200,33 @@ export function shortTermLoudness(
   channels: Float32Array[],
   sampleRate: number,
 ): ShortTermPoint[] {
-  const weighted = channels.map((ch) => kWeightChannel(ch, sampleRate));
+  return shortTermFromWeighted(channels.map((ch) => kWeightChannel(ch, sampleRate)), sampleRate);
+}
+
+function shortTermFromWeighted(weighted: Float32Array[], sampleRate: number): ShortTermPoint[] {
   const winLen = Math.round(3 * sampleRate);
-  const step = Math.max(1, Math.round(sampleRate / 10)); // 10 Hz
-  const n = weighted[0].length;
+  const step = Math.max(1, Math.round(sampleRate / 10));
+  const length = weighted[0]?.length ?? 0;
+  if (length < winLen) return [];
   const points: ShortTermPoint[] = [];
-  for (let start = 0; start + winLen <= n; start += step) {
-    let sum = 0;
-    for (const ch of weighted) {
-      for (let i = start; i < start + winLen; i++) sum += ch[i] * ch[i];
+  let power = 0;
+  for (const channel of weighted) {
+    for (let i = 0; i < winLen; i++) power += channel[i] ** 2;
+  }
+  const addPoint = (start: number) => {
+    points.push({
+      timeSec: (start + winLen / 2) / sampleRate,
+      lufs: power > 0 ? -0.691 + 10 * Math.log10(power / winLen) : -Infinity,
+    });
+  };
+  addPoint(0);
+  for (let start = step; start + winLen <= length; start += step) {
+    for (const channel of weighted) {
+      for (let i = start - step; i < start; i++) {
+        power += channel[i + winLen] ** 2 - channel[i] ** 2;
+      }
     }
-    if (sum <= 0) {
-      points.push({ timeSec: (start + winLen / 2) / sampleRate, lufs: -Infinity });
-    } else {
-      // Mono/stereo both weight 1.0 (matches integratedLoudness's convention).
-      const lufs = -0.691 + 10 * Math.log10(sum / (winLen * channels.length));
-      points.push({ timeSec: (start + winLen / 2) / sampleRate, lufs });
-    }
+    addPoint(start);
   }
   return points;
 }

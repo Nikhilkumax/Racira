@@ -10,11 +10,11 @@
  * ranges) — three genuinely different jobs that share decode/WAV plumbing.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Download, Loader2, Scissors, UploadCloud, X } from "lucide-react";
 
-import { decodeFileToChannels, encodeWav } from "@/domains/audio/lib/edit";
-import { detectSilenceSpans } from "@/domains/audio/lib/edit";
+import { baseName, decodeFileToChannels, detectSilenceSpans, encodeWav, type DecodedAudio } from "@/domains/audio/lib/edit";
+import { useAudioDownloads, useAudioOperation, yieldForAudioWork } from "../shared/audioOperations";
 
 interface Track {
   index: number;
@@ -37,59 +37,66 @@ export default function AudioSplitter() {
   const [errorMsg, setErrorMsg] = useState("");
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const decodedRef = useRef<{ channels: Float32Array[]; sampleRate: number; length: number } | null>(null);
-  const urlsRef = useRef<string[]>([]);
+  const decodedRef = useRef<DecodedAudio | null>(null);
+  const { start: startDecode, cancel: cancelDecode } = useAudioOperation();
+  const { start: startSplit, cancel: cancelSplit } = useAudioOperation();
+  const { create, clear } = useAudioDownloads();
 
-  useEffect(
-    () => () => {
-      urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
-    },
-    [],
-  );
-
-  const handleFile = useCallback(async (selected: File | null) => {
-    if (!selected) return;
-    setStage("busy");
-    setErrorMsg("");
+  const clearTracks = () => {
+    cancelSplit();
+    clear();
     setTracks([]);
+    setErrorMsg("");
+  };
+
+  const handleFile = async (selected: File | null) => {
+    if (!selected) return;
+    const current = startDecode();
+    clearTracks();
+    decodedRef.current = null;
+    setDuration(null);
+    setStage("busy");
     setFile(selected);
     try {
+      await yieldForAudioWork();
+      if (!current()) return;
       const decoded = await decodeFileToChannels(selected);
+      if (!current()) return;
       decodedRef.current = decoded;
       setDuration(decoded.length / decoded.sampleRate);
       setStage("ready");
-    } catch {
-      setErrorMsg("Could not decode this file — it may be corrupt or use an unsupported codec.");
+    } catch (err) {
+      if (!current()) return;
+      setErrorMsg(err instanceof Error ? err.message : "Could not decode this audio.");
       setStage("error");
     }
-  }, []);
+  };
 
   const reset = () => {
-    urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
-    urlsRef.current = [];
+    cancelDecode();
+    clearTracks();
     decodedRef.current = null;
     setFile(null);
-    setTracks([]);
     setDuration(null);
     setStage("empty");
   };
 
-  const split = useCallback(async () => {
+  const changeSetting = (setValue: (value: number) => void, value: number) => {
+    setValue(value);
+    clearTracks();
+    if (decodedRef.current) setStage("ready");
+  };
+
+  const split = async () => {
     const decoded = decodedRef.current;
-    if (!decoded) return;
+    if (!decoded || stage === "busy") return;
+    clearTracks();
+    const current = startSplit();
     setStage("busy");
-    setErrorMsg("");
+    await yieldForAudioWork();
+    if (!current()) return;
     try {
-      // Detect gaps on the mono downmix (decode is often stereo; a gap is a
-      // gap only when both channels are quiet — peak of L/R handles that).
-      const mono =
-        decoded.channels.length === 1
-          ? decoded.channels[0]
-          : decoded.channels.map((ch, i) => (i === 0 ? ch.slice() : ch)).reduce((acc, ch) => {
-              for (let i = 0; i < acc.length; i++) acc[i] = Math.max(acc[i], ch[i]);
-              return acc;
-            });
-      const spans = detectSilenceSpans(mono, decoded.sampleRate, {
+      const spans = detectSilenceSpans(decoded.channels, decoded.sampleRate, {
         thresholdDb,
         minSilenceMs: Math.round(minGapSec * 1000),
       });
@@ -108,18 +115,17 @@ export default function AudioSplitter() {
         setErrorMsg(
           "No quiet gaps long enough to split on were found. Try a higher (less negative) threshold or a shorter minimum gap.",
         );
-        setStage("error");
+        setStage("ready");
         return;
       }
 
-      const base = file?.name.replace(/\.[^.]+$/, "") || "audio";
+      const base = file ? baseName(file.name) || "audio" : "audio";
       const made: Track[] = [];
       for (let i = 0; i < bounds.length; i++) {
         const { start, end } = bounds[i];
         const sliced = decoded.channels.map((ch) => ch.slice(start, end));
         const wav = encodeWav(sliced, sr, end - start, 16);
-        const url = URL.createObjectURL(wav);
-        urlsRef.current.push(url);
+        const url = create(wav);
         made.push({
           index: i + 1,
           url,
@@ -131,11 +137,12 @@ export default function AudioSplitter() {
       }
       setTracks(made);
       setStage("ready");
-    } catch {
-      setErrorMsg("Splitting failed — unexpected error while processing the audio.");
-      setStage("error");
+    } catch (err) {
+      clear();
+      setErrorMsg(err instanceof Error ? err.message : "Splitting failed.");
+      setStage("ready");
     }
-  }, [file, thresholdDb, minGapSec]);
+  };
 
   return (
     <div className="space-y-4">
@@ -163,12 +170,15 @@ export default function AudioSplitter() {
           type="file"
           accept="audio/*"
           className="hidden"
-          onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+          onChange={(e) => {
+            void handleFile(e.target.files?.[0] ?? null);
+            e.target.value = "";
+          }}
         />
         <UploadCloud className="mb-2 h-10 w-10 text-muted-foreground" />
         {file ? (
           <div className="text-center">
-            <p className="text-sm font-medium">{file.name}</p>
+            <p className="break-all text-sm font-medium">{file.name}</p>
             <p className="text-xs text-muted-foreground">
               {duration !== null && `${duration.toFixed(1)} s · `}click to choose another
             </p>
@@ -192,7 +202,7 @@ export default function AudioSplitter() {
             max={-20}
             step={1}
             value={thresholdDb}
-            onChange={(e) => setThresholdDb(Number(e.target.value))}
+            onChange={(e) => changeSetting(setThresholdDb, Number(e.target.value))}
             className="w-full"
           />
         </div>
@@ -207,12 +217,13 @@ export default function AudioSplitter() {
             max={5}
             step={0.1}
             value={minGapSec}
-            onChange={(e) => setMinGapSec(Number(e.target.value))}
+            onChange={(e) => changeSetting(setMinGapSec, Number(e.target.value))}
             className="w-full"
           />
         </div>
       </div>
 
+      {stage === "busy" && <p role="status" className="text-sm text-muted-foreground">Preparing audio…</p>}
       {errorMsg && (
         <p className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive" role="alert">
           {errorMsg}
@@ -248,7 +259,7 @@ export default function AudioSplitter() {
           </p>
           <div className="max-h-72 space-y-2 overflow-y-auto">
             {tracks.map((t) => (
-              <div key={t.index} className="flex items-center justify-between rounded-lg border p-2.5">
+              <div key={t.index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2.5">
                 <div className="text-sm">
                   <span className="font-medium">Track {t.index}</span>
                   <span className="ml-2 text-xs text-muted-foreground">

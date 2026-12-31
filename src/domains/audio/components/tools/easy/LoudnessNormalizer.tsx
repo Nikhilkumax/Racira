@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 
 import EditToolShell from "@/domains/audio/components/tools/shared/EditToolShell";
 import type { EditInput, EditOutput } from "@/domains/audio/components/tools/shared/EditToolShell";
-import { integratedLoudness, gainToTargetLufs } from "@/domains/audio/lib/lufs";
+import { integratedLoudness, gainToTargetLufs, MIN_INTEGRATED_LOUDNESS_SECONDS } from "@/domains/audio/lib/lufs";
 import { peakOf, toDb } from "@/domains/audio/lib/dynamics";
 
 export default function LoudnessNormalizer() {
@@ -24,15 +24,17 @@ export default function LoudnessNormalizer() {
   const transform = useMemo(
     () =>
       ({ channels, sampleRate, length }: EditInput): EditOutput => {
+        if (length < Math.round(sampleRate * MIN_INTEGRATED_LOUDNESS_SECONDS)) {
+          throw new Error("This audio is too short for integrated loudness. Use at least 400 ms.");
+        }
         const before = integratedLoudness(channels, sampleRate);
         const gainDb = gainToTargetLufs(before.lufs, targetLufs);
         if (gainDb === null) {
-          setReport("File is silent — nothing to normalize.");
+          setReport("No audio was above the loudness gate. Audio unchanged.");
           return { channels, sampleRate, length };
         }
         let jointPeak = 0;
         for (const ch of channels) jointPeak = Math.max(jointPeak, peakOf(ch));
-        const peakAfterDb = toDb(jointPeak) + gainDb;
         const appliedDb = Math.min(gainDb, ceilingDb - toDb(jointPeak));
         const gain = Math.pow(10, appliedDb / 20);
         const out = channels.map((ch) => {
@@ -46,7 +48,7 @@ export default function LoudnessNormalizer() {
             (appliedDb < gainDb - 0.01
               ? ` · gain limited to ${appliedDb.toFixed(1)} dB to respect the ${ceilingDb} dBFS ceiling (wanted ${gainDb.toFixed(1)} dB)`
               : ` · gain ${appliedDb >= 0 ? "+" : ""}${appliedDb.toFixed(1)} dB`) +
-            ` · peaks at ${peakAfterDb.toFixed(1)} dBFS`,
+            ` · sample peak ${(toDb(jointPeak) + appliedDb).toFixed(1)} dBFS`,
         );
         return { channels: out, sampleRate, length };
       },
@@ -55,6 +57,7 @@ export default function LoudnessNormalizer() {
 
   return (
     <EditToolShell
+      settingsKey={[targetLufs, ceilingDb].join(":")}
       transform={transform}
       outputSuffix="lufs"
       maxChannels={2}
@@ -100,7 +103,7 @@ export default function LoudnessNormalizer() {
         </label>
         <label className="block space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">
-            True peak ceiling: {ceilingDb} dBFS
+            Sample peak ceiling: {ceilingDb} dBFS
           </span>
           <input
             type="range"

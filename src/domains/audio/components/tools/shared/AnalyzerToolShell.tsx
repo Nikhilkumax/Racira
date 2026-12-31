@@ -18,6 +18,7 @@ import { UploadCloud, Loader2, AlertTriangle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { decodeFileToChannels } from "@/domains/audio/lib/edit";
+import { useAudioOperation, yieldForAudioWork } from "./audioOperations";
 import { formatSeconds } from "@/domains/audio/components/tools/shared/EditToolShell";
 
 export interface AnalyzerInput {
@@ -52,16 +53,20 @@ export default function AnalyzerToolShell<T>({
   const [errorMsg, setErrorMsg] = useState("");
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const runTokenRef = useRef(0);
+  const { start } = useAudioOperation();
 
   const handleFile = useCallback(
     async (selected: File | null) => {
       if (!selected) return;
-      const token = ++runTokenRef.current;
+      const current = start();
+      setDecoded(null);
+      setResult(null);
       setStage("analyzing");
       setErrorMsg("");
       setFile(selected);
       try {
+        await yieldForAudioWork();
+        if (!current()) return;
         const audio = await decodeFileToChannels(selected);
         const input: AnalyzerInput = {
           channels: audio.channels,
@@ -69,15 +74,16 @@ export default function AnalyzerToolShell<T>({
           length: audio.length,
           fileName: selected.name,
         };
-        if (runTokenRef.current !== token) return; // a newer drop superseded us
+        if (!current()) return; // a newer drop superseded us
         setDecoded(input);
+        await yieldForAudioWork();
+        if (!current()) return;
         const r = await analyze(input);
-        if (runTokenRef.current !== token) return;
+        if (!current()) return;
         setResult(r);
         setStage("done");
       } catch (err) {
-        console.error(err);
-        if (runTokenRef.current !== token) return;
+        if (!current()) return;
         setErrorMsg(
           err instanceof Error && err.message
             ? err.message
@@ -86,11 +92,11 @@ export default function AnalyzerToolShell<T>({
         setStage("error");
       }
     },
-    [analyze],
+    [analyze, start],
   );
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-[var(--shadow-card)]">
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -119,16 +125,16 @@ export default function AnalyzerToolShell<T>({
           }}
         />
         {file ? (
-          <div className="flex items-center gap-3">
-            <UploadCloud className="h-7 w-7 text-primary" />
-            <div className="text-left">
-              <p className="text-sm font-medium text-foreground">{file.name}</p>
+          <div className="flex w-full min-w-0 items-center gap-3">
+            <UploadCloud className="h-7 w-7 shrink-0 text-primary" />
+            <div className="min-w-0 text-left">
+              <p className="break-all text-sm font-medium text-foreground">{file.name}</p>
               <p className="text-xs text-muted-foreground">
                 {stage === "analyzing"
                   ? "Analyzing…"
                   : decoded
                     ? `${(decoded.sampleRate / 1000).toFixed(decoded.sampleRate % 1000 === 0 ? 0 : 1)} kHz · ${decoded.channels.length === 1 ? "mono" : decoded.channels.length === 2 ? "stereo" : `${decoded.channels.length} ch`} · ${formatSeconds(decoded.length / decoded.sampleRate)} · click to choose another`
-                    : "Decoding…"}
+                    : "Click to choose another"}
               </p>
             </div>
           </div>
@@ -143,7 +149,7 @@ export default function AnalyzerToolShell<T>({
       </div>
 
       {stage === "analyzing" && (
-        <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
+        <p role="status" className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
           Analyzing…
         </p>
@@ -152,7 +158,7 @@ export default function AnalyzerToolShell<T>({
       {children}
 
       {errorMsg && (
-        <p className="mt-4 flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        <p role="alert" className="mt-4 flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           {errorMsg}
         </p>

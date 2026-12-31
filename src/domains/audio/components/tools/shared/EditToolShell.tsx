@@ -17,7 +17,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { UploadCloud, Download, Loader2, CheckCircle2, Play, Square } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { decodeFileToChannels, baseName, encodeWav, type DecodedAudio } from "@/domains/audio/lib/edit";
+import { createAudioContext, decodeFileToChannels, baseName, encodeWav, type DecodedAudio } from "@/domains/audio/lib/edit";
+
+import { HEARING_WARNING, useAudioDownloads, useAudioOperation, yieldForAudioWork } from "./audioOperations";
 
 export interface EditInput {
   channels: Float32Array[];
@@ -38,7 +40,11 @@ export interface EditToolShellProps {
   /** The tool's actual processing — must be pure (no in-place mutation). */
   transform: EditTransform;
   /** Shown above the drop zone. */
-  children: React.ReactNode;
+  children: React.ReactNode | ((input: EditInput | null) => React.ReactNode);
+  settingsKey?: string;
+  processLabel?: string;
+  showPreview?: boolean;
+  hearingWarning?: boolean;
   /** Extra line under the process button (e.g. computed stats). */
   footer?: React.ReactNode;
   /** Suffix for the output filename; the source basename is prepended. */
@@ -50,7 +56,7 @@ export interface EditToolShellProps {
   minChannels?: number;
 }
 
-type Stage = "empty" | "ready" | "processing" | "done" | "error";
+type Stage = "empty" | "decoding" | "ready" | "processing" | "done" | "error";
 
 export function formatSeconds(sec: number): string {
   if (!Number.isFinite(sec)) return "—";
@@ -63,6 +69,10 @@ export default function EditToolShell({
   transform,
   children,
   footer,
+  settingsKey,
+  processLabel = "Process",
+  showPreview = true,
+  hearingWarning = false,
   outputSuffix,
   accept = "audio/*",
   maxChannels,
@@ -81,132 +91,128 @@ export default function EditToolShell({
   const previewCtxRef = useRef<AudioContext | null>(null);
   const previewSrcRef = useRef<AudioBufferSourceNode | null>(null);
 
-  useEffect(() => {
-    return () => {
-      previewSrcRef.current?.stop();
-      void previewCtxRef.current?.close();
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-    };
-  }, [downloadUrl]);
+  const { start: startDecode } = useAudioOperation();
+  const { start: startProcess, cancel: cancelProcess } = useAudioOperation();
+  const { start: startPreview, cancel: cancelPreview } = useAudioOperation();
+  const { create: createDownload, clear: clearDownloads } = useAudioDownloads();
 
-  const reset = useCallback(() => {
-    previewSrcRef.current?.stop();
+  const stopPreview = useCallback(() => {
+    cancelPreview();
+    const node = previewSrcRef.current;
+    previewSrcRef.current = null;
+    if (node) {
+      node.onended = null;
+      node.stop();
+      node.disconnect();
+    }
+  }, [cancelPreview]);
+  useEffect(() => () => {
+    stopPreview();
+    void previewCtxRef.current?.close().catch(() => {});
+    previewCtxRef.current = null;
+  }, [stopPreview]);
+
+  const clearOutput = useCallback(() => {
+    cancelProcess();
+    stopPreview();
+    clearDownloads();
     setPreviewing(null);
     setOutput(null);
-    setStage((s) => (s === "error" || s === "done" ? "ready" : s));
+    setDownloadUrl(null);
     setErrorMsg("");
-  }, []);
+  }, [cancelProcess, stopPreview, clearDownloads]);
+
+  useEffect(() => {
+    clearOutput();
+    setStage((current) => current === "done" || current === "processing" ? "ready" : current);
+  }, [settingsKey, clearOutput]);
 
   const handleFile = useCallback(async (selected: File | null) => {
     if (!selected) return;
-    setStage("processing");
-    setErrorMsg("");
+    const current = startDecode();
+    clearOutput();
+    setDecoded(null);
+    setStage("decoding");
     setFile(selected);
     try {
+      await yieldForAudioWork();
+      if (!current()) return;
       const result = await decodeFileToChannels(selected);
+      if (!current()) return;
       if (maxChannels !== undefined && result.channels.length > maxChannels) {
-        setErrorMsg(
-          `This tool works on mono/stereo audio — the file has ${result.channels.length} channels.`,
-        );
-        setStage("error");
-        return;
+        throw new Error("This tool accepts mono or stereo audio.");
       }
       if (minChannels !== undefined && result.channels.length < minChannels) {
-        setErrorMsg(
-          `This tool needs stereo audio — the file is ${result.channels.length === 1 ? "mono" : `${result.channels.length}-channel`}.`,
-        );
-        setStage("error");
-        return;
+        throw new Error("This tool needs stereo audio.");
       }
       setDecoded(result);
       setStage("ready");
     } catch (err) {
-      console.error(err);
-      setErrorMsg("Could not decode this file — it may be corrupt or use an unsupported codec.");
+      if (!current()) return;
+      setErrorMsg(err instanceof Error ? err.message : "Could not decode the audio.");
       setStage("error");
     }
-  }, [maxChannels, minChannels]);
+  }, [maxChannels, minChannels, clearOutput, startDecode]);
 
-  const playBuffer = useCallback(
-    (kind: "original" | "edited") => {
-      if (previewing === kind) {
-        previewSrcRef.current?.stop();
-        setPreviewing(null);
-        return;
-      }
-      const source =
-        kind === "edited" ? output : decoded ? { ...decoded } : null;
-      if (!source) return;
+  const playBuffer = async (kind: "original" | "edited") => {
+    stopPreview();
+    setPreviewing(null);
+    setErrorMsg("");
+    if (previewing === kind) return;
+    const source = kind === "edited" ? output : decoded;
+    if (!source) return;
 
-      previewSrcRef.current?.stop();
-      if (!previewCtxRef.current || previewCtxRef.current.state === "closed") {
-        const AudioCtx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        previewCtxRef.current = new AudioCtx();
-      }
-      const ctx = previewCtxRef.current;
-      const buffer = ctx.createBuffer(
-        source.channels.length,
-        source.length,
-        source.sampleRate,
-      );
+    const current = startPreview();
+    try {
+      const ctx = previewCtxRef.current ??= createAudioContext();
+      if (ctx.state !== "running") await ctx.resume();
+      if (!current()) return;
+      const buffer = ctx.createBuffer(source.channels.length, source.length, source.sampleRate);
       for (let c = 0; c < source.channels.length; c++) {
-        // getChannelData().set() rather than copyToChannel(): the latter's
-        // Float32Array<ArrayBuffer> parameter rejects ArrayBufferLike channel
-        // arrays, while set() accepts any ArrayLike<number>.
-        buffer.getChannelData(c).set(source.channels[c]);
+        buffer.getChannelData(c).set(source.channels[c].subarray(0, source.length));
       }
       const node = ctx.createBufferSource();
       node.buffer = buffer;
       node.connect(ctx.destination);
-      node.onended = () => setPreviewing(null);
+      node.onended = () => {
+        node.disconnect();
+        if (previewSrcRef.current === node) {
+          previewSrcRef.current = null;
+          setPreviewing(null);
+        }
+      };
       node.start();
       previewSrcRef.current = node;
       setPreviewing(kind);
-    },
-    [decoded, output, previewing],
-  );
-
-  const run = useCallback(() => {
-    if (!decoded || !file) return;
-    reset();
-    setStage("processing");
-    try {
-      // Yield one frame so the button paints its processing state.
-      window.setTimeout(() => {
-        try {
-          const result = transform({
-            channels: decoded.channels,
-            sampleRate: decoded.sampleRate,
-            length: decoded.length,
-          });
-          setOutput(result);
-          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-          const url = URL.createObjectURL(encodeWav(result.channels, result.sampleRate, result.length));
-          setDownloadUrl(url);
-          // Normalize the suffix so every consumer gets a sane filename:
-          // "-amplified.wav", "-amplified" and "amplified" all become
-          // "song-amplified.wav" (dash + .wav added when missing).
-          const suffix = outputSuffix.startsWith("-") || outputSuffix === "" ? outputSuffix : `-${outputSuffix}`;
-          const name = `${baseName(file.name)}${suffix}`;
-          setDownloadName(/\.[a-z0-9]{2,4}$/i.test(name) ? name : `${name}.wav`);
-          setStage("done");
-        } catch (err) {
-          console.error(err);
-          setErrorMsg(err instanceof Error ? err.message : "Processing failed for this file.");
-          setStage("error");
-        }
-      }, 30);
-    } catch (err) {
-      console.error(err);
-      setErrorMsg(err instanceof Error ? err.message : "Processing failed for this file.");
-      setStage("error");
+    } catch {
+      if (current()) setErrorMsg("Could not play this audio in the browser.");
     }
-  }, [decoded, file, transform, outputSuffix, downloadUrl, reset]);
+  };
+
+  const run = async () => {
+    if (!decoded || !file || stage === "decoding" || stage === "processing") return;
+    clearOutput();
+    const current = startProcess();
+    setStage("processing");
+    await yieldForAudioWork();
+    if (!current()) return;
+    try {
+      const result = transform(decoded);
+      const url = createDownload(encodeWav(result.channels, result.sampleRate, result.length));
+      const suffix = outputSuffix.startsWith("-") || outputSuffix === "" ? outputSuffix : `-${outputSuffix}`;
+      const name = `${baseName(file.name)}${suffix}`;
+      setOutput(result);
+      setDownloadUrl(url);
+      setDownloadName(/\.[a-z0-9]{2,4}$/i.test(name) ? name : `${name}.wav`);
+      setStage("done");
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Processing failed for this file.");
+      setStage("ready");
+    }
+  };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-[var(--shadow-card)]">
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -235,14 +241,14 @@ export default function EditToolShell({
           }}
         />
         {file ? (
-          <div className="flex items-center gap-3">
-            <UploadCloud className="h-7 w-7 text-primary" />
-            <div className="text-left">
-              <p className="text-sm font-medium text-foreground">{file.name}</p>
+          <div className="flex w-full min-w-0 items-center gap-3">
+            <UploadCloud className="h-7 w-7 shrink-0 text-primary" />
+            <div className="min-w-0 text-left">
+              <p className="break-all text-sm font-medium text-foreground">{file.name}</p>
               <p className="text-xs text-muted-foreground">
                 {decoded
                   ? `${(decoded.sampleRate / 1000).toFixed(decoded.sampleRate % 1000 === 0 ? 0 : 1)} kHz · ${decoded.channels.length === 1 ? "mono" : decoded.channels.length === 2 ? "stereo" : `${decoded.channels.length} ch`} · ${formatSeconds(decoded.length / decoded.sampleRate)} · click to choose another`
-                  : "Decoding…"}
+                  : stage === "decoding" ? "Decoding…" : "Click to choose another"}
               </p>
             </div>
           </div>
@@ -256,10 +262,16 @@ export default function EditToolShell({
         )}
       </div>
 
-      {children}
+      {typeof children === "function" ? children(decoded) : children}
+
+      {(stage === "decoding" || stage === "processing") && (
+        <p role="status" className="mt-4 text-sm text-muted-foreground">
+          {stage === "decoding" ? "Decoding audio…" : "Processing audio…"}
+        </p>
+      )}
 
       {errorMsg && (
-        <p className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        <p role="alert" className="mt-4 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {errorMsg}
         </p>
       )}
@@ -276,7 +288,7 @@ export default function EditToolShell({
           ) : (
             <Play className="h-4 w-4" />
           )}
-          Process
+          {processLabel}
         </button>
 
         {stage === "done" && downloadUrl && (
@@ -292,7 +304,8 @@ export default function EditToolShell({
 
       {stage === "done" && output && (
         <div className="mt-4 space-y-3">
-          <div className="flex flex-wrap gap-3">
+          {hearingWarning && <p className="text-sm font-medium">{HEARING_WARNING}</p>}
+          {showPreview && <div className="flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => playBuffer("original")}
@@ -321,7 +334,7 @@ export default function EditToolShell({
               <CheckCircle2 className="h-4 w-4 text-primary" />
               {formatSeconds(output.length / output.sampleRate)} out
             </span>
-          </div>
+          </div>}
           {footer}
         </div>
       )}

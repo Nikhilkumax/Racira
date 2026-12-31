@@ -23,29 +23,31 @@ const BOOST_PRESETS: { label: string; db: number }[] = [
 export default function VolumeBooster() {
   const [db, setDb] = useState(6);
   const [limiter, setLimiter] = useState(true);
-  const [peak, setPeak] = useState<number | null>(null);
+  const [report, setReport] = useState<{ peak: number; clipped: number } | null>(null);
 
   return (
     <EditToolShell
+      settingsKey={[db, limiter].join(":")}
+      hearingWarning
       outputSuffix="-boosted.wav"
       transform={({ channels, sampleRate }) => {
         const linear = Math.pow(10, db / 20);
         let peakAfter = 0;
+        let clipped = 0;
         const out = channels.map((ch) => {
           const r = applyBoostWithLimiter(ch, linear, limiter);
           peakAfter = Math.max(peakAfter, r.peakAfter);
+          clipped += r.clippedSamples;
           return r.out;
         });
-        setPeak(peakAfter);
+        setReport({ peak: peakAfter, clipped });
         return { channels: out, sampleRate, length: channels[0].length };
       }}
       footer={
-        peak !== null ? (
+        report ? (
           <div className="rounded-lg bg-secondary px-3 py-2 text-xs text-muted-foreground">
-            Output peak: {peak.toFixed(3)}
-            {limiter
-              ? " — limited with soft saturation instead of hard clipping."
-              : " — hard-clipped where the boost exceeded full scale."}
+            Output peak: {report.peak.toFixed(3)}
+            {report.clipped > 0 && ` · Hard-clipped ${report.clipped.toLocaleString()} samples.`}
           </div>
         ) : undefined
       }

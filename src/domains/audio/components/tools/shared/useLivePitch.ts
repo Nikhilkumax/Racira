@@ -14,6 +14,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { estimateFundamental } from "@/domains/audio/lib/analyze";
+import { createAudioContext } from "@/domains/audio/lib/edit";
+import { useAudioOperation } from "./audioOperations";
 
 export interface LivePitchState {
   /** Detected frequency in Hz; 0 while listening but no stable pitch. */
@@ -30,82 +32,104 @@ const INITIAL: LivePitchState = { hz: 0, confidence: 0, listening: false, error:
 
 export function useLivePitch(minHz = 55, maxHz = 1000) {
   const [state, setState] = useState<LivePitchState>(INITIAL);
-
+  const [requesting, setRequesting] = useState(false);
   const ctxRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
-  const bufRef = useRef<Float32Array | null>(null);
+  const pending = useRef(false);
+  const { start: startOperation, cancel } = useAudioOperation();
 
   const teardown = useCallback(() => {
+    cancel();
+    pending.current = false;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
-    streamRef.current?.getTracks().forEach((t) => t.stop());
+    for (const track of streamRef.current?.getTracks() ?? []) {
+      track.onended = null;
+      track.stop();
+    }
     streamRef.current = null;
     void ctxRef.current?.close().catch(() => {});
     ctxRef.current = null;
-    bufRef.current = null;
-  }, []);
+  }, [cancel]);
 
   useEffect(() => teardown, [teardown]);
 
   const stop = useCallback(() => {
     teardown();
-    setState((s) => ({ ...s, listening: false, hz: 0, confidence: 0 }));
+    setState(INITIAL);
+    setRequesting(false);
   }, [teardown]);
 
   const start = useCallback(async () => {
-    if (ctxRef.current) return; // already running
-    setState((s) => ({ ...s, error: null }));
-    let stream: MediaStream;
+    if (pending.current || ctxRef.current) return;
+    pending.current = true;
+    setRequesting(true);
+    setState(INITIAL);
+    const current = startOperation();
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      });
-    } catch {
-      setState((s) => ({
-        ...s,
-        listening: false,
-        error: "Microphone unavailable — allow mic access in the browser and make sure no other app is holding it.",
-      }));
-      return;
-    }
-    streamRef.current = stream;
-    const ctx = new AudioContext();
-    ctxRef.current = ctx;
-    const source = ctx.createMediaStreamSource(stream);
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 2048;
-    source.connect(analyser);
-
-    const buf = new Float32Array(analyser.fftSize);
-    bufRef.current = buf;
-    const sampleRate = ctx.sampleRate;
-    setState((s) => ({ ...s, listening: true }));
-
-    const tick = () => {
-      analyser.getFloatTimeDomainData(buf as Float32Array<ArrayBuffer>);
-      // Signal floor: skip near-silent frames entirely (room noise would
-      // otherwise produce wandering low-confidence readings).
-      let energy = 0;
-      for (let i = 0; i < buf.length; i += 4) energy += buf[i] * buf[i];
-      if (energy / (buf.length / 4) > 1e-5) {
-        const est = estimateFundamental(buf, sampleRate, minHz, maxHz, 1);
-        if (est.confidence > 0.9) {
-          setState((s) => (s.listening ? { ...s, hz: est.hz, confidence: est.confidence } : s));
-        } else {
-          setState((s) => (s.listening ? { ...s, hz: 0, confidence: est.confidence } : s));
-        }
-      } else {
-        setState((s) => (s.listening ? { ...s, hz: 0, confidence: 0 } : s));
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("Microphone input is unsupported in this browser context.");
       }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  }, [minHz, maxHz]);
+      const ctx = createAudioContext();
+      ctxRef.current = ctx;
+      if (ctx.state !== "running") await ctx.resume();
+      if (!current()) return;
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+      if (!current()) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      streamRef.current = stream;
+      const tracks = stream.getAudioTracks();
+      if (!tracks.some((track) => track.readyState === "live")) throw new Error("No live microphone track was available.");
+      for (const track of tracks) track.onended = stop;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      // Capture at least two periods at the lowest supported note.
+      analyser.fftSize = 2 ** Math.ceil(Math.log2(Math.max(2048, 2 * ctx.sampleRate / minHz + 4)));
+      source.connect(analyser);
 
-  return { ...state, start, stop };
+      const buffer = new Float32Array(analyser.fftSize);
+      setState({ ...INITIAL, listening: true });
+      setRequesting(false);
+      pending.current = false;
+
+      let lastRead = -Infinity;
+      const tick = (now: number) => {
+        if (!current()) return;
+        if (now - lastRead >= 40) {
+          lastRead = now;
+          analyser.getFloatTimeDomainData(buffer);
+          let energy = 0;
+          for (let i = 0; i < buffer.length; i += 4) energy += buffer[i] ** 2;
+          const estimate = energy / (buffer.length / 4) > 1e-5
+            ? estimateFundamental(buffer, ctx.sampleRate, minHz, maxHz, 1)
+            : { hz: 0, confidence: 0 };
+          setState({
+            listening: true,
+            error: null,
+            hz: estimate.confidence > 0.9 ? estimate.hz : 0,
+            confidence: estimate.confidence,
+          });
+        }
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      rafRef.current = requestAnimationFrame(tick);
+    } catch (err) {
+      if (!current()) return;
+      teardown();
+      setRequesting(false);
+      setState({
+        ...INITIAL,
+        error: err instanceof DOMException && ["NotAllowedError", "SecurityError"].includes(err.name)
+          ? "Microphone permission was denied. Allow mic access and try again."
+          : err instanceof Error ? err.message : "Could not open the microphone.",
+      });
+    }
+  }, [minHz, maxHz, startOperation, stop, teardown]);
+
+  return { ...state, requesting, start, stop };
 }

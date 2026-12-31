@@ -34,6 +34,8 @@ export default function BinauralBeatGenerator() {
 
   return (
     <GeneratorToolShell
+      settingsKey={[carrierHz, beatHz, amplitudePct, durationSec].join(":")}
+      hearingWarning
       generate={generate}
       filePrefix="binaural-beat"
       renderInfo={(g) => (
@@ -43,7 +45,7 @@ export default function BinauralBeatGenerator() {
         </p>
       )}
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 min-[440px]:grid-cols-2 sm:grid-cols-3">
         <label className="space-y-1.5">
           <span className="text-xs font-medium text-muted-foreground">Carrier (Hz)</span>
           <input

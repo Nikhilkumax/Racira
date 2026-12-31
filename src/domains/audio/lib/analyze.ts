@@ -482,8 +482,8 @@ export function estimateFundamental(
   maxHz = 5000,
   maxWindows = 16,
 ): { hz: number; confidence: number; windows: number } {
-  const minLag = Math.max(2, Math.floor(sampleRate / maxHz));
-  const maxLag = Math.min(Math.floor(sampleRate / minHz), Math.floor(sampleRate * 0.04));
+  const minLag = Math.max(1, Math.floor(sampleRate / maxHz) - 1);
+  const maxLag = Math.min(Math.ceil(sampleRate / minHz) + 1, Math.floor(sampleRate * 0.04), Math.floor(channel.length / 2));
   const windowSize = Math.min(channel.length, 4 * maxLag);
   if (windowSize < 4 * minLag || maxLag <= minLag + 2) {
     return { hz: 0, confidence: 0, windows: 0 };
@@ -501,12 +501,12 @@ export function estimateFundamental(
     for (let i = 0; i < windowSize; i++) mean += channel[off + i];
     mean /= windowSize;
     const x = new Float64Array(windowSize);
-    let energy = 0;
+    const energy = new Float64Array(windowSize + 1);
     for (let i = 0; i < windowSize; i++) {
       x[i] = channel[off + i] - mean;
-      energy += x[i] * x[i];
+      energy[i + 1] = energy[i] + x[i] * x[i];
     }
-    if (energy < 1e-12) continue;
+    if (energy[windowSize] < 1e-12) continue;
     // Pass 1: normalized autocorrelation over the whole lag range.
     const lags = maxLag - minLag + 1;
     const norm = new Float64Array(lags);
@@ -514,7 +514,9 @@ export function estimateFundamental(
     for (let lag = minLag; lag <= maxLag; lag++) {
       let sum = 0;
       for (let i = 0; i + lag < windowSize; i++) sum += x[i] * x[i + lag];
-      norm[lag - minLag] = sum / energy;
+      // Normalize the same overlapping samples used by the numerator.
+      const denominator = Math.sqrt(energy[windowSize - lag] * (energy[windowSize] - energy[lag]));
+      norm[lag - minLag] = denominator > 0 ? sum / denominator : 0;
       if (norm[lag - minLag] > globalMax) globalMax = norm[lag - minLag];
     }
     if (globalMax < 0.3) continue; // not periodic enough

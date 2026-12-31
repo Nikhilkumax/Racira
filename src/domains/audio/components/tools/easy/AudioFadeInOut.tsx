@@ -44,6 +44,7 @@ export default function AudioFadeInOut() {
 
   return (
     <EditToolShell
+      settingsKey={[fadeInSec, fadeOutSec, curve].join(":")}
       transform={transform}
       outputSuffix="faded"
       maxChannels={2}

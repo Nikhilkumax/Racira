@@ -42,6 +42,7 @@ export default function AudioPitchShifter() {
 
   return (
     <EditToolShell
+      settingsKey={[semitones, cents].join(":")}
       transform={transform}
       outputSuffix="pitch-shifted"
       maxChannels={2}

@@ -45,6 +45,7 @@ export default function AudioCompressor() {
 
   return (
     <EditToolShell
+      settingsKey={[thresholdDb, ratio, kneeDb, attackMs, releaseMs, makeupGainDb].join(":")}
       transform={transform}
       outputSuffix="compressed"
       maxChannels={2}

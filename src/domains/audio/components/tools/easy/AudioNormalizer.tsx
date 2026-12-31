@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 
 import EditToolShell from "@/domains/audio/components/tools/shared/EditToolShell";
 import type { EditInput, EditOutput } from "@/domains/audio/components/tools/shared/EditToolShell";
-import { normalizePeak, peakOf, toDb } from "@/domains/audio/lib/dynamics";
+import { peakOf, toDb, toLinear } from "@/domains/audio/lib/dynamics";
 
 export default function AudioNormalizer() {
   const [mode, setMode] = useState<"peak" | "rms">("peak");
@@ -31,7 +31,10 @@ export default function AudioNormalizer() {
         let inPeakDb = -Infinity;
         for (const ch of flat) inPeakDb = Math.max(inPeakDb, toDb(peakOf(ch)));
         if (mode === "peak") {
-          for (const ch of flat) ch.set(normalizePeak(ch, targetDb));
+          if (Number.isFinite(inPeakDb)) {
+            const gain = toLinear(targetDb - inPeakDb);
+            for (const ch of flat) for (let i = 0; i < ch.length; i++) ch[i] *= gain;
+          }
         } else {
           // Joint two-channel measurement: worst-case peak, combined RMS.
           let jointPeak = 0;
@@ -49,7 +52,9 @@ export default function AudioNormalizer() {
         }
         setReport(
           mode === "peak"
-            ? `Peak: ${inPeakDb.toFixed(1)} dBFS → ${targetDb} dBFS`
+            ? (Number.isFinite(inPeakDb)
+              ? `Peak: ${inPeakDb.toFixed(1)} dBFS → ${targetDb} dBFS`
+              : "No measurable peak. Audio unchanged.")
             : clamped
               ? `RMS target ${rmsTargetDb} dBFS limited by ceiling — achieved ${achievedRmsDb.toFixed(1)} dBFS`
               : `RMS: ${achievedRmsDb.toFixed(1)} dBFS achieved (target ${rmsTargetDb} dBFS)`,
@@ -61,6 +66,7 @@ export default function AudioNormalizer() {
 
   return (
     <EditToolShell
+      settingsKey={[mode, targetDb, rmsTargetDb, ceilingDb].join(":")}
       transform={transform}
       outputSuffix="normalized"
       footer={report ? <p className="text-xs text-muted-foreground">{report}</p> : undefined}

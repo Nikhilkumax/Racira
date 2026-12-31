@@ -23,45 +23,53 @@ function SpectrumCanvas({ spectrum }: { spectrum: AverageSpectrum }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
 
-    ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-    const curve = spectrum.curvesDb[0];
-    const bins = curve.length;
-    const dbTop = 0;
-    const dbBottom = -100;
-    const toY = (db: number) => ((dbTop - Math.max(dbBottom, db)) / (dbTop - dbBottom)) * height;
+      const curve = spectrum.curvesDb[0];
+      const bins = curve.length;
+      const dbTop = 0;
+      const dbBottom = -100;
+      const toY = (db: number) => ((dbTop - Math.max(dbBottom, db)) / (dbTop - dbBottom)) * height;
 
-    // Frequency gridlines every 2 kHz up to Nyquist.
-    const nyquist = (spectrum.binHz * bins) / 2;
-    ctx.strokeStyle = "rgba(128,128,128,0.25)";
-    ctx.fillStyle = "rgba(128,128,128,0.8)";
-    ctx.font = "10px sans-serif";
-    for (let f = 2000; f < nyquist; f += 2000) {
-      const x = (f / nyquist) * width;
+      // Frequency gridlines every 2 kHz up to Nyquist.
+      const nyquist = spectrum.binHz * (bins - 1);
+      const labelStep = Math.max(2000, 2000 * Math.ceil(nyquist / Math.max(1, Math.floor(width / 56)) / 2000));
+      ctx.strokeStyle = "rgba(128,128,128,0.25)";
+      ctx.fillStyle = "rgba(128,128,128,0.8)";
+      ctx.font = "10px sans-serif";
+      for (let f = labelStep; f < nyquist; f += labelStep) {
+        const x = (f / nyquist) * width;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+        const label = `${f / 1000}k`;
+        if (x + ctx.measureText(label).width + 4 < width) ctx.fillText(label, x + 2, 10);
+      }
+
+      ctx.strokeStyle = primaryCanvasColor();
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
+      for (let k = 0; k < bins; k++) {
+        const x = (k / (bins - 1)) * width;
+        const y = toY(curve[k]);
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
       ctx.stroke();
-      ctx.fillText(`${f / 1000}k`, x + 2, 10);
-    }
-
-    ctx.strokeStyle = primaryCanvasColor();
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    for (let k = 0; k < bins; k++) {
-      const x = (k / (bins - 1)) * width;
-      const y = toY(curve[k]);
-      if (k === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    return () => observer.disconnect();
   }, [spectrum]);
 
   return (
@@ -83,7 +91,7 @@ export default function SpectrumAnalyzer() {
       render={(spectrum, input) => (
         <div className="space-y-3">
           <SpectrumCanvas spectrum={spectrum} />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 min-[440px]:grid-cols-2 sm:grid-cols-3">
             <div className="rounded-lg border border-border bg-muted/40 p-3">
               <p className="text-xs text-muted-foreground">Peak frequency</p>
               <p className="text-lg font-semibold text-foreground">{spectrum.peakHz.toFixed(1)} Hz</p>

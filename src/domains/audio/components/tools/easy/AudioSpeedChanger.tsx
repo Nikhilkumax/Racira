@@ -5,7 +5,7 @@
  *
  * Two modes, both pure and Node-verified in scratch/test-batch1.mjs:
  *  - "tape": resampleLinear(factor) — speed and pitch move together, like a
- *    tape deck. factor < 1 = faster and higher-pitched.
+ *    tape deck. factor > 1 = faster and higher-pitched.
  *  - "preserve": olaTimeStretch(1/factor) — same speed change with roughly
  *    steady pitch, at the cost of some airy artifacts on heavy stretches.
  */
@@ -30,6 +30,7 @@ export default function AudioSpeedChanger() {
 
   return (
     <EditToolShell
+      settingsKey={[mode, factor].join(":")}
       outputSuffix="-speed.wav"
       transform={({ channels, sampleRate }) => ({
         channels: channels.map((ch) =>

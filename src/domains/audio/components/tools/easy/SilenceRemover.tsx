@@ -26,9 +26,10 @@ export default function SilenceRemover() {
 
   return (
     <EditToolShell
+      settingsKey={[thresholdDb, minSilenceMs].join(":")}
       outputSuffix="-silence-removed.wav"
       transform={({ channels, sampleRate }) => {
-        const spans = detectSilenceSpans(channels[0], sampleRate, { thresholdDb, minSilenceMs });
+        const spans = detectSilenceSpans(channels, sampleRate, { thresholdDb, minSilenceMs });
         const padSamples = Math.round(sampleRate * 0.05);
         let cuts = 0;
         let removedSamples = 0;

@@ -19,6 +19,9 @@ import { audioBufferToWav } from "./wav";
 // ---------------------------------------------------------------------------
 
 /** Channel-interleaved-agnostic view of a decoded file. */
+export const MAX_AUDIO_BYTES = 100_000_000;
+export const MAX_AUDIO_SECONDS = 15 * 60;
+
 export interface DecodedAudio {
   channels: Float32Array[];
   sampleRate: number;
@@ -47,30 +50,55 @@ export function encodeWav(
   length: number,
   bitDepth: 16 | 24 = 16,
 ): Blob {
+  if (!channels.length || length <= 0) throw new Error("The result contains no audio to download.");
   return audioBufferToWav(pcmSourceFromChannels(channels, sampleRate, length), bitDepth);
 }
 
-/**
- * Decode a File to raw channels. Browser-only (uses decodeAudioData); the
- * AudioBuffer's channel arrays stay valid after the context is closed because
- * the underlying ArrayBuffer we own was sliced before decoding.
- */
-export async function decodeFileToChannels(file: File): Promise<DecodedAudio> {
-  const AudioCtx =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-  const ctx = new AudioCtx();
+export function validateAudioFile(file: Pick<File, "size" | "type">): void {
+  if (!file.size) throw new Error("This file is empty. Choose an audio file with sound.");
+  if (file.size > MAX_AUDIO_BYTES) throw new Error("This file exceeds the 100 MB limit.");
+  if (/^(image|text|font)\//.test(file.type) || /^(application\/(pdf|json|zip))$/.test(file.type)) {
+    throw new Error("This file format is unsupported. Choose an audio file.");
+  }
+}
+
+export function validateDecodedAudio(length: number, sampleRate: number): void {
+  if (!length) throw new Error("This file contains no decoded audio.");
+  if (length > MAX_AUDIO_SECONDS * sampleRate) {
+    throw new Error("This audio exceeds the 15-minute decoded duration limit.");
+  }
+}
+
+export function createAudioContext(): AudioContext {
+  const AudioCtx = window.AudioContext ??
+    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) throw new Error("Web Audio is unsupported in this browser.");
+  return new AudioCtx();
+}
+
+/** Decode a file with the browser's audio codecs, enforcing input and PCM limits. */
+export async function decodeFileToChannels(
+  file: File,
+  options?: { trimRecordingAtLimit?: boolean },
+): Promise<DecodedAudio> {
+  validateAudioFile(file);
+  const ctx = createAudioContext();
   try {
-    const buffer = await ctx.decodeAudioData((await file.arrayBuffer()).slice(0));
+    const bytes = await file.arrayBuffer();
+    const buffer = await ctx.decodeAudioData(bytes).catch(() => {
+      throw new Error("Could not decode this file. It may be corrupt or use an unsupported audio codec.");
+    });
+    const length = options?.trimRecordingAtLimit
+      ? Math.min(buffer.length, buffer.sampleRate * MAX_AUDIO_SECONDS)
+      : buffer.length;
+    validateDecodedAudio(length, buffer.sampleRate);
     return {
       sampleRate: buffer.sampleRate,
-      length: buffer.length,
-      channels: Array.from({ length: buffer.numberOfChannels }, (_, c) =>
-        buffer.getChannelData(c),
-      ),
+      length,
+      channels: Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c).subarray(0, length)),
     };
   } finally {
-    void ctx.close();
+    void ctx.close().catch(() => {});
   }
 }
 
@@ -163,12 +191,11 @@ export function applyBoostWithLimiter(
 /**
  * Tape-style resample by a duration multiplier (`factor`): output length is
  * ceil(len / factor)... expressed directly — output frame k reads input at
- * k·factor with linear interpolation. factor < 1 speeds playback up (and
- * raises pitch by 1/factor); factor > 1 slows it down.
+ * k·factor with linear interpolation. factor > 1 speeds playback up and raises pitch by that factor.
  */
 export function resampleLinear(data: Float32Array, factor: number): Float32Array {
   if (factor <= 0 || !Number.isFinite(factor)) throw new Error("factor must be positive");
-  if (factor === 1) return data.slice();
+  if (factor === 1 || data.length === 0) return data.slice();
   const outLen = Math.max(1, Math.ceil(data.length / factor));
   const out = new Float32Array(outLen);
   for (let k = 0; k < outLen; k++) {
@@ -198,7 +225,7 @@ export function resampleLinear(data: Float32Array, factor: number): Float32Array
  */
 export function olaTimeStretch(data: Float32Array, stretch: number): Float32Array {
   if (!Number.isFinite(stretch) || stretch <= 0) throw new Error("stretch must be positive");
-  if (stretch === 1) return data.slice();
+  if (stretch === 1 || data.length === 0) return data.slice();
 
   const winLen = 2048;
   const analysisHop = 512;
@@ -287,35 +314,33 @@ export interface SilenceSpan {
  * under the threshold for at least minSilenceMs. Deterministic, single pass.
  */
 export function detectSilenceSpans(
-  data: Float32Array,
+  data: Float32Array | readonly Float32Array[],
   sampleRate: number,
   opts: SilenceOptions,
 ): SilenceSpan[] {
+  const channels = data instanceof Float32Array ? [data] : data;
+  const length = channels[0]?.length ?? 0;
   const frame = Math.max(1, Math.round(sampleRate * 0.02));
   const threshold = Math.pow(10, opts.thresholdDb / 20);
-  const minFrames = Math.max(1, Math.ceil(opts.minSilenceMs / 20));
+  const minSamples = Math.max(1, Math.ceil(opts.minSilenceMs * sampleRate / 1000));
 
   const spans: SilenceSpan[] = [];
   let runStart = -1;
-  let runFrames = 0;
 
-  for (let f = 0; f < data.length; f += frame) {
-    const end = Math.min(data.length, f + frame);
+  for (let f = 0; f < length; f += frame) {
+    const end = Math.min(length, f + frame);
     let peak = 0;
-    for (let i = f; i < end; i++) {
-      const a = Math.abs(data[i]);
-      if (a > peak) peak = a;
+    for (const channel of channels) {
+      for (let i = f; i < end; i++) peak = Math.max(peak, Math.abs(channel[i]));
     }
     if (peak < threshold) {
       if (runStart < 0) runStart = f;
-      runFrames++;
-    } else {
-      if (runFrames >= minFrames) spans.push({ startSample: runStart, endSample: f });
+    } else if (runStart >= 0) {
+      if (f - runStart >= minSamples) spans.push({ startSample: runStart, endSample: f });
       runStart = -1;
-      runFrames = 0;
     }
   }
-  if (runFrames >= minFrames) spans.push({ startSample: runStart, endSample: data.length });
+  if (runStart >= 0 && length - runStart >= minSamples) spans.push({ startSample: runStart, endSample: length });
 
   return spans;
 }
@@ -973,17 +998,12 @@ export function trimToSpan(
   };
 }
 
-/**
- * Remove every [startSec, endSec) span (the Cutter). Spans may overlap and
- * arrive in any order; they are merged first, then cut in one pass.
- */
-export function cutSpans(
-  channels: Float32Array[],
+/** Merge overlapping cuts after clamping them to the source frames. */
+export function mergedCutSpans(
+  length: number,
   sampleRate: number,
-  spans: Array<{ start: number; end: number }>,
-): { channels: Float32Array[]; length: number; removed: number } {
-  const length = channels[0]?.length ?? 0;
-  // Normalize + merge overlapping/adjacent spans.
+  spans: readonly { start: number; end: number }[],
+): { from: number; to: number }[] {
   const norm = spans
     .map((s) => ({
       from: clampIndex(Math.min(s.start, s.end) * sampleRate, length),
@@ -991,12 +1011,23 @@ export function cutSpans(
     }))
     .filter((s) => s.to > s.from)
     .sort((a, b) => a.from - b.from);
-  const merged: Array<{ from: number; to: number }> = [];
-  for (const s of norm) {
-    const last = merged[merged.length - 1];
-    if (last && s.from <= last.to) last.to = Math.max(last.to, s.to);
-    else merged.push({ ...s });
+  const merged: { from: number; to: number }[] = [];
+  for (const span of norm) {
+    const last = merged.at(-1);
+    if (last && span.from <= last.to) last.to = Math.max(last.to, span.to);
+    else merged.push(span);
   }
+  return merged;
+}
+
+/** Remove merged intervals with one copy pass over each channel. */
+export function cutSpans(
+  channels: Float32Array[],
+  sampleRate: number,
+  spans: Array<{ start: number; end: number }>,
+): { channels: Float32Array[]; length: number; removed: number } {
+  const length = channels[0]?.length ?? 0;
+  const merged = mergedCutSpans(length, sampleRate, spans);
   // One pass: copy everything except the merged spans.
   const totalRemoved = merged.reduce((acc, s) => acc + (s.to - s.from), 0);
   const outLen = length - totalRemoved;
@@ -1077,6 +1108,20 @@ export function concatChannels(
     write += s.length;
   }
   return { channels: out, length: total };
+}
+
+/** Resample inputs to the first file's rate before concatenating their PCM. */
+export function joinAudio(inputs: readonly DecodedAudio[]): DecodedAudio {
+  if (!inputs.length) throw new Error("Choose audio files to join.");
+  const sampleRate = inputs[0].sampleRate;
+  const resampled = inputs.map((input) => {
+    if (input.sampleRate === sampleRate) return input;
+    const channels = input.channels.map((channel) => resampleLinear(channel, input.sampleRate / sampleRate));
+    return { channels, length: channels[0].length };
+  });
+  const totalFrames = resampled.reduce((total, input) => total + input.length, 0);
+  validateDecodedAudio(totalFrames, sampleRate);
+  return { ...concatChannels(resampled), sampleRate };
 }
 
 /**
@@ -1224,33 +1269,31 @@ export interface SpatialRotationOptions {
 }
 
 /**
- * "8D" rotation: a mono source is panned around the head in an equal-power
- * circle (cos/sin gains, polarity flips through the back hemisphere) while a
- * small interaural delay alternates between the ears, d = dMax·(1 − gain)/2
- * per channel. Depth 0 degenerates to a plain equal-power panner; at depth 1
- * the delay reaches the ~0.65 ms a real off-center source produces.
- * Returns [left, right] at the input length.
+ * Pan with nonnegative gains and an alternating delay. Stereo retains its
+ * separate channels so an opposite-polarity source cannot cancel in a sum.
  */
 export function apply8D(
-  data: Float32Array,
+  data: Float32Array | readonly Float32Array[],
   sampleRate: number,
-  o: SpatialRotationOptions,
+  options: SpatialRotationOptions,
 ): [Float32Array, Float32Array] {
-  const maxDelayMs = o.maxDelayMs ?? 0.65;
-  const dMax = Math.max(0, (maxDelayMs / 1000) * sampleRate * Math.min(1, Math.max(0, o.depth)));
-  const omega = (2 * Math.PI) / Math.max(0.5, o.rotationSec);
-  const left = new Float32Array(data.length);
-  const right = new Float32Array(data.length);
-  for (let i = 0; i < data.length; i++) {
-    const p = omega * (i / sampleRate);
-    const gl = Math.cos(p);
-    const gr = Math.sin(p);
-    const dL = Math.round((dMax * (1 - gl)) / 2);
-    const dR = Math.round((dMax * (1 - gr)) / 2);
-    const il = i - dL;
-    const ir = i - dR;
-    left[i] = data[il >= 0 ? il : 0] * gl;
-    right[i] = data[ir >= 0 ? ir : 0] * gr;
+  const channels = data instanceof Float32Array ? [data] : data;
+  const sourceLeft = channels[0] ?? new Float32Array(0);
+  const sourceRight = channels[1] ?? sourceLeft;
+  const stereo = channels.length > 1;
+  const maxDelaySamples = ((options.maxDelayMs ?? 0.65) / 1000) * sampleRate;
+  const depth = Math.max(0, Math.min(1, options.depth));
+  const omega = (2 * Math.PI) / Math.max(0.5, options.rotationSec);
+  const left = new Float32Array(sourceLeft.length);
+  const right = new Float32Array(sourceLeft.length);
+  for (let i = 0; i < left.length; i++) {
+    const pan = Math.cos(omega * i / sampleRate);
+    const leftGain = Math.sqrt((1 + pan) / 2);
+    const rightGain = Math.sqrt((1 - pan) / 2);
+    const leftDelay = Math.round(maxDelaySamples * depth * Math.max(0, -pan));
+    const rightDelay = Math.round(maxDelaySamples * depth * Math.max(0, pan));
+    left[i] = sourceLeft[Math.max(0, i - leftDelay)] * (stereo ? 0.2 + 0.8 * leftGain : leftGain);
+    right[i] = sourceRight[Math.max(0, i - rightDelay)] * (stereo ? 0.2 + 0.8 * rightGain : rightGain);
   }
   return [left, right];
 }

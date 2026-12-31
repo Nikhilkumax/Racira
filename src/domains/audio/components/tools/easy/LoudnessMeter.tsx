@@ -11,7 +11,7 @@ import { useMemo } from "react";
 
 import AnalyzerToolShell from "@/domains/audio/components/tools/shared/AnalyzerToolShell";
 import type { AnalyzerInput } from "@/domains/audio/components/tools/shared/AnalyzerToolShell";
-import { integratedLoudness, type IntegratedLoudness } from "@/domains/audio/lib/lufs";
+import { integratedLoudness, MIN_INTEGRATED_LOUDNESS_SECONDS, type IntegratedLoudness } from "@/domains/audio/lib/lufs";
 
 const TARGETS: { name: string; lufs: number }[] = [
   { name: "Spotify / YouTube / Amazon / Tidal", lufs: -14 },
@@ -39,22 +39,25 @@ export default function LoudnessMeter() {
 
   const render = useMemo(
     () =>
-      (r: MeterResult) => (
+      (r: MeterResult, input: AnalyzerInput) => (
         <div className="space-y-5">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-border p-4">
-              <div className="text-3xl font-semibold tabular-nums">{fmt(r.m.lufs)}</div>
+              <div className="text-3xl font-semibold tabular-nums">{input.length < Math.round(MIN_INTEGRATED_LOUDNESS_SECONDS * input.sampleRate) ? "—" : fmt(r.m.lufs)}</div>
               <div className="text-xs text-muted-foreground">Integrated (LUFS)</div>
             </div>
             <div className="rounded-xl border border-border p-4">
-              <div className="text-3xl font-semibold tabular-nums">{fmt(r.m.momentaryMaxLufs)}</div>
+              <div className="text-3xl font-semibold tabular-nums">{input.length < Math.round(MIN_INTEGRATED_LOUDNESS_SECONDS * input.sampleRate) ? "—" : fmt(r.m.momentaryMaxLufs)}</div>
               <div className="text-xs text-muted-foreground">Momentary max (400 ms)</div>
             </div>
             <div className="rounded-xl border border-border p-4">
-              <div className="text-3xl font-semibold tabular-nums">{fmt(r.m.shortTermMaxLufs)}</div>
+              <div className="text-3xl font-semibold tabular-nums">{input.length < 3 * input.sampleRate ? "—" : fmt(r.m.shortTermMaxLufs)}</div>
               <div className="text-xs text-muted-foreground">Short-term max (3 s)</div>
             </div>
           </div>
+          {input.length < 3 * input.sampleRate && (
+            <p className="text-xs text-muted-foreground">Integrated and momentary readings need 400 ms. Short-term readings need 3 seconds.</p>
+          )}
           <div className="space-y-2">
             <div className="text-xs font-medium text-muted-foreground">
               Distance to common targets (integrated):
@@ -62,10 +65,10 @@ export default function LoudnessMeter() {
             {TARGETS.map((t) => {
               const delta = Number.isFinite(r.m.lufs) ? r.m.lufs - t.lufs : null;
               return (
-                <div key={t.name} className="flex items-center gap-3 text-sm">
-                  <span className="w-56 shrink-0 text-muted-foreground">{t.name}</span>
+                <div key={t.name} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 text-sm sm:flex sm:gap-3">
+                  <span className="min-w-0 text-muted-foreground sm:w-56 sm:shrink-0">{t.name}</span>
                   <span className="font-mono text-xs">{t.lufs} LUFS</span>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                  <div className="col-span-3 row-start-2 h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
                       className={`h-full rounded-full ${delta !== null && delta > 0.5 ? "bg-amber-500" : delta !== null && delta < -0.5 ? "bg-sky-500" : "bg-emerald-500"}`}
                       style={{
@@ -73,7 +76,7 @@ export default function LoudnessMeter() {
                       }}
                     />
                   </div>
-                  <span className="w-20 text-right font-mono text-xs tabular-nums">
+                  <span className="text-right sm:w-20 font-mono text-xs tabular-nums">
                     {delta === null ? "—" : `${delta > 0 ? "+" : ""}${delta.toFixed(1)} LU`}
                   </span>
                 </div>

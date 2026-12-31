@@ -3,8 +3,7 @@
 /**
  * 8D Audio Converter — rotating spatial effect for headphones
  * (apply8D, Node-verified: equal-power circular pan with interaural delay).
- * The source is downmixed to mono and spun around the listener at the chosen
- * speed; stereo output always.
+ * Separate source channels are retained at every rotation speed.
  */
 
 import { useMemo, useState } from "react";
@@ -21,18 +20,12 @@ export default function EightDAudioConverter() {
   const transform = useMemo(
     () =>
       ({ channels, sampleRate, length }: EditInput): EditOutput => {
-        // Mono source: single channel, or the average of a stereo pair.
-        const mono = new Float32Array(length);
-        if (channels.length === 1) mono.set(channels[0]);
-        else {
-          for (let i = 0; i < length; i++) mono[i] = (channels[0][i] + channels[1][i]) / 2;
-        }
-        const [left, right] = apply8D(mono, sampleRate, {
+        const [left, right] = apply8D(channels, sampleRate, {
           rotationSec,
           depth: depth / 100,
         });
         setReport(
-          `One revolution every ${rotationSec} s · depth ${depth}% (±0.65 ms ear delay at 100%) · stereo out, ${(length / sampleRate).toFixed(1)} s`,
+          `One revolution every ${rotationSec} s · depth ${depth}% (up to 0.65 ms ear delay at 100%) · stereo out, ${(length / sampleRate).toFixed(1)} s`,
         );
         return { channels: [left, right], sampleRate, length };
       },
@@ -41,6 +34,7 @@ export default function EightDAudioConverter() {
 
   return (
     <EditToolShell
+      settingsKey={[rotationSec, depth].join(":")}
       transform={transform}
       outputSuffix="8d"
       maxChannels={2}

@@ -5,14 +5,16 @@ import { categories } from "@/domains/audio/registry";
 import { onlyLive } from "@/lib/tools/liveToolFilters";
 
 export function SearchAudio() {
-  const totalCount = onlyLive(categories.flatMap(cat => cat.tools)).length;
-  const SEARCH_REGISTRY = categories.flatMap(cat => cat.tools);
+  const tools = onlyLive(categories.flatMap(cat => cat.tools), "audio");
+  const totalCount = tools.length;
 
   return (
-    <CategorySearch 
-      categorySlug="audio" 
-      placeholder={totalCount > 0 ? `Search ${totalCount} audio tools...` : "Search audio tools..."} 
-      registry={SEARCH_REGISTRY.map(t => ({ ...t, href: `/audio/${t.slug}` }))} 
+    <CategorySearch
+      categorySlug="audio"
+      align="start"
+      maxResults={totalCount}
+      placeholder={totalCount > 0 ? `Search ${totalCount} audio tools...` : "Search audio tools..."}
+      registry={tools.map(t => ({ ...t, isBuilt: true, href: `/audio/${t.slug}` }))}
     />
   );
 }
