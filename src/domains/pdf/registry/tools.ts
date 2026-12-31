@@ -56,7 +56,7 @@ export const tools: Tool[] = [
       { type: 'number', key: 'blankPosition', label: 'Insert after page (0 = beginning)', min: 0, default: 0 },
       { type: 'number', key: 'blankCount', label: 'Number of blank pages', min: 1, max: 1000, default: 1 },
     ] },
-  { name: 'PDF Page Cropper', slug: 'crop-pages', icon: inferIcon("PDF Page Cropper", "crop-pages"), description: 'Free, private, and secure PDF tool.',  status: "live", category: "pdf", subCategory: 'Organize PDF' },
+  { name: 'PDF Page Cropper', slug: 'crop-pages', icon: inferIcon("PDF Page Cropper", "crop-pages"), description: 'Trim visible PDF page margins in points. Crop every page locally while retaining content outside the visible area.',  status: "live", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'Remove Blank Pages', slug: 'remove-blank-pages', icon: inferIcon("Remove Blank Pages", "remove-blank-pages"), description: 'Detect and remove empty pages',  status: "soon", category: "pdf", subCategory: 'Organize PDF' },
   { name: 'Replace Page', slug: 'replace-page', icon: inferIcon("Replace Page", "replace-page"), description: 'Replace a page with one from another PDF',  status: "live", category: "pdf", subCategory: 'Organize PDF',
     inputs: [

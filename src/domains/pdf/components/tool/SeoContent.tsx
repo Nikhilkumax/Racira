@@ -25,8 +25,8 @@ const SeoContent = ({ seo }: SeoContentProps) => {
   if (!seo.sections || seo.sections.length === 0) return null;
 
   return (
-    <section className="mt-10">
-      <div className="seo-prose">
+    <section className="mt-10 w-full" data-pdf-guide="true">
+      <div className="seo-prose w-full">
         {seo.sections.map((section, i) => (
           <Fragment key={i}>
             {section.heading && <h2>{section.heading}</h2>}

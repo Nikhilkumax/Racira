@@ -9,8 +9,9 @@ export function prepareSvg(source: string): PreparedSvg {
   if (new TextEncoder().encode(source).length > SVG_LIMITS.bytes) throw new Error("SVG files must be no larger than 5 MiB.");
   if (/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(source) || XMLValidator.validate(source) !== true) throw new Error("Choose a well-formed SVG without document types, stylesheets or entity declarations.");
   const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", parseTagValue: false, trimValues: false }).parse(source);
+  if (!Object.hasOwn(parsed, "svg") || Array.isArray(parsed.svg) || Object.keys(parsed).some(k => k !== "svg" && !k.startsWith("?"))) throw new Error("The file must contain one SVG root element.");
+  if (typeof parsed.svg !== "object" || !parsed.svg) parsed.svg = { "#text": String(parsed.svg ?? "") };
   const root = parsed.svg;
-  if (!root || typeof root !== "object" || Array.isArray(root) || Object.keys(parsed).some(k => k !== "svg" && !k.startsWith("?"))) throw new Error("The file must contain one SVG root element.");
   const visit = (value: unknown, key = "") => {
     const local = key.split(":").pop()!.toLowerCase();
     if (["script", "foreignobject", "iframe", "audio", "video", "animate", "animatetransform", "animatemotion", "set"].includes(local)) throw new Error("SVG scripts, embedded documents and animation are not supported.");

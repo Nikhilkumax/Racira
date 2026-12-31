@@ -23,6 +23,7 @@ test("SVG accepts internal references and Unicode text without fetching resource
   assert(p.svg.includes("Привет 你好")); assert(p.svg.includes("url(#g)")); assert(p.svg.includes("&amp; café"));
 });
 test("SVG malformed XML, declarations, and oversized text are rejected before image loading", () => {
+  assert.throws(() => prepareSvg("<svg/>"), /width and height|viewBox/);
   assert.throws(() => prepareSvg('<svg width="10" height="10">'), /well-formed/);
   assert.throws(() => prepareSvg('<!DOCTYPE svg><svg width="10" height="10"/>'), /document types/);
   assert.throws(() => prepareSvg(svg('width="10" height="10"', 'x'.repeat(5 * 1024 * 1024))), /5 MiB/);

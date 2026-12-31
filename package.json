@@ -30,7 +30,7 @@
     "check:finance-content": "node scripts/check-finance-content.mjs",
     "check:page-margin": "node scripts/check-page-margin.mjs",
     "test:ads:e2e": "playwright test e2e/adsense-verification.test.ts",
-    "test:pdf": "node scripts/sync-pdfjs-assets.mjs --check && tsx --test src/lib/pdf/__tests__/public-tools.test.ts src/lib/pdf/__tests__/readiness.test.ts",
+    "test:pdf": "node scripts/sync-pdfjs-assets.mjs --check && tsx --test src/lib/pdf/__tests__/public-tools.test.ts src/lib/pdf/__tests__/readiness.test.ts src/lib/pdf/__tests__/content-examples.test.ts",
     "reconcile:writing": "node _scripts/writing-reconcile.mjs",
     "audit:seo-quality": "node scripts/audit-seo-quality.mjs",
     "audit:seo-quality:report": "node scripts/audit-seo-quality.mjs --report-only",

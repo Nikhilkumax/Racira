@@ -11,6 +11,7 @@
  * one; we replace those with hand-written editorial as each batch ships.
  */
 import type { Tool } from "@/domains/pdf/registry/tools";
+import { publicGuideSeo } from "./public-tool-guides";
 
 export interface SeoContentBlock {
   type: "paragraph" | "list";
@@ -4198,5 +4199,5 @@ const explicitSeo: Record<string, ToolSeo> = {
 
 /** Resolve the SEO content for a tool, falling back to generated prose. */
 export function getToolSeo(tool: Tool): ToolSeo {
-  return explicitSeo[tool.slug] ?? genericSeo(tool);
+  return publicGuideSeo(tool.slug) ?? explicitSeo[tool.slug] ?? genericSeo(tool);
 }
