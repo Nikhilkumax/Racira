@@ -157,41 +157,35 @@
   },
   {
     "slug": "relative-luminance-calculator",
-    "keywords": [
-      "relative luminance calculator",
-      "wcag luminance of a color",
-      "compute color luminance",
-      "linear rgb luminance value"
-    ],
-    "intro": "The relative luminance calculator computes the WCAG relative luminance of any color — the linearised brightness figure every contrast ratio is built from.",
-    "content": "Relative luminance is the number underneath every accessibility verdict: the WCAG-defined brightness of a color after its sRGB channels are linearised and combined with vision's weighting — the green channel counting most, blue least. The relative luminance calculator computes that figure for any color you set, reporting the 0-to-1 value that contrast ratios are made from.\n\nThe definition deserves one paragraph of honesty, because the tool's whole value is computing it correctly.\n\n- Luminance is not perceived lightness: it is a physically-rooted measure in which the channels are first linearised — undoing the gamma curve that display encodes apply — then combined with fixed coefficients approximating the eye's sensitivity.\n- Skipping the linearisation is the classic error, and it silently corrupts every downstream ratio; the value here is the defined one, computed exactly as the WCAG formula prescribes, which is why the contrast tools that share this library agree with it to the digit.\n\nWhat the raw number offers that ratios do not is the single-color view. Contrast is a relationship between two colors; luminance is a property of one — which makes it the right quantity for reasoning about a color in isolation: how much brightness headroom a surface has, whether two accents differ enough in luminance to be distinguishable by achromatopsia simulation, how a color will behave in the ratio maths before pairing it. The full conversion panel beside it shows the same color in every standard format — hex, RGB, HSL, OKLCH, LAB — so the luminance figure lands in context rather than in isolation.\n\nLuminance is the number underneath every contrast claim, and reading it directly is sometimes the only honest way to answer a question. The definition is precise: linearise each channel from its gamma-encoded sRGB value, then weight the channels by their contribution to perceived brightness — roughly three tenths for red, six tenths for green and one tenth for blue. The weighting explains why parts of the guidance feel arbitrary until they are checked. Green carries so much brightness that a saturated green can be lighter than a mid grey, and blue so little that a deep blue sits close to black, and those are the surprises a ratio hides and a luminance value exposes. The practical uses are narrow but real: confirming that a hover state is genuinely darker than its resting state, ordering a ramp, or checking that a tinted surface is lighter than the one below it. Once the number is visible the palette's structure becomes obvious, because steps that are nearly the same show up as nearly the same value.\n\n- As a wcag luminance of a color instrument, the tool is deliberately narrow: one color in, the defined luminance out, computed the way the specification says.\n- For the two-color questions the number feeds, the contrast checkers and ratio calculator are one click away — but when the question is compute color luminance for a single value, this is the direct, linear rgb luminance value answer.\n- Quoting the value in a review settles disagreements quickly, because two people arguing about which swatch is darker are usually arguing about perception while one number settles the physics.",
+    "intro": "Relative Luminance Calculator exposes the linear channel contributions behind a color’s WCAG luminance. It also reports that color’s contrast against white and black.",
+    "content": "The relative luminance calculator takes one Color value and displays a WCAG Relative Luminance panel. Its rows are Relative Luminance (L), Linear R (× 0.2126), Linear G (× 0.7152), Linear B (× 0.0722), Contrast vs White and Contrast vs Black. The tool shows the linear channels before their weighted sum, rather than a general HEX/RGB/HSL/OKLCH conversion panel or a set of editable channel controls.\n\nUse the native color square or enter a complete three- or six-digit HEX in Color. A valid entry immediately updates the preview and all result rows; no Calculate button is required. Every result row has Copy for its displayed text value. A partially typed or invalid HEX remains a draft with an error and leaves the last accepted color’s results active. Color names, functional CSS expressions and eight-digit alpha codes are not accepted by this field.\n\nThe calculation first converts each red, green and blue byte to s between zero and one. For s at or below 0.04045, its linear value is s divided by 12.92. Above that breakpoint, the value is ((s plus 0.055) divided by 1.055) raised to 2.4. Relative luminance is the weighted sum 0.2126 Rlinear plus 0.7152 Glinear plus 0.0722 Blinear. These unequal weights mean equal channel-byte changes need not contribute equal changes in luminance.\n\nWorked example: enter #FF0000. Executing getRelativeLuminance gives linear R 1, G 0 and B 0, with luminance 0.2126. Its result rows display 1.0000, 0.0000, 0.0000 and 0.2126 respectively. White contrast is 1.05 divided by 0.2626, approximately 3.998476770754; the interface truncates this to 3.99:1. Black contrast is 0.2626 divided by 0.05, exactly 5.252 in this calculation, displayed as 5.25:1.\n\nThe white and black anchors have luminances 1 and 0. For arbitrary lighter and darker colors, the contrast formula is (Llight plus 0.05) divided by (Ldark plus 0.05). This page only supplies those two anchor comparisons; it has no second field for an arbitrary background. The luminance and channel rows round to four decimal places for display, while the contrast displays truncate to avoid implying that a value just below a threshold has reached it.\n\nRelative luminance is a dimensionless value rather than an HSL lightness percentage, a physical brightness measurement in nits or an estimate of ink density. A high red channel contributes differently from the same green byte because of the formula’s weighting and nonlinear decoding. The preview is a screen color, and display brightness or viewing conditions are not measured by the calculator. No camera, image histogram or physical sensor participates.\n\nThis panel does not supply AA/AAA pass badges, choose a text color automatically or validate an entire layout. Copy the actual result or use a pair checker when a decision depends on a chosen foreground and background. Alpha blending, gradients, antialiasing and image backgrounds are outside the one-solid-color model. The current input is not saved as a color history here, and copying one row does not copy a combined report of all channels.",
     "howTo": [
-      "Set the color whose luminance you need.",
-      "Read the relative luminance value in the 0-to-1 scale.",
-      "Feed it into contrast reasoning, or read the same color's other formats from the panel."
+      "Enter a complete solid HEX in Color.",
+      "Read the four-decimal linear channels and Relative Luminance (L).",
+      "Inspect Contrast vs White and Contrast vs Black, using Copy on the specific result row you need."
     ],
-    "whenToUse": "Use this when a single color's WCAG luminance is the question — headroom checks, achromatopsia reasoning, formula verification. Use the contrast checkers for two-color verdicts, and the perceptual lightness calculator when the question is perceived lightness rather than the WCAG figure. For a two-colour verdict the contrast ratio calculator turns the figure into a ratio, and the perceptual lightness calculator answers the appearance question that luminance alone does not, or pair it with the {{brand-color-extractor|brand color extractor}}.",
+    "whenToUse": "Use this panel to inspect the luminance method. {{contrast-checker|Contrast Checker}} tests an arbitrary pair and provides threshold badges, while {{rgb-channel-adjuster|RGB Channel Adjuster}} changes channel bytes rather than reporting their linearized values.",
     "faqs": [
       {
-        "q": "How is relative luminance different from lightness?",
-        "a": "Luminance linearises the channels and weights them by the eye's sensitivity — green-heavy — while perceptual lightness (as in OKLCH) models appearance. They agree on ordering only roughly; the WCAG ratios use luminance."
+        "q": "Why does red have luminance 0.2126 instead of one-third?",
+        "a": "The linear red value is 1 and the other two are 0, so the weighted formula gives red’s coefficient 0.2126 rather than averaging three channels."
       },
       {
-        "q": "What is the value range?",
-        "a": "Zero to one: black is 0, white is 1, and everything else falls between. The contrast ratio between two colors derives from dividing the larger luminance by the smaller after bias terms."
+        "q": "Are the Linear R/G/B rows the original 0–255 bytes?",
+        "a": "They are gamma-decoded values between zero and one, before multiplication by the displayed weighting coefficients."
       },
       {
-        "q": "Why do some tools report different luminance for the same color?",
-        "a": "Almost always a skipped or incorrect linearisation step. This tool follows the WCAG definition exactly, which is why its values agree with the contrast tools here."
+        "q": "Why is red’s white contrast shown as 3.99:1?",
+        "a": "The raw value is approximately 3.99848. Contrast display truncates at two decimal places instead of rounding up to 4.00."
       },
       {
-        "q": "Can I use luminance alone to judge accessibility?",
-        "a": "Not directly — accessibility verdicts come from ratios between pairs. But luminance headroom is the right lens for reasoning about a single surface color."
-      },
-      {
-        "q": "Why not work with the contrast ratio directly?",
-        "a": "Contrast is a relationship between two colours, while luminance is a property of one, which makes it the right lens for a surface considered alone — how much brightness headroom it has, whether two accents stay distinguishable in an achromatopsia simulation, or how the ratio maths will behave before a pairing is chosen."
+        "q": "Can I compare a custom background in the luminance panel?",
+        "a": "Only white and black anchor comparisons are present. Use a contrast checker for two arbitrary input colors."
       }
+    ],
+    "privacy": "The luminance calculation derives its rows from the current HEX in page state. It does not read images or save a color history; each Copy button transfers its displayed row value to the clipboard.",
+    "keywords": [
+      "relative luminance calculator"
     ]
   },
   {

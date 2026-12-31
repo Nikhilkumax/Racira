@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, Panel, PanelTitle, Radios, RefTable, Res, ResBox, Row, Sel, SliderNum, TextInput, fmtTrim } from "../ui";
@@ -95,8 +96,8 @@ export default function ContrastPairingChecker() {
           </Row>
         </div>
         <ResBox>
-          <Res name="ratioA" label="A contrast ratio" value={`${fmtTrim(ratioA, 2)}:1`} />
-          <Res name="ratioB" label="B contrast ratio" value={`${fmtTrim(ratioB, 2)}:1`} />
+          <Res name="ratioA" label="A contrast ratio" value={`${formatContrastRatio(ratioA)}:1`} />
+          <Res name="ratioB" label="B contrast ratio" value={`${formatContrastRatio(ratioB)}:1`} />
           <Res name="style" label="Style axes that differ" value={`${styleScore} / 4`} />
           <Res
             name="verdict"
@@ -124,7 +125,7 @@ export default function ContrastPairingChecker() {
           <RefTable
             cols={["Check", "A", "B", "Pass"]}
             rows={[
-              ...judges.map((j) => [j.name, fmtTrim(j.name.startsWith("A") ? ratioA : ratioB, 2), "—", j.pass ? "pass" : "fail"]),
+              ...judges.map((j) => [j.name, formatContrastRatio(j.name.startsWith("A") ? ratioA : ratioB), "—", j.pass ? "pass" : "fail"]),
               ...styleAxes.map((s) => [s.axis, s.a, s.b, s.differ ? "differs" : "identical"]),
             ]}
             minWidth={480}

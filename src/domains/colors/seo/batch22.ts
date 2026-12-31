@@ -144,131 +144,109 @@ export const SEO_BATCH_22: Record<string, ToolSeo> = {
   },
 
   "radial-gradient-generator": {
+    privacy: "Radial stop edits are local working state in the page, and random added colors require no lookup service. Copy transfers the declaration to the clipboard rather than storing previous radial designs.",
     keywords: [
       "radial gradient generator",
-      "radial gradient css",
-      "circular gradient css",
-      "radial gradient code",
-      "generate radial gradient",
     ],
     intro:
-      "The radial gradient generator builds a circular gradient from a list of color stops and writes the finished CSS declaration, with the ramp running outwards from the centre.",
+      "Radial Gradient Generator emits a circular radial-gradient from ordered stops. Its center and shape are fixed by the current implementation rather than controlled by separate inputs.",
     content:
-      "- The radial gradient generator keeps the shared gradient controls — a live preview, one row per stop with a colour field and a position slider, and the CSS panel underneath — and swaps the axis for a centre.\n- There is no angle slider, because a radial gradient has no direction to set: it radiates from a point rather than running along an axis.\n\nEverything else about the stops still applies, and their meaning is worth restating for this shape. The zero percent position is the centre, not the left edge, so the first stop is the colour at the middle of the circle and the last is the colour at the outer boundary. A two-stop ramp therefore reads as a vignette or a spotlight, while adding stops creates rings — three colours produce a centre, a middle band and an outer band, which is the quickest way to build a soft halo or a button that appears lit from within.\n\nWhat the output always contains is a circle. The shape keyword is fixed: the declaration opens with a radial gradient of a circle, and the ramp is scaled to reach the corners of the element's box, which is the default sizing the browser applies when nothing else is specified. That combination behaves sensibly in most cases and is not adjustable here — there is no way to request an ellipse, to place the origin away from the centre, or to choose a different sizing keyword such as closest-side. Those are all legitimate things to want, and each would need to be written by hand into the copied declaration.\n\nPosition is the other omission worth naming. A radial gradient's centre can be moved, and moving it is often the difference between a spotlight effect and a wash, but with the centre fixed there is no control for it. In practice the workaround is the same as for the shape: copy the declaration and add the position clause manually, which is a small edit to a value that is otherwise generated correctly.\n\nThe angle slider's absence has a useful side effect, which is that the stops become the only variable. With a linear gradient it is easy to blame the direction when the ramp does not look right; here the only things to adjust are the colours and their spacing, so the effect of moving a stop is much easier to learn. That makes this a good place to experiment with stop management for its own sake, separate from direction decisions.\n\nWhere radial gradients are the right choice is when the light source matters — a soft glow behind a logo, a spotlight on a hero section, a vignette that draws the eye towards the centre of an image, a subtle interior shading on a card. They also work as decorative background layers stacked behind other elements, where the circle's soft edge blends into whatever is beneath.\n\n- Limits: one circle at a fixed centre, no ellipse, no repeat, no interpolation-space control and no conic form.\n- Within those bounds it produces a correct radial gradient css declaration in one pass, with the stops placed by drag rather than by typing numbers.\n- For a glow or a vignette it is the shortest route from a colour pair to a pasteable circular gradient css; to generate radial gradient code for anything more elaborate, the copied declaration is the right place to edit.",
+      "The radial gradient generator builds a CSS radial-gradient using the fixed circle shape. Stops determine its colors and percentage positions, and the preview renders the browser’s interpretation. This page does not offer radius, center-position or ellipse controls. The absence of an Angle section is intentional: the shared builder hides that control for radial output because the radial string it emits does not use an angle.\n\nEdit Stop 1 and Stop 2 using complete three- or six-digit HEX values or their native color choosers. Each row’s Position slider spans 0 through 100 percent. The preview and CSS update automatically after accepted changes. Add stop appends a random HEX at Position 50%, and Remove appears for each row when the list has more than two entries. There is no Generate button, drag-to-reorder handle or direct percentage text field in this route.\n\nThe method serializes stops in their existing row order as color plus percentage, joining them into radial-gradient(circle, stops). The CSS section includes a complete background declaration and Copy action. With no explicit center or size keyword beyond circle, browser CSS defaults determine the radial geometry. This is code generation: the tool does not itself sample intermediate pixels, interpolate in a selected perceptual color space or calculate where text would be readable over the result.\n\nWorked example: set Stop 1 to #FF0000 at 0% and Stop 2 to #0000FF at 100%. Running the actual gradientCSS function in radial mode returns radial-gradient(circle, #FF0000 0%, #0000FF 100%). The copied line is background: radial-gradient(circle, #FF0000 0%, #0000FF 100%);. Changing an angle argument in a direct helper call does not alter this radial string, confirming why the page supplies no angle control for it.\n\nThe stop percentages describe the radial gradient’s progression, not horizontal coordinates within the preview. Treating Position 50% as the middle of the page from left to right would describe a different geometry. Equal-position stops can create a ring-like hard transition rather than a soft blend. The serializer does not sort rows by their percentages, so out-of-order positions are passed through and browser CSS fixup can affect the visible result.\n\nAdditional stops are appended after existing rows, even though their default percentage is 50. Set positions deliberately after adding one if the preceding row is still at 100. Two is the minimum visible stop count. The Color fields remain opaque HEX-only controls; there is no alpha setting or repeating-radial-gradient switch. An invalid draft does not replace the last valid stop color, so check the field warning before assuming a new color reached the preview.\n\nCopy writes the declaration without a selector. The route does not download a raster image, export SVG or choose a print resolution. Its current preview box is a way to inspect the CSS rather than a guarantee that the same geometry will look identical at another element size. No contrast badges, saved radial history or undo list accompany the builder. Save the output text before replacing the stops, and evaluate any foreground text across the actual gradient rather than checking only one endpoint.",
     howTo: [
-      { step: "Set the stop colours — the zero percent stop is the centre of the circle." },
-      { step: "Drag the position sliders to control how far each colour reaches from the middle." },
-      { step: "Add further stops if the gradient needs rings rather than a simple ramp." },
-      { step: "Copy the background declaration, adding a position clause by hand if the centre should move." },
+      { step: "Set numbered Stop colors and their radial Position percentages." },
+      { step: "Use Add stop or Remove as needed, preserving a deliberate percentage order." },
+      { step: "Copy the CSS background declaration and place it inside the intended element’s rule." },
     ],
     whenToUse:
-      "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the noise & grain texture generator is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
+      "Use radial output for a centered circular progression. {{linear-gradient-generator|Linear Gradient Generator}} exposes a direction angle, while {{conic-gradient-generator|Conic Gradient Generator}} sweeps colors around the center.",
     faqs: [
       {
-        q: "Why is there no angle control?",
-        a: "Because a radial gradient radiates from a point rather than running along an axis, so it has no direction to set. The angle slider only exists on the linear and conic builders.",
+        q: "Why is there no Angle slider in the radial builder?",
+        a: "Its output is radial-gradient(circle, …), and the helper does not use an angle for that mode. The shared builder therefore hides Angle.",
       },
       {
-        q: "What does the zero percent stop mean here?",
-        a: "The centre. The first stop is the colour at the middle of the circle and the last is the colour at the outer boundary, so a two-stop ramp reads as a vignette.",
+        q: "Can I move the radial gradient center with a control?",
+        a: "The route has no center or radius input. Browser CSS defaults apply to the emitted circle declaration.",
       },
       {
-        q: "Can I move the centre or make it an ellipse?",
-        a: "Not from the interface — the shape is fixed to a circle at the centre. Both changes are a small manual edit to the copied declaration.",
+        q: "Does a radial Position percentage refer to the image’s x coordinate?",
+        a: "It refers to progression along the radial gradient, not a left-to-right coordinate in the preview box.",
       },
       {
-        q: "How do I get rings instead of a smooth ramp?",
-        a: "Add stops. Three colours produce a centre, a middle band and an outer band, and placing two stops at the same position creates a hard-edged ring.",
-      },
-      {
-        q: "Does the ramp run out to the edge of the box or past it?",
-        a: "Past the nearest edge. With no sizing keyword the browser scales the circle to reach the farthest corner, so a two-stop radial still has colour in the corners rather than fading out along the short side.",
+        q: "Can the radial tool emit an ellipse or repeating rings automatically?",
+        a: "It emits the fixed circle form and has no ellipse or repeating-gradient mode. Equal stop positions can still create abrupt transitions in the copied CSS.",
       },
     ],
   },
 
   "random-color-generator": {
+    privacy: "Random Color Generator creates RGB draws in memory and retains only its current ten values. Its swatch Copy action writes the chosen HEX without saving rolls or modifying the separate Color Picker history.",
     keywords: [
       "random color generator",
-      "random hex colors",
-      "generate random colors",
-      "random color palette hex",
-      "color generator random",
     ],
     intro:
-      "The random color generator produces ten unconstrained random colors at once as copyable hex swatches, and regenerates the whole set on demand.",
+      "Random Color Generator displays ten independent HEX draws. Generate again replaces all ten without a hue constraint, uniqueness filter or palette harmony rule.",
     content:
-      "The random color generator shows ten random colours as a grid of swatches, each with its hex value and a copy button, and a button that replaces the entire set with ten new ones. It appears after the page loads rather than in the initial HTML, because the values are generated on the client so that the server and browser never disagree about them.\n\nTen is the fixed count. There is no way to ask for three or for fifty, and no way to keep one swatch while the others change — pressing the button replaces everything, so a colour worth keeping should be copied first. Within those constraints the tool is about as simple as it can be: one button, ten values, nothing to configure.\n\nThe interesting property is how unconstrained the values are. Each of the ten is drawn uniformly across the whole colour space rather than from any usable band, which is what makes the tool able to generate random colors that are genuinely unpredictable rather than merely varied, so a set will typically include a few that would never be chosen deliberately: near-blacks, colours that read as muddy brownish greys because their channels happened to land close together, and the occasional almost-white. That is the nature of a uniform random hex value, and it is worth knowing rather than treating as a defect — this generator is not trying to produce a palette, and it will not.\n\nWhat it is actually for is placeholders and practical decisions. Ten arbitrary values at once is a convenient supply of distinct colours for a chart with ten series, a table with ten categories, or a set of mock-ups where the colours only need to be different from each other. It is also useful in testing: a random value is a quick way to check that a component handles an unexpected colour, or that a layout survives an awkward one. And for anyone staring at an undecided colour choice, generated options are often enough to clarify what is wanted by ruling things out.\n\n- If the goal is something usable rather than merely arbitrary, the neighbouring tools are structured differently.\n- A random palette generator produces a smaller set that still has no relationship between its colours; the themed generators draw from bands that are known to work in a design; and an accessible palette generator filters its output so that every colour clears a contrast threshold against a chosen background.\n- The distinction matters — a random set is a source of variety, not a source of a scheme.\n\n- Limits: exactly ten colours per press, no history and no seed so a set cannot be reproduced, no locking or editing of individual swatches, no contrast checking, and no palette logic of any kind, since every value is independent.\n- Used as a random hex colors supply it does one job quickly, and when you need a random color palette hex values can be copied out of, ten at a time is a more practical unit than one.\n- For a color generator random enough to be genuinely unpredictable while still giving you copyable values, the one button and the fixed count are the whole interface.",
+      "The random color generator fills a ten-swatch grid from independent RGB draws. Despite the singular tool name, each initial generation and each press of Generate again produces ten entries. The page is useful for inspecting arbitrary solid screen colors, not for obtaining a coordinated five-color harmony, a daily color or a deterministic result derived from personal information.\n\nAn initial set appears after the component mounts. Generate again replaces the full array, while Copy on a swatch transfers that one HEX value. There is no count selector, seed input, hue constraint, per-swatch lock or individual reroll. The colors may wrap into multiple rows according to the layout, but the order is simply the sequence of generated values rather than a ranking by brightness or suitability.\n\nThe source calls Array.from with length ten and randomHex as its generator. That helper uses Culori random() without specifying another mode, so the installed implementation draws normalized red, green and blue channels independently in RGB. HEX formatting rounds those channel values to bytes and joins them as #RRGGBB. The procedure does not choose a random HSL hue with fixed saturation, produce OKLCH presets or filter values by their contrast against white.\n\nWorked example: a controlled execution with every random channel draw set to 0.5 returns ten copies of #808080. The normalized channels become 127.5 before byte rounding, yielding 128 in each position. This checked output uses the same randomHex function as the component and demonstrates that duplicate colors are permitted. The interface does not expose a control for forcing those draws; an ordinary Generate again press uses fresh random values.\n\nDifferent floating-point draws can round to identical byte triplets, and identical or similar swatches can appear in the same generation. No minimum color distance is enforced. A set can also contain no usable dark text, neutral surface or vivid accent for a particular design. It is not a defect when a random set lacks those roles, because this component performs no role assignment or coordinated palette selection.\n\nGenerated values are opaque six-digit HEX rather than alpha colors, named CSS values or downloadable images. The swatches do not include separate decimal RGB labels. Copying a swatch does not copy the whole array or preserve the generator state. The component provides no combined CSS block, JSON export or shareable seed identifier. If you need to keep a set, copy its members before replacing it; Generate again has no previous-set recovery or undo action.\n\nThe preview does not measure accessibility, print reproduction or device calibration. A color that looks attractive in its isolated tile can still fail as text on a chosen background. Use actual pair measurements when adopting a value in a page or chart. This route is also independent of Color Picker’s Recent storage: it does not add generated colors to that history. Reloading creates a new working state rather than looking up an earlier roll, and a repeated result can occur by chance without implying that a daily or cached palette was selected.",
     howTo: [
-      { step: "Load the page — ten random swatches appear." },
-      { step: "Copy any value you want to keep from its swatch." },
-      { step: "Press the button to replace the whole set with ten new colours." },
+      { step: "Wait for the initial ten HEX swatches to populate." },
+      { step: "Press Generate again to replace the full set of RGB draws." },
+      { step: "Copy a chosen swatch before another generation replaces it." },
     ],
     whenToUse:
-      "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{birth-month-color-generator|birth month color generator}}, or pair it with the {{color-matching-game|color matching game}}, or pair it with the {{color-memory-game|color memory game}}, or pair it with the {{cool-color-generator|cool color generator}}, or pair it with the {{earth-tone-color-generator|earth tone color generator}}, or pair it with the {{emotion-color-finder|emotion color finder}}, or pair it with the {{lucky-color-generator|lucky color generator}}, or pair it with the {{lucky-number-color|lucky number color}}, or pair it with the {{muted-color-generator|muted color generator}}, or pair it with the {{neon-color-generator|neon color generator}}, or pair it with the {{pastel-color-generator|pastel color generator}}, or pair it with the {{rgb-cube-visualizer|rgb cube visualizer}}, or pair it with the {{warm-color-generator|warm color generator}}, or pair it with the {{zodiac-color-generator|zodiac color generator}}.",
+      "Use this route for ten unconstrained colors. {{random-palette-generator|Random Palette Generator}} supplies a separate five-swatch draw, and {{muted-color-generator|Muted Color Generator}} restricts an OKLCH recipe instead.",
     faqs: [
       {
-        q: "How many colours are generated?",
-        a: "Ten at a time, always. The count is fixed, and pressing the button replaces all ten rather than adding to them.",
+        q: "Why does Random Color Generator show ten colors?",
+        a: "The component requests ten randomHex results both on initialization and on Generate again. There is no count control.",
       },
       {
-        q: "Why do the swatches appear after the page loads?",
-        a: "The values are generated in the browser rather than on the server, so the initial HTML and the first render cannot disagree. The grid is empty for that first moment.",
+        q: "Can the random-color grid contain repeated HEX values?",
+        a: "It does not deduplicate. Independent draws and byte rounding can produce repeated or nearly matching colors.",
       },
       {
-        q: "Are the colours constrained to look good?",
-        a: "No. Each is drawn uniformly across the whole colour space, so near-blacks, near-whites and muddy mid-tones all appear regularly. It supplies variety rather than a scheme.",
+        q: "Does Generate again reroll only one selected tile?",
+        a: "The action replaces the complete ten-entry array. The page has no selection or lock mechanism.",
       },
       {
-        q: "Can I lock a colour I like and regenerate the rest?",
-        a: "No. Each press replaces the entire set, and there is no seed, so a set cannot be reproduced. Copy anything worth keeping before regenerating.",
-      },
-      {
-        q: "What does the random color generator not do?",
-        a: "Used as a random hex colors supply it does one job quickly, and when you need a random color palette hex values can be copied out of, ten at a time is a more practical unit than one. For a color generator random enough to be genuinely unpredictable while still giving you copyable values, the one button and the fixed co",
+        q: "Are generated colors saved to Color Picker’s Recent list?",
+        a: "This component does not read or write racira-recent. Copy a keeper yourself before replacing the random set.",
       },
     ],
   },
 
   "rgb-channel-adjuster": {
+    privacy: "RGB slider values are working state within this page. The Result Copy button writes the encoded HEX to the clipboard without adding it to Color Picker’s separate Recent history.",
     keywords: [
       "rgb channel adjuster",
-      "adjust rgb values",
-      "rgb color mixer",
-      "set rgb channels",
-      "rgb value to hex",
     ],
     intro:
-      "The RGB channel adjuster sets a color by its red, green and blue values with three sliders from 0 to 255, showing the resulting hex value as you move them.",
+      "RGB Channel Adjuster exposes three channel sliders and a Result swatch. Each slider changes one eight-bit channel while leaving the other channel values in place.",
     content:
-      "- The RGB channel adjuster is three sliders and a swatch.\n- Red, green and blue each run from zero to two hundred and fifty-five, the numbers used by every eight-bit colour value on the web, and the swatch beside them updates as they move, carrying its hex value and a copy button.\n- The starting point sits at a mid blue, with the channels at their corresponding values.\n\nWorking in channels rather than with a colour picker is not simply a slower way to do the same thing — it exposes different information, and it is the only way to adjust rgb values that have been specified as numbers. A picker encourages you to hunt for a colour by eye; three numeric sliders let you see the structure of a colour directly. Raising red while the other two stay fixed shows exactly how much of the final appearance that channel is responsible for, and because the three are independent, the effect of each is isolated. That makes the tool useful for learning as much as for producing.\n\nIt is also the right interface when the numbers are the requirement. Matching a value that has been specified channel by channel — from a hardware colour profile, a firmware configuration, a serialised settings file, or a colleague's specification — is a matter of typing three integers here rather than trying to land on them with a picker. Whether a colour appeared in a screenshot slightly off, or a device needs an exact channel triple, sliders set to whole numbers give exact control where dragging in a colour field gives approximate control.\n\n- The sliders are absolute rather than relative, which is the main thing to understand about the tool's behaviour.\n- There is no way to say add twenty to red; you set red's new value.\n- That means adjustments are made by repositioning each channel and watching the swatch, which is a different mental model from the lightness, saturation and hue tools in this domain where a slider expresses a change rather than a value.\n\nA related limitation follows from working in channels: some things are easy to see and hard to name. Increasing green from a hundred and thirty to a hundred and eighty moves the colour clearly towards yellow-green, but nothing in the interface tells you what hue or saturation that represents. For calibration and matching, that is fine. For choosing a colour by intent, an HSL or perceptual tool expresses the adjustment more directly, and the format converter or the playground is the better starting point. There is also no hex input, so an existing value has to be re-created by reading its three channels and setting them — and the output shows the hex, so it is easy to check you landed on the right one.\n\nWhere it earns its place is precision work: reproducing an exact specification, debugging a colour that renders differently from the design, or teaching what each channel contributes. As an rgb color mixer it is the clearest of the mixing tools, because additive mixing of red, green and blue is literally what the three sliders are doing — pushing all three to the top gives white, pushing all three down gives black, and each pair in between produces one of the secondary colours. When the task is to set rgb channels to an exact triple, or to convert a known rgb value to hex, three sliders and a swatch do the job without any interpretation, and the channel numbers stay visible while you work rather than being hidden behind a hex field.",
+      "The rgb channel adjuster constructs a solid sRGB color from three controls labeled R, G and B. Their current values are printed beside the sliders, and Result displays the corresponding six-digit HEX plus a Copy button. The initial channels are R 59, G 130 and B 246. This is a channel construction tool, not a filter that adjusts an uploaded image or a HEX field that parses an existing palette.\n\nMove a slider within the range 0 to 255. The component uses the shared slider’s integer stepping for these byte values. The other channels do not change when one slider moves, so you can isolate a channel’s contribution. Results update as the values change without a Calculate action. The interface has no direct numerical text inputs, alpha control, channel-lock switches or separate Reset button. Its initial values return when a fresh component state is created.\n\nThe method passes the three current numbers to rgbToHex. That helper rounds each value to an integer, bounds it to 0 through 255, converts it to base sixteen and pads it to two digits. Concatenating red, green and blue produces #RRGGBB. This is encoding of channel values, not HSL hue rotation, gamma correction, contrast enhancement or a conversion into physical paint concentrations. The preview uses the same HEX result as the label.\n\nWorked example: set R to 255, G to 128 and B to 0. Executing the tool’s rgbToHex helper returns #ff8000, shown as #FF8000 in Result. Decimal 255 encodes as FF, 128 as 80 and zero as 00. If you keep red at 255 and blue at zero while moving green to 0, the result becomes #FF0000. Raising green to 255 instead gives #FFFF00, illustrating that the slider edits just that channel.\n\nAll channels at zero yield black #000000, and all at 255 yield white #FFFFFF. Equal nonzero channel values produce a neutral gray, with larger equal values tending toward lighter screen colors. However, equal changes in byte values are not equal changes in linear light or perceived brightness. The generator does not show linearized channels, relative luminance or a measured color-distance value beside its sliders. Use the final numeric result when making a precise comparison.\n\nThere is no field to paste a HEX or RGB expression into this particular page. To reconstruct a known #RRGGBB value, determine its three byte values and set those sliders; do not look for a nonexistent import control. Result is opaque HEX and does not include a CSS rgb() string or an alpha byte. Copy transfers the result only, rather than a saved group of channel settings or a complete stylesheet declaration.\n\nA visible color is not automatically suitable for text on a background. The component provides neither AA/AAA badges nor a chosen background against which to calculate contrast. It also makes no assertion about print output or a display’s calibration. The current slider state is not saved as a recent-color history, and no prior adjustment list or undo stack is available. Record the HEX or channel triplet before changing it if the exact combination matters.",
     howTo: [
-      { step: "Move the red, green and blue sliders, each from 0 to 255." },
-      { step: "Watch the swatch change and check the hex value against the specification you are matching." },
-      { step: "Copy the hex value once the channels are correct." },
+      { step: "Move R, G and B to the desired byte values." },
+      { step: "Read the updated HEX in Result, checking the printed channel numbers." },
+      { step: "Press Copy on the Result swatch to transfer that solid color." },
     ],
     whenToUse:
-      "Use this when a colour is specified as channel values, or when you need to see how each channel contributes. Use the OKLCH playground or an HSL tool when you want to adjust by intent — lightness, vividness or hue — rather than by number. The {{cmyk-channel-mixer|CMYK channel mixer}} edits the same colour through the ink channels, and the {{hsl-channel-adjuster|HSL channel adjuster}} works the lightness and saturation axes instead of the raw channels.",
+      "Use these sliders for RGB bytes. {{hsl-channel-adjuster|HSL Channel Adjuster}} exposes hue, saturation and lightness instead, and {{relative-luminance-calculator|Relative Luminance Calculator}} reports linearized channel contributions.",
     faqs: [
       {
-        q: "Why 0 to 255?",
-        a: "Because that is the range of each channel in the eight-bit colour values the web uses. Two hundred and fifty-five of each gives white, and zero of each gives black.",
+        q: "Can I paste an existing HEX into RGB Channel Adjuster?",
+        a: "This component exposes only three sliders. It has no Color field or paste input for HEX or RGB expressions.",
       },
       {
-        q: "Can I enter a hex value and adjust from there?",
-        a: "Not here — the sliders are the only input, so an existing colour is reproduced by setting its three channel values. The hex output lets you confirm you reached it.",
+        q: "What are the initial RGB slider values?",
+        a: "They begin at R 59, G 130 and B 246, corresponding to the initial blue result.",
       },
       {
-        q: "Are the sliders relative or absolute?",
-        a: "Absolute. Each sets the channel's value rather than an amount to add, so adjustments are made by repositioning a channel and watching the swatch.",
+        q: "Does raising one RGB slider change the other two?",
+        a: "The state variables are independent. Only the selected channel is changed by its slider handler.",
       },
       {
-        q: "Why does raising green lead to yellow?",
-        a: "Because this is additive mixing. Red and green together produce yellow, green and blue produce cyan, and red and blue produce magenta — the secondary colours of a screen.",
-      },
-      {
-        q: "Why do the sliders move the colour so unevenly?",
-        a: "Because the sliders are absolute rather than relative and the channels are not perceptually even: green carries most of the brightness, so equal steps on the three sliders do not look like equal steps, and some colour changes are easy to hit this way while others, such as a pure hue rotation, are not.",
+        q: "Does RGB Result contain an alpha channel?",
+        a: "The helper returns #RRGGBB with six color digits. The component has no alpha slider or transparent output.",
       },
     ],
   },

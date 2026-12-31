@@ -478,42 +478,35 @@
   },
   {
     "slug": "web-safe-color-palette",
-    "keywords": [
-      "web safe color palette",
-      "216 web safe colors",
-      "netscape color cube",
-      "browser safe hex",
-      "websafe color chart"
-    ],
-    "intro": "The web safe color palette lays out all 216 colours of the browser safe cube — every combination of 0, 51, 102, 153, 204 and 255 — as one grid of swatches.",
-    "content": "The page is a single grid: two hundred and sixteen coloured squares, six across on a narrow screen and twelve across on a wide one. Each square is one of the browser safe values, and each carries its hex code in a hover tooltip; there are no labels in the grid and no copy buttons, so this reads as a reference chart rather than a working palette.\n\nThe set is built by taking six channel values — zero, fifty-one, one hundred and two, one hundred and fifty-three, two hundred and four and two hundred and fifty-five — and combining them in every order. Six values to the third power is two hundred and sixteen, and the arrangement is the classic Netscape color cube: a regular lattice in which neighbouring squares differ by exactly one step in a single channel, which is why each band reads as a gradient of one primary.\n\nStructurally the grid is a map of RGB space. Read left to right and the red channel climbs in six steps; move down and the green channel does the same; the blue channel changes in blocks. Any colour in the set can be described by three indices rather than by a hex string, which is why designers once kept the cube in their heads. As a web safe color palette it is also a reminder of how coarse those two hundred and sixteen values are: two neighbouring squares can differ by so little that no modern display would call them distinct.\n\n- The historical reason for the cube was dithering.\n- Displays that could not render arbitrary colours approximated them by mixing pixels from a fixed palette, and staying on the grid avoided both the dithering and the banding that came with it.\n- Modern screens render millions of colours and nothing outside the cube is unsafe any more, so this is a reference rather than a constraint — the name survives because the set is still a clean, evenly spaced lattice.\n\nThat even spacing is what keeps it useful. Because every step is a fixed fifty-one in one channel, the cube is a dependable source of colours that differ by predictable amounts: handy for building a ramp with no surprises, for choosing two clearly distinct values without hunting for widely varying hues, or for checking a colour against a coarse grid.\n\nWhat the gaps cost is worth stating. Two hundred and sixteen colours contain no vivid modern hue and nothing near the saturated ends of the wheel, so an accent chosen in OKLCH will almost never be in here. The grid also has no search, no way to enter a colour and find its nearest safe value, no labels and no copy interaction, so a value taken from it has to be read from the tooltip and typed by hand.\n\n- Within those bounds, as a browser safe hex reference it is what the name promises: 216 web safe colors in a lattice, useful as a websafe color chart and as a reminder of what the netscape color cube actually contained.\n- Anyone who needs a value from it reads the hex from a hover tooltip, so visible labels and copy buttons are the obvious next step for anyone leaning on it regularly.",
+    "intro": "Web Safe Color Palette renders a fixed grid of 216 swatches. Each RGB channel uses one of six levels, and the HEX value is supplied as the swatch’s hover title.",
+    "content": "The web safe color palette is a fixed reference grid rather than a generator with editable inputs. It contains all 216 combinations of six allowed channel levels. The historical Web Safe name identifies that restricted RGB cube; it is not a guarantee of text accessibility, color-vision distinction, print accuracy or identical appearance on every modern display. Nothing in the component tests a selected color against a background.\n\nThere are no Color fields, sliders, filters or generation buttons. The reference has no adjustable backdrop for comparing tile contrast. The page immediately renders small solid tiles with their HEX values in title attributes. On a pointer-based interface, hovering a tile can expose that title. There are no visible text labels, Copy buttons, search input or click-to-select result panel. Merely clicking a tile does not add it to a palette or store it as a recent color through this component.\n\nThe source builds a list using red, green and blue levels 0, 51, 102, 153, 204 and 255. In hexadecimal these levels are 00, 33, 66, 99, CC and FF. Three nested loops enumerate red first, then green, then blue, with the blue loop varying fastest. Each triplet is formatted using rgbToHex. Six choices on each of three axes give 6 times 6 times 6, or 216 entries.\n\nWorked example: channel levels red 51, green 102 and blue 153 encode as #336699. Executing the actual enumeration places that value at zero-based index 51. Its first value is #000000 and its last is #FFFFFF, and the checked list length is 216. This verifies a specific member and the grid’s endpoints without implying that the interface exposes an index selector or a decimal-channel input.\n\nOnly combinations using those six byte values appear. A general HEX such as #123456 is not in the list because its channel values are outside the restricted levels. The component does not calculate the nearest grid member, quantize an uploaded image or interpolate additional shades between tiles. It also has no control for changing the order into hue, lightness or alphabetical color-name sorting; the display preserves nested-loop enumeration order.\n\nThe grid contains opaque sRGB HEX values, not names, alpha colors or wide-gamut coordinates. Adjacent tiles are neighbors in enumeration order rather than guaranteed perceptual matches or readable pairs. Some consecutive values differ only in the blue byte while others cross a loop boundary and change other channels. Do not infer a harmony rule from the visual grid or treat a tile’s position as an accessibility rating.\n\nThe tool supplies no combined palette export, screenshot download, favorite list or selected-swatch history. Its title-based value presentation can be less convenient on devices without a pointer hover interaction; there is no alternate value panel within this component. If you need a precise custom color, a picker or channel editor provides actual entry controls. For text or icon use, measure the chosen HEX pair separately. The term safe here does not mean that two arbitrary members meet a particular contrast threshold.",
     "howTo": [
-      "Scan the grid for the region you want — each band steps one primary channel by fifty-one.",
-      "Hover a square to read its hex value.",
-      "Type the value into your file, since the swatches themselves do not copy."
+      "Browse the fixed swatch grid; it has no search or generation control.",
+      "Hover a tile where pointer titles are available to inspect its HEX value.",
+      "Record the value manually and use a separate tool when you need color entry, copying or contrast measurement."
     ],
-    "whenToUse": "Use this when you need a fixed, evenly spaced palette for a reference or a constrained system — retro interfaces, quick ramps, teaching the cube. Use the colour picker or the palette generators when the requirement is a modern colour rather than a browser safe one. The nearest value in another fixed set is what the nearest named color finder answers, and the other classic fixed reference is the {{css-named-colors-reference|CSS named colors reference}}.",
+    "whenToUse": "Use this reference to inspect the restricted six-level RGB cube. {{rgb-channel-adjuster|RGB Channel Adjuster}} accepts arbitrary byte settings, and {{css-named-colors-reference|CSS Named Colors Reference}} lists names rather than cube positions.",
     "faqs": [
       {
-        "q": "Why exactly 216 colours?",
-        "a": "Six channel values — 0, 51, 102, 153, 204 and 255 — combined in every order: six cubed is two hundred and sixteen."
+        "q": "Why are there exactly 216 web-safe tiles?",
+        "a": "Each of the red, green and blue channels has six allowed levels, giving 6³ combinations."
       },
       {
-        "q": "Are these colours still safer than others?",
-        "a": "No. The constraint came from displays that dithered, and modern screens render any hex value. The cube survives as a neat lattice rather than a requirement."
+        "q": "Does clicking a web-safe tile copy its HEX?",
+        "a": "The tiles are div elements with title attributes. This component has no click-copy handler or result panel."
       },
       {
-        "q": "Can I enter a colour and find its nearest safe match?",
-        "a": "Not on this page. The grid is a fixed reference with hover tooltips, so matching an arbitrary colour to the cube has to be done by eye."
+        "q": "Can I search this web-safe grid for #123456?",
+        "a": "There is no search control, and that triplet is outside the allowed channel levels."
       },
       {
-        "q": "Are the hex codes labelled?",
-        "a": "Only in a hover tooltip on each square. There are no printed labels and no copy buttons, which makes the grid a chart rather than a working palette."
-      },
-      {
-        "q": "Why is the grid six wide?",
-        "a": "Because the cube is built from six channel values — 0, 51, 102, 153, 204 and 255 — so each row of six is one channel stepping through its levels, which is why the layout reads as a cube unfolded rather than as an ordered chart."
+        "q": "Does web-safe mean two chosen tiles are accessible together?",
+        "a": "The component enumerates a restricted RGB cube. It performs no foreground/background contrast check."
       }
+    ],
+    "privacy": "The web-safe grid is calculated from embedded channel levels without user input or remote lookup. Its swatches have no clipboard handler, saved selection or palette-storage operation.",
+    "keywords": [
+      "web safe color palette"
     ]
   }
 ]

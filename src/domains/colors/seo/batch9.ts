@@ -54,87 +54,73 @@ export const SEO_BATCH_9: Record<string, ToolSeo> = {
   },
 
   "color-replacer": {
+    privacy: "Replacement reads a locally decoded image into a browser canvas and changes its RGB bytes there. This component has no image-upload endpoint, saved replacement history or export operation; it does not overwrite the selected file.",
     keywords: [
       "color replacer",
-      "replace a color in an image",
-      "swap colors in a photo",
-      "recolor an image online",
     ],
     intro:
-      "The color replacer finds every pixel in an uploaded image within a tolerance of a target color and repaints it with the color you choose, live on a canvas.",
+      "Color Replacer changes pixels whose RGB channels are within the selected tolerance of Target color. Tolerance zero matches exact RGB values, while the original alpha bytes remain unchanged.",
     content:
-      "The color replacer does one specific job on an image: it finds the pixels that match a colour you nominate and repaints them. Upload a picture, set a target colour, choose what to replace it with, and drag a tolerance slider. The canvas beside the controls updates as you work, so the result is visible without any apply step. It is the tool for the everyday problem of a flat background that needs to be a different colour, or a logo whose one accent shade has to be swapped to match a new brand.\n\n- The matching rule is worth knowing precisely, because it explains both what the tool is good at and where it fringes.\n- A pixel is replaced when each of its red, green and blue values is individually within the tolerance of the target's corresponding channel.\n- That describes a box in colour space rather than a sphere: a colour can sit within tolerance on every channel and still be visually quite different, and two colours equidistant from the target by eye can fall on opposite sides of the boundary.\n- Raising the tolerance widens the box on all three channels at once, which is why a value that catches more of the background also starts bleeding into the subject.\n\nThe slider runs from zero, where only an exact match qualifies, up to two hundred, which is generous enough to sweep most of a scene. Starting values around the middle are usually right for a flat backdrop, and the honest way to work is to raise the tolerance until the background is covered and then back off a step or two as soon as the subject starts losing pixels. Because the swap runs on every change, that tuning is a matter of watching the canvas rather than guessing.\n\nTwo details make the result more usable than a naive swap. The replacement is written as a flat colour, so the exact hue you chose is what lands, and the alpha channel is left untouched, which means a transparent PNG stays transparent where it already was rather than gaining an opaque halo. The processing happens at the image's own resolution rather than on a downscaled copy, so fine details are preserved rather than smeared.\n\n- The limitation that matters most is the absence of any edge blending.\n- A pixel either matches and is fully replaced or does not match and is left exactly as it was, so along an anti-aliased edge between the target colour and its neighbour you get a ring of intermediate pixels that fall outside tolerance and keep their original values.\n- Against a contrasting background that shows as a visible fringe, and the fix is a higher tolerance or a different approach rather than a setting here.\n\nIt is also worth setting expectations about the output. The tool is a canvas preview rather than a file pipeline: there is no download button, so the way to keep a result is to save the rendered canvas from the browser. That makes it excellent for testing whether a recolour will work at all — the common case of a client asking whether the background could be a different shade — and less suited to batch work.\n\nUsed as a color replacer for that kind of quick trial it is hard to beat: no editing suite, no layers, no export dialog, just a target, a replacement and a tolerance. When the task is to swap colors in a photo that are effectively one flat value, or to see how an asset looks with a corrected shade, this gets you an answer in seconds. When the job needs feathered edges or a real file output, a recolouring tool that tints the whole image or an image editor will serve better. Where the job is to replace a color in an image that is effectively one flat value, or simply to recolor an image online without installing anything, that trade-off is an easy one to accept.",
+      "The color replacer processes an uploaded image on a canvas. Target color identifies the RGB triplet to match, Replace with supplies the new RGB, and Tolerance widens the accepted channel differences. The effect redraws the decoded original before each replacement pass, so changing a setting does not repeatedly replace an already processed result. It changes pixel colors directly rather than adding a CSS overlay over the source.\n\nSelect a source at Drop an image here, or click to upload. The dropzone accepts the first browser-decodable image file and reports a type or decode error when appropriate. After loading, set Target color and Replace with using their native color squares or complete three- or six-digit HEX fields. Move Tolerance from 0 to 200. There is no Apply button: accepted color changes and tolerance updates rerun the processing effect.\n\nThe matching method compares each source channel independently. A pixel matches when the absolute red difference, absolute green difference and absolute blue difference from the target are each less than or equal to Tolerance. All three comparisons must pass. This defines a box in encoded RGB byte space rather than a Euclidean-distance sphere, perceptual color difference or hue-only comparison. Tolerance is measured in channel-byte units, not a percentage.\n\nWorked example: choose Target color #000000, Replace with #00FF00 and Tolerance 40. Execute the actual processing effect on opaque pixels RGB(0,0,0), RGB(40,40,40) and RGB(41,0,0). The first two become #00FF00, while the third remains #290000 because its red difference exceeds 40. The checked boundary is inclusive. At Tolerance 0, an exact black pixel still becomes green, but any nonzero channel difference excludes that pixel.\n\nAt the maximum Tolerance 200 with black as the target, RGB(200,200,200) matches and RGB(201,0,0) does not. Maximum tolerance therefore does not mean every possible color will match: channel differences can reach 255. The loop replaces only the RGB bytes of accepted pixels and keeps their existing alpha. Partially transparent and fully transparent pixels are not excluded from the matching loop, although their visible appearance depends on alpha and any underlying background.\n\nThe canvas uses the decoded image’s width and height rather than the small sample used by palette extraction. Large images consequently require more canvas memory. The page offers no crop, zoom, region mask, object selection or background-removal stage. Compression and antialiased edges may contain nearby values instead of one exact target, so a zero-tolerance pass can legitimately leave those different pixels unchanged. Inspect the source colors and the resulting boundary before choosing a wider tolerance.\n\nReplace image returns to source selection; it is different from Replace with, which edits the replacement color. This route provides no Download, Copy or processed-file save action. The original file is not overwritten, and the visible canvas is the processed preview. An unfinished HEX draft leaves its last accepted color active with a warning. There is no saved replacement history or undo stack. Record the source, target, replacement and tolerance if you need to reproduce a treatment, and assess readability separately when recoloring text or chart elements.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Set the target colour to the one you want replaced." },
-      { step: "Set the replacement colour." },
-      { step: "Raise the tolerance until the fringe disappears, watching for neighbouring colours being caught by mistake." },
+      { step: "Upload a decodable image, then set Target color and Replace with." },
+      { step: "Choose Tolerance, using zero for exact RGB matching and larger values for inclusive per-channel ranges." },
+      { step: "Inspect the canvas or choose Replace image for another source; this route has no download control." },
     ],
     whenToUse:
-      "Use the replacer for flat, near-uniform areas — a solid backdrop, a single logo accent — where you want to see the swap immediately. Use an image recolouring tool when the whole image should be tinted, and an editor when edges need feathering. The {{image-recolor-tool|image recolor tool}} tints every pixel rather than swapping one colour, and the {{duotone-generator|duotone generator}} flattens an image to two tones instead of hunting a match.",
+      "Use target matching for selective RGB replacement. {{image-recolor-tool|Image Recolor Tool}} maps all pixels toward a brightness-weighted tint, while {{overlay-color-generator|Overlay Color Generator}} previews a separate blend layer.",
     faqs: [
       {
-        q: "How does the tolerance work?",
-        a: "A pixel is replaced when its red, green and blue values are each individually within the tolerance of the target's channels. It is a box in colour space, not a radius.",
+        q: "Does Tolerance 0 replace exact matches?",
+        a: "Each channel comparison is inclusive. A zero difference passes at zero tolerance, so exact target RGB pixels are replaced.",
       },
       {
-        q: "Why is there a fringe along edges?",
-        a: "Anti-aliased pixels between the target colour and its neighbours take intermediate values, so they fall outside tolerance and keep their original colour, leaving a visible ring.",
+        q: "Does Tolerance 200 match every possible source color?",
+        a: "A channel can differ by as much as 255. The maximum setting still excludes a pixel if any channel difference exceeds 200.",
       },
       {
-        q: "Is transparency preserved?",
-        a: "Yes. Only the colour channels are rewritten, so an image that was transparent stays transparent where it already was.",
+        q: "Does replacement change transparency?",
+        a: "The loop writes only RGB bytes and preserves the source alpha byte, including for partially transparent pixels.",
       },
       {
-        q: "Can I download the result?",
-        a: "There is no download button. The output is a canvas rendered in the page, so saving it means storing the rendered canvas from the browser.",
-      },
-      {
-        q: "Why are there speckles or halos after a replacement?",
-        a: "Because there is no edge blending: a pixel either matches within the tolerance or is left alone, so anti-aliased edges and JPEG noise keep a fringe of the original colour. Raising the tolerance catches more of the fringe and also catches more of the image.",
+        q: "Where is the processed-image download?",
+        a: "The component exposes its canvas preview and Replace image. There is no built-in download, copy or save operation.",
       },
     ],
   },
 
   "color-shades-generator": {
+    privacy: "This shade ramp is calculated from the current Color field without saving earlier bases. Each Copy button writes its particular HEX result to the clipboard.",
     keywords: [
       "color shades generator",
-      "shades of a color",
-      "generate darker shades of a hex color",
-      "css shade ramp",
     ],
     intro:
-      "The color shades generator takes one color and returns ten progressively darker versions of it, each shown with its hex value and a copy button.",
+      "Color Shades Generator makes ten decreasing-lightness calculations from Color. It holds requested OKLCH hue and chroma while converting each result to copyable HEX.",
     content:
-      "The color shades generator builds a darker ramp from a single colour. Choose a base and the tool produces ten steps, arranged lightest to darkest, each rendered as a swatch carrying its own hex value and a copy button. The base colour itself is deliberately absent from the strip: every entry is a shade of it, the first only slightly deeper and the last approaching black. That is the whole tool, and its simplicity is the point — you get a usable ramp for a single colour without deciding anything except which colour to start from.\n\n- What the strip contains are shades of a color in the literal sense: darker versions of one hue, with hue and colourfulness left untouched so that the ramp still reads as a single colour.\n- The construction is worth describing because it explains how the ramp behaves.\n- Shading works by reducing perceptual lightness while leaving hue and chroma exactly as they were.\n- The ten steps are spaced evenly as fractions of the base lightness, so the first swatch sits at roughly nine tenths of the original brightness, the middle lands near half, and the final entry is under a tenth.\n- Because the spacing is proportional rather than absolute, a very light base produces a ramp with tighter steps and a dark base produces larger ones, which mirrors how lightness is actually perceived.\n\n- Holding chroma constant is what keeps the ramp feeling like one colour rather than a set of related greys.\n- It does introduce a limit worth knowing: as lightness falls, a saturated colour can travel outside the range the screen can display, and those extremes get clamped when they are written as hex.\n- The practical symptom is that the darkest two or three entries can look slightly flatter or more muted than the arithmetic suggests.\n- That is normal for a lightness-only ramp, not a fault, and it is the reason the very darkest steps are usually used as near-neutral surfaces rather than as accent colours.\n\nThe obvious use is interface work. Almost every design system needs a base colour plus several darker states for presses, borders, dark surfaces and text, and generating them together from one value keeps the relationships consistent across the whole palette instead of leaving a set of greys that were each chosen by eye and do not quite belong to the same family. Because each swatch carries a copy button, moving the ramp into a stylesheet is a matter of copying values in sequence, and the strip's ordering makes it obvious where a token name such as a numbered scale should land.\n\nIt also works well as a comparison device. Two different base colours produce two ramps, and laying them side by side shows immediately whether their dark ends are equally usable, which is the kind of question that is difficult to answer from a single swatch. If the darkest steps are too close together for your taste, the answer is not a setting here: a ramp built by mixing toward a specific dark colour, or a hand-tuned scale, gives finer control.\n\nTwo nearby tools complete the picture, and the distinction is worth holding on to. Shades darken a colour by reducing lightness; tints lighten one by raising it toward white; tones mute one by draining chroma while holding lightness. Together those three cover the classic ways a single hue is varied, and the shade ramp is the one you reach for whenever a css shade ramp of darker states is needed for a flat base colour. Which is exactly the reason to generate darker shades of a hex color here rather than pick them by hand. In practice the workflow is one decision and no configuration, and what you get is a complete darker ramp with the values already on screen.",
+      "The color shades generator builds a fixed ten-position darker ramp from one accepted Color. It operates on OKLCH lightness rather than multiplying RGB channels by a darkness percentage or mixing a prescribed amount of black paint into the color. The original base is the input to the calculation but is not included as a separate output swatch. Every generated position takes a lower requested lightness than a nonblack base.\n\nSet Color using the native chooser or type three or six hexadecimal digits, optionally preceded by a hash. Complete accepted changes recalculate all ten results immediately. There is no Generate button, step-count input or slider for adjusting the spacing. Each resulting swatch displays its HEX label and a Copy button. The page does not provide a combined ramp export, numbered framework shade labels or a control for selecting only part of the ramp.\n\nThe shared helper converts the base to rounded OKLCH coordinates L, C and h. For ten positions, index i from zero through nine receives requested lightness L times (1 minus (i plus 1) divided by 11). Thus the positions retain 10/11, 9/11 and so on down to 1/11 of the base’s lightness. Requested C and h are retained, and each calculation is converted back to sRGB HEX. The ordering follows decreasing requested L.\n\nWorked example: choose #FF0000 as the starting shade color. Calling the tool’s own shades function with count 10 returns #E90000, #D40000, #BF0000, #A90000, #940000, #7F0000, #690000, #540000, #3E0000 and #270000. These checked results exclude #FF0000 itself and end above pure black. For this base, the requested lightness starts near 0.5709 and ends near 0.0571, using the helper’s rounded base L of 0.6280.\n\nRetaining a saturated chroma at low lightness can request colors outside sRGB. HEX conversion clips channels to their valid range, so the final measured hue and chroma need not match the request. Very dark outputs can lose useful distinctions after conversion and byte rounding. The page does not flag gamut clipping, lower chroma in a coordinated way or report measured differences between neighboring swatches. Treat the visible HEX values as the reproducible output.\n\nPure black is an important endpoint case: its requested lightness is already zero, so multiplying that value does not create ten different darkness levels. Very dark inputs may likewise yield repeated or nearly indistinguishable HEX values. Ten positions are guaranteed by the array length, not ten perceptually distinct colors. The function also deliberately avoids a pure-black endpoint for ordinary nonblack inputs because its denominator is eleven rather than ten.\n\nA darker shade is not automatically a safe text color on every background. The generator calculates no contrast ratio and assigns no body-text, border or hover role to a position. Check the actual foreground/background pair in a contrast tool when the ramp is used in an interface. Incomplete HEX drafts preserve the preceding accepted ramp alongside the field warning, so finish the entry before copying results. This component has no saved shade history or undo; record selected values before replacing the base.",
     howTo: [
-      { step: "Set the base colour with the picker." },
-      { step: "Read the strip of ten darker steps — hue and chroma are held, only lightness falls." },
-      { step: "Copy the hex of the step that fits the job." },
-      { step: "Reach for the tint or tone generator when the ramp should get lighter or duller instead." },
+      { step: "Enter a complete HEX in Color." },
+      { step: "Read the ten positions from higher to lower requested OKLCH lightness." },
+      { step: "Copy an individual shade and test it against its intended background." },
     ],
     whenToUse:
-      "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the palette importer is the route in when the base arrives as a list, or pair it with the {{color-inverter|color inverter}}, or pair it with the {{color-mixer-2|color mixer (2 colors)}}.",
+      "Use shades to move downward from a base. {{color-tints-generator|Color Tints Generator}} moves toward higher lightness, and {{monochromatic-palette-generator|Monochromatic Palette Generator}} keeps the base centered among fewer variations.",
     faqs: [
       {
-        q: "How many shades are produced?",
-        a: "Ten, ordered from just below the base colour through to a near-black at the darkest end. The base itself is not one of the ten.",
+        q: "Why does the shade ramp omit my original color?",
+        a: "Every generated position multiplies base lightness by a fraction below one. The base is not inserted into the result array.",
       },
       {
-        q: "Does shading change the hue?",
-        a: "No. Lightness is reduced while hue and chroma are held, which keeps the ramp recognisably the same colour rather than drifting toward grey.",
+        q: "Why does the final shade not equal pure black?",
+        a: "For ten positions the smallest requested L is one-eleventh of base L. The helper does not request a zero endpoint unless the base already has zero lightness.",
       },
       {
-        q: "How is it different from a tint?",
-        a: "A shade moves toward black by reducing lightness, a tint moves toward white by increasing it, and a tone reduces chroma at the same lightness. All three vary one hue in different directions.",
+        q: "Can shades from black contain ten different colors?",
+        a: "A zero-lightness base stays at zero in every multiplication. Position count does not guarantee distinct HEX outputs.",
       },
       {
-        q: "Are the darkest steps usable as accents?",
-        a: "They can look flatter than expected, because a saturated colour held at low lightness can fall outside what a screen can display and get clamped. They usually work better as surfaces.",
-      },
-      {
-        q: "Does the strip include the base colour?",
-        a: "No. The ladder is ten darker versions of the base, and the base itself is not one of them: each step divides the base lightness by eleven, so the strip starts a little below the original and stops at roughly a tenth of its lightness. Hue and chroma stay put, which is what keeps the ramp reading as one colour.",
+        q: "Are these shades produced by RGB black mixing?",
+        a: "The calculations reduce OKLCH lightness while retaining requested chroma and hue, followed by sRGB HEX conversion.",
       },
     ],
   },

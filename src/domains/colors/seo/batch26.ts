@@ -59,44 +59,37 @@ export const SEO_BATCH_26: Record<string, ToolSeo> = {
   },
 
   "seasonal-palette-generator": {
+    privacy: "Season selection is held in this page’s state and its colors are calculated from embedded presets. The component does not save season history; Copy writes an individual HEX value to the clipboard.",
     keywords: [
       "seasonal palette generator",
-      "season color palettes",
-      "spring summer autumn winter colors",
-      "deterministic season palette",
     ],
     intro:
-      "The seasonal palette generator maps spring, summer, autumn and winter onto four fixed hue runs, giving season color palettes that are fully deterministic — the same season always returns the same five swatches.",
+      "Seasonal Palette Generator maps four season choices to fixed five-color recipes. Select a season to replace the HEX swatches immediately.",
     content:
-      "This page is the exception in the random-palette family: nothing about it is rolled. Each season owns a fixed run of five hues, and every swatch is placed with a lightness cycle of 0.55, 0.67, 0.79, 0.55 and 0.67 at a constant chroma of 0.14. Choose a season and the strip is rebuilt from those numbers; choose it again tomorrow and you will get the same result. That makes a seasonal palette generator unusually useful for anything a design system has to reproduce.\n\n- Spring — hues 80, 110, 50, 160 and 200: yellow-green, green, gold, teal-green and blue.\n- Summer — hues 200, 220, 180, 30 and 60: two blues, a cyan, an orange and a yellow.\n- Autumn — hues 25, 40, 15, 60 and 350: rust, ochre, brown-orange, mustard and a red-pink.\n- Winter — hues 240, 260, 220, 280 and 200: indigo, violet, blue, purple and cyan-blue.\n\nThe lightness cycle is what gives each run its rhythm. Because it repeats across five slots, the first and fourth swatches share a lightness, the second and fifth match, and the third sits alone at the lightest value — so each season's strip has a peak in the middle and a pair of parallel values either side, rather than a single monotonically rising ramp. Chroma is constant at 0.14, which is vivid enough to read as a season and muted enough that the four runs feel like members of one family rather than four unrelated palettes.\n\n- Only four presets, and no way to adjust hue, lightness or chroma from the page.\n- The runs are untitled set lists rather than sampled photographs, so they read as a season's colour family rather than as a month's palette.\n- Nothing in any run is dark; no text colour and no deep surface is supplied.\n- No export beyond copying individual hex values, and no CSS block on this page.\n\nIt is worth being explicit about what the determinism buys. A deterministic season palette can be written straight into a stylesheet as constants and reviewed like any other token, whereas a rolled palette has to be captured before anyone can discuss it. Because the four season color palettes share a chroma and a lightness structure, they also behave consistently as a family: a component styled for spring will not break when the theme switches to winter, which is the property a rotating theme actually needs.\n\nUse it for editorial and campaign work that has to be consistent across a year, for product themes that change with the calendar, and anywhere a seasonal rotation should be recognisable rather than constantly new. Because the values never change, they can be written into a stylesheet as constants; the spring summer autumn winter colors then behave like tokens rather than like rolls. Where the palette itself should be random, use the random or daily generators instead, and where a specific season needs more depth, take one value into the shade and tint tools.",
+      "The seasonal palette generator offers four named choices through Season: spring, summer, autumn and winter. Each choice selects five predefined hue directions and combines them with a repeated OKLCH lightness pattern. The result is deterministic for a given selection. It does not inspect the date, locate your hemisphere, analyze clothing or predict a seasonal design trend. The season names are labels for numerical presets rather than personal color-analysis results.\n\nChoose a value in Season and read the resulting five swatches. Each includes its own Copy button. There is no Generate or Regenerate button on this page because changing the dropdown is the operation that changes the palette. Returning to a previously selected season recreates its same values, rather than drawing fresh colors. The shared color controls used on other palette pages are not present here: there is no HEX anchor, hue editor or palette-size setting.\n\nThe Spring hue sequence is 80, 110, 50, 160 and 200 degrees. Summer uses 200, 220, 180, 30 and 60; Autumn uses 25, 40, 15, 60 and 350; Winter uses 240, 260, 220, 280 and 200. For position i starting at zero, requested lightness is 0.55 plus 0.12 times the remainder of i divided by 3. The five lightness levels therefore repeat as 0.55, 0.67, 0.79, 0.55 and 0.67, with chroma fixed at 0.14.\n\nWorked example: select spring. Running the tool’s own palette expression gives #9B6500, #9B9C18, #FF9E64, #008954 and #00AEB7 in order. The first swatch requests OKLCH lightness 0.55, chroma 0.14 and hue 80 degrees; the third uses lightness 0.79 at hue 50. These checked HEX values are reproducible simply by choosing spring again. A light-looking third slot followed by a darker fourth is expected because the lightness pattern restarts after three positions.\n\nAll requests are converted to sRGB HEX before display. Some coordinates can lie outside that gamut and have RGB channels clipped, so their final measured lightness or chroma may differ from the requested values. The page does not show the intermediate OKLCH coordinates, a gamut warning or an alternate wide-gamut CSS string. Use the displayed HEX labels when transferring the palette, and do not assume the five colors make a smooth dark-to-light ramp.\n\nThe presets do not supply a CSS block, named theme roles or an image download. Copying a swatch copies one value rather than the whole group. The selection has no saved-history panel, and its current state is not a shareable palette identifier. A season’s fixed output is useful for returning to a known set, but there is no control for customizing just one member while keeping the others.\n\nSeasonal hue membership is not a contrast or readability guarantee. Check any two copied colors before using one for text on another, and add labels or shapes when colors distinguish data. The generator does not evaluate skin undertones, image content or color-vision differences. If you need a palette extracted from an actual seasonal photograph, this selector cannot incorporate that file; its four predefined hue lists remain the complete source of its colors.",
     howTo: [
-      { step: "Choose a season from the dropdown; the strip rebuilds from that season's fixed hues." },
-      { step: "Read the five swatches, noting that lightness peaks at the third and repeats elsewhere." },
-      { step: "Copy the hex values you need — they are stable, so they can safely become tokens." },
-      { step: "Add a dark tone from the shade tools if the palette has to carry text." },
+      { step: "Open Season and choose spring, summer, autumn or winter." },
+      { step: "Inspect the five updated HEX swatches in their preset order." },
+      { step: "Use Copy on each value you want to keep; reselecting the same season recreates it." },
     ],
     whenToUse:
-      "Use this when a palette has to be reproducible across a year of campaigns or themes. The {{random-palette-generator|random palette generator}} is the unconstrained alternative, the {{color-tints-generator|tints generator}} and {{color-shades-generator|shades generator}} add the depth no season run contains, and the {{css-color-variables-generator|CSS variables generator}} turns a chosen season into named tokens.",
+      "Use these four repeatable recipes for a seasonal starting point. {{color-palette-extractor|Color Palette Extractor}} instead uses an uploaded scene, and {{contrast-checker|Contrast Checker}} can evaluate a chosen pair.",
     faqs: [
       {
-        q: "Are the palettes generated randomly?",
-        a: "No. Each season has a fixed hue run, a constant chroma of 0.14 and a repeating lightness cycle, so a season always produces exactly the same five values.",
+        q: "Does Season follow today’s date?",
+        a: "The dropdown controls a fixed preset. The current date and hemisphere do not participate in the calculation.",
       },
       {
-        q: "Why does the lightness pattern repeat instead of rising?",
-        a: "The cycle is 0.55, 0.67 and 0.79 applied across five slots, so the third swatch is the lightest and the others pair up. That gives each season a peak rather than a slope.",
+        q: "Why is the fourth seasonal swatch darker than the third?",
+        a: "Requested lightness repeats every three positions, so the fourth returns to 0.55 after the third’s 0.79.",
       },
       {
-        q: "Is there a way to tweak the season's colours?",
-        a: "Not on this page. Hue, lightness and chroma are all fixed per season; to shift a season, take a swatch into the channel adjusters or hue rotator.",
+        q: "Can I regenerate a different Spring set?",
+        a: "Spring has one deterministic five-color output. There is no random-generation button or editable hue control on this page.",
       },
       {
-        q: "Can the four seasons be used in one interface?",
-        a: "They can, since all four share a chroma and a lightness structure, but the hues are unrelated, so a page that shows two seasons at once should give one of them the dominant role.",
-      },
-      {
-        q: "Do these values work as text colours?",
-        a: "No. At chroma 0.14 they are surface and accent colours, and nothing in any season is dark enough for body text.",
+        q: "Is Seasonal Palette Generator a personal skin-tone analysis?",
+        a: "It has no image or skin input. The four names select numerical color presets only.",
       },
     ],
   },

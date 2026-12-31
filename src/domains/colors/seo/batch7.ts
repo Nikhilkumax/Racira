@@ -145,44 +145,37 @@ export const SEO_BATCH_7: Record<string, ToolSeo> = {
   },
 
   "color-palette-extractor": {
+    privacy: "The extractor reads the chosen file through a browser object URL and samples a canvas locally. Its extraction path has no file-upload API request; Copy places a chosen center’s HEX on the clipboard.",
     keywords: [
       "color palette extractor",
-      "extract colors from image",
-      "image to color palette",
-      "get palette from photo",
     ],
     intro:
-      "The color palette extractor clusters the pixels of any uploaded image into a palette of two to sixteen representative colors, chosen with a slider.",
+      "Color Palette Extractor clusters sampled image pixels into a chosen number of RGB centers. The Colors slider controls the requested count, and each result is a copyable HEX swatch.",
     content:
-      "The color palette extractor pulls a working palette out of any image. Upload a picture and it returns a grid of swatches representing the colors the image is actually made of, with a slider to choose anywhere between two and sixteen entries and a preview of the source beside them. It is the answer to a very common starting problem: you have a photograph, a logo or a piece of reference art whose mood you want to keep, and you need that mood expressed as a handful of values you can build with. It is the quickest way to extract colors from image files you already own, instead of squinting at a screenshot and guessing at hex values.\n\nThe extraction is clustering rather than counting. The image is scaled down, its pixels are grouped into the number of clusters you requested, and each cluster's centre becomes one entry in the palette. The consequence is worth understanding: this finds the colors an image is made of, not the colors it contains most of. A small, vivid accent and a large expanse of neutrals can each earn a place in the palette, which is usually what you want for design work but is not the same as a frequency chart. If you specifically need proportions, a percentage breakdown of the same image is a different question.\n\nChoosing the number of colors is the only real decision:\n\n- A slider sets anywhere between two and sixteen entries, with five or six the sweet spot for most purposes — enough variety to build a scheme, few enough that the result still reads as a set.\n- Raising the count starts pulling out accents that the smaller palette averaged away, which is useful when a highlight color is needed.\n- Pushing it much higher has diminishing returns, because a photograph contains gradients rather than a fixed set of swatches, and the extra clusters end up splitting near-identical neighbours that look like duplicates on screen.\n\nA few mechanics are worth knowing because they explain surprising results:\n\n- The image is sampled at reduced size before clustering, so fine detail such as thin lines or text can be lost, and a colour that occupies a few pixels may not appear at all.\n- Pixels that are mostly transparent are skipped entirely, which is why a logo with a soft alpha edge produces a palette of its visible content rather than a muddied set including the invisible area.\n- The clustering is deterministic for a given image and count, so reopening the same file gives you the same palette rather than a slightly different one each time.\n\nThe obvious use is brand extraction: feeding a logo through to find the colors it implies, then reusing them consistently. It is just as useful for matching an interface to an existing photograph, for turning a moodboard into a starting palette, or for checking whether two images from a set are actually compatible in colour. Where the extracted values land in a design system is a separate decision, and the shade and tint generators are the natural next step for building a ramp around a chosen entry.\n\nTwo limits follow from what the clustering can and cannot know:\n\n- The output is a set of colours with no roles attached — nothing tells you which should be a background and which an accent.\n- An extracted palette is therefore a raw material rather than a finished scheme, and the roles and contrast checks come after it.\n\nUsed as an image to color palette starting point it does its job quickly and without ceremony: upload, adjust the count, and you have a set of values that genuinely belong to the image you started with, ready to be assigned roles and hardened with contrast checks. That is a far better beginning than guessing at colors by eye, which is exactly what makes it a dependable route to get palette from photo reference material.",
+      "The color palette extractor finds representative color centers from an uploaded image. After loading a file, it displays the image preview, a Colors slider and an Extracted palette section. The requested count ranges from 2 through 16 and starts at 8. It is a clustering tool rather than a pointer-based eyedropper, so you do not choose an individual pixel or mark a region to influence the result.\n\nUse Drop an image here, or click to upload to select a browser-decodable image. The dropzone advertises PNG, JPG, WebP and GIF, rejects a non-image MIME type and checks whether the image can be decoded. It takes the first supplied file rather than processing a batch. Once loaded, changing Colors recalculates the palette. Replace image returns to file selection. Each extracted swatch has Copy for that center’s HEX value; there is no combined palette download or editable centroid input.\n\nThe image is drawn into a reduced canvas whose longest dimension is at most 80 pixels. The scale factor is the smaller of 1 and 80 divided by the longest original dimension, with each resulting canvas dimension rounded and kept at least one pixel. Pixels with alpha below 128 are skipped. The remaining red, green and blue bytes form the input to k-means; alpha is not another clustering dimension and is not preserved in the output HEX.\n\nThe k-means method chooses initial centers at evenly spaced positions in the sampled pixel array. It then runs eight assignment/update iterations using squared Euclidean distance in RGB channel space. Each nonempty cluster’s center becomes the arithmetic mean of its members. An empty cluster retains its preceding center. Finally, center channels are rounded to bytes and converted to six-digit HEX. This is an sRGB pixel clustering procedure, not OKLCH perceptual-distance optimization or a search for CSS color names.\n\nWorked example: load a small opaque image whose sampled pixels are red, red, blue, blue in row order, and set Colors to 2. Running the tool’s own kmeansPalette and rgbToHex functions on those RGB pixels yields #FF0000 and #0000FF. A two-by-two image arranged in those rows avoids downscaling and supplies that input directly. The example confirms both centers; their output is not a frequency percentage or a foreground/background recommendation.\n\nRequesting more clusters than the image’s meaningful color groups can produce duplicate or redundant centers. The tool does not promise that all requested HEX values are unique, and a fully transparent sample can produce an empty palette because all pixels were skipped. Resizing, antialiased boundaries and JPEG compression may introduce intermediate colors before clustering. Center values need not be exact pixels that appeared in the original file, because averaging can synthesize a new triplet.\n\nThe swatches are not sorted by population and do not include coverage percentages, cluster names or contrast results. Copying one center does not copy the rest. If the task is exact matching at a particular coordinate, use a pixel picker rather than treating a representative center as that coordinate’s value. For logos or charts, inspect the reduced result carefully when fine details matter. The component stores no extraction history, and each new file or requested count replaces the current working palette.",
     howTo: [
-      { step: "Drop an image onto the upload area; the source is previewed beside the result." },
-      { step: "Set the number of colours with the slider — anywhere between two and sixteen." },
-      { step: "Read the swatch grid, and raise the count when a highlight colour was averaged away." },
-      { step: "Copy the hex values you want to build with." },
+      { step: "Load a decodable image through the upload area." },
+      { step: "Adjust Colors between 2 and 16 to request a different number of cluster centers." },
+      { step: "Copy HEX values from Extracted palette, or choose Replace image for another file." },
     ],
     whenToUse:
-      "Use the extractor to derive a starting palette from a photograph, logo or moodboard image. Use the dominant color finder when you need a single representative value, and the percentage analyzer when you need proportions. When you need a single representative value the {{dominant-color-finder|dominant color finder}} answers that question, the {{color-histogram|color histogram}} gives proportions rather than a set, and the {{color-shades-generator|shade generator}} builds a ramp around a chosen entry.",
+      "Choose this extractor for representative groups across a file. {{pixel-color-picker|Pixel Color Picker}} reads one deliberate point, and {{dominant-color-finder|Dominant Color Finder}} finds one prevalent sampled color group.",
     faqs: [
       {
-        q: "How many colors can I extract?",
-        a: "Between two and sixteen, set with a slider. Five or six is the usual sweet spot; higher counts start splitting near-identical neighbours.",
+        q: "Why can extraction return duplicate HEX swatches?",
+        a: "A requested cluster can remain empty or converge near another center, especially when the image has fewer meaningful groups than the requested count.",
       },
       {
-        q: "Does it report how much of the image each color covers?",
-        a: "No. The palette is built by clustering pixels, so it shows which colors the image is made of rather than what proportion each occupies.",
+        q: "Are extracted colors sorted by how much area they cover?",
+        a: "The component exposes the center array without population sorting or coverage percentages.",
       },
       {
-        q: "Why is a color I can see missing?",
-        a: "The image is sampled at reduced size and mostly transparent pixels are skipped, so a tiny detail or a faint area may not survive into the palette.",
+        q: "How does palette extraction treat transparent pixels?",
+        a: "The sampling helper skips alpha values below 128 and clusters the RGB bytes of the rest. Results do not include alpha.",
       },
       {
-        q: "Will I get the same palette if I re-upload the image?",
-        a: "Yes. The clustering is deterministic for a given image and color count, so the same file produces the same palette each time.",
-      },
-      {
-        q: "How do I choose the number of colors?",
-        a: "Five or six is the sweet spot for most purposes. Raising the count pulls out accents a smaller palette averaged away, which helps when a highlight colour is needed; pushing it much higher splits near-identical neighbours that look like duplicates on screen.",
+        q: "Does raising Colors restore small details lost in the preview sample?",
+        a: "The clustering still uses the canvas reduced to at most 80 pixels on its long side. Increasing the center count does not recover information discarded by that resize.",
       },
     ],
   },

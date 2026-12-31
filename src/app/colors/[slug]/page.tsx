@@ -137,7 +137,7 @@ function ToolView({ tool }: { tool: NonNullable<ReturnType<typeof findRouteTool>
   const noAds = isColorHeld(tool.slug) || !isColorAllowed(tool.slug) || isHeldBack("colors", tool.slug);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col" data-no-ads={noAds ? "true" : undefined}>
+    <div className={`min-h-screen bg-background flex flex-col${isColorAllowed(tool.slug) ? " colors-live-tool" : ""}`} data-no-ads={noAds ? "true" : undefined}>
       <main className="flex-1">
         <ToolPageHeader
           breadcrumbItems={[
@@ -149,7 +149,7 @@ function ToolView({ tool }: { tool: NonNullable<ReturnType<typeof findRouteTool>
           title={tool.name}
         />
         <div className="racira-page-container pb-16">
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-6 min-h-[400px]">
+          <div className="colors-tool-card rounded-xl border border-border bg-card p-4 sm:p-6 min-h-[400px]">
             <Cmp />
           </div>
           {/* Related tools — a separate full-width row, not part of the SEO block. */}

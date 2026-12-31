@@ -1,84 +1,68 @@
 [
   {
     "slug": "glassmorphism-generator",
-    "keywords": [
-      "glassmorphism generator",
-      "glassmorphism css",
-      "frosted glass css",
-      "glass effect css",
-      "css backdrop blur glass"
-    ],
-    "intro": "The glassmorphism generator writes a complete CSS snippet for a frosted glass panel — tinted translucent fill, backdrop blur and a hairline highlight border — from four controls.",
-    "content": "- The glassmorphism generator has four controls: a Backdrop colour that sets what sits behind the glass, and a Glass tint that sets what the panel is made of.\n- Opacity, from zero to a hundred percent, controls how much of the backdrop shows through; blur, from zero to sixty pixels, controls how much it is smeared.\n- The preview shows exactly that — the backdrop filling the panel with a floating glass tile inset inside it — and the CSS card underneath carries the finished block with a copy button.\n\nThe emitted snippet is five declarations, and each one is doing a specific job. A background declaration, then backdrop-filter with the blur, then the same backdrop-filter repeated with the -webkit- prefix, then a one-pixel border of translucent white, then a sixteen pixel border radius. Copy takes all five together, so the effect carries across as a unit rather than as values to reassemble.\n\nThe background declaration is the first thing worth understanding, because it is not quite what it appears. The tint colour is not written as an rgba() value with the opacity as the fourth argument; instead the opacity percentage is converted to a two-digit hex value and appended to the tint, producing an eight-digit hex where the last two digits are alpha. Twenty percent opacity becomes a round thirty-three out of two hundred and fifty-five, which is twenty-one in hex, so a white tint at twenty percent comes out as an eight-digit value ending in twenty-one. The colour is rendered identically either way, and the hex form keeps the tint as a single token that is easy to swap.\n\nThe webkit line exists because backdrop blur was prefixed for a long time and some rendering engines still honour the older form; emitting both costs one line and removes a class of cross-browser surprise. The border and radius, by contrast, are fixed rather than adjustable — a hairline translucent white edge and sixteen pixels of corner rounding. Those two details do more for the effect than most people expect, because a glass panel with a hard edge and square corners reads as a translucent rectangle instead of a pane.\n\n- Blur does the heavy lifting: a soft backdrop makes the panel read as glass, while a sharp one leaves it looking like tinted film.\n- Opacity decides how much of the underlying content remains visible, and the honest trade is legibility — the more that shows through, the harder text on the panel is to read, and no amount of blur fixes a contrast problem.\n- Checking text against its real composite backing rather than against the tint alone is the step people skip.\n\nTwo limits are worth naming. Because the tint is written as a hex with alpha, this is a hex-based tool; if your workflow needs rgba(), convert the value after copying. And there is no second layer, no inner shadow and no text treatment here, so a full glassmorphism css treatment for a card usually means combining this snippet with your own typography and elevation rules. As a source of the base frosted glass css recipe — a reliable glass effect css block of tinted fill, backdrop blur and hairline edge — this is the shortest route, and the css backdrop blur glass values are the part almost everyone gets subtly wrong by hand.",
+    "intro": "Glassmorphism Generator combines a translucent tint with backdrop blur. Its CSS panel describes the glass layer; Backdrop is a separate preview setting.",
+    "content": "The glassmorphism generator previews a tinted translucent panel over a selected Backdrop. Its controls are Backdrop, Glass tint, Opacity and Blur. The CSS section exports declarations for the glass layer: an alpha-HEX background, standard and WebKit-prefixed backdrop filters, a thin translucent white border and a fixed border radius. The separate Backdrop value affects the preview rather than becoming an additional background element in the copied code.\n\nChoose opaque HEX values for Backdrop and Glass tint through their fields or native color squares. Move Opacity from 0 to 100 percent and Blur from 0 to 60 pixels. Results update immediately without a Generate button. Copy below CSS transfers the displayed declaration block. There is no image-upload option, border-color editor, radius slider or selector-name input on this page. The fixed preview text Glass is not editable through a text control.\n\nThe alpha byte is round(255 times Opacity divided by 100), formatted as two hexadecimal digits and appended to the tint’s #RRGGBB. Blur becomes blur(npx) in both backdrop-filter declarations. The remaining output is border: 1px solid rgba(255,255,255,0.2); and border-radius: 16px;. No computed color mixture or canvas image is exported. The copied background remains translucent and will be composited over the backdrop in the consuming page.\n\nWorked example: set Glass tint to #FFFFFF, Opacity to 50 percent and Blur to 20 pixels. Executing the component’s CSS expression yields background: #FFFFFF80; followed by backdrop-filter: blur(20px); and -webkit-backdrop-filter: blur(20px);, plus the fixed border and radius. The alpha byte 80 represents 128/255 rather than exactly one-half. Changing Backdrop to #FF0000 alters the preview behind the layer but does not change those glass-layer declarations.\n\nA uniform solid backdrop can make blur difficult to observe because neighboring background pixels are the same color. That does not mean moving Blur necessarily changes the tint’s opacity or the text’s sharpness. The filter is applied to content behind the panel, not as a filter on its own text. To judge a blur treatment in the consuming project, inspect it against the actual background content there; this generator exposes only a solid preview backdrop.\n\nPaste the declaration block inside the intended panel’s selector. It does not provide position, dimensions, text style or a background image, so those must come from the consuming layout. Browser support and backdrop layering affect the final rendering. The snippet includes both filter property spellings but supplies no feature-detection wrapper, alternative opaque fallback or reduced-transparency setting. There is no screenshot or raster download to substitute for the CSS behavior.\n\nTransparency does not guarantee readable text on changing content behind the panel. The generator does not measure contrast, verify borders against adjacent surfaces or determine whether the Glass label is accessible. Review the real composited background wherever the panel will appear. Invalid HEX drafts retain their previous accepted values, while current settings have no saved-history list. Copy a useful block before changing controls, and remember that increasing Opacity can hide more of the backdrop even if the Blur value stays unchanged.",
     "howTo": [
-      "Set the Backdrop colour to match what will sit behind the glass.",
-      "Choose the Glass tint and adjust Opacity until the amount showing through feels right.",
-      "Raise Blur until the backdrop softens; check that text on the panel still reads.",
-      "Copy the block — the tint, blur, prefixed blur, hairline border and radius all come with it."
+      "Set Backdrop and Glass tint to solid HEX colors.",
+      "Adjust Opacity and Blur while inspecting the panel preview.",
+      "Copy the CSS block into the intended panel selector and evaluate it over your actual background."
     ],
-    "whenToUse": "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the frosted glass generator treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the shadow color generator derives, or pair it with the {{neumorphism-generator|neumorphism generator}}.",
+    "whenToUse": "Choose this generator for a translucent backdrop-blur layer. {{css-backdrop-filter-generator|CSS Backdrop Filter Generator}} exposes additional filter effects; {{opacity-calculator|Opacity Calculator}} computes a solid foreground/background blend without blur.",
     "faqs": [
       {
-        "q": "Why is the tint written as an eight-digit hex?",
-        "a": "Because the opacity is converted into the last two digits of a hex value, carrying alpha. It renders the same as an rgba() colour, and keeps the tint as a single token."
+        "q": "Is Backdrop included in the copied glass CSS?",
+        "a": "Backdrop is a preview surface. The copied declarations describe the glass layer, so its background context must be supplied by your layout."
       },
       {
-        "q": "Can I change the border or the corner radius?",
-        "a": "Not in this tool — both are fixed at a one-pixel translucent white border and a sixteen-pixel radius. Edit those two declarations after copying if your design needs different values."
+        "q": "Why can changing Blur look subtle over a flat Backdrop?",
+        "a": "A uniform background has no neighboring detail for blur to spread. Blur and tint opacity are separate settings."
       },
       {
-        "q": "Why are there two backdrop-filter declarations?",
-        "a": "The second carries the -webkit- prefix, which older engines require. Emitting both avoids a class of browser inconsistencies at no real cost."
+        "q": "Does the glass snippet blur its own text?",
+        "a": "It emits backdrop-filter, which concerns the content behind the layer. It does not emit a filter blur for the panel’s own text."
       },
       {
-        "q": "How do I keep text readable on the glass?",
-        "a": "Contrast has to be judged against the final composite, not the tint alone. Raising opacity or blur reduces how much of the backdrop interferes, and checking the actual result is the only reliable test."
-      },
-      {
-        "q": "Will the panel still read as glass over a flat colour?",
-        "a": "Only faintly — the blur needs detail behind it to smear, so over a flat surface the panel reads as a tinted layer rather than frosted glass. Put it over imagery or a gradient and the effect returns."
+        "q": "Can I edit the glass radius and border using controls?",
+        "a": "The CSS fixes radius at 16px and the border at 1px translucent white. This page provides no radius or border editor."
       }
+    ],
+    "privacy": "Glass settings generate CSS in page memory without reading a file or submitting a design. Copy writes the layer’s declaration block to the clipboard, and previous glass configurations are not stored by this component.",
+    "keywords": [
+      "glassmorphism generator"
     ]
   },
   {
     "slug": "neumorphism-generator",
-    "keywords": [
-      "neumorphism generator",
-      "neumorphism css",
-      "soft ui shadows",
-      "css box shadow generator",
-      "soft ui design generator"
-    ],
-    "intro": "The neumorphism generator writes the soft UI shadow recipe — a background colour, a two-sided box shadow and a corner radius — with sliders for distance and blur.",
-    "content": "- The neumorphism generator has three controls, and the first is the one that defines the style: a Background colour that sets both the element and the surface it sits on.\n- Distance, from two to forty pixels, sets how far the two shadows are offset; blur, from two to eighty, sets how soft their edges are.\n- The preview shows a rounded square floating in a larger panel of the same colour, so the effect is judged as it will actually appear.\n\nThe CSS card holds three declarations, and together they are the complete neumorphism css recipe — the surface colour, the paired shadow and the radius. Reading the output as soft ui shadows rather than as a shadow is the mental shift the style requires. The first paints the background. The second is the interesting one — a box shadow with two entries, the first offset down and to the right in a darker tone, the second offset up and to the left in a lighter tone. That pairing is the entire technique: where a conventional shadow models light coming from one direction and blocking on the far side, this models an element pressed out of, or into, a surface that shares its colour. The third declaration rounds the corners, and the rounding matters more than it looks, because a soft shadow on a square corner reads as a glow rather than as moulded material.\n\nBoth shadow colours are derived rather than chosen. The darker entry is the background colour reduced in brightness by a fixed amount, and the lighter entry is the background colour raised by the same amount, so the relationship between the three is preserved whatever colour you pick. That is why the tool needs only one colour field: the shadows are always eight percent of lightness away from the surface in each direction, which is the standard proportion for the effect.\n\n- That derivation explains the style's signature constraint: because the shadow colours are close to the background, the effect only reads where the surface is a mid-tone with room on both sides.\n- On pure white there is nothing lighter to highlight with and the raised edge disappears; on near-black there is nothing darker to shade with.\n- Colours in the light-middle range — greys, pale blues, soft greens — are where it behaves, which is exactly the range the default sits in.\n\nThe two sliders control how pronounced the moulding is. Distance sets how far the light appears to travel, and with it how deep the element seems to sit; large values with a small blur produce a hard-edged, almost cartoonish relief, while small values keep it subtle. Blur controls the softness, and a blur that is much larger than the distance produces the diffuse, pillow-like appearance the style is known for.\n\nWhat the tool does not offer is worth stating plainly. There is no inset variant, so a pressed or recessed state — the usual way a soft UI button shows interaction — cannot be generated here and has to be written by hand; the CSS is short enough to adapt. The corner radius is fixed at twenty pixels. There is no second surface colour, so the element and its background are always the same value. And since the shadow tones are derived rather than picked, a design that wants warm highlights on a cool surface is out of reach.\n\nUsed as a neumorphism generator, though, it covers the parts that are tedious: computing two derived tones and writing the paired shadow correctly. As a css box shadow generator it produces one very specific recipe, and as a starting point for a soft UI design it hands over the recipe as a copyable block so a raised surface can be styled in one paste. Used as a soft ui design generator, the three declarations it returns are the foundation of the whole style, and the two derived tones are the part most people get wrong when writing it by hand.",
+    "intro": "Neumorphism Generator previews two opposing shadows around a surface matching Background. Its CSS uses lightness offsets from that color and a fixed 20px radius.",
+    "content": "The neumorphism generator builds a raised-looking solid surface using two box shadows. Background controls both the outer preview surface and the central shape. Distance sets equal horizontal and vertical offsets, and Blur controls their shared blur radius. The light and dark shadow colors are calculated from the background in OKLCH rather than supplied through editable shadow-color fields or chosen by a contrast optimization search.\n\nUse a complete three- or six-digit HEX in Background or select it with the native color square. Distance ranges from 2 to 40 pixels and Blur from 2 to 80 pixels. The preview and CSS block update after accepted changes without another generation action. Copy transfers the declarations. There are no inset/pressed switches, shape selectors, separate X/Y controls, spread slider or text input for the preview shape’s contents.\n\nThe method converts Background to rounded OKLCH coordinates. Its light shadow requests L plus 0.08, and its dark shadow requests L minus 0.08, with L clamped to zero through one. Requested chroma and hue remain those of the background. The values are converted to sRGB HEX, then inserted into two shadows: positive Distance on both axes for dark, and negative Distance on both axes for light. Both use the selected Blur and omit a spread term.\n\nWorked example: set Background #808080, Distance 12 pixels and Blur 24 pixels. Running the actual lighten, darken and CSS expressions gives light #989898 and dark #696969. The block is background: #808080; box-shadow: 12px 12px 24px #696969, -12px -12px 24px #989898; border-radius: 20px;. These checked coordinates and declarations match the fixed two-shadow construction, rather than a single black shadow with adjustable transparency.\n\nOn very light or dark inputs, lightness clamping can compress one side of the calculated separation. Saturated requests can also exceed sRGB and have channels clipped during HEX conversion. The final measured shadow colors may not retain the exact requested coordinates. The generator supplies no gamut indicator, automatic shadow-strength target or guarantee that both shadows remain perceptually balanced across all backgrounds.\n\nThe copied block is only the central element’s styling. It does not include its dimensions, placement or the surrounding surface’s background rule. To reproduce the same-color effect, keep the surrounding context aligned with your chosen Background as needed. The preview uses its own fixed geometry, while the CSS exports a fixed 20-pixel corner radius. It does not supply a complete button component, interaction states or focus treatment, even though a raised shape can look like a control.\n\nA subtle edge treatment is not a verified accessible boundary. The component performs no contrast check for the shape, its shadows or any text you later place on it. Assess focus, hover and pressed states separately if it is used interactively. Invalid Background drafts leave the last accepted result active. There is no stored design history, undo or image-download function; save the CSS before replacing settings. The two shadow colors are internal derivations rather than separately copyable swatches, so the copied declaration block is the available export.",
     "howTo": [
-      "Set the Background colour — a mid-tone works best, since the shadows are derived from it.",
-      "Adjust Distance to control how far the surface appears to lift.",
-      "Adjust Blur for softness; a blur much larger than the distance gives the pillow-like look.",
-      "Copy the block and add an inset variant by hand if you need a pressed state."
+      "Set Background to the surface HEX.",
+      "Adjust Distance and Blur for the two opposing shadows.",
+      "Copy CSS and provide the surrounding layout and background needed by your design."
     ],
-    "whenToUse": "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the shadow color generator derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
+    "whenToUse": "Use paired shadows for this same-color surface effect. {{box-shadow-color-tool|Box Shadow Color Tool}} provides separate X/Y, blur and spread controls; {{contrast-checker|Contrast Checker}} evaluates solid-color text pairs independently.",
     "faqs": [
       {
-        "q": "Why does the element need the same colour as its background?",
-        "a": "Because the whole effect comes from light and shade on a single material. A different element colour breaks the illusion, and the shadow tones would no longer read as derived from the surface."
+        "q": "Can I switch the neumorphic shape to an inset style?",
+        "a": "This component emits two outer shadows and has no inset or pressed-state switch."
       },
       {
-        "q": "Can I generate an inset or pressed state?",
-        "a": "Not here — only the raised version is written. Adding the inset keyword to the shadow by hand produces the pressed variant."
+        "q": "How are the light and dark neumorphic colors derived?",
+        "a": "The helpers request background OKLCH lightness plus and minus 0.08, retaining requested chroma and hue before HEX conversion."
       },
       {
-        "q": "Why does nothing show on a white background?",
-        "a": "The highlight shadow is a lighter version of the surface, and there is nothing lighter than white. The effect needs a mid-tone with room on both sides of it."
+        "q": "Why does the copied block not style the outer preview surface?",
+        "a": "It contains declarations for the central element only. Dimensions, placement and the surrounding surface belong to your own layout."
       },
       {
-        "q": "Are the shadow colours adjustable?",
-        "a": "No, they are derived from the background — eight percent lighter for one and eight percent darker for the other. A warm highlight on a cool surface would need hand-editing."
-      },
-      {
-        "q": "Can the highlight and the shade have different offsets?",
-        "a": "No — they are exact mirrors of each other, both driven by the one distance slider. That symmetry is what makes the surface look moulded, so a lopsided pair is a manual edit of the copied declaration rather than a setting here."
+        "q": "Can I change the neumorphic corner radius here?",
+        "a": "The exported radius is fixed at 20px. Background, Distance and Blur are the controls exposed on this route."
       }
+    ],
+    "privacy": "The two shadow colors and declarations are derived from the current settings in the page. Copy transfers that CSS block; no raised-surface design history is saved.",
+    "keywords": [
+      "neumorphism generator"
     ]
   },
   {
@@ -123,42 +107,35 @@
   },
   {
     "slug": "box-shadow-color-tool",
-    "keywords": [
-      "box shadow color tool",
-      "css box shadow generator",
-      "box shadow color generator",
-      "add color to css box shadow"
-    ],
-    "intro": "The box shadow color tool pairs a color of your choice with offset, blur and spread controls to produce a ready-to-paste CSS box-shadow rule, previewed live on a card.",
-    "content": "- The box shadow color tool builds a CSS box-shadow declaration around a colour you choose.\n- The four geometry values that define a shadow — horizontal offset, vertical offset, blur radius and spread — are exposed as controls, and the colour is set separately, which is the part designers most often get wrong when hand-writing shadows.\n- Every adjustment updates both the live preview card and the generated CSS string immediately, so seeing the result and copying it happen in one pass.\n\nA box shadow in CSS is simply an offset silhouette of the element, blurred and optionally grown or shrunk by the spread value. Positive horizontal values push the shadow right, positive vertical values push it down, a larger blur softens the edge and a positive spread expands the silhouette before blurring. The color controls opacity and hue together: a soft grey at low opacity reads as a natural lift, while a saturated or dark shadow reads as a hard graphic offset. Exposing color as a first-class control, rather than hiding it inside a pre-set rgba value, is what this tool is for.\n\nOne implementation detail is worth knowing because it affects the copied output. The generated shadow composes your color with a fixed translucent alpha, so the shadow is always semi-transparent rather than fully opaque. That produces a natural-looking shadow by default, but it does mean the alpha is not separately adjustable here; if you need a specific opacity you can edit the final two hex characters or switch to an rgba value in the CSS the tool emits. The geometry and color are the parts the sliders control.\n\nThe most common use is elevation. A card that sits on a surface usually needs a soft shadow whose color is a darkened version of the surface hue rather than pure black, because black shadows on a warm background look grey and dirty. Choosing a color derived from the background, keeping the blur generous and the spread slightly negative, is the standard recipe for a believable lift, and this tool lets you dial that in and see it.\n\nThe same control set covers the opposite case as well: a hard, fully colored offset with zero blur and no spread produces the flat graphic look used by brutalist and neo-brutalist interfaces. Because you choose the color directly, you can match the offset color to an accent and get that deliberate, high-contrast look without fighting default shadow values. If you are styling text rather than a box, note that the sibling text shadow tool uses the same control set, but this generator always emits a box-shadow rule, so use it when the target is an element rather than a font.\n\nThink of it as a css box shadow generator with colour exposed as a first-class control rather than a preset picker. Most people reach for a box shadow color generator because the default shadow colours in a framework read as flat grey, and the fastest fix is to add color to css box shadow values that a plain generator leaves monochrome.",
+    "intro": "Box Shadow Color Tool previews one adjustable outer shadow. Its color and geometry feed a copyable box-shadow declaration with fixed alpha.",
+    "content": "The box shadow color tool exposes Color plus sliders labeled X, Y, Blur and Spread. It previews a single outer shadow around a fixed square and displays the matching CSS declaration. The route uses the editable shadow component rather than the separate automatic shadow-color helper elsewhere in the implementation. It does not calculate an accessibility score or derive a shadow’s color from a photograph.\n\nSet Color with a complete three- or six-digit HEX code or its native chooser. X and Y each range from minus 40 to plus 40 pixels, Blur from 0 to 80 pixels, and Spread from minus 40 to plus 40 pixels. Accepted edits immediately update the preview and CSS. Copy below the declaration transfers its text. There is no Generate button, inset toggle, separate opacity control or list for adding multiple shadows.\n\nThe output string follows box-shadow: Xpx Ypx Blurpx Spreadpx #RRGGBB80;. The hexadecimal alpha byte 80 is always appended to the current solid color. It represents 128/255, about 50.196 percent opacity, and is not drawn from an alpha input. The preview applies the same offsets, blur, spread and alpha-bearing color. Shadow appearance also depends on the surrounding surface, but that surface is not another editable color field on this page.\n\nWorked example: choose Color #FF0000, X 0 pixels, Y 10 pixels, Blur 30 pixels and Spread minus 10 pixels. Executing the actual CssShadowGenerator output expression returns box-shadow: 0px 10px 30px -10px #FF000080;. The preview style uses those same values. This checked example is a translucent red shadow offset downward with a negative spread; it is not an opaque red shape or a color-complement calculation.\n\nPositive X moves the shadow to the right and negative X to the left; Y changes the vertical offset. Blur zero produces a hard edge, while positive blur softens the shadow. A positive spread expands its underlying size, and negative spread contracts it. These controls can combine so that a contracted, zero-blur shadow is largely hidden behind the shape. Such a result does not mean the color value failed to update; inspect geometry as well as color.\n\nThe CSS is one declaration without a selector, dimensions or corner-radius rule. The preview’s square size and rounded appearance are layout choices in the component, not properties included in the copied output. Paste the declaration into your own rule and inspect it on the actual element shape and background. There is no shadow image download, print-resolution setting, named theme token or automatic stacking of additional shadow layers.\n\nTranslucent shadow contrast is not measured here. Do not infer an accessible boundary or focus indicator simply from a visible shadow in the preview. Check the intended control outline and other non-color cues separately. The Color field rejects alpha HEX and functional CSS strings, retaining the previous accepted color for incomplete drafts. Settings have no saved-history panel or undo stack. Copy the declaration before experimenting with another geometry if the current combination matters, remembering that its fixed alpha is part of the output you are retaining.",
     "howTo": [
-      "Choose the shadow color with the color field.",
-      "Set the horizontal and vertical offsets to position the shadow.",
-      "Adjust blur to soften the edge and spread to grow or shrink the silhouette.",
-      "Copy the generated box-shadow declaration into your stylesheet."
+      "Set Color and the X, Y, Blur and Spread sliders.",
+      "Inspect how offset, softness and contraction affect the preview.",
+      "Press Copy in CSS and place the declaration in your element’s rule."
     ],
-    "whenToUse": "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the CSS border color generator covers width, style and radius, and a washed shadow that has to be softened further is the frosted glass generator's kind of surface, or pair it with the {{color-overlay-generator|color overlay generator}}.",
+    "whenToUse": "Use this editor for one shadow with explicit geometry. {{neumorphism-generator|Neumorphism Generator}} derives a paired light/dark treatment, and {{css-color-variables-generator|CSS Color Variables Generator}} can name solid colors for reuse.",
     "faqs": [
       {
-        "q": "Why is the shadow always semi-transparent?",
-        "a": "The declaration appends a fixed alpha to your color so the shadow reads naturally by default. To use a different opacity, adjust the final hex pair or switch the value to rgba in your CSS."
+        "q": "Can I adjust the shadow opacity independently?",
+        "a": "The component appends alpha byte 80 to the solid HEX color. It has no opacity slider."
       },
       {
-        "q": "What does a negative spread do?",
-        "a": "It shrinks the shadow silhouette before blurring, which tightens the shadow inward and is a common trick for making elevation look more natural."
+        "q": "Why can a shadow disappear at negative Spread?",
+        "a": "Negative spread contracts the shadow footprint. With little blur or offset, the preview shape can cover much of it."
       },
       {
-        "q": "Why does a black shadow look grey on a warm background?",
-        "a": "Because the shadow is translucent and picks up the background. Choosing a darkened version of the surface color instead of pure black gives a cleaner result."
+        "q": "Does the copied shadow include the preview’s size and rounded corners?",
+        "a": "It contains only box-shadow. Element dimensions, background and border radius must come from your own rule."
       },
       {
-        "q": "Can it produce a hard offset shadow?",
-        "a": "Yes. Set blur and spread to zero and pick a color; you get the flat, graphic offset used in brutalist interfaces."
-      },
-      {
-        "q": "Can I make the shadow inset?",
-        "a": "Not from the controls — the emitted declaration carries no inset keyword, so adding it is a one-word edit at the start of the value in the copied CSS."
+        "q": "Can this route create multiple or inset shadows?",
+        "a": "The output contains one outer shadow. There is no add-shadow action or inset selector in the component."
       }
+    ],
+    "privacy": "The shadow preview and CSS are formed from in-memory controls without uploading a design. Copy writes the one declaration; the component does not retain earlier shadow settings.",
+    "keywords": [
+      "box shadow color tool"
     ]
   },
   {
@@ -202,82 +179,68 @@
   },
   {
     "slug": "overlay-color-generator",
-    "keywords": [
-      "overlay color generator",
-      "image overlay color css",
-      "photo scrim generator",
-      "color tint over image"
-    ],
-    "intro": "The overlay color generator drops a translucent color over an uploaded image with selectable blend modes — the photo scrim generator for text-readable heroes and tinted imagery.",
-    "content": "- The overlay color generator exists for the failing case where text sits on a photograph and the photo fights the words; the designer's answer is an overlay.\n- Upload the image, choose the overlay colour and its opacity, pick a blend mode, and the composite updates live with the CSS recipe underneath.\n- It is a photo scrim generator that shows the truth instead of asking you to imagine it.\n\nThe blend mode selector is what lifts the tool beyond flat transparency. Plain alpha blending washes an image uniformly; blend modes interact — multiply deepens into shadows, screen lifts into highlights, overlay pushes contrast both ways, hue recolors while keeping luminance. Those behaviors are the difference between a scrim that mutes and a treatment that styles, and the selector makes them one click apart: the same color over the same photo is a different design in each mode, and the live preview is where the choice gets made. The generated CSS pairs a background layer with mix-blend-mode, so what the preview shows is exactly what the stylesheet produces.\n\nThe workflow it serves is the readability contract: a color tint over image strong enough that white text passes its contrast obligations, tuned until the photograph still reads beneath. That tuning loop — opacity down until the image breathes, up until the text passes — is exactly what live preview makes fast, and the contrast checker is the referee for the final verdict on any text that will sit on the result. For glass treatments that blur rather than tint, the frosted glass generator handles backdrop-filter; for opaque color-on-color pairs, the background preview applies.\n\nAn overlay is the least destructive way to solve a contrast problem in photography-led design, because it edits the relationship between the image and the type rather than the image itself. Flat transparency is the starting point, but the interesting range sits further along. Multiply darkens while preserving the detail underneath, screen lifts a dark image without bleaching it, and overlay and soft light tint the mid tones while leaving highlights alone, which is usually what a photographic hero needs in order to keep its depth and gain a readable band for a headline. Because the effect depends on the photograph, the settings are not portable — the same values over a different image land somewhere else — so the practical approach is to tune against the actual asset at the actual crop, then check the result with the text that will sit on top of it.\n\nAs an image overlay color css instrument it covers the layer's color, strength and interaction completely — the image color overlay workflow from upload to copyable CSS, with the blend modes doing the styling that flat opacity cannot.\n\nThe other half of the job is checking the text on top, since a hero that reads well in the mock can fail over a different crop of the same photograph — so keep the tuned layer with the asset it was tuned for rather than reusing it as a general overlay colour.",
+    "intro": "Overlay Color Generator places a CSS color layer above an uploaded image. Overlay, Opacity and Blend mode control that layer independently of the original file.",
+    "content": "The overlay color generator previews a colored layer over a supplied image. After a file is loaded, its controls are Overlay, Opacity and Blend mode, with Replace image for changing the source. The layer is implemented as a positioned element over the displayed image, using a background color, an opacity fraction and mix-blend-mode. It is a CSS preview rather than a canvas recoloring operation that rewrites the source image’s pixels.\n\nChoose an image through Drop an image here, or click to upload. The dropzone checks image type and decodability and takes the first file. Once visible, set Overlay with a complete three- or six-digit HEX or the native color square. Opacity ranges from 0 to 100 percent. The blend selector starts at multiply and offers multiply, screen, overlay, darken, lighten, color-dodge, color-burn, difference, exclusion, hue, saturation, color and luminosity.\n\nThe component passes the selected HEX to the layer’s background style. It divides the Opacity number by 100 for the CSS opacity value and uses the selected mode directly as mixBlendMode. The source image is displayed underneath from a browser object URL. There is no separate calculation of a final single HEX for a multicolor image and no step that encodes a flattened processed image for export.\n\nWorked example: load a decodable image, choose Overlay #FF0000, set Opacity to 40 percent and leave Blend mode at multiply. Executing the actual style expression produces background #FF0000, opacity 0.4 and mixBlendMode multiply on the overlay element. Those are the checked output properties applied over the image. The visible result depends on the source pixels and blend rendering; the tool does not report a numerical image-wide output color.\n\nOpacity zero makes that layer transparent, while 100 percent applies its selected blend contribution fully. The blend choice still matters: a fully opaque multiply layer is not equivalent to simply replacing every image pixel with its solid HEX. The selector does not include a normal mode, and the tool supplies no custom blend equation editor. Do not interpret the Opacity setting as an editable alpha channel in the original image file.\n\nThis route has no CSS code panel, Copy button, download action, screenshot export or processed-file output. Replace image changes the source file while leaving the component’s overlay settings available for the next preview. It provides no crop, zoom or region mask. Its object URL is created from the selected local file and revoked when replaced or when the relevant effect is cleaned up, rather than being a publicly shareable image URL.\n\nAn image overlay can change text readability or obscure details differently in different parts of a picture. The tool does not evaluate contrast, assign a safe text color or check color-vision distinctions. Inspect the actual use context rather than treating one blend mode as universally suitable. Invalid Overlay drafts preserve the preceding accepted HEX with a warning. There is no saved overlay collection or undo history, so record the color, percentage and mode manually when you need to reproduce a configuration outside this preview.",
     "howTo": [
-      "Upload the image that will sit under the overlay.",
-      "Choose the overlay color, its opacity, and a blend mode — multiply for depth, screen for lift, hue for recoloring.",
-      "Tune until text readability and image visibility balance, then copy the CSS recipe."
+      "Upload the image you want to preview under a color layer.",
+      "Set Overlay, Opacity and Blend mode while inspecting the image.",
+      "Record those settings manually or choose Replace image; this route has no export control."
     ],
-    "whenToUse": "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the gradient overlay generator builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
+    "whenToUse": "Use this layered preview for CSS blend exploration. {{duotone-generator|Duotone Generator}} rewrites a canvas with shadow/highlight colors, while {{image-recolor-tool|Image Recolor Tool}} applies a luminance-based tint.",
     "faqs": [
       {
-        "q": "Which blend mode should I start with?",
-        "a": "Multiply for darkening scrims, screen for lightening ones, plain normal with opacity for neutral washes. Hue recolors the photo while keeping its light structure — powerful for duotone-style effects."
+        "q": "Where is the overlay download or Copy button?",
+        "a": "This component exposes a preview and Replace image only. It has no processed-image download or CSS-copy panel."
       },
       {
-        "q": "How do I guarantee text is readable on the overlay?",
-        "a": "Tune opacity until the composite is calm, then verify the specific text/background pair with the contrast checker — the overlay's visual mood and the WCAG verdict are separate questions."
+        "q": "Does 100% opacity replace every pixel with the Overlay HEX?",
+        "a": "Blend mode remains active at full opacity. The result can still depend on the source pixels rather than becoming a plain solid fill."
       },
       {
-        "q": "Does the tool upload my image anywhere?",
-        "a": "No — the image stays in your browser; the composite is rendered locally on a canvas or with CSS, and nothing is transmitted."
+        "q": "Is normal blending available in the overlay selector?",
+        "a": "The exposed list begins with multiply and includes named blend modes, but it does not include normal."
       },
       {
-        "q": "Can I use blend modes on the image itself rather than the overlay?",
-        "a": "The generated CSS places the blend on the overlay layer, which is the robust cross-browser pattern; the preview reflects exactly that construction."
-      },
-      {
-        "q": "Does the overlay change the original file?",
-        "a": "No — the image is displayed with the layer composited on top, and the file itself is untouched. What the tool produces is the recipe: an overlay colour, an opacity and a blend mode, ready to write into CSS."
+        "q": "Does changing Overlay modify the original image file?",
+        "a": "The component displays a CSS layer above the source. It does not rewrite or save the original file’s pixel data."
       }
+    ],
+    "privacy": "The source is displayed through a browser object URL, and overlay settings become local CSS styles. This preview has no image-upload request or export operation, and it does not save a collection of overlay settings.",
+    "keywords": [
+      "overlay color generator"
     ]
   },
   {
     "slug": "duotone-generator",
-    "keywords": [
-      "duotone generator",
-      "duotone effect",
-      "duotone image",
-      "convert image to duotone",
-      "two color image effect"
-    ],
-    "intro": "The duotone generator maps an image onto a two-color gradient, replacing every pixel with a blend between a shadow colour and a highlight colour chosen by its brightness.",
-    "content": "The duotone generator takes an image and two colours — labelled Shadow and Highlight — and rebuilds the image from nothing but those two values. Upload through the dropzone and the canvas appears beside the controls; change either colour and the image is redrawn immediately. Replace image clears the file so another can be loaded.\n\nThe transformation is a gradient map, which is the defining characteristic of a duotone effect. For each pixel the tool first computes a single brightness value from the original colour, then uses that brightness as a position along a line drawn between the shadow colour and the highlight colour. Bright pixels land near the highlight, dark pixels near the shadow, and everything in between is interpolated. Nothing of the original hue survives — two photographs of the same scene lit differently will come out with the same colours if their brightness patterns match, which is why a duotone image always looks as though it was made from two inks.\n\n- The luminance figure uses the Rec.601 weights — roughly 0.299 red, 0.587 green and 0.114 blue — the same weighting older video systems used.\n- Green therefore contributes noticeably more to perceived brightness than blue, so two colours of identical intensity on screen can sit at different points on the gradient.\n- It is a good general approximation, and the one most image tooling has historically used.\n\nThe image is also scaled down to a maximum of eight hundred pixels on its longest side before it is processed. That keeps the effect responsive while dragging a colour picker, and it means the canvas you see is a working preview rather than a full-resolution render. For picking colours that is the right trade — the effect is a global mapping, so the palette decision looks the same at any size — but it does mean the canvas is not what you would want to ship to print.\n\nWhere the tool fits is quick art direction, or as a way to convert image to duotone for a set of assets that need a house style. A two color image effect like this is a reliable way to make a set of mismatched photographs feel like one family: apply the same shadow and highlight to all of them and the differences in lighting and colour cast disappear. It also works as a background treatment, pushing an image back so foreground text can sit on top without competing. Choosing the two colours is the whole craft here — a light highlight and a dark shadow give contrast, while two mid-tones give a flat, poster-like result that suits a stylised look.\n\nBe clear about the output route, because there is none built in. The result is drawn onto a canvas and there is no download button, so the way to keep it is to right-click the canvas and save the image, or capture it. Combined with the eight-hundred-pixel working size, that makes this a tool for exploring and deciding, after which the same two colours can be applied at full resolution in an image editor.",
+    "intro": "Duotone Generator remaps image brightness between two chosen endpoint colors. Shadow and Highlight affect the local canvas without producing a downloadable file.",
+    "content": "The duotone generator recolors a supplied image using Shadow and Highlight endpoints. It calculates one brightness-like value per pixel and interpolates the two selected RGB colors by that fraction. The result appears on a canvas. This is different from placing a CSS overlay over an unchanged image or extracting a palette of its existing colors; the component rewrites canvas RGB channels according to its two-color mapping.\n\nBegin the duotone treatment by selecting a source at Drop an image here, or click to upload. Once it is decoded, choose Shadow and Highlight using complete three- or six-digit HEX values or their native color squares. The canvas updates whenever either accepted endpoint changes. Choose Replace image to select a different duotone input. There is no Apply button, strength slider, endpoint swap control, Copy action or image-download button in this implementation.\n\nThe source is drawn into a canvas with its longest dimension limited to 800 pixels. Each source pixel’s fraction is (0.299 times red plus 0.587 times green plus 0.114 times blue) divided by 255. For each output channel, the method uses shadow channel plus (highlight channel minus shadow channel) times that fraction. Assigning to the clamped byte array rounds the resulting channel values. The original alpha byte is left unchanged.\n\nWorked example: choose Shadow #FF0000 and Highlight #0000FF, and supply a small opaque two-pixel image containing black followed by white. Executing the actual processing effect returns red RGB(255, 0, 0) for the black pixel and blue RGB(0, 0, 255) for the white pixel, with both alpha bytes still 255. Black’s fraction is zero and white’s is one, so this checked input reaches the two requested endpoints directly.\n\nIntermediate source pixels produce mixtures between the endpoint bytes. This weighted encoded-RGB fraction is not the gamma-linearized WCAG relative-luminance method, and the interpolation does not occur in OKLCH. Original hue is not retained: two source colors with the same weighted fraction receive the same mapped color. Choosing a lighter Shadow than Highlight also does not trigger automatic reordering; the names describe which source end is mapped, not a validated ordering of the chosen endpoint brightness.\n\nIf Shadow and Highlight are identical, every visible source pixel maps to that same RGB value while retaining its alpha. Large source images lose detail through downscaling before the mapping. The two chosen endpoints remain the same while the sample detail changes. The page supplies no crop, zoom, profile conversion or histogram to inspect that process. Browser-decodable image input is required; corrupt or unsupported files are rejected by the dropzone.\n\nThe canvas preview is the only processed-image output. It is not saved back to the source file and cannot be downloaded with a built-in control on this route. The tool also does not verify text contrast over the duotone image or choose endpoints for accessibility. Check the intended use across bright and dark regions separately. An incomplete endpoint draft keeps the prior accepted value active, and there is no saved treatment history or undo list. Record the two HEX endpoints if you want to reproduce the settings in another application.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Set the Shadow colour for the darkest tones in the image.",
-      "Set the Highlight colour for the brightest tones and watch the canvas redraw.",
-      "Right-click the canvas to save the result, or reuse the same two colours at full resolution elsewhere."
+      "Upload a decodable source image.",
+      "Set Shadow and Highlight to the endpoint HEX colors and inspect the updated canvas.",
+      "Use Replace image for another source, recording the endpoints manually if you need to reproduce the treatment."
     ],
-    "whenToUse": "Use this when a set of images needs a consistent look, or when a photograph has to recede behind foreground content. Use the image recolour tool when you want to change the hue of an image while keeping its tonal structure similar to the original. When the hues should shift without collapsing to two colours, the {{image-recolor-tool|image recolor tool}} keeps the tonal structure and moves the hue instead, and a single tint over the whole frame is what the {{overlay-color-generator|overlay color generator}} previews.",
+    "whenToUse": "Use this two-endpoint mapping for a canvas treatment. {{overlay-color-generator|Overlay Color Generator}} previews CSS blending over an image, and {{image-recolor-tool|Image Recolor Tool}} maps brightness toward one tint.",
     "faqs": [
       {
-        "q": "Does any of the original colour survive?",
-        "a": "No. Each pixel keeps only its brightness, which is then mapped between your two colours. Original hues are discarded entirely."
+        "q": "What does Shadow mean if I choose a bright endpoint color?",
+        "a": "Shadow names the endpoint for source pixels whose weighted fraction is zero. The component does not force that selected color to be darker than Highlight."
       },
       {
-        "q": "Why does the image look smaller than the file I uploaded?",
-        "a": "It is scaled to a maximum of 800 pixels on the longest side before processing, so the canvas is a working preview. The colour choice transfers unchanged to a full-resolution edit."
+        "q": "Does Duotone use the WCAG luminance formula?",
+        "a": "It uses encoded-RGB weights 0.299, 0.587 and 0.114 for its mapping fraction, without WCAG gamma linearization."
       },
       {
-        "q": "How do I download the duotone image?",
-        "a": "There is no download button. Right-click the canvas and save the image, or note the two colours and apply them at full resolution in an image editor."
+        "q": "Is image transparency preserved in duotone processing?",
+        "a": "The loop changes only the RGB channels and leaves each source alpha byte unchanged."
       },
       {
-        "q": "Which colour should be the shadow?",
-        "a": "Usually the darker, more muted of the two, since it stands in for the image's dark tones. Swapping them inverts the effect and is a quick way to produce a negative-feeling variant."
-      },
-      {
-        "q": "What happens if the two colours are close in brightness?",
-        "a": "The map flattens: the image's tonal detail lives entirely in the distance between the shadow and the highlight colour, so a pair of near-matches collapses the picture towards one tone. Keeping one end clearly darker than the other is what gives the effect its depth."
+        "q": "Can I download the duotone canvas using a built-in control?",
+        "a": "The route has a preview canvas and Replace image, but no image-download or save action."
       }
+    ],
+    "privacy": "Duotone processing decodes the local file into a browser canvas and remaps its RGB bytes there. This component neither uploads the processed image nor saves a treatment history, and it exposes no download or clipboard output.",
+    "keywords": [
+      "duotone generator"
     ]
   },
   {
@@ -488,14 +451,14 @@
       "css filter for images",
       "hue rotate css filter"
     ],
-    "intro": "The CSS filter generator composes a filter() formula from five sliders — blur, brightness, contrast, saturate and hue-rotate — and previews the result live on a colour gradient.",
-    "content": "- The CSS filter generator gives you five sliders and a preview panel: blur runs from 0 to 20 pixels; brightness, contrast and saturation each run from 0 to 200 percent; hue-rotate runs from 0 to 360 degrees.\n- The preview is a fixed diagonal gradient of rose, violet and sky, chosen because it carries a wide spread of hues and mid-range tones — so every slider's effect is visible at once.\n- Under the preview, a card holds the finished declaration on a single line with a copy button.\n\nAll five functions are always printed, in a fixed order: blur, then brightness, contrast, saturate and hue-rotate. That makes the output stable and easy to diff — the string changes only where the numbers change — at the cost of being longer than a hand-written one. It also means the neutral values are spelled out, so a freshly loaded page emits filter: blur(0px) brightness(100%) contrast(100%) saturate(100%) hue-rotate(0deg). You can delete the functions you do not need once pasted.\n\nThe order is not cosmetic. CSS applies filter functions in sequence, each one receiving the output of the last, so blurring after a hue rotation is not the same operation as blurring before it. The generator fixes an order that matches how people normally reason about the stack — soften first, then adjust tone, then shift hue — and the preview reflects exactly that sequence. If you reorder the functions in your own stylesheet, expect the result to move away from what you saw here.\n\n- Hue-rotate deserves a caution, because it is the slider most likely to disappoint.\n- The rotation is a matrix approximation in RGB rather than a true conversion into a perceptual colour space, so it can nudge saturation and perceived lightness as well as hue — shifting a saturated blue by 120 degrees will not always land on the green you expect.\n- For precise hue changes a colour value is more predictable, so treat a hue rotate css filter as a quick approximation, best used on something you cannot edit such as a photograph or a third-party asset.\n\nAs a css filter for images tool, the practical workflow is to spill the values into shape here and then verify against the real asset. The preview is a gradient rather than your own image, so the last ten percent of tuning — how a particular skin tone or sky reacts — is best done in the browser's developer tools, where the same declaration can be typed into the styles panel and adjusted live. What this page gives you first is a defensible starting point and the exact syntax.\n\nA few limits belong on the label. The ranges stop at 200 percent, so extreme values cannot be expressed; grayscale, sepia, invert, drop-shadow and opacity are absent from the interface even though filter supports them; and the output is always in pixels and percentages, never in other units. Filters also create a new stacking context and can be expensive to animate on large surfaces. Within those boundaries, this is a fast way to generate css filter declarations and to see a css filter color formula settle into place before you commit it to a stylesheet.",
+    "intro": "Compose a CSS filter declaration from Blur, Brightness, Contrast, Saturate and Hue rotate. The fixed gradient preview and copied CSS use the same five-function sequence.",
+    "content": "- The CSS filter generator gives you five sliders and a preview panel: blur runs from 0 to 20 pixels; brightness, contrast and saturation each run from 0 to 200 percent; hue-rotate runs from 0 to 360 degrees.\n- The preview is a fixed diagonal gradient of rose, violet and sky, chosen because it carries a wide spread of hues and mid-range tones — so every slider's effect is visible at once.\n- Under the preview, a card holds the finished declaration on a single line with a copy button.\n\nAll five functions are always printed, in a fixed order: blur, then brightness, contrast, saturate and hue-rotate. That makes the output stable and easy to diff — the string changes only where the numbers change — at the cost of being longer than a hand-written one. It also means the neutral values are spelled out, so the checked initial-settings example emits filter: blur(0px) brightness(100%) contrast(100%) saturate(100%) hue-rotate(0deg). You can delete the functions you do not need once pasted.\n\nThe output order is fixed by this component: Blur, Brightness, Contrast, Saturate and Hue rotate. The preview applies that same serialized sequence. Filter operations are composed in order, and some combinations can change when reordered; this tool neither searches for an optimal order nor lets you rearrange it. To reproduce the preview, preserve the generated sequence when placing the declaration inside your element’s selector.\n\n- Hue-rotate deserves a caution, because it is the slider most likely to disappoint.\n- The rotation is a matrix approximation in RGB rather than a true conversion into a perceptual colour space, so it can nudge saturation and perceived lightness as well as hue — shifting a saturated blue by 120 degrees will not always land on the green you expect.\n- For precise hue changes a colour value is more predictable, so treat a hue rotate css filter as a quick approximation, best used on something you cannot edit such as a photograph or a third-party asset.\n\nFor a css filter for images workflow, adjust these controls to obtain a starting declaration, then inspect its effect on your actual asset. The preview is a gradient rather than your own image, so the last ten percent of tuning — how a particular skin tone or sky reacts — is best done in the browser's developer tools, where the same declaration can be typed into the styles panel and adjusted live. The page does not load your photo, sample a target HEX or solve for a filter that matches a chosen color. Its CSS filter color formula is assembled directly from the five displayed numbers.\n\nA few limits belong on the label. The ranges stop at 200 percent, so extreme values cannot be expressed; grayscale, sepia, invert, drop-shadow and opacity are absent from the interface even though filter supports them; and the output is always in pixels and percentages, never in other units. Filters also create a new stacking context and can be expensive to animate on large surfaces. Within those boundaries, this is a fast way to generate css filter declarations and to see a css filter color formula settle into place before you commit it to a stylesheet.",
     "howTo": [
       "Drag the five sliders to build the filter, watching the gradient preview update live.",
       "Copy the single-line declaration from the CSS card.",
       "Paste it into your stylesheet and delete any functions left at their neutral values."
     ],
-    "whenToUse": "Use this when you need a filter applied to an existing element you cannot recolour, such as a photograph or a vendor logo. Use the backdrop-filter generator when the goal is to blur or tint whatever sits behind an element instead. When the hue shift has to be precise rather than approximate, the hue rotator works on the colour itself; when the target is what sits behind an element rather than inside it, the {{css-backdrop-filter-generator|CSS backdrop filter generator}} is the sibling property.",
+    "whenToUse": "Use element filters for a treatment applied to the element’s rendered contents. {{css-backdrop-filter-generator|CSS Backdrop Filter Generator}} affects content behind a layer; {{hsl-channel-adjuster|HSL Channel Adjuster}} constructs a solid color instead of a filter stack.",
     "faqs": [
       {
         "q": "Why does the output always contain all five functions?",
@@ -517,46 +480,40 @@
         "q": "Does the filter apply to the element's children too?",
         "a": "Yes — a filter on an element affects everything painted inside it, text and images included, which is why a wrapper with a blur takes its whole contents with it. Filtering only what sits behind an element is what backdrop-filter does instead."
       }
-    ]
+    ],
+    "privacy": "Filter settings produce CSS and a local preview from in-memory slider values. This tool has no image upload or remote filter operation. Copy transfers the stylesheet declaration without storing previous configurations."
   },
   {
     "slug": "css-backdrop-filter-generator",
-    "keywords": [
-      "css backdrop filter generator",
-      "backdrop-filter blur",
-      "frosted glass css generator",
-      "backdrop filter with saturate"
-    ],
-    "intro": "The CSS backdrop filter generator pairs a blur radius with a saturation control and previews the frosted glass effect over a live background, then hands you the declaration.",
-    "content": "- Two controls do the work: a blur radius in pixels, defaulting to twelve on a scale from zero to forty, and a saturation percentage defaulting to one hundred and twenty on a scale from zero to two hundred.\n- Between them sits a live preview in which a translucent panel is laid over a coloured background, so the effect is visible as you drag rather than after a rebuild.\n- Underneath, the tool emits the finished declaration with a copy button.\n\nWhat separates backdrop-filter blur from an ordinary blur is what gets filtered. A regular blur applies to the element's own pixels and smears its content. A backdrop filter applies to whatever is painted behind the element, leaving the element itself sharp. That is why the effect behind frosted glass is the background becoming soft while any text on the glass stays crisp, and it explains the one requirement people most often miss: the element needs some transparency of its own, because an opaque surface hides the filtered backdrop entirely.\n\nThe saturation control is the part that turns a grey smear into glass. Blurring a background averages its colours, which tends to mute them, and a heavily blurred backdrop can look washed out and lifeless as a result. Pushing saturation above one hundred percent compensates by intensifying what remains visible behind the panel, so a backdrop filter with saturate above neutral keeps the colour underneath vivid rather than draining it. Dropping below one hundred percent does the opposite and is useful when the content on the glass needs to dominate.\n\nIn practice the workflow is to fix the background first and treat the panel as a layer over it, since the whole effect depends on what is behind. Then set the blur to taste: small radii give a subtle softening that reads as a tinted panel, while larger ones produce the unmistakable frosted glass look at the cost of hiding detail. Finally bring saturation in until the backdrop has some life left, checking that text on the panel is still readable against what shows through.\n\nThe uses are mostly overlays and chrome. A frosted glass css generator like this covers sticky headers that stay legible over scrolling content, modal dialogs and bottom sheets, media player controls, quick-look panels over a wallpaper, and navigation bars over hero images. The appeal in all of those cases is the same: the panel stays visually connected to what is behind it instead of cutting it off, while still separating itself enough to hold content.\n\nThere are a few limits worth knowing.\n\n- The declaration filters the backdrop rather than the element, so it cannot blur an element's own content — that needs a different property.\n- It does not create the tint either: the colour of the glass comes from a semi-transparent background of its own, which this tool does not set.\n- Large blur radii can be expensive to composite, particularly on low-powered devices, so a generous value is worth testing on the hardware that matters.\n- And no fallback is emitted, so a browser without support simply shows the unfiltered background.\n\nRead it as a css backdrop filter generator for the two numbers that matter most: how much the backdrop blurs, and how much of its colour survives. Copy the declaration, add your own translucent background, and the effect is complete, which makes this a faster way to find the right blur and saturation values than editing a stylesheet and refreshing.",
+    "intro": "CSS Backdrop Filter Generator combines blur and saturation for content behind a layer. It exports one declaration rather than a complete glass-panel design.",
+    "content": "The css backdrop filter generator previews a translucent panel over a fixed colored backdrop. Its two controls are Blur and Saturate. The CSS section shows the resulting backdrop-filter declaration and provides Copy. This route does not expose brightness, contrast, hue rotation, an uploaded image or editable background colors; those belong to other effects or filter tools rather than this two-control component.\n\nMove Blur between 0 and 40 pixels and Saturate between 0 and 200 percent. Initial values are 12 pixels and 120 percent. Each change updates the layer’s backdropFilter style and the CSS text without a Generate action. The preview’s background gradient, white translucent panel, text, dimensions and rounded corners are supplied by the component. None of those visual layout details has its own control on this page.\n\nThe source expression serializes the effects in one fixed order: backdrop-filter: blur(Blurpx) saturate(Saturate%);. It also applies that blur/saturate value to the preview layer. Blur spreads background detail, while Saturate changes the colorfulness of the backdrop content in that filter pipeline. The tool is not calculating a new solid HEX color, and its saturation number is not an OKLCH chroma coordinate or an HSL input.\n\nWorked example: use the initial Blur 12px and Saturate 120%. Running the actual CssBackdropFilter CSS expression returns backdrop-filter: blur(12px) saturate(120%);. This checked declaration is the full output. The semi-transparent white background visible behind the word Backdrop is a separate preview style, rgba(255,255,255,0.15), which is not included in the copied line. Copying the filter alone therefore does not recreate every part of the preview panel.\n\nAt Blur zero, the blur part leaves detail unblurred; Saturate 100 percent is the neutral saturation setting, and zero removes backdrop colorfulness in that effect. The controls can be changed independently, so reducing saturation does not automatically change the blur amount. The component has no reset button, presets, order switch or ability to remove one function from the emitted string; both functions remain printed even at their neutral values.\n\nPaste the copied declaration into the intended layer’s CSS rule and supply an appropriate translucent background and layout yourself. Backdrop filtering concerns what is behind the layer rather than blurring the layer’s own text. Rendering depends on the destination browser and stacking context. This generator does not emit a WebKit-prefixed duplicate, feature-detection block, fallback design or a background image. It also does not write a stylesheet file or install the effect into your project.\n\nReview text readability over the actual background content instead of assuming a blurred panel is accessible. This page has no contrast measurement, opaque fallback selector or reduced-transparency preference control. A uniform background can hide the visual effect of blur because there is little neighboring detail to spread. The current slider values are not stored as an effects history, and Copy transfers only the one declaration. Record any additional panel styling separately when recreating the preview’s overall appearance elsewhere.",
     "howTo": [
-      "Set the blur radius with the first slider, from zero to forty pixels.",
-      "Set the saturation with the second slider, from zero to two hundred percent.",
-      "Judge the effect on the sample panel over the gradient.",
-      "Copy the backdrop-filter declaration from the CSS panel."
+      "Set Blur in pixels and Saturate as a percentage.",
+      "Inspect the effect over the component’s fixed background.",
+      "Copy CSS into your target layer’s selector and add the required panel styling and fallback behavior separately."
     ],
-    "whenToUse": "Use it to find a blur and saturation pair for frosted panels, sticky headers, modals and media controls. Use the distinct glassmorphism and frosted glass generators when you want the complete panel recipe with its tint rather than just the filter. When the whole panel should be generated rather than just the filter, the {{glassmorphism-generator|glassmorphism generator}} writes the tint, border and radius alongside the blur; when the element's own content should be blurred instead, the {{css-filter-generator|CSS filter generator}} is the other property.",
+    "whenToUse": "Use this two-effect route for a backdrop filter declaration. {{glassmorphism-generator|Glassmorphism Generator}} also exports tint, border and radius styling, while {{css-filter-generator|CSS Filter Generator}} filters an element itself with more controls.",
     "faqs": [
       {
-        "q": "What do the two controls change?",
-        "a": "Blur sets how much the background behind the element is smeared, from zero to forty pixels. Saturation adjusts how much of that backdrop's colour survives, from zero to two hundred percent."
+        "q": "Does backdrop Blur blur the layer’s own text?",
+        "a": "The component uses backdrop-filter for the content behind its layer. It does not emit filter: blur for the text element itself."
       },
       {
-        "q": "Why does the effect not appear on my element?",
-        "a": "Because the element is opaque. A backdrop filter applies to what is painted behind it, so the element needs some transparency or the filtered backdrop is hidden."
+        "q": "Why does copying the backdrop line not reproduce the white panel?",
+        "a": "The preview separately sets a translucent white background and layout styles. Only the backdrop-filter declaration is exported."
       },
       {
-        "q": "Why pair saturation with the blur?",
-        "a": "Blurring averages a background, which tends to mute it. Raising saturation above neutral keeps the backdrop vivid behind the panel instead of washing it out."
+        "q": "Can I add brightness or hue rotation here?",
+        "a": "The exposed controls are Blur and Saturate only. Both stay in a fixed order in the emitted declaration."
       },
       {
-        "q": "Does it give me the frosted panel's colour?",
-        "a": "No. The declaration covers the filter only. The tint of the glass comes from a semi-transparent background you set yourself, which the preview does not include."
-      },
-      {
-        "q": "What should the element's own background be?",
-        "a": "Something semi-transparent: the filter has no tint of its own, so the panel's colour comes from a background value you set on the element. A translucent white, or black at low alpha, is the usual pairing with a saturated blur."
+        "q": "Does the backdrop export include a prefixed fallback?",
+        "a": "This component prints one unprefixed backdrop-filter line. It does not generate a compatibility wrapper or alternate fallback design."
       }
+    ],
+    "privacy": "Backdrop slider values are serialized in the page, without reading an image or sending settings to an effects service. Copy transfers the one CSS declaration, and this component saves no prior filter configurations.",
+    "keywords": [
+      "css backdrop filter generator"
     ]
   }
 ]

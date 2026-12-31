@@ -10,173 +10,145 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_12: Record<string, ToolSeo> = {
   "contrast-checker": {
+    privacy: "Text and Background are used for calculations in page state without a pair-submission request. This checker has no result history, report storage or clipboard control.",
     keywords: [
       "contrast checker",
-      "wcag contrast ratio",
-      "aa and aaa contrast",
-      "text and background contrast",
     ],
     intro:
-      "Contrast Checker takes a text color and a background color and reports the WCAG contrast ratio between them, together with the four pass-or-fail verdicts that follow from that one number.",
+      "Contrast Checker evaluates Text and Background against four fixed text-contrast checks. It compares the raw ratio and truncates only the number shown in the interface.",
     content:
-      "Contrast Checker takes a text color and a background color and reports the WCAG contrast ratio between them, together with the four pass-or-fail verdicts that follow from that one number. The preview block renders your pair as a large heading above smaller body text, so the verdicts can be read directly against the thing they are judging. Because both AA and AAA contrast levels are decided from that one pair, the page doubles as a combined text and background contrast report rather than a test of a single threshold.\n\nEverything is decided from the single ratio the tool prints, and every threshold is shown at once instead of one level at a time:\n\n- WCAG AA, normal text — 4.5 to 1, the baseline for running body copy, and the ratio most teams treat as the shipping gate.\n- WCAG AA, large text — 3 to 1, the relaxed level that applies to text at roughly 24px, or 18.66px when bold.\n- WCAG AAA, normal text — 7 to 1, the enhanced level for body copy.\n- WCAG AAA, large text — 4.5 to 1, the enhanced level for large type.\n\nThose thresholds all read from the same calculation, which is the standard WCAG 2.x contrast ratio. Each color is converted to sRGB, each channel is linearised out of its gamma curve, and the three linear values are weighted 0.2126 red, 0.7152 green and 0.0722 blue to give a relative luminance. The ratio is then the lighter luminance plus 0.05 divided by the darker luminance plus 0.05, which is why the scale runs from 1 to 1 for a color against itself up to 21 to 1 for pure black on pure white. This page rounds the result to two decimal places, because the thresholds sit close enough together that one decimal is not always enough to tell a pass from a fail.\n\nSome limits are worth knowing before you treat a green badge as the whole story.\n\n- The verdicts are text thresholds only. A 3 to 1 pass says a pair is acceptable for large type, and says nothing about whether the same pair can carry a paragraph.\n- Only two colors are compared. A card, border or third surface layered behind the pair is not part of the calculation.\n- Alpha is not an input. A translucent overlay has to be flattened against its real backdrop before the number means anything.\n- The ratio is a property of two colors alone. Font weight, size and antialiasing change how a pair feels in use but never move the number.\n- Non-text elements are out of scope. Component boundaries and focus rings are also judged at 3 to 1 here, but the component and focus checks exist because the conditions that make them pass are different.\n\nStart with the pair you actually intend to ship, then read the badges in order of how the text will be used. Running body copy needs the AA normal badge, headings and display type can live with AA large, and AAA is worth chasing only where the contrast it demands does not flatten the design. If a pair sits just under a threshold and the color matters, adjust the background instead of the text color: a small change in the larger area moves the ratio further and is less visible once rendered.",
+      "The contrast checker evaluates two opaque solid colors entered as Text and Background. Its result section reports one contrast ratio plus four badges: WCAG AA — Normal text, WCAG AA — Large text, WCAG AAA — Normal text and WCAG AAA — Large text. The preview contains a Large heading and smaller body text so you can inspect the pairing, but those preview elements do not change how the mathematical ratio is calculated.\n\nSet either input with its native color square or type a complete three- or six-digit HEX code. Values can include a leading hash, and shorthand expands to a full color. Accepted changes recalculate immediately, with no Check or Generate button. The fields do not accept CSS names, rgb() or hsl() expressions, or alpha-bearing HEX. There are no ratio Copy buttons, font-size inputs or automatic color adjustment controls in this specific checker.\n\nThe method converts each sRGB channel to a normalized value s between zero and one. Linearized channels use s divided by 12.92 for s at or below 0.04045, and ((s plus 0.055) divided by 1.055) raised to 2.4 otherwise. Relative luminance is 0.2126 times linear red plus 0.7152 times linear green plus 0.0722 times linear blue. Contrast is (lighter luminance plus 0.05) divided by (darker luminance plus 0.05).\n\nThe thresholds are 4.5 for AA normal text, 3 for AA large text, 7 for AAA normal text and 4.5 for AAA large text. These comparisons use the unrounded ratio. The displayed number is truncated to at most two decimal places, so a result slightly below a threshold cannot be rounded up to its passing label. Reversing the two colors preserves the numerical ratio, although their roles in an actual design still differ.\n\nWorked example: set Text to #70787D and Background to #FFFFFF. Running the tool’s own wcag function returns raw ratio 4.495179631797214: AA normal fails, AA large passes, AAA normal fails and AAA large fails. The displayed ratio is 4.49:1. This checked boundary example is why displaying 4.5 and using that rounded number for decisions would be misleading. As an endpoint check, black on white has ratio 21:1 and passes all four badges.\n\nThe checker does not inspect a rendered page, photograph, gradient or text layered over several backgrounds. If translucency or blending changes a color in your design, first determine the actual composited colors rather than entering only a nominal foreground HEX. Nor does a passing badge establish keyboard access, readable typography, color-vision distinction or every other accessibility requirement. The tool measures this pair under its solid-color assumptions.\n\nAn invalid draft stays in the input while the preview and badges retain the last accepted pair. Finish editing before recording a new result. The current values are not stored as a comparison history, and there is no one-click swap, save report or screenshot export. Use the badge appropriate to the intended text size; a passing large-text result should not be applied to normal body copy simply because the preview’s large heading looks readable.",
     howTo: [
-      { step: "Set the text color in the first swatch and the background color in the second." },
-      { step: "Read the contrast ratio printed in the second panel's title, to two decimal places." },
-      { step: "Check the four badges below it, and note which of AA and AAA your pair satisfies for normal and large text." },
-      { step: "Judge the preview block as well as the numbers, since a pair can pass at 4.5 to 1 and still read thinly at small sizes." },
+      { step: "Enter solid HEX colors in Text and Background." },
+      { step: "Read the truncated ratio and the four separate AA/AAA normal/large-text badges." },
+      { step: "Check the badge matching your intended text use, keeping the accepted HEX pair with the result." },
     ],
     whenToUse:
-      "Use the contrast checker as the general-purpose gate for a single text-and-background pair, because it answers every WCAG 2.x threshold at once and does not commit you to one level. Reach for the contrast ratio calculator when the ratio itself is the deliverable, and the WCAG 2.1 AA checker or WCAG 2.1 AAA checker when a project has already committed to one level and you want a single verdict. Pairs that involve a visible boundary rather than text belong with the UI component contrast checker and focus indicator contrast checker, and any pair you suspect survives contrast but fails real reading should go through the text readability checker, or pair it with the {{minimum-contrast-auto-fixer|minimum contrast auto-fixer}}, or pair it with the {{color-blindness-simulator|color blindness simulator}}.",
+      "Use this checker for a chosen pair. {{accessible-palette-generator|Accessible Palette Generator}} searches random foreground candidates, while {{relative-luminance-calculator|Relative Luminance Calculator}} exposes the channel and luminance calculation for one color.",
     faqs: [
       {
-        q: "Why does a pair pass AA but fail AAA?",
-        a: "The two levels gate on different numbers. AA asks for 4.5 to 1 for normal text, while AAA asks for 7 to 1, so a ratio of, say, 5.8 to 1 satisfies every AA badge and neither AAA one. The badges are computed independently from the same ratio, so nothing is inconsistent when they disagree.",
+        q: "Why does #70787D on white show 4.49 instead of 4.5?",
+        a: "Its raw ratio is about 4.49518. Display truncation keeps it below 4.5, and the unrounded comparison correctly fails AA normal and AAA large text.",
       },
       {
-        q: "My pair reads 4.4 to 1 and looks fine. Is the fail a rounding artefact?",
-        a: "No. The badge is compared against the ratio rounded to two decimals, so 4.4 to 1 is genuinely below the 4.5 threshold rather than a display shortcut. Moving either color by a few percent of lightness is usually enough to clear it.",
+        q: "Does swapping Text and Background change the contrast ratio?",
+        a: "The luminances are ordered before division, so the mathematical ratio is symmetric. The checker has no dedicated swap control.",
       },
       {
-        q: "Does the checker use the contrast ratio or the newer APCA formula?",
-        a: "It uses the WCAG 2.x contrast ratio throughout, which is the formula the AA and AAA thresholds are defined against. The label on the WCAG 3.0 APCA page makes clear that no APCA calculation happens in this tool.",
+        q: "Does a large-text Pass imply normal body text passes?",
+        a: "The requirements differ. AA large uses 3, while AA normal uses 4.5; read the appropriate separate badge.",
       },
       {
-        q: "Can I check a color with transparency in it?",
-        a: "The two swatches take solid colors, so there is no alpha channel to evaluate. Composite the translucent color onto its real backdrop first, then paste the resulting opaque color in, otherwise the ratio will be measured against a background that is not what ships.",
-      },
-      {
-        q: "Which badge should I use for a button label?",
-        a: "It depends on how the label is set. At ordinary body size the AA normal badge applies; at roughly 24px, or 18.66px bold, the AA large badge is the correct bar. The component check covers the button's own boundary, which is a separate requirement from its label.",
+        q: "Can this checker evaluate an eight-digit transparent HEX?",
+        a: "These fields accept three- and six-digit HEX only. Determine the final solid composite first when testing a translucent design.",
       },
     ],
   },
 
   "cool-color-generator": {
+    privacy: "Cool requests are generated within the component from random numbers, with only the current five results retained. Copy sends one HEX to the clipboard and does not update a stored color-history list.",
     keywords: [
       "cool color generator",
-      "cool color palette",
-      "generate a cool color scheme",
-      "cyan blue violet palette",
     ],
     intro:
-      "The cool color generator builds a five-color palette from the cool half of the wheel, drawing each swatch from the cyan, blue and violet band.",
+      "Cool Color Generator makes five independent requests inside a fixed OKLCH range. Generate cool palette replaces the set rather than adjusting a color you enter.",
     content:
-      "- The cool color generator produces a palette of five swatches drawn from the cool side of the colour wheel, and it is that restriction rather than any cleverness in the generation that defines it.\n- Press the button and the five slots are filled from a hue band running from about 180 degrees through blue and on to 280, which in plain terms means cyan, blue and violet.\n- Nothing warm can appear, however many times you press, because the warm end of the wheel is simply outside the range the generator draws from.\n- That makes it a useful escape hatch when a design needs a cool direction and you want options rather than a theory lesson.\n\nThe lightness range is mid, from about 50 to 75 percent, and saturation sits between a modest and a fairly strong level. Those bounds are what keep the output usable as a palette rather than a set of novelty colours: nothing comes out near-black or neon, so the swatches are plausible as surfaces, accents or chart series without adjustment. Each of the three properties is drawn independently for each swatch, which has a consequence worth knowing before you use the result.\n\n- That consequence is that the palette is genuinely a palette and not a ramp.\n- Because hue, lightness and saturation all vary independently, there is no guaranteed progression from light to dark, and no guarantee that the five swatches are spread out rather than clustered.\n- Press repeatedly and you will sometimes get five colours that sit very close together, and sometimes a set with a clear lead colour and four supporting tones.\n- That is the price of generating rather than curating, and it is also why the button is the whole interface: if a set does not work, generating another costs nothing.\n\nThe swatches are drawn once the page is interactive rather than baked into the markup, so a cool color palette appears on load and changes on each press. Every swatch carries its hex value and a copy button, which means the result can be lifted into a project without a second step. What you do not get is any guidance about roles: nothing in the output says which of the five should be a background and which an accent, and that assignment is the part that actually determines whether a palette works.\n\nTypical uses are starting points rather than finished schemes. It is a reasonable way to begin a dashboard, an internal tool, a technical product page or anything where the brief says cool or calm without being more specific. It is equally useful as a prompt when you are stuck on direction, because looking at five cyan and blue options side by side is faster than trying to imagine them. From there, the natural next steps are to build a ramp around the colour you choose using the shade and tint tools, and to check your chosen pairings before they are used for text.\n\nTwo limits are worth stating plainly. The generator does not check its own output: it says nothing about whether the five colours have enough contrast to be used together, so a set that looks coherent can still contain a pair that fails as text and background, and a contrast checker is the tool for that question. Nor does it produce relationships: if you need a complement or a triad rather than a range, the harmony tools compute those angles exactly.\n\nRead it as a cool color generator in the practical sense: one control, five values, all of them from the cool half of the spectrum, ready to copy. When the goal is simply to generate a cool color scheme — a cyan blue violet palette with mid lightness and moderate saturation — the value of starting here is that the whole warm end of the wheel is ruled out for you, and deciding between five options is a much smaller problem than deciding between all of them.",
+      "The cool color generator draws requested OKLCH hue angles between 180 and 280 degrees. It combines them with independently selected lightness from 0.50 to 0.75 and chroma from 0.10 to 0.20. This produces a bounded recipe of cool-oriented screen colors rather than a measured classification of a material’s temperature, an image’s white balance or a named brand’s palette.\n\nThe page starts with five swatches after initialization. Its action is Generate cool palette, and each result has Copy. There is no Color field for an anchor, hue-boundary slider, count setting or control to keep an individual slot. A press redraws every coordinate for every swatch. The grid’s order follows the generation sequence; it is not sorted into a smooth cyan-to-blue-to-purple scale or a dark-to-light ladder.\n\nThe effect calculates hue as 180 plus 100 times a random draw, lightness as 0.50 plus 0.25 times another draw, and chroma as 0.10 plus 0.10 times a third. After hue wrapping, those values form an OKLCH string for the shared toHex helper. The result is six-digit sRGB HEX. The procedure is distinct from an HSL hue sweep or reducing red bytes in a user-supplied color to make it look cooler.\n\nWorked example: controlling each random call to 0.5 requests hue 230 degrees, L 0.625 and C 0.15. Running the actual makeStyledColor effect in cool mode produces five #0096D0 swatches. They match because the controlled inputs match for each slot; duplicate results are not filtered out. Normal use has no seed field or coordinate inputs for replaying this exact test, and ordinarily the draws vary across slots.\n\nDifferent coordinate requests can round to the same HEX or yield colors close enough to be hard to distinguish. The generator enforces neither a minimum distance nor a balance of pale and dark tones. Five colors in one hue interval are not necessarily five useful adjacent chart categories. There is also no automatic choice of neutral text, surface or state colors to accompany the generated group.\n\nRequested chroma and lightness can exceed what sRGB supports at some hues, causing channel clipping during HEX formatting. The final measured coordinates may therefore move away from the requested range in perceptual terms. The interface does not report that clipping, retain wide-gamut OKLCH strings or provide printing profiles. Judge the actual HEX labels when comparing output with another tool, and compare its color model before expecting identical results from similar numeric angles.\n\nCopy transfers a single result, not the full palette or its random parameters. The component does not save older rolls or add values to Color Picker’s Recent storage, so record keepers before generating again. It has no color-vision simulation or contrast badges. Check any candidate against its real background when using it for text or icons, and use labels or patterns where color conveys meaning. If the aim is to adjust one existing color rather than discover new candidates, choose a channel or hue-adjustment workflow with an explicit base input.",
     howTo: [
-      { step: "Press the generate button to roll five colours from the cool range." },
-      { step: "Press again for a fresh roll — the set is random each time." },
-      { step: "Copy the values you want to keep before rerolling, because nothing is stored." },
-      { step: "Reach for the warm generator when the set needs the other side of the scale." },
+      { step: "Wait for the first cool-oriented swatches." },
+      { step: "Press Generate cool palette when you want a completely new set of draws." },
+      { step: "Use Copy on each HEX candidate you intend to keep." },
     ],
     whenToUse:
-      "Use it for a cool starting point — dashboards, technical products, calm interfaces — or as a prompt when you know a direction is cool but not yet which hue. Use the harmony tools when you need an exact relationship and the shade or tint generators to build a ramp from a chosen swatch. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+      "Use Cool for new candidates inside this fixed interval. {{warm-color-generator|Warm Color Generator}} samples a warmer recipe, and {{rgb-channel-adjuster|RGB Channel Adjuster}} lets you construct a particular color directly.",
     faqs: [
       {
-        q: "Why can no warm colors appear?",
-        a: "Because the generator draws its hues from a band running roughly from 180 to 280 degrees, which covers cyan, blue and violet. The warm end of the wheel is outside that range entirely.",
+        q: "Does Cool Color Generator convert an entered warm HEX?",
+        a: "The page has no input color. It independently draws five new OKLCH requests from fixed ranges.",
       },
       {
-        q: "Do the five colors form a light-to-dark ramp?",
-        a: "No. Hue, lightness and saturation are drawn independently for each swatch, so the set may be evenly spread or may cluster. It is a palette rather than a progression.",
+        q: "What is the cool recipe’s midpoint example?",
+        a: "Controlled draws of 0.5 request h 230, L 0.625 and C 0.15, which the source converts to #0096D0.",
       },
       {
-        q: "Will the colors work together for text?",
-        a: "Not automatically. The generator does not measure its own output, so check any pairing you intend for text with a contrast checker before using it.",
+        q: "Can cool candidates repeat within a generation?",
+        a: "No uniqueness check is applied, and byte formatting can map different requests to the same HEX result.",
       },
       {
-        q: "How do I get a different set?",
-        a: "Press the button. Every press redraws all five swatches, so regenerating until a set feels right is the intended way to use it and costs nothing.",
-      },
-      {
-        q: "What does the cool color generator not do?",
-        a: "Because hue, lightness and saturation all vary independently, there is no guaranteed progression from light to dark, and no guarantee that the five swatches are spread out rather than clustered. Press repeatedly and you will sometimes get five colours that sit very close together, and sometimes a set with a clear lead ",
+        q: "Can I edit the 180–280° hue range here?",
+        a: "The interval is defined in the recipe. The interface exposes generation and swatch Copy, without range controls.",
       },
     ],
   },
 
   "corporate-palette-generator": {
+    privacy: "Corporate’s current colors are computed from preset parameters in page memory. The component has no company-data upload or saved palette history; its Copy actions place chosen output text on the clipboard.",
     keywords: [
       "corporate palette generator",
-      "business color palette",
-      "low chroma blues",
-      "professional color scheme",
     ],
     intro:
-      "The corporate palette generator is built for professional color schemes: three low-chroma blues, a red and an orange, spread across a lightness ramp from 0.35 to 0.65.",
+      "Corporate Palette Generator uses the Business preset’s five hue directions. Regenerate changes chroma without checking brand identity, accessibility or status-color roles.",
     content:
-      "There is a reason enterprise design looks the way it does, and this preset encodes it: blues at 220, 200 and 240 carry the structure, a red at 0 and an orange at 30 supply the only two warm values, and chroma is rolled between 0.04 and 0.12 — low enough that nothing in the set can shout. Lightness climbs from 0.35 to 0.65 across the strip, which gives a business color palette both a surface and a light accent without straying outside the register.\n\n- Hues: blue at 220, cyan-blue at 200, indigo at 240, red at 0 and orange at 30.\n- Lightness: 0.35, 0.425, 0.5, 0.575 and 0.65.\n- Chroma: rolled per swatch inside 0.04 to 0.12 — deliberately restrained.\n- Output: five hex swatches plus a copyable block of CSS custom properties.\n\nLow chroma blues are the load-bearing part of that arrangement. Blues survive small sizes, printed reproduction, projection and colour-vision deficiency better than most families, and keeping chroma low means the palette still looks calm when it is used at scale. The single red at hue 0 exists for the opposite purpose: it is the only value in the strip that can carry a warning or a required field, and its presence is what makes the set a professional color scheme rather than a monochrome one.\n\n- Only five values, so nothing here covers error, warning, success and information states at once.\n- The red and orange are close neighbours; using both for different meanings invites confusion, so pick one as the alert colour.\n- Nothing dark enough for body text; a near-black ink is still needed.\n- No preset selector, no alpha, and no theme tokens beyond the five hex custom properties.\n\nJudged as a corporate palette generator rather than as a brand, the set has to survive two tests: small type and large surfaces. Low chroma helps with both — a blue at chroma 0.06 keeps its shape at twelve pixels and stays calm behind a wall of text, where the same hue at full saturation would look loud in one context and muddy in the other. That is the practical argument for the register.\n\nThe register is a cliché for a reason: it works where trust matters more than personality — finance, healthcare, government, enterprise software, and any product whose audience has to believe it will still exist in five years. Where the brand needs to be remembered rather than trusted, this palette will underperform by design, and the neon or Wes Anderson presets are better starting points. The dark-mode generator converts these surfaces for a night theme, the shades tools fill in the tonal steps a full status system needs, and the palette accessibility checker audits whichever values end up carrying text or icons. Treat the palette as the floor of the brand system rather than as the whole of it: the register is deliberately quiet, and anything expressive has to be added on top. One accent, chosen deliberately, is usually enough to keep it from feeling anonymous.",
+      "The corporate palette generator follows a Business preset with OKLCH hue angles 220, 200, 240, 0 and 30 degrees. It places them along a requested lightness ladder from 0.35 to 0.65 and draws chroma independently between 0.04 and 0.12. The mix contains three cool directions and two warm ones. The Corporate title describes this preset’s theme; it does not certify that the resulting colors suit an industry, organization or audience.\n\nRegenerate is the page’s main control. It replaces all five chroma draws and updates the swatches and CSS declarations together. A Copy action accompanies each HEX swatch, and another copies the CSS block. This single-preset route has no Preset dropdown, brand-name field, image input or anchor-color control. A supplied logo or business name therefore has no influence on the generated group, and the output is not extracted from a company’s official palette.\n\nThe source method assigns lightness 0.35 plus 0.30 times i divided by 4 for positions i equals 0 through 4. That yields 0.35, 0.425, 0.50, 0.575 and 0.65. Chroma follows 0.04 plus 0.08 times a random draw at each fixed hue. Those coordinates are converted from OKLCH to sRGB HEX. There is no statistical model of corporate identity or algorithm that maps an industry label to suitable color meanings.\n\nWorked example: using controlled random draws of 0.5 requests chroma 0.08 throughout. Running buildPalette with the imported Business settings produces #004357, #005B60, #34698C, #A06577 and #BB7D72. Its CSS begins --color-1: #004357; and places --color-4: #A06577; in the fourth slot. These values were checked by executing the actual helper and preset; an ordinary Regenerate press does not expose the controlled draws or a replay seed.\n\nThe copied CSS is a list of five position-based custom properties. It has no selector and no semantic token hierarchy. Insert the declarations into the intended CSS rule, then decide how the values map to your elements. A warmer swatch is not automatically an error color, and a blue-looking swatch is not automatically an information state. The generator supplies no success, warning or disabled-state contract to make those meanings reliable.\n\nModerate requested chroma does not guarantee print accuracy, color-vision distinguishability or text contrast. OKLCH requests can also be clipped during conversion to HEX, altering their final measured coordinates. There is no print-profile selection, gamut report or accessibility pass/fail result on this page. If a company already publishes required brand colors, compare the actual approved source rather than replacing it with a roll from this unrelated theme preset.\n\nFor a working interface, evaluate the copied colors at the sizes and against the backgrounds where they will appear. Check specific foreground/background pairs, and use wording or icons alongside status colors. There is no saved-palette list, undo or lock that preserves one corporate candidate while the others change. Copy a useful CSS block before pressing Regenerate again. If you need a deterministic palette derived from text, a different generator accepts a brand-name input; this preset remains independent of company names and the current date.",
     howTo: [
-      { step: "Open the page for the first professional roll." },
-      { step: "Press Regenerate to re-roll chroma while the blue-heavy hue order and the ramp stay fixed." },
-      { step: "Reserve either the red or the orange for alerts, not both." },
-      { step: "Add a near-black ink and, if needed, a tonal ladder from the shade tools." },
+      { step: "Inspect the Business preset’s initial five swatches on the Corporate page." },
+      { step: "Choose Regenerate to redraw chroma within 0.04 to 0.12." },
+      { step: "Copy the CSS declarations or a selected HEX and assign any semantic roles separately." },
     ],
     whenToUse:
-      "Use this when trust and legibility outrank memorability — finance, health, government and enterprise products. The {{dark-mode-palette-generator|dark mode palette generator}} adapts the same surfaces for a night theme, the {{color-shades-generator|shades generator}} builds the extra tonal steps a status system needs, and the palette accessibility checker audits the values that end up carrying text.",
+      "Choose Corporate for this fixed Business recipe. {{brand-palette-generator|Brand Palette Generator}} derives another palette from typed text, and {{contrast-checker|Contrast Checker}} checks a selected pair’s readability.",
     faqs: [
       {
-        q: "Why is the palette almost entirely blue?",
-        a: "Because blues hold up across sizes, printing, projection and colour-vision deficiencies, which is exactly what a palette has to do when trust is the brief. The other hues are accents rather than structure.",
+        q: "Is the Corporate output an official company palette?",
+        a: "It is generated from fixed numerical preset settings. No company’s brand documentation or logo is consulted.",
       },
       {
-        q: "Can I use both the red and the orange for different meanings?",
-        a: "Better to pick one. They sit close on the wheel and read as the same signal at small sizes, so two meanings attached to them will be confused.",
+        q: "Which controls let me choose an industry here?",
+        a: "There is no industry selector. The page exposes Regenerate for its single Business preset.",
       },
       {
-        q: "Does the set cover status colours?",
-        a: "Only partially. One alert colour is available; success and information states need extra values, usually built from the blues with the shade tools.",
+        q: "Can I treat Corporate’s warm slots as validated status colors?",
+        a: "The variables carry positional names only. The generator does not assign meanings, check color-vision separation or verify contrast for status roles.",
       },
       {
-        q: "Is a low-chroma palette boring by accident or on purpose?",
-        a: "On purpose. Restraint is what keeps a palette credible at scale and across media; a more saturated set would compete with the content it is framing.",
-      },
-      {
-        q: "Where would this palette be the wrong choice?",
-        a: "Anywhere the brand has to be remembered rather than trusted — entertainment, youth products, nightlife. Those briefs want a register with more chroma and more personality.",
+        q: "What changes when I regenerate the Business preset?",
+        a: "Each of the five chroma values is redrawn within 0.04 to 0.12. The hue sequence and requested lightness ladder remain the same.",
       },
     ],
   },
 
   "css-backdrop-filter-generator": {
+    privacy: "Backdrop slider values are serialized in the page, without reading an image or sending settings to an effects service. Copy transfers the one CSS declaration, and this component saves no prior filter configurations.",
     keywords: [
       "css backdrop filter generator",
-      "backdrop-filter blur",
-      "frosted glass css generator",
-      "backdrop filter with saturate",
     ],
     intro:
-      "The CSS backdrop filter generator pairs a blur radius with a saturation control and previews the frosted glass effect over a live background, then hands you the declaration.",
+      "CSS Backdrop Filter Generator combines blur and saturation for content behind a layer. It exports one declaration rather than a complete glass-panel design.",
     content:
-      "- Two controls do the work: a blur radius in pixels, defaulting to twelve on a scale from zero to forty, and a saturation percentage defaulting to one hundred and twenty on a scale from zero to two hundred.\n- Between them sits a live preview in which a translucent panel is laid over a coloured background, so the effect is visible as you drag rather than after a rebuild.\n- Underneath, the tool emits the finished declaration with a copy button.\n\nWhat separates backdrop-filter blur from an ordinary blur is what gets filtered. A regular blur applies to the element's own pixels and smears its content. A backdrop filter applies to whatever is painted behind the element, leaving the element itself sharp. That is why the effect behind frosted glass is the background becoming soft while any text on the glass stays crisp, and it explains the one requirement people most often miss: the element needs some transparency of its own, because an opaque surface hides the filtered backdrop entirely.\n\nThe saturation control is the part that turns a grey smear into glass. Blurring a background averages its colours, which tends to mute them, and a heavily blurred backdrop can look washed out and lifeless as a result. Pushing saturation above one hundred percent compensates by intensifying what remains visible behind the panel, so a backdrop filter with saturate above neutral keeps the colour underneath vivid rather than draining it. Dropping below one hundred percent does the opposite and is useful when the content on the glass needs to dominate.\n\nIn practice the workflow is to fix the background first and treat the panel as a layer over it, since the whole effect depends on what is behind. Then set the blur to taste: small radii give a subtle softening that reads as a tinted panel, while larger ones produce the unmistakable frosted glass look at the cost of hiding detail. Finally bring saturation in until the backdrop has some life left, checking that text on the panel is still readable against what shows through.\n\nThe uses are mostly overlays and chrome. A frosted glass css generator like this covers sticky headers that stay legible over scrolling content, modal dialogs and bottom sheets, media player controls, quick-look panels over a wallpaper, and navigation bars over hero images. The appeal in all of those cases is the same: the panel stays visually connected to what is behind it instead of cutting it off, while still separating itself enough to hold content.\n\nThere are a few limits worth knowing.\n\n- The declaration filters the backdrop rather than the element, so it cannot blur an element's own content — that needs a different property.\n- It does not create the tint either: the colour of the glass comes from a semi-transparent background of its own, which this tool does not set.\n- Large blur radii can be expensive to composite, particularly on low-powered devices, so a generous value is worth testing on the hardware that matters.\n- And no fallback is emitted, so a browser without support simply shows the unfiltered background.\n\nRead it as a css backdrop filter generator for the two numbers that matter most: how much the backdrop blurs, and how much of its colour survives. Copy the declaration, add your own translucent background, and the effect is complete, which makes this a faster way to find the right blur and saturation values than editing a stylesheet and refreshing.",
+      "The css backdrop filter generator previews a translucent panel over a fixed colored backdrop. Its two controls are Blur and Saturate. The CSS section shows the resulting backdrop-filter declaration and provides Copy. This route does not expose brightness, contrast, hue rotation, an uploaded image or editable background colors; those belong to other effects or filter tools rather than this two-control component.\n\nMove Blur between 0 and 40 pixels and Saturate between 0 and 200 percent. Initial values are 12 pixels and 120 percent. Each change updates the layer’s backdropFilter style and the CSS text without a Generate action. The preview’s background gradient, white translucent panel, text, dimensions and rounded corners are supplied by the component. None of those visual layout details has its own control on this page.\n\nThe source expression serializes the effects in one fixed order: backdrop-filter: blur(Blurpx) saturate(Saturate%);. It also applies that blur/saturate value to the preview layer. Blur spreads background detail, while Saturate changes the colorfulness of the backdrop content in that filter pipeline. The tool is not calculating a new solid HEX color, and its saturation number is not an OKLCH chroma coordinate or an HSL input.\n\nWorked example: use the initial Blur 12px and Saturate 120%. Running the actual CssBackdropFilter CSS expression returns backdrop-filter: blur(12px) saturate(120%);. This checked declaration is the full output. The semi-transparent white background visible behind the word Backdrop is a separate preview style, rgba(255,255,255,0.15), which is not included in the copied line. Copying the filter alone therefore does not recreate every part of the preview panel.\n\nAt Blur zero, the blur part leaves detail unblurred; Saturate 100 percent is the neutral saturation setting, and zero removes backdrop colorfulness in that effect. The controls can be changed independently, so reducing saturation does not automatically change the blur amount. The component has no reset button, presets, order switch or ability to remove one function from the emitted string; both functions remain printed even at their neutral values.\n\nPaste the copied declaration into the intended layer’s CSS rule and supply an appropriate translucent background and layout yourself. Backdrop filtering concerns what is behind the layer rather than blurring the layer’s own text. Rendering depends on the destination browser and stacking context. This generator does not emit a WebKit-prefixed duplicate, feature-detection block, fallback design or a background image. It also does not write a stylesheet file or install the effect into your project.\n\nReview text readability over the actual background content instead of assuming a blurred panel is accessible. This page has no contrast measurement, opaque fallback selector or reduced-transparency preference control. A uniform background can hide the visual effect of blur because there is little neighboring detail to spread. The current slider values are not stored as an effects history, and Copy transfers only the one declaration. Record any additional panel styling separately when recreating the preview’s overall appearance elsewhere.",
     howTo: [
-      { step: "Set the blur radius with the first slider, from zero to forty pixels." },
-      { step: "Set the saturation with the second slider, from zero to two hundred percent." },
-      { step: "Judge the effect on the sample panel over the gradient." },
-      { step: "Copy the backdrop-filter declaration from the CSS panel." },
+      { step: "Set Blur in pixels and Saturate as a percentage." },
+      { step: "Inspect the effect over the component’s fixed background." },
+      { step: "Copy CSS into your target layer’s selector and add the required panel styling and fallback behavior separately." },
     ],
     whenToUse:
-      "Use it to find a blur and saturation pair for frosted panels, sticky headers, modals and media controls. Use the distinct glassmorphism and frosted glass generators when you want the complete panel recipe with its tint rather than just the filter. When the whole panel should be generated rather than just the filter, the {{glassmorphism-generator|glassmorphism generator}} writes the tint, border and radius alongside the blur; when the element's own content should be blurred instead, the {{css-filter-generator|CSS filter generator}} is the other property.",
+      "Use this two-effect route for a backdrop filter declaration. {{glassmorphism-generator|Glassmorphism Generator}} also exports tint, border and radius styling, while {{css-filter-generator|CSS Filter Generator}} filters an element itself with more controls.",
     faqs: [
       {
-        q: "What do the two controls change?",
-        a: "Blur sets how much the background behind the element is smeared, from zero to forty pixels. Saturation adjusts how much of that backdrop's colour survives, from zero to two hundred percent.",
+        q: "Does backdrop Blur blur the layer’s own text?",
+        a: "The component uses backdrop-filter for the content behind its layer. It does not emit filter: blur for the text element itself.",
       },
       {
-        q: "Why does the effect not appear on my element?",
-        a: "Because the element is opaque. A backdrop filter applies to what is painted behind it, so the element needs some transparency or the filtered backdrop is hidden.",
+        q: "Why does copying the backdrop line not reproduce the white panel?",
+        a: "The preview separately sets a translucent white background and layout styles. Only the backdrop-filter declaration is exported.",
       },
       {
-        q: "Why pair saturation with the blur?",
-        a: "Blurring averages a background, which tends to mute it. Raising saturation above neutral keeps the backdrop vivid behind the panel instead of washing it out.",
+        q: "Can I add brightness or hue rotation here?",
+        a: "The exposed controls are Blur and Saturate only. Both stay in a fixed order in the emitted declaration.",
       },
       {
-        q: "Does it give me the frosted panel's colour?",
-        a: "No. The declaration covers the filter only. The tint of the glass comes from a semi-transparent background you set yourself, which the preview does not include.",
-      },
-      {
-        q: "What should the element's own background be?",
-        a: "Something semi-transparent: the filter has no tint of its own, so the panel's colour comes from a background value you set on the element. A translucent white, or black at low alpha, is the usual pairing with a saturated blur.",
+        q: "Does the backdrop export include a prefixed fallback?",
+        a: "This component prints one unprefixed backdrop-filter line. It does not generate a compatibility wrapper or alternate fallback design.",
       },
     ],
   },

@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Res, ResBox, Row, Sel, SliderNum, TextInput, fmtTrim } from "../ui";
@@ -52,7 +53,7 @@ export default function FontAccessibilityEvaluator() {
       name: "1.4.3 Contrast (minimum)",
       pass: ratio >= (large ? 3 : 4.5),
       requirement: large ? "3:1 for large text" : "4.5:1 for body text",
-      actual: `${fmtTrim(ratio, 2)}:1`,
+      actual: `${formatContrastRatio(ratio)}:1`,
       fix: ratio >= 4.5 ? "no change needed" : "darken the text or lighten the background until 4.5:1",
     },
     {
@@ -60,7 +61,7 @@ export default function FontAccessibilityEvaluator() {
       name: "1.4.6 Contrast (enhanced)",
       pass: ratio >= (large ? 4.5 : 7),
       requirement: large ? "4.5:1 for large text" : "7:1 for body text",
-      actual: `${fmtTrim(ratio, 2)}:1`,
+      actual: `${formatContrastRatio(ratio)}:1`,
       fix: ratio >= 7 ? "no change needed" : "raise the ratio to 7:1 if AAA is the target",
     },
     {
@@ -128,7 +129,7 @@ export default function FontAccessibilityEvaluator() {
         </div>
         <ResBox>
           <Res name="passed" label="Checks passed" value={`${passed} / ${checks.length}`} />
-          <Res name="ratio" label="Contrast ratio" value={`${fmtTrim(ratio, 2)}:1`} />
+          <Res name="ratio" label="Contrast ratio" value={`${formatContrastRatio(ratio)}:1`} />
           <Res name="class" label="Size class" value={large ? "large text (3:1 threshold)" : "body text (4.5:1 threshold)"} />
           <Res
             name="grade"

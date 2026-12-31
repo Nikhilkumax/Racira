@@ -2,235 +2,199 @@
   {
     "slug": "complementary-palette-generator",
     "keywords": [
-      "complementary palette generator",
-      "color and its opposite",
-      "complementary color pairs",
-      "opposite color generator"
+      "complementary palette generator"
     ],
-    "intro": "The complementary palette generator takes one base color and returns it together with its direct opposite on the wheel, exactly 180 degrees away. The result is a fixed two-color pair: the base you set, and the complement the rule derives from it.",
-    "content": "Complementary is the most decisive harmony there is: take the base hue, add 180 degrees, and the result is the color and its opposite across the wheel. The complementary palette generator performs that rotation in OKLCH, holding your base's lightness and chroma steady while the hue swings to the far side. What comes back is one of the simplest complementary color pairs available, the base and its complement, drawn as swatches you can copy straight into a stylesheet. The count is set by the rule rather than by a setting: complementary is a two-color relationship and this tool adds no third value. Nothing here is random, so the same base always returns the same pair.\n\nThe rotation happens in OKLCH, and hue is the only coordinate that moves. Lightness and chroma are taken from the base, so both halves of the pair are exactly as light and as saturated as the color you set; a complementary color pair is therefore a pure hue relationship rather than a tonal one. Because OKLCH is perceptually even, the complement lands where the eye expects it rather than where a naive RGB turn would place it, which is why the pair reads as a genuine opposite rather than a slightly tilted relative. The base always appears first in the strip, so the color you must keep is never ambiguous.\n\n- The count is fixed at two. There is no count control and no third color, however much the layout might want one.\n- Only the 180 degree relationship is available here. The analogous, triadic, tetradic and split-complementary rules each live in their own tool.\n- No contrast check. Both members inherit the same lightness, which is the exact case where text over color tends to fail, so pairings have to be verified elsewhere.\n- No ordering or sorting. The strip stays in derivation order, base first, and the two swatches are never ranked by lightness or hue.\n- No lightness or chroma controls. The only input is the base color; every tonal decision belongs to the tints or shades tools afterwards.\n\nUse the pair by assigning roles rather than splitting the space evenly. A reliable pattern keeps one member as the surface and the other as the accent, with the accent confined to a small area, because equal areas of two complements compete and only area settles that competition. Where both members have to carry text, split either one into a lightness ramp first so the pair gains depth to work with. Warning colour work, iconography and sports kits are the classic homes for the rule, since there two colours must be unmistakably distinct at a glance.\n\nAs an opposite color generator this tool gives the raw relationship in a single step, with no wheel to read and no ruler to hold. Choose a base that already sits where you want the set to live, because everything derived here arrives at the base's own weight: a mid-tone base gives a mid-tone complement and a muted base gives a muted one. Keep a note of the base you used, since the complement is reproducible from it and from nothing else.",
+    "intro": "Find the opposite requested OKLCH hue for one HEX color. The output contains the unchanged base and a calculated complement converted to sRGB HEX.",
+    "content": "The complementary palette generator produces a pair rather than a complete interface palette. The first swatch is your base, and the second comes from rotating its OKLCH hue by 180 degrees while requesting the same lightness and chroma. The pair can help explore a contrasting color direction, but the word complementary here specifies the calculation’s color space. It does not mean channel inversion, paint mixing or guaranteed text readability.\n\nEnter the starting code in Color or open the small native color chooser next to it. The text field accepts complete three- and six-digit HEX, with or without a hash. Results react to valid changes without a Generate button. Each swatch has a label and Copy button; there is no combined-palette export, editable angle or secondary input that lets you choose a different partner. The first value is preserved so you can compare the generated color with its source.\n\nThe method converts the input to OKLCH and obtains rounded coordinates: four decimal places for lightness L and chroma C, and one for hue h. It calculates the partner at (h plus 180) modulo 360 degrees. L and C are retained in that requested coordinate. The calculated partner is formatted as a six-digit sRGB HEX color, which limits the result to the RGB gamut represented by that format. No intermediate coordinate table is displayed in the tool itself.\n\nWorked example: set Color to #FF0000. The actual harmonyColors call with the complementary rule returns #FF0000 followed by #00A9DB. Red’s rounded OKLCH coordinates are approximately L 0.6280, C 0.2577 and h 29.2 degrees, making the partner’s requested hue 209.2 degrees. This is why the checked output is a blue-cyan HEX color rather than #00FFFF. Subtracting red’s RGB channels from 255 would give cyan, but that is an inversion calculation and is not the method used here.\n\nAt high chroma, the opposite OKLCH coordinate may not fit into sRGB. Conversion clips RGB channels to the allowed range instead of preserving every requested coordinate exactly. The resulting HEX color can therefore have different measured chroma, lightness or hue from the request. The tool does not display an out-of-gamut warning or offer a gamut-mapping selector. Keep the copied HEX as the actual result when comparing this tool with another calculator, and check that both calculators use the same method before treating a mismatch as an error.\n\nNeutral inputs offer little hue information to rotate. Two gray-looking outputs are possible when the base has no appreciable chroma; choosing a complement does not automatically create saturation. A base near black or white also leaves limited room for a vivid opposite at the requested lightness. The result count stays at two even if the colors look alike. There is no automatic neutral background, dark text color or semantic role assignment.\n\nComplementary hue spacing alone says nothing about the contrast ratio between the two final colors. They can be poor foreground and background partners despite their different hues. Test any text combination using the exact HEX results and intended font size in a contrast tool. If the Color field contains an unfinished draft, the previous pair remains visible beside the input error. Finish the HEX entry before copying the new pair, and save any useful result before replacing the base because this page has no history or undo control.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the two swatches: the base, then its 180° complement.",
-      "Copy the hex value from either swatch."
+      "Supply a complete HEX value in Color or choose it through the adjacent color square.",
+      "Read the base first and its calculated OKLCH complement second.",
+      "Copy the second swatch for an opposite-hue candidate, then verify any foreground/background pairing."
     ],
-    "whenToUse": "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the 10-color palette generator lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the palette sorters when the strip needs an order, or pair it with the {{brand-palette-generator|brand palette generator}}, or pair it with the {{color-format-converter|color format converter}}, or pair it with the {{corporate-palette-generator|corporate palette generator}}.",
+    "whenToUse": "Use this pair to explore a single opposite hue. For RGB channel inversion, choose {{color-inverter|Color Inverter}}; to explore two neighbors around the opposite direction, use {{split-complementary-palette-generator|Split-Complementary Palette Generator}}.",
     "faqs": [
       {
-        "q": "Why do the two colors look evenly matched in weight?",
-        "a": "By design. The rule copies the base's lightness and chroma to the complement, so only the hue changes. Vary one side's lightness with the tints or shades tools when a member has to recede."
+        "q": "Why does red produce #00A9DB as its complement?",
+        "a": "The tool rotates red’s OKLCH hue from about 29.2 to 209.2 degrees, then converts the requested color to sRGB HEX. It does not invert RGB channels or rotate HSL hue."
       },
       {
-        "q": "Can I get more than two colors from this tool?",
-        "a": "No. Complementary is a two-color relationship and the count follows from the rule, so the output is exactly the base and its opposite. For three or four colours, use the triadic or tetradic generator."
+        "q": "Is a complementary pair automatically readable as text and background?",
+        "a": "Opposite hue positions are not a contrast-ratio test, and the final colors can have insufficient luminance separation."
       },
       {
-        "q": "Is this the same as an HSL complement?",
-        "a": "Often not. This tool rotates hue in OKLCH, a perceptually uniform space, so the opposite lands where vision expects it. Tools that rotate in HSL or RGB can return a complement that looks tilted or muted."
+        "q": "Can I type a second color to compare with my base here?",
+        "a": "There is one Color input. The second swatch is calculated from it rather than entered independently."
       },
       {
-        "q": "Can I use the two colors as text and background?",
-        "a": "Check them first. Same-lightness pairs frequently miss contrast thresholds; the contrast checker returns the ratio, and the minimum contrast auto-fixer can nudge one side until it passes."
-      },
-      {
-        "q": "Which swatch is my original color?",
-        "a": "The first one, on the left, in every case. The complement always follows it, so the base you set is never ambiguous in the strip."
+        "q": "Does the complement preserve OKLCH chroma exactly in HEX?",
+        "a": "The request uses the same chroma, but conversion can clip channels for an out-of-sRGB result. The final HEX color may not retain that requested chroma."
       }
-    ]
+    ],
+    "privacy": "The complement is calculated in the page without a color-submission request. This component retains only its current input in page state and offers clipboard copying for each swatch."
   },
   {
     "slug": "analogous-palette-generator",
     "keywords": [
-      "analogous palette generator",
-      "three neighboring hues",
-      "analogous color scheme",
-      "30 degree color harmony"
+      "analogous palette generator"
     ],
-    "intro": "The analogous palette generator derives a three-color set from one base, using the base hue together with the two hues 30 degrees to either side. It is the quietest harmony here: neighbouring hues, one small step apart.",
-    "content": "An analogous palette generator builds its set from hues that sit next to each other on the wheel: the base, minus 30 degrees, and plus 30 degrees. That yields a run of three neighboring hues in which every member is a neighbour rather than an opposite, so the effect is continuity instead of contrast. The base is placed in the middle of the strip, with the two derived hues flanking it, which makes the relationship visible at a glance. The count is fixed by the rule at three, and the analogous color scheme is the gentlest set this domain produces.\n\nThe rotation is applied in OKLCH, and hue is the only coordinate that moves: lightness and chroma are carried over from the base, so all three swatches share the base's weight and differ only by hue. Keeping the weight constant is what stops the set from reading as a gradient; the 30 degree color harmony is a small hop in hue, and the uniform lightness makes the neighbours read as one family. Because OKLCH spaces hue perceptually, the minus and plus steps look evenly placed to the eye even though they are equal rotations from the base.\n\n- The spread is fixed at 30 degrees either side. There is no control for widening or narrowing the run.\n- The count is fixed at three. There is no count control and no fourth hue.\n- No contrast check. Neighbouring hues at equal lightness are the hardest set to separate for text, so pairings must be verified elsewhere.\n- No ordering or sorting. The strip keeps derivation order: minus 30, base, plus 30.\n- No lightness or chroma controls. The base is the only input, so tonal work moves to the tints and shades tools afterwards.\n\nUse the run where the palette should feel calm and continuous rather than pointed: a section background, a two-step hover, or a chart that steps gently through one family. Because neighbouring hues sit close together, the practical work is making them distinguishable. Adjacent swatches can read as one colour at small sizes, so assigning them to large, separate areas helps. If the set needs a point of emphasis, pair it with a complementary accent rather than adding a fourth neighbour, since the analogous color scheme is at its best when something else supplies the contrast.\n\nKeep a note of the base hue when the set is settled, because the whole trio is derived from it and reproducing the palette later means reproducing that one choice. A subtle palette also benefits from being tested on real content rather than the swatch strip: fill an actual surface and a real heading with the three hues, and the run either holds together as intended or shows where it needs a lightness step.\n\nThe set is also fully deterministic, which matters when a palette has to be reproduced: the same base always yields the same minus 30, base and plus 30 trio, on any machine and in any session. That makes an analogous palette generator useful for design tokens, where two neighbouring hues often serve successive states such as rest and hover, since the values can be regenerated exactly rather than eyeballed from a screenshot. Where the base is a brand colour, the derived neighbours inherit its identity automatically, so a quiet interface can be built from a single decision instead of three.",
+    "intro": "Compare a base color with two neighbors requested at minus and plus 30 degrees in OKLCH hue. The three swatches update as you change Color.",
+    "content": "The analogous palette generator places a chosen HEX base between two calculated neighbors. It is a three-position comparison of nearby OKLCH hues, with the supplied base in the middle. The tool does not select colors from a photograph or infer the mood of a project. Its output follows a specific angular rule, so it is reproducible from the same accepted input.\n\nColor is the only input on this page. Enter three or six HEX digits, optionally preceded by a hash, or use the adjacent color square. The dedicated analogous page already fixes the harmony rule; there is no angle control or menu for switching harmonies inside the tool. When the input is complete, the swatches change immediately. Each result has a six-digit HEX label and its own Copy action, which lets you take a single neighbor without exporting the whole group.\n\nFor the calculation, the base is converted to OKLCH lightness L, chroma C and hue h. The shared coordinate helper rounds L and C to four decimal places and h to one decimal place. The left neighbor requests h minus 30 degrees, and the right neighbor requests h plus 30 degrees. Hue wraps around 360 degrees, while the requested lightness and chroma are retained. Those two calculated coordinates are converted back to sRGB HEX, and the middle position retains the original base.\n\nWorked example: use #FF0000 as Color. Running the tool’s harmonyColors function with the analogous rule yields #F50084, #FF0000 and #F04600. The base hue is approximately 29.2 degrees in OKLCH, so the neighbor requests wrap to 359.2 degrees on one side and advance to 59.2 degrees on the other. These are the actual HEX results for this implementation; expecting an HSL wheel’s equally saturated pink and yellow would describe a different calculation.\n\nThe requested 30-degree offsets do not necessarily remain 30 degrees when measured from the final HEX strings. Keeping a saturated base’s lightness and chroma while rotating hue can put a neighbor outside sRGB. The HEX formatter clips channels during conversion, changing the final color’s coordinates. That is why the red example’s orange neighbor may look closer to red than the numerical offset suggests. The tool supplies no gamut report, chroma-reduction choice or alternate wide-gamut CSS output.\n\nA near-gray base presents a different limit: low chroma makes hue differences subtle, and a fully neutral base may provide little visible separation. Rotating hue does not introduce an intentional dark or light step, so the three colors can have insufficient contrast for text or chart boundaries. A harmony relationship is not an accessibility check. If you assign colors to adjacent series or interactive states, use labels, borders or other distinctions and check the actual pairings outside this generator.\n\nRead the order carefully when transferring the set. The first swatch is the negative rotation, not a darker shade; the last is the positive rotation, not a lighter tint. This page offers no locking, shuffle, saved list or palette download. Copy values before changing the base if you want to keep a comparison. An invalid draft such as #12 leaves the last accepted group visible and shows a field warning, while names and rgb() or hsl() expressions are outside the accepted HEX-only field forms.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the three swatches: the -30° hue, the base, then the +30° hue.",
-      "Copy the hex value from any swatch you want to keep."
+      "Enter the base HEX in Color; the center swatch identifies your starting value.",
+      "Compare the left neighbor at minus 30 degrees and the right neighbor at plus 30 degrees of requested OKLCH hue.",
+      "Use the desired swatch’s Copy button before trying a different base."
     ],
-    "whenToUse": "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the strip needs an order.",
+    "whenToUse": "Use adjacent hues when you want nearby color directions without an explicit lightness ramp. {{monochromatic-palette-generator|Monochromatic Palette Generator}} instead changes lightness, and {{complementary-palette-generator|Complementary Palette Generator}} explores an opposite hue.",
     "faqs": [
       {
-        "q": "Why is the base in the middle of the strip?",
-        "a": "The rule derives one hue below the base and one above, so the base naturally sits between them. It is always present, which keeps the color you must keep inside the set."
+        "q": "What is the order of the analogous swatches?",
+        "a": "The order is the minus-30-degree neighbor, your original base, then the plus-30-degree neighbor. These positions describe requested OKLCH hue, not brightness."
       },
       {
-        "q": "Can I make the neighbouring hues closer or further apart?",
-        "a": "No. The analogous color scheme is fixed at 30 degrees either side. A narrower spread would collapse towards one hue and a wider one would stop being analogous; other spreads are served by the triadic and tetradic tools."
+        "q": "Can I widen the analogous spacing to 45 degrees?",
+        "a": "The dedicated page fixes its offsets at minus and plus 30 degrees. It has no angle setting."
       },
       {
-        "q": "Why do the three colors look so similar?",
-        "a": "That is the rule working as intended. Neighbouring hues at a shared lightness read as one family. Separate them by role and area, or pull one member's lightness apart with the tints and shades tools."
+        "q": "Why do analogous colors from gray look nearly the same?",
+        "a": "The calculation retains the base chroma. A neutral or low-chroma input offers little hue distinction, so angular changes can remain visually subtle."
       },
       {
-        "q": "Is this the same as a monochromatic palette?",
-        "a": "No. Analogous varies hue and holds lightness, while the monochromatic generator does the reverse, holding hue and stepping lightness. They are two routes to a quiet palette from different axes."
-      },
-      {
-        "q": "Can the three hues carry text against each other?",
-        "a": "Rarely without help. Neighbours at equal lightness give very low contrast, so check the pair with the contrast checker and darken or lighten one side before assigning text."
+        "q": "Why is the red analogous example not an HSL red-orange-yellow sequence?",
+        "a": "This rule rotates OKLCH hue while keeping requested OKLCH lightness and chroma. Its sRGB HEX results differ from an HSL hue rotation and can also be altered by channel clipping."
       }
-    ]
+    ],
+    "privacy": "Analogous neighbors are recomputed in the page from the current HEX input. The generator does not save a comparison history; using a swatch’s Copy button places that result on the clipboard."
   },
   {
     "slug": "triadic-palette-generator",
     "keywords": [
-      "triadic palette generator",
-      "three evenly spaced colors",
-      "triadic color scheme",
-      "120 degree color harmony"
+      "triadic palette generator"
     ],
-    "intro": "The triadic palette generator builds a three-color scheme from any base: the base plus the two hues 120° and 240° away. It returns three evenly spaced colors and no more.",
-    "content": "A triadic palette generator performs the wheel's equilateral triangle: take the base, add 120 degrees, and add 240. The three resulting hues are evenly spaced, so no member of the triadic color scheme sits next to another and none dominates by geometry. The tool returns three evenly spaced colors, the base first and the two derived hues after it, with the base's lightness and chroma carried through to all three. That even spacing is the source of the set's balance, and it is the reason a triad reads as a committee of equals rather than as a pair with a spare.\n\nThe rotation runs in OKLCH, and hue is the only coordinate that changes. Lightness and chroma are read from the base, so all three swatches carry the same weight and differ only by their 120 degree color harmony positions around the wheel. Because OKLCH is perceptually even, those positions land where the eye expects the triangle to be rather than where a naive RGB rotation would scatter them. The result is the flat, poster-like set triads are known for: three evenly spaced colors held at a single tonal level.\n\n- The spacing is fixed at 120 degrees. There is no control over the triangle's size or rotation beyond choosing the base.\n- The count is fixed at three. There is no count control and no extra leg.\n- No contrast check, so equal-weight hues must be verified elsewhere before they carry text.\n- No ordering or sorting: the strip stays in derivation order, base then plus 120 then plus 240.\n- No lightness or chroma controls. The base is the only input, so ramps are built afterwards with the tints and shades tools.\n\nUse the triad where three equal voices are wanted and none should stand above the others: illustration, poster work, or a small categorical chart. In an interface, assign roles rather than areas. Let one leg take most of the surface, let a second carry the hierarchy, and save the third for the rare moment that must be found quickly, because without a role the three evenly spaced hues compete for the same job. If a palette needs four voices instead of three, the tetradic generator extends the same geometry to a rectangle; if the balance feels too broad, the split-complementary generator settles for a quieter pair.\n\nThe triangle is also the most durable of the small schemes. Because no leg is anyone's neighbour, darkening one for a night mode or desaturating another for print keeps the relationship recognisable under changes that would wreck a pair or a random set, which is why triads hold up in a design system rather than only in a single composition.\n\nThe scheme is also a natural teaching device, because the arithmetic is exact: set a primary red and the triangle lands on the yellow and blue of the school wheel, then move the base and watch all three legs rotate in lockstep. In production the same precision is what makes a triad reproducible, because the two derived hues are a fixed 120 degrees from the base, so a token set built on it can be regenerated from one value without drift. Test the triangle on real content rather than the swatch row, since three equal-weight hues read very differently once one of them is given a large surface.",
+    "intro": "Create three requested OKLCH hue positions separated by 120 degrees. The base stays first, followed by two calculated partners rendered as HEX swatches.",
+    "content": "The triadic palette generator turns one Color input into a three-position hue comparison. Its rule requests the base hue, that hue plus 120 degrees, and that hue plus 240 degrees in OKLCH. These positions divide the requested hue circle into three equal arcs. The result is a set of candidates for comparison rather than a finished theme with automatically chosen text, surface and border colors.\n\nStart with a complete HEX color in the Color field, or use its adjacent colored square to choose visually. The field accepts three or six hexadecimal digits with an optional hash. This dedicated triadic page fixes the rule and updates immediately; there is no Generate button, adjustable angle or palette-size control. Each swatch provides its own Copy button and HEX label. The base remains first even if another swatch is darker or looks more visually dominant.\n\nThe shared helper obtains OKLCH coordinates from the input, rounding lightness L and chroma C to four decimal places and hue h to one. It retains the original base string, then builds two requested colors using the same L and C at (h plus 120) modulo 360 and (h plus 240) modulo 360. Those partners are converted to sRGB HEX. The tool’s interface shows the resulting colors, not their requested coordinates or a plotted triangle.\n\nWorked example: setting Color to #FF0000 produces #FF0000, #00AE00 and #4E70FF. Running harmonyColors with the triadic rule confirms this order. Red’s rounded OKLCH hue is 29.2 degrees; the two partner requests therefore use 149.2 and 269.2 degrees at approximately L 0.6280 and C 0.2577. The green and blue HEX outputs are the conversion results for this implementation, so substituting pure #00FF00 and #0000FF would misstate what the tool actually returns.\n\nEqual requested angular gaps should not be confused with equal measured gaps in the final sRGB colors. A requested partner can exceed the gamut available to HEX, and channel clipping during conversion can alter its hue, chroma and lightness. The final swatches can therefore depart from an ideal OKLCH triangle. There is no gamut-warning marker, option to reduce chroma uniformly, or export of unmodified wide-gamut OKLCH strings on this page.\n\nThe three colors also do not come with a guarantee of equal prominence. Hue relationships do not account for the area occupied by each color, surrounding colors or the luminance differences relevant to reading text. A vivid trio can be hard to balance if all three are used at equal size. Try the copied values in their intended roles and test foreground/background pairs rather than assuming a triad supplies a safe text color. Low-chroma bases can yield three very similar-looking candidates despite the angular separation.\n\nThere are no locks, shuffle controls or saved triads. If you change Color, both partners are recalculated together. An incomplete code remains in the field as a draft while the old accepted trio remains visible, so check for an input warning before recording an output. Names such as red, functional CSS strings and eight-digit transparency codes are outside this field’s accepted forms. For a wider working palette, retain a chosen triadic candidate and develop separate lightness variations deliberately instead of expecting this three-color output to include all needed neutrals.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the three swatches: base, +120°, +240°.",
-      "Copy the hex value of any swatch."
+      "Enter your HEX anchor in Color and locate it in the first swatch.",
+      "Inspect the partners requested at plus 120 and plus 240 degrees in OKLCH hue.",
+      "Copy a triadic candidate and evaluate it alongside the actual background or neighboring colors you intend to use."
     ],
-    "whenToUse": "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the palette sorters when the strip needs an order.",
+    "whenToUse": "Choose the triad to explore three equally spaced requested hue directions. {{tetradic-palette-generator|Tetradic Palette Generator}} adds a fourth direction with 90-degree steps; {{analogous-palette-generator|Analogous Palette Generator}} stays closer to the anchor.",
     "faqs": [
       {
-        "q": "Why are the three colors equally vivid?",
-        "a": "The rule copies the base's lightness and chroma to all three legs, so the hue triangle is pure. Real interfaces usually vary lightness across the legs, and the tints and shades tools build those ramps."
+        "q": "Does this triadic generator always output pure RGB primaries?",
+        "a": "For #FF0000 it returns #FF0000, #00AE00 and #4E70FF because its rotations are in OKLCH rather than a recipe for pure RGB primaries."
       },
       {
-        "q": "Which of the three should dominate?",
-        "a": "Geometry does not decide that, usage does. A common split gives one leg the surface, one the text and one the accents, with the contrast checker confirming which legs can carry text."
+        "q": "Are triadic swatches sorted by brightness?",
+        "a": "They remain in rule order: base, plus 120 degrees and plus 240 degrees. There is no brightness sorting step."
       },
       {
-        "q": "Is this just any three colors?",
-        "a": "No. The 120 degree separation is what makes it triadic: the hues are maximally spaced for a three-color set. Three arbitrary colors share none of that balance."
+        "q": "Can I keep one triadic partner fixed while changing the base?",
+        "a": "The page recalculates both generated partners from Color and has no locking control. Copy a partner elsewhere before changing the anchor."
       },
       {
-        "q": "Can I start from a colour I already have?",
-        "a": "That is the intended flow. Set your existing brand or image colour as the base and the other two legs derive from it, keeping the scheme anchored to the colour you must keep."
-      },
-      {
-        "q": "Can I change the count to two or four?",
-        "a": "No. The triadic color scheme is three colours and the count follows from the rule, with no count control. Two legs is the complementary generator's job and four is the tetradic generator's."
+        "q": "Do the final HEX triad hues stay exactly 120 degrees apart?",
+        "a": "The requested OKLCH positions do. Conversion to sRGB can clip channels and alter the final measured hue angles, especially for saturated bases."
       }
-    ]
+    ],
+    "privacy": "The triadic component derives both partners in page state and has no saved-palette operation. Its individual Copy actions place the selected HEX result on your clipboard."
   },
   {
     "slug": "tetradic-palette-generator",
     "keywords": [
-      "tetradic palette generator",
-      "four color rectangle harmony",
-      "tetradic color scheme",
-      "double complementary palette"
+      "tetradic palette generator"
     ],
-    "intro": "The tetradic palette generator derives four hues from one base: the base plus 90°, 180° and 270°, forming the wheel's rectangle. It is the widest standard harmony here, and it returns exactly four colors.",
-    "content": "A tetradic palette generator draws the wheel's rectangle: base, base plus 90, base plus 180 and base plus 270. Read another way, that is a double complementary palette, two complementary pairs sharing one wheel, which is why the four color rectangle harmony offers more vocabulary than any other standard scheme. The richness cuts both ways, though. Four strong hues at equal weight compete, and the geometry itself gives no hierarchy to settle the fight, so this is the rule that most rewards discipline.\n\nThe rotation is applied in OKLCH, and hue is the only coordinate that moves. Lightness and chroma come from the base, so all four swatches share a single weight and differ only in where they sit on the wheel, which keeps the tetradic color scheme flat and predictable. Because OKLCH is perceptually even, the rectangle's corners land where the eye expects them. Where the base sits near the ends of the lightness range, the derived values keep its weight rather than darkening or lightening on their own.\n\n- The geometry is fixed at 90, 180 and 270 degrees. The rectangle cannot be stretched or rotated except by changing the base.\n- The count is fixed at four. There is no count control and no fifth colour.\n- No contrast check. Equal-weight hues still need verifying before they carry text.\n- No ordering or sorting: the strip keeps derivation order, base then plus 90 then plus 180 then plus 270.\n- No lightness or chroma controls. The base is the only input, so any ramps are built afterwards with the tints and shades tools.\n\nTreat the rectangle as two pairs rather than four equals. Let one complementary pair carry the dominant load, surface and primary accent, and hold the second pair in reserve for secondary accents, links and states. That reading turns the tetradic color scheme from a shouting match into a system, and it is why the double complementary palette keeps appearing in design systems that need four hue families without descending into rainbow. A rough proportion of seventy, twenty, seven and three works because the eye reads the two largest hues as structure and the two smallest as accents.\n\nFour hues is also the point at which a palette starts to need governance rather than selection. Check the arrangement against real content instead of the swatch row, because four voices only work while three of them stay quiet. If four prove one too many, the triadic generator is the same idea with a point removed, and it is usually the more manageable scheme.\n\nThe rectangle is also a useful frame for a brand system with fixed accents, because the shape is anchored to the base and the two pairs stay a known distance from the brand hue. In practice that makes it possible to reserve one pair for product surfaces and the other for marketing, without either drifting into an unrelated set. Rotating the base lets the same proportions be tried at different temperatures, so the shape can be kept while the mood is swapped, and the whole rectangle can be reproduced later from the base value alone.",
+    "intro": "Explore four OKLCH hue positions at 90-degree intervals from a HEX base. This implementation uses a square tetrad with the base followed by three calculated partners.",
+    "content": "The tetradic palette generator returns four swatches from one base Color. Its implementation is a square tetrad: the requested hue offsets are 0, 90, 180 and 270 degrees. Tetradic schemes can also describe other four-hue rectangles, but this page has no rectangle-angle control and does not choose an arbitrary spacing. Understanding that fixed square rule makes the output reproducible and explains which four directions you are comparing.\n\nSet Color with three or six HEX digits, optionally starting with a hash, or choose it through the small native color control. Four labeled swatches appear and update on every accepted change. There is no Generate button, size setting or editable secondary anchor. Copy on each swatch transfers that one value. The first position is always the original base, followed by the plus-90-degree, plus-180-degree and plus-270-degree calculations in that order.\n\nTo compute the partners, the shared color helper converts the base to OKLCH and rounds L and C to four decimal places and h to one. It retains requested lightness and chroma while wrapping h plus each offset around 360 degrees. These three requested coordinates are converted back to sRGB HEX; the base itself is not regenerated from the rounded coordinates. The four positions therefore describe a square in the requested hue space, not necessarily a perfect square when the final HEX colors are measured again.\n\nWorked example: entering #FF0000 gives #FF0000, #7B9900, #00A9DB and #A34FFF. These values were checked by running harmonyColors with the tetradic rule. The approximate base hue of 29.2 degrees produces requested partner hues of 119.2, 209.2 and 299.2 degrees. The third output is the same opposite-hue request used by the complementary rule for red. The second and fourth supply another requested opposite pair across the square.\n\nThe four results do not guarantee matched perceived saturation or brightness. High-chroma requests can fall beyond sRGB and have channels clipped when formatted as HEX. This conversion can shift the measured coordinates differently for each hue, even though all generated requests began with the same L and C. No gamut chart or warning accompanies the strip, and the tool does not lower every color’s chroma together to preserve the square inside a smaller gamut.\n\nA four-hue group can suggest multiple accents, but it does not provide neutral text or background roles automatically. Using all four colors at the same visual weight is a design decision, not a consequence of the algorithm. Try selecting a main direction and reserving others for smaller distinctions. Check any labels and backgrounds using their actual HEX values: two requested opposite pairs still say nothing about whether a text contrast threshold is met. Nearly neutral inputs can also produce four weakly differentiated or coincident-looking swatches.\n\nChanging the base replaces the three partners together; there is no per-swatch lock, reshuffle, saved set or combined export. Record the values you want before experimenting further. A partial or invalid HEX entry keeps the last valid set visible while the field shows an error. CSS names, rgb() expressions and alpha-bearing HEX are not accepted forms in this input. If another palette calculator returns a different four-color rectangle, compare its angle rule and color space before expecting identical results from this square OKLCH construction.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the four swatches: base, +90°, +180°, +270°.",
-      "Split the rectangle into two pairs and assign roles before copying values."
+      "Type a complete HEX anchor in Color or select it with the adjacent chooser.",
+      "Read the four positions as base, plus 90, plus 180 and plus 270 degrees of requested OKLCH hue.",
+      "Copy the swatches you want to retain before changing the anchor or testing a different harmony."
     ],
-    "whenToUse": "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the 10-color palette generator lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the palette sorters to expose the structure of the strip.",
+    "whenToUse": "Use the square tetrad when four requested hue directions are useful to compare. {{triadic-palette-generator|Triadic Palette Generator}} reduces the set to three directions, and {{contrast-checker|Contrast Checker}} evaluates the readability of a selected pair.",
     "faqs": [
       {
-        "q": "Why is it called a double complementary palette?",
-        "a": "Because the rectangle is two complementary pairs sharing a wheel: the base and its opposite, plus the two hues 90 degrees either side. The classic tetradic color scheme and the double complementary palette are the same shape."
+        "q": "Is this tetradic rule a square or an adjustable rectangle?",
+        "a": "It is a fixed square with offsets of 0, 90, 180 and 270 degrees in requested OKLCH hue. There is no rectangle-spacing control."
       },
       {
-        "q": "How do I keep four colors from looking chaotic?",
-        "a": "Treat them as two pairs rather than four equals. Let one pair dominate the surface and the primary accent, and keep the second pair for secondary accents so three of the four hues stay quiet."
+        "q": "Which tetradic positions form the two opposite pairs?",
+        "a": "Positions one and three request opposite hues, as do positions two and four. Final HEX coordinates can shift during conversion."
       },
       {
-        "q": "Can I adjust the angles between the four colors?",
-        "a": "No. The four color rectangle harmony is fixed at 90, 180 and 270 degrees, and only the base changes the placement. A square arrangement is the same tool started from a different hue."
+        "q": "Why is the red tetrad’s third color the complementary tool’s output?",
+        "a": "Both rules request the same plus-180-degree OKLCH partner from red. With #FF0000 as the base, that partner converts to #00A9DB."
       },
       {
-        "q": "Which of the four should carry text?",
-        "a": "Whichever the contrast checker approves against its background. Equal-weight hues rarely pass on their own, so darken one leg with the shades tool before assigning it to text."
-      },
-      {
-        "q": "Can I drop down to three colors later?",
-        "a": "Yes, and often you should. Copy the legs that earned their place into the triadic generator or the palette locker, where a smaller set is easier to govern."
+        "q": "Can Tetradic Palette Generator export a complete four-color theme?",
+        "a": "It exposes individual HEX swatches with Copy buttons. It does not assign theme roles or supply a combined theme export."
       }
-    ]
+    ],
+    "privacy": "The square tetrad is computed from the current Color input in the page. Its component does not write palette history or submit the input to an endpoint; Copy writes a single swatch to the clipboard."
   },
   {
     "slug": "split-complementary-palette-generator",
     "keywords": [
-      "split complementary palette generator",
-      "base plus two neighbors of its complement",
-      "split complementary color scheme",
-      "150 and 210 degree harmony"
+      "split complementary palette generator"
     ],
-    "intro": "The split-complementary palette generator returns three colors: the base plus the two hues 150° and 210° away, the neighbours of the base's complement. It is the softer cousin of the complementary pair.",
-    "content": "A split complementary palette generator takes the base and derives the two hues that sit either side of its opposite, at 150 and 210 degrees. In other words it is the base plus two neighbors of its complement, which gives a split complementary color scheme its characteristic tension: the same pull as a complementary pair, resolved into two supporting hues instead of one. The tool returns exactly three swatches, base first and the two derived hues after it, all at the base's own lightness and chroma. The count follows from the rule, and the 150 and 210 degree harmony is what sets it apart from its blunter relative.\n\nThe rotation happens in OKLCH, and hue is the only coordinate that moves. Lightness and chroma are read from the base, so every swatch shares one weight and the set differs only by hue. That shared weight is what keeps the two derived hues reading as support rather than as competition. Because OKLCH is perceptually even, the shoulders of the complement land where the eye expects them, so the scheme reads as a deliberate softening of the opposite rather than as three near-arbitrary hues.\n\n- The angles are fixed at 150 and 210 degrees. There is no control for widening or narrowing the split.\n- The count is fixed at three. There is no count control and no fourth hue.\n- No contrast check. The three hues sit at one lightness and usually need adjusting before they carry text.\n- No ordering or sorting: the strip keeps derivation order, base then plus 150 then plus 210.\n- No lightness or chroma controls, so the base is the only input and tonal work happens afterwards in the tints and shades tools.\n\nReach for the split when the pure complement feels too loud but a single hue feels too plain. It suits a base plus two accents that must feel related to the opposite side of the wheel without shouting, such as a primary colour with two companion accents or a headline hue with two quieter supports. Assign the base the largest area and let the derived hues share the accent work, because three equal-weight hues compete for the same space. Where all three must carry text, split one of them into a lightness ramp first.\n\nThe practical difference from a complementary pair is one of temperature and of volume. A complementary set is a duel between two colours; a split-complementary set is a base with a warm and a cool supporter, which is easier to place into a layout because the accent responsibility is divided. Keep a record of the base, since the whole trio is reproducible from that single value and the rule.\n\nThe two supporters are usually one warm and one cool, because they sit on opposite sides of the complement. That gives a split complementary color scheme a built-in temperature range that a single accent cannot provide, which is why the rule works well for editorial layouts where a headline colour needs both a highlight and a quieter counterpoint. As with every rule here the trio is deterministic, so a settled set can be regenerated for a token file rather than copied by hand.",
+    "intro": "Generate a base and two hue partners at plus 150 and plus 210 degrees in OKLCH. The three displayed HEX values follow a fixed split-complementary rule.",
+    "content": "The split complementary palette generator explores the two sides of an opposite hue instead of returning the opposite itself. Its first swatch preserves your base, followed by a partner requested at a 150-degree rotation and another at 210 degrees. The exact 180-degree complement is absent. This gives three color directions to compare without pretending the tool has assigned background, text or accent roles for you.\n\nThe only parameter is Color, entered as a complete three- or six-digit HEX value or chosen through the small browser color control. The output changes as soon as the field accepts a value. You do not need to press Generate, and there is no split-angle slider on this page. Copy buttons belong to individual swatches. If you want to keep all three, copy and record their values before editing the base; the generator does not maintain a palette history.\n\nInternally, the tool converts the base to rounded OKLCH coordinates. Lightness L and chroma C are rounded to four decimal places, while hue h is rounded to one. It forms requested colors at h plus 150 degrees and h plus 210 degrees, wrapping each angle around 360. Both requests reuse L and C. The requested hues are 30 degrees to either side of h plus 180, but conversion back to sRGB HEX can change their measured coordinates.\n\nWorked example: type #FF0000 into Color. The tool’s own harmonyColors function with the split rule returns #FF0000, #00B48C and #0090FF. The red base has a rounded OKLCH hue of 29.2 degrees, so the two requested partner hues are 179.2 and 239.2 degrees. These outputs were checked with the current shared helper. They are not an HSL red-green-blue recipe, and the central opposite from the complementary page, #00A9DB for this input, is not included in the split output.\n\nRequested lightness and chroma are shared across the two rotations, but the resulting sRGB swatches need not have identical measured lightness or chroma. Saturated OKLCH requests can fall outside the sRGB gamut and have RGB channels clipped during HEX formatting. This may make one arm of the split look stronger or more saturated than the other. The tool provides no balancing step, gamut visualization or control for lowering chroma before conversion.\n\nDo not read the three positions as a light-to-dark scale. Their order follows the base and the two angular offsets, not luminance sorting. They can all be too bright or too close in contrast for text use. A neutral base can also yield little visible separation because rotating a nearly chromaless input has little effect. The page does not guarantee three distinct, accessible or equally prominent colors, and it performs no color-vision simulation on the result.\n\nA practical use is to compare two alternative accent directions around one chosen anchor. Copy each candidate and evaluate it against the actual surfaces in your design. You can choose one arm rather than using both; the output does not prescribe proportions. For labels or chart categories, retain distinctions beyond hue alone and check the final foreground/background pairs. A partially typed HEX code leaves the last valid trio in place with a field error, so confirm the complete base before treating the visible trio as new output. Functional CSS strings and alpha HEX are not accepted inputs here.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the three swatches: base, +150°, +210°.",
-      "Copy the hex value of any swatch."
+      "Choose the anchor HEX in Color to produce the split trio immediately.",
+      "Read the first swatch as the base, then compare the plus-150-degree and plus-210-degree partners.",
+      "Copy either partner individually, or record all three before changing the anchor."
     ],
-    "whenToUse": "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the three hues need an order.",
+    "whenToUse": "This split is useful for comparing alternatives around an opposite hue. {{complementary-palette-generator|Complementary Palette Generator}} supplies only the direct opposite, while {{triadic-palette-generator|Triadic Palette Generator}} uses 120-degree spacing.",
     "faqs": [
       {
-        "q": "How is this different from a complementary pair?",
-        "a": "It replaces the single opposite with the two hues either side of it, so the contrast is spread across two supporters instead of one. The complementary generator returns the blunter two-color version."
+        "q": "Does the split-complementary trio contain the direct complement?",
+        "a": "The two generated positions use plus 150 and plus 210 degrees from the base, leaving the direct plus-180-degree position out."
       },
       {
-        "q": "Why 150 and 210 degrees?",
-        "a": "They are the two neighbours of the 180 degree complement, 30 degrees to either side. That is what makes the split complementary color scheme read as related to the opposite while staying softer."
+        "q": "Which split partner is the second swatch?",
+        "a": "The second position is the plus-150-degree OKLCH request. The third is plus 210 degrees, after hue wrapping and conversion to HEX."
       },
       {
-        "q": "Can I narrow or widen the split?",
-        "a": "No. The 150 and 210 degree harmony is fixed by the rule and only the base moves the three hues. Other spreads belong to the triadic and tetradic tools."
+        "q": "Can I make the two split arms narrower on this page?",
+        "a": "The offsets are fixed. There is no control for changing the 30-degree distance on either side of the requested opposite hue."
       },
       {
-        "q": "Which hue should dominate?",
-        "a": "Usually the base. Give it the largest area and let the two derived hues carry accents, since they sit at the same lightness and compete if given equal space."
-      },
-      {
-        "q": "Can the three colours work as text on colour?",
-        "a": "Not reliably at a shared lightness. Run the pair through the contrast checker and darken or lighten one side; the tints and shades tools make that ramp quickly."
+        "q": "Why can one split partner look stronger than the other?",
+        "a": "Both start with the same requested lightness and chroma, but different hue directions can exceed sRGB differently. Channel clipping can change the final balance."
       }
-    ]
+    ],
+    "privacy": "Split-complementary calculations use the current input within the page. No palette is saved by this component; selecting Copy transfers only the chosen swatch’s HEX string to the clipboard."
   },
   {
     "slug": "monochromatic-palette-generator",
     "keywords": [
-      "monochromatic palette generator",
-      "variations on a single hue",
-      "monochromatic color scheme",
-      "lightness steps of one hue"
+      "monochromatic palette generator"
     ],
-    "intro": "The monochromatic palette generator holds one hue and returns five lightness steps from it: the base plus two steps above and two below. It is the only harmony in this set that never rotates hue.",
-    "content": "A monochromatic palette generator does not move around the wheel at all. It holds the base's hue and chroma and walks its lightness, returning five steps: 0.30 and 0.15 below the base, the base itself in the middle, and 0.15 and 0.30 above it. That fixed set of lightness steps of one hue is what makes a monochromatic color scheme read as a single colour seen at five depths. It is the safest palette in the domain, and the one with no hue contrast at all to lean on.\n\nThe work happens in OKLCH, where lightness is a perceptual axis rather than a channel value, so the five steps look evenly spaced to the eye. Hue and chroma come straight from the base, which is why the five variations on a single hue share a temperature and a character rather than drifting into grey as they lighten. Where the base sits close to the top or bottom of the range, a step is clamped so the value stays valid; at the extremes the set compresses and one or two steps may land on the same near-white or near-black value.\n\n- The steps are fixed at 0.15 and 0.30 below and above the base. There is no control over the spacing.\n- The count is fixed at five, with no count control to add or remove a step.\n- No contrast check. Low separation is the class of problem this palette creates, so pairs must be verified elsewhere.\n- No ordering control: the strip runs darkest to lightest, with the base in the middle.\n- No hue or chroma controls. The base decides the colour, and the only thing the rule varies is how light each step is.\n\nUse the monochrome set when a single colour has to carry a whole surface: a section background through three tints, a text hierarchy, or a data chart that steps through one family. Assign roles along the lightness axis. The darkest step lands on text, the middle steps on surfaces and borders, and the lightest on backgrounds, and the palette stops needing a second hue. Because the steps share a chroma, the set keeps a consistent saturation even when a step lands near white.\n\nWhere a point of emphasis is unavoidable, bring in one accent from the complementary generator rather than adding another step, because a monochromatic color scheme has no built-in contrast to spare. Keep the base value with the palette; the five steps are reproducible from that one input and the fixed increments, which makes the set easy to recreate or hand off.\n\nGiven how much of an interface is neutral by nature, a monochrome set often covers more of a screen than any other rule. It supplies the surfaces, borders and type weights a layout already needs, and the fixed increments keep those steps consistent across components rather than re-invented on every screen. Because hue and chroma travel together, a saturated base yields saturated steps and a muted base yields a muted set, so the family keeps its character even at the pale end. As a first palette it is also the most forgiving, because there is nothing to balance between hues, only distance along one axis.",
+    "intro": "Build five OKLCH lightness variations from one HEX base. The middle swatch is the base, with two darker and two lighter calculations around it.",
+    "content": "The monochromatic palette generator makes a fixed five-color strip from the Color input. Its rule changes OKLCH lightness while carrying the base’s chroma and hue into each calculation. This is a lightness exploration rather than a search for five independently chosen colors. The original input sits in the third position, making it possible to compare the calculated steps with the value you supplied.\n\nType a complete three- or six-digit HEX code in Color, or use the colored square to choose a base visually. A complete value updates the strip immediately. There is no Generate button, harmony selector or count slider on this dedicated page. Each swatch shows a HEX label and a Copy button. The layout can wrap the five swatches into rows, but their source order remains the same: lower-lightness calculations first, the base in the center, then higher-lightness calculations.\n\nThe method first converts the base to OKLCH coordinates L, C and h. In the shared helper those coordinates are rounded to four decimal places for lightness and chroma, and one decimal place for hue. The five requested lightness values are L minus 0.30, L minus 0.15, L itself, L plus 0.15 and L plus 0.30. Calculated values are clamped between 0 and 1 before conversion to sRGB HEX. The center keeps the original base string rather than recalculating it.\n\nWorked example: entering #FF0000 returns #8E0000, #C60000, #FF0000, #FF5B48 and #FF937B in that order. These values were checked by running harmonyColors with the mono rule. The red base converts to approximately OKLCH(0.6280, 0.2577, 29.2), so the requested lightness coordinates are 0.3280, 0.4780, 0.6280, 0.7780 and 0.9280. Copying the fourth swatch therefore gives #FF5B48 as the displayed six-digit color, rather than a white-mixing percentage or an HSL instruction.\n\nHolding the requested hue and chroma does not guarantee that the final HEX colors retain exactly those coordinates. Some OKLCH coordinates lie outside sRGB; conversion to HEX clips RGB channels to their valid range. That can shift apparent hue and reduce or alter the resulting chroma. In particular, a bright saturated base can produce lighter outputs that look less saturated or more orange. The page exposes the final swatches, not a gamut warning or the intermediate OKLCH values.\n\nLightness clamping also matters near the endpoints. A very pale base has little room for two higher steps, while a very dark base has little room below it. Requested coordinates can coincide after clamping, so five positions do not promise five distinct HEX values. Neutral inputs have little chroma to carry across the steps. There is no control to widen or narrow the 0.15 spacing, replace a single swatch, or reorder the output.\n\nUse the strip to compare candidate depths for one color family, then test the exact foreground and background you plan to use. Equal differences in OKLCH lightness are not a contrast-ratio guarantee, and adjacent swatches can be unsuitable for text on each other. This page neither assigns semantic roles nor checks readability. Incomplete HEX input remains a draft with an error while the previous strip stays active; CSS color names, alpha HEX and functional color strings are not accepted by this Color field.",
     "howTo": [
-      "Set the base color with the picker or by typing a hex value.",
-      "Read the five swatches, darkest to lightest, with the base in the middle.",
-      "Copy the hex value of any step."
+      "Set Color to the HEX base whose lightness range you want to explore.",
+      "Compare the five swatches, using the third position to locate the unchanged base.",
+      "Press Copy on an individual step and check its intended text/background pairing separately."
     ],
-    "whenToUse": "Use the monochromatic generator when one hue has to do all the work and the palette should feel calm and continuous. The {{analogous-palette-generator|analogous generator}} is the neighbouring-hues alternative, the {{color-tints-generator|tints}} and {{color-shades-generator|shades}} tools build longer ramps from a single value, and the {{complementary-palette-generator|complementary generator}} supplies the one accent a monochrome set often needs. Check any text pair with the {{contrast-checker|contrast checker}}, because lightness alone carries the hierarchy here.",
+    "whenToUse": "Choose the five-step strip for a compact comparison around a base. {{color-shades-generator|Color Shades Generator}} explores the darker direction in more steps, while {{color-tints-generator|Color Tints Generator}} explores the lighter direction.",
     "faqs": [
       {
-        "q": "Why does this one return five colors while the others return two to four?",
-        "a": "Because the rule varies lightness instead of hue. Five steps, two above the base and two below, is what gives the set enough range to build a surface and a text hierarchy from one colour."
+        "q": "Which monochromatic swatch preserves my original HEX?",
+        "a": "The third of five positions is the base string. The other four are calculated from its rounded OKLCH coordinates with fixed lightness offsets."
       },
       {
-        "q": "Does the hue ever change?",
-        "a": "No. The lightness steps of one hue keep the hue and chroma fixed and move lightness only, which is why the set never drifts towards grey or towards a neighbouring hue."
+        "q": "Why can a monochromatic result shift hue after HEX conversion?",
+        "a": "Hue is held in the requested OKLCH coordinates, but a requested color outside sRGB is clipped when converted to HEX. Its final measured hue can therefore differ."
       },
       {
-        "q": "Why do some steps look almost identical near a very light base?",
-        "a": "Steps are clamped at the ends of the lightness range. A near-white base has little room above it, so the top steps compress and can land on similar values."
+        "q": "What happens to monochromatic steps above lightness 1?",
+        "a": "Calculated lightness is clamped to 1, just as values below 0 are clamped to 0. This can collapse multiple positions to the same requested endpoint."
       },
       {
-        "q": "Can I change the spacing or the number of steps?",
-        "a": "No. The increments are fixed at 0.15 and 0.30 and the count is fixed at five. For longer, finer ramps the tints and shades tools stretch a single value further."
-      },
-      {
-        "q": "Is a monochrome palette safe for text?",
-        "a": "Safer than most, but not automatically. Lightness is the only tool it has, so check the pair anyway; the contrast checker confirms whether a step can carry text against another."
+        "q": "Are the monochromatic offsets percentages of the original lightness?",
+        "a": "They are absolute OKLCH increments of 0.15 and 0.30, added to or subtracted from L. They are not 15% and 30% multipliers of the base."
       }
-    ]
+    ],
+    "privacy": "The monochromatic strip is calculated from the Color field in page state. This component has no palette-storage or upload operation; its Copy buttons write individual result strings to the clipboard."
   }
 ]

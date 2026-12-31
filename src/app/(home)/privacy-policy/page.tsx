@@ -16,7 +16,7 @@ const PrivacyPolicy = () => (
     <div className="racira-page-container py-12 prose-finance">
       <h1 className="text-4xl font-extrabold mb-8 text-foreground">Privacy Policy</h1>
 
-      <p>Last updated: December 30, 2026</p>
+      <p>Last updated: December 31, 2026</p>
 
       <p>
         At Racira, we take your privacy seriously. This policy describes what data is
@@ -73,7 +73,7 @@ const PrivacyPolicy = () => (
         locally on your device using your browser&apos;s <code>localStorage</code>,{" "}
         <code>sessionStorage</code>, <code>IndexedDB</code>, or Origin Private File System
         (OPFS) &mdash; including dark/light theme choices (<code>rc-theme</code>,{" "}
-        <code>racira-theme</code>), recently used color tools (<code>racira-recent</code>),
+        <code>racira-theme</code>), recently used colors (<code>racira-recent</code>),
         scale calculator inputs (<code>sessionStorage</code>), writing editor drafts, PDF
         viewer preferences and shortcuts (<code>pdfjs.preferences</code>,{" "}
         <code>fullWidthMode</code>), custom WASM provider settings, cached PDF fallback
@@ -89,13 +89,13 @@ const PrivacyPolicy = () => (
         administration area.
       </p>
 
-      <h2>4. Advertising</h2>
+      <h2 id="advertising">4. Advertising</h2>
       <p>
         Racira integrates Google AdSense for site verification and advertising.
         Google's advertising script loads only on eligible public pages when the
         certified Google consent integration has been enabled and its consent
         callback permits advertising. Without that configuration, advertising stays disabled.
-        the absence of a visible ad does not mean all ad-related requests are disabled.
+        The absence of a visible ad does not mean all ad-related requests are disabled.
         Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this
         website and other websites. Google&apos;s use of advertising cookies enables it and
         its partners to serve ads to you based on your visits to this site and/or other
@@ -103,9 +103,11 @@ const PrivacyPolicy = () => (
       </p>
       <p>
         When enabled, Google's certified consent message covers the EEA, UK and
-        Switzerland. Consent Mode v2 starts with ad storage, analytics storage,
-        ad user data and ad personalization denied. Google's configured consent
-        message updates these signals from your choices. The message provider
+        Switzerland. Consent Mode v2 sets ad storage, analytics storage,
+        ad user data and ad personalization to denied by default in the EEA,
+        UK and Switzerland, and to granted by default in other regions.
+        Google's configured consent message updates these signals from your
+        choices where it applies. The message provider
         receives ordinary request information such as your IP address to determine
         which message applies. Advertising scripts and the consent message do not
         load on legal, unavailable or error pages. Changing browser cookie settings or clearing site data can
@@ -118,7 +120,10 @@ const PrivacyPolicy = () => (
         <a href="https://www.google.com/settings/ads" className="text-primary hover:underline">https://www.google.com/settings/ads</a>{" "}
         or the Digital Advertising Alliance opt-out page at{" "}
         <a href="https://www.aboutads.info/choices" className="text-primary hover:underline">https://www.aboutads.info/choices</a>.
-        You can also control cookies through your browser settings.
+        When the consent integration is enabled, use the &quot;Privacy choices&quot;
+        link in the footer to reopen Google&apos;s consent message. On legal pages,
+        this link first opens the homepage so that the message does not load on
+        the legal page itself. You can also control cookies through your browser settings.
       </p>
 
       <h2>5. Third-Party Assets and Services</h2>

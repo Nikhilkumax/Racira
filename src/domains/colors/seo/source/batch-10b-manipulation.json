@@ -119,82 +119,68 @@
   },
   {
     "slug": "rgb-channel-adjuster",
-    "keywords": [
-      "rgb channel adjuster",
-      "adjust rgb values",
-      "rgb color mixer",
-      "set rgb channels",
-      "rgb value to hex"
-    ],
-    "intro": "The RGB channel adjuster sets a color by its red, green and blue values with three sliders from 0 to 255, showing the resulting hex value as you move them.",
-    "content": "- The RGB channel adjuster is three sliders and a swatch.\n- Red, green and blue each run from zero to two hundred and fifty-five, the numbers used by every eight-bit colour value on the web, and the swatch beside them updates as they move, carrying its hex value and a copy button.\n- The starting point sits at a mid blue, with the channels at their corresponding values.\n\nWorking in channels rather than with a colour picker is not simply a slower way to do the same thing — it exposes different information, and it is the only way to adjust rgb values that have been specified as numbers. A picker encourages you to hunt for a colour by eye; three numeric sliders let you see the structure of a colour directly. Raising red while the other two stay fixed shows exactly how much of the final appearance that channel is responsible for, and because the three are independent, the effect of each is isolated. That makes the tool useful for learning as much as for producing.\n\nIt is also the right interface when the numbers are the requirement. Matching a value that has been specified channel by channel — from a hardware colour profile, a firmware configuration, a serialised settings file, or a colleague's specification — is a matter of typing three integers here rather than trying to land on them with a picker. Whether a colour appeared in a screenshot slightly off, or a device needs an exact channel triple, sliders set to whole numbers give exact control where dragging in a colour field gives approximate control.\n\n- The sliders are absolute rather than relative, which is the main thing to understand about the tool's behaviour.\n- There is no way to say add twenty to red; you set red's new value.\n- That means adjustments are made by repositioning each channel and watching the swatch, which is a different mental model from the lightness, saturation and hue tools in this domain where a slider expresses a change rather than a value.\n\nA related limitation follows from working in channels: some things are easy to see and hard to name. Increasing green from a hundred and thirty to a hundred and eighty moves the colour clearly towards yellow-green, but nothing in the interface tells you what hue or saturation that represents. For calibration and matching, that is fine. For choosing a colour by intent, an HSL or perceptual tool expresses the adjustment more directly, and the format converter or the playground is the better starting point. There is also no hex input, so an existing value has to be re-created by reading its three channels and setting them — and the output shows the hex, so it is easy to check you landed on the right one.\n\nWhere it earns its place is precision work: reproducing an exact specification, debugging a colour that renders differently from the design, or teaching what each channel contributes. As an rgb color mixer it is the clearest of the mixing tools, because additive mixing of red, green and blue is literally what the three sliders are doing — pushing all three to the top gives white, pushing all three down gives black, and each pair in between produces one of the secondary colours. When the task is to set rgb channels to an exact triple, or to convert a known rgb value to hex, three sliders and a swatch do the job without any interpretation, and the channel numbers stay visible while you work rather than being hidden behind a hex field.",
+    "intro": "RGB Channel Adjuster exposes three channel sliders and a Result swatch. Each slider changes one eight-bit channel while leaving the other channel values in place.",
+    "content": "The rgb channel adjuster constructs a solid sRGB color from three controls labeled R, G and B. Their current values are printed beside the sliders, and Result displays the corresponding six-digit HEX plus a Copy button. The initial channels are R 59, G 130 and B 246. This is a channel construction tool, not a filter that adjusts an uploaded image or a HEX field that parses an existing palette.\n\nMove a slider within the range 0 to 255. The component uses the shared slider’s integer stepping for these byte values. The other channels do not change when one slider moves, so you can isolate a channel’s contribution. Results update as the values change without a Calculate action. The interface has no direct numerical text inputs, alpha control, channel-lock switches or separate Reset button. Its initial values return when a fresh component state is created.\n\nThe method passes the three current numbers to rgbToHex. That helper rounds each value to an integer, bounds it to 0 through 255, converts it to base sixteen and pads it to two digits. Concatenating red, green and blue produces #RRGGBB. This is encoding of channel values, not HSL hue rotation, gamma correction, contrast enhancement or a conversion into physical paint concentrations. The preview uses the same HEX result as the label.\n\nWorked example: set R to 255, G to 128 and B to 0. Executing the tool’s rgbToHex helper returns #ff8000, shown as #FF8000 in Result. Decimal 255 encodes as FF, 128 as 80 and zero as 00. If you keep red at 255 and blue at zero while moving green to 0, the result becomes #FF0000. Raising green to 255 instead gives #FFFF00, illustrating that the slider edits just that channel.\n\nAll channels at zero yield black #000000, and all at 255 yield white #FFFFFF. Equal nonzero channel values produce a neutral gray, with larger equal values tending toward lighter screen colors. However, equal changes in byte values are not equal changes in linear light or perceived brightness. The generator does not show linearized channels, relative luminance or a measured color-distance value beside its sliders. Use the final numeric result when making a precise comparison.\n\nThere is no field to paste a HEX or RGB expression into this particular page. To reconstruct a known #RRGGBB value, determine its three byte values and set those sliders; do not look for a nonexistent import control. Result is opaque HEX and does not include a CSS rgb() string or an alpha byte. Copy transfers the result only, rather than a saved group of channel settings or a complete stylesheet declaration.\n\nA visible color is not automatically suitable for text on a background. The component provides neither AA/AAA badges nor a chosen background against which to calculate contrast. It also makes no assertion about print output or a display’s calibration. The current slider state is not saved as a recent-color history, and no prior adjustment list or undo stack is available. Record the HEX or channel triplet before changing it if the exact combination matters.",
     "howTo": [
-      "Move the red, green and blue sliders, each from 0 to 255.",
-      "Watch the swatch change and check the hex value against the specification you are matching.",
-      "Copy the hex value once the channels are correct."
+      "Move R, G and B to the desired byte values.",
+      "Read the updated HEX in Result, checking the printed channel numbers.",
+      "Press Copy on the Result swatch to transfer that solid color."
     ],
-    "whenToUse": "Use this when a colour is specified as channel values, or when you need to see how each channel contributes. Use the OKLCH playground or an HSL tool when you want to adjust by intent — lightness, vividness or hue — rather than by number. The {{cmyk-channel-mixer|CMYK channel mixer}} edits the same colour through the ink channels, and the {{hsl-channel-adjuster|HSL channel adjuster}} works the lightness and saturation axes instead of the raw channels.",
+    "whenToUse": "Use these sliders for RGB bytes. {{hsl-channel-adjuster|HSL Channel Adjuster}} exposes hue, saturation and lightness instead, and {{relative-luminance-calculator|Relative Luminance Calculator}} reports linearized channel contributions.",
     "faqs": [
       {
-        "q": "Why 0 to 255?",
-        "a": "Because that is the range of each channel in the eight-bit colour values the web uses. Two hundred and fifty-five of each gives white, and zero of each gives black."
+        "q": "Can I paste an existing HEX into RGB Channel Adjuster?",
+        "a": "This component exposes only three sliders. It has no Color field or paste input for HEX or RGB expressions."
       },
       {
-        "q": "Can I enter a hex value and adjust from there?",
-        "a": "Not here — the sliders are the only input, so an existing colour is reproduced by setting its three channel values. The hex output lets you confirm you reached it."
+        "q": "What are the initial RGB slider values?",
+        "a": "They begin at R 59, G 130 and B 246, corresponding to the initial blue result."
       },
       {
-        "q": "Are the sliders relative or absolute?",
-        "a": "Absolute. Each sets the channel's value rather than an amount to add, so adjustments are made by repositioning a channel and watching the swatch."
+        "q": "Does raising one RGB slider change the other two?",
+        "a": "The state variables are independent. Only the selected channel is changed by its slider handler."
       },
       {
-        "q": "Why does raising green lead to yellow?",
-        "a": "Because this is additive mixing. Red and green together produce yellow, green and blue produce cyan, and red and blue produce magenta — the secondary colours of a screen."
-      },
-      {
-        "q": "Why do the sliders move the colour so unevenly?",
-        "a": "Because the sliders are absolute rather than relative and the channels are not perceptually even: green carries most of the brightness, so equal steps on the three sliders do not look like equal steps, and some colour changes are easy to hit this way while others, such as a pure hue rotation, are not."
+        "q": "Does RGB Result contain an alpha channel?",
+        "a": "The helper returns #RRGGBB with six color digits. The component has no alpha slider or transparent output."
       }
+    ],
+    "privacy": "RGB slider values are working state within this page. The Result Copy button writes the encoded HEX to the clipboard without adding it to Color Picker’s separate Recent history.",
+    "keywords": [
+      "rgb channel adjuster"
     ]
   },
   {
     "slug": "hsl-channel-adjuster",
-    "keywords": [
-      "hsl channel adjuster",
-      "adjust hue saturation lightness",
-      "hsl slider tool",
-      "edit hsl channels independently"
-    ],
-    "intro": "The HSL channel adjuster exposes the three channels separately — hue, saturation and lightness each with its own slider — so you can edit HSL channels independently and see exactly which one a color needs.",
-    "content": "- Most color pickers mix the three decisions into one gesture: drag inside a gradient and hue, saturation and lightness all move at once.\n- The HSL channel adjuster pulls them apart — three sliders, one per channel, each showing its current value — so an adjustment becomes a statement about a single axis: this color needs more lightness, and nothing else.\n\nThe discipline pays off in the fixes that one-axis thinking enables. A logo color that must stay the same hue but read lighter is a lightness slider move and nothing more; a palette member that is vivid enough but too green is a hue-only correction; a set whose members feel inconsistent is often one channel — all need the same saturation — and three sliders per color makes that pattern visible and fixable. Because each channel displays its numeric value, adjustments become reproducible: a five-point hue shift or a ten-point lightness lift is a specification, not a vibe, and can be applied to the next color identically.\n\nThe HSL model's shape is worth knowing while using it. Hue is circular — 360 degrees around the wheel — so its slider wraps; saturation runs from grey to vivid; lightness runs black through the pure hue to white, which is why its extremes look unlike the middle. The model is intuitive and imperfect — equal slider steps are not quite equal to the eye — which is where the OKLCH playground earns its keep for appearance-critical work. But for the everyday vocabulary designers and CSS share, HSL is the lingua franca, and a tool that lets you adjust hue saturation lightness as separate, named decisions is the model's natural interface.\n\nHSL is an interface over RGB rather than a perceptual model, which is exactly why it is useful for hand-editing. Hue is a dial, saturation is a dial, lightness is a dial, and the effect of each is obvious from its name, so a colour can be diagnosed in the three-channel view before anything is changed: too saturated here, marginally too dark there, hue drifting a few degrees off the intended family. That diagnosis is much faster than dragging a two-dimensional picker and watching three values move together. The caveat worth carrying is that lightness in HSL is not perceived lightness, so equal steps at different hues do not look equal, and a ramp tuned only in this space looks uneven once rendered next to a sibling ramp built in OKLCH. The channel view is the right instrument for repair; the perceptual coordinates are the right one for construction, and using both in that order keeps a palette coherent.\n\n- As an hsl slider tool it is deliberately bare: three channels, live values, instant preview.\n- The single-channel specialist tools — tints, shades, saturation adjusters, hue shift — are pre-packaged versions of one slider each; this is the whole desk, for when the fix needs edit hsl channels independently rather than one at a time.\n\nReading the channels is also the fastest way to check a value somebody else wrote, because three numbers that look wrong usually are, and the offending channel is visible immediately.",
+    "intro": "HSL Channel Adjuster converts three slider values into a Result swatch. It uses HSL coordinates, which differ from the OKLCH calculations used by several palette generators.",
+    "content": "The hsl channel adjuster builds a solid color from Hue, Saturation and Lightness. The three printed slider labels show degrees for Hue and percentages for the other two coordinates. Result displays the converted HEX value with a Copy button. Initial settings are Hue 217 degrees, Saturation 91 percent and Lightness 60 percent. The page has no image input or source HEX field to initialize those channels from another color.\n\nMove Hue between 0 and 360 degrees and Saturation or Lightness between 0 and 100 percent. Each slider advances in integer steps. Its state changes independently, and the result updates immediately without an Apply or Generate button. The interface provides no direct numeric text boxes, saved preset list or Reset control. To reproduce a particular HSL combination, use the numbers printed beside the sliders rather than guessing from the swatch alone.\n\nThe component constructs an hsl(h, s%, l%) string from the current state and passes it to the shared toHex conversion helper. This uses the color library’s HSL parsing and sRGB conversion before formatting six-digit HEX. It does not apply an OKLCH hue rotation, preserve a separate base’s chroma or adjust RGB channel bytes directly. HSL lightness is a coordinate of this model rather than WCAG relative luminance or a physical light measurement.\n\nWorked example: set Hue to 120 degrees, Saturation to 100 percent and Lightness to 50 percent. Running the same conversion expression gives #00FF00. At those settings, changing Saturation to zero yields a neutral gray rather than retaining a visible green hue. Setting Lightness to zero yields black regardless of hue and saturation, while 100 percent lightness yields white. These endpoint behaviors explain why changing Hue may appear to do nothing at some other channel settings.\n\nHue wraps around the circle: the 0-degree and 360-degree endpoints represent the same red direction when saturation and lightness permit it to be visible. There is no shortest-path animation or hue-history trail between selections. Equal degree changes also need not produce equal perceived color differences. If you compare this tool with an OKLCH-based palette, matching the numerical hue angle alone does not establish a matching color because the coordinate systems and other parameters differ.\n\nThe Result uses opaque HEX. It does not expose the generated hsl() expression as a separate copyable code row or include transparency. The text label may show uppercase while the internal formatted string is lowercase; those HEX letter cases describe the same bytes. Copy transfers the result string rather than the three-channel settings or a stylesheet declaration. There is no combined export of the slider values.\n\nHSL saturation is not a contrast guarantee, and raising HSL lightness does not certify that text is readable on a chosen surface. The page does not accept a background or compute AA/AAA results. Check the actual HEX pair when the color will carry text, an icon or a state distinction. Current settings are held only as working component state, with no saved adjustment history. Record the triplet or copy the HEX before experimenting further when reproducibility is important.",
     "howTo": [
-      "Set the hue with the first slider — the full circle runs through three hundred and sixty degrees.",
-      "Set saturation with the second slider, from grey at zero to the most vivid value at one hundred.",
-      "Set lightness with the third slider, from black through the colour to white.",
-      "Read the result swatch and copy its hex value."
+      "Set Hue in degrees and Saturation and Lightness as percentages.",
+      "Inspect Result, using the printed channel values to reproduce the color.",
+      "Copy the final HEX from the Result swatch."
     ],
-    "whenToUse": "Use this when the fix is one named channel and you want it precise and repeatable. Use the specialist single-channel tools for packaged adjustments, the OKLCH playground when perceptual evenness matters, and the converter when the result must be read out in other formats. The {{rgb-channel-adjuster|RGB channel adjuster}} edits the same colour by its channel numbers, and the {{oklch-color-playground|OKLCH playground}} is the model to reach for when adjustments have to stay perceptually even.",
+    "whenToUse": "Use HSL when those three coordinates are the input you want to control. {{rgb-channel-adjuster|RGB Channel Adjuster}} exposes byte channels, and {{oklch-color-playground|OKLCH Color Playground}} explores a different lightness/chroma/hue model.",
     "faqs": [
       {
-        "q": "Why does the lightness slider's middle look different from its ends?",
-        "a": "HSL lightness runs from black through the pure hue to white, so the middle is the vivid color and the extremes are black and white — a quirk of the model the slider makes visible."
+        "q": "Why does Hue have no visible effect at zero Saturation?",
+        "a": "Zero saturation produces neutral gray at the selected lightness, so there is no visible hue distinction to rotate."
       },
       {
-        "q": "Does the hue slider wrap around?",
-        "a": "Yes — hue is a circle of 360 degrees, so sliding past the end continues from the start. A 350-degree shift and a minus-10-degree shift are the same color."
+        "q": "Are Hue 0 and Hue 360 different colors?",
+        "a": "They are the same circular hue direction with the same saturation and lightness. Both endpoints are available on the slider."
       },
       {
-        "q": "Are equal slider steps visually equal?",
-        "a": "Not quite — HSL is intuitive but not perceptually uniform. For appearance-critical ramps, the OKLCH playground makes steps that look even."
+        "q": "Is the Lightness percentage a WCAG luminance value?",
+        "a": "HSL lightness is a different coordinate. Use a luminance calculator when you need the WCAG linear-sRGB quantity."
       },
       {
-        "q": "Can I see the HSL values as numbers?",
-        "a": "Each slider reports its channel value live, and the color's full HSL string is readable in the converter tools for copy-paste into CSS."
-      },
-      {
-        "q": "What do the three sliders change?",
-        "a": "Hue is the circular axis, running through three hundred and sixty degrees, while saturation and lightness are percentages from zero to one hundred. Each slider prints its current value, so an adjustment can be written down and reproduced, and only the moved channel changes in the result."
+        "q": "Can I copy the HSL expression from a code panel here?",
+        "a": "The component shows a HEX Result swatch only. Its internal hsl() expression is not a separate displayed code output."
       }
+    ],
+    "privacy": "The HSL expression is converted within the page from three in-memory slider values. Its Copy action transfers the HEX result, and this component does not save a channel-history list.",
+    "keywords": [
+      "hsl channel adjuster"
     ]
   },
   {
@@ -240,43 +226,35 @@
   },
   {
     "slug": "opacity-calculator",
-    "keywords": [
-      "opacity calculator",
-      "alpha blending calculator",
-      "color with transparency over background",
-      "hex with alpha",
-      "what color does 50 percent opacity look like"
-    ],
-    "intro": "The opacity calculator composites a foreground color over a background at any opacity and reports both the resulting solid color and the hex-with-alpha equivalent.",
-    "content": "The opacity calculator takes a background colour, a foreground colour and an opacity percentage, and returns the flattened result. Below the result swatch it prints a CSS declaration — the foreground colour written as an eight-digit hex value whose last two digits carry the alpha. Everything updates as the sliders and colour fields move.\n\nThe problem it solves is one of the most common sources of colour bugs in interface work. A translucent colour has no single appearance: what you see depends entirely on what is behind it. A white overlay at twenty percent over a dark header is a mid grey; the same overlay over a photograph is unpredictable. Developers write the alpha value and test it against one background, then ship it into a component that sits on another, and the result either disappears or muddy. Calculating the composite in advance turns an assumption into a number.\n\n- The arithmetic behind the flattened value is straightforward.\n- Each channel of the result is the background channel plus the difference between the foreground and background channels, scaled by the opacity.\n- At zero percent the result is exactly the background, at one hundred percent exactly the foreground, and in between it moves linearly along the line between them.\n- That linear movement in the red, green and blue channels matches how browsers composite opaque layers over each other, which is why the swatch and the browser agree rather than approximately agreeing.\n\nThe declaration underneath is the other useful half. It expresses the same colour as a single eight-digit hex value — six digits for the colour and two for the alpha — which is a portable way to write translucency when you already know the surface it will sit on. Setting that flattened value instead of a translucent one removes a dependency on the backdrop: the element will look the same whatever is behind it, which is exactly what you want for a badge, a tag or a chip that appears in several contexts.\n\nThe obvious workflow is to settle the appearance first and the notation second. Set the two colours, drag the opacity slider until the composite looks right, and then choose which of the two outputs you need: the flattened colour for a fixed surface, or the hex-with-alpha value for a translucent layer you intend to keep. Comparing the two is itself instructive — it shows how much a translucent token's appearance depends on context.\n\nTwo limits are worth knowing.\n\n- Anyone who has asked what color does 50 percent opacity look like over a given surface will recognise the problem this solves, and here it is answered exactly rather than approximately.\n- The composite is calculated in the standard eight-bit sRGB channels that browsers use by default, so it will not match an application that composites in a linear-light space; for web work that is the right choice, and for print or film pipelines it is not.\n- And there is no support for stacking several translucent layers — one foreground over one background is the whole computation, so three layers means three passes.\n\nUsed as an alpha blending calculator, it answers a question that otherwise requires a screenshot and a colour picker: what colour does this actually end up being. As a way to work out what a color with transparency over background produces, or to derive the hex with alpha that reproduces it, it is quicker than the loop of guessing, rendering and sampling.",
+    "intro": "Opacity Calculator separates a blended solid result from a translucent CSS color. Choose Background, Foreground and Opacity to inspect both representations.",
+    "content": "The opacity calculator reports how an opaque foreground color blended at a selected fraction with an opaque background becomes one solid HEX. Its Blended result contains an Effective solid color swatch. Below that, CSS shows an eight-digit HEX background declaration for the original foreground with an encoded alpha byte. These are distinct outputs: one already includes the chosen background’s contribution, while the other remains a translucent foreground color.\n\nSet Background and Foreground using their Color fields, which accept complete three- or six-digit HEX or the adjacent native chooser. Move Opacity between 0 and 100 percent in one-percent steps. Results update directly; there is no Calculate button. The Effective solid color swatch has Copy, while the CSS line has no separate Copy button. Select that line manually if you need the declaration rather than the flattened swatch value.\n\nFor each RGB channel, the blended calculation is background plus (foreground minus background) times a, where a is Opacity divided by 100. The helper rounds the result to an eight-bit byte. It uses encoded RGB interpolation rather than linear-light or OKLCH mixing. The CSS alpha byte is calculated independently by rounding 255 times a and formatting it as two hexadecimal digits. Appending that byte to foreground #RRGGBB creates #RRGGBBAA.\n\nWorked example: choose Background #FF0000, Foreground #FFFFFF and Opacity 50 percent. Running the tool’s mix function returns Effective solid color #FF8080. The CSS expression produces background: #FFFFFF80; because 127.5 rounds to alpha byte 128, or hexadecimal 80. This checked declaration is white with alpha, not the flattened pink. Its eight-bit alpha corresponds to 128/255, which is slightly above exactly one-half, so it is a quantized approximation of the slider fraction.\n\nAt zero percent, the solid result equals Background and the CSS color ends in 00. At 100 percent, the solid result equals Foreground and its CSS alpha ends in FF. When the two inputs are identical, the flattened result stays unchanged across opacity settings, although the CSS alpha byte still changes. The fields do not accept preexisting alpha values, so this is not a general compositor for two translucent layers or arbitrary multiple backgrounds.\n\nThe declaration sets a background color, not the CSS opacity property for an entire element. Applying opacity to a whole element can also affect its content and children, which is a different use. The generated line contains no selector, gradient or text-color assignment. When placed over a different underlying surface, its visible appearance can differ from Effective solid color because the tool’s selected Background is not encoded into that translucent foreground declaration.\n\nFor accessibility, check the actual flattened colors used in the final layout. This calculator provides no contrast threshold badge and does not evaluate text on images, layered filters or blend modes. Incomplete HEX drafts leave the previous accepted inputs active beside the validation message. The current two inputs and opacity setting are not saved as a sequence of calculations. Copy the solid swatch or record the CSS text before changing them, taking care to preserve which representation you intend to reuse.",
     "howTo": [
-      "Set the Background colour to the surface the element will actually sit on.",
-      "Set the Foreground colour to the translucent colour.",
-      "Drag the opacity slider until the flattened result looks right.",
-      "Copy the result as a solid colour, or the declaration underneath as a hex value with alpha."
+      "Enter the underlying Background and the desired Foreground as solid HEX colors.",
+      "Move Opacity to the foreground percentage.",
+      "Copy Effective solid color or manually select the CSS declaration, according to whether you need a flattened or translucent color."
     ],
-    "whenToUse": "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The opacity layering calculator is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
+    "whenToUse": "Use this calculator for a foreground/background blend with alpha output. {{color-mixer-2|Color Mixer}} compares two-color RGB mixtures without an alpha declaration; {{overlay-color-generator|Overlay Color Generator}} previews image overlays with blend modes.",
     "faqs": [
       {
-        "q": "What does the eight-digit hex value mean?",
-        "a": "Six digits for the colour and two for the alpha channel, which is how CSS writes a translucent colour in hex. It is the input colour, not the composite."
+        "q": "Why are Effective solid color and CSS different HEX values?",
+        "a": "The solid swatch includes the selected background. CSS retains the foreground channels and adds an alpha byte, leaving composition to its later background."
       },
       {
-        "q": "Why does the same translucent colour look different elsewhere?",
-        "a": "Because a translucent colour has no fixed appearance — it is the backdrop showing through. This calculator flattens one specific pairing so the result can be written as a solid value instead."
+        "q": "Is hexadecimal alpha 80 exactly 50%?",
+        "a": "It represents 128/255, about 50.196%. The tool rounds the slider fraction to one of 256 alpha-byte levels."
       },
       {
-        "q": "Does the composite match what the browser renders?",
-        "a": "For ordinary web work, yes. Both composite linearly in the eight-bit red, green and blue channels, so the swatch and the rendered page agree."
+        "q": "Does the CSS line set the opacity of an entire element?",
+        "a": "It sets a translucent background color. It does not emit the element-wide opacity property."
       },
       {
-        "q": "Can I stack three layers?",
-        "a": "Only one foreground over one background at a time. For a stack, calculate resulting pairs in sequence, feeding each flattened colour in as the next background."
-      },
-      {
-        "q": "Does the result account for anything below the background?",
-        "a": "No. It is a two-colour blend: the foreground is composited over the single background you set, so anything stacked underneath that background is outside the calculation. The flattened value is exact for the pair you entered."
+        "q": "Where is the opacity CSS Copy button?",
+        "a": "Only the solid swatch has Copy in this component. The CSS line must be selected and copied manually."
       }
+    ],
+    "privacy": "The opacity inputs and both representations are computed in page state. Copy on Effective solid color writes that flattened HEX value; this calculator does not store a calculation history.",
+    "keywords": [
+      "opacity calculator"
     ]
   },
   {
@@ -320,82 +298,68 @@
   },
   {
     "slug": "color-inverter",
-    "keywords": [
-      "color inverter",
-      "invert a color",
-      "invert hex color",
-      "negative color generator"
-    ],
-    "intro": "The color inverter returns the exact opposite of any color by subtracting each channel from its maximum, giving you a clean RGB negative with a copy-ready hex value.",
-    "content": "The color inverter returns the opposite of any color by subtracting each of its channels from the maximum. The result is the classic RGB negative: red becomes cyan, green becomes magenta, blue becomes yellow, and greys map to other greys. You pick a color, and the tool shows the original and the inverted value side by side with copy-ready hex, which makes it easy to use the result immediately in code or in a design file.\n\n- The arithmetic is exact and simple.\n- Each channel, from zero to two hundred and fifty-five, is subtracted from that maximum, so the red, green and blue values are mirrored around the midpoint.\n- Because each channel inverts independently, saturated colors invert to other saturated colors and neutrals stay neutral, which makes the operation predictable.\n- A very dark color inverts to a very light one and vice versa, so the luminance of the result is the mirror of the input.\n\nUse it whenever you need to invert a color as part of a technical transformation: generating a dark-theme counterpart for a light-theme value, finding the exact opposite for a debug overlay, or building a negative filter for an image pipeline. Because the operator is its own inverse, applying it twice returns the original color exactly, which makes it safe in a round trip and easy to verify by inspection rather than by trust.\n\n- The inversion is not the same as a perceptual complement, and it is worth knowing the difference.\n- Rotating hue by one hundred and eighty degrees in a perceptual space keeps lightness and saturation while swinging the hue; subtracting channels in RGB also flips the lightness, so a light blue becomes a dark yellow rather than a light orange.\n- If your goal is a harmonious opposite, a perceptual complement is usually the better choice.\n- When you specifically want the literal photographic negative, this is the invert hex color operation you want.\n\nAs a negative color generator it is a small, single-purpose tool, and that is the point. It calculates one result accurately and shows it with a copy button, with no options to misconfigure. Pair it with the color format converter when the inverted value needs to be expressed in another notation, or with the color distance calculator when you want to know how far the inversion actually moved the color in a measurable sense.\n\nBear in mind what the result is for. An inverted color is almost never a color you would choose for a design; it is a transformation step. It shows up in image-processing pipelines that build a negative filter, in test harnesses that need a guaranteed-unique color against a known background, and in dark-mode migrations, where inverting an existing light value gives a fast first draft that you then adjust by hand. Because the arithmetic is trivial to reproduce, the inverted value also makes a decent audit entry: if a stored color and its recorded negative ever stop matching, something upstream has changed the original. Treated as a starting point rather than a finished color, the inverted value saves you the arithmetic and gives you something concrete to tune.",
+    "intro": "Color Inverter computes the RGB negative of one accepted HEX value. Its Original and Inverted swatches let you compare and copy the two results.",
+    "content": "The color inverter takes one solid Color and calculates its RGB channel inverse. It displays Original on the input side and Inverted as the larger result swatch. Both have a HEX label and Copy button. This is a numerical negative of channel bytes, not a photographic inversion filter or a harmony calculation based on rotating a perceptual hue coordinate.\n\nEnter a complete three- or six-digit HEX in Color or choose through the native square. The input field accepts an optional hash and either letter case. Once accepted, the result updates immediately, with no Invert button to press. Three-digit shorthand is expanded before inversion, so #F00 follows the same channel calculation as #FF0000 and produces cyan. The page has no file upload, alpha option, inversion amount slider or choice between algorithms. It operates on one opaque color rather than every pixel of an image or an entire website’s theme.\n\nThe method converts the input to red, green and blue bytes and computes 255 minus each one. It passes those three new channel values to rgbToHex, which formats #RRGGBB. There is no gamma decoding, OKLCH conversion or lightness constraint in this inversion. Because the transformation is applied independently to each byte, a high input channel becomes low in the output and a zero channel becomes 255.\n\nWorked example: Color #123456 has channels 18, 52 and 86. Running the tool’s invertColor helper yields 237, 203 and 169, encoded as #EDCBA9. Applying that same helper to #EDCBA9 returns #123456, so the byte operation is reversible. For another endpoint, #FF0000 becomes #00FFFF: red’s 255 becomes zero and its two zero channels become 255. Those checked outputs describe RGB inversion specifically.\n\nBlack and white swap: #000000 inverts to #FFFFFF and white inverts to black. Equal-channel grays remain equal-channel grays after inversion, but integer channels have no exact self-inverse midpoint because solving x equals 255 minus x gives 127.5. For example, #808080 becomes #7F7F7F rather than staying unchanged. This small difference is expected from eight-bit encoding rather than a failed color normalization.\n\nAn inverse is not automatically a readable foreground for its original. Mid-gray inputs and their inverted grays can have very little luminance separation. The component does not calculate contrast, label accessibility or optimize a pair for text. It also does not claim that its RGB negative is the same as an OKLCH complement; a complementary palette tool may return a different opposite hue because it uses another color model and another rule.\n\nThe preview cannot predict physical ink mixtures, a camera negative’s processing or a display’s calibration. It simply renders the accepted HEX and computed HEX as screen swatches. Copying Inverted copies one color string, not a CSS filter declaration or an instruction that inverts an element’s contents. Invalid or unfinished Color drafts leave the preceding valid comparison visible with a field warning. There is no undo list, recent inversion history or combined export on this page, so record the values you need before replacing the input.",
     "howTo": [
-      "Set the colour in the field.",
-      "Read the inverted swatch beside it.",
-      "Copy the hex value for the transformation you are building.",
-      "Check the contrast if the inverted value will carry text — the inversion is arithmetic and can take the pair too close."
+      "Set Color to the solid HEX whose RGB inverse you want.",
+      "Compare Original with Inverted after the automatic calculation.",
+      "Use Copy on the desired swatch, checking contrast separately if it will be paired with another color."
     ],
-    "whenToUse": "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The complement finder produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
+    "whenToUse": "Use this inverter for the byte negative. {{complementary-palette-generator|Complementary Palette Generator}} calculates an OKLCH hue opposite, and {{contrast-checker|Contrast Checker}} measures whether an original/inverse pair is readable.",
     "faqs": [
       {
-        "q": "How is the inversion calculated?",
-        "a": "Each red, green and blue channel is subtracted from 255, so the values mirror around the midpoint. The operation is exact and lossless."
+        "q": "Does RGB inversion guarantee contrast with the original?",
+        "a": "Near-midpoint grays invert to very similar grays. The operation does not enforce a contrast threshold."
       },
       {
-        "q": "Is this the same as a complementary color?",
-        "a": "No. A perceptual complement rotates the hue while keeping lightness; inversion also flips lightness, so a light color becomes a dark opposite."
+        "q": "Why does #808080 invert to #7F7F7F?",
+        "a": "Each input byte 128 is subtracted from 255, giving 127. The exact mathematical midpoint 127.5 is not an integer RGB byte."
       },
       {
-        "q": "What happens if I invert twice?",
-        "a": "You get the original color back exactly, because the operation is its own inverse. That makes it safe to use in a round trip."
+        "q": "Will applying inversion twice recover the input?",
+        "a": "For a normalized opaque RGB byte triplet, subtracting each channel from 255 twice restores its original bytes."
       },
       {
-        "q": "Can it invert a whole image?",
-        "a": "This tool inverts a single color. The image effects section applies the same idea across every pixel for a negative filter."
-      },
-      {
-        "q": "Is an inverted colour the same as the complementary colour?",
-        "a": "No. Inversion subtracts each channel from two hundred and fifty-five, which is an arithmetic negative rather than a perceptual relationship: a mid blue inverts to a dull amber, while its complement on the wheel is a warm orange at the same lightness and chroma."
+        "q": "Can Color Inverter invert an uploaded photograph?",
+        "a": "This component has one Color field and swatch output. It has no image input or per-pixel inversion workflow."
       }
+    ],
+    "privacy": "Color Inverter calculates from its active HEX within the page. Its Copy buttons transfer individual swatch strings, without creating a stored inversion history.",
+    "keywords": [
+      "color inverter"
     ]
   },
   {
     "slug": "color-replacer",
-    "keywords": [
-      "color replacer",
-      "replace a color in an image",
-      "swap colors in a photo",
-      "recolor an image online"
-    ],
-    "intro": "The color replacer finds every pixel in an uploaded image within a tolerance of a target color and repaints it with the color you choose, live on a canvas.",
-    "content": "The color replacer does one specific job on an image: it finds the pixels that match a colour you nominate and repaints them. Upload a picture, set a target colour, choose what to replace it with, and drag a tolerance slider. The canvas beside the controls updates as you work, so the result is visible without any apply step. It is the tool for the everyday problem of a flat background that needs to be a different colour, or a logo whose one accent shade has to be swapped to match a new brand.\n\n- The matching rule is worth knowing precisely, because it explains both what the tool is good at and where it fringes.\n- A pixel is replaced when each of its red, green and blue values is individually within the tolerance of the target's corresponding channel.\n- That describes a box in colour space rather than a sphere: a colour can sit within tolerance on every channel and still be visually quite different, and two colours equidistant from the target by eye can fall on opposite sides of the boundary.\n- Raising the tolerance widens the box on all three channels at once, which is why a value that catches more of the background also starts bleeding into the subject.\n\nThe slider runs from zero, where only an exact match qualifies, up to two hundred, which is generous enough to sweep most of a scene. Starting values around the middle are usually right for a flat backdrop, and the honest way to work is to raise the tolerance until the background is covered and then back off a step or two as soon as the subject starts losing pixels. Because the swap runs on every change, that tuning is a matter of watching the canvas rather than guessing.\n\nTwo details make the result more usable than a naive swap. The replacement is written as a flat colour, so the exact hue you chose is what lands, and the alpha channel is left untouched, which means a transparent PNG stays transparent where it already was rather than gaining an opaque halo. The processing happens at the image's own resolution rather than on a downscaled copy, so fine details are preserved rather than smeared.\n\n- The limitation that matters most is the absence of any edge blending.\n- A pixel either matches and is fully replaced or does not match and is left exactly as it was, so along an anti-aliased edge between the target colour and its neighbour you get a ring of intermediate pixels that fall outside tolerance and keep their original values.\n- Against a contrasting background that shows as a visible fringe, and the fix is a higher tolerance or a different approach rather than a setting here.\n\nIt is also worth setting expectations about the output. The tool is a canvas preview rather than a file pipeline: there is no download button, so the way to keep a result is to save the rendered canvas from the browser. That makes it excellent for testing whether a recolour will work at all — the common case of a client asking whether the background could be a different shade — and less suited to batch work.\n\nUsed as a color replacer for that kind of quick trial it is hard to beat: no editing suite, no layers, no export dialog, just a target, a replacement and a tolerance. When the task is to swap colors in a photo that are effectively one flat value, or to see how an asset looks with a corrected shade, this gets you an answer in seconds. When the job needs feathered edges or a real file output, a recolouring tool that tints the whole image or an image editor will serve better. Where the job is to replace a color in an image that is effectively one flat value, or simply to recolor an image online without installing anything, that trade-off is an easy one to accept.",
+    "intro": "Color Replacer changes pixels whose RGB channels are within the selected tolerance of Target color. Tolerance zero matches exact RGB values, while the original alpha bytes remain unchanged.",
+    "content": "The color replacer processes an uploaded image on a canvas. Target color identifies the RGB triplet to match, Replace with supplies the new RGB, and Tolerance widens the accepted channel differences. The effect redraws the decoded original before each replacement pass, so changing a setting does not repeatedly replace an already processed result. It changes pixel colors directly rather than adding a CSS overlay over the source.\n\nSelect a source at Drop an image here, or click to upload. The dropzone accepts the first browser-decodable image file and reports a type or decode error when appropriate. After loading, set Target color and Replace with using their native color squares or complete three- or six-digit HEX fields. Move Tolerance from 0 to 200. There is no Apply button: accepted color changes and tolerance updates rerun the processing effect.\n\nThe matching method compares each source channel independently. A pixel matches when the absolute red difference, absolute green difference and absolute blue difference from the target are each less than or equal to Tolerance. All three comparisons must pass. This defines a box in encoded RGB byte space rather than a Euclidean-distance sphere, perceptual color difference or hue-only comparison. Tolerance is measured in channel-byte units, not a percentage.\n\nWorked example: choose Target color #000000, Replace with #00FF00 and Tolerance 40. Execute the actual processing effect on opaque pixels RGB(0,0,0), RGB(40,40,40) and RGB(41,0,0). The first two become #00FF00, while the third remains #290000 because its red difference exceeds 40. The checked boundary is inclusive. At Tolerance 0, an exact black pixel still becomes green, but any nonzero channel difference excludes that pixel.\n\nAt the maximum Tolerance 200 with black as the target, RGB(200,200,200) matches and RGB(201,0,0) does not. Maximum tolerance therefore does not mean every possible color will match: channel differences can reach 255. The loop replaces only the RGB bytes of accepted pixels and keeps their existing alpha. Partially transparent and fully transparent pixels are not excluded from the matching loop, although their visible appearance depends on alpha and any underlying background.\n\nThe canvas uses the decoded image’s width and height rather than the small sample used by palette extraction. Large images consequently require more canvas memory. The page offers no crop, zoom, region mask, object selection or background-removal stage. Compression and antialiased edges may contain nearby values instead of one exact target, so a zero-tolerance pass can legitimately leave those different pixels unchanged. Inspect the source colors and the resulting boundary before choosing a wider tolerance.\n\nReplace image returns to source selection; it is different from Replace with, which edits the replacement color. This route provides no Download, Copy or processed-file save action. The original file is not overwritten, and the visible canvas is the processed preview. An unfinished HEX draft leaves its last accepted color active with a warning. There is no saved replacement history or undo stack. Record the source, target, replacement and tolerance if you need to reproduce a treatment, and assess readability separately when recoloring text or chart elements.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Set the target colour to the one you want replaced.",
-      "Set the replacement colour.",
-      "Raise the tolerance until the fringe disappears, watching for neighbouring colours being caught by mistake."
+      "Upload a decodable image, then set Target color and Replace with.",
+      "Choose Tolerance, using zero for exact RGB matching and larger values for inclusive per-channel ranges.",
+      "Inspect the canvas or choose Replace image for another source; this route has no download control."
     ],
-    "whenToUse": "Use the replacer for flat, near-uniform areas — a solid backdrop, a single logo accent — where you want to see the swap immediately. Use an image recolouring tool when the whole image should be tinted, and an editor when edges need feathering. The {{image-recolor-tool|image recolor tool}} tints every pixel rather than swapping one colour, and the {{duotone-generator|duotone generator}} flattens an image to two tones instead of hunting a match.",
+    "whenToUse": "Use target matching for selective RGB replacement. {{image-recolor-tool|Image Recolor Tool}} maps all pixels toward a brightness-weighted tint, while {{overlay-color-generator|Overlay Color Generator}} previews a separate blend layer.",
     "faqs": [
       {
-        "q": "How does the tolerance work?",
-        "a": "A pixel is replaced when its red, green and blue values are each individually within the tolerance of the target's channels. It is a box in colour space, not a radius."
+        "q": "Does Tolerance 0 replace exact matches?",
+        "a": "Each channel comparison is inclusive. A zero difference passes at zero tolerance, so exact target RGB pixels are replaced."
       },
       {
-        "q": "Why is there a fringe along edges?",
-        "a": "Anti-aliased pixels between the target colour and its neighbours take intermediate values, so they fall outside tolerance and keep their original colour, leaving a visible ring."
+        "q": "Does Tolerance 200 match every possible source color?",
+        "a": "A channel can differ by as much as 255. The maximum setting still excludes a pixel if any channel difference exceeds 200."
       },
       {
-        "q": "Is transparency preserved?",
-        "a": "Yes. Only the colour channels are rewritten, so an image that was transparent stays transparent where it already was."
+        "q": "Does replacement change transparency?",
+        "a": "The loop writes only RGB bytes and preserves the source alpha byte, including for partially transparent pixels."
       },
       {
-        "q": "Can I download the result?",
-        "a": "There is no download button. The output is a canvas rendered in the page, so saving it means storing the rendered canvas from the browser."
-      },
-      {
-        "q": "Why are there speckles or halos after a replacement?",
-        "a": "Because there is no edge blending: a pixel either matches within the tolerance or is left alone, so anti-aliased edges and JPEG noise keep a fringe of the original colour. Raising the tolerance catches more of the fringe and also catches more of the image."
+        "q": "Where is the processed-image download?",
+        "a": "The component exposes its canvas preview and Replace image. There is no built-in download, copy or save operation."
       }
+    ],
+    "privacy": "Replacement reads a locally decoded image into a browser canvas and changes its RGB bytes there. This component has no image-upload endpoint, saved replacement history or export operation; it does not overwrite the selected file.",
+    "keywords": [
+      "color replacer"
     ]
   },
   {

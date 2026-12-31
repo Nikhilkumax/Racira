@@ -47,11 +47,13 @@ session. Verify the published message, accept/reject/manage/revoke flows, and
 the footer's Google-provided **Privacy and cookie settings** link. In Tag
 Assistant, verify defaults precede any tag and that choices update
 `ad_storage`, `analytics_storage`, `ad_user_data`, and `ad_personalization`.
-Consent defaults deny all four globally. Google's configured message owns the
+Consent defaults grant all four globally, with a region-specific denied override
+for the 30 EEA countries, the UK (`GB`) and Switzerland (`CH`). Both default
+commands precede Google loaders. Google's configured message owns the
 consent updates; the application does not infer personalization from TCF purpose
 1. No ad tag is loaded for a covered user without purpose-1 and Google-vendor
 consent. Outside the covered region, a successful CMP callback still precedes
-ad loading; denied defaults remain until the provider updates them.
+ad loading; granted defaults apply unless the provider updates them.
 
 Check direct visits, click navigation, router navigation and browser history
 from an ad-enabled tool to legal, hidden and missing pages. Confirm no inherited

@@ -46,87 +46,73 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
   },
 
   "box-shadow-color-tool": {
+    privacy: "The shadow preview and CSS are formed from in-memory controls without uploading a design. Copy writes the one declaration; the component does not retain earlier shadow settings.",
     keywords: [
       "box shadow color tool",
-      "css box shadow generator",
-      "box shadow color generator",
-      "add color to css box shadow",
     ],
     intro:
-      "The box shadow color tool pairs a color of your choice with offset, blur and spread controls to produce a ready-to-paste CSS box-shadow rule, previewed live on a card.",
+      "Box Shadow Color Tool previews one adjustable outer shadow. Its color and geometry feed a copyable box-shadow declaration with fixed alpha.",
     content:
-      "- The box shadow color tool builds a CSS box-shadow declaration around a colour you choose.\n- The four geometry values that define a shadow — horizontal offset, vertical offset, blur radius and spread — are exposed as controls, and the colour is set separately, which is the part designers most often get wrong when hand-writing shadows.\n- Every adjustment updates both the live preview card and the generated CSS string immediately, so seeing the result and copying it happen in one pass.\n\nA box shadow in CSS is simply an offset silhouette of the element, blurred and optionally grown or shrunk by the spread value. Positive horizontal values push the shadow right, positive vertical values push it down, a larger blur softens the edge and a positive spread expands the silhouette before blurring. The color controls opacity and hue together: a soft grey at low opacity reads as a natural lift, while a saturated or dark shadow reads as a hard graphic offset. Exposing color as a first-class control, rather than hiding it inside a pre-set rgba value, is what this tool is for.\n\nOne implementation detail is worth knowing because it affects the copied output. The generated shadow composes your color with a fixed translucent alpha, so the shadow is always semi-transparent rather than fully opaque. That produces a natural-looking shadow by default, but it does mean the alpha is not separately adjustable here; if you need a specific opacity you can edit the final two hex characters or switch to an rgba value in the CSS the tool emits. The geometry and color are the parts the sliders control.\n\nThe most common use is elevation. A card that sits on a surface usually needs a soft shadow whose color is a darkened version of the surface hue rather than pure black, because black shadows on a warm background look grey and dirty. Choosing a color derived from the background, keeping the blur generous and the spread slightly negative, is the standard recipe for a believable lift, and this tool lets you dial that in and see it.\n\nThe same control set covers the opposite case as well: a hard, fully colored offset with zero blur and no spread produces the flat graphic look used by brutalist and neo-brutalist interfaces. Because you choose the color directly, you can match the offset color to an accent and get that deliberate, high-contrast look without fighting default shadow values. If you are styling text rather than a box, note that the sibling text shadow tool uses the same control set, but this generator always emits a box-shadow rule, so use it when the target is an element rather than a font.\n\nThink of it as a css box shadow generator with colour exposed as a first-class control rather than a preset picker. Most people reach for a box shadow color generator because the default shadow colours in a framework read as flat grey, and the fastest fix is to add color to css box shadow values that a plain generator leaves monochrome.",
+      "The box shadow color tool exposes Color plus sliders labeled X, Y, Blur and Spread. It previews a single outer shadow around a fixed square and displays the matching CSS declaration. The route uses the editable shadow component rather than the separate automatic shadow-color helper elsewhere in the implementation. It does not calculate an accessibility score or derive a shadow’s color from a photograph.\n\nSet Color with a complete three- or six-digit HEX code or its native chooser. X and Y each range from minus 40 to plus 40 pixels, Blur from 0 to 80 pixels, and Spread from minus 40 to plus 40 pixels. Accepted edits immediately update the preview and CSS. Copy below the declaration transfers its text. There is no Generate button, inset toggle, separate opacity control or list for adding multiple shadows.\n\nThe output string follows box-shadow: Xpx Ypx Blurpx Spreadpx #RRGGBB80;. The hexadecimal alpha byte 80 is always appended to the current solid color. It represents 128/255, about 50.196 percent opacity, and is not drawn from an alpha input. The preview applies the same offsets, blur, spread and alpha-bearing color. Shadow appearance also depends on the surrounding surface, but that surface is not another editable color field on this page.\n\nWorked example: choose Color #FF0000, X 0 pixels, Y 10 pixels, Blur 30 pixels and Spread minus 10 pixels. Executing the actual CssShadowGenerator output expression returns box-shadow: 0px 10px 30px -10px #FF000080;. The preview style uses those same values. This checked example is a translucent red shadow offset downward with a negative spread; it is not an opaque red shape or a color-complement calculation.\n\nPositive X moves the shadow to the right and negative X to the left; Y changes the vertical offset. Blur zero produces a hard edge, while positive blur softens the shadow. A positive spread expands its underlying size, and negative spread contracts it. These controls can combine so that a contracted, zero-blur shadow is largely hidden behind the shape. Such a result does not mean the color value failed to update; inspect geometry as well as color.\n\nThe CSS is one declaration without a selector, dimensions or corner-radius rule. The preview’s square size and rounded appearance are layout choices in the component, not properties included in the copied output. Paste the declaration into your own rule and inspect it on the actual element shape and background. There is no shadow image download, print-resolution setting, named theme token or automatic stacking of additional shadow layers.\n\nTranslucent shadow contrast is not measured here. Do not infer an accessible boundary or focus indicator simply from a visible shadow in the preview. Check the intended control outline and other non-color cues separately. The Color field rejects alpha HEX and functional CSS strings, retaining the previous accepted color for incomplete drafts. Settings have no saved-history panel or undo stack. Copy the declaration before experimenting with another geometry if the current combination matters, remembering that its fixed alpha is part of the output you are retaining.",
     howTo: [
-      { step: "Choose the shadow color with the color field." },
-      { step: "Set the horizontal and vertical offsets to position the shadow." },
-      { step: "Adjust blur to soften the edge and spread to grow or shrink the silhouette." },
-      { step: "Copy the generated box-shadow declaration into your stylesheet." },
+      { step: "Set Color and the X, Y, Blur and Spread sliders." },
+      { step: "Inspect how offset, softness and contraction affect the preview." },
+      { step: "Press Copy in CSS and place the declaration in your element’s rule." },
     ],
     whenToUse:
-      "Use this tool when you are authoring a box-shadow for a surface, card or button and want to control its color directly. Use the text shadow variant when the target is text, and the shadow color generator when you want the tool to derive a harmonious shadow color for you. When the edge of the surface is the question rather than the shadow beneath it, the CSS border color generator covers width, style and radius, and a washed shadow that has to be softened further is the frosted glass generator's kind of surface, or pair it with the {{color-overlay-generator|color overlay generator}}.",
+      "Use this editor for one shadow with explicit geometry. {{neumorphism-generator|Neumorphism Generator}} derives a paired light/dark treatment, and {{css-color-variables-generator|CSS Color Variables Generator}} can name solid colors for reuse.",
     faqs: [
       {
-        q: "Why is the shadow always semi-transparent?",
-        a: "The declaration appends a fixed alpha to your color so the shadow reads naturally by default. To use a different opacity, adjust the final hex pair or switch the value to rgba in your CSS.",
+        q: "Can I adjust the shadow opacity independently?",
+        a: "The component appends alpha byte 80 to the solid HEX color. It has no opacity slider.",
       },
       {
-        q: "What does a negative spread do?",
-        a: "It shrinks the shadow silhouette before blurring, which tightens the shadow inward and is a common trick for making elevation look more natural.",
+        q: "Why can a shadow disappear at negative Spread?",
+        a: "Negative spread contracts the shadow footprint. With little blur or offset, the preview shape can cover much of it.",
       },
       {
-        q: "Why does a black shadow look grey on a warm background?",
-        a: "Because the shadow is translucent and picks up the background. Choosing a darkened version of the surface color instead of pure black gives a cleaner result.",
+        q: "Does the copied shadow include the preview’s size and rounded corners?",
+        a: "It contains only box-shadow. Element dimensions, background and border radius must come from your own rule.",
       },
       {
-        q: "Can it produce a hard offset shadow?",
-        a: "Yes. Set blur and spread to zero and pick a color; you get the flat, graphic offset used in brutalist interfaces.",
-      },
-      {
-        q: "Can I make the shadow inset?",
-        a: "Not from the controls — the emitted declaration carries no inset keyword, so adding it is a one-word edit at the start of the value in the copied CSS.",
+        q: "Can this route create multiple or inset shadows?",
+        a: "The output contains one outer shadow. There is no add-shadow action or inset selector in the component.",
       },
     ],
   },
 
   "brand-color-extractor": {
+    privacy: "The supplied brand image is decoded in the browser and sampled through a local canvas. This extractor does not call a brand-recognition or file-upload service; swatch Copy writes the chosen HEX center to the clipboard.",
     keywords: [
       "brand color extractor",
-      "extract colors from a logo",
-      "get brand colors from an image",
-      "dominant colors from an image",
     ],
     intro:
-      "The brand color extractor pulls the dominant colors out of a logo or screenshot and presents them as a copyable palette you can start a brand system from.",
+      "Brand Color Extractor samples an uploaded image and clusters its colors. It reports representative HEX centers rather than looking up a brand guide or identifying an organization.",
     content:
-      "The brand color extractor reads an image you provide and returns its dominant colors as a palette you can copy. Upload a logo, a screenshot or a photograph, and the tool samples the pixels and groups them into clusters, then shows each cluster as a swatch with its hex value. It is the fastest way to answer the practical question of what colors an existing brand actually uses, without opening a design application or sampling pixels by hand.\n\n- The clustering is a k-means pass over the sampled pixels.\n- The image is scaled down first so the analysis stays fast and so large flat regions do not overwhelm the statistics, then the pixels are repeatedly assigned to the nearest of a set of cluster centers and the centers are recomputed until they settle.\n- Each final center is a color that represents a meaningful portion of the image.\n- The colors slider controls how many clusters the tool looks for, so you can ask for a tight, opinionated palette or a broader survey.\n\nThat slider is the most useful control and the one to spend time on. Asking for two colors from a logo with a primary and a background usually returns exactly those, cleanly separated. Asking for sixteen from the same image will split near-identical shades into separate swatches and start reporting anti-aliasing artefacts and gradients as if they were colours. A good rule is to start low, inspect the result, and only raise the count if a colour you can clearly see in the image is missing from the palette.\n\n- Two honest limitations are worth stating.\n- First, the extraction ignores transparency, so pixels that are mostly transparent are skipped and a logo on a transparent background may lose colours that only exist at low opacity.\n- Second, the palette is a statistical summary, not a specification: it tells you what colours are present and roughly how common they are, but it cannot tell you which one is the brand's intentional primary.\n- The ordering reflects how much of the image each cluster covers, so a large white background will usually dominate, and you will often want to skim past it to find the accents.\n\nIn practice the tool is a starting point for recreating or documenting a visual identity. Extract the colors, then verify the important ones by checking a flat region of the source rather than trusting a swatch that may have averaged two similar tones. For accessibility work, the extracted palette is the input, not the answer: run the key pairs through a contrast checker before you build UI on top of them. Everything runs locally in the browser, so sensitive logos and unreleased screenshots never leave your machine.\n\nThe common use is to extract colors from a logo you have been handed as an image rather than as a specification, or to get brand colors from an image of an existing page. It also answers the broader question of what the dominant colors from an image are, which is useful when a photograph, not a logo, is setting the mood of a design.",
+      "The brand color extractor analyzes a logo, screenshot or other image you supply. It uses the same extraction component as the general image palette tool, with Colors controlling a requested group of 2 through 16 centers. The initial count is 8. A Brand label does not mean the tool recognizes an organization, checks a trademark or retrieves approved colors from a company’s website or design documentation.\n\nLoad a file through Drop an image here, or click to upload. The browser must be able to decode it as an image; the dropzone advertises PNG, JPG, WebP and GIF and checks the first file only. Once loaded, the page shows its preview, a Colors slider and Extracted palette. Changing the slider recalculates the centers. Use each swatch’s Copy button for a HEX value, or Replace image to choose a different source file.\n\nBefore clustering, the image is reduced to a canvas with its longest dimension no greater than 80 pixels, retaining at least one pixel in each dimension. Pixels whose alpha is below 128 are excluded. The RGB bytes of the remaining pixels enter a k-means procedure. Alpha is neither clustered nor copied into the resulting six-digit HEX values, so transparent logo edges are not represented as full RGBA samples in the output.\n\nInitial centers are chosen at evenly spaced offsets through the sampled pixel array. Eight assignment-and-mean-update iterations use squared Euclidean RGB distance. Each nonempty cluster’s channel averages become its updated center; an empty cluster keeps its prior center. Center channels are rounded at the end. The method has no knowledge of which pixels belong to a logo’s primary symbol, wordmark, background or antialiased outline.\n\nWorked example: supply a small opaque two-by-two logo test image with a red first row and blue second row, then set Colors to 2. Calling the actual extraction functions on its sampled RGB data returns #FF0000 and #0000FF. This known-input check avoids compression and resizing. A screenshot of the same colors at a different scale or with antialiasing can produce additional intermediate center values, especially when the requested count stays at 8.\n\nCentroids are representative averages and need not be exact source pixels. The returned order is not a ranking by brand importance or pixel coverage. Duplicate centers are possible when the image has fewer meaningful color groups than the requested count, and an image containing only excluded transparent pixels can yield no palette. There are no percentages, role names, official-value badges or export of a complete brand guide. Copying one swatch transfers one center rather than the whole image’s palette.\n\nFor an exact approved brand value, compare against the owner’s actual reference material instead of treating a compressed screenshot’s centroid as authoritative. Crop or prepare the intended source externally when unrelated backgrounds dominate; this interface has no crop or region-selection control. The tool also does not test text contrast or generate accessible roles from the centers. Record useful values before replacing the file or changing Colors, because there is no saved extraction history, multi-file workspace or undo list on this page.",
     howTo: [
-      { step: "Drop a logo, screenshot or photograph onto the upload area." },
-      { step: "Start with a low colors count and raise it only if a visible color is missing." },
-      { step: "Inspect the swatches and identify which ones are intentional brand colors." },
-      { step: "Copy the hex values you want to keep and verify key text pairs for contrast." },
+      { step: "Choose the logo or screenshot using the upload area." },
+      { step: "Set Colors to the number of RGB centers you want to inspect." },
+      { step: "Copy relevant values from Extracted palette and compare them with any authoritative brand reference you already have." },
     ],
     whenToUse:
-      "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the palette importer takes a list back in by hand.",
+      "Use this extractor for supplied brand imagery. {{pixel-color-picker|Pixel Color Picker}} reads a specific coordinate, while {{brand-palette-generator|Brand Palette Generator}} creates unrelated suggestions from typed name characters.",
     faqs: [
       {
-        q: "How many colors can it find?",
-        a: "Between two and sixteen, controlled by the colors slider. Lower counts give cleaner, more intentional palettes; higher counts start to include anti-aliasing and gradient artefacts.",
+        q: "Does Brand Color Extractor confirm official logo colors?",
+        a: "It clusters sampled pixels from the supplied file. It does not consult an organization’s brand documentation or verify whether a HEX center is approved.",
       },
       {
-        q: "Why is white often the first swatch?",
-        a: "Clusters are ordered by how much of the image they cover. A large background, frequently white, occupies the most pixels, so it usually dominates the list.",
+        q: "Does the extractor distinguish the wordmark from its background?",
+        a: "There is no semantic object separation. All retained sample pixels participate in the RGB clustering.",
       },
       {
-        q: "Does transparency affect the result?",
-        a: "Pixels that are mostly transparent are skipped during sampling, so a logo on a transparent background may not report colors that only exist at low opacity.",
+        q: "Why can a screenshot yield colors absent from the original logo artwork?",
+        a: "Scaling, compression and antialiasing change sampled pixels, and centroid averaging can create representative colors that are not exact original pixels.",
       },
       {
-        q: "Is my image uploaded anywhere?",
-        a: "No. Sampling and clustering run entirely in your browser; the file is never sent to a server.",
-      },
-      {
-        q: "Does it handle transparent logos?",
-        a: "Mostly transparent pixels are skipped, so a logo with a soft alpha edge yields its visible content rather than a muddied set, and there is no alpha channel in the output. The count slider is the other control to watch: asking for two colours from a busy image merges distinct areas into one entry.",
+        q: "Can I crop a brand image inside the extractor?",
+        a: "The component has no crop or region-selection tool. It processes the selected file’s reduced canvas as a whole.",
       },
     ],
   },
@@ -175,44 +161,37 @@ export const SEO_BATCH_2: Record<string, ToolSeo> = {
   },
 
   "brand-palette-generator": {
+    privacy: "Brand-name hashing runs in this component from the current text value without a brand-search request. The name and generated set are not saved by this tool; Copy writes a selected HEX to the clipboard.",
     keywords: [
       "brand palette generator",
-      "palette from a name",
-      "deterministic brand colors",
-      "five role slots",
     ],
     intro:
-      "The brand palette generator hashes a brand name into a hue and lays out five role slots — primary, accent, secondary, surface and foreground — so the same name always returns the same palette.",
+      "Brand Palette Generator hashes the exact Brand name text into five role-labeled swatches. The palette is a deterministic suggestion, not a lookup of an organization’s published colors.",
     content:
-      "Most colour tools ask for a colour; this one asks for a word. Type a brand name and the brand palette generator hashes it into a hue — each character folded into a running value, multiplied by 31 and reduced modulo 360 — then builds five slots around that hue. The same name always produces the same palette, on any machine and in any session, which is the property that makes a palette from a name useful as a placeholder rather than as a joke.\n\n- Primary — the brand hue at lightness 0.55 and chroma 0.18.\n- Accent — the same construction thirty degrees around the wheel, lighter and slightly less saturated.\n- Secondary — the opposite hue, one hundred and eighty degrees away.\n- Surface — a near-white tint of the brand hue, lightness 0.95 with chroma 0.02.\n- Foreground — a near-black tint of the same hue, lightness 0.2 with chroma 0.04.\n\nWhat the tool produces is closer to a working set than a random one. Deterministic brand colors mean a mock built today can be reproduced next month without saving anything, and the role slots are the five that a small product actually needs: one identity colour, one highlight, one opposing colour, plus a light and a dark neutral derived from the identity hue. Because the neutral pair is tinted rather than grey, the whole set reads as designed even when the name it came from is meaningless.\n\n- The mapping is a simple hash, so similar names produce unrelated hues and one renamed character changes the entire palette.\n- There is no contrast guarantee: the foreground is dark and the surface is light, but nothing measures whether the primary can be read on either.\n- Only five slots, no tonal steps, and no export beyond copying individual hex values.\n- The name affects hue alone; chroma and lightness are fixed, so two brands have palettes of identical weight.\n\nHaving five role slots rather than five colours is what makes the output usable in a layout. Primary, accent, secondary, surface and foreground answer the questions a screen actually asks — what carries the brand, what draws the eye, what opposes it, what the page sits on and what the text is — so a mock can be assembled without inventing names for values that have none. Typing the name back into the field reproduces the set exactly, which is what keeps the arrangement usable weeks later and makes the tool a commit-time placeholder rather than a one-off curiosity.\n\nUse it as a starting point for a mock, a concept or a side project where no brand exists yet, and as a reproducibility trick when a design has to survive a rebuild: keep the name and the palette comes back. Where a brand's real colours exist, check them against the generated set for a sense of how far the hashed hue sits from the identity — the comparison tool will show the difference in average lightness and chroma, and the shade tools fill in the tonal steps this page deliberately omits.",
+      "The brand palette generator turns a typed Brand name into five HEX colors labeled Primary, Accent, Secondary, Surface and Foreground. Its source is the text string itself. It does not consult a brand database, load a logo or verify an organization’s design guide. The labels are proposed roles in the generated set rather than evidence that the company uses these values or that the pairings pass a contrast requirement.\n\nType into Brand name and the swatches update automatically. There is no Generate button or need to submit a form. Each swatch supplies Copy for its own HEX value, but there is no complete theme-file export. The input is text rather than a HEX anchor: typing #FF0000 hashes those characters just like any other name and does not force red into the output. No image or website URL can be analyzed by this field.\n\nThe method begins with hue seed h equal to zero. For every character, it updates h to the remainder of 31 times h plus that character’s UTF-16 code unit, divided by 360. The five OKLCH requests then use L/C pairs 0.55/0.18, 0.70/0.15, 0.50/0.16, 0.95/0.02 and 0.20/0.04. Their hue directions are h, h plus 30, h plus 180, h and h, with rotations wrapped around the circle.\n\nWorked example: enter acme in lowercase. Executing the source’s seed calculation gives h 346, and its palette expression returns Primary #B63887, Accent #EC737E, Secondary #007E4D, Surface #F9E9F1 and Foreground #230E1A. These were checked using the exact component expressions. Re-entering the same text recreates this set. Entering ACME or appending a space can change the seed because the code neither lowercases nor trims the string before hashing it.\n\nOnly 360 seed hues are available, so different names can collide and produce the same palette. A shared result does not imply related organizations or equivalent brand identities. Empty input leaves the seed at zero and still yields a calculated palette; it is not treated as a validation failure. The tool does not analyze the meaning, language, sentiment or pronunciation of the name. Character order and code units, rather than a semantic model, drive the result.\n\nThe OKLCH requests are converted to sRGB HEX, and out-of-gamut coordinates can have channels clipped. Measured lightness or chroma in the final swatch can therefore differ from the request. There is no gamut report or option to preserve a wide-gamut color string. Nor does the generator evaluate the contrast of Primary on Surface, Accent on Foreground or any other role pairing. Test the actual HEX combination before assigning it to text or controls.\n\nRole labels do not create CSS variables or a framework theme automatically. Copy the values and add them to your own system under names appropriate to that system. The page provides no saved brand list, collaboration workflow or palette history. If you must use an organization’s approved colors, obtain its published source directly; this hash-based suggestion cannot establish or replace that authority. For colors from an existing logo, choose an image-based extractor instead.",
     howTo: [
-      { step: "Type the brand name into the field; the hue is derived from it immediately." },
-      { step: "Read the five labelled slots: primary, accent, secondary, surface and foreground." },
-      { step: "Copy the hex values, and keep the name with them so the palette can be regenerated." },
-      { step: "Add tonal steps from the shade tools if the product needs more than five values." },
+      { step: "Enter the exact text in Brand name, including the case and spacing you intend." },
+      { step: "Read the five role-labeled swatches after the automatic update." },
+      { step: "Copy useful HEX values and verify their intended role pairings before using them." },
     ],
     whenToUse:
-      "Use this when a project needs plausible brand colours before a brand exists. The {{random-palette-generator|random palette generator}} rolls without a tie to any input, the palette comparison tool measures how far a generated set sits from the real one, and the {{color-shades-generator|shades generator}} extends any slot into a usable tonal ladder.",
+      "Use the name hash for repeatable suggestions. {{brand-color-extractor|Brand Color Extractor}} samples an uploaded logo, while {{contrast-checker|Contrast Checker}} tests role pairings that this generator does not validate.",
     faqs: [
       {
-        q: "Is the palette random?",
-        a: "No. The name is hashed into a hue deterministically, so the same name always returns exactly the same five colours — no dice, no seed, no drift.",
+        q: "Does Brand name search for an organization’s official palette?",
+        a: "The characters are hashed into a hue seed locally. The tool has no brand lookup service or design-guide database.",
       },
       {
-        q: "How is the hue derived from the name?",
-        a: "Each character is folded into a running value that is multiplied by 31 and reduced modulo 360, so the hue depends on the name's letters and their order rather than on its length or meaning.",
+        q: "Why do acme and ACME produce different suggestions?",
+        a: "The seed uses the original UTF-16 code units. Case and spacing are not normalized before calculation.",
       },
       {
-        q: "Why does adding one letter change every colour?",
-        a: "Because the hash mixes the whole string: a single extra character changes the resulting hue, and every slot is derived from that hue.",
+        q: "Can two different brand names have identical colors?",
+        a: "There are only 360 possible hue seeds in this recipe, so different strings can map to the same five-color set.",
       },
       {
-        q: "Are the five slots enough for a real product?",
-        a: "For a small interface, often yes — the set includes light and dark neutrals as well as three colours. Larger systems need tonal steps the page does not generate.",
-      },
-      {
-        q: "Does it check readability?",
-        a: "No. The foreground and surface are conventionally light and dark, but nothing verifies that the primary or accent can be read on them. Measure the pairs you intend to use.",
+        q: "Are the Surface and Foreground labels contrast guarantees?",
+        a: "They label requested roles, but the component performs no contrast test. Check the final HEX pair before treating it as accessible text.",
       },
     ],
   },

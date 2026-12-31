@@ -24,13 +24,15 @@ export interface ToolSeoHowTo {
  *
  * Byte-identical to the text used across the PDF and Developer Tools domains
  * (`PRIVACY_SECURITY_BLOCK`), and rendered by `SeoContent` for every authored
- * tool so the wording can never diverge tool by tool. Do not paraphrase it per
- * tool; the convention is one shared block reused verbatim across the domain.
+ * tool by default. A tool can supply an authored privacy disclosure when its
+ * storage or processing requires more specific wording.
  */
 export const PRIVACY_SECURITY_BLOCK =
   "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears.";
 
 export interface ToolSeo {
+  /** Source-specific storage/processing disclosure; omitted tools keep the shared copy. */
+  privacy?: string;
   /** Target search terms. Each entry must appear verbatim in `content` (build-gated). */
   keywords: string[];
   /** 1-2 sentence opening using the primary keyword. */

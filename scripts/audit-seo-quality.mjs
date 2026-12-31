@@ -413,13 +413,19 @@ export function auditPages({ entries, curated, pages, cfg, optionalGraphs = [], 
     const summaryCount = count(faqSlice, /<summary\b/g);
     const openDetails = count(faqSlice, /<details\b[^>]*\bopen(?=[=\s>])/g);
     const answers = count(faqSlice, /leading-relaxed/g);
-    if (detailsCount !== 5) bad(`${detailsCount} FAQ <details> items (expected 5)`);
-    if (summaryCount !== 5) bad(`${summaryCount} FAQ <summary> triggers (expected 5)`);
+    const expectedFaqs = e.faqs.length;
+    if (detailsCount !== expectedFaqs) bad(`${detailsCount} FAQ <details> items (expected ${expectedFaqs})`);
+    if (summaryCount !== expectedFaqs) bad(`${summaryCount} FAQ <summary> triggers (expected ${expectedFaqs})`);
     if (openDetails !== 0) bad(`${openDetails} FAQ items open on load`);
-    if (answers !== 5) bad(`${answers} FAQ answer nodes rendered on load (expected 5)`);
+    if (answers !== expectedFaqs) bad(`${answers} FAQ answer nodes rendered on load (expected ${expectedFaqs})`);
 
     if (!/<h2[^>]*>\s*Privacy &amp; Security\s*<\/h2>/.test(html)) bad("privacy heading missing");
-    if (!html.includes(PRIVACY_MARKER)) bad("privacy block text missing");
+    // Authored disclosures must reach the privacy paragraph, not just a JS payload.
+    if (e.privacy !== undefined) {
+      const escapedPrivacy = e.privacy.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+      const privacyParagraph = html.match(/<h2[^>]*>\s*Privacy &amp; Security\s*<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1];
+      if (privacyParagraph !== escapedPrivacy) bad("authored privacy paragraph differs from source");
+    } else if (!html.includes(PRIVACY_MARKER)) bad("privacy block text missing");
     if (count(band, /\*\*/g) !== 0) bad("** marker in the SEO band");
     const em = count(band, /<(strong|b|em|mark|i)[\s>/]/gi);
     if (em > 0) bad(`${em} emphasis tag(s) in the SEO band`);
@@ -595,8 +601,8 @@ function reportFor(cfg, { files, entries, graph, pagesResult, catVerify, pageCou
     }
     L.push("");
     L.push("Each page is also checked for exactly one `<h1>`, the five locked `<h2>`s in");
-    L.push("order inside the SEO block, 5 collapsed FAQ `<details>`/`<summary>` items with");
-    L.push("0 open and 5 answer nodes in the SSR HTML, the verbatim privacy block, no emphasis or unresolved");
+    L.push("order inside the SEO block, the authored count of collapsed FAQ `<details>`/`<summary>` items with");
+    L.push("0 open and matching answer nodes in the SSR HTML, the authored or default privacy block, no emphasis or unresolved");
     L.push("`{{slug|display}}` syntax in the band, and a related row equal to the curated picks.");
     L.push("");
     if (pagesResult.findings.length) for (const p of pagesResult.findings) L.push(`- ${p}`);
@@ -744,6 +750,20 @@ function selfTest() {
       f.includes("does not parse"),
     ),
   );
+
+  const pageEntry = {
+    slug: "fixture",
+    faqs: Array.from({ length: 4 }, (_, i) => ({ q: `Question ${i}`, a: `Answer ${i}` })),
+    privacy: "This fixture's history stays local & persists.",
+  };
+  const fixtureHtml = `<h1>Fixture</h1><section><h2>What is Fixture?</h2><p>Content.</p><h2>How to use Fixture</h2><h2>When to use Fixture vs related tools</h2><h2>Privacy &amp; Security</h2><p>This fixture&#x27;s history stays local &amp; persists.</p><h2>Frequently asked questions about Fixture</h2>${pageEntry.faqs.map((f) => `<details><summary>${f.q}</summary><p class="leading-relaxed">${f.a}</p></details>`).join("")}</section><section data-related-tools="colors"></section>`;
+  const fixtureFindings = (html) => auditPages({
+    entries: [pageEntry], curated: { fixture: [] }, pages: new Map([["fixture", html]]),
+    cfg: { marker: "colors", requiredGraphs: [] },
+  }).findings;
+  assert("four authored FAQs and custom privacy pass built-page parity", fixtureFindings(fixtureHtml).length === 0);
+  assert("a missing authored FAQ is caught", fixtureFindings(fixtureHtml.replace(/<details>[\s\S]*?<\/details>/, "")).some((f) => f.includes("expected 4")));
+  assert("altered authored privacy is caught", fixtureFindings(fixtureHtml.replace("history stays local", "history is uploaded")).some((f) => f.includes("authored privacy")));
 
   console.log(failures.length ? `\n\u2717 self-test failed (${failures.length})` : "\n\u2713 self-test passed");
   process.exit(failures.length ? 1 : 0);

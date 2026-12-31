@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import { LegalLinks } from "@/components/LegalLinks";
+import "./tools.css";
 
 export default function ColorsLayout({
   children,

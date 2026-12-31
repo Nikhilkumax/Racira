@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Res, ResBox, Sel, SliderNum, TextInput, fmtTrim } from "../ui";
@@ -34,7 +35,7 @@ export default function FontForElderlySimulator() {
   const recommendations = [
     { setting: "Minimum body size", current: `${fmtTrim(px, 0)}px`, target: "18px (19–20px preferred)" },
     { setting: "Minimum weight", current: String(w), target: "400 at 18px, 500 below that" },
-    { setting: "Text contrast", current: `${fmtTrim(cr, 1)}:1`, target: "7:1 or better; 12:1+ for long reading" },
+    { setting: "Text contrast", current: `${formatContrastRatio(cr)}:1`, target: "7:1 or better; 12:1+ for long reading" },
     { setting: "Line height", current: "1.5 (typical)", target: "1.6–1.8" },
     { setting: "Paragraph spacing", current: "1em", target: "1.2–1.5em so paragraphs separate at a glance" },
   ];

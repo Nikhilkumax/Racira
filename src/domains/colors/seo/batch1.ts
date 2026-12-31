@@ -51,44 +51,37 @@ export const SEO_BATCH_1: Record<string, ToolSeo> = {
   },
 
   "accessible-palette-generator": {
+    privacy: "The foreground search uses random draws and the Background value in page memory. This component has no submitted candidate list, saved search history or Copy button.",
     keywords: [
       "accessible palette generator",
-      "wcag aa colors",
-      "4.5 contrast",
-      "foreground colors for a background",
     ],
     intro:
-      "The accessible palette generator picks a background and rolls foreground colours that clear WCAG AA against it, keeping five that reach a 4.5:1 contrast ratio.",
+      "Accessible Palette Generator filters random RGB colors against the Background field. It displays up to five foreground samples whose unrounded contrast is at least 4.5:1.",
     content:
-      "Contrast is a property of a pair, not of a colour, so this tool starts where the problem actually is: you choose the background, and it hunts for foreground colours that work on top of it. That is the reverse of the way most palettes are built, and it is the reason the page exists — a set of wcag aa colors is far easier to assemble when the surface is fixed first and the text colours are fitted to it.\n\nThe mechanism is rejection sampling against the WCAG ratio. A random colour is generated, its contrast ratio against your background is computed with the same formula the rest of the domain uses, and the colour is kept only if the ratio reaches 4.5:1 — the AA threshold for normal-size text. The loop repeats until five colours have passed or two hundred attempts have been spent, and it runs again whenever the background changes.\n\n- Threshold: a 4.5 contrast ratio, the AA requirement for body text, applied to every candidate.\n- Target: up to five foreground colours, each previewed as sample text on your chosen background with its hex value underneath.\n- Budget: two hundred attempts per run, which is generous for most backgrounds and occasionally insufficient for hard ones.\n- Refresh: changing the background colour regenerates the set rather than adding to it.\n\nThe failure mode is worth knowing, because it is predictable rather than random. Mid-grey backgrounds are the hardest case: at 4.5:1 against a mid-tone, the acceptable colours form two narrow bands at the extremes, so a run can end with fewer than five swatches or with a set dominated by near-black and near-white. Very dark and very light backgrounds are easy, which is why the tool is most useful against the pale surfaces that most interfaces actually use. Two hundred attempts is a budget rather than a guarantee: an accessible palette generator can return three colours on an awkward surface, and that is the mechanism working as designed rather than a fault.\n\n- AA only. There is no 7:1 AAA mode, and no 3:1 option for large text, icons or component boundaries.\n- One background at a time: a palette that has to work on both light and dark surfaces needs two runs and a merge.\n- The colours are random apart from the contrast rule, so they carry no hue relationships and no curation.\n- Nothing is checked for colour-vision deficiency, and nothing is exported — the values are copied by hand.\n\nUse it to fill the last awkward slot of a palette: the text colour, the icon tint, the border that has to be seen against a known surface. Where the relationship runs the other way — a fixed foreground colour that needs a background — the pair finder searches for partners instead, and where the question is not compliance but legibility, the readability checker adds the APCA reading that WCAG ratios do not provide. It is built for the case where the surface is settled and the foreground colors for a background are the open question, so run it after the layout is decided rather than before.",
+      "The accessible palette generator searches for foreground colors against one Background value. Its Accessible foreground colors (AA) section shows each accepted candidate as Sample text on that background, together with its HEX label. This is a contrast filter for that one pair relationship, not an evaluation of a full website or a guarantee that all foreground candidates are distinguishable from one another.\n\nChange Background using its native chooser or a complete three- or six-digit HEX value. The component begins a new random search after the background changes and after its initial mount. There is no Regenerate button, target-threshold selector or foreground input. The displayed result tiles have no Copy controls; select their HEX labels manually to transfer them. A candidate that passes for the selected background still needs a new check if you later place it on a different surface.\n\nFor each attempt, randomHex draws a color using Culori’s default RGB random generation and formats it as HEX. The code compares that candidate’s unrounded WCAG contrast against Background with the fixed threshold 4.5. Passing candidates are appended until five have been found or 200 attempts have been made. There is no OKLCH harmony construction, lightness walk or deliberate coordination between the accepted hues. Duplicate accepted colors are allowed.\n\nWorked example: use #FFFFFF as Background and supply the controlled candidate sequence #70787D, #000000, #111111, #222222, #333333 and #444444 while executing the actual search effect. It rejects #70787D because its ratio is 4.495179631797214, then accepts the five darker values in order. This checked example exercises the real filter rather than claiming that the normal random search can be seeded through the interface. The page has no candidate-list or seed field.\n\nThe comparison uses relative luminance from linearized sRGB. For luminances Llight and Ldark, contrast equals (Llight plus 0.05) divided by (Ldark plus 0.05). The raw result must meet 4.5 before a color is accepted. This matters near the boundary: rounding a result below 4.5 for display must not turn it into an accepted pair. The tool does not display each candidate’s numerical ratio, but its filter uses the full value.\n\nFive results are a goal rather than a guaranteed count. The attempt limit can finish with fewer candidates, especially for backgrounds whose passing color region is small. There is no message distinguishing an exhausted search from a temporarily empty result area. If the accepted list has repeated colors, that follows from independent draws without deduplication; the component does not enforce a minimum color distance or a curated balance of warm, cool and neutral choices.\n\nA 4.5:1 pair addresses the normal-text AA contrast threshold and the corresponding large-text AAA threshold. It does not establish every accessibility requirement, a 7:1 normal-text result, or color-vision distinguishability. Translucency, gradients, disabled states and backgrounds behind images are not modeled. Use opaque final HEX values in the exact intended pairing, and retain other cues when color conveys meaning. An invalid Background draft leaves the last accepted background active; there is no saved search history or export of a complete accessible theme.",
     howTo: [
-      { step: "Set the background colour the interface will actually use." },
-      { step: "Read the five candidates: each is previewed as sample text on that background." },
-      { step: "Copy the hex values that fit the design; regenerate by nudging the background if the roll is unpromising." },
-      { step: "Confirm each pair with the contrast checker, and add an APCA read if you need more than compliance." },
+      { step: "Set Background to the solid HEX surface you want to test." },
+      { step: "Wait for the search to populate up to five foreground Sample tiles." },
+      { step: "Select a candidate’s HEX text manually, keeping its tested background with it." },
     ],
     whenToUse:
-      "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the 10 colour palette generator builds a related hue family instead of a contrast-filtered set, and the WCAG AAA checker is the tool when the requirement is 7:1 rather than 4.5:1.",
+      "Use this fixed-threshold search for candidate foregrounds. {{contrast-checker|Contrast Checker}} measures a pair you choose, while {{minimum-contrast-auto-fixer|Minimum Contrast Auto-Fixer}} lists neutral candidates against a base.",
     faqs: [
       {
-        q: "What contrast threshold does it target?",
-        a: "4.5:1 — the WCAG AA requirement for normal-size text. Every candidate is measured against your background and kept only if it reaches the threshold.",
+        q: "Does this foreground search always return five colors?",
+        a: "It stops after five acceptances or 200 attempts. Exhausting the attempt limit can leave fewer than five results.",
       },
       {
-        q: "Why did I get fewer than five colours?",
-        a: "The generator stops after two hundred attempts. Mid-grey backgrounds are the hard case, because very few colours reach 4.5:1 against them, so the loop can run out of budget.",
+        q: "Can the accessible foreground list contain duplicates?",
+        a: "Accepted draws are appended without a uniqueness check or minimum-distance filter. Duplicate or similar HEX colors are possible.",
       },
       {
-        q: "Does it produce AAA-level colours?",
-        a: "Not specifically. The threshold is fixed at AA, so a returned colour may or may not also clear 7:1. Check candidates with the AAA checker when that level is required.",
+        q: "Why is #70787D rejected on white despite rounding near 4.5?",
+        a: "Its raw ratio is about 4.49518, below 4.5. Acceptance uses the unrounded value rather than a rounded display.",
       },
       {
-        q: "Can it check a palette that has to work on light and dark?",
-        a: "Run it once per background and compare: a colour set that satisfies both is the intersection of the two results, and nothing here computes that for you.",
-      },
-      {
-        q: "Are the generated colours related to each other?",
-        a: "No. Apart from the contrast rule they are random, so they share no hue relationships. Treat them as usable foreground candidates rather than as a designed palette.",
+        q: "Can I select a 7:1 target in Accessible Palette Generator?",
+        a: "The threshold is fixed at 4.5, and the page has no target selector. Use a contrast checker to evaluate a chosen candidate against a stricter threshold.",
       },
     ],
   },
@@ -223,43 +216,37 @@ export const SEO_BATCH_1: Record<string, ToolSeo> = {
   },
 
   "analogous-palette-generator": {
+    privacy: "Analogous neighbors are recomputed in the page from the current HEX input. The generator does not save a comparison history; using a swatch’s Copy button places that result on the clipboard.",
     keywords: [
       "analogous palette generator",
-      "three neighboring hues",
-      "analogous color scheme",
-      "30 degree color harmony",
     ],
     intro:
-      "The analogous palette generator derives a three-color set from one base, using the base hue together with the two hues 30 degrees to either side. It is the quietest harmony here: neighbouring hues, one small step apart.",
+      "Compare a base color with two neighbors requested at minus and plus 30 degrees in OKLCH hue. The three swatches update as you change Color.",
     content:
-      "An analogous palette generator builds its set from hues that sit next to each other on the wheel: the base, minus 30 degrees, and plus 30 degrees. That yields a run of three neighboring hues in which every member is a neighbour rather than an opposite, so the effect is continuity instead of contrast. The base is placed in the middle of the strip, with the two derived hues flanking it, which makes the relationship visible at a glance. The count is fixed by the rule at three, and the analogous color scheme is the gentlest set this domain produces.\n\nThe rotation is applied in OKLCH, and hue is the only coordinate that moves: lightness and chroma are carried over from the base, so all three swatches share the base's weight and differ only by hue. Keeping the weight constant is what stops the set from reading as a gradient; the 30 degree color harmony is a small hop in hue, and the uniform lightness makes the neighbours read as one family. Because OKLCH spaces hue perceptually, the minus and plus steps look evenly placed to the eye even though they are equal rotations from the base.\n\n- The spread is fixed at 30 degrees either side. There is no control for widening or narrowing the run.\n- The count is fixed at three. There is no count control and no fourth hue.\n- No contrast check. Neighbouring hues at equal lightness are the hardest set to separate for text, so pairings must be verified elsewhere.\n- No ordering or sorting. The strip keeps derivation order: minus 30, base, plus 30.\n- No lightness or chroma controls. The base is the only input, so tonal work moves to the tints and shades tools afterwards.\n\nUse the run where the palette should feel calm and continuous rather than pointed: a section background, a two-step hover, or a chart that steps gently through one family. Because neighbouring hues sit close together, the practical work is making them distinguishable. Adjacent swatches can read as one colour at small sizes, so assigning them to large, separate areas helps. If the set needs a point of emphasis, pair it with a complementary accent rather than adding a fourth neighbour, since the analogous color scheme is at its best when something else supplies the contrast.\n\nKeep a note of the base hue when the set is settled, because the whole trio is derived from it and reproducing the palette later means reproducing that one choice. A subtle palette also benefits from being tested on real content rather than the swatch strip: fill an actual surface and a real heading with the three hues, and the run either holds together as intended or shows where it needs a lightness step.\n\nThe set is also fully deterministic, which matters when a palette has to be reproduced: the same base always yields the same minus 30, base and plus 30 trio, on any machine and in any session. That makes an analogous palette generator useful for design tokens, where two neighbouring hues often serve successive states such as rest and hover, since the values can be regenerated exactly rather than eyeballed from a screenshot. Where the base is a brand colour, the derived neighbours inherit its identity automatically, so a quiet interface can be built from a single decision instead of three.",
+      "The analogous palette generator places a chosen HEX base between two calculated neighbors. It is a three-position comparison of nearby OKLCH hues, with the supplied base in the middle. The tool does not select colors from a photograph or infer the mood of a project. Its output follows a specific angular rule, so it is reproducible from the same accepted input.\n\nColor is the only input on this page. Enter three or six HEX digits, optionally preceded by a hash, or use the adjacent color square. The dedicated analogous page already fixes the harmony rule; there is no angle control or menu for switching harmonies inside the tool. When the input is complete, the swatches change immediately. Each result has a six-digit HEX label and its own Copy action, which lets you take a single neighbor without exporting the whole group.\n\nFor the calculation, the base is converted to OKLCH lightness L, chroma C and hue h. The shared coordinate helper rounds L and C to four decimal places and h to one decimal place. The left neighbor requests h minus 30 degrees, and the right neighbor requests h plus 30 degrees. Hue wraps around 360 degrees, while the requested lightness and chroma are retained. Those two calculated coordinates are converted back to sRGB HEX, and the middle position retains the original base.\n\nWorked example: use #FF0000 as Color. Running the tool’s harmonyColors function with the analogous rule yields #F50084, #FF0000 and #F04600. The base hue is approximately 29.2 degrees in OKLCH, so the neighbor requests wrap to 359.2 degrees on one side and advance to 59.2 degrees on the other. These are the actual HEX results for this implementation; expecting an HSL wheel’s equally saturated pink and yellow would describe a different calculation.\n\nThe requested 30-degree offsets do not necessarily remain 30 degrees when measured from the final HEX strings. Keeping a saturated base’s lightness and chroma while rotating hue can put a neighbor outside sRGB. The HEX formatter clips channels during conversion, changing the final color’s coordinates. That is why the red example’s orange neighbor may look closer to red than the numerical offset suggests. The tool supplies no gamut report, chroma-reduction choice or alternate wide-gamut CSS output.\n\nA near-gray base presents a different limit: low chroma makes hue differences subtle, and a fully neutral base may provide little visible separation. Rotating hue does not introduce an intentional dark or light step, so the three colors can have insufficient contrast for text or chart boundaries. A harmony relationship is not an accessibility check. If you assign colors to adjacent series or interactive states, use labels, borders or other distinctions and check the actual pairings outside this generator.\n\nRead the order carefully when transferring the set. The first swatch is the negative rotation, not a darker shade; the last is the positive rotation, not a lighter tint. This page offers no locking, shuffle, saved list or palette download. Copy values before changing the base if you want to keep a comparison. An invalid draft such as #12 leaves the last accepted group visible and shows a field warning, while names and rgb() or hsl() expressions are outside the accepted HEX-only field forms.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the three swatches: the -30° hue, the base, then the +30° hue." },
-      { step: "Copy the hex value from any swatch you want to keep." },
+      { step: "Enter the base HEX in Color; the center swatch identifies your starting value." },
+      { step: "Compare the left neighbor at minus 30 degrees and the right neighbor at plus 30 degrees of requested OKLCH hue." },
+      { step: "Use the desired swatch’s Copy button before trying a different base." },
     ],
     whenToUse:
-      "Use the analogous generator when the palette should read as one family, such as gentle backgrounds, quiet chart steps or atmospheric gradients. The {{complementary-palette-generator|complementary generator}} is this set's opposite in temperament, the {{triadic-palette-generator|triadic generator}} spreads the same idea into a balanced triangle, and the {{monochromatic-palette-generator|monochromatic generator}} holds the hue and varies lightness instead. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the strip needs an order.",
+      "Use adjacent hues when you want nearby color directions without an explicit lightness ramp. {{monochromatic-palette-generator|Monochromatic Palette Generator}} instead changes lightness, and {{complementary-palette-generator|Complementary Palette Generator}} explores an opposite hue.",
     faqs: [
       {
-        q: "Why is the base in the middle of the strip?",
-        a: "The rule derives one hue below the base and one above, so the base naturally sits between them. It is always present, which keeps the color you must keep inside the set.",
+        q: "What is the order of the analogous swatches?",
+        a: "The order is the minus-30-degree neighbor, your original base, then the plus-30-degree neighbor. These positions describe requested OKLCH hue, not brightness.",
       },
       {
-        q: "Can I make the neighbouring hues closer or further apart?",
-        a: "No. The analogous color scheme is fixed at 30 degrees either side. A narrower spread would collapse towards one hue and a wider one would stop being analogous; other spreads are served by the triadic and tetradic tools.",
+        q: "Can I widen the analogous spacing to 45 degrees?",
+        a: "The dedicated page fixes its offsets at minus and plus 30 degrees. It has no angle setting.",
       },
       {
-        q: "Why do the three colors look so similar?",
-        a: "That is the rule working as intended. Neighbouring hues at a shared lightness read as one family. Separate them by role and area, or pull one member's lightness apart with the tints and shades tools.",
+        q: "Why do analogous colors from gray look nearly the same?",
+        a: "The calculation retains the base chroma. A neutral or low-chroma input offers little hue distinction, so angular changes can remain visually subtle.",
       },
       {
-        q: "Is this the same as a monochromatic palette?",
-        a: "No. Analogous varies hue and holds lightness, while the monochromatic generator does the reverse, holding hue and stepping lightness. They are two routes to a quiet palette from different axes.",
-      },
-      {
-        q: "Can the three hues carry text against each other?",
-        a: "Rarely without help. Neighbours at equal lightness give very low contrast, so check the pair with the contrast checker and darken or lighten one side before assigning text.",
+        q: "Why is the red analogous example not an HSL red-orange-yellow sequence?",
+        a: "This rule rotates OKLCH hue while keeping requested OKLCH lightness and chroma. Its sRGB HEX results differ from an HSL hue rotation and can also be altered by channel clipping.",
       },
     ],
   },

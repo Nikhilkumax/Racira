@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, Panel, PanelTitle, RefTable, Res, ResBox, Sel, SliderNum } from "../ui";
@@ -39,7 +40,7 @@ export default function LowVisionFontTester() {
   const checks = [
     { name: "Size", pass: px >= 18, detail: px >= 18 ? "≥18px large-text threshold" : `${px}px — below the often-cited 18px large threshold` },
     { name: "Weight", pass: w >= 500, detail: w >= 500 ? "≥500 gives stroke mass that survives blur" : `${w} — thin strokes dissolve first` },
-    { name: "Contrast", pass: cr >= 7, detail: cr >= 7 ? "≥7:1 meets AAA body contrast" : `${cr.toFixed(1)}:1 — below AAA body text (7:1)` },
+    { name: "Contrast", pass: cr >= 7, detail: cr >= 7 ? "≥7:1 meets AAA body contrast" : `${formatContrastRatio(cr)}:1 — below AAA body text (7:1)` },
     { name: "Line length", pass: cm <= 75, detail: cm <= 75 ? `${cm}ch within the 45–75 band` : `${cm}ch — long lines increase tracking loss` },
   ];
   const passed = checks.filter((c) => c.pass).length;

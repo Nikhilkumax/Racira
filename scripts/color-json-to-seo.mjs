@@ -45,6 +45,9 @@ const indent = (text, pad) =>
 function toolToTs(tool) {
   const lines = [];
   lines.push(`  ${JSON.stringify(tool.slug)}: {`);
+  if (tool.privacy !== undefined) {
+    lines.push(`    privacy: ${JSON.stringify(tool.privacy)},`);
+  }
 
   lines.push("    keywords: [");
   for (const kw of tool.keywords || []) lines.push(`      ${JSON.stringify(kw)},`);

@@ -141,44 +141,37 @@ export const SEO_BATCH_11: Record<string, ToolSeo> = {
   },
 
   "conic-gradient-generator": {
+    privacy: "Conic stop values and the starting angle are held as working state in the page. Copy transfers the CSS declaration; no generated-sweep history is saved by this component.",
     keywords: [
       "conic gradient generator",
-      "conic-gradient css",
-      "conic gradient with color stops",
-      "angular gradient generator",
     ],
     intro:
-      "The conic gradient generator builds a gradient that sweeps around a centre point, with editable color stops, a from-angle control and copy-ready CSS output.",
+      "Conic Gradient Generator arranges ordered color stops around a center. Angle supplies the starting rotation, while Position controls each stop’s progress through the sweep.",
     content:
-      "- The conic gradient generator builds the gradient that travels around a point instead of across a box.\n- The controls are the shared set with one addition: a live preview, a stop list with a position slider per colour, an angle that decides where the sweep begins, and the finished CSS with a copy button.\n- Two stops are in place to begin with; more can be added, and a stop can be removed once more than two remain.\n- Between them, the simplest two-tone disc and a multi-band ring are both a few clicks away.\n\nThat circular behaviour is what makes conic different from its linear and radial relatives, and it changes what a stop position means. In a linear gradient a percentage is a distance across the element; in a conic gradient it is a fraction of the full turn, so fifty percent sits on the opposite side of the centre from zero, and one hundred percent arrives back where the sweep started. Reading the preview with that in mind makes the stop sliders predictable rather than fiddly, and it is why a two-stop conic looks like two halves rather than a smooth blend from one edge to another.\n\nThe from-angle control rotates where the sweep begins. It is set to ninety degrees by default, and dragging it moves the whole gradient around the centre without changing the colours or the spacing between them, which is how you aim the transition at a particular corner or line it up with a layout. The generated declaration takes the form of a background using a conic-gradient function with the angle first and the stop list after it, so the angle and the stops are the only two things in the output.\n\nOne consequence of the geometry is worth planning for. Because zero and one hundred percent occupy the same point on the circle, a two-stop gradient has a hard seam where the second colour meets the first. Adding a third stop at one hundred percent using the first colour closes the loop and produces a continuous ring, which is the standard fix and the reason loop-based conics usually have one more stop than you might expect. Conversely, deliberately leaving a seam is how you get a two-tone disc.\n\nBecause stop positions are independent sliders, unequal spacing and hard bands are both available. Placing two stops at the same position produces an abrupt edge rather than a blend, which is the approach behind segmented discs: a pie-chart style ring is a conic gradient with pairs of stops sharing positions. That makes this tool useful beyond decoration, since a quick segmented backdrop or a progress disc can be built here and copied out as a single declaration rather than assembled as markup.\n\nA few practical notes about the output. The CSS is emitted as a background declaration and uses the standard function with an angle and a percentage-positioned stop list, so it drops into a stylesheet, a styled component or an inline style without alteration. Everything is computed from the stops you have set, and the preview updates as you drag, so tuning is a matter of watching rather than guessing. There is no export beyond the declaration itself, which keeps the tool focused on getting the gradient right rather than on packaging it.\n\nUsed as a conic gradient generator it is fast and exact: set two stops for a disc, add a closing stop for a ring, drag the from-angle until the seam sits where it should, then copy the conic-gradient CSS straight into a stylesheet. For anything that needs an angular gradient generator — colour rings, segmented charts, decorative sweeps built from a conic gradient with color stops — the preview and the emitted declaration together are usually all you need.",
+      "The conic gradient generator emits CSS conic-gradient code using the shared stop editor. Its preview is a color sweep around the element’s center rather than a horizontal blend or a circular transition outward from a center. The controls include numbered Stop fields, Position percentage sliders, Add stop and Angle. The CSS section supplies Copy for a background declaration representing those current settings.\n\nSet Stop 1 and Stop 2 with opaque three- or six-digit HEX values or their native chooser squares. Position ranges from 0 to 100 percent, and Angle spans 0 to 360 degrees. Accepted edits update the preview and code automatically. Add stop appends a random color at 50 percent. When more than two rows exist, Remove can delete an individual row. There is no separate Generate button or drag handle for rearranging stops.\n\nThe formatter joins the current rows as color-and-percentage pairs and wraps them in conic-gradient(from angledeg, stops). Its Copy value adds background: before the function and a semicolon afterward. Percentages represent progression around the conic sweep, with a full turn corresponding to 100 percent. The function has no explicit at-center coordinate in its output, so this route does not let you move the center with a control.\n\nWorked example: choose Stop 1 #FF0000 at 0%, Stop 2 #0000FF at 100%, and Angle 90 degrees. Running gradientCSS in conic mode gives conic-gradient(from 90deg, #FF0000 0%, #0000FF 100%). Copy returns background: conic-gradient(from 90deg, #FF0000 0%, #0000FF 100%);. This checked serialization includes the starting rotation and the exact ordered stop list; it does not output a radial-gradient or encode a wedge chart’s data values.\n\nWhen the beginning and ending colors differ, a visible seam can occur where the sweep completes its turn. If you want matching colors at both ends, set those endpoints deliberately; the tool does not add a seam-hiding stop. Likewise, equal stop positions can form abrupt boundaries rather than soft transitions. No repeating-conic-gradient option, wedge-count control, center selector or interpolation-space dropdown appears in this implementation.\n\nThe editor preserves row order instead of sorting by percentage. A newly appended 50-percent row can follow an existing 100-percent row, so inspect positions after adding a stop. Out-of-order values remain in the CSS and are interpreted through the browser’s stop-fixup behavior. Three- and six-digit HEX are the supported input forms; alpha HEX, color names and functional CSS color expressions do not commit through the stop fields. Draft errors retain the preceding accepted stop color.\n\nPaste the copied declaration inside a selector for the element you want to style. This route has no image download, SVG exporter or automatic chart labels. It also does not test the contrast of text crossing different angular regions, nor whether colors are distinguishable as data categories. The preview’s size is not an export resolution. Current settings are not stored as a design history or shareable URL, so save the CSS before changing the list if you need to reproduce a particular sweep later.",
     howTo: [
-      { step: "Set the starting angle with the Angle slider." },
-      { step: "Set each stop's colour and position, using Add stop and Remove to edit the list." },
-      { step: "Watch the preview repaint as the stops change." },
-      { step: "Copy the background declaration from the CSS panel." },
+      { step: "Set the numbered Stop HEX colors and Position percentages." },
+      { step: "Adjust Angle and add or remove stops while checking their row order." },
+      { step: "Copy the CSS declaration and place it in your chosen element’s rule." },
     ],
     whenToUse:
-      "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the gradient color stop editor turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
+      "Choose a conic sweep for colors around a center. {{radial-gradient-generator|Radial Gradient Generator}} changes color outward, while {{linear-gradient-generator|Linear Gradient Generator}} exposes a directional blend.",
     faqs: [
       {
-        q: "How is a conic gradient different from a linear one?",
-        a: "It sweeps around a centre point rather than across the element, so stop percentages are fractions of a full turn rather than distances across the box.",
+        q: "What does Position 100% mean for a conic stop?",
+        a: "It marks the end of one complete progression around the sweep, rather than an x coordinate across the preview.",
       },
       {
-        q: "Why is there a visible seam in my gradient?",
-        a: "Zero and one hundred percent are the same point on the circle, so the last colour meets the first. Add a stop at one hundred percent using the first colour to close the loop.",
+        q: "Can I move the conic center from this page?",
+        a: "The emitted function has no editable center coordinate. The route exposes stop positions and starting Angle only.",
       },
       {
-        q: "What does the angle control do?",
-        a: "It sets where the sweep begins, rotating the whole gradient around its centre without altering the colours or the distances between stops.",
+        q: "Why can the conic preview have a seam?",
+        a: "If the first and last colors differ, the completed turn joins different endpoints. The generator does not insert a matching endpoint automatically.",
       },
       {
-        q: "Can I make a segmented disc instead of a smooth blend?",
-        a: "Yes. Place two stops at the same position to create an abrupt edge rather than a transition, which is how a pie-chart style ring is built.",
-      },
-      {
-        q: "Can I build a pie chart with unequal sectors?",
-        a: "Yes — every sector is a pair of stops sharing a boundary position, and the spacing between the pairs is free, so unequal slices are just uneven gaps. The percentages have to be worked out from the data first, since the sliders take numbers rather than values.",
+        q: "Does the conic editor create chart labels or data wedges?",
+        a: "It serializes color stops into CSS. It has no data-series input, value-to-angle calculation or chart-label generator.",
       },
     ],
   },

@@ -59,6 +59,7 @@ export const SEO_BATCH_15: Record<string, ToolSeo> = {
   },
 
   "eyedropper-tool": {
+    privacy: "Sampling is delegated to the browser’s native EyeDropper interface. This component receives the selected sRGB HEX and keeps it in page memory, without uploading a screen image or writing a picked-color history. Copy places that returned value on the clipboard.",
     keywords: [
       "eyedropper tool",
       "pick color from screen",
@@ -67,29 +68,29 @@ export const SEO_BATCH_15: Record<string, ToolSeo> = {
       "hex color picker tool",
     ],
     intro:
-      "The eyedropper tool samples any pixel on your screen using the browser's native EyeDropper API, returning the color as a hex value you can copy.",
+      "Request the browser?s native EyeDropper chooser, where supported, and read its selected sRGB HEX. The result swatch provides Copy without saving a picked-color history.",
     content:
-      "The eyedropper tool is a single button and a result. Press Open eyedropper and the browser takes over: the cursor becomes a sampling target that you can move anywhere, over any application or window, not just this page. Click on a pixel and the tool fills a large swatch with the colour it found, along with the hex value and a copy button. Press Escape instead and nothing is picked, with a short cancelled message shown in place of a result.\n\nWhat the tool hands back is deliberately minimal:\n\n- One native EyeDropper call, where the browser takes over the cursor and can sample any window rather than only this page.\n- The result arrives as an sRGB hex value on a large swatch with a copy button.\n- Escape cancels instead of picking, leaving a short cancelled message in place of a result.\n\nThe mechanism behind it is the EyeDropper API, a browser-level sampling interface rather than a canvas trick. That distinction is the whole reason the tool is useful: because the browser is doing the sampling, it can read pixels outside the page — a desktop application, a video frame, a PDF, another browser tab — which no page-based colour picker can do. It also means the colour that comes back is the colour as rendered, after any display scaling and colour management the system has applied, which is usually what you want when matching something on screen.\n\nThe honest caveat is support. The API is implemented in the Chromium family — Chrome, Edge and Opera — and not in Firefox or Safari. The page detects this after loading and, where the API is missing, replaces the button with a plain statement of what to use instead. That detection is deliberately done on the client rather than during the render, so the page does not disagree with itself between the server and the browser.\n\nThe workflow is as direct as the tool. Open the dropper, move to whatever you are matching, click, and copy the value from the swatch. Because there is no intermediate state — no image upload, no zoom-and-click on a canvas — it is the right choice when the thing you are sampling is already on screen and you simply need its value. It is a poor choice when the source is a file on disk or a design asset, since there is nothing to sample until it is displayed.\n\nA couple of practical points:\n\n- The result arrives as a hex code and nothing else, so for rgb() or hsl() form the value goes through a converter.\n- Sampling a very small feature can be awkward at high display scaling, in which case zooming the source first helps.\n- Nothing can be sampled until it is displayed: a file on disk or a design asset has to be opened on screen first.\n\nAs a screen color picker tool it covers the case that image-based samplers cannot, and as a hex color picker tool it returns a value ready to paste. When you need to pick color from screen — matching an existing brand asset in another window, or grabbing a colour from a video — this is the shortest path available in a browser, and when you need to sample color from anywhere inside an uploaded image instead, the image colour picker is the tool to use.",
+      "The eyedropper tool is a single button and a result. Press Open eyedropper and the browser takes over: its native chooser lets you select a visible pixel wherever that browser permits, including outside this page. Click on a pixel and the tool fills a large swatch with the colour it found, along with the hex value and a copy button. Press Escape instead and nothing is picked, with a cancellation or error message shown; an earlier picked value remains available.\n\nWhat the tool hands back is deliberately minimal:\n\n- One native EyeDropper call, where the browser takes over the cursor and can select outside this page where supported.\n- The result arrives as an sRGB hex value on a large swatch with a copy button.\n- Escape cancels instead of picking, showing a cancellation or error message without clearing a prior selection.\n\nThe mechanism behind it is the EyeDropper API, a browser-level sampling interface rather than a canvas trick. That distinction is the whole reason the tool is useful: because the browser is doing the sampling, it can read pixels outside the page — a desktop application, a video frame, a PDF, another browser tab — instead of limiting the choice to pixels in an uploaded image canvas. The component receives the browser’s sRGBHex response rather than original image-file bytes or a design document’s color metadata. Scaling, rendering and the browser’s sampling implementation can affect what is selected. Do not treat a sampled HEX as a calibrated measurement of the display or proof of an asset’s source value.\n\nThe capability gate checks whether window.EyeDropper exists after the component mounts. If it does, Open eyedropper is shown; otherwise the page displays its unsupported-browser notice. This is a runtime check of the available interface, not a compatibility promise for every version or operating system. The component catches a rejected open() request and shows its error message, using Cancelled when none is available.\n\nThe workflow is as direct as the tool. Open the dropper, move to whatever you are matching, click, and copy the value from the swatch. Because there is no intermediate state — no image upload, no zoom-and-click on a canvas — it is the right choice when the thing you are sampling is already on screen and you simply need its value. It is a poor choice when the source is a file on disk or a design asset, since there is nothing to sample until it is displayed.\n\nA couple of practical points:\n\n- The result arrives as a hex code and nothing else, so for rgb() or hsl() form the value goes through a converter.\n- Sampling a very small feature can be awkward at high display scaling, in which case zooming the source first helps.\n- Nothing can be sampled until it is displayed: a file on disk or a design asset has to be opened on screen first.\n\nAs a screen color picker tool it covers the case that image-based samplers cannot, and as a hex color picker tool it returns a value ready to paste. When you need to pick color from screen — matching an existing brand asset in another window, or grabbing a colour from a video — this delegates the selection to the browser’s own interface, and when you need to sample color from anywhere inside an uploaded image instead, the image colour picker is the tool to use.\n\nWorked example: if the native chooser returns sRGBHex #12ab34, executing the actual go handler stores that string in Picked and the swatch displays #12AB34. Copy writes the returned HEX string. This controlled-return check does not claim that a particular operating system or screen pixel was tested.",
     howTo: [
       { step: "Press Open eyedropper; the cursor turns into a sampling target." },
       { step: "Move over whatever you are matching — any window, not just this page — and click the pixel." },
       { step: "Read the hex value from the large swatch and copy it." },
-      { step: "Press Escape instead to cancel, which leaves nothing picked." },
+      { step: "Press Escape to cancel the current request; an earlier picked value remains available if one exists." },
     ],
     whenToUse:
-      "Use this when the colour you need is already visible somewhere on screen and you want it as a value in one click. Use the image colour picker when you need to sample from an uploaded file, or the palette extractor when you want an image's several main colours rather than one pixel. For a file on disk the {{image-color-picker|image color picker}} samples an uploaded image, and the {{color-palette-extractor|palette extractor}} returns an image's main colors instead of one pixel.",
+      "Use the native chooser for a pixel the browser permits you to select on screen. {{image-color-picker|Image Color Picker}} samples an uploaded file, while {{color-palette-extractor|Color Palette Extractor}} clusters a file into representative colors.",
     faqs: [
       {
         q: "Which browsers support it?",
-        a: "The EyeDropper API works in Chrome, Edge and Opera. Firefox and Safari do not implement it, and the page shows a message explaining that instead of a button when support is missing.",
+        a: "The component checks for window.EyeDropper after mounting. It shows Open eyedropper only when that interface exists, otherwise displaying its unsupported notice. Availability depends on the browser and context.",
       },
       {
         q: "Can I sample colours outside the browser window?",
-        a: "Yes, and that is the advantage of using the native API. The browser performs the sampling, so you can pick from any application, video frame or document on screen.",
+        a: "The browser’s native interface can sample outside this page where supported. The component does not provide its own screen capture or guarantee access to every application or protected surface.",
       },
       {
         q: "What happens if I press Escape?",
-        a: "The pick is cancelled and no swatch appears. The page reports the cancellation in place of a result rather than leaving a stale value on screen.",
+        a: "The request rejects and the page shows its message, or Cancelled if none is supplied. A previously picked swatch is not cleared; with no previous selection there is still no result swatch.",
       },
       {
         q: "What format is the result?",
@@ -277,44 +278,37 @@ export const SEO_BATCH_15: Record<string, ToolSeo> = {
   },
 
   "forest-nature-palette-generator": {
+    privacy: "The Forest preset needs no uploaded image and keeps the current generated list in page state. Clipboard copies persist independently of that list when you use Copy.",
     keywords: [
       "forest nature palette generator",
-      "green color palette",
-      "woodland palette",
-      "deep natural greens",
     ],
     intro:
-      "The forest nature palette generator turns a fixed green run — hues 120, 90, 70, 140 and 40 — into five deep natural greens along a lightness ramp from 0.3 to 0.6.",
+      "Forest & Nature Palette Generator combines green, yellow and warm hue requests. Its Regenerate button changes chroma rather than choosing a new set of hue directions.",
     content:
-      "The forest nature palette generator is the darkest preset in the themed family, and that is deliberate. Its hues are 120, 90, 70, 140 and 40 — a run that moves from true green through moss and olive to an earthy yellow-green — and its lightness climbs only from 0.3 to 0.6, so the strip lives where greens are dense. The first swatch is close to a canopy shadow, the last is a leaf in light, and the chroma of each is rolled between 0.08 and 0.16 on regenerate.\n\n- Five hues: 120, 90, 70, 140 and 40, in that order.\n- Lightness ramp: 0.3, 0.375, 0.45, 0.525 and 0.6.\n- Chroma: rolled per swatch within 0.08 to 0.16.\n- Output: five hex swatches and a copyable CSS custom-property block.\n\nBecause the ramp starts dark, this green color palette is unusually good at supplying surfaces. Deep green at 0.3 and 0.375 can carry light text, the middle values serve as borders and secondary surfaces, and the two lightest swatches work as accents or as marks on a dark background. That is the opposite of the coastal and light presets, which supply brightness first and leave the shadows to other tools — and it is the reason a woodland palette suits products that are read at night or used outdoors.\n\n- No blue or purple in the run, so the set cannot supply a cool neutral for text or an information colour.\n- The darkest swatches are still not near-black, so a true ink tone has to be added if the layout needs one.\n- Green is the palette's point, which makes it a poor fit for status colours: greens already mean success in most interfaces.\n- No preset selector, no alpha and no gradient output, only the hex tokens.\n\nGreen covers an unusually wide stretch of the visible gamut, spanning more chroma than any other hue family at the same lightness, so a low chroma ceiling is exactly what keeps deep natural greens from turning acidic. Capping chroma between 0.08 and 0.16 also holds every swatch inside the sRGB gamut at these lightness values, which is why the strip prints clean hex values without clipping — a claim the brighter presets cannot always make.\n\nUse it for surfaces in calm, earthy or outdoor products, for botanical branding, and for any interface that should feel like it is used by lamp light rather than by daylight. The earth-tone generator pairs naturally with it for warm accents, the dark-mode generator supplies a cooler near-black when the layout needs one, and the light-mode generator is the place to look if the palette instead has to sit around a bright surface. One caution in the other direction: a green set is a commitment, since most interfaces already use green to mean success, so keep the palette's middle values away from status work. Two of the five — the olive at hue 70 and the yellow-green at 40 — also read as yellowish rather than green at small sizes, so they work better as accents than as the palette's identity.",
+      "The forest nature palette generator is a five-slot preset with requested hues 120, 90, 70, 140 and 40 degrees in OKLCH. It includes warm directions alongside green-oriented ones. Those angles belong to this page’s fixed Forest recipe. They are OKLCH directions rather than HSL hue labels, and the resulting colors can include yellow-brown and orange-looking values alongside greens. This page’s lightness endpoints are 0.30 and 0.60, and its chroma range is 0.08 to 0.16.\n\nRegenerate draws a new chroma for every slot. The five swatches show their resulting HEX colors and Copy actions, followed by a CSS section with a Copy button for the complete declaration list. There is just one preset on this route, so no Preset dropdown is visible. Neither a source image nor a base HEX can be entered here, and the number of colors cannot be increased with a control.\n\nFor each position i from 0 to 4, requested lightness is 0.30 plus 0.30 times i divided by 4. The five levels are therefore 0.30, 0.375, 0.45, 0.525 and 0.60. Chroma is calculated as 0.08 plus 0.08 times a random draw. These are OKLCH coordinates, not HSL percentages or RGB channel values. Converting each request to sRGB HEX produces the labels and color fills displayed in the swatches.\n\nWorked example: a controlled call to the tool’s actual buildPalette function, using this route’s imported Forest settings and random draws of 0.5, returns #273400, #5A3B00, #7E4600, #417B34 and #BB6546. Requested chroma is 0.12 for every slot in that check. The first CSS declaration is --color-1: #273400; and the fourth is --color-4: #417B34;. The ordinary interface does not expose a seed that recreates those random draws.\n\nThis output is not a measurement of vegetation or an archive of botanical colors. The title names a theme, not a color classifier that forces every swatch to be green. For example, the checked middle and last colors have warm brown or orange appearances. If you need the actual dominant green in a photo, use image analysis rather than trying to make Regenerate reproduce a material you can see elsewhere.\n\nThe CSS block supplies five custom properties named by position, without wrapping them in :root or assigning semantic roles. Add an appropriate selector when pasting them into a stylesheet. There is no generated forest illustration, texture, gradient or design-token hierarchy beyond those declarations. Copy the whole block before replacing a roll if the combination matters; the component does not save earlier palettes or allow one swatch to be locked while the others change.\n\nDark requested colors do not automatically make safe backgrounds for every light text choice. Contrast depends on the final HEX pair, and the generator performs no contrast or color-vision test. Out-of-sRGB coordinates can also be clipped during HEX conversion, altering their measured lightness, chroma or hue. The page has no gamut warning or print-profile conversion. Evaluate the resulting swatches as screen colors and verify any pair that will carry text, icons or adjacent data categories.",
     howTo: [
-      { step: "Open the page for the initial forest roll." },
-      { step: "Press Regenerate to re-roll chroma while the green run and the dark ramp stay fixed." },
-      { step: "Copy the CSS block for tokens, or pick individual hex values from the swatches." },
-      { step: "Assign the two darkest swatches to surfaces and the lightest to marks and accents." },
+      { step: "Inspect the five Forest & Nature swatches and their position-based CSS variables." },
+      { step: "Select Regenerate to redraw chroma inside the Forest preset’s range." },
+      { step: "Copy the HEX values or CSS declarations you need before replacing the roll." },
     ],
     whenToUse:
-      "Use this when a palette should feel wooded, quiet and dark rather than bright. The {{earth-tone-palette-generator|earth palette generator}} supplies the warm accents this run lacks, the {{dark-mode-palette-generator|dark mode palette generator}} covers the deeper surfaces a layout may still need, and the {{light-mode-palette-generator|light mode palette generator}} answers the opposite brief.",
+      "Use this Forest recipe for a themed starting set. {{dominant-color-finder|Dominant Color Finder}} measures a representative color from an uploaded image, while {{contrast-checker|Contrast Checker}} tests an exact pair you select.",
     faqs: [
       {
-        q: "Why is this palette darker than the other themed pages?",
-        a: "Its lightness ramp runs from 0.3 to 0.6 rather than into the 0.7 to 0.85 range, which is what gives it usable surfaces instead of light accents.",
+        q: "Why are some Forest & Nature results brown or orange?",
+        a: "The preset contains hue directions 90, 70 and 40 as well as 120 and 140. Its theme does not require every result to be green.",
       },
       {
-        q: "Does it include any cool colour?",
-        a: "No. The run is greens and yellow-greens only, so a cool neutral for text has to come from another tool or from a neutral built off one of these hues.",
+        q: "Which Forest chroma range does this route use?",
+        a: "The registry imports the Forest preset with chroma 0.08 to 0.16 and lightness 0.30 to 0.60. Regenerate draws within that chroma interval.",
       },
       {
-        q: "What changes on Regenerate?",
-        a: "Chroma only, rolled between 0.08 and 0.16 for each swatch. Hue order and the lightness ramp are fixed parts of the preset.",
+        q: "Does Forest generation change the hue angles?",
+        a: "The five angles remain 120, 90, 70, 140 and 40 degrees. Only chroma is redrawn by the regeneration control.",
       },
       {
-        q: "Can I use a green from this set for a success state?",
-        a: "Better not, unless the whole interface is green. In most products green already communicates success, so a green status colour made from this palette would collide with the brand.",
-      },
-      {
-        q: "Is the lightest green usable as text on the darkest one?",
-        a: "Probably, since the ramp spans 0.3 to 0.6, but measure it: the contrast checker answers that question properly, and the pair is inside the palette so it is easy to test.",
+        q: "Can the Forest CSS variables identify leaves, bark and soil automatically?",
+        a: "They are named --color-1 through --color-5 by position. The tool does not inspect objects or assign material names to the results.",
       },
     ],
   },

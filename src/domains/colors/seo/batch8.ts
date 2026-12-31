@@ -142,44 +142,37 @@ export const SEO_BATCH_8: Record<string, ToolSeo> = {
   },
 
   "color-picker": {
+    privacy: "Color Picker computes the preview in the page and saves Recent colors in this browser’s localStorage under racira-recent. That history can survive closing the tab; clearing this site’s stored data removes it. The picker code does not send color selections to an API.",
     keywords: [
       "color picker",
-      "pick a color online",
-      "hex color picker",
-      "color picker with recent colors",
     ],
     intro:
-      "The color picker is a focused colour chooser with a large preview and a running row of the colors you have used recently, remembered in the browser between visits.",
+      "Choose a HEX color and preview it beside a Recent history of up to 12 colors. The color picker accepts typed HEX values or the browser’s color control.",
     content:
-      "The color picker is a deliberately small tool: choose a colour, see it, and get back to it. The left panel holds the chooser along with a large block filled with the current value, so you can judge the colour at a useful size rather than in a tiny input. The right panel is a grid called Recent, which fills with the colours you have settled on. It is the plainest of the picking tools, and most of its value sits in that Recent row rather than in the chooser itself, which is the part every colour picker has.\n\nThe history behaviour is worth describing precisely, because it is the one feature here that is not obvious:\n\n- Every colour you select is moved to the front of the list, and a value already in the list is repositioned rather than duplicated, so nothing appears twice.\n- The list is capped at twelve entries, and the oldest falls off the end as new ones arrive.\n- Clicking any swatch in the row loads it back into the chooser, which turns the row into a set of shortcuts rather than just a record.\n\nThat record persists between visits. The list is written to the browser's own local storage under a fixed key, and it is read back when the page loads. One small ordering detail protects the stored data: the component reads the saved list once on mount and only begins saving after that read has landed, so the initial default colour never overwrites history that was about to be restored. It is the kind of detail that is invisible when it is right and infuriating when it is wrong.\n\nThe practical case for the tool is iteration. When you are sampling and adjusting, the colour you want is very often the one you had thirty seconds ago, before you wandered two steps away from it. Having the last dozen candidates one click away removes a great deal of going backwards. It is equally useful when a colleague sends a value to try: set it, judge it, and it stays available in the row while you compare it against what came before.\n\nThere are limits, and they follow from how the storage works:\n\n- The history lives in one browser on one device, so it does not follow you to another machine or another browser, and clearing site data removes it.\n- There is no way to pin a colour permanently, because a twelve-item history is a working memory rather than a favourites list.\n- This picker cannot sample from anything: it has no eyedropper, no screen sampling and no image input, since those need their own tools.\n\nKeep it as a hex color picker with a short memory and it does its job well. Reach for the image colour picker when the value you want already exists in a picture, and the interactive wheel when you would rather explore harmonies than set one value. When what you need is simply to pick a color online, look at it large, and keep it close at hand, this is the one to open. It is a color picker with recent colors and nothing else, and that narrow promise is precisely why it stays out of the way.",
+      "The color picker combines a Color field, a large preview rectangle and a Recent section. It is useful when you already have a HEX value to inspect or want to choose a color visually and return to it later. Changes appear immediately after a complete value is accepted; there is no Generate or Apply button. The preview shows one solid color rather than a sample layout, image or text contrast result.\n\nUse the small colored square beside Color to open the browser’s native color chooser. Its appearance and available controls depend on the browser and operating system. Alternatively, type three or six hexadecimal digits in the text box, with or without a leading hash. Letters A through F may be uppercase or lowercase. Three-digit shorthand repeats each digit, so #0F0 expands to #00FF00. The input is styled in uppercase, even though normalized values used internally can be lowercase.\n\nWorked example: enter #0F0 in Color. The tool’s HEX acceptance check returns true, and its normalization function returns #00ff00. The large rectangle therefore becomes the same green as #00FF00. After the change, the green color joins Recent. Select a different color and click that green Recent tile to restore it to the preview. This example checks shorthand expansion; the tool does not display an RGB conversion row or a separate calculated output panel.\n\nRecent is maintained as a list with the current value first. When the same stored value is selected again, the matching entry is removed from its earlier position before being placed at the front. The list is cut off after 12 entries, so older entries disappear as more colors are chosen. The code compares stored strings directly rather than deduplicating by a perceptual color distance. Treat the tiles as a short working history rather than a permanent palette collection with named slots.\n\nHistory is loaded from the browser’s localStorage entry named racira-recent after the page mounts. Updates are written back there, which allows colors to remain after closing and reopening the page in the same browser profile. A private browsing session or clearing site data can remove that history. There is no on-page clear-history button, favorites list, account synchronization or palette download. If a color matters beyond the next few selections, record its HEX text separately.\n\nAn unfinished value stays visible in the text box and produces an input warning while the preview keeps the last accepted color. For example, #12 is incomplete and does not replace the active color. CSS names, rgb() text, hsl() text and eight-digit alpha HEX are outside this field’s accepted input forms. An empty field also raises a prompt to enter a HEX color. Finish the value before judging whether the preview has updated.\n\nThe preview is a visual aid for a solid screen color. It does not calculate accessibility, simulate printing, identify a nearest name or offer a Copy button. Selecting an appealing tile says nothing about its contrast against a page background. When transferring a choice into another application, use the text field’s value and check the destination’s background separately. Browser display settings can also affect how the same numeric color looks.",
     howTo: [
-      { step: "Set a colour with the chooser; the large block fills with the current value at a size you can judge." },
-      { step: "Watch the Recent grid: each colour you settle on moves to the front, and the twelfth-oldest falls off the end." },
-      { step: "Click any swatch in the row to load that colour back into the chooser." },
-      { step: "Copy the hex value from the field when you are ready to use it." },
+      { step: "Enter a complete three- or six-digit HEX value in Color, or open the colored square’s chooser." },
+      { step: "Inspect the large solid preview after the value is accepted." },
+      { step: "Click a tile in Recent to reuse an earlier color; select and copy the Color text when you need its value elsewhere." },
     ],
     whenToUse:
-      "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the favorites picker when the set should be curated rather than merely recent.",
+      "Use this picker for a solid color you can type or choose visually. For a coordinate inside a file, open {{image-color-picker|Image Color Picker}}; for a foreground and background decision, use {{contrast-checker|Contrast Checker}}.",
     faqs: [
       {
-        q: "How many recent colors are kept?",
-        a: "Twelve. Each new choice moves to the front of the list, so values you come back to stay within reach while the oldest drops off.",
+        q: "Why are my Recent colors still here after reopening the page?",
+        a: "Color Picker writes its 12-entry history to racira-recent in localStorage. It persists in the same browser profile until replaced or removed through site-data controls.",
       },
       {
-        q: "Does the history survive a reload?",
-        a: "Yes. It is stored in the browser's local storage and restored on load, with the save held back until the stored list has been read so it is not overwritten.",
+        q: "Where is the Copy button in Color Picker?",
+        a: "This picker has no Copy button. Select the HEX text in Color and copy it using your keyboard or context menu.",
       },
       {
-        q: "Can I save favorites permanently?",
-        a: "No. The list is a rolling history of twelve entries, not a pinned collection, and it is cleared if you clear the browser's site data.",
+        q: "Why does the preview stay green while I type #12?",
+        a: "The field commits only complete three- or six-digit HEX input. #12 remains an invalid draft, so the preview continues to show the previous accepted value.",
       },
       {
-        q: "Can it pick a color from an image or the screen?",
-        a: "No. This one is a plain chooser. The image color picker handles sampling from a picture, and there are separate tools for screen sampling.",
-      },
-      {
-        q: "Does the recent row survive a page refresh?",
-        a: "Yes. The list is written to the browser's local storage under a fixed key and read back on load; it is lost only when you clear site data or when the twelve-entry cap pushes old values out.",
+        q: "Can Color Picker save a named favorite?",
+        a: "Recent tiles have no names or favorite setting. The list holds at most 12 stored values, with new selections displacing older ones.",
       },
     ],
   },

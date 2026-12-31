@@ -92,44 +92,37 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
   },
 
   "hsl-channel-adjuster": {
+    privacy: "The HSL expression is converted within the page from three in-memory slider values. Its Copy action transfers the HEX result, and this component does not save a channel-history list.",
     keywords: [
       "hsl channel adjuster",
-      "adjust hue saturation lightness",
-      "hsl slider tool",
-      "edit hsl channels independently",
     ],
     intro:
-      "The HSL channel adjuster exposes the three channels separately — hue, saturation and lightness each with its own slider — so you can edit HSL channels independently and see exactly which one a color needs.",
+      "HSL Channel Adjuster converts three slider values into a Result swatch. It uses HSL coordinates, which differ from the OKLCH calculations used by several palette generators.",
     content:
-      "- Most color pickers mix the three decisions into one gesture: drag inside a gradient and hue, saturation and lightness all move at once.\n- The HSL channel adjuster pulls them apart — three sliders, one per channel, each showing its current value — so an adjustment becomes a statement about a single axis: this color needs more lightness, and nothing else.\n\nThe discipline pays off in the fixes that one-axis thinking enables. A logo color that must stay the same hue but read lighter is a lightness slider move and nothing more; a palette member that is vivid enough but too green is a hue-only correction; a set whose members feel inconsistent is often one channel — all need the same saturation — and three sliders per color makes that pattern visible and fixable. Because each channel displays its numeric value, adjustments become reproducible: a five-point hue shift or a ten-point lightness lift is a specification, not a vibe, and can be applied to the next color identically.\n\nThe HSL model's shape is worth knowing while using it. Hue is circular — 360 degrees around the wheel — so its slider wraps; saturation runs from grey to vivid; lightness runs black through the pure hue to white, which is why its extremes look unlike the middle. The model is intuitive and imperfect — equal slider steps are not quite equal to the eye — which is where the OKLCH playground earns its keep for appearance-critical work. But for the everyday vocabulary designers and CSS share, HSL is the lingua franca, and a tool that lets you adjust hue saturation lightness as separate, named decisions is the model's natural interface.\n\nHSL is an interface over RGB rather than a perceptual model, which is exactly why it is useful for hand-editing. Hue is a dial, saturation is a dial, lightness is a dial, and the effect of each is obvious from its name, so a colour can be diagnosed in the three-channel view before anything is changed: too saturated here, marginally too dark there, hue drifting a few degrees off the intended family. That diagnosis is much faster than dragging a two-dimensional picker and watching three values move together. The caveat worth carrying is that lightness in HSL is not perceived lightness, so equal steps at different hues do not look equal, and a ramp tuned only in this space looks uneven once rendered next to a sibling ramp built in OKLCH. The channel view is the right instrument for repair; the perceptual coordinates are the right one for construction, and using both in that order keeps a palette coherent.\n\n- As an hsl slider tool it is deliberately bare: three channels, live values, instant preview.\n- The single-channel specialist tools — tints, shades, saturation adjusters, hue shift — are pre-packaged versions of one slider each; this is the whole desk, for when the fix needs edit hsl channels independently rather than one at a time.\n\nReading the channels is also the fastest way to check a value somebody else wrote, because three numbers that look wrong usually are, and the offending channel is visible immediately.",
+      "The hsl channel adjuster builds a solid color from Hue, Saturation and Lightness. The three printed slider labels show degrees for Hue and percentages for the other two coordinates. Result displays the converted HEX value with a Copy button. Initial settings are Hue 217 degrees, Saturation 91 percent and Lightness 60 percent. The page has no image input or source HEX field to initialize those channels from another color.\n\nMove Hue between 0 and 360 degrees and Saturation or Lightness between 0 and 100 percent. Each slider advances in integer steps. Its state changes independently, and the result updates immediately without an Apply or Generate button. The interface provides no direct numeric text boxes, saved preset list or Reset control. To reproduce a particular HSL combination, use the numbers printed beside the sliders rather than guessing from the swatch alone.\n\nThe component constructs an hsl(h, s%, l%) string from the current state and passes it to the shared toHex conversion helper. This uses the color library’s HSL parsing and sRGB conversion before formatting six-digit HEX. It does not apply an OKLCH hue rotation, preserve a separate base’s chroma or adjust RGB channel bytes directly. HSL lightness is a coordinate of this model rather than WCAG relative luminance or a physical light measurement.\n\nWorked example: set Hue to 120 degrees, Saturation to 100 percent and Lightness to 50 percent. Running the same conversion expression gives #00FF00. At those settings, changing Saturation to zero yields a neutral gray rather than retaining a visible green hue. Setting Lightness to zero yields black regardless of hue and saturation, while 100 percent lightness yields white. These endpoint behaviors explain why changing Hue may appear to do nothing at some other channel settings.\n\nHue wraps around the circle: the 0-degree and 360-degree endpoints represent the same red direction when saturation and lightness permit it to be visible. There is no shortest-path animation or hue-history trail between selections. Equal degree changes also need not produce equal perceived color differences. If you compare this tool with an OKLCH-based palette, matching the numerical hue angle alone does not establish a matching color because the coordinate systems and other parameters differ.\n\nThe Result uses opaque HEX. It does not expose the generated hsl() expression as a separate copyable code row or include transparency. The text label may show uppercase while the internal formatted string is lowercase; those HEX letter cases describe the same bytes. Copy transfers the result string rather than the three-channel settings or a stylesheet declaration. There is no combined export of the slider values.\n\nHSL saturation is not a contrast guarantee, and raising HSL lightness does not certify that text is readable on a chosen surface. The page does not accept a background or compute AA/AAA results. Check the actual HEX pair when the color will carry text, an icon or a state distinction. Current settings are held only as working component state, with no saved adjustment history. Record the triplet or copy the HEX before experimenting further when reproducibility is important.",
     howTo: [
-      { step: "Set the hue with the first slider — the full circle runs through three hundred and sixty degrees." },
-      { step: "Set saturation with the second slider, from grey at zero to the most vivid value at one hundred." },
-      { step: "Set lightness with the third slider, from black through the colour to white." },
-      { step: "Read the result swatch and copy its hex value." },
+      { step: "Set Hue in degrees and Saturation and Lightness as percentages." },
+      { step: "Inspect Result, using the printed channel values to reproduce the color." },
+      { step: "Copy the final HEX from the Result swatch." },
     ],
     whenToUse:
-      "Use this when the fix is one named channel and you want it precise and repeatable. Use the specialist single-channel tools for packaged adjustments, the OKLCH playground when perceptual evenness matters, and the converter when the result must be read out in other formats. The {{rgb-channel-adjuster|RGB channel adjuster}} edits the same colour by its channel numbers, and the {{oklch-color-playground|OKLCH playground}} is the model to reach for when adjustments have to stay perceptually even.",
+      "Use HSL when those three coordinates are the input you want to control. {{rgb-channel-adjuster|RGB Channel Adjuster}} exposes byte channels, and {{oklch-color-playground|OKLCH Color Playground}} explores a different lightness/chroma/hue model.",
     faqs: [
       {
-        q: "Why does the lightness slider's middle look different from its ends?",
-        a: "HSL lightness runs from black through the pure hue to white, so the middle is the vivid color and the extremes are black and white — a quirk of the model the slider makes visible.",
+        q: "Why does Hue have no visible effect at zero Saturation?",
+        a: "Zero saturation produces neutral gray at the selected lightness, so there is no visible hue distinction to rotate.",
       },
       {
-        q: "Does the hue slider wrap around?",
-        a: "Yes — hue is a circle of 360 degrees, so sliding past the end continues from the start. A 350-degree shift and a minus-10-degree shift are the same color.",
+        q: "Are Hue 0 and Hue 360 different colors?",
+        a: "They are the same circular hue direction with the same saturation and lightness. Both endpoints are available on the slider.",
       },
       {
-        q: "Are equal slider steps visually equal?",
-        a: "Not quite — HSL is intuitive but not perceptually uniform. For appearance-critical ramps, the OKLCH playground makes steps that look even.",
+        q: "Is the Lightness percentage a WCAG luminance value?",
+        a: "HSL lightness is a different coordinate. Use a luminance calculator when you need the WCAG linear-sRGB quantity.",
       },
       {
-        q: "Can I see the HSL values as numbers?",
-        a: "Each slider reports its channel value live, and the color's full HSL string is readable in the converter tools for copy-paste into CSS.",
-      },
-      {
-        q: "What do the three sliders change?",
-        a: "Hue is the circular axis, running through three hundred and sixty degrees, while saturation and lightness are percentages from zero to one hundred. Each slider prints its current value, so an adjustment can be written down and reproduced, and only the moved channel changes in the result.",
+        q: "Can I copy the HSL expression from a code panel here?",
+        a: "The component shows a HEX Result swatch only. Its internal hsl() expression is not a separate displayed code output.",
       },
     ],
   },
@@ -219,43 +212,37 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
   },
 
   "linear-gradient-generator": {
+    privacy: "The linear builder keeps its stop list and angle in page state. Its random added colors are generated locally; Copy writes the current CSS declaration without saving a gradient history.",
     keywords: [
       "linear gradient generator",
-      "css linear gradient maker",
-      "two color gradient tool",
-      "angled gradient css",
     ],
     intro:
-      "The linear gradient generator builds two-stop linear gradients with live angle control — drag the angle, set the colors, copy the CSS the browser will render.",
+      "Linear Gradient Generator builds a CSS background from ordered color stops and an angle. Its preview and copied declaration follow the current stop list.",
     content:
-      "- The linear gradient generator takes the classic two-stop case and makes both of its decisions explicit: a colour field for each stop, and a single angle slider spanning the full 360 degrees.\n- A large live preview fills the panel above the controls, so the blend is judged as the browser paints it rather than in a separate swatch.\n- Underneath, one copy-ready line carries the exact linear-gradient declaration the preview is rendering — no translation step between the tool and the stylesheet.\n\nAngle is the axis most tools treat carelessly, and this one does not: the slider talks degrees the way CSS does — 0deg pointing up, 90deg pointing right, clockwise throughout — so the number you set is the number the stylesheet needs. The preview updates continuously as the angle drags, which is how you find the direction a design actually wants: not by reasoning about vectors but by watching the blend sweep until it settles. Stop positions are fixed at the extremes for the pure two-color case — the hard-stop and multi-stop tools open up interior positioning when a gradient needs more architecture.\n\nThe workflow the tool is built for is the fast one: set two colors, sweep the angle, copy. It is the right instrument for the vast population of gradients that are exactly this — a button fill, a banner wash, a card background — and the wrong one for gradient work that needs three or more stops, radial geometry or conic sweeps; the specialized generators cover those. The gradient previewer accepts hand-written CSS for editing existing values, and the exporters go beyond CSS to SVG and canvas when the gradient must leave the browser.\n\nThe two-stop gradient is the workhorse of the family and the one most often done badly, usually by eye. Two problems recur. The first is banding: interpolation through sRGB can produce a dull, grey-brown middle on a saturated pair, which is the sign that the interpolation space should be a perceptual one — a nuance the preview makes visible and a hex guess never does. The second is angle, because the same pair at the same length reads as completely different lighting depending on whether the axis runs top to bottom or across the corner, and a few degrees of rotation often changes which end the eye reads as the light source. Trying three or four angles against real content, rather than the same swatch box, is what settles which one the composition actually wants.\n\nAs a css linear gradient maker it is the definition of scoped: a two color gradient tool with an angled gradient css output that is exactly honest — what the preview shows is what the copy produces, and nothing in between needs trusting.\n\nBuilding the blend from the palette rather than from the picker is the habit worth keeping, because a two-stop gradient assembled from two existing values inherits the palette's relationships instead of introducing a pair that has to be justified later. Test it at the size it will render, too: a band that looks smooth in a thumbnail can band visibly across a full-width hero.",
+      "The linear gradient generator creates a CSS linear-gradient value from an ordered set of stops. Each row has a field labeled Stop followed by its number and a Position percentage slider. Angle controls the direction, and the CSS section shows a background declaration with Copy. This route uses the shared gradient builder’s CSS mode, so it does not display the SVG, canvas-code or PNG-download options exposed by other routes.\n\nBegin by setting Stop 1 and Stop 2 to complete three- or six-digit HEX colors, using either their text fields or native choosers. Position ranges from 0 to 100 percent. Move Angle from 0 through 360 degrees to rotate the direction. The preview updates with accepted changes without a Generate action. Add stop appends a random HEX color at 50 percent; when more than two stops exist, Remove is available for the individual rows.\n\nThe builder serializes each stop as its color string followed by its percentage, joins the ordered entries with commas, and wraps them in linear-gradient(angledeg, stops). Its CSS output prefixes background: and adds a semicolon. This operation constructs browser CSS rather than calculating a raster image’s intermediate pixels itself. It does not specify an alternate interpolation space, generate accessibility results or convert the colors into a coordinated palette before joining them.\n\nWorked example: set Stop 1 to #FF0000 at Position 0%, Stop 2 to #0000FF at Position 100%, and Angle to 90 degrees. Executing the actual gradientCSS function returns linear-gradient(90deg, #FF0000 0%, #0000FF 100%). The copied declaration is background: linear-gradient(90deg, #FF0000 0%, #0000FF 100%);. CSS’s 90-degree direction runs toward the right, so this is a red-to-blue horizontal example, not a two-color solid mix.\n\nThe source preserves row order and does not sort stops when you move their positions. Out-of-order percentages are therefore handed to the browser as written, where CSS stop-fixup rules determine the rendered result. Equal positions can form abrupt transitions rather than smooth blends. Adding a stop at 50 percent may place that percentage after a row currently at 100 percent; reorder positions deliberately if you want a conventional ascending sequence.\n\nThe tool retains at least two stop rows by showing removal only above that count. There is no drag-to-reorder list, position text input, repeating-gradient switch or transparent color field. Colors accept opaque HEX rather than rgb(), named colors or alpha HEX. An incomplete stop draft retains its previous accepted color while the error is visible. The native chooser’s exact interaction depends on the browser, but the serialized CSS always uses the current accepted stop values.\n\nCopy transfers the declaration without a selector, so paste it into the CSS rule for the intended element. The visible preview’s dimensions do not establish a downloaded image size, and this page has no image-download button. A gradient also needs its own text/readability review: two endpoint colors do not certify contrast at every position along the blend. There is no stored gradient history, undo stack or shared URL encoding the stop list; save the CSS before replacing settings when you need the exact result later.",
     howTo: [
-      { step: "Set the start and end colors in the two fields." },
-      { step: "Drag the angle slider until the direction reads right in the live preview." },
-      { step: "Copy the CSS line — it is the exact declaration the preview is rendering." },
+      { step: "Set the HEX values and Position percentages for the numbered stops." },
+      { step: "Adjust Angle, using Add stop or Remove when needed and keeping row order in mind." },
+      { step: "Press Copy in CSS to obtain the background declaration for your own selector." },
     ],
     whenToUse:
-      "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it, or pair it with the {{image-theme-generator|image theme generator}}, or pair it with the {{text-gradient-generator|text gradient generator}}.",
+      "Use the linear builder for a direction across a surface. {{radial-gradient-generator|Radial Gradient Generator}} uses a centered circle instead, and {{conic-gradient-generator|Conic Gradient Generator}} arranges colors around an angle.",
     faqs: [
       {
-        q: "How do CSS gradient angles work here?",
-        a: "As CSS defines them: 0deg points up, 90deg points right, and values increase clockwise. The slider and the output use the same convention, so the copied number is exact.",
+        q: "Does Linear Gradient Generator sort percentage stops automatically?",
+        a: "The serialization preserves row order. Moving a stop past another percentage does not reorder its row.",
       },
       {
-        q: "Can I position the color stops?",
-        a: "The pure two-stop version pins them at the extremes; for interior positions, the multi-stop builder gives each stop its own percentage.",
+        q: "Where is a newly added linear stop positioned?",
+        a: "Add stop appends a random color with Position 50%. Check the full row sequence afterward because it may follow an existing 100% stop.",
       },
       {
-        q: "Why does the preview look slightly different from my site?",
-        a: "If colors match and CSS matches, rendering matches — differences usually come from the surrounding surface or color profile. The copied declaration is standard CSS either way.",
+        q: "Can I download a PNG from this linear route?",
+        a: "This route renders CSS output with Copy. It does not expose the shared builder’s separate PNG download mode.",
       },
       {
-        q: "Can I get the gradient as SVG or an image?",
-        a: "The dedicated exporters output SVG, canvas code and PNG; this generator stays CSS-only by design.",
-      },
-      {
-        q: "Do the copied stops carry their positions?",
-        a: "Yes — each stop is written out with an explicit percentage, so a two-stop ramp arrives as 0% and 100% rather than as bare colours. That makes the declaration easy to edit later: change a number and the stop moves without you having to add positions first.",
+        q: "Does copying linear CSS include an element selector?",
+        a: "It copies a background declaration only. Place that declaration inside the rule for the element you intend to style.",
       },
     ],
   },
@@ -345,43 +332,37 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
   },
 
   "overlay-color-generator": {
+    privacy: "The source is displayed through a browser object URL, and overlay settings become local CSS styles. This preview has no image-upload request or export operation, and it does not save a collection of overlay settings.",
     keywords: [
       "overlay color generator",
-      "image overlay color css",
-      "photo scrim generator",
-      "color tint over image",
     ],
     intro:
-      "The overlay color generator drops a translucent color over an uploaded image with selectable blend modes — the photo scrim generator for text-readable heroes and tinted imagery.",
+      "Overlay Color Generator places a CSS color layer above an uploaded image. Overlay, Opacity and Blend mode control that layer independently of the original file.",
     content:
-      "- The overlay color generator exists for the failing case where text sits on a photograph and the photo fights the words; the designer's answer is an overlay.\n- Upload the image, choose the overlay colour and its opacity, pick a blend mode, and the composite updates live with the CSS recipe underneath.\n- It is a photo scrim generator that shows the truth instead of asking you to imagine it.\n\nThe blend mode selector is what lifts the tool beyond flat transparency. Plain alpha blending washes an image uniformly; blend modes interact — multiply deepens into shadows, screen lifts into highlights, overlay pushes contrast both ways, hue recolors while keeping luminance. Those behaviors are the difference between a scrim that mutes and a treatment that styles, and the selector makes them one click apart: the same color over the same photo is a different design in each mode, and the live preview is where the choice gets made. The generated CSS pairs a background layer with mix-blend-mode, so what the preview shows is exactly what the stylesheet produces.\n\nThe workflow it serves is the readability contract: a color tint over image strong enough that white text passes its contrast obligations, tuned until the photograph still reads beneath. That tuning loop — opacity down until the image breathes, up until the text passes — is exactly what live preview makes fast, and the contrast checker is the referee for the final verdict on any text that will sit on the result. For glass treatments that blur rather than tint, the frosted glass generator handles backdrop-filter; for opaque color-on-color pairs, the background preview applies.\n\nAn overlay is the least destructive way to solve a contrast problem in photography-led design, because it edits the relationship between the image and the type rather than the image itself. Flat transparency is the starting point, but the interesting range sits further along. Multiply darkens while preserving the detail underneath, screen lifts a dark image without bleaching it, and overlay and soft light tint the mid tones while leaving highlights alone, which is usually what a photographic hero needs in order to keep its depth and gain a readable band for a headline. Because the effect depends on the photograph, the settings are not portable — the same values over a different image land somewhere else — so the practical approach is to tune against the actual asset at the actual crop, then check the result with the text that will sit on top of it.\n\nAs an image overlay color css instrument it covers the layer's color, strength and interaction completely — the image color overlay workflow from upload to copyable CSS, with the blend modes doing the styling that flat opacity cannot.\n\nThe other half of the job is checking the text on top, since a hero that reads well in the mock can fail over a different crop of the same photograph — so keep the tuned layer with the asset it was tuned for rather than reusing it as a general overlay colour.",
+      "The overlay color generator previews a colored layer over a supplied image. After a file is loaded, its controls are Overlay, Opacity and Blend mode, with Replace image for changing the source. The layer is implemented as a positioned element over the displayed image, using a background color, an opacity fraction and mix-blend-mode. It is a CSS preview rather than a canvas recoloring operation that rewrites the source image’s pixels.\n\nChoose an image through Drop an image here, or click to upload. The dropzone checks image type and decodability and takes the first file. Once visible, set Overlay with a complete three- or six-digit HEX or the native color square. Opacity ranges from 0 to 100 percent. The blend selector starts at multiply and offers multiply, screen, overlay, darken, lighten, color-dodge, color-burn, difference, exclusion, hue, saturation, color and luminosity.\n\nThe component passes the selected HEX to the layer’s background style. It divides the Opacity number by 100 for the CSS opacity value and uses the selected mode directly as mixBlendMode. The source image is displayed underneath from a browser object URL. There is no separate calculation of a final single HEX for a multicolor image and no step that encodes a flattened processed image for export.\n\nWorked example: load a decodable image, choose Overlay #FF0000, set Opacity to 40 percent and leave Blend mode at multiply. Executing the actual style expression produces background #FF0000, opacity 0.4 and mixBlendMode multiply on the overlay element. Those are the checked output properties applied over the image. The visible result depends on the source pixels and blend rendering; the tool does not report a numerical image-wide output color.\n\nOpacity zero makes that layer transparent, while 100 percent applies its selected blend contribution fully. The blend choice still matters: a fully opaque multiply layer is not equivalent to simply replacing every image pixel with its solid HEX. The selector does not include a normal mode, and the tool supplies no custom blend equation editor. Do not interpret the Opacity setting as an editable alpha channel in the original image file.\n\nThis route has no CSS code panel, Copy button, download action, screenshot export or processed-file output. Replace image changes the source file while leaving the component’s overlay settings available for the next preview. It provides no crop, zoom or region mask. Its object URL is created from the selected local file and revoked when replaced or when the relevant effect is cleaned up, rather than being a publicly shareable image URL.\n\nAn image overlay can change text readability or obscure details differently in different parts of a picture. The tool does not evaluate contrast, assign a safe text color or check color-vision distinctions. Inspect the actual use context rather than treating one blend mode as universally suitable. Invalid Overlay drafts preserve the preceding accepted HEX with a warning. There is no saved overlay collection or undo history, so record the color, percentage and mode manually when you need to reproduce a configuration outside this preview.",
     howTo: [
-      { step: "Upload the image that will sit under the overlay." },
-      { step: "Choose the overlay color, its opacity, and a blend mode — multiply for depth, screen for lift, hue for recoloring." },
-      { step: "Tune until text readability and image visibility balance, then copy the CSS recipe." },
+      { step: "Upload the image you want to preview under a color layer." },
+      { step: "Set Overlay, Opacity and Blend mode while inspecting the image." },
+      { step: "Record those settings manually or choose Replace image; this route has no export control." },
     ],
     whenToUse:
-      "Use this for scrims and tints on real imagery — heroes, cards, banners. Use the frosted glass generator for blur-based glass, the opacity layering calculator to flatten a stack to a solid, and the contrast checker to certify any text that lives on the result. A scrim that has to fade rather than sit flat is what the gradient overlay generator builds, and a layer that changes the image's own colours instead of covering them is the {{duotone-generator|duotone generator}}.",
+      "Use this layered preview for CSS blend exploration. {{duotone-generator|Duotone Generator}} rewrites a canvas with shadow/highlight colors, while {{image-recolor-tool|Image Recolor Tool}} applies a luminance-based tint.",
     faqs: [
       {
-        q: "Which blend mode should I start with?",
-        a: "Multiply for darkening scrims, screen for lightening ones, plain normal with opacity for neutral washes. Hue recolors the photo while keeping its light structure — powerful for duotone-style effects.",
+        q: "Where is the overlay download or Copy button?",
+        a: "This component exposes a preview and Replace image only. It has no processed-image download or CSS-copy panel.",
       },
       {
-        q: "How do I guarantee text is readable on the overlay?",
-        a: "Tune opacity until the composite is calm, then verify the specific text/background pair with the contrast checker — the overlay's visual mood and the WCAG verdict are separate questions.",
+        q: "Does 100% opacity replace every pixel with the Overlay HEX?",
+        a: "Blend mode remains active at full opacity. The result can still depend on the source pixels rather than becoming a plain solid fill.",
       },
       {
-        q: "Does the tool upload my image anywhere?",
-        a: "No — the image stays in your browser; the composite is rendered locally on a canvas or with CSS, and nothing is transmitted.",
+        q: "Is normal blending available in the overlay selector?",
+        a: "The exposed list begins with multiply and includes named blend modes, but it does not include normal.",
       },
       {
-        q: "Can I use blend modes on the image itself rather than the overlay?",
-        a: "The generated CSS places the blend on the overlay layer, which is the robust cross-browser pattern; the preview reflects exactly that construction.",
-      },
-      {
-        q: "Does the overlay change the original file?",
-        a: "No — the image is displayed with the layer composited on top, and the file itself is untouched. What the tool produces is the recipe: an overlay colour, an opacity and a blend mode, ready to write into CSS.",
+        q: "Does changing Overlay modify the original image file?",
+        a: "The component displays a CSS layer above the source. It does not rewrite or save the original file’s pixel data.",
       },
     ],
   },
@@ -684,6 +665,7 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
   },
 
   "material-ui-color-exporter": {
+    privacy: "MUI palette tokens are calculated in the page from the current Color input. The component does not submit the HEX to a theme service or read project files. Copy exports the displayed createTheme code to your clipboard, without saving export history.",
     keywords: [
       "material ui color exporter",
       "mui theme palette generator",
@@ -693,15 +675,15 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
     intro:
       "The Material UI color exporter derives light, main, dark, and contrastText tokens from any base color and outputs a ready-to-paste MUI createTheme() snippet.",
     content:
-      "Material UI (MUI) organizes theme colors around four semantic slots per palette key: main for primary interactive surfaces, light and dark for hover or emphasis states, and contrastText for legible foreground copy. Manually picking those four hex values and checking whether white or black text passes contrast on top of your brand color takes repetitive trial and error.\n\nThe Material UI color exporter generates all four tokens from one base hex color and formats them as a valid createTheme() configuration using @mui/material/styles. Enter your primary color in the hex input or color picker, inspect the four preview swatches, and copy the TypeScript or JavaScript theme object straight into your React application.\n\nHow the four tokens are derived:\n\n- main is your selected base hex color, normalized to uppercase 6-digit HEX so it matches standard MUI palette definitions.\n- light shifts OKLCH lightness upward by 0.14 (capped at 0.96) while preserving hue and chroma, producing a consistent lighter tint for hover states and subtle surfaces.\n- dark shifts OKLCH lightness downward by 0.14 (floored at 0.15) while keeping the same hue and chroma, giving you a reliable darker shade for active and pressed states.\n- contrastText automatically compares the WCAG contrast ratio of #FFFFFF and #000000 against main and selects whichever yields higher contrast.\n\nWhy OKLCH lightness shifts matter for mui theme palette generator workflows: naive RGB or HSL lightening often muddies yellows, shifts purples toward pink, or desaturates blues. Working in OKLCH keeps perceptual hue steady across light, main, and dark so the exported material palette from hex feels cohesive on MUI buttons, chips, switches, and app bars without manual hue tweaking.\n\nChecking contrastText automatically is especially helpful when working with bright brand colors like amber, cyan, or lime. Instead of guessing whether white text is readable on a saturated button, the exporter evaluates both #FFFFFF and #000000 against your chosen main hex using WCAG relative luminance and locks in the higher-contrast foreground color.\n\nWhat this tool exports and what to keep in mind:\n\n- The generated snippet targets MUI v5 and v6 via the named createTheme export from \"@mui/material/styles\" and defines palette.primary.\n- If your design system also needs secondary, error, warning, info, or success keys, run each brand or status hex through the exporter and add those keys alongside primary in createTheme().\n- The tool focuses on the four-token MUI PaletteColor object (light, main, dark, contrastText) rather than a 50-to-900 tonal scale.\n- All calculations run locally in your browser with zero network calls or server processing.\n\nFor full 50-to-900 tonal ramps, use the Tailwind palette generator or Material Design color reference; use this mui colors export tool when you want a drop-in createTheme() configuration ready to pass into ThemeProvider.\n\nBecause MUI components automatically read theme.palette.primary.main, light, dark, and contrastText across buttons, text fields, tabs, and badges, copying the four-token block eliminates manual hex guessing and keeps interactive hover, focus, and disabled states visually balanced across both light and dark application surfaces.",
+      "Material UI (MUI) organizes theme colors around four semantic slots per palette key: main for primary interactive surfaces, light and dark for hover or emphasis states, and contrastText for legible foreground copy. Manually picking those four hex values and checking whether white or black text passes contrast on top of your brand color takes repetitive trial and error.\n\nThe Material UI color exporter generates all four tokens from one base hex color and formats them as a valid createTheme() configuration using @mui/material/styles. Enter your primary color in the hex input or color picker, inspect the four preview swatches, and copy the TypeScript or JavaScript theme object straight into your React application.\n\nHow the four tokens are derived:\n\n- main is your selected base hex color, normalized to uppercase 6-digit HEX so it matches standard MUI palette definitions.\n- light shifts OKLCH lightness upward by 0.14 (capped at 0.96) while retaining requested hue and chroma before sRGB conversion, where out-of-gamut requests can clip.\n- dark shifts OKLCH lightness downward by 0.14 (floored at 0.15) while retaining requested hue and chroma before HEX formatting, which may clip out-of-sRGB coordinates.\n- contrastText automatically compares the WCAG contrast ratio of #FFFFFF and #000000 against main and selects whichever yields higher contrast.\n\nThis mui theme palette generator uses fixed OKLCH lightness offsets rather than reproducing a framework’s internal color-generation defaults. The requested hue and chroma remain fixed, but converting out-of-sRGB requests to HEX can clip channels and change their measured coordinates. Review the resulting material palette from hex as generated candidates, especially at lightness limits. There is no gamut indicator, adjustable offset or alternative color-model selector.\n\nChecking contrastText automatically is especially helpful when working with bright brand colors like amber, cyan, or lime. Instead of guessing whether white text is readable on a saturated button, the exporter evaluates both #FFFFFF and #000000 against your chosen main hex using WCAG relative luminance and locks in the higher-contrast foreground color.\n\nWhat this tool exports and what to keep in mind:\n\n- The snippet imports createTheme from @mui/material/styles and defines palette.primary; the page has no output-version selector.\n- If your design system also needs secondary, error, warning, info, or success keys, run each brand or status hex through the exporter and add those keys alongside primary in createTheme().\n- The tool focuses on the four-token MUI PaletteColor object (light, main, dark, contrastText) rather than a 50-to-900 tonal scale.\n- The palette helper runs in the page, and the component does not submit the selected HEX to a theme-generation service.\n\nFor an eleven-step numbered scale, the separate Tailwind palette generator uses a different lightness recipe. This mui colors export contains four tokens under palette.primary, with no secondary or status-color sections. Merge its object into a compatible project rather than overwriting an existing theme configuration without reviewing the other keys.\n\nThe preview shows token swatches rather than a live set of framework components. It does not demonstrate hover, focus or disabled states, and it does not supply a dark-mode configuration. The selected contrastText is compared against main only, so check its contrast again on light, dark or any other surface where your application uses it. A generated object cannot verify every component state or interaction in the consuming design.\n\nWorked example: Color #FF0000 produces main #FF0000, light #FF5745, dark #CA0000 and contrastText #000000. The actual getMaterialUiPalette helper confirms those values, and the exporter places them under palette.primary in its createTheme snippet. These are generated tokens rather than a claim that they are a library’s default red palette.",
     howTo: [
-      { step: "Enter or pick your primary brand color in the hex input." },
+      { step: "Enter your base HEX in Color or choose it with the adjacent color square." },
       { step: "Inspect the generated light, main, dark, and contrastText swatches." },
       { step: "Review the createTheme() code block and click Copy to place it on your clipboard." },
       { step: "Paste the theme object into your MUI ThemeProvider setup." },
     ],
     whenToUse:
-      "Use this to turn a brand color into the four primary palette tokens. Use the Tailwind exporter for Tailwind naming, the contrast checker for step-role assignment, and the token exporters when the colors belong in a token pipeline instead of a theme file. The framework's own families are laid out in the {{material-design-color-reference|Material Design color reference}} for comparison, and a ramp drawn from a brand colour without the theme wrapper is what the Material palette generator produces.",
+      "Choose this exporter for one palette.primary object with four generated tokens. {{tailwind-css-color-exporter|Tailwind CSS Color Exporter}} emits a numbered configuration family, while {{contrast-checker|Contrast Checker}} measures specific foreground/background pairs after role assignment.",
     faqs: [
       {
         q: "Does this reproduce Google's official Material palettes?",
@@ -769,43 +751,37 @@ export const SEO_BATCH_33: Record<string, ToolSeo> = {
   },
 
   "shadcn-ui-color-exporter": {
+    privacy: "The palette editor and CSS serialization use page state, and added colors are generated locally. Copy writes the current rule to the clipboard; the component does not read a project theme or save palette revisions.",
     keywords: [
       "shadcn ui color exporter",
-      "shadcn css variables generator",
-      "shadcn theme colors export",
-      "hsl variables for shadcn",
     ],
     intro:
-      "The shadcn/ui color exporter emits a palette as the CSS custom properties shadcn themes consume — the shadcn css variables generator for the --background/--foreground convention.",
+      "This exporter writes a generic brand color list as CSS variables. Its output uses --brand-N names, so it does not automatically populate a component library’s semantic theme roles.",
     content:
-      "shadcn/ui themes are CSS custom properties with a contract: --background, --foreground and their named companions, declared in :root and consumed by every component. The shadcn/ui color exporter produces that block from an editable palette — build the color set, and the tool emits the variable declarations in shadcn's naming convention, copy-ready for the theme file. It is the shadcn css variables generator for the convention the component library assumes.\n\nThe export speaks shadcn's dialect specifically: the variable names follow the --role/--foreground pairing the components reference — surfaces, borders, rings, the semantic slots — so the pasted block is consumable as-is, not a generic variable dump requiring renaming. The editor rows carry names and values; the block regenerates live; the copy hands over the complete declaration set. That focus on the convention is the tool's whole value: shadcn themes break silently when variable names drift, and the generator keeps the export on-contract — a shadcn theme colors export that lands working.\n\nThe workflow it serves is theme bootstrap and brand adaptation: a palette decided elsewhere — brand guideline, derived ramp, mood board harvest — needs to become the variable block shadcn components read. Editing lives in the palette rows; the CSS variables architecture (one redeclaration per theme, dark modes as scoped swaps) comes free with the format. The generic CSS custom properties exporter emits the same architecture without the shadcn naming; the token exporters feed pipelines instead of theme files.\n\n- Shadcn's convention is unusual enough to catch people out: the palette lives in HSL channel values without the wrapper, so the components can compose their own alpha and colour-mix expressions.\n- A theme block is therefore not just a list of colours but an agreement about notation, and a file written in another format produces components that render transparent or as an unrecognised value.\n- Getting that agreement right at the start is most of the work, which is why a shadcn ui color exporter is worth running rather than transcribing by hand: the notation, the variable names and the light and dark registers all come out together.\n- The tokens are also the ones components depend on implicitly, so a missing entry does not throw — it quietly renders a fallback — and a complete block is worth more than a pretty one.\n\nChecking the dark register against the light one before shipping the theme is the last cheap step, since both are generated from the same palette and either can be the one that fails.\n\nAs an hsl variables for shadcn instrument — the notation shadcn's convention uses — it is one palette in, the theme block out, on-contract by construction. For teams starting a shadcn project from a brand palette, it is the first file in the theme directory, and the one the components silently depend on.\n\nKeep the block in one file and import it once, since splitting a register across components is how a theme quietly acquires a second, contradictory definition; where a value genuinely needs to differ, override the variable rather than the token.",
+      "The shadcn ui color exporter currently exposes a generic palette editor and a CSS block. It writes selected colors into :root custom properties named --brand-1, --brand-2 and so on. The route does not generate semantic variables such as background, foreground or primary, nor inspect a component library’s configuration. Treat its output as a custom brand-color list that requires your own role mapping rather than an automatically configured UI theme.\n\nThe editor starts with five colors: #3B82F6, #A855F7, #EF4444, #10B981 and #F59E0B. Each row has a solid color field and a removal button. Add color appends a randomly generated HEX. The CSS panel’s Copy action exports the current rule. There is no theme-import field, light/dark mode selector, token-name input, contrast setting or option to select an alternative output schema in this component.\n\nSet an existing row through its native chooser or a complete three- or six-digit HEX value. Accepted changes update the CSS immediately. Removing a row shortens the list, and subsequent variables are renumbered by their new positions. Add color uses the shared randomHex helper, which draws RGB channels before HEX formatting. There is no harmony or accessibility constraint on that appended color, and duplicate values are not rejected.\n\nWorked example: leave two rows and set them to #FF0000 and #0000FF. Executing the actual CssVariablesExporter CSS expression produces a :root rule containing --brand-1: #FF0000; and --brand-2: #0000FF; on separate lines. The output uppercases the color strings. Row order is preserved rather than sorted by hue or measured lightness. These checked declarations retain their positional names; choosing red does not cause the code to generate a semantic error or destructive-action token.\n\nRenumbering is an important integration limit. If you remove the first row after consuming var(--brand-2) elsewhere, the color previously in position two moves to --brand-1. The generator has no stable identifiers, alias graph or reference update for code in your project. Save and review the complete rule when changing row count rather than assuming a variable name continues to identify the same color across palette edits.\n\nThe format uses complete HEX values rather than bare HSL channel triplets or unmodified OKLCH requests. It provides no matching dark-mode rule, radius token, component class, framework configuration or installation step. A consumer requiring particular semantic variables or another color representation needs a deliberate transformation outside this output. The page does not verify that simply pasting these positional declarations changes a preexisting component theme.\n\nNames and colors do not establish accessibility: the exporter calculates no text contrast, color-vision separation or distinction between interactive states. Inspect the actual foreground/background pair after mapping roles in the consuming project. Invalid color drafts keep the previous accepted row value in output. You can remove all rows, producing an empty root rule; there is no required minimum list length. The component has no saved palette collection, undo for removed rows or project-file write operation, so preserve a useful copied rule before replacing its colors.",
     howTo: [
-      { step: "Build the palette rows with shadcn role names — background, foreground, primary, and companions." },
-      { step: "Watch the custom property block generate in shadcn's convention." },
-      { step: "Copy the block into your theme file; the components consume it as-is." },
+      { step: "Edit the solid color rows, using Add color or the removal controls as needed." },
+      { step: "Inspect the positional --brand-N declarations in CSS and decide how your project will map them to roles." },
+      { step: "Press Copy for the whole :root rule; review names again after removing or reordering your own consuming palette." },
     ],
     whenToUse:
-      "Use this to bootstrap or rebrand a shadcn/ui theme from a palette. Use the generic CSS variables exporter for non-shadcn projects, the token exporters for pipelines, and the dark-mode palette generator for the values of the dark scope. Once the block is in place, the palette accessibility checker is where the pairs a real interface depends on get audited, and the other framework whose hook is a short list of named roles is covered by the bootstrap color exporter, or pair it with the {{webcam-color-picker|webcam color picker}}.",
+      "Use this export for generic positional brand variables. {{css-color-variables-generator|CSS Color Variables Generator}} lets you choose variable names directly, and {{material-ui-color-exporter|Material UI Color Exporter}} supplies a different role-shaped object.",
     faqs: [
       {
-        q: "Does the output use shadcn's exact variable names?",
-        a: "Yes — the block follows the --background/--foreground style convention the components reference, so it is consumable without renaming.",
+        q: "Does this route emit semantic primary/background variables?",
+        a: "Its component emits --brand-1, --brand-2 and later positional HEX variables only. Semantic theme mapping is not performed.",
       },
       {
-        q: "Can it generate the dark mode block too?",
-        a: "The exporter emits the light-scope block; the dark scope is the same variable names redeclared under a dark selector — pick values with the dark-mode palette generator and re-run.",
+        q: "What happens to variable names after I remove a color row?",
+        a: "The list is numbered again from its current order. Later colors shift to earlier --brand-N names.",
       },
       {
-        q: "Does it emit HSL channels or full colors?",
-        a: "The output follows the notation convention shadcn's theme expects, formatted so the components render exactly what the preview showed.",
+        q: "Can I choose HSL triplets or OKLCH output in this exporter?",
+        a: "The single output form is uppercase HEX in a :root custom-property block. There is no color-format selector.",
       },
       {
-        q: "What if my palette has more colors than shadcn's slots?",
-        a: "Bind the core slots first; extra colors become additional custom properties in the same block, referenceable by your own components.",
-      },
-      {
-        q: "Do the variables need a particular order in the file?",
-        a: "No — custom properties resolve by name rather than position, so the rows can be reordered freely. What matters is that every name a component references is present, since a missing one falls back silently rather than erroring.",
+        q: "Does adding a color ensure it contrasts with the palette?",
+        a: "Add color draws an unconstrained random RGB color. No contrast or harmony filter is applied.",
       },
     ],
   },

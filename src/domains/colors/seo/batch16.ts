@@ -15,45 +15,37 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_16: Record<string, ToolSeo> = {
   "glassmorphism-generator": {
+    privacy: "Glass settings generate CSS in page memory without reading a file or submitting a design. Copy writes the layer’s declaration block to the clipboard, and previous glass configurations are not stored by this component.",
     keywords: [
       "glassmorphism generator",
-      "glassmorphism css",
-      "frosted glass css",
-      "glass effect css",
-      "css backdrop blur glass",
     ],
     intro:
-      "The glassmorphism generator writes a complete CSS snippet for a frosted glass panel — tinted translucent fill, backdrop blur and a hairline highlight border — from four controls.",
+      "Glassmorphism Generator combines a translucent tint with backdrop blur. Its CSS panel describes the glass layer; Backdrop is a separate preview setting.",
     content:
-      "- The glassmorphism generator has four controls: a Backdrop colour that sets what sits behind the glass, and a Glass tint that sets what the panel is made of.\n- Opacity, from zero to a hundred percent, controls how much of the backdrop shows through; blur, from zero to sixty pixels, controls how much it is smeared.\n- The preview shows exactly that — the backdrop filling the panel with a floating glass tile inset inside it — and the CSS card underneath carries the finished block with a copy button.\n\nThe emitted snippet is five declarations, and each one is doing a specific job. A background declaration, then backdrop-filter with the blur, then the same backdrop-filter repeated with the -webkit- prefix, then a one-pixel border of translucent white, then a sixteen pixel border radius. Copy takes all five together, so the effect carries across as a unit rather than as values to reassemble.\n\nThe background declaration is the first thing worth understanding, because it is not quite what it appears. The tint colour is not written as an rgba() value with the opacity as the fourth argument; instead the opacity percentage is converted to a two-digit hex value and appended to the tint, producing an eight-digit hex where the last two digits are alpha. Twenty percent opacity becomes a round thirty-three out of two hundred and fifty-five, which is twenty-one in hex, so a white tint at twenty percent comes out as an eight-digit value ending in twenty-one. The colour is rendered identically either way, and the hex form keeps the tint as a single token that is easy to swap.\n\nThe webkit line exists because backdrop blur was prefixed for a long time and some rendering engines still honour the older form; emitting both costs one line and removes a class of cross-browser surprise. The border and radius, by contrast, are fixed rather than adjustable — a hairline translucent white edge and sixteen pixels of corner rounding. Those two details do more for the effect than most people expect, because a glass panel with a hard edge and square corners reads as a translucent rectangle instead of a pane.\n\n- Blur does the heavy lifting: a soft backdrop makes the panel read as glass, while a sharp one leaves it looking like tinted film.\n- Opacity decides how much of the underlying content remains visible, and the honest trade is legibility — the more that shows through, the harder text on the panel is to read, and no amount of blur fixes a contrast problem.\n- Checking text against its real composite backing rather than against the tint alone is the step people skip.\n\nTwo limits are worth naming. Because the tint is written as a hex with alpha, this is a hex-based tool; if your workflow needs rgba(), convert the value after copying. And there is no second layer, no inner shadow and no text treatment here, so a full glassmorphism css treatment for a card usually means combining this snippet with your own typography and elevation rules. As a source of the base frosted glass css recipe — a reliable glass effect css block of tinted fill, backdrop blur and hairline edge — this is the shortest route, and the css backdrop blur glass values are the part almost everyone gets subtly wrong by hand.",
+      "The glassmorphism generator previews a tinted translucent panel over a selected Backdrop. Its controls are Backdrop, Glass tint, Opacity and Blur. The CSS section exports declarations for the glass layer: an alpha-HEX background, standard and WebKit-prefixed backdrop filters, a thin translucent white border and a fixed border radius. The separate Backdrop value affects the preview rather than becoming an additional background element in the copied code.\n\nChoose opaque HEX values for Backdrop and Glass tint through their fields or native color squares. Move Opacity from 0 to 100 percent and Blur from 0 to 60 pixels. Results update immediately without a Generate button. Copy below CSS transfers the displayed declaration block. There is no image-upload option, border-color editor, radius slider or selector-name input on this page. The fixed preview text Glass is not editable through a text control.\n\nThe alpha byte is round(255 times Opacity divided by 100), formatted as two hexadecimal digits and appended to the tint’s #RRGGBB. Blur becomes blur(npx) in both backdrop-filter declarations. The remaining output is border: 1px solid rgba(255,255,255,0.2); and border-radius: 16px;. No computed color mixture or canvas image is exported. The copied background remains translucent and will be composited over the backdrop in the consuming page.\n\nWorked example: set Glass tint to #FFFFFF, Opacity to 50 percent and Blur to 20 pixels. Executing the component’s CSS expression yields background: #FFFFFF80; followed by backdrop-filter: blur(20px); and -webkit-backdrop-filter: blur(20px);, plus the fixed border and radius. The alpha byte 80 represents 128/255 rather than exactly one-half. Changing Backdrop to #FF0000 alters the preview behind the layer but does not change those glass-layer declarations.\n\nA uniform solid backdrop can make blur difficult to observe because neighboring background pixels are the same color. That does not mean moving Blur necessarily changes the tint’s opacity or the text’s sharpness. The filter is applied to content behind the panel, not as a filter on its own text. To judge a blur treatment in the consuming project, inspect it against the actual background content there; this generator exposes only a solid preview backdrop.\n\nPaste the declaration block inside the intended panel’s selector. It does not provide position, dimensions, text style or a background image, so those must come from the consuming layout. Browser support and backdrop layering affect the final rendering. The snippet includes both filter property spellings but supplies no feature-detection wrapper, alternative opaque fallback or reduced-transparency setting. There is no screenshot or raster download to substitute for the CSS behavior.\n\nTransparency does not guarantee readable text on changing content behind the panel. The generator does not measure contrast, verify borders against adjacent surfaces or determine whether the Glass label is accessible. Review the real composited background wherever the panel will appear. Invalid HEX drafts retain their previous accepted values, while current settings have no saved-history list. Copy a useful block before changing controls, and remember that increasing Opacity can hide more of the backdrop even if the Blur value stays unchanged.",
     howTo: [
-      { step: "Set the Backdrop colour to match what will sit behind the glass." },
-      { step: "Choose the Glass tint and adjust Opacity until the amount showing through feels right." },
-      { step: "Raise Blur until the backdrop softens; check that text on the panel still reads." },
-      { step: "Copy the block — the tint, blur, prefixed blur, hairline border and radius all come with it." },
+      { step: "Set Backdrop and Glass tint to solid HEX colors." },
+      { step: "Adjust Opacity and Blur while inspecting the panel preview." },
+      { step: "Copy the CSS block into the intended panel selector and evaluate it over your actual background." },
     ],
     whenToUse:
-      "Use this when a panel needs to sit over imagery or a gradient as translucent glass — navigation bars, overlay cards, modal headers. Use the neumorphism generator when the surface should be opaque and shaped by light rather than transparency. Where the panel's own border and inner highlight matter as much as the blur, the frosted glass generator treats them as first-class parts of the recipe, and a shadow that belongs to the surface underneath is what the shadow color generator derives, or pair it with the {{neumorphism-generator|neumorphism generator}}.",
+      "Choose this generator for a translucent backdrop-blur layer. {{css-backdrop-filter-generator|CSS Backdrop Filter Generator}} exposes additional filter effects; {{opacity-calculator|Opacity Calculator}} computes a solid foreground/background blend without blur.",
     faqs: [
       {
-        q: "Why is the tint written as an eight-digit hex?",
-        a: "Because the opacity is converted into the last two digits of a hex value, carrying alpha. It renders the same as an rgba() colour, and keeps the tint as a single token.",
+        q: "Is Backdrop included in the copied glass CSS?",
+        a: "Backdrop is a preview surface. The copied declarations describe the glass layer, so its background context must be supplied by your layout.",
       },
       {
-        q: "Can I change the border or the corner radius?",
-        a: "Not in this tool — both are fixed at a one-pixel translucent white border and a sixteen-pixel radius. Edit those two declarations after copying if your design needs different values.",
+        q: "Why can changing Blur look subtle over a flat Backdrop?",
+        a: "A uniform background has no neighboring detail for blur to spread. Blur and tint opacity are separate settings.",
       },
       {
-        q: "Why are there two backdrop-filter declarations?",
-        a: "The second carries the -webkit- prefix, which older engines require. Emitting both avoids a class of browser inconsistencies at no real cost.",
+        q: "Does the glass snippet blur its own text?",
+        a: "It emits backdrop-filter, which concerns the content behind the layer. It does not emit a filter blur for the panel’s own text.",
       },
       {
-        q: "How do I keep text readable on the glass?",
-        a: "Contrast has to be judged against the final composite, not the tint alone. Raising opacity or blur reduces how much of the backdrop interferes, and checking the actual result is the only reliable test.",
-      },
-      {
-        q: "Will the panel still read as glass over a flat colour?",
-        a: "Only faintly — the blur needs detail behind it to smear, so over a flat surface the panel reads as a tinted layer rather than frosted glass. Put it over imagery or a gradient and the effect returns.",
+        q: "Can I edit the glass radius and border using controls?",
+        a: "The CSS fixes radius at 16px and the border at 1px translucent white. This page provides no radius or border editor.",
       },
     ],
   },
@@ -235,45 +227,37 @@ export const SEO_BATCH_16: Record<string, ToolSeo> = {
   },
 
   "gradient-from-image": {
+    privacy: "The image is decoded through a browser object URL and sampled locally for the five-center palette. Copy exports the resulting CSS text; this route has no image-upload API or saved source-image history.",
     keywords: [
       "gradient from image",
-      "create gradient from photo",
-      "image color gradient",
-      "extract gradient from picture",
-      "photo based gradient css",
     ],
     intro:
-      "The gradient from image tool clusters an uploaded photograph into five dominant colors and lays them out as a horizontal five-stop gradient, returning the CSS ready to paste.",
+      "Gradient From Image converts an image palette into a fixed horizontal CSS gradient. It uses five RGB cluster centers rather than letting you edit individual stops.",
     content:
-      "The gradient from image tool is one upload and one result. Drop a picture onto the dropzone and the page reads its colours, then draws a horizontal gradient from them and prints the CSS declaration beneath with a copy button. A Replace image button resets the state. There are no settings — the number of colours and the direction are both fixed.\n\nThe colours come from clustering rather than sampling. The image is shrunk to a small working size and its pixels are grouped into five clusters by similarity, each cluster represented by its average colour. That is a more interesting answer than picking five pixels at random, because clustering finds the colours that actually account for large areas of the image rather than the ones that happen to sit under a particular coordinate. A photograph of a coastline comes back with sky, sea and sand rather than with five near-identical shades of blue.\n\nThe five resulting colours then become the stops of a linear gradient running left to right, spaced evenly at zero, twenty-five, fifty, seventy-five and a hundred percent. Even spacing is deliberate: it makes the output predictable and easy to read, and it keeps the attention on the colours themselves. If a particular colour needs more of the ramp, the declaration is plain CSS and the percentages can be rewritten by hand afterwards.\n\nOne property of the output is worth anticipating. The stops are ordered by cluster index, not by lightness, so the resulting gradient is not necessarily a ramp from dark to light — it may go from a mid blue to a dark green to a pale sand and back. That is a faithful representation of the photograph, and a poor match for situations where you want a tonal progression. If the goal is a scale, sort the five hexes by lightness before using them.\n\nOn determinism, the clustering is seeded at fixed positions rather than randomly, which means the same image produces the same five colours every time. Uploading the same file twice will not give you two different palettes, and neither will a page reload. That is the behaviour you want from a tool whose output is destined for a stylesheet — a colour that changes between runs is a bug rather than a feature.\n\nWhere this is most useful is when an interface has to agree with an image. A hero section, a card, an email header: taking the gradient from the photograph means the treatment is guaranteed to be in the picture's palette rather than near it, and it removes the guesswork from matching. It is also a fast way to get a decorative background that has some relationship to the content, rather than a preset chosen at random — an image color gradient that came from the asset itself, so the two always agree.\n\n- Limits worth noting: five colours and ninety degrees are fixed, transparent pixels are ignored when sampling, and clustering compresses the image's subtler shades into five representatives.\n- There is no way to weight one region over another — the whole frame participates.\n- Within those bounds, to create gradient from photo without leaving the browser is one upload away, and as a way to extract gradient from picture content into a photo based gradient css declaration it removes the colour matching step entirely.",
+      "The gradient from image tool starts with a local image file and ends with a CSS background declaration. It requests five representative RGB centers from the image, then places them at equally spaced positions in a 90-degree linear gradient. The preview shows that constructed gradient rather than the original photograph. The interface has no color fields, stop-position sliders, angle editor or choice of radial and conic output.\n\nSelect a file through Drop an image here, or click to upload. The dropzone advertises PNG, JPG, WebP and GIF and validates that the first selected file can be decoded as an image. After extraction, CSS displays the background declaration with Copy. Use Replace image whenever you want a new source for the gradient. There is no Generate step to click after a successful upload and no option to change the requested number of centers from five.\n\nThe sampling helper reduces the image to at most 80 pixels on its longest canvas dimension, retaining a minimum of one pixel per dimension. It discards pixels with alpha below 128. The retained RGB bytes enter an eight-iteration k-means process using squared channel distance, with initial centers chosen at evenly spaced offsets through the pixel array. Centers are converted to HEX and retained in their returned order, without a perceptual hue or luminance sort.\n\nFor five centers, the gradient expression assigns percentages 0, 25, 50, 75 and 100. It joins each HEX and percentage into linear-gradient(90deg, …). The CSS panel prefixes background: and appends a semicolon. This step builds code from palette values; it does not analyze an image’s existing directional gradient or reconstruct the photograph. The result can therefore be an abstract color strip unrelated to the scene’s spatial arrangement.\n\nWorked example: upload a small opaque image filled entirely with #FF0000. Executing the actual clustering helper with five centers produces five identical #ff0000 values, and the tool’s CSS expression yields background: linear-gradient(90deg, #ff0000 0%, #ff0000 25%, #ff0000 50%, #ff0000 75%, #ff0000 100%);. The checked preview is consequently solid red, not a failure to interpolate. A uniform input has no second color group to introduce variation.\n\nDuplicate centers can occur with other low-color images, and center averages need not equal any exact source pixel. Downscaling, JPEG artifacts and antialiased boundaries affect the palette before it becomes a gradient. A fully excluded transparent image can leave no centers; the component then has no meaningful color ramp to display. There is no region selection, crop, transparency editor, center deduplication or coverage percentage available to adjust that analysis.\n\nCopy supplies a declaration without a selector. It is not a downloaded image, a background URL or a file retaining the original photo. Save the text if you want to keep the constructed ramp before replacing the source, because the component has no extraction history. Check foreground text over the final gradient independently: palette membership does not establish contrast throughout an interpolated surface, and this tool emits no AA/AAA report, color-vision result or semantic theme roles.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Read the resulting five-colour gradient, remembering the stops follow cluster order rather than lightness." },
-      { step: "Copy the background declaration and paste it into your stylesheet." },
-      { step: "Reorder or re-space the stops by hand if you want a tonal ramp instead." },
+      { step: "Choose the source file whose palette should supply this gradient." },
+      { step: "Wait for the five-center gradient and its CSS declaration." },
+      { step: "Press Copy for CSS, or Replace image to build a ramp from a different file." },
     ],
     whenToUse:
-      "Use this when a component needs to take its colours from a photograph — hero banners, image cards, email headers. Use the palette extractor when you want the image's colours as discrete swatches rather than as a gradient, or the dominant colour finder for a single value. A set of discrete swatches rather than a ramp is what the {{color-palette-extractor|color palette extractor}} returns, and a single representative value is the {{dominant-color-finder|dominant color finder}}'s answer.",
+      "Use image-derived stops when the file is your starting point. {{color-palette-extractor|Color Palette Extractor}} exposes a selectable center count; {{linear-gradient-generator|Linear Gradient Generator}} lets you edit stops and angle directly.",
     faqs: [
       {
-        q: "How many colours does it use?",
-        a: "Five, found by clustering the image's pixels into five groups and taking each group's average. Both the count and the 90 degree direction are fixed.",
+        q: "Does Gradient From Image detect a gradient already present in the picture?",
+        a: "It clusters the sampled pixels into five color centers and places them at fixed intervals. It does not recover spatial gradient direction from the scene.",
       },
       {
-        q: "Is the result the same every time?",
-        a: "Yes. The clustering is seeded deterministically, so the same image produces the same five colours on every upload and after every reload.",
+        q: "Why does a solid-color image give a solid-looking gradient?",
+        a: "All five requested centers can converge to the same color. Repeated stops then render as the same solid color throughout.",
       },
       {
-        q: "Why is the gradient not light to dark?",
-        a: "Because the stops follow cluster order rather than brightness. If you want a tonal progression, sort the five hex values by lightness and reorder the stops in the declaration.",
+        q: "Can I change this image gradient to a different angle?",
+        a: "The generated direction is fixed at 90 degrees. This route has no angle or stop editor.",
       },
       {
-        q: "Can I use this for a whole photograph?",
-        a: "The tool produces a five-colour abstraction of the image, not a reproduction. It works well as a background treatment derived from a photograph rather than as a replacement for it.",
-      },
-      {
-        q: "What happens to the transparent parts of an image?",
-        a: "They are skipped when the image is sampled, so a cut-out logo or a PNG with a clear background contributes no colour to the five stops — only the visible areas vote.",
+        q: "Are the image-derived stops ordered by their frequency?",
+        a: "The center order comes directly from k-means. The component does not sort by frequency, lightness or hue before serializing the gradient.",
       },
     ],
   },

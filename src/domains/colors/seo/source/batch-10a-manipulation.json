@@ -1,122 +1,101 @@
 [
   {
     "slug": "color-shades-generator",
-    "keywords": [
-      "color shades generator",
-      "shades of a color",
-      "generate darker shades of a hex color",
-      "css shade ramp"
-    ],
-    "intro": "The color shades generator takes one color and returns ten progressively darker versions of it, each shown with its hex value and a copy button.",
-    "content": "The color shades generator builds a darker ramp from a single colour. Choose a base and the tool produces ten steps, arranged lightest to darkest, each rendered as a swatch carrying its own hex value and a copy button. The base colour itself is deliberately absent from the strip: every entry is a shade of it, the first only slightly deeper and the last approaching black. That is the whole tool, and its simplicity is the point — you get a usable ramp for a single colour without deciding anything except which colour to start from.\n\n- What the strip contains are shades of a color in the literal sense: darker versions of one hue, with hue and colourfulness left untouched so that the ramp still reads as a single colour.\n- The construction is worth describing because it explains how the ramp behaves.\n- Shading works by reducing perceptual lightness while leaving hue and chroma exactly as they were.\n- The ten steps are spaced evenly as fractions of the base lightness, so the first swatch sits at roughly nine tenths of the original brightness, the middle lands near half, and the final entry is under a tenth.\n- Because the spacing is proportional rather than absolute, a very light base produces a ramp with tighter steps and a dark base produces larger ones, which mirrors how lightness is actually perceived.\n\n- Holding chroma constant is what keeps the ramp feeling like one colour rather than a set of related greys.\n- It does introduce a limit worth knowing: as lightness falls, a saturated colour can travel outside the range the screen can display, and those extremes get clamped when they are written as hex.\n- The practical symptom is that the darkest two or three entries can look slightly flatter or more muted than the arithmetic suggests.\n- That is normal for a lightness-only ramp, not a fault, and it is the reason the very darkest steps are usually used as near-neutral surfaces rather than as accent colours.\n\nThe obvious use is interface work. Almost every design system needs a base colour plus several darker states for presses, borders, dark surfaces and text, and generating them together from one value keeps the relationships consistent across the whole palette instead of leaving a set of greys that were each chosen by eye and do not quite belong to the same family. Because each swatch carries a copy button, moving the ramp into a stylesheet is a matter of copying values in sequence, and the strip's ordering makes it obvious where a token name such as a numbered scale should land.\n\nIt also works well as a comparison device. Two different base colours produce two ramps, and laying them side by side shows immediately whether their dark ends are equally usable, which is the kind of question that is difficult to answer from a single swatch. If the darkest steps are too close together for your taste, the answer is not a setting here: a ramp built by mixing toward a specific dark colour, or a hand-tuned scale, gives finer control.\n\nTwo nearby tools complete the picture, and the distinction is worth holding on to. Shades darken a colour by reducing lightness; tints lighten one by raising it toward white; tones mute one by draining chroma while holding lightness. Together those three cover the classic ways a single hue is varied, and the shade ramp is the one you reach for whenever a css shade ramp of darker states is needed for a flat base colour. Which is exactly the reason to generate darker shades of a hex color here rather than pick them by hand. In practice the workflow is one decision and no configuration, and what you get is a complete darker ramp with the values already on screen.",
+    "intro": "Color Shades Generator makes ten decreasing-lightness calculations from Color. It holds requested OKLCH hue and chroma while converting each result to copyable HEX.",
+    "content": "The color shades generator builds a fixed ten-position darker ramp from one accepted Color. It operates on OKLCH lightness rather than multiplying RGB channels by a darkness percentage or mixing a prescribed amount of black paint into the color. The original base is the input to the calculation but is not included as a separate output swatch. Every generated position takes a lower requested lightness than a nonblack base.\n\nSet Color using the native chooser or type three or six hexadecimal digits, optionally preceded by a hash. Complete accepted changes recalculate all ten results immediately. There is no Generate button, step-count input or slider for adjusting the spacing. Each resulting swatch displays its HEX label and a Copy button. The page does not provide a combined ramp export, numbered framework shade labels or a control for selecting only part of the ramp.\n\nThe shared helper converts the base to rounded OKLCH coordinates L, C and h. For ten positions, index i from zero through nine receives requested lightness L times (1 minus (i plus 1) divided by 11). Thus the positions retain 10/11, 9/11 and so on down to 1/11 of the base’s lightness. Requested C and h are retained, and each calculation is converted back to sRGB HEX. The ordering follows decreasing requested L.\n\nWorked example: choose #FF0000 as the starting shade color. Calling the tool’s own shades function with count 10 returns #E90000, #D40000, #BF0000, #A90000, #940000, #7F0000, #690000, #540000, #3E0000 and #270000. These checked results exclude #FF0000 itself and end above pure black. For this base, the requested lightness starts near 0.5709 and ends near 0.0571, using the helper’s rounded base L of 0.6280.\n\nRetaining a saturated chroma at low lightness can request colors outside sRGB. HEX conversion clips channels to their valid range, so the final measured hue and chroma need not match the request. Very dark outputs can lose useful distinctions after conversion and byte rounding. The page does not flag gamut clipping, lower chroma in a coordinated way or report measured differences between neighboring swatches. Treat the visible HEX values as the reproducible output.\n\nPure black is an important endpoint case: its requested lightness is already zero, so multiplying that value does not create ten different darkness levels. Very dark inputs may likewise yield repeated or nearly indistinguishable HEX values. Ten positions are guaranteed by the array length, not ten perceptually distinct colors. The function also deliberately avoids a pure-black endpoint for ordinary nonblack inputs because its denominator is eleven rather than ten.\n\nA darker shade is not automatically a safe text color on every background. The generator calculates no contrast ratio and assigns no body-text, border or hover role to a position. Check the actual foreground/background pair in a contrast tool when the ramp is used in an interface. Incomplete HEX drafts preserve the preceding accepted ramp alongside the field warning, so finish the entry before copying results. This component has no saved shade history or undo; record selected values before replacing the base.",
     "howTo": [
-      "Set the base colour with the picker.",
-      "Read the strip of ten darker steps — hue and chroma are held, only lightness falls.",
-      "Copy the hex of the step that fits the job.",
-      "Reach for the tint or tone generator when the ramp should get lighter or duller instead."
+      "Enter a complete HEX in Color.",
+      "Read the ten positions from higher to lower requested OKLCH lightness.",
+      "Copy an individual shade and test it against its intended background."
     ],
-    "whenToUse": "Use this generator when you need a darker ramp from one base color — pressed and hover states, borders or dark surfaces. Use the tint generator to lighten a color instead, and the tone generator to mute one without changing its lightness. The {{color-tints-generator|tints}} and {{color-tones-generator|tones}} generators complete the strip — lighter and duller versions of the same base — and the palette importer is the route in when the base arrives as a list, or pair it with the {{color-inverter|color inverter}}, or pair it with the {{color-mixer-2|color mixer (2 colors)}}.",
+    "whenToUse": "Use shades to move downward from a base. {{color-tints-generator|Color Tints Generator}} moves toward higher lightness, and {{monochromatic-palette-generator|Monochromatic Palette Generator}} keeps the base centered among fewer variations.",
     "faqs": [
       {
-        "q": "How many shades are produced?",
-        "a": "Ten, ordered from just below the base colour through to a near-black at the darkest end. The base itself is not one of the ten."
+        "q": "Why does the shade ramp omit my original color?",
+        "a": "Every generated position multiplies base lightness by a fraction below one. The base is not inserted into the result array."
       },
       {
-        "q": "Does shading change the hue?",
-        "a": "No. Lightness is reduced while hue and chroma are held, which keeps the ramp recognisably the same colour rather than drifting toward grey."
+        "q": "Why does the final shade not equal pure black?",
+        "a": "For ten positions the smallest requested L is one-eleventh of base L. The helper does not request a zero endpoint unless the base already has zero lightness."
       },
       {
-        "q": "How is it different from a tint?",
-        "a": "A shade moves toward black by reducing lightness, a tint moves toward white by increasing it, and a tone reduces chroma at the same lightness. All three vary one hue in different directions."
+        "q": "Can shades from black contain ten different colors?",
+        "a": "A zero-lightness base stays at zero in every multiplication. Position count does not guarantee distinct HEX outputs."
       },
       {
-        "q": "Are the darkest steps usable as accents?",
-        "a": "They can look flatter than expected, because a saturated colour held at low lightness can fall outside what a screen can display and get clamped. They usually work better as surfaces."
-      },
-      {
-        "q": "Does the strip include the base colour?",
-        "a": "No. The ladder is ten darker versions of the base, and the base itself is not one of them: each step divides the base lightness by eleven, so the strip starts a little below the original and stops at roughly a tenth of its lightness. Hue and chroma stay put, which is what keeps the ramp reading as one colour."
+        "q": "Are these shades produced by RGB black mixing?",
+        "a": "The calculations reduce OKLCH lightness while retaining requested chroma and hue, followed by sRGB HEX conversion."
       }
+    ],
+    "privacy": "This shade ramp is calculated from the current Color field without saving earlier bases. Each Copy button writes its particular HEX result to the clipboard.",
+    "keywords": [
+      "color shades generator"
     ]
   },
   {
     "slug": "color-tints-generator",
-    "keywords": [
-      "color tints generator",
-      "tints of a color",
-      "lighter shades of a color",
-      "generate tints",
-      "tint palette hex"
-    ],
-    "intro": "The color tints generator produces ten progressively lighter versions of any color, each as a copyable hex value, by stepping lightness towards white while holding the hue and saturation.",
-    "content": "The color tints generator takes one colour and returns a strip of ten swatches. Pick a colour and the tool will generate tints of a color as a strip of ten swatches, each carrying its hex value and a copy button. There is nothing else to configure, and the count is fixed at ten.\n\n- A tint, in the sense this tool uses the word, is a colour moved towards white: hue and saturation are preserved and only lightness changes.\n- That is what separates a tint from a shade, which moves towards black, and from a tone, which moves towards grey.\n- Both of the other operations have their own generators in this domain, and using the wrong one is a common source of muddy palettes — a shade of a mid blue is recognisably the same colour, whereas moving it towards grey loses its identity entirely.\n\nThe spacing is even in perceptual terms, which matters more here than it might sound. The ten tints are placed at fixed fractions of the distance between the base colour's lightness and full white — one eleventh, two elevenths, and so on to ten elevenths — so the first step is a subtle lift and the last is very nearly white, with each swatch the same amount lighter than the one before it. Because the arithmetic works in a perceptual colour space rather than in the red, green and blue channels, the steps look evenly spaced rather than bunching up at the light end, which is what usually happens when lightness is nudged naively.\n\nOne property of the ladder is worth knowing before you use it. The base colour is not included in the strip: all ten swatches are lighter than the colour you picked, and the lightest is a near-white with only a trace of the original hue. That means the strip tells you where to go next rather than confirming where you are, and if the base itself belongs in the palette it has to be added separately.\n\nA second property follows from the spacing being relative. The tints are fractions of the distance from your colour's lightness to white, so the same ten-step ladder describes a much larger perceived change for a dark base than for a light one. A near-black produces ten steps that span most of the tonal range; a pale base produces ten steps that are all fairly close together. Neither is wrong, but it is worth choosing a base colour deliberately rather than assuming the ladder behaves the same way from any starting point.\n\nIn use, the strip is what a design system needs for hover states, backgrounds at descending emphasis, disabled states and surface layers. Working down the strip from the lightest tint gives a natural set of inset surfaces, and taking two or three adjacent tints gives a family that stays clearly related. Because each swatch copies independently, assembling a token file from the results is a paste rather than a series of conversions.\n\n- Limits: ten tints and no more, always lighter, never darker, no inclusion of the base, no contrast checking, and no export beyond the individual swatch values.\n- Used as a color tints generator, though, it covers the operation that palettes most often need, and for anyone who wants ten lighter shades of a color with the values attached it is one colour pick and a copy — a tint palette hex list without any arithmetic by hand.",
+    "intro": "Color Tints Generator walks from a base toward higher OKLCH lightness in ten fixed steps. The output is HEX, with gamut clipping possible for saturated requests.",
+    "content": "The color tints generator produces ten lighter-direction requests from one Color input. Its method advances OKLCH lightness toward one while keeping the base’s requested chroma and hue. It does not use the two-color RGB mixer or a percentage of white as its interpolation model. The output is a strip of six-digit HEX colors, with an individual Copy action on each swatch.\n\nEnter a complete three- or six-digit HEX in Color or choose it with the small native color control. The ten results update as soon as the field accepts a value. No Generate or Apply action is needed. Count and spacing are fixed by the component, and there are no editable stop positions, lock controls or combined CSS output. The original base is not inserted into the generated list, so the first swatch is already one step along the requested lightness path.\n\nThe helper obtains rounded base coordinates L, C and h in OKLCH. For index i from zero to nine, requested lightness equals L plus (1 minus L) times (i plus 1) divided by 11. This divides the remaining distance to lightness one into eleven intervals and returns the first ten. Each request retains C and h before conversion to sRGB HEX. The last requested level is one interval short of one, rather than an explicit white endpoint.\n\nWorked example: using Color #FF0000 and running the actual tints function for ten results gives #FF241A, #FF372A, #FF4737, #FF5543, #FF634F, #FF705A, #FF7C66, #FF8971, #FF957C and #FFA187. The helper’s rounded base L is 0.6280, so the requested increments are about 0.03382 per position. These checked final HEX values are not a list of red/white RGB mixtures, and the pale end remains visibly colored.\n\nA strong chroma at high requested lightness may exceed sRGB. Formatting as HEX clips RGB channels, altering the final color’s measured coordinates. Raising L while preserving the request’s C does not guarantee that the resulting HEX is close to white, preserves its original saturation or lies at evenly spaced measured lightness levels. The interface does not show a gamut flag, perform a coordinated chroma reduction or emit the unmodified wide-gamut OKLCH request.\n\nA white base has no remaining lightness distance, so every step requests the same endpoint. A nearly white base offers very little room for ten distinct byte-rounded values. Neutral bases stay neutral in the requested construction because their chroma is zero or very small. Distinct array positions therefore should not be mistaken for ten guaranteed distinguishable surface levels. There is no deduplication or minimum-distance requirement on the output.\n\nIf the colors will sit behind text, test the final selected HEX against the actual foreground instead of relying on the word tint. No contrast ratios, role recommendations or color-vision simulations appear in this page. Alpha input, CSS names and functional color expressions are outside the Color field’s accepted forms. An incomplete draft leaves the last valid ramp in place with a warning. The component remembers only its working base, so copy values you want to retain before trying another color or moving to a different tool.",
     "howTo": [
-      "Pick the base colour with the field at the top.",
-      "Read the strip of ten swatches, which run from a subtle lift to almost white.",
-      "Copy individual values from the swatches for surface layers, hovers and disabled states."
+      "Set Color to the base HEX whose lighter direction you want to explore.",
+      "Compare the ten higher-lightness requests after their HEX conversion.",
+      "Use Copy on a useful tint and measure any foreground/background pairing separately."
     ],
-    "whenToUse": "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the lighten tool handles a single one-off step.",
+    "whenToUse": "Use this tool for higher lightness around a supplied hue. {{color-mixer-2|Color Mixer}} performs RGB mixing with white if that is the method you need; {{color-shades-generator|Color Shades Generator}} explores the darker direction.",
     "faqs": [
       {
-        "q": "What is the difference between a tint and a shade?",
-        "a": "A tint moves a colour towards white and a shade moves it towards black. Both preserve the hue, so a tint is the lighter of the two directions."
+        "q": "Does the tint ramp explicitly end at white?",
+        "a": "It returns ten of eleven intervals toward lightness one. It does not insert a white endpoint for an ordinary nonwhite base."
       },
       {
-        "q": "Is the base colour included in the strip?",
-        "a": "No. All ten swatches are lighter than the colour you chose, with the last one close to white. Add the base separately if the palette needs it."
+        "q": "Why do red’s generated tints remain quite colorful?",
+        "a": "The requests keep red’s OKLCH chroma rather than reducing it as L rises. High-lightness requests can also be clipped during sRGB conversion."
       },
       {
-        "q": "Why does a dark base give a wider range?",
-        "a": "Because the steps are fractions of the distance from the base lightness to white. A dark colour has further to travel, so the same ten steps span a larger perceived change."
+        "q": "What happens when I generate tints from white?",
+        "a": "There is no remaining distance to higher lightness, so the requested positions coincide and can all produce white."
       },
       {
-        "q": "Do the tints keep the original hue and saturation?",
-        "a": "Yes. Only lightness changes, and it changes in a perceptual colour space, so the steps look evenly spaced rather than bunching up at the light end."
-      },
-      {
-        "q": "Is the original colour part of the tint strip?",
-        "a": "No. The base is not one of the ten tints and nothing darker appears either: each entry is a fraction of the way from the base towards white, so the strip always reads as lighter versions of one hue."
+        "q": "Can I choose twenty tint steps on this page?",
+        "a": "The component always calls the helper with ten results and exposes no count control."
       }
+    ],
+    "privacy": "Tint calculations use only the active base in this component. Copy transfers one result string, while previous ramps are not saved as a browser history by this tool.",
+    "keywords": [
+      "color tints generator"
     ]
   },
   {
     "slug": "color-tones-generator",
-    "keywords": [
-      "color tones generator",
-      "desaturate a color",
-      "muted color ramp",
-      "tones of a color"
-    ],
-    "intro": "The color tones generator produces ten progressively muted versions of one color, draining saturation while holding lightness and hue exactly in place.",
-    "content": "The color tones generator drains the colourfulness out of a single colour and shows the result as a ramp of ten steps, from a slightly softened version of the original down to something close to a neutral grey. Every step keeps the base's hue and, crucially, its lightness, so nothing in the strip gets darker or lighter — only less saturated. Each swatch shows its hex with a copy button. It is the third member of a small family, and the property it holds constant is the one that makes it useful.\n\n- Toning works by scaling chroma while leaving lightness untouched, and the ten entries are evenly spaced fractions of the base's saturation, so the first swatch barely differs from the original and the last retains only a trace of colour.\n- Because the base itself is not one of the ten, the strip begins just inside it and moves steadily toward grey.\n- The greys it arrives at are not arbitrary: since lightness is fixed, the most muted entry is the neutral that shares the base's brightness, which is exactly the neutral that sits behind everything else in the ramp.\n\nHolding lightness is what separates this from the neighbouring tools, and the distinction is worth holding on to because the three operations solve different problems. Shading keeps chroma and lowers lightness, producing stronger dark steps. Tinting keeps chroma and raises lightness, producing softer light steps. Toning keeps lightness and lowers chroma, producing quieter versions at the same visual weight. Only the third leaves a colour's brightness alone, which is why it is the right one when a hue is simply too loud rather than too bright.\n\nThe everyday use is taming a palette without rebuilding it. A saturated brand colour can be perfect at full strength on a button and overwhelming when used for a large panel, a background band or a chart series, and the fix is usually tone rather than shade or tint. Running the same colour through this ramp produces a set of deliberately quieter variants that still read as the same family, so the page keeps its identity while shedding the shouting. It is equally useful for building subdued support colours — borders, dividers, disabled states and secondary text — from the same hue the rest of the interface uses.\n\nIt also earns its place as a diagnostic. Because brightness never changes across the strip, the ten swatches isolate saturation as the only variable, which makes it easy to see how much of a colour's impact comes from colourfulness rather than from how light or dark it is. If a design still feels strong at the muted end of the ramp, the problem is not saturation.\n\nThere are a couple of practical limits.\n\n- Because lightness is fixed while saturation falls, the muted entries converge on a mid-tone grey, and endpoints at very high or very low lightness produce quite similar neutrals; a ramp built by mixing toward an explicit grey will separate those more clearly.\n- And muting a colour does not soften its contrast: a desaturated colour at the same lightness has roughly the same luminance as the vivid original, so a muted tone can be just as unreadable behind text as the version it came from.\n- Check pairings with a contrast checker rather than assuming that quieter means safer.\n\nUsed as a color tones generator, it answers a narrow question precisely: what does this exact hue look like at lower and lower saturation, with nothing else touched? When you want tones of a color that keep their original weight, or a muted color ramp drawn from one source rather than a set of greys chosen by eye, that precision is the whole value — and when a hue simply needs to desaturate a color rather than darken or lighten it, this is the one of the three to reach for.",
+    "intro": "Color Tones Generator lowers requested OKLCH chroma from a HEX base. Ten swatches show the sRGB results without adding a gray-mixing percentage control.",
+    "content": "The color tones generator explores decreasing chroma while keeping the base’s requested OKLCH lightness and hue. It returns ten positions, each with a HEX label and Copy button. This is a coordinate-based reduction in colorfulness rather than an RGB mixture with a chosen gray. There is no second gray-color input, percentage blend control or automatic selection of a contrasting companion.\n\nUse Color to enter three or six hexadecimal digits with an optional leading hash, or open the adjacent native chooser. Accepted input changes recalculate the ten swatches immediately. The dedicated page fixes the number of tones and their spacing. There is no Generate button, custom chroma range, stop editor or combined text export. The initial base is supplied to the helper but is not copied into an extra output position.\n\nThe method converts that base into rounded OKLCH coordinates L, C and h. For index i from zero through nine, requested chroma is C times (1 minus (i plus 1) divided by 11). Lightness and hue stay at the base’s requested coordinates. Thus chroma fractions run from 10/11 down to 1/11 rather than all the way to zero. Each requested color is converted to six-digit sRGB HEX for the swatch.\n\nWorked example: reduce chroma from the red base #FF0000. Running the source tones function with count 10 produces #F62D21, #ED4132, #E34F3F, #DA5A4B, #D06355, #C56B5E, #BA7267, #AF7970, #A37E78 and #968480. The helper uses rounded base coordinates approximately L 0.6280, C 0.2577 and h 29.2 degrees. Its final chroma request is about 0.02343, which is reduced but still nonzero; the final output is not required to be a perfectly neutral gray.\n\nRequested constant lightness does not mean constant WCAG relative luminance. Those are different quantities, and conversion to sRGB can additionally change measured coordinates through channel clipping. Early positions from a saturated base may exceed gamut while later reduced-chroma positions fit more readily. The page provides no numeric chroma labels, clipping markers or luminance report. Do not infer identical text contrast across the strip merely because the recipe holds requested L constant.\n\nFor a chromaless base, multiplication does not introduce colorfulness, so many or all positions can coincide. Nearly neutral colors can yield differences too small to see or survive byte rounding. The helper does not remove duplicate outputs, sort by measured saturation or promise a minimum visible separation. Hue has little practical effect when chroma is near zero, even though the code carries a hue coordinate through its requests.\n\nUse a tone as a candidate for a quieter accent only after checking it in the intended layout. Reduced chroma does not automatically make text readable on a surface, and the tool performs no AA/AAA classification. It also cannot tell you which position should represent a disabled state or secondary action. Incomplete HEX input leaves the preceding accepted tones visible beside an error. Current state does not include a collection of previous tone sets, so copy keepers before changing the base and use a separate checker for any exact pair decision.",
     "howTo": [
-      "Set the base colour with the picker.",
-      "Read the strip of ten entries — lightness is held while chroma falls.",
-      "Pick the muted step that fits; the far end is nearly grey.",
-      "Use the saturation reducer instead when a single chosen amount is wanted."
+      "Enter the solid base in Color.",
+      "Read the ten chroma-reduced results in their source order.",
+      "Copy the tone you need, keeping its intended background in mind."
     ],
-    "whenToUse": "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The saturation reducer mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
+    "whenToUse": "Use tones when requested lightness should stay fixed while chroma falls. {{color-shades-generator|Color Shades Generator}} changes lightness downward, and {{relative-luminance-calculator|Relative Luminance Calculator}} measures the resulting screen luminance.",
     "faqs": [
       {
-        "q": "What stays the same across the ten tones?",
-        "a": "Hue and lightness. Only saturation is reduced, so every step has the same brightness as the base and the ramp reads as one colour quietly receding."
+        "q": "Does the last tone request zero chroma?",
+        "a": "Its requested C is one-eleventh of base C. A neutral endpoint is not inserted unless the starting chroma is already zero."
       },
       {
-        "q": "How is this different from a shade or a tint?",
-        "a": "A shade lowers lightness to darken, a tint raises it to lighten, and a tone reduces saturation while holding lightness. Toning is the only one that preserves brightness."
+        "q": "Are tones produced by mixing with #808080?",
+        "a": "This helper reduces OKLCH chroma directly. It does not call the RGB mixer with a gray color."
       },
       {
-        "q": "Is the most muted tone truly grey?",
-        "a": "It keeps a trace of the base's hue. Because lightness does not move, it is the neutral that matches the base's brightness rather than an arbitrary grey."
+        "q": "Why does constant requested lightness not give constant text contrast?",
+        "a": "OKLCH L differs from WCAG relative luminance, and sRGB conversion can alter final coordinates. Contrast must be calculated from each actual pair."
       },
       {
-        "q": "Does a muted color contrast less with text?",
-        "a": "Not necessarily. Reducing saturation barely changes luminance, so a muted tone can be just as unreadable behind text as the vivid original. Check the pairing directly."
-      },
-      {
-        "q": "Why do the muted entries converge on a mid-tone?",
-        "a": "Because lightness is fixed while chroma falls: at the far end the entries hold almost no colour, so there is little left to distinguish them, and the base colour is not one of the ten."
+        "q": "Can a gray base produce repeated tone swatches?",
+        "a": "A base with zero or tiny chroma has little colorfulness to remove. The array still contains ten positions and performs no deduplication."
       }
+    ],
+    "privacy": "Tone generation keeps its active base in page memory and does not record prior sets. Individual Copy buttons export the chosen HEX string to the clipboard.",
+    "keywords": [
+      "color tones generator"
     ]
   },
   {
@@ -361,42 +340,35 @@
   },
   {
     "slug": "color-mixer-2",
-    "keywords": [
-      "color mixer",
-      "mix two colors",
-      "blend two colors",
-      "color mixing calculator",
-      "mix two colors together"
-    ],
-    "intro": "The color mixer blends two colors by ratio, returning the exact midpoint plus readable 25, 50 and 75 percent previews so you can pick the step that actually works.",
-    "content": "The color mixer is a two-input blending tool. You set Color A and Color B with standard pickers, then drag a slider from zero to one hundred percent to control how much of B goes into the result. Under the large result swatch the tool also renders the twenty-five, fifty and seventy-five percent points side by side, so the whole scale of intermediate colors is visible at once rather than tested one ratio at a time. You can blend two colors into any weight you like, type a hex directly, or pick by eye and watch the result follow.\n\n- The arithmetic is a straight interpolation between the two colors' red, green and blue channels, applied independently to each.\n- Every channel travels linearly from the first color's value to the second's, which is precisely the same operation a graphics editor performs when you fade a semi-transparent layer over the one beneath it.\n- Because the blend happens per channel in device space, it matches what a browser will render for the same pair, but it is emphatically not a pigment mix: blue and yellow at the halfway point land on a grey-green, never the green a paint tin would give you.\n\nThe preview strip is the part people underuse. A fifty percent blend is often the least attractive option, because averaging two distant hues pulls chroma toward grey; the quarter and three-quarter points usually keep more of the source character. That is why two-color ramps in real design systems rarely put their midpoint at the arithmetic centre, and why it is worth glancing along the strip before settling on a value.\n\nReach for it when you need an intermediate color that genuinely belongs to both parents: the in-between step in a two-stop ramp, a hover shade sitting between base and pressed, or a fallback for a gradient that only supports two stops. It is equally useful for previewing what an overlay will look like at half strength before you commit to it in CSS. Use it when the question is what lies between two specific colors, and the palette version when the same question applies to every neighbouring pair in a longer set.\n\nTwo limits are worth stating plainly so the result is not misread.\n\n- Channel interpolation is symmetric and lossless, but it knows nothing about perception, so complementary pairs mixing toward dirty grey is expected behaviour rather than a bug; a perceptual or subtractive blend would behave differently and often more pleasantly.\n- The output is also fully opaque, a single solid value with no alpha channel, so it should be stored as a hex rather than assumed to carry transparency.\n\nTreat it as a dependable color mixing calculator rather than a colour-management system: no profiles, no pigment model, no alpha, just a predictable way to mix two colors together in the same device space your stylesheet will use. That narrowness is the point. Because the maths is exactly what the browser does, the swatch on screen is a reliable promise of the pixels you will ship, which makes it safe to copy the result straight into a token file and move on without a second opinion from a design file.",
+    "intro": "Color Mixer interpolates the RGB channels of Color A and Color B. Mix ratio specifies the share of B in the main result, with three fixed comparisons below it.",
+    "content": "The color mixer 2 tool combines Color A and Color B into a solid six-digit HEX result. Its Mix ratio label states the percentage of B, making the direction of the control explicit. The Result section also includes fixed 25%, 50% and 75% samples. Those smaller swatches are additional comparisons and do not follow the selected main percentage when you move the slider.\n\nSet each input with its native chooser or type complete three- or six-digit HEX. Move Mix ratio from 0 through 100 percent in one-percent steps. Both color changes and slider changes recalculate immediately. Every result swatch has its own Copy action. There is no mixing-space dropdown, alpha field, image input, ratio text box or Generate button. This page mixes exactly two colors; it does not build a multistop gradient or accept a list of paint pigments.\n\nThe shared mix helper works on decoded eight-bit sRGB channel values. For each channel, output equals A plus (B minus A) times t, where t is the B percentage divided by 100. The interpolated value is rounded to the nearest byte and encoded as HEX. It does not linearize RGB before interpolation, use OKLCH, model subtractive pigment mixing or account for the spectra of physical materials. Different mixing models can produce different middle colors from the same pair.\n\nWorked example: Color A #FF0000 and Color B #0000FF with Mix ratio 50% B gives #800080. Running the actual mix function also confirms the fixed comparisons: 25% gives #BF0040 and 75% gives #4000BF. The midpoint red and blue channels are each 127.5 before rounding, which explains the byte value 128 in #800080. The green channel stays zero because both inputs have a zero green channel.\n\nAt 0% B, the main result equals A; at 100% B, it equals B. Swapping the two entered colors while keeping the same percentage generally changes the result; for the same blend, use the complementary percentage after a swap. There is no dedicated swap control in the component. Identical inputs yield the same HEX at every ratio, and some nearby slider positions can round to the same bytes for colors with small channel differences.\n\nMixing two opaque HEX values is not the same as preserving a translucent foreground. The result is already a solid color and has no alpha byte. If you need a foreground opacity declaration and its appearance on a selected background, use a tool that exposes those distinct outputs. Likewise, copying the 50% result does not create a CSS gradient or set the element’s opacity to 50 percent. It simply copies one completed color value.\n\nThe mixer calculates no accessibility badge, gamut warning or role recommendation. Check any chosen result against the background where it will be used for text or icons. Its input gate leaves incomplete drafts uncommitted, so the preceding accepted result may remain visible while you finish typing. There is no saved mixture history or combined export of all four displayed outputs. Copy the particular main or comparison swatch you need before changing the pair, and keep the chosen percentage with the inputs if you want to reproduce it.",
     "howTo": [
-      "Set Color A and Color B.",
-      "Read the fifty percent result and the twenty-five, fifty and seventy-five percent previews.",
-      "Choose the ratio that behaves the way the design needs and copy its hex."
+      "Set Color A and Color B with complete HEX values.",
+      "Move Mix ratio to the desired percentage of B.",
+      "Use Copy on the main Result or a labeled fixed comparison swatch."
     ],
-    "whenToUse": "Use it to find an intermediate value between two colors, or to preview how a half-strength overlay will read. Use the palette mixer when you need the midpoints between every adjacent pair in a longer list. The palette mixer blends a whole list by adjacent pairs, and the additive and subtractive mixers work in light and pigment rather than in channels, or pair it with the {{opacity-calculator|opacity calculator}}.",
+    "whenToUse": "Use this mixer for byte-space RGB interpolation. {{opacity-calculator|Opacity Calculator}} also supplies a foreground alpha declaration, while {{linear-gradient-generator|Linear Gradient Generator}} blends colors across a surface.",
     "faqs": [
       {
-        "q": "Does it mix like paint?",
-        "a": "No. The blend happens per RGB channel in device space, so it behaves like fading one color over another rather than mixing two pigments. Blue and yellow give a dull grey-green, not green."
+        "q": "Does the percentage represent Color A or Color B?",
+        "a": "The Mix ratio label reports percent B. Zero selects A and 100 selects B for the main result."
       },
       {
-        "q": "Why is the fifty percent result sometimes muddy?",
-        "a": "Averaging two hues that sit far apart on the wheel pulls saturation toward neutral. The twenty-five and seventy-five percent positions usually hold more character."
+        "q": "Why is red plus blue at 50% #800080 here?",
+        "a": "The helper interpolates encoded RGB bytes, producing red and blue channels 127.5 that round to 128. It does not model paint mixing."
       },
       {
-        "q": "Does the result carry transparency?",
-        "a": "No. It returns one opaque color as a hex value. If you need alpha, apply it to the source colors instead."
+        "q": "Do the small 25/50/75 swatches change their ratios with the slider?",
+        "a": "Their ratios are fixed comparisons. Moving the slider changes the large result while those three stay at their labeled percentages."
       },
       {
-        "q": "Will the swatch match what a browser renders?",
-        "a": "Yes. The interpolation is the same per-channel operation a browser performs, so the value shown is the value you get."
-      },
-      {
-        "q": "Is the half-way blend always the best one?",
-        "a": "No. The preview strip shows the blend at twenty-five, fifty and seventy-five percent, and the half-way point is often the least useful of the three, because channel interpolation is symmetric and knows nothing about perception."
+        "q": "Does copying a mixture preserve transparency?",
+        "a": "The output is six-digit opaque HEX. No alpha channel or CSS opacity is included in a copied mixture."
       }
+    ],
+    "privacy": "The two-color mixture and comparison swatches are calculated in component state. Copy writes a single result string; this mixer has no stored mixture history.",
+    "keywords": [
+      "color mixer 2"
     ]
   },
   {

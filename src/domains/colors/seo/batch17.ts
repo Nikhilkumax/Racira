@@ -278,44 +278,37 @@ export const SEO_BATCH_17: Record<string, ToolSeo> = {
   },
 
   "gradient-reverser": {
+    privacy: "Gradient parsing and reversal use the entered text in page memory without a CSS-submission request. Copy writes the validated declaration to the clipboard; the component does not save an input or reversal history.",
     keywords: [
       "gradient reverser",
-      "reverse gradient css",
-      "flip gradient direction",
-      "reverse linear gradient stops",
-      "invert gradient colors",
     ],
     intro:
-      "The gradient reverser flips a linear gradient so the ramp runs the other way, mirroring every stop position and returning a declaration that renders the reverse of the original.",
+      "Gradient Reverser mirrors a linear gradient’s color progression while retaining its direction. It supports literal colors and optional percentage positions, with validation before exporting reversed CSS.",
     content:
-      "- The gradient reverser takes a linear gradient written as CSS and returns the same gradient running the other way.\n- Paste a value into the input field and two ramps appear one above the other — the original and the reversed version.\n- Beneath them, the reversed declaration is printed with a copy button, and both panels update as you type.\n\nWhat the reversal actually does is more subtle than swapping two colours, and it is the reason a naive version of this tool does not work. Each stop in a gradient carries a position along the axis, and the rendering depends on those positions rather than on the order the stops are written in. Reversing the order alone leaves every position attached to its colour, so CSS sorts the stops back into place and paints the original ramp — the text changes and the picture does not. To genuinely flip the ramp, every position has to be mirrored: a stop at zero percent moves to a hundred, one at twenty-five moves to seventy-five, and so on. Then the stops are re-ordered so they read left to right again, and the output is a mirrored ramp with an ascending, readable set of positions.\n\nThis is why a tool that appears to only reverse linear gradient stops is doing more than the phrase suggests: it is inverting the ramp, not just its source text. Mirroring the positions has a consequence worth knowing about. A stop written without an explicit position is spaced automatically by the browser, and an automatic position cannot be mirrored without first deciding what it was. The tool resolves this by computing the even spacing the browser would have used — one stop gets zero, the next a hundred, and the rest divided evenly between — and then writes every position out explicitly in the output. The reversed declaration is therefore more verbose than the input, with a percentage on every stop, which is a fair trade for a result that is unambiguous.\n\nThe gradient's head is preserved. Whatever appears before the first colour — an angle, or a direction keyword such as to right, or an interpolation directive — is carried across untouched, so only the ramp flips and never the axis. The consequence is that reversing a gradient reverses its colours but not its geometry, which is what makes the tool useful for mirroring a background: a ramp that fades to dark on the left becomes one that fades to dark on the right, with the same angle, so a pair of mirrored panels can share one gradient definition.\n\nOnly the linear form is understood. A radial or conic gradient passes through unchanged, because there is no axis to mirror in the same sense, and the output would be identical to the input. Values are also read as text rather than parsed into a full colour model, so unusual notation can defeat the pattern matching even when the browser accepts it.\n\nWhere this saves time is when a gradient exists and only its direction is wrong — a hero that fades the wrong way, a card whose tint sits on the wrong side, an icon that needs mirroring for a right-to-left layout. Rather than rebuilding the gradient by hand, or hand-editing four positions and hoping the commas survived, paste it in and take the reversed declaration. As a gradient reverser it does one small job accurately, and for reverse gradient css or flip gradient direction work the difference from a simple stop-order swap is precisely the part that makes it correct. When two panels should be mirror images of each other and share their colours, being able to invert gradient colors reliably — rather than hoping the ramp flips — is the whole value.",
+      "The gradient reverser accepts a linear-gradient value in Gradient CSS. It shows the original preview, a reversed preview and a Reversed result with Copy when parsing succeeds. The operation keeps the original direction but mirrors the color-stop progression. It is not simply reversing a raw comma-separated string, because functional colors such as rgb(), rgba() and hsl() contain commas that must stay inside their color expressions.\n\nEnter the gradient function itself rather than a full background declaration or selector. The parser recognizes a direction angle in deg, grad, rad or turn, or a supported to-side/corner phrase. A direction can also be omitted. At least two literal color stops are required. Colors are validated through the shared color parser, with support for HEX, recognized named colors, transparent and supported literal functional color forms. CSS variables are not resolved.\n\nThe argument splitter tracks parenthesis depth and separates commas only at the outer stop-list level. Each stop can have no percentage, one percentage or two percentage positions. Double-position stops are expanded into two entries with the same color. The first omitted endpoint defaults to zero and the last to 100. Explicit positions are made nondecreasing in source order, and internal omitted runs are interpolated between their surrounding positioned stops.\n\nWorked example: input linear-gradient(90deg, rgb(255, 0, 0) 20%, rgb(0, 0, 255) 80%). Executing reverseLinearGradient returns linear-gradient(90deg, rgb(0, 0, 255) 20%, rgb(255, 0, 0) 80%). The inner RGB commas remain intact. Each resolved position p is changed to 100 minus p, and the resulting list is reversed. The direction remains 90 degrees; the blue stop now comes first in the serialized output.\n\nFor a second checked case, linear-gradient(to right, red, green, blue) becomes linear-gradient(to right, blue 0%, green 50%, red 100%). The originally omitted positions are made explicit before mirroring. Values outside zero through 100 percent are allowed and mirrored as written after ordering fixup: a stop at minus 10 percent maps to 110 percent. Output percentages are formatted to at most eight decimal places, so repeating fractional positions have finite serialized precision.\n\nThe supported position model is deliberately percentage-based. Length stops such as px, calc() positions, interpolation hints, repeating gradients, variable-based colors and interpolation-space clauses are not supported by this parser. A malformed function, unbalanced parentheses, empty stop or invalid color likewise fails validation. The page then displays an alert explaining the accepted input forms, clears the reversed preview’s background and withholds Copy rather than emitting malformed reversed CSS.\n\nWhen valid, Copy transfers a background declaration containing the reversed function and a semicolon, without a selector. It does not export a screenshot or image file, change the input text, or write a stylesheet. The original preview remains a comparison of the entered value; browser rendering is still responsible for the visual interpolation. This tool provides no contrast analysis, gamut report or saved reversal history. Preserve the copied declaration before replacing the input, and evaluate foreground readability across the final gradient rather than treating reversal as an accessibility improvement.",
     howTo: [
-      { step: "Paste a linear gradient value into the input field." },
-      { step: "Compare the two panels — the original above, the reversed ramp below." },
-      { step: "Copy the reversed declaration, which now carries an explicit position on every stop." },
+      { step: "Enter a supported linear-gradient value in Gradient CSS." },
+      { step: "Compare original and reversed previews; correct any validation alert before exporting." },
+      { step: "Use Copy in Reversed to obtain a background declaration for your own CSS selector." },
     ],
     whenToUse:
-      "Use this when an existing gradient runs the wrong way — mirrored layouts, right-to-left interfaces, or a background that fades toward the wrong edge. Use a gradient builder when the colours themselves need changing rather than the direction. When the ramp needs rebuilding rather than flipping, the {{linear-gradient-generator|linear gradient generator}} is the builder, and a value written by hand that needs looking at is what the {{gradient-previewer|gradient previewer}} renders.",
+      "Use reversal for an existing supported gradient. {{linear-gradient-generator|Linear Gradient Generator}} provides a stop editor, while {{text-gradient-generator|Text Gradient Generator}} clips a static gradient to text.",
     faqs: [
       {
-        q: "Why not just swap the two colours?",
-        a: "Because the positions travel with the colours. Swapping the order alone leaves CSS sorting them back into place and painting the original; the ramp only flips when each position is mirrored, which is what this tool does.",
+        q: "Can the reverser keep commas inside rgb() and rgba()?",
+        a: "It splits arguments only when parenthesis depth is zero, preserving inner functional-color commas.",
       },
       {
-        q: "Why does the output include a percentage on every stop?",
-        a: "Because stops without an explicit position are spaced automatically, and an automatic position cannot be mirrored until it is known. The tool computes that spacing and writes every position explicitly.",
+        q: "Does reversal rotate the direction angle?",
+        a: "The direction is retained. Colors and their resolved percentage positions are mirrored instead.",
       },
       {
-        q: "Does it reverse radial or conic gradients?",
-        a: "No. Only the linear form has an axis to mirror, so any other gradient type passes through unchanged.",
+        q: "What happens to omitted or double percentage positions?",
+        a: "Omitted endpoints and internal runs are resolved before mirroring. A double-position color is expanded into two stops with that same color.",
       },
       {
-        q: "Does the angle change?",
-        a: "No. The head of the gradient — the angle or direction keyword — is preserved, so only the colour ramp flips and the axis stays where it was.",
-      },
-      {
-        q: "Does a hard stop stay hard when the gradient is reversed?",
-        a: "Yes. The two stops sharing a boundary position both mirror to the same new position, so the abrupt edge survives with the rest of the ramp — it simply lands on the other side of the element.",
+        q: "What happens when the gradient is invalid or uses unsupported positions?",
+        a: "The parser returns no reversed result. An alert explains the supported forms, and Copy is hidden until valid input is supplied.",
       },
     ],
   },

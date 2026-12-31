@@ -595,37 +595,33 @@
       "color blindness plate test",
       "ishihara dots demo"
     ],
-    "intro": "The Ishihara-style color blindness test generates six dot-mosaic number plates in your browser, scores your answers, and includes a clear notice that it is not a medical diagnosis.",
-    "content": "The Ishihara plates are the world's most recognized color vision screening format: circles of varied-size dots where a number is encoded in one color family against a background of another. To viewers with typical trichromatic vision, the embedded number stands out clearly by hue; to viewers with red-green or blue-yellow color vision deficiencies, the figure blends into the surrounding dots.\n\nThis ishihara style color test generates six deterministic dot-mosaic plates directly on an HTML5 canvas in your browser — one high-contrast control plate, four red-green screening plates, and one blue-yellow screening plate. Type the number you see on each plate (or choose Can't see a number if no figure is visible), advance through all six plates, and review your plate-by-plate score at the end.\n\nHow the browser plates work:\n\n- Plate 1 is a high-contrast control plate designed to be readable regardless of color vision type, confirming that the canvas and input flow are working properly.\n- Plates 2 through 5 pair red-orange and olive-green dot palettes that test red-green separation across both foreground figures and backgrounds.\n- Plate 6 pairs blue and green-olive dot palettes to screen blue-yellow separation.\n- Every dot circle is placed with non-overlapping collision checks on a 280x280 canvas using a deterministic pseudorandom sequence, so plates render crisply without external image files.\n\nImportant screening caveats to keep in mind:\n\n- This ishihara plate test online tool is an informal educational demonstration and is explicitly not a medical diagnosis. Only a calibrated clinical exam by an optometrist or ophthalmologist using standardized physical plates or anomaloscopes can diagnose color vision deficiency.\n- Display brightness, night-shift or blue-light filters, uncalibrated monitors, True Tone, and ambient room glare all alter dot contrast and can cause false misses on any screen-based test.\n- Your answers and final score are computed 100% locally in your browser; nothing is uploaded, logged, or stored.\n\nWhy designers and developers find this color blindness plate test useful: contrast checkers measure luminance ratios between two solid colors, whereas dot-mosaic plates show how easily hue-only distinctions collapse when luminance is similar. After completing the six-plate screening, you can click Retake Test to reset all answers or open the color blindness simulator to preview how your own UI colors look under protanopia, deuteranopia, tritanopia, protanomaly, deuteranomaly, and achromatopsia.\n\nUnlike static image quizzes that compress dot edges into blurry JPEGs, every plate in this ishihara dots demo is drawn fresh on canvas at full pixel clarity right on your device.\n\nIf you miss a plate during testing, disable any warm-tint night mode, True Tone, or screen dimmer and try again in neutral indoor lighting to see how much display settings affect color discrimination, then verify your own UI palettes and text pairings for accessible contrast and redundant non-color cues. Pairing clear text labels, icons, and sufficient luminance separation ensures interfaces remain usable for every visitor regardless of red-green or blue-yellow color discrimination.",
+    "intro": "Explore six generated dot-number plates, enter what you see and review a score out of six. This Ishihara-style demonstration is not a clinical color-vision test.",
+    "content": "This ishihara style color test draws six original dot mosaics on a canvas. Each plate contains a number formed from one group of colors against another. You enter an answer and advance to the next plate, then receive a score and a plate-by-plate comparison. The exercise demonstrates number recognition in these particular generated pictures; it does not establish whether someone has a color-vision deficiency or measure its severity.\n\nThe field is labeled What number do you see? Type an answer and choose Submit, or press Enter when the field contains non-whitespace text. Can't see a number records a separate response and advances without a numeric answer. There is no time limit, back button or way to revise a submitted plate within the current run. After the sixth response, Screening Results replaces the plate view, and Retake Test starts again from the first plate.\n\nFor this ishihara plate test online, Plate 1 is labeled Control, Plates 2 through 5 are labeled Red-Green screening, and Plate 6 is labeled Blue-Yellow screening. Those labels describe the intended color groupings in this demonstration. They are not evidence that the generated plate colors or a passing score have been clinically validated. The same six expected numbers and color lists are used on every run; there is no randomized question bank or difficulty control.\n\nThe drawing method first renders the expected number into an offscreen mask. It attempts to place differently sized circles inside a circular area on a 280 by 280 canvas, rejecting overlaps. A plate-specific pseudorandom sequence supplies positions, radii and color choices. Each accepted dot takes a foreground or background color according to its center's mask value. Dot placement is repeatable, although system-font rendering can alter the number mask across devices. No plate image is downloaded from a screening service.\n\nWorked example: submit 12, 8, 29, 5, 74 and 6 in that order. The actual answer handlers and score calculation return 6 / 6, with Match beside every response. If the final response is Can't see a number instead, it is stored as none and the score is 5 / 6. Surrounding whitespace is trimmed, but answers are compared as strings: 08 is different from 8. This example verifies scoring and is not an interpretation of anyone's eyesight.\n\nThe color blindness plate test result shows each plate's Expected and Yours values, followed by Match or Miss. An empty or skipped response is displayed as none. Retake Test clears the current input, answer list and score; it does not generate a different answer sequence. There is no account, result download, score-sharing link or stored test history. Returning later creates a fresh component state rather than retrieving an earlier result.\n\nTreat this ishihara dots demo as a teaching aid for discussing information carried by color. Display settings, lighting and the rendering of the dot masks can change what is visible. Neither a perfect score nor a missed plate provides a diagnosis, and this page offers no calibrated screening claim. To review a design, examine its actual labels, shapes and foreground/background combinations separately; these six number plates do not inspect an interface or verify that a proposed accessibility change works.",
     "howTo": [
-      "View Plate 1 (the control plate) and enter the number you see in the input box.",
-      "Click Submit (or Can't see a number) to advance through all six plates.",
-      "Review your final score out of 6 and the per-plate expected vs. entered breakdown.",
-      "Click Retake Test to reset the plates and run the screening again."
+      "Read the demonstration notice and enter an answer in What number do you see?.",
+      "Choose Submit or Can't see a number to move through all six plates.",
+      "Review Expected, Yours and Match/Miss in Screening Results; use Retake Test to clear the run."
     ],
-    "whenToUse": "Use this to build empathy and demonstrate CVD's information cost vividly. Use the color blindness test for the general comparison, the individual simulators for specific deficiencies, and the friendly picker when the fix is choosing safer colors. For the neighbouring steps, see the color blindness test and the {{color-wheel-theory-guide|color wheel theory guide}}.",
+    "whenToUse": "Use the plates to discuss reliance on color in a simple number-recognition exercise. {{color-blindness-simulator|Color Blindness Simulator}} transforms a color or supplied image, while {{contrast-checker|Contrast Checker}} measures a specific solid-color pair.",
     "faqs": [
       {
-        "q": "Is this a real Ishihara test?",
-        "a": "No — it is an Ishihara-style demonstration with simulated plates, for design education. Actual screening requires calibrated plates and professional administration."
+        "q": "Does a score of 6 / 6 establish typical color vision?",
+        "a": "The score only counts matches to six fixed answers in generated browser pictures. These plates have no clinical validation, so that score cannot establish a diagnosis."
       },
       {
-        "q": "Why does the figure disappear under simulation?",
-        "a": "The demo separates its figure and background largely by hue. How visible the figure looks depends on the viewer, display, and lighting."
+        "q": "Does Retake Test create new plate numbers?",
+        "a": "It clears answers and returns to the first of the same six plates. The expected sequence is unchanged."
       },
       {
-        "q": "What should designers take from the plate?",
-        "a": "That hue-only encoding hides information from a significant minority. Every red/green signal needs a second channel — lightness, shape, text — and the simulators verify the repair."
+        "q": "Will entering 08 count as the plate answer 8?",
+        "a": "The handler trims surrounding whitespace but does not normalize numeric text. It compares 08 and 8 as different strings."
       },
       {
-        "q": "Can I check my own vision here?",
-        "a": "Not reliably — the plate here is a design demo, not a calibrated instrument. If you suspect a color vision difference, professional screening is the valid path."
-      },
-      {
-        "q": "What does the color blindness test (ishihara-style) not do?",
-        "a": "Any signal encoded only in hue — a red error badge, a green success dot, a chart's red-vs-green series — is an Ishihara plate to someone in the audience: a number that is not there. The robustness responses are standard and effective — pair hue with lightness, shape or a label — and the simulators verify the fixes. The"
+        "q": "Can I return to an earlier dot plate before finishing?",
+        "a": "Each submission advances to the next plate. There is no back or edit control; the completed results provide the response comparison."
       }
-    ]
+    ],
+    "privacy": "The dot plates are generated in a local canvas, and answers and score remain in this component’s memory during the test. Retake Test resets those values. The test code neither submits responses to a server nor saves them in browser storage."
   },
   {
     "slug": "primary-secondary-tertiary-colors",
@@ -670,43 +666,35 @@
   },
   {
     "slug": "oklch-color-playground",
-    "keywords": [
-      "oklch color playground",
-      "oklch color picker",
-      "oklch to hex",
-      "perceptual color picker",
-      "oklch lightness chroma hue"
-    ],
-    "intro": "The OKLCH color playground exposes lightness, chroma and hue as three independent sliders and converts the result to a hex value you can copy.",
-    "content": "- The OKLCH color playground gives you three sliders and a swatch.\n- Lightness runs from zero to one hundred percent, chroma from zero to forty percent, and hue through the full three hundred and sixty degrees, with the starting point set at a mid lightness, moderate chroma and a violet hue.\n- The result appears beside the controls as a large swatch with its hex value and a copy button, updating as the sliders move.\n\nThe reason a playground like this exists is that OKLCH separates three things that most people find tangled together in HSL, which is what makes it work as an oklch color picker: the axes stop influencing each other. The swatch beside the sliders doubles as an oklch to hex conversion, so the value you settle on is immediately pasteable. In that older model, hue is an angle, saturation is a percentage and lightness is a percentage, and the three interact in a way that makes them hard to reason about: a yellow at fifty percent lightness and a blue at fifty percent lightness are not equally bright to the eye, and a colour kept at a constant saturation can still look muted at one hue and vivid at another. In a perceptual model, lightness means roughly the same thing at every hue — which is why the same lightness value produces colours that read as equally weighted whether they are red or blue.\n\nChroma is the more unfamiliar term, and in practice it is the one worth experimenting with. It is not saturation in the HSL sense: it measures how far the colour is from grey along the hue's axis, with zero being neutral grey and higher values moving towards the most vivid version of that hue a display can produce. Raising chroma at a constant lightness and hue moves a dusty blue towards a saturated one without making it darker or lighter, which is exactly the adjustment that is difficult to make in older models.\n\n- The upper limit of the chroma slider is what turns this from a demonstration into a useful tool.\n- The maximum chroma available differs by hue and by lightness — yellows and greens can go further at high lightness, blues and violets further at lower ones — so the same chroma value is inside the display's range for some combinations and outside it for others.\n- When the requested colour falls outside the range a screen can show, the conversion returns the closest displayable colour, which means the swatch can stop changing as you push the slider further.\n- That behaviour is informative rather than broken, but it is worth recognising: past a certain point, more chroma is not producing a more saturated colour.\n\nWhere this earns its place is in constructing colour scales and themes. Because lightness and chroma are independent, a set of colours at identical lightness values genuinely looks even rather than merely being numerically equal, which is the property that makes a palette feel deliberate. Building five tints of a brand colour or a sequence of steps for a chart is much more controllable here than it is by eye in HSL.\n\nThe limits: the output is a single colour rather than a palette, there is no colour-space conversion beyond the hex result, no contrast checking, and no history of previous values — so a scale is built by recording values as you go. There is also no gamut warning beyond the swatch quietly refusing to change. Used as a perceptual color picker, though, it is the clearest way to see how the three axes interact, and for anyone who has wondered what an oklch lightness chroma hue triple actually produces, moving the sliders for a minute explains it better than the specification does.",
+    "intro": "OKLCH Color Playground converts three slider coordinates into a HEX Result. It shows the resulting sRGB swatch rather than a copyable oklch() CSS expression.",
+    "content": "The oklch color playground lets you vary Lightness, Chroma and Hue directly. Result shows the resulting solid HEX with a Copy button. This is an OKLCH coordinate experiment rather than an HSL editor, a contrast checker or a theme generator. The component has no source HEX field for loading an existing color and no control for choosing a different output gamut or formatting model.\n\nLightness spans 0 through 100 in the interface, Chroma spans 0 through 40, and Hue spans 0 through 360 degrees. The first two labels display a percent sign. Internally, the code divides the first two slider numbers by 100, so Lightness 60 and Chroma 20 request L 0.60 and C 0.20. The chroma label is a scaling convention for this UI, not a promise that 20 means twenty percent of the maximum chroma possible at that hue.\n\nEach accepted slider change updates the conversion immediately, without a Calculate action. Integer slider steps correspond to increments of 0.01 in requested L and C, and one degree in h. The initial values are Lightness 60, Chroma 20 and Hue 260. There is no direct numerical text entry, alpha option, gamut-warning indicator, saved-coordinate preset or Reset button in the component.\n\nWorked example: leave those initial settings at 60, 20 and 260. Executing the actual conversion expression requests oklch(0.6 0.2 260) and returns #2E79F5. This checked HEX is displayed as the Result swatch. The tool’s Copy control transfers that HEX string rather than the OKLCH expression used internally. If you need the coordinates later, record the printed slider values as well as the color you copied.\n\nThe shared toHex helper converts the OKLCH request into sRGB and formats eight-bit channels. Coordinates outside sRGB are clipped at channel boundaries during HEX formatting. Consequently, the final color can have measured lightness, chroma or hue different from the request. Raising Chroma does not guarantee that every step produces a distinct or more colorful HEX; multiple requests can reach similar clipped channel combinations. The page provides no fitted-chroma algorithm or alternate wide-gamut output to preserve those requests.\n\nHue is circular, so 0 and 360 represent the same direction when other coordinates allow visible color. At zero chroma, hue changes have little or no visible effect. Extreme lightness settings can also collapse distinctions after conversion, especially when combined with nonzero chroma. The generator does not remove duplicate results or measure a perceptual distance between successive slider positions. Visual similarity alone therefore does not establish that an input control failed.\n\nOKLCH lightness is not WCAG relative luminance, and chroma is not HSL saturation. This page computes neither a contrast ratio nor a safe text/background companion, so test a selected HEX in its intended pairing before use. It does not import images, name colors, emit a palette ramp or save an adjustment history. The preview represents a solid screen color; it is not a measurement of physical brightness, printing accuracy or another device’s rendering. Copy keepers before moving on, and distinguish requested coordinates from the final sRGB bytes when comparing this playground with another tool.",
     "howTo": [
-      "Drag the Lightness slider and watch how the colour's apparent weight changes.",
-      "Raise Chroma to move from dusty towards vivid without affecting lightness.",
-      "Sweep Hue to move around the wheel at a constant weight and saturation.",
-      "Copy the hex value from the result swatch."
+      "Move Lightness, Chroma and Hue while reading their printed values.",
+      "Inspect Result, remembering that out-of-sRGB requests are clipped during HEX conversion.",
+      "Copy the HEX swatch and record the coordinate values separately if you need the original request."
     ],
-    "whenToUse": "Use this when you need to control lightness and vividness independently — building scales, levelling a palette, or understanding what a perceptual model does. Use HSL-based tools when you specifically want the older model's behaviour. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the bezold effect visualizer.",
+    "whenToUse": "Use this playground for direct OKLCH requests. {{hsl-channel-adjuster|HSL Channel Adjuster}} uses another coordinate model, and {{relative-luminance-calculator|Relative Luminance Calculator}} measures the WCAG luminance of a resulting HEX.",
     "faqs": [
       {
-        "q": "What does chroma mean here?",
-        "a": "How far the colour sits from grey, on the axis of its hue. Zero is neutral, and higher values move towards the most vivid version of that hue the display can produce."
+        "q": "What does Chroma 20% mean in this playground?",
+        "a": "The UI number is divided by 100, requesting C 0.20. It is not a measured percentage of the hue’s available sRGB gamut."
       },
       {
-        "q": "Why does the swatch stop changing at high chroma?",
-        "a": "The requested colour has left the range the display can render for that hue and lightness. The closest displayable colour is returned, so further slider movement has no visible effect."
+        "q": "Does Copy give me oklch() code?",
+        "a": "The component exposes a HEX Result swatch. Copy transfers that HEX, not the internal OKLCH expression."
       },
       {
-        "q": "How is this different from an HSL picker?",
-        "a": "Lightness here means roughly the same perceived weight at every hue, whereas in HSL the same lightness value looks brighter for yellows and darker for blues."
+        "q": "Why can increased chroma stop changing the result much?",
+        "a": "Out-of-sRGB requests can clip channels during conversion. Different requested coordinates can then produce similar or identical final HEX values."
       },
       {
-        "q": "Can I build a whole palette?",
-        "a": "Not in one go — the playground returns a single colour. A scale is built by holding lightness constant and recording the values as you vary chroma or hue."
-      },
-      {
-        "q": "What does the oklch color playground not do?",
-        "a": "The maximum chroma available differs by hue and by lightness — yellows and greens can go further at high lightness, blues and violets further at lower ones — so the same chroma value is inside the display's range for some combinations and outside it for others. When the requested colour falls outside the range a screen"
+        "q": "Can I paste an existing HEX to initialize these sliders?",
+        "a": "There is no source-color text field. The component begins from its fixed coordinates and exposes the three sliders directly."
       }
+    ],
+    "privacy": "OKLCH coordinates are converted in this component’s memory without a color-submission request. Copy exports the final HEX result, and the playground does not save a sequence of coordinate adjustments.",
+    "keywords": [
+      "oklch color playground"
     ]
   }
 ]

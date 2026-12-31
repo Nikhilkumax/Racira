@@ -1,42 +1,35 @@
 [
   {
     "slug": "color-blindness-simulator",
-    "keywords": [
-      "color blindness simulator",
-      "cvd simulation",
-      "protanopia deuteranopia preview",
-      "image color blindness preview"
-    ],
-    "intro": "Color Blindness Simulator shows one color through six different color vision deficiencies (including protanomaly and deuteranomaly) at once, and can push the same simulation through an entire image.",
-    "content": "Color Blindness Simulator shows a single color as it would appear through six different color vision deficiencies ? protanopia, deuteranopia, tritanopia, protanomaly, deuteranomaly, and achromatopsia, all at once, and can apply the same treatment to a whole image. Enter one color and the page renders a row of swatches, beginning with the untouched original so that every simulated swatch has a reference beside it.\n\nThe row covers the deficiencies the simulator models, in order:\n\n- Protanopia, the absence of the long-wavelength cone that carries red, which turns reds toward olive and darkens them noticeably.\n- Deuteranopia, the absence of the medium-wavelength cone, the commonest dichromacy and the one that collapses red and green into each other.\n- Tritanopia, the absence of the short-wavelength cone, which affects the blue and yellow axis and is far rarer than the other two.\n- Achromatopsia, the loss of color vision altogether, where the swatch is reduced to a single luminance value.\n- Plus the untouched original, sitting first in the row as the only swatch that is not a simulation.\n\nEach swatch comes from multiplying the red, green and blue channels by a fixed three-by-three matrix, following the Brettel and Machado approximations. Protanopia combines the channels with 0.567 and 0.433 on the first row, 0.558 and 0.442 on the second, and 0.242 and 0.758 on the third. Deuteranopia uses 0.625 and 0.375, then 0.7 and 0.3, then 0.3 and 0.7. Tritanopia uses 0.95 and 0.05, then 0.433 and 0.567, then 0.475 and 0.525. Achromatopsia applies the same luminance weights of 0.299 red, 0.587 green and 0.114 blue to all three output channels, which is why its swatch always lands on a grey. The matrices act on the 8-bit channel values directly and the results are clamped inside the 0 to 255 range, so this is an approximation of each deficiency rather than a colorimetrically exact transform.\n\nThe image half of the page works the same arithmetic over pixels. Drop an image in, choose one of the six modes from the dropdown, and the canvas is redrawn through that matrix. The picture is scaled so its longest edge is at most 800 pixels before processing, which keeps the redraw quick but means the simulated canvas is a downsampled version of what you supplied. A button replaces the image whenever you want to try another.\n\nSome limits are worth holding in mind, because a simulation is easy to over-read.\n\n- Four deficiencies with no severity control. Every matrix is full strength, so the partial forms, which are much more common than the complete ones, are not represented.\n- Nothing is exported. The swatches and the canvas are for reading on screen, and no file is produced.\n- One image at a time, with no camera feed and no live capture.\n- The matrices approximate how these deficiencies are typically modelled. They are not a measurement of any individual's vision.\n- Legibility is not judged. The page shows what the colors become, not whether the result can still be used.\n\nUse the swatch row as a fast check on a single brand color, then run the simulation over a real screenshot of your interface, an image color blindness preview of the screens you actually ship. That is where the combinations you did not think about will surface. When two colors in a chart turn into the same swatch, the fix is almost always to separate them in lightness rather than in hue.\n\nIt is worth being clear about what a cvd simulation can and cannot establish. The protanopia deuteranopia preview swatches answer the question of whether two particular colors survive one conversion each, and they make no attempt to rank a palette or score a design. Read them as a set of views to think with rather than as a pass mark.",
+    "intro": "Color Blindness Simulator compares a Color swatch with six transformed versions. Image simulation applies one selected matrix to a locally decoded image canvas.",
+    "content": "The color blindness simulator provides two related previews. The Color field drives a Normal swatch and six labeled transformations: protanopia, deuteranopia, tritanopia, protanomaly, deuteranomaly and achromatopsia. Below those swatches, Image simulation accepts a file and applies one chosen transformation to a canvas. These are algorithmic approximations for examining color distinctions, not measurements of a particular person’s vision or a medical screening result.\n\nFor a solid color, enter complete three- or six-digit HEX in Color or use the small native chooser. The Normal and transformed swatches update immediately and offer Copy individually. To inspect a picture, use Drop an image here, or click to upload within Image simulation. Once it loads, the selector chooses the transformation and Replace image returns to file selection. The initial image mode is deuteranopia, and the solid-color field remains independent of the uploaded image.\n\nThe shared method converts sRGB channels to linear values, applies a stored three-by-three matrix for the chosen transformation, then converts back to sRGB with channel clipping and byte rounding. The library contains separate matrices for the six named modes. The image path applies the same transformation to each pixel’s RGB channels and retains its alpha byte. There is no severity slider, individualized calibration or adjustable matrix editor in this interface.\n\nWorked example: enter the red HEX #FF0000 into Color. Running the actual simulateCVD helper returns protanopia #C6C500, deuteranopia #CFDA00, tritanopia #F90000, protanomaly #B45600, deuteranomaly #C37600 and achromatopsia #959595. Normal remains #FF0000. These checked outputs identify what this implementation produces; another simulator with different matrices, severity assumptions or processing space can give different HEX values without using the same method.\n\nFor images, the longest canvas dimension is limited to 800 pixels before transformation. Larger images are rescaled, so details and antialiased edges may differ from the original full-resolution file. Each mode redraws from the decoded original image before applying its matrix, rather than stacking transformations onto the preceding transformed canvas. There is no image download button, side-by-side original image panel, zoom control or editable output pixel list in this component.\n\nDo not treat the transformed colors as an exact description of everyone who has a named color-vision deficiency. Matrix approximations cannot reproduce all individual variation or a complete visual experience on your own display. The tool also does not compute text contrast, label chart pairs as distinguishable or certify a design’s compliance. Use the previews to spot possible reliance on color alone, then keep labels, shapes, patterns and explicit states where distinctions matter.\n\nThe solid Color field does not accept alpha HEX or functional CSS strings. Its incomplete drafts leave the previous accepted swatches visible with a warning. Image handling depends on a decodable browser image file and processes only the selected file, not a folder or live camera. Copying a transformed swatch transfers one six-digit value; it does not save the image or build a palette history. Image pixels and current selections are working state rather than a saved set of simulation sessions.",
     "howTo": [
-      "Pick a color in the swatch field to populate the row of simulated views.",
-      "Compare the original with the six simulated swatches, looking for colors that become hard to distinguish.",
-      "Drop an image into the simulation panel to see the same deficiency applied across a whole picture.",
-      "Choose the deficiency from the dropdown and use the replace button to swap the image when you want to compare another screen."
+      "Set Color to compare Normal with all six transformed HEX swatches.",
+      "For a picture, load it inside Image simulation and choose a mode from the selector.",
+      "Copy individual swatches if needed; use Replace image to switch files and assess distinctions beyond hue alone."
     ],
-    "whenToUse": "Use the color blindness simulator when you want one color seen through all six simulation modes at once, and when you need to push that view across a whole screenshot rather than a single swatch. If one deficiency is the concern, the dedicated deuteranopia simulator and tritanopia simulator pages keep the comparison to a single pair, the protanomaly and deuteranomaly swatches cover the partial forms, and picking text colors that survive the same problem belongs with the color blind friendly color picker, or pair it with the {{color-picker|color picker}}.",
+    "whenToUse": "Use these approximations to review potential color distinctions. {{contrast-checker|Contrast Checker}} measures solid-color text contrast; {{color-blindness-test-ishihara|the informal dot-plate test}} is a separate activity and does not calibrate these matrices.",
     "faqs": [
       {
-        "q": "How accurate are the simulated swatches?",
-        "a": "They are approximations. Both the swatches and image panel convert sRGB channels to linear light, apply the selected matrix and convert the result back to sRGB."
+        "q": "Do the solid-color and image simulations use the same transformation?",
+        "a": "Both call the shared matrix implementation. The image path transforms RGB for each pixel and preserves alpha."
       },
       {
-        "q": "Why is the achromatopsia swatch always grey?",
-        "a": "Because that matrix uses the same luminance weights on all three output channels, so the red, green and blue results are equal by construction. Any color put through it comes out neutral, with only its lightness preserved."
+        "q": "Can I adjust simulation severity for an individual viewer?",
+        "a": "The component exposes fixed named matrices rather than severity or personal-calibration controls."
       },
       {
-        "q": "Does the image simulation run at full resolution?",
-        "a": "No. Images are scaled so the longest edge is at most 800 pixels before the matrix is applied, which keeps processing fast. The result is a faithful downsample of your picture for the purpose of judging color, not a full-resolution export."
+        "q": "Does changing the image mode transform the already-transformed picture again?",
+        "a": "The effect redraws the decoded source image before applying the selected matrix, so mode changes do not intentionally accumulate transformations."
       },
       {
-        "q": "Can I simulate a partial deficiency like deuteranomaly here?",
-        "a": "Yes. Protanomaly and deuteranomaly use the included Machado severity-0.6 matrices. The severity is fixed."
-      },
-      {
-        "q": "Is a swatch comparison enough to tell whether my design is safe?",
-        "a": "It is a useful first pass, not a verdict. Two colors surviving the simulation separately can still be confusing together in a legend or a chart. Use the swatch row to find obvious collapses, then check the real screens."
+        "q": "Can I download the simulated image from this tool?",
+        "a": "The interface supplies a canvas preview and Replace image, without an image-download control. Solid swatches have individual Copy buttons."
       }
+    ],
+    "privacy": "Solid-color transformations and image matrices run in the page. Selected image files are decoded through browser object URLs for canvas processing, without an image-upload endpoint in this tool; swatch Copy writes a HEX value to the clipboard.",
+    "keywords": [
+      "color blindness simulator"
     ]
   },
   {

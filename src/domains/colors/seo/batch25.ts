@@ -53,43 +53,37 @@ export const SEO_BATCH_25: Record<string, ToolSeo> = {
   },
 
   "warm-color-generator": {
+    privacy: "Warm colors are drawn in page memory without a source-file upload or lookup request. The component keeps only its current set and uses Copy for individual HEX values.",
     keywords: [
       "warm color generator",
-      "warm colors palette",
-      "red orange yellow colors",
-      "generate warm colors",
     ],
     intro:
-      "The warm color generator produces five colours drawn from the red, orange and yellow band of the wheel, with a single button that re-rolls the whole set.",
+      "Warm Color Generator samples a fixed warm-oriented OKLCH range. Generate warm palette redraws all coordinates independently for each of five swatches.",
     content:
-      "One button does all of it: Generate warm palette. Each press fills five swatches with new colours drawn from the warm arc of the hue circle, from three hundred and forty degrees around through red and orange to eighty degrees. The colours are generated after the page mounts rather than during rendering, so a fresh load never starts with an empty grid and the first paint is stable.\n\nThe arc is defined in OKLCH and covers the warm half of the wheel deliberately. The band runs from just before red, through the reds and oranges, to the yellow-green boundary, so nothing in the set can drift into blues, greens or purples. Hue is randomised within that band, which means one press can produce an orange-heavy set and the next a red-heavy one, and both are still unmistakably warm.\n\n- Lightness is held between roughly fifty-five and seventy-five percent and chroma between about 0.12 and 0.2, the range that keeps a colour warm without turning it into a pastel or a fluorescent accent.\n- All three values are randomised independently, so there is no guarantee the five colours harmonise with each other: they share a temperature, not a scheme, and the result is best read as a pool of candidates rather than a finished palette.\n\nThat distinction is the practical point. Building a warm colors palette usually starts from a mood rather than a fixed brand value — a food brand, an autumn campaign, a hospitality interface, a warning set that should feel energetic rather than alarming. Generating five plausible hues in one press is a faster way to explore that space than dragging a picker along the warm edge by hand.\n\nWhat it will not do is keep a hue. There is no lock, no seed, no single-colour mode and no way to ask for warmer or milder; every press is a fresh draw from the same band. Nothing is printed except the hex value on each swatch, and there is no naming, no contrast checking, no gradient or token export and no distinction between a warm accent and a warm surface.\n\nCompare the output with its neighbours and the narrowness is the point. The cool generator draws from the opposite arc of the wheel, the pastel and neon generators fix a lightness or a chroma and let hue travel the whole circle, and the themed presets fix both. This one fixes nothing except the band, so two presses in a row give genuinely different palettes while both stay warm — which is what makes it good for exploring a direction rather than for producing a specification.\n\nLimits, side by side with the useful part: five colours, one band, one button and no control beyond pressing it again.\n\n- Used as a warm color generator it is exactly as narrow as that sounds, and it earns its place by removing the hardest step — choosing the first red.\n- To generate warm colors here means working with red orange yellow colors as a starting point, five hex values to react to rather than an empty picker.",
+      "The warm color generator explores a fixed OKLCH hue interval from minus 20 to 80 degrees. Negative hue requests are wrapped into the circular range, so the interval includes directions just below zero as well as positive angles. Lightness is drawn from 0.55 to 0.75 and chroma from 0.12 to 0.20. The Warm label identifies this recipe rather than classifying an image, estimating a physical color temperature or looking up a named color collection.\n\nFive swatches appear after the component initializes. Generate warm palette replaces all five, with Copy available individually. There is no color input, temperature-in-kelvin field, palette count, lock control or adjustable hue boundary. The page does not let you enter a cool color and convert it to a warm equivalent. It selects new requests independently, so the next generation does not preserve the lightness or identity of a previous candidate.\n\nFor each swatch, the code uses separate random draws for h, L and C. Hue is minus 20 plus 100 times its draw, lightness is 0.55 plus 0.20 times another draw, and chroma is 0.12 plus 0.08 times a third. Hue is wrapped before forming the OKLCH string. The shared toHex helper converts that request to sRGB and formats an opaque six-digit result. No HSL saturation control or RGB warmth filter participates.\n\nWorked example: set every draw to 0.5 while executing the actual generation effect. The requested hue is 30 degrees, L 0.65 and C 0.16, producing #E06351 in all five slots. This checked example illustrates the midpoint recipe rather than a fixed palette you can select through the interface. Normal presses use fresh draws; there is no visible seed or coordinate input that forces this particular result.\n\nThe five hues need not form an ordered progression. Because each coordinate is redrawn independently, one slot can be lighter and another darker regardless of its position in the grid. Repeated or similar colors are also possible, with no uniqueness or minimum-distance filter. Warm membership does not imply that the set contains a neutral surface, text companion or semantic warning/success distinction. Decide those roles using the actual colors and the context where they will appear.\n\nSome high-chroma requests may fall outside sRGB, where HEX formatting clips channels. The final measured hue, lightness or chroma can differ from the requested recipe. There is no gamut report, alternate wide-gamut output or print-profile conversion. The values are screen-color candidates, not measured thermal radiation, lighting white balance or guaranteed reproduction of paint, fire or sunlight.\n\nIf a candidate will be used for text, check it against the intended solid background rather than assuming a warm hue meets a contrast requirement. This generator supplies no AA/AAA badges or color-vision result. Copy retains only one HEX on the clipboard, without exporting the generation parameters or a complete palette file. Earlier rolls are not stored, and the date, zodiac or brand name have no role in the drawing process. Save keepers before generating again when you need an exact color for later work.",
     howTo: [
-      { step: "Press Generate warm palette; five colours appear in the red, orange and yellow band." },
-      { step: "Press again to re-roll the set — each press is a fresh draw from the same arc." },
-      { step: "Note the hex value of any swatch worth keeping before pressing again, since nothing is locked." },
+      { step: "Inspect the five warm-recipe swatches after initialization." },
+      { step: "Use Generate warm palette to redraw hue, lightness and chroma together." },
+      { step: "Copy individual candidates before replacing the set." },
     ],
     whenToUse:
-      "Use this when a project needs a warm starting point and the hue matters less than the temperature — food, hospitality, autumn campaigns. Use the themed palette generators when the whole set should follow a concept, or the cool colour generator when the mood is the opposite one. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+      "Use Warm for this bounded random hue recipe. {{cool-color-generator|Cool Color Generator}} explores another interval, while {{hsl-channel-adjuster|HSL Channel Adjuster}} gives direct control of a different set of coordinates.",
     faqs: [
       {
-        q: "Which hues can appear?",
-        a: "Only the warm arc: from about three hundred and forty degrees through red and orange to eighty degrees. Blues, greens and purples are outside the band and cannot be produced.",
+        q: "Does Warm Color Generator accept a color to warm up?",
+        a: "It has no source Color field. Each generated swatch is a new random request inside the fixed OKLCH ranges.",
       },
       {
-        q: "Are the five colours designed to work together?",
-        a: "Not as a scheme. They share a temperature range but each is drawn independently, so the set is a pool of candidates rather than a harmony.",
+        q: "Why does the warm hue interval start below zero?",
+        a: "Hue is circular. Requests from −20 to 0 degrees wrap into 340 to 360 degrees before conversion.",
       },
       {
-        q: "Can I regenerate to keep one colour?",
-        a: "No. There is no lock and no seed, so a re-roll replaces all five. Copy a hex value you want to keep before pressing the button again.",
+        q: "Are the warm swatches sorted from darkest to lightest?",
+        a: "They retain their draw order. Lightness is independently randomized rather than sorted after generation.",
       },
       {
-        q: "Does this produce pastels or neon colours?",
-        a: "Neither. Lightness stays between about fifty-five and seventy-five percent and chroma between 0.12 and 0.2, which keeps the colours warm and moderately saturated.",
-      },
-      {
-        q: "What does the warm color generator not do?",
-        a: "Used as a warm color generator it is exactly as narrow as that sounds, and it earns its place by removing the hardest step — choosing the first red. To generate warm colors here means working with red orange yellow colors as a starting point, five hex values to react to rather than an empty picker.",
+        q: "Is this a color-temperature calculator in kelvin?",
+        a: "The Warm title refers to a hue recipe. No kelvin input, spectral calculation or lighting calibration is provided.",
       },
     ],
   },
@@ -224,87 +218,73 @@ export const SEO_BATCH_25: Record<string, ToolSeo> = {
   },
 
   "web-safe-color-palette": {
+    privacy: "The web-safe grid is calculated from embedded channel levels without user input or remote lookup. Its swatches have no clipboard handler, saved selection or palette-storage operation.",
     keywords: [
       "web safe color palette",
-      "216 web safe colors",
-      "netscape color cube",
-      "browser safe hex",
-      "websafe color chart",
     ],
     intro:
-      "The web safe color palette lays out all 216 colours of the browser safe cube — every combination of 0, 51, 102, 153, 204 and 255 — as one grid of swatches.",
+      "Web Safe Color Palette renders a fixed grid of 216 swatches. Each RGB channel uses one of six levels, and the HEX value is supplied as the swatch’s hover title.",
     content:
-      "The page is a single grid: two hundred and sixteen coloured squares, six across on a narrow screen and twelve across on a wide one. Each square is one of the browser safe values, and each carries its hex code in a hover tooltip; there are no labels in the grid and no copy buttons, so this reads as a reference chart rather than a working palette.\n\nThe set is built by taking six channel values — zero, fifty-one, one hundred and two, one hundred and fifty-three, two hundred and four and two hundred and fifty-five — and combining them in every order. Six values to the third power is two hundred and sixteen, and the arrangement is the classic Netscape color cube: a regular lattice in which neighbouring squares differ by exactly one step in a single channel, which is why each band reads as a gradient of one primary.\n\nStructurally the grid is a map of RGB space. Read left to right and the red channel climbs in six steps; move down and the green channel does the same; the blue channel changes in blocks. Any colour in the set can be described by three indices rather than by a hex string, which is why designers once kept the cube in their heads. As a web safe color palette it is also a reminder of how coarse those two hundred and sixteen values are: two neighbouring squares can differ by so little that no modern display would call them distinct.\n\n- The historical reason for the cube was dithering.\n- Displays that could not render arbitrary colours approximated them by mixing pixels from a fixed palette, and staying on the grid avoided both the dithering and the banding that came with it.\n- Modern screens render millions of colours and nothing outside the cube is unsafe any more, so this is a reference rather than a constraint — the name survives because the set is still a clean, evenly spaced lattice.\n\nThat even spacing is what keeps it useful. Because every step is a fixed fifty-one in one channel, the cube is a dependable source of colours that differ by predictable amounts: handy for building a ramp with no surprises, for choosing two clearly distinct values without hunting for widely varying hues, or for checking a colour against a coarse grid.\n\nWhat the gaps cost is worth stating. Two hundred and sixteen colours contain no vivid modern hue and nothing near the saturated ends of the wheel, so an accent chosen in OKLCH will almost never be in here. The grid also has no search, no way to enter a colour and find its nearest safe value, no labels and no copy interaction, so a value taken from it has to be read from the tooltip and typed by hand.\n\n- Within those bounds, as a browser safe hex reference it is what the name promises: 216 web safe colors in a lattice, useful as a websafe color chart and as a reminder of what the netscape color cube actually contained.\n- Anyone who needs a value from it reads the hex from a hover tooltip, so visible labels and copy buttons are the obvious next step for anyone leaning on it regularly.",
+      "The web safe color palette is a fixed reference grid rather than a generator with editable inputs. It contains all 216 combinations of six allowed channel levels. The historical Web Safe name identifies that restricted RGB cube; it is not a guarantee of text accessibility, color-vision distinction, print accuracy or identical appearance on every modern display. Nothing in the component tests a selected color against a background.\n\nThere are no Color fields, sliders, filters or generation buttons. The reference has no adjustable backdrop for comparing tile contrast. The page immediately renders small solid tiles with their HEX values in title attributes. On a pointer-based interface, hovering a tile can expose that title. There are no visible text labels, Copy buttons, search input or click-to-select result panel. Merely clicking a tile does not add it to a palette or store it as a recent color through this component.\n\nThe source builds a list using red, green and blue levels 0, 51, 102, 153, 204 and 255. In hexadecimal these levels are 00, 33, 66, 99, CC and FF. Three nested loops enumerate red first, then green, then blue, with the blue loop varying fastest. Each triplet is formatted using rgbToHex. Six choices on each of three axes give 6 times 6 times 6, or 216 entries.\n\nWorked example: channel levels red 51, green 102 and blue 153 encode as #336699. Executing the actual enumeration places that value at zero-based index 51. Its first value is #000000 and its last is #FFFFFF, and the checked list length is 216. This verifies a specific member and the grid’s endpoints without implying that the interface exposes an index selector or a decimal-channel input.\n\nOnly combinations using those six byte values appear. A general HEX such as #123456 is not in the list because its channel values are outside the restricted levels. The component does not calculate the nearest grid member, quantize an uploaded image or interpolate additional shades between tiles. It also has no control for changing the order into hue, lightness or alphabetical color-name sorting; the display preserves nested-loop enumeration order.\n\nThe grid contains opaque sRGB HEX values, not names, alpha colors or wide-gamut coordinates. Adjacent tiles are neighbors in enumeration order rather than guaranteed perceptual matches or readable pairs. Some consecutive values differ only in the blue byte while others cross a loop boundary and change other channels. Do not infer a harmony rule from the visual grid or treat a tile’s position as an accessibility rating.\n\nThe tool supplies no combined palette export, screenshot download, favorite list or selected-swatch history. Its title-based value presentation can be less convenient on devices without a pointer hover interaction; there is no alternate value panel within this component. If you need a precise custom color, a picker or channel editor provides actual entry controls. For text or icon use, measure the chosen HEX pair separately. The term safe here does not mean that two arbitrary members meet a particular contrast threshold.",
     howTo: [
-      { step: "Scan the grid for the region you want — each band steps one primary channel by fifty-one." },
-      { step: "Hover a square to read its hex value." },
-      { step: "Type the value into your file, since the swatches themselves do not copy." },
+      { step: "Browse the fixed swatch grid; it has no search or generation control." },
+      { step: "Hover a tile where pointer titles are available to inspect its HEX value." },
+      { step: "Record the value manually and use a separate tool when you need color entry, copying or contrast measurement." },
     ],
     whenToUse:
-      "Use this when you need a fixed, evenly spaced palette for a reference or a constrained system — retro interfaces, quick ramps, teaching the cube. Use the colour picker or the palette generators when the requirement is a modern colour rather than a browser safe one. The nearest value in another fixed set is what the nearest named color finder answers, and the other classic fixed reference is the {{css-named-colors-reference|CSS named colors reference}}.",
+      "Use this reference to inspect the restricted six-level RGB cube. {{rgb-channel-adjuster|RGB Channel Adjuster}} accepts arbitrary byte settings, and {{css-named-colors-reference|CSS Named Colors Reference}} lists names rather than cube positions.",
     faqs: [
       {
-        q: "Why exactly 216 colours?",
-        a: "Six channel values — 0, 51, 102, 153, 204 and 255 — combined in every order: six cubed is two hundred and sixteen.",
+        q: "Why are there exactly 216 web-safe tiles?",
+        a: "Each of the red, green and blue channels has six allowed levels, giving 6³ combinations.",
       },
       {
-        q: "Are these colours still safer than others?",
-        a: "No. The constraint came from displays that dithered, and modern screens render any hex value. The cube survives as a neat lattice rather than a requirement.",
+        q: "Does clicking a web-safe tile copy its HEX?",
+        a: "The tiles are div elements with title attributes. This component has no click-copy handler or result panel.",
       },
       {
-        q: "Can I enter a colour and find its nearest safe match?",
-        a: "Not on this page. The grid is a fixed reference with hover tooltips, so matching an arbitrary colour to the cube has to be done by eye.",
+        q: "Can I search this web-safe grid for #123456?",
+        a: "There is no search control, and that triplet is outside the allowed channel levels.",
       },
       {
-        q: "Are the hex codes labelled?",
-        a: "Only in a hover tooltip on each square. There are no printed labels and no copy buttons, which makes the grid a chart rather than a working palette.",
-      },
-      {
-        q: "Why is the grid six wide?",
-        a: "Because the cube is built from six channel values — 0, 51, 102, 153, 204 and 255 — so each row of six is one channel stepping through its levels, which is why the layout reads as a cube unfolded rather than as an ordered chart.",
+        q: "Does web-safe mean two chosen tiles are accessible together?",
+        a: "The component enumerates a restricted RGB cube. It performs no foreground/background contrast check.",
       },
     ],
   },
 
   "wes-anderson-style-palette": {
+    privacy: "This original style preset generates its current list in page memory without fetching a film frame. Copy transfers the selected HEX or CSS text; the component does not retain prior rolls.",
     keywords: [
-      "wes anderson palette",
-      "cinematic color palette",
-      "symmetrical pastel colors",
-      "film palette generator",
+      "wes anderson style palette",
     ],
     intro:
-      "The Wes Anderson palette takes one fixed run — orange, rose, mustard, teal and salmon — and pushes it up a lightness ramp from 0.5 to 0.8 into a cinematic colour palette.",
+      "This style palette generates an original five-color preset from OKLCH coordinates. Regenerate varies chroma; the colors are not sampled from a film or an official source.",
     content:
-      "The palette this page produces is built from five hues — 30, 350, 60, 180 and 20 — raked upward from lightness 0.5 to 0.8 with chroma rolled between 0.1 and 0.2. That combination of warm orange, rose and salmon with a mustard and a single cool teal is the colour language people mean by a film palette generator: bright, evenly weighted, and closer to a painted set than to a natural scene. Regenerating rolls only chroma, so the arrangement survives while its intensity moves.\n\n- Hues: a warm orange at 30, a rose at 350, a mustard at 60, a teal at 180 and a salmon at 20.\n- Lightness: 0.5, 0.575, 0.65, 0.725 and 0.8.\n- Chroma: rolled per swatch within 0.1 to 0.2.\n- Output: five hex swatches plus a copyable block of CSS custom properties.\n\nWhat makes the set work compositionally is that four of the five sit on the warm half of the wheel while the teal sits alone on the cool half, and lightness rises through the whole run in the same order. The result is symmetrical in weight rather than in hue: nothing in the strip is dark, nothing is neutral, and the single cool colour gets more attention than its one slot in five would suggest. Designers usually end up assigning it to the element that has to be noticed, and letting the warm four carry the frame.\n\n- It is an approximation of a style, not an official or licensed palette, and no film is sampled to produce it.\n- Everything is light, so the set supplies surfaces and accents but no text colour and no deep ink.\n- Symmetrical pastel colors of this kind are unforgiving about contrast: warm light values in particular look darker than they measure, so pairs need checking rather than trusting.\n- No preset selector, no alpha, and no gradient output — hex tokens and the copy block only.\n\nUsed as a wes anderson palette of convenience, the strip is less an homage than a working register: light, warm, evenly weighted, with one cool note for contrast. A cinematic color palette of that shape is easy to place because nothing in it struggles for attention, which is what suits editorial layouts where photography does the shouting and the palette does the framing.\n\nUse it when a surface should feel staged and graphic: editorial spreads, event branding, packaging with a strong photographic direction, and interfaces that want warmth without noise. Give one element the teal, keep the warm four behind it, and add a deep brown or near-black from the shades tools for text. The sunset generator is the saturated, dusk-weighted version of the same warmth, the vintage generator takes it back to print-like chroma, and the pastel generator is the version with no hue story at all. Which of the four you choose is really a decision about how much colour the layout can carry, so open the page beside a real layout before committing to one of them.",
+      "The wes anderson style palette is a numerical theme preset with five hue directions: 30, 350, 60, 180 and 20 degrees in OKLCH. The name describes a stylistic prompt for this original recipe, not a palette extracted from a particular film frame or published filmmaker reference. It combines requested lightness levels from 0.50 to 0.80 with independently drawn chroma in the range 0.10 to 0.20.\n\nPress Regenerate to vary the chroma of all five swatches. Their hue order and lightness levels stay fixed. Copy on a swatch transfers one HEX value, and Copy below CSS transfers the five declarations shown there. Because this route contains only one preset, the shared component hides its Preset selector. There is no film selector, uploaded frame, brand-color field or control to choose a decade or production.\n\nThe helper calculates lightness for index i as 0.50 plus 0.30 times i divided by 4. The requested levels are 0.50, 0.575, 0.65, 0.725 and 0.80. Each chroma is 0.10 plus 0.10 times a random draw. Combining the position’s fixed hue with those coordinates produces an OKLCH request, then sRGB HEX conversion produces the actual swatch. The calculation does not use HSL saturation, photograph pixels or a stored list of movie colors.\n\nWorked example: controlling every chroma draw to 0.5 requests C 0.15. Executing the actual buildPalette helper with the registry-selected preset returns #A8372A, #B74D85, #D0750A, #00C4AA and #FF9395. Its CSS begins --color-1: #A8372A; and includes --color-4: #00C4AA;. These outputs were checked under those inputs. Normal Regenerate presses choose fresh draws, and the page has no seed field that requests this exact example again.\n\nThe CSS output contains position-based declarations --color-1 through --color-5 without a selector. Place them inside the rule where the variables should be defined. It does not include a poster design, texture, gradient or complete theme. The variable names do not prescribe which color should be background or text. You can retain just one candidate rather than adopting the whole group; none of the interface’s controls assigns design roles automatically.\n\nRequested OKLCH values can exceed the sRGB gamut. Conversion to HEX clips channels when necessary, which can alter the final color’s measured hue, chroma and lightness. This is why the five swatches need not retain identical chroma even in the controlled example. The page has no gamut warning, gamut-mapping selector or display of the unmodified OKLCH CSS requests. Judge the final HEX values rather than expecting perfect coordinate preservation.\n\nThe style label does not establish color accuracy for a movie, an archive or a brand guide. If a particular frame is your reference, sample that authorized image instead of regenerating this unrelated preset. For interfaces, measure the exact foreground/background pair you intend to use; a cinematic impression provides no accessibility result. Earlier rolls are not saved, and there is no lock, undo or individual reroll. Copy a useful CSS list before replacing it if you need the full combination for later work.",
     howTo: [
-      { step: "Open the page for the initial cinematic roll." },
-      { step: "Press Regenerate to re-roll chroma while the hue order and rising ramp stay fixed." },
-      { step: "Reserve the teal swatch for the element that has to be noticed." },
-      { step: "Add a deep neutral from the shade tools before the palette carries any body text." },
+      { step: "Wait for the five style-preset swatches to appear." },
+      { step: "Select Regenerate to vary chroma while retaining the hue sequence." },
+      { step: "Copy a HEX or the CSS declaration list before replacing the current roll." },
     ],
     whenToUse:
-      "Use this when a surface should feel composed and graphic rather than natural. The {{sunset-palette-generator|sunset palette generator}} takes the same warmth to full saturation, the {{vintage-retro-palette-generator|vintage retro generator}} moves it towards print, and the {{pastel-palette-generator|pastel palette generator}} is the version with no hue narrative behind it.",
+      "Use this recipe for an original style-inspired starting set. {{image-color-picker|Image Color Picker}} samples a particular supplied frame, while {{vintage-retro-palette-generator|Vintage & Retro Palette Generator}} uses a different numerical theme.",
     faqs: [
       {
-        q: "Is this an official palette from any film?",
-        a: "No. It is a set of hues in a recognised register, generated from fixed parameters; nothing is sampled from a film and no licence is implied.",
+        q: "Are these values sampled from Wes Anderson films?",
+        a: "This route generates colors from its own OKLCH preset. It does not select a film, load a frame or consult a published film palette.",
       },
       {
-        q: "Why does one cool colour appear among four warm ones?",
-        a: "It is the counterweight. With only warm hues the palette drifts into monotony, and a single teal gives the eye a comparison that makes the warm values look intentional.",
+        q: "Which coordinate changes when I press the style palette’s Regenerate?",
+        a: "Each slot receives a new chroma within 0.10 to 0.20. Its requested hue and lightness position stay fixed.",
       },
       {
-        q: "Can the palette carry text as it stands?",
-        a: "Not comfortably. Every swatch sits at lightness 0.5 or above, so a dark ink from another tool is needed for anything that has to be read.",
+        q: "Can I select a specific film on this page?",
+        a: "There is no film selector or image input in this preset generator.",
       },
       {
-        q: "What does Regenerate change?",
-        a: "Chroma per swatch, within 0.1 to 0.2. The hue run, its order and the rising lightness ramp are fixed parts of the preset.",
-      },
-      {
-        q: "Where should the teal colour be used?",
-        a: "On the single element that must attract attention. It carries more weight than one swatch in five suggests, so spreading it across several elements flattens the composition.",
+        q: "Does the style CSS list include a complete poster or theme?",
+        a: "It contains five position-based custom-property declarations. Layout, imagery, semantic roles and a surrounding CSS selector are separate work.",
       },
     ],
   },

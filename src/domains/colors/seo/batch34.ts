@@ -892,6 +892,7 @@ export const SEO_BATCH_34: Record<string, ToolSeo> = {
   },
 
   "color-blindness-test-ishihara": {
+    privacy: "The dot plates are generated in a local canvas, and answers and score remain in this component’s memory during the test. Retake Test resets those values. The test code neither submits responses to a server nor saves them in browser storage.",
     keywords: [
       "ishihara style color test",
       "ishihara plate test online",
@@ -899,37 +900,32 @@ export const SEO_BATCH_34: Record<string, ToolSeo> = {
       "ishihara dots demo",
     ],
     intro:
-      "The Ishihara-style color blindness test generates six dot-mosaic number plates in your browser, scores your answers, and includes a clear notice that it is not a medical diagnosis.",
+      "Explore six generated dot-number plates, enter what you see and review a score out of six. This Ishihara-style demonstration is not a clinical color-vision test.",
     content:
-      "The Ishihara plates are the world's most recognized color vision screening format: circles of varied-size dots where a number is encoded in one color family against a background of another. To viewers with typical trichromatic vision, the embedded number stands out clearly by hue; to viewers with red-green or blue-yellow color vision deficiencies, the figure blends into the surrounding dots.\n\nThis ishihara style color test generates six deterministic dot-mosaic plates directly on an HTML5 canvas in your browser — one high-contrast control plate, four red-green screening plates, and one blue-yellow screening plate. Type the number you see on each plate (or choose Can't see a number if no figure is visible), advance through all six plates, and review your plate-by-plate score at the end.\n\nHow the browser plates work:\n\n- Plate 1 is a high-contrast control plate designed to be readable regardless of color vision type, confirming that the canvas and input flow are working properly.\n- Plates 2 through 5 pair red-orange and olive-green dot palettes that test red-green separation across both foreground figures and backgrounds.\n- Plate 6 pairs blue and green-olive dot palettes to screen blue-yellow separation.\n- Every dot circle is placed with non-overlapping collision checks on a 280x280 canvas using a deterministic pseudorandom sequence, so plates render crisply without external image files.\n\nImportant screening caveats to keep in mind:\n\n- This ishihara plate test online tool is an informal educational demonstration and is explicitly not a medical diagnosis. Only a calibrated clinical exam by an optometrist or ophthalmologist using standardized physical plates or anomaloscopes can diagnose color vision deficiency.\n- Display brightness, night-shift or blue-light filters, uncalibrated monitors, True Tone, and ambient room glare all alter dot contrast and can cause false misses on any screen-based test.\n- Your answers and final score are computed 100% locally in your browser; nothing is uploaded, logged, or stored.\n\nWhy designers and developers find this color blindness plate test useful: contrast checkers measure luminance ratios between two solid colors, whereas dot-mosaic plates show how easily hue-only distinctions collapse when luminance is similar. After completing the six-plate screening, you can click Retake Test to reset all answers or open the color blindness simulator to preview how your own UI colors look under protanopia, deuteranopia, tritanopia, protanomaly, deuteranomaly, and achromatopsia.\n\nUnlike static image quizzes that compress dot edges into blurry JPEGs, every plate in this ishihara dots demo is drawn fresh on canvas at full pixel clarity right on your device.\n\nIf you miss a plate during testing, disable any warm-tint night mode, True Tone, or screen dimmer and try again in neutral indoor lighting to see how much display settings affect color discrimination, then verify your own UI palettes and text pairings for accessible contrast and redundant non-color cues. Pairing clear text labels, icons, and sufficient luminance separation ensures interfaces remain usable for every visitor regardless of red-green or blue-yellow color discrimination.",
+      "This ishihara style color test draws six original dot mosaics on a canvas. Each plate contains a number formed from one group of colors against another. You enter an answer and advance to the next plate, then receive a score and a plate-by-plate comparison. The exercise demonstrates number recognition in these particular generated pictures; it does not establish whether someone has a color-vision deficiency or measure its severity.\n\nThe field is labeled What number do you see? Type an answer and choose Submit, or press Enter when the field contains non-whitespace text. Can't see a number records a separate response and advances without a numeric answer. There is no time limit, back button or way to revise a submitted plate within the current run. After the sixth response, Screening Results replaces the plate view, and Retake Test starts again from the first plate.\n\nFor this ishihara plate test online, Plate 1 is labeled Control, Plates 2 through 5 are labeled Red-Green screening, and Plate 6 is labeled Blue-Yellow screening. Those labels describe the intended color groupings in this demonstration. They are not evidence that the generated plate colors or a passing score have been clinically validated. The same six expected numbers and color lists are used on every run; there is no randomized question bank or difficulty control.\n\nThe drawing method first renders the expected number into an offscreen mask. It attempts to place differently sized circles inside a circular area on a 280 by 280 canvas, rejecting overlaps. A plate-specific pseudorandom sequence supplies positions, radii and color choices. Each accepted dot takes a foreground or background color according to its center's mask value. Dot placement is repeatable, although system-font rendering can alter the number mask across devices. No plate image is downloaded from a screening service.\n\nWorked example: submit 12, 8, 29, 5, 74 and 6 in that order. The actual answer handlers and score calculation return 6 / 6, with Match beside every response. If the final response is Can't see a number instead, it is stored as none and the score is 5 / 6. Surrounding whitespace is trimmed, but answers are compared as strings: 08 is different from 8. This example verifies scoring and is not an interpretation of anyone's eyesight.\n\nThe color blindness plate test result shows each plate's Expected and Yours values, followed by Match or Miss. An empty or skipped response is displayed as none. Retake Test clears the current input, answer list and score; it does not generate a different answer sequence. There is no account, result download, score-sharing link or stored test history. Returning later creates a fresh component state rather than retrieving an earlier result.\n\nTreat this ishihara dots demo as a teaching aid for discussing information carried by color. Display settings, lighting and the rendering of the dot masks can change what is visible. Neither a perfect score nor a missed plate provides a diagnosis, and this page offers no calibrated screening claim. To review a design, examine its actual labels, shapes and foreground/background combinations separately; these six number plates do not inspect an interface or verify that a proposed accessibility change works.",
     howTo: [
-      { step: "View Plate 1 (the control plate) and enter the number you see in the input box." },
-      { step: "Click Submit (or Can't see a number) to advance through all six plates." },
-      { step: "Review your final score out of 6 and the per-plate expected vs. entered breakdown." },
-      { step: "Click Retake Test to reset the plates and run the screening again." },
+      { step: "Read the demonstration notice and enter an answer in What number do you see?." },
+      { step: "Choose Submit or Can't see a number to move through all six plates." },
+      { step: "Review Expected, Yours and Match/Miss in Screening Results; use Retake Test to clear the run." },
     ],
     whenToUse:
-      "Use this to build empathy and demonstrate CVD's information cost vividly. Use the color blindness test for the general comparison, the individual simulators for specific deficiencies, and the friendly picker when the fix is choosing safer colors. For the neighbouring steps, see the color blindness test and the {{color-wheel-theory-guide|color wheel theory guide}}.",
+      "Use the plates to discuss reliance on color in a simple number-recognition exercise. {{color-blindness-simulator|Color Blindness Simulator}} transforms a color or supplied image, while {{contrast-checker|Contrast Checker}} measures a specific solid-color pair.",
     faqs: [
       {
-        q: "Is this a real Ishihara test?",
-        a: "No — it is an Ishihara-style demonstration with simulated plates, for design education. Actual screening requires calibrated plates and professional administration.",
+        q: "Does a score of 6 / 6 establish typical color vision?",
+        a: "The score only counts matches to six fixed answers in generated browser pictures. These plates have no clinical validation, so that score cannot establish a diagnosis.",
       },
       {
-        q: "Why does the figure disappear under simulation?",
-        a: "The demo separates its figure and background largely by hue. How visible the figure looks depends on the viewer, display, and lighting.",
+        q: "Does Retake Test create new plate numbers?",
+        a: "It clears answers and returns to the first of the same six plates. The expected sequence is unchanged.",
       },
       {
-        q: "What should designers take from the plate?",
-        a: "That hue-only encoding hides information from a significant minority. Every red/green signal needs a second channel — lightness, shape, text — and the simulators verify the repair.",
+        q: "Will entering 08 count as the plate answer 8?",
+        a: "The handler trims surrounding whitespace but does not normalize numeric text. It compares 08 and 8 as different strings.",
       },
       {
-        q: "Can I check my own vision here?",
-        a: "Not reliably — the plate here is a design demo, not a calibrated instrument. If you suspect a color vision difference, professional screening is the valid path.",
-      },
-      {
-        q: "What does the color blindness test (ishihara-style) not do?",
-        a: "Any signal encoded only in hue — a red error badge, a green success dot, a chart's red-vs-green series — is an Ishihara plate to someone in the audience: a number that is not there. The robustness responses are standard and effective — pair hue with lightness, shape or a label — and the simulators verify the fixes. The",
+        q: "Can I return to an earlier dot plate before finishing?",
+        a: "Each submission advances to the next plate. There is no back or edit control; the completed results provide the response comparison.",
       },
     ],
   },

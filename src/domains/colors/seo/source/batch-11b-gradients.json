@@ -244,84 +244,68 @@
   },
   {
     "slug": "gradient-from-image",
-    "keywords": [
-      "gradient from image",
-      "create gradient from photo",
-      "image color gradient",
-      "extract gradient from picture",
-      "photo based gradient css"
-    ],
-    "intro": "The gradient from image tool clusters an uploaded photograph into five dominant colors and lays them out as a horizontal five-stop gradient, returning the CSS ready to paste.",
-    "content": "The gradient from image tool is one upload and one result. Drop a picture onto the dropzone and the page reads its colours, then draws a horizontal gradient from them and prints the CSS declaration beneath with a copy button. A Replace image button resets the state. There are no settings — the number of colours and the direction are both fixed.\n\nThe colours come from clustering rather than sampling. The image is shrunk to a small working size and its pixels are grouped into five clusters by similarity, each cluster represented by its average colour. That is a more interesting answer than picking five pixels at random, because clustering finds the colours that actually account for large areas of the image rather than the ones that happen to sit under a particular coordinate. A photograph of a coastline comes back with sky, sea and sand rather than with five near-identical shades of blue.\n\nThe five resulting colours then become the stops of a linear gradient running left to right, spaced evenly at zero, twenty-five, fifty, seventy-five and a hundred percent. Even spacing is deliberate: it makes the output predictable and easy to read, and it keeps the attention on the colours themselves. If a particular colour needs more of the ramp, the declaration is plain CSS and the percentages can be rewritten by hand afterwards.\n\nOne property of the output is worth anticipating. The stops are ordered by cluster index, not by lightness, so the resulting gradient is not necessarily a ramp from dark to light — it may go from a mid blue to a dark green to a pale sand and back. That is a faithful representation of the photograph, and a poor match for situations where you want a tonal progression. If the goal is a scale, sort the five hexes by lightness before using them.\n\nOn determinism, the clustering is seeded at fixed positions rather than randomly, which means the same image produces the same five colours every time. Uploading the same file twice will not give you two different palettes, and neither will a page reload. That is the behaviour you want from a tool whose output is destined for a stylesheet — a colour that changes between runs is a bug rather than a feature.\n\nWhere this is most useful is when an interface has to agree with an image. A hero section, a card, an email header: taking the gradient from the photograph means the treatment is guaranteed to be in the picture's palette rather than near it, and it removes the guesswork from matching. It is also a fast way to get a decorative background that has some relationship to the content, rather than a preset chosen at random — an image color gradient that came from the asset itself, so the two always agree.\n\n- Limits worth noting: five colours and ninety degrees are fixed, transparent pixels are ignored when sampling, and clustering compresses the image's subtler shades into five representatives.\n- There is no way to weight one region over another — the whole frame participates.\n- Within those bounds, to create gradient from photo without leaving the browser is one upload away, and as a way to extract gradient from picture content into a photo based gradient css declaration it removes the colour matching step entirely.",
+    "intro": "Gradient From Image converts an image palette into a fixed horizontal CSS gradient. It uses five RGB cluster centers rather than letting you edit individual stops.",
+    "content": "The gradient from image tool starts with a local image file and ends with a CSS background declaration. It requests five representative RGB centers from the image, then places them at equally spaced positions in a 90-degree linear gradient. The preview shows that constructed gradient rather than the original photograph. The interface has no color fields, stop-position sliders, angle editor or choice of radial and conic output.\n\nSelect a file through Drop an image here, or click to upload. The dropzone advertises PNG, JPG, WebP and GIF and validates that the first selected file can be decoded as an image. After extraction, CSS displays the background declaration with Copy. Use Replace image whenever you want a new source for the gradient. There is no Generate step to click after a successful upload and no option to change the requested number of centers from five.\n\nThe sampling helper reduces the image to at most 80 pixels on its longest canvas dimension, retaining a minimum of one pixel per dimension. It discards pixels with alpha below 128. The retained RGB bytes enter an eight-iteration k-means process using squared channel distance, with initial centers chosen at evenly spaced offsets through the pixel array. Centers are converted to HEX and retained in their returned order, without a perceptual hue or luminance sort.\n\nFor five centers, the gradient expression assigns percentages 0, 25, 50, 75 and 100. It joins each HEX and percentage into linear-gradient(90deg, …). The CSS panel prefixes background: and appends a semicolon. This step builds code from palette values; it does not analyze an image’s existing directional gradient or reconstruct the photograph. The result can therefore be an abstract color strip unrelated to the scene’s spatial arrangement.\n\nWorked example: upload a small opaque image filled entirely with #FF0000. Executing the actual clustering helper with five centers produces five identical #ff0000 values, and the tool’s CSS expression yields background: linear-gradient(90deg, #ff0000 0%, #ff0000 25%, #ff0000 50%, #ff0000 75%, #ff0000 100%);. The checked preview is consequently solid red, not a failure to interpolate. A uniform input has no second color group to introduce variation.\n\nDuplicate centers can occur with other low-color images, and center averages need not equal any exact source pixel. Downscaling, JPEG artifacts and antialiased boundaries affect the palette before it becomes a gradient. A fully excluded transparent image can leave no centers; the component then has no meaningful color ramp to display. There is no region selection, crop, transparency editor, center deduplication or coverage percentage available to adjust that analysis.\n\nCopy supplies a declaration without a selector. It is not a downloaded image, a background URL or a file retaining the original photo. Save the text if you want to keep the constructed ramp before replacing the source, because the component has no extraction history. Check foreground text over the final gradient independently: palette membership does not establish contrast throughout an interpolated surface, and this tool emits no AA/AAA report, color-vision result or semantic theme roles.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Read the resulting five-colour gradient, remembering the stops follow cluster order rather than lightness.",
-      "Copy the background declaration and paste it into your stylesheet.",
-      "Reorder or re-space the stops by hand if you want a tonal ramp instead."
+      "Choose the source file whose palette should supply this gradient.",
+      "Wait for the five-center gradient and its CSS declaration.",
+      "Press Copy for CSS, or Replace image to build a ramp from a different file."
     ],
-    "whenToUse": "Use this when a component needs to take its colours from a photograph — hero banners, image cards, email headers. Use the palette extractor when you want the image's colours as discrete swatches rather than as a gradient, or the dominant colour finder for a single value. A set of discrete swatches rather than a ramp is what the {{color-palette-extractor|color palette extractor}} returns, and a single representative value is the {{dominant-color-finder|dominant color finder}}'s answer.",
+    "whenToUse": "Use image-derived stops when the file is your starting point. {{color-palette-extractor|Color Palette Extractor}} exposes a selectable center count; {{linear-gradient-generator|Linear Gradient Generator}} lets you edit stops and angle directly.",
     "faqs": [
       {
-        "q": "How many colours does it use?",
-        "a": "Five, found by clustering the image's pixels into five groups and taking each group's average. Both the count and the 90 degree direction are fixed."
+        "q": "Does Gradient From Image detect a gradient already present in the picture?",
+        "a": "It clusters the sampled pixels into five color centers and places them at fixed intervals. It does not recover spatial gradient direction from the scene."
       },
       {
-        "q": "Is the result the same every time?",
-        "a": "Yes. The clustering is seeded deterministically, so the same image produces the same five colours on every upload and after every reload."
+        "q": "Why does a solid-color image give a solid-looking gradient?",
+        "a": "All five requested centers can converge to the same color. Repeated stops then render as the same solid color throughout."
       },
       {
-        "q": "Why is the gradient not light to dark?",
-        "a": "Because the stops follow cluster order rather than brightness. If you want a tonal progression, sort the five hex values by lightness and reorder the stops in the declaration."
+        "q": "Can I change this image gradient to a different angle?",
+        "a": "The generated direction is fixed at 90 degrees. This route has no angle or stop editor."
       },
       {
-        "q": "Can I use this for a whole photograph?",
-        "a": "The tool produces a five-colour abstraction of the image, not a reproduction. It works well as a background treatment derived from a photograph rather than as a replacement for it."
-      },
-      {
-        "q": "What happens to the transparent parts of an image?",
-        "a": "They are skipped when the image is sampled, so a cut-out logo or a PNG with a clear background contributes no colour to the five stops — only the visible areas vote."
+        "q": "Are the image-derived stops ordered by their frequency?",
+        "a": "The center order comes directly from k-means. The component does not sort by frequency, lightness or hue before serializing the gradient."
       }
+    ],
+    "privacy": "The image is decoded through a browser object URL and sampled locally for the five-center palette. Copy exports the resulting CSS text; this route has no image-upload API or saved source-image history.",
+    "keywords": [
+      "gradient from image"
     ]
   },
   {
     "slug": "image-theme-generator",
-    "keywords": [
-      "image theme generator",
-      "generate theme from image",
-      "ui theme from photo",
-      "image color scheme",
-      "build palette from image"
-    ],
-    "intro": "The image theme generator clusters an uploaded image into six colors and assigns them to interface roles — background, surface, primary, secondary, accent and foreground.",
-    "content": "- One upload returns six swatches, each with a role name above it and its hex value below: background, surface, primary, secondary, accent and foreground.\n- The colours are grouped by similarity rather than picked one by one.\n- A Replace image button resets the state, and there are no settings.\n\nClustering is what makes the output usable rather than arbitrary. Rather than picking six pixels, the tool groups the image's pixels by similarity so that each of the six results represents a genuine region of colour — enough sky, enough foliage, enough of whatever dominates. On a landscape, that tends to produce several related greens and blues with one warm note, which is a far better starting point than six random samples would be.\n\nThe role labels are the part to approach with care, and understanding how they are assigned saves a lot of confusion. The six clusters come out of the algorithm in an order determined by how the clustering seeds, and the labels are applied to that order positionally — the first cluster is called background, the second surface, and so on down to foreground. Nothing in the process looks at whether a colour is dark enough to be a background or light enough to be readable as text. So the swatch labelled foreground may well be a mid-tone that cannot be read on the swatch labelled background, and the one labelled background may be the most vivid colour in the picture.\n\nThat is a real limitation, and it is best treated as a starting point rather than a finished theme. The useful move is to read the six values, then decide the roles yourself: sort them by lightness, put the darkest where text or a border belongs, the lightest under the largest surface, and keep one vivid colour as the accent. Running a contrast check between whichever pair you settle on for text and surface is the essential next step, since a palette that looks cohesive is not automatically legible.\n\nA second property worth knowing is determinism. The clustering is seeded at fixed positions rather than randomly, so the same image produces the same six colours every time — on a reload, on a second upload, on a different day. For something whose output is destined for a stylesheet, that stability is important: a theme that shifts between runs would be unusable.\n\nWhere this fits is at the start of a design rather than the end. A product built around photography — a travel app, a recipe site, a portfolio — can take its palette from its own imagery, which guarantees that the interface and the pictures agree instead of merely coexisting. The six clusters are usually enough to establish a tonal hierarchy without inventing anything, and having the colours come from the content removes the usual round of subjective argument.\n\n- Limits worth naming: six colours and six fixed labels, no control over the count, no contrast checking, no export beyond copying individual swatches, and a bias towards whatever covers the most area — so a small but vivid detail may not survive clustering at all.\n- There is no way to generate theme from image with one region weighted over another; the whole frame participates equally.\n- Used as an image theme generator, it answers build palette from image in one upload, and with the labels reassigned to match how the interface is actually built the result is a ui theme from photo that is at least guaranteed to be an image color scheme drawn from the picture itself.",
+    "intro": "Image Theme Generator labels six image-palette centers as theme candidates. The labels follow array order, without optimizing colors for the assigned roles.",
+    "content": "The image theme generator turns sampled image colors into six labeled swatches: background, surface, primary, secondary, accent and foreground. The method gives those names to the returned palette positions in order. It does not analyze semantic objects in the image, infer a brand system or search for the best background/foreground combination. The labels are suggestions for organizing candidates, not verified accessible theme roles.\n\nBegin at Drop an image here, or click to upload and choose a decodable image file. The dropzone accepts an image MIME type and checks whether the browser can decode the first file. Once six centers are available, the role swatches appear with individual Copy buttons. Replace image returns to the chooser. This route has no center-count slider, role reassignment editor, contrast target, color input or Generate button after upload.\n\nThe shared image-palette path reduces the source to at most 80 pixels on its longest dimension, with rounded dimensions kept at least one pixel. Pixels with alpha below 128 are excluded. Eight rounds of RGB k-means assign retained pixels to their nearest center by squared channel distance and update centers with arithmetic means. Requested count is six. The method does not use OKLCH clustering, foreground detection or a color-name lookup.\n\nThe six HEX centers are not sorted by lightness, population or contrast before labels are attached. Position zero becomes background and position five becomes foreground regardless of their relative brightness. This makes it particularly important to inspect the actual assigned pair. The interface does not promise that the named foreground is the best readable color for the named background, and it does not choose black or white as a fallback text companion.\n\nWorked example: supply a small opaque image filled with #FF0000. Running the actual kmeansPalette function for six centers returns six copies of #ff0000. The tool therefore labels #FF0000 as background, surface, primary, secondary, accent and foreground. This checked result demonstrates positional naming and duplicate-center behavior. It is not a six-color accessible red theme: using the identical foreground and background would have a contrast ratio of one.\n\nDuplicate or near-duplicate centers are possible whenever an image has fewer meaningful color groups than the requested six. The component only renders the role group when at least six palette entries are available. If all sampled pixels were excluded as transparent, it can show no role swatches. Compression, resizing and antialiased edges also influence the RGB sample and may produce averaged colors that never occurred as exact pixels in the original file.\n\nCopying a role swatch transfers one HEX string, without a role name, CSS variable wrapper or framework theme object. There is no combined export, raster download, region crop or saved-theme collection. Keep useful values before selecting another file. For a real interface, measure every intended text/surface pairing and assign roles deliberately rather than treating the labels as an accessibility report. If you need to control the requested count or inspect more image colors before deciding roles, use the general palette extractor instead.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Read the six swatches and their hex values.",
-      "Reassign the role labels yourself — sort by lightness and reserve the most vivid colour as the accent.",
-      "Check contrast between the text and surface pairings you intend to use."
+      "Upload the image you want to sample.",
+      "Inspect all six role-labeled swatches, checking the actual background and foreground values rather than trusting their names.",
+      "Copy individual candidates and validate role pairings separately before using them in a theme."
     ],
-    "whenToUse": "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the palette accessibility checker is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the single color to full palette builds, or pair it with the {{css-gradient-animation-generator|css gradient animation generator}}.",
+    "whenToUse": "Use these role labels as a starting organization. {{color-palette-extractor|Color Palette Extractor}} offers a selectable count, while {{contrast-checker|Contrast Checker}} can measure any proposed foreground/background pair.",
     "faqs": [
       {
-        "q": "How are the roles decided?",
-        "a": "Positionally — the six clusters come out of the algorithm in an order and the labels are applied to that order. No colour property is checked, so the labels are suggestions rather than judgements."
+        "q": "How does Image Theme Generator choose its foreground role?",
+        "a": "It assigns the sixth returned cluster center to foreground. It does not optimize that choice for contrast against the first center."
       },
       {
-        "q": "Is the result accessible?",
-        "a": "Not necessarily. There is no contrast checking, and a swatch labelled foreground may not be readable on the one labelled background. Test any pairing you intend to ship."
+        "q": "Why can every image-theme role have the same HEX?",
+        "a": "A uniform or low-color sample can produce duplicate centers. The role labels do not enforce unique color values."
       },
       {
-        "q": "Does the same image give the same theme?",
-        "a": "Yes. The clustering is seeded deterministically, so the six colours are identical on every upload and after every reload."
+        "q": "Does this image theme include a framework configuration export?",
+        "a": "The interface provides individual Copy buttons on role swatches. It does not emit a combined framework object or CSS variable block."
       },
       {
-        "q": "How many colours are produced?",
-        "a": "Six, always. The count is fixed, and there is no control over how the clusters are formed."
-      },
-      {
-        "q": "Can I rename or reassign a role after the fact?",
-        "a": "Not on the page — the six labels are fixed, and the roles are names attached to the clustered values rather than a mapping you can edit. The workable route is to copy the six hex values out and reassign them in your own tokens, which is where roles really live anyway."
+        "q": "Why might a fully transparent image show no theme swatches?",
+        "a": "Pixels below alpha 128 are omitted from clustering. With no retained sample pixels, no six-center palette is available to label."
       }
+    ],
+    "privacy": "Image Theme Generator derives its role candidates from a locally decoded canvas sample. It does not submit an image to a theme service or save a theme collection; Copy transfers one selected HEX value.",
+    "keywords": [
+      "image theme generator"
     ]
   },
   {
@@ -367,42 +351,35 @@
   },
   {
     "slug": "text-gradient-generator",
-    "keywords": [
-      "text gradient generator",
-      "gradient text css",
-      "background clip text",
-      "css gradient text",
-      "gradient headline css"
-    ],
-    "intro": "The text gradient generator writes the CSS that fills type with a horizontal two-stop gradient and previews it on a headline using the background clip text technique.",
-    "content": "- Two colour fields decide everything: a From that starts on a blue and a To that starts on a purple.\n- The headline above them turns into a gradient running left to right as either field changes.\n- Underneath, a code panel holds the declarations that do the work, with a copy button for the whole block.\n- The angle is fixed at ninety degrees, so the gradient always travels horizontally.\n\nThe technique is a background trick rather than a text property. The element is given a linear gradient as its background, a background clip of text confines that background to the shape of the glyphs, and the text itself is made transparent so the gradient shows through. Both the standard declaration and the -webkit prefixed version are written, along with -webkit-text-fill-color and a plain transparent colour, which is why the snippet is five lines long rather than two.\n\nOne property of the approach matters in practice: the gradient is painted into the element's background box, so it stretches across the whole line rather than restarting per word. A two-word heading and a ten-word heading therefore reveal the same two colours at very different rates, and short text can look abrupt. Nothing in the interface warns about that, the preview copy is fixed, and a longer headline has to be tried in the page itself.\n\n- Where it earns its place is display type that carries a brand moment: a hero headline, a product name, a section opener.\n- Two stops are the plainest form of the idea and the easiest to keep legible, since the extremes of the ramp are colours you can test independently.\n- A third colour, an angled direction and an animated background all extend the technique and none of them are available here; the snippet is a foundation to edit, and the preview is honest about that scope — one phrase, one size, one direction.\n\nThe copy is what most visitors come for. It is a plain set of declarations that drops into a stylesheet class, with no custom properties, no variables and no fallback for engines that ignore the clipping. Where those engines matter, the transparent colour line is the risk: the text becomes invisible if the clipping is unsupported, so a production headline should carry a fallback.\n\nLegibility is the other consideration, and it is why a gradient headline css treatment deserves testing rather than trust. Contrast is judged between the gradient's colours and the surface behind the text, and a gradient that runs from strong to weak changes the answer along its length — the same headline can pass at the left edge and fail at the right.\n\nUse it for short display type: hero headings, section labels, product names, banner titles. Two colours only, no stop positions, no angle control, no font settings and no dark-mode preview. The panel showing the effect uses one fixed phrase at one size, so the preview is a proof of the CSS rather than a layout test.\n\nAs a text gradient generator it hands over gradient text css that works the first time, and for anyone who wants css gradient text without remembering which of the four clipping declarations is required, the background clip text block is one copy away.",
+    "intro": "Text Gradient Generator previews the fixed words Gradient Text between two colors. Its CSS block supplies a static horizontal background clipped to text.",
+    "content": "The text gradient generator creates a two-color CSS treatment for text. From and To determine the endpoints, while the preview displays the fixed words Gradient Text. The output combines a linear gradient background with text clipping and transparent text fill. It does not produce an image of lettering, rewrite your copy or let you enter a custom font, phrase, angle or number of stops through this interface.\n\nSet From and To using complete three- or six-digit HEX fields or their native color choosers. Accepted changes immediately update both the preview and CSS. Copy below the block transfers all declarations. There is no Generate button, text input, size control, animation switch or downloadable SVG. The preview’s font size, weight and surrounding layout are component styling rather than properties included in the generated code.\n\nThe background expression is linear-gradient(90deg, From, To), with implicit endpoint positions. The CSS block then writes -webkit-background-clip: text;, -webkit-text-fill-color: transparent;, background-clip: text; and color: transparent;. Together these declarations allow the background to show through the letter shapes instead of painting the glyphs with one solid text color. The output includes both prefixed and unprefixed clipping declarations, without an outer selector. Equal From and To values make the text look solid.\n\nWorked example: set From #FF0000 and To #0000FF. Executing the actual TextGradient CSS expression returns background: linear-gradient(90deg, #FF0000, #0000FF); followed by those four clipping and transparent-fill declarations. This checked result is a static red-to-blue text treatment. It contains no duration, keyframes or custom text string, and copying it does not copy the preview’s heading markup or its fixed label.\n\nPaste the declarations into the selector for the text element you intend to style. The destination must supply its own text and typography. The gradient is rendered across the background area of the consuming element, so its size and line wrapping can change which colors appear behind particular letters. A compact heading and a full-width multiline block need not distribute the same two endpoints across their glyphs in the same visual way.\n\nTransparent fill needs deliberate handling in the consuming project. This snippet does not include a feature-detection wrapper, solid-color fallback, print rule or text-selection treatment. If clipping is unavailable or another style overrides the intended properties, transparent text can become unreadable or disappear. The generator shows a preview but does not validate the support requirements or stylesheet interactions of the page where you paste the block.\n\nNeither endpoint choice nor a visible preview certifies text contrast across the gradient. Different parts of a word can sit against different background colors, and the component calculates no worst-case contrast result or color-vision assessment. An incomplete HEX draft preserves the last accepted endpoint with a warning. The tool stores no previous text treatments, creates no shareable code identifier and has no undo collection. Copy a useful block before changing the colors, and test it with the actual text, background and fallback behavior of your design.",
     "howTo": [
-      "Set the From colour and the To colour.",
-      "Read the headline preview, which uses the same ninety-degree gradient the snippet will produce.",
-      "Copy the five declarations into a stylesheet class and apply it to short display type."
+      "Set From and To to the solid HEX endpoints you want.",
+      "Inspect the fixed Gradient Text preview and the generated declarations.",
+      "Press Copy and apply the block to your own text selector, providing typography and fallback behavior separately."
     ],
-    "whenToUse": "Use this when a heading should carry a two-colour gradient and you want the exact declarations. Use the transparent gradient generator for a fade on a surface or overlay, or the gradient generator when the gradient itself needs an angle and stop positions. When the fade belongs to a surface rather than to type, the transparent gradient generator writes the scrim version, and when the ramp needs an angle or extra stops the multi-stop gradient builder is where those controls live, or pair it with the {{gradient-from-image|gradient from image}}.",
+    "whenToUse": "Use this tool for a static clipped-text treatment. {{linear-gradient-generator|Linear Gradient Generator}} provides editable stop positions, and {{css-gradient-animation-generator|CSS Gradient Animation Generator}} supplies a separate moving-background template.",
     "faqs": [
       {
-        "q": "How does the gradient fill the letters?",
-        "a": "The gradient is painted as the element's background, clipping confines that background to the glyph shapes, and the text colour is made transparent so the background shows through the letters."
+        "q": "Can I type a different phrase into this text-gradient preview?",
+        "a": "The sample is fixed to Gradient Text. Apply the copied declarations to your own text element to use another phrase."
       },
       {
-        "q": "Why are there five declarations rather than two?",
-        "a": "Because the technique needs a prefixed background-clip, a prefixed text fill colour for the WebKit engines, a standard background-clip and a plain transparent colour as the fallback form."
+        "q": "Is an animation included in the text-gradient output?",
+        "a": "It emits a static 90-degree gradient with clipping declarations. No keyframes, duration or animation property is generated."
       },
       {
-        "q": "Can I change the angle or add stops?",
-        "a": "No. The gradient is fixed at ninety degrees with your two colours and no stop positions, so a diagonal or three-colour headline has to be edited in the copied code."
+        "q": "Does Copy include the preview font and heading markup?",
+        "a": "Only the CSS declarations are copied. Text content, markup, font size and weight belong to the consuming element."
       },
       {
-        "q": "Does the gradient restart on each line?",
-        "a": "No — it is sized to the element's background box and stretches across the whole block, so a headline that wraps shows two slices of the same single ramp."
-      },
-      {
-        "q": "What happens where background-clip is not supported?",
-        "a": "The emitted block ends with a transparent text fill and a transparent colour, so an engine that ignores the clip renders the text invisible — which is why a solid colour fallback ahead of it, or a different carrier for the headline, is worth having. Email clients are the usual example."
+        "q": "Does the snippet contain an opaque text fallback?",
+        "a": "The emitted text fill is transparent. It does not include a separate solid fallback or a feature-detection rule."
       }
+    ],
+    "privacy": "The text-gradient endpoints generate CSS within page state without submitting text or uploading a file. Copy writes the declaration block; this route does not save a treatment history.",
+    "keywords": [
+      "text gradient generator"
     ]
   },
   {
@@ -448,42 +425,35 @@
   },
   {
     "slug": "gradient-reverser",
-    "keywords": [
-      "gradient reverser",
-      "reverse gradient css",
-      "flip gradient direction",
-      "reverse linear gradient stops",
-      "invert gradient colors"
-    ],
-    "intro": "The gradient reverser flips a linear gradient so the ramp runs the other way, mirroring every stop position and returning a declaration that renders the reverse of the original.",
-    "content": "- The gradient reverser takes a linear gradient written as CSS and returns the same gradient running the other way.\n- Paste a value into the input field and two ramps appear one above the other — the original and the reversed version.\n- Beneath them, the reversed declaration is printed with a copy button, and both panels update as you type.\n\nWhat the reversal actually does is more subtle than swapping two colours, and it is the reason a naive version of this tool does not work. Each stop in a gradient carries a position along the axis, and the rendering depends on those positions rather than on the order the stops are written in. Reversing the order alone leaves every position attached to its colour, so CSS sorts the stops back into place and paints the original ramp — the text changes and the picture does not. To genuinely flip the ramp, every position has to be mirrored: a stop at zero percent moves to a hundred, one at twenty-five moves to seventy-five, and so on. Then the stops are re-ordered so they read left to right again, and the output is a mirrored ramp with an ascending, readable set of positions.\n\nThis is why a tool that appears to only reverse linear gradient stops is doing more than the phrase suggests: it is inverting the ramp, not just its source text. Mirroring the positions has a consequence worth knowing about. A stop written without an explicit position is spaced automatically by the browser, and an automatic position cannot be mirrored without first deciding what it was. The tool resolves this by computing the even spacing the browser would have used — one stop gets zero, the next a hundred, and the rest divided evenly between — and then writes every position out explicitly in the output. The reversed declaration is therefore more verbose than the input, with a percentage on every stop, which is a fair trade for a result that is unambiguous.\n\nThe gradient's head is preserved. Whatever appears before the first colour — an angle, or a direction keyword such as to right, or an interpolation directive — is carried across untouched, so only the ramp flips and never the axis. The consequence is that reversing a gradient reverses its colours but not its geometry, which is what makes the tool useful for mirroring a background: a ramp that fades to dark on the left becomes one that fades to dark on the right, with the same angle, so a pair of mirrored panels can share one gradient definition.\n\nOnly the linear form is understood. A radial or conic gradient passes through unchanged, because there is no axis to mirror in the same sense, and the output would be identical to the input. Values are also read as text rather than parsed into a full colour model, so unusual notation can defeat the pattern matching even when the browser accepts it.\n\nWhere this saves time is when a gradient exists and only its direction is wrong — a hero that fades the wrong way, a card whose tint sits on the wrong side, an icon that needs mirroring for a right-to-left layout. Rather than rebuilding the gradient by hand, or hand-editing four positions and hoping the commas survived, paste it in and take the reversed declaration. As a gradient reverser it does one small job accurately, and for reverse gradient css or flip gradient direction work the difference from a simple stop-order swap is precisely the part that makes it correct. When two panels should be mirror images of each other and share their colours, being able to invert gradient colors reliably — rather than hoping the ramp flips — is the whole value.",
+    "intro": "Gradient Reverser mirrors a linear gradient’s color progression while retaining its direction. It supports literal colors and optional percentage positions, with validation before exporting reversed CSS.",
+    "content": "The gradient reverser accepts a linear-gradient value in Gradient CSS. It shows the original preview, a reversed preview and a Reversed result with Copy when parsing succeeds. The operation keeps the original direction but mirrors the color-stop progression. It is not simply reversing a raw comma-separated string, because functional colors such as rgb(), rgba() and hsl() contain commas that must stay inside their color expressions.\n\nEnter the gradient function itself rather than a full background declaration or selector. The parser recognizes a direction angle in deg, grad, rad or turn, or a supported to-side/corner phrase. A direction can also be omitted. At least two literal color stops are required. Colors are validated through the shared color parser, with support for HEX, recognized named colors, transparent and supported literal functional color forms. CSS variables are not resolved.\n\nThe argument splitter tracks parenthesis depth and separates commas only at the outer stop-list level. Each stop can have no percentage, one percentage or two percentage positions. Double-position stops are expanded into two entries with the same color. The first omitted endpoint defaults to zero and the last to 100. Explicit positions are made nondecreasing in source order, and internal omitted runs are interpolated between their surrounding positioned stops.\n\nWorked example: input linear-gradient(90deg, rgb(255, 0, 0) 20%, rgb(0, 0, 255) 80%). Executing reverseLinearGradient returns linear-gradient(90deg, rgb(0, 0, 255) 20%, rgb(255, 0, 0) 80%). The inner RGB commas remain intact. Each resolved position p is changed to 100 minus p, and the resulting list is reversed. The direction remains 90 degrees; the blue stop now comes first in the serialized output.\n\nFor a second checked case, linear-gradient(to right, red, green, blue) becomes linear-gradient(to right, blue 0%, green 50%, red 100%). The originally omitted positions are made explicit before mirroring. Values outside zero through 100 percent are allowed and mirrored as written after ordering fixup: a stop at minus 10 percent maps to 110 percent. Output percentages are formatted to at most eight decimal places, so repeating fractional positions have finite serialized precision.\n\nThe supported position model is deliberately percentage-based. Length stops such as px, calc() positions, interpolation hints, repeating gradients, variable-based colors and interpolation-space clauses are not supported by this parser. A malformed function, unbalanced parentheses, empty stop or invalid color likewise fails validation. The page then displays an alert explaining the accepted input forms, clears the reversed preview’s background and withholds Copy rather than emitting malformed reversed CSS.\n\nWhen valid, Copy transfers a background declaration containing the reversed function and a semicolon, without a selector. It does not export a screenshot or image file, change the input text, or write a stylesheet. The original preview remains a comparison of the entered value; browser rendering is still responsible for the visual interpolation. This tool provides no contrast analysis, gamut report or saved reversal history. Preserve the copied declaration before replacing the input, and evaluate foreground readability across the final gradient rather than treating reversal as an accessibility improvement.",
     "howTo": [
-      "Paste a linear gradient value into the input field.",
-      "Compare the two panels — the original above, the reversed ramp below.",
-      "Copy the reversed declaration, which now carries an explicit position on every stop."
+      "Enter a supported linear-gradient value in Gradient CSS.",
+      "Compare original and reversed previews; correct any validation alert before exporting.",
+      "Use Copy in Reversed to obtain a background declaration for your own CSS selector."
     ],
-    "whenToUse": "Use this when an existing gradient runs the wrong way — mirrored layouts, right-to-left interfaces, or a background that fades toward the wrong edge. Use a gradient builder when the colours themselves need changing rather than the direction. When the ramp needs rebuilding rather than flipping, the {{linear-gradient-generator|linear gradient generator}} is the builder, and a value written by hand that needs looking at is what the {{gradient-previewer|gradient previewer}} renders.",
+    "whenToUse": "Use reversal for an existing supported gradient. {{linear-gradient-generator|Linear Gradient Generator}} provides a stop editor, while {{text-gradient-generator|Text Gradient Generator}} clips a static gradient to text.",
     "faqs": [
       {
-        "q": "Why not just swap the two colours?",
-        "a": "Because the positions travel with the colours. Swapping the order alone leaves CSS sorting them back into place and painting the original; the ramp only flips when each position is mirrored, which is what this tool does."
+        "q": "Can the reverser keep commas inside rgb() and rgba()?",
+        "a": "It splits arguments only when parenthesis depth is zero, preserving inner functional-color commas."
       },
       {
-        "q": "Why does the output include a percentage on every stop?",
-        "a": "Because stops without an explicit position are spaced automatically, and an automatic position cannot be mirrored until it is known. The tool computes that spacing and writes every position explicitly."
+        "q": "Does reversal rotate the direction angle?",
+        "a": "The direction is retained. Colors and their resolved percentage positions are mirrored instead."
       },
       {
-        "q": "Does it reverse radial or conic gradients?",
-        "a": "No. Only the linear form has an axis to mirror, so any other gradient type passes through unchanged."
+        "q": "What happens to omitted or double percentage positions?",
+        "a": "Omitted endpoints and internal runs are resolved before mirroring. A double-position color is expanded into two stops with that same color."
       },
       {
-        "q": "Does the angle change?",
-        "a": "No. The head of the gradient — the angle or direction keyword — is preserved, so only the colour ramp flips and the axis stays where it was."
-      },
-      {
-        "q": "Does a hard stop stay hard when the gradient is reversed?",
-        "a": "Yes. The two stops sharing a boundary position both mirror to the same new position, so the abrupt edge survives with the rest of the ramp — it simply lands on the other side of the element."
+        "q": "What happens when the gradient is invalid or uses unsupported positions?",
+        "a": "The parser returns no reversed result. An alert explains the supported forms, and Copy is hidden until valid input is supplied."
       }
+    ],
+    "privacy": "Gradient parsing and reversal use the entered text in page memory without a CSS-submission request. Copy writes the validated declaration to the clipboard; the component does not save an input or reversal history.",
+    "keywords": [
+      "gradient reverser"
     ]
   }
 ]

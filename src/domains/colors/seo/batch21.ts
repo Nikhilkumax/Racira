@@ -15,132 +15,109 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_21: Record<string, ToolSeo> = {
   "ocean-beach-palette-generator": {
+    privacy: "The Beach preset creates its current colors locally in page memory without a photo-upload workflow. Its Copy actions transfer either a single HEX or the displayed CSS declarations to the clipboard.",
     keywords: [
       "ocean beach palette generator",
-      "coastal color scheme",
-      "cool blue palette",
-      "sand accent tones",
     ],
     intro:
-      "The ocean beach palette generator runs a fixed coastal colour scheme — blues at 200 and 180, a yellow and an orange sand accent, and a closing blue at 220 — along a lightness ramp from 0.55 to 0.85.",
+      "The Ocean & Beach preset combines cool and warm hue requests in a fixed order. Regenerate redraws chroma while keeping the five requested lightness levels.",
     content:
-      "Coastal colour has a shape: cool blues for water and sky, warm sand notes for the shore, and a lot of light. The ocean beach palette generator encodes that shape as a preset. Its hues are 200, 180, 50, 30 and 220 in order, its lightness climbs from 0.55 to 0.85 across the strip, and each swatch's chroma is rolled between 0.08 and 0.16 when you regenerate. The mix of two blues, two warm accents and a returning blue is what makes the set read as a place rather than as a palette.\n\n- Hues: a cyan-blue at 200, a teal at 180, a sand yellow at 50, a warmer orange at 30, and a blue at 220 to close.\n- Lightness: 0.55, 0.625, 0.7, 0.775 and 0.85 across the five swatches.\n- Chroma: rolled per swatch in the band 0.08 to 0.16.\n- Output: five hex swatches plus a copyable block of CSS custom properties.\n\nThe ordering does more work than it first appears. Because lightness rises with the index while the warm hues sit in the middle of the run, the sand accents land mid-ramp and the final swatch returns to blue at the lightest value — so the strip reads as sky, shore, sky again rather than as a list of colours. Anyone assigning roles gets a sensible starting point: the early blues are surfaces, the warm middle notes are highlights, and the closing blue is the lightest surface in the set.\n\n- The palette is bright throughout: nothing below lightness 0.55, so it supplies no dark tone for text or borders.\n- The warm accents are easy to mistake for the palette's purpose; they are accents, and using them as surfaces turns the scheme into something else.\n- Cool blue palettes like this one are the classic case for checking contrast, since light blues fail against white far more often than they look like they would.\n- No preset selector, no transparency and no tokens beyond hex custom properties.\n\nRead as a coastal color scheme, the two blues do the structural work and the two warm notes do the talking. Sand accent tones are what stop a shoreline palette from becoming another cool corporate blue, and giving them the middle of the lightness ramp keeps them between light and shadow rather than at either extreme, which makes them easy to reach for as highlights and hard to confuse with the base of the design.\n\nUse it for travel and hospitality brands, wellness surfaces, anything that should feel like weather and water. Pair it with a deep navy from the shades tools when the layout needs an anchor, and keep the sand hues for emphasis rather than for large fills. The forest generator is the green version of the same preset machinery, the earth-tone generator the warm inland counterpart, and the sunset generator the version of this palette that happens at dusk. Note how much the whole set depends on lightness: bring the same hues down into the 0.35 to 0.55 band and the coastal feeling disappears.",
+      "The ocean beach palette generator uses the Beach preset attached to this route. Its five hue angles are 200, 180, 50, 30 and 220 degrees. That order includes two warm directions between cooler ones, so the result is not an all-blue ocean scale. It is a themed numerical recipe, with no image sampling and no attempt to identify the colors of a specific coastline or beach photograph.\n\nRegenerate is the control for a fresh variation. The first set is created after initialization; the button replaces all five swatches and updates the CSS block underneath them. Copy on a swatch transfers one HEX value, while the CSS block’s Copy transfers five custom-property declarations. This single-preset route does not show the shared component’s Preset selector. There is no upload area, base-color input, beach-location field or count setting.\n\nThe calculations take place in OKLCH. Requested lightness follows 0.55 plus 0.30 times i divided by 4 for the five positions i equals 0 through 4. That gives 0.55, 0.625, 0.70, 0.775 and 0.85. Chroma is drawn separately for each position as 0.08 plus 0.08 times Math.random(). Each request combines those coordinates with its fixed hue, then converts the result to sRGB HEX. Hue angles are not randomized by this preset.\n\nWorked example: controlling all five random draws to 0.5 makes requested chroma 0.12. Executing the tool’s buildPalette function with its imported Beach parameters returns #00858D, #009F8A, #DA8757, #F99888 and #64E0FF. The middle two outputs show the warm part of the sequence. Its copied CSS begins --color-1: #00858D; and includes --color-3: #DA8757;. The example is checked under controlled draws; ordinary Regenerate presses have no seed control to replay it.\n\nThe CSS panel emits positional variables --color-1 through --color-5. It does not emit a gradient or a selector around the declarations. To use them in a stylesheet, insert them inside an appropriate rule and reference the variables from your own properties. If you want a gradient, choose stops deliberately in a gradient tool; simply placing these five declarations in CSS does not paint one. The generator also does not export an image of a sea or sand texture.\n\nSome requested OKLCH coordinates can exceed sRGB, especially when chroma rises at a particular lightness and hue. HEX conversion clips RGB channels, potentially changing the final color’s measured hue and lightness. Consequently, a rising requested L sequence is not a promise that the visible swatches form a perfectly uniform perceptual ramp. There is no gamut indicator or automatic correction that keeps every coordinate of the requests intact.\n\nA beach-themed set supplies candidates rather than accessible foreground/background roles. Warm and cool membership alone does not identify a readable pair or guarantee distinguishable chart categories. Test the final HEX values against the intended backgrounds, and retain labels or other distinctions where color carries meaning. No history, per-slot lock or undo keeps a previous shore-inspired roll. Copy any values worth retaining before regenerating; for a palette anchored to your own photo, this preset has no way to incorporate the file.",
     howTo: [
-      { step: "Open the page for the initial coastal roll." },
-      { step: "Press Regenerate to re-roll chroma while the coastal hue order and the light ramp stay put." },
-      { step: "Copy the custom-property block, or take individual hex values from the swatches." },
-      { step: "Add a deep neutral from the shade tools before the palette has to carry body text." },
+      { step: "Review the initial cool and warm swatches on the Ocean & Beach page." },
+      { step: "Press Regenerate to vary chroma without changing the five preset hue directions." },
+      { step: "Copy an individual HEX or the CSS block, then add a selector when using its declarations in a stylesheet." },
     ],
     whenToUse:
-      "Use this when the palette should feel light, cool and place-specific — travel, hospitality, wellness and anything marine. The {{earth-tone-palette-generator|earth palette generator}} is the warm inland counterpart, the {{forest-nature-palette-generator|forest palette generator}} the green one, and the {{sunset-palette-generator|sunset palette generator}} the same coast at the end of the day.",
+      "This preset is useful for its built-in beach sequence. For colors from an actual scene, use {{color-palette-extractor|Color Palette Extractor}}; for CSS made from selected stops, use {{linear-gradient-generator|Linear Gradient Generator}}.",
     faqs: [
       {
-        q: "Where do the warm colours fit in the strip?",
-        a: "In the middle. The hue order runs cool, cool, warm, warm, cool, and lightness rises across it, so the sand accents arrive mid-ramp and the closing blue is the lightest swatch.",
+        q: "Is this Ocean & Beach page the all-blue Ocean preset?",
+        a: "Its registry component is the Beach preset, with hue angles 200, 180, 50, 30 and 220. Two warm slots are part of the recipe.",
       },
       {
-        q: "Why does the palette have no dark colour?",
-        a: "Its lightness range starts at 0.55 by design, which keeps the set bright and coastal. Dark tones have to come from elsewhere — the shade tools or a navy from another generator.",
+        q: "Can I enter a beach photograph here?",
+        a: "The preset generator has no file input. It generates colors from fixed OKLCH hue and lightness settings with random chroma.",
       },
       {
-        q: "What varies when I regenerate?",
-        a: "Chroma only, rolled between 0.08 and 0.16 per swatch. The hues, their order and the lightness ramp are the preset and never change.",
+        q: "Does the beach CSS output paint a gradient?",
+        a: "It defines five color variables only, without a selector. Gradient direction, stop positions and the gradient declaration must be created separately.",
       },
       {
-        q: "Do light blues really need contrast checking?",
-        a: "Yes. Pale, low-chroma blues look darker than they measure, and pairs that seem fine in a mock often fail against white text. Measure the pair rather than trusting the swatch.",
-      },
-      {
-        q: "Can I use the sand colours as surfaces?",
-        a: "They will work, but the palette stops reading as coastal: the warm notes are there to punctuate two blues rather than to carry the layout.",
+        q: "What stays fixed between Beach regenerations?",
+        a: "The hue sequence and lightness values 0.55, 0.625, 0.70, 0.775 and 0.85 stay fixed; each chroma draw can change.",
       },
     ],
   },
 
   "oklch-color-playground": {
+    privacy: "OKLCH coordinates are converted in this component’s memory without a color-submission request. Copy exports the final HEX result, and the playground does not save a sequence of coordinate adjustments.",
     keywords: [
       "oklch color playground",
-      "oklch color picker",
-      "oklch to hex",
-      "perceptual color picker",
-      "oklch lightness chroma hue",
     ],
     intro:
-      "The OKLCH color playground exposes lightness, chroma and hue as three independent sliders and converts the result to a hex value you can copy.",
+      "OKLCH Color Playground converts three slider coordinates into a HEX Result. It shows the resulting sRGB swatch rather than a copyable oklch() CSS expression.",
     content:
-      "- The OKLCH color playground gives you three sliders and a swatch.\n- Lightness runs from zero to one hundred percent, chroma from zero to forty percent, and hue through the full three hundred and sixty degrees, with the starting point set at a mid lightness, moderate chroma and a violet hue.\n- The result appears beside the controls as a large swatch with its hex value and a copy button, updating as the sliders move.\n\nThe reason a playground like this exists is that OKLCH separates three things that most people find tangled together in HSL, which is what makes it work as an oklch color picker: the axes stop influencing each other. The swatch beside the sliders doubles as an oklch to hex conversion, so the value you settle on is immediately pasteable. In that older model, hue is an angle, saturation is a percentage and lightness is a percentage, and the three interact in a way that makes them hard to reason about: a yellow at fifty percent lightness and a blue at fifty percent lightness are not equally bright to the eye, and a colour kept at a constant saturation can still look muted at one hue and vivid at another. In a perceptual model, lightness means roughly the same thing at every hue — which is why the same lightness value produces colours that read as equally weighted whether they are red or blue.\n\nChroma is the more unfamiliar term, and in practice it is the one worth experimenting with. It is not saturation in the HSL sense: it measures how far the colour is from grey along the hue's axis, with zero being neutral grey and higher values moving towards the most vivid version of that hue a display can produce. Raising chroma at a constant lightness and hue moves a dusty blue towards a saturated one without making it darker or lighter, which is exactly the adjustment that is difficult to make in older models.\n\n- The upper limit of the chroma slider is what turns this from a demonstration into a useful tool.\n- The maximum chroma available differs by hue and by lightness — yellows and greens can go further at high lightness, blues and violets further at lower ones — so the same chroma value is inside the display's range for some combinations and outside it for others.\n- When the requested colour falls outside the range a screen can show, the conversion returns the closest displayable colour, which means the swatch can stop changing as you push the slider further.\n- That behaviour is informative rather than broken, but it is worth recognising: past a certain point, more chroma is not producing a more saturated colour.\n\nWhere this earns its place is in constructing colour scales and themes. Because lightness and chroma are independent, a set of colours at identical lightness values genuinely looks even rather than merely being numerically equal, which is the property that makes a palette feel deliberate. Building five tints of a brand colour or a sequence of steps for a chart is much more controllable here than it is by eye in HSL.\n\nThe limits: the output is a single colour rather than a palette, there is no colour-space conversion beyond the hex result, no contrast checking, and no history of previous values — so a scale is built by recording values as you go. There is also no gamut warning beyond the swatch quietly refusing to change. Used as a perceptual color picker, though, it is the clearest way to see how the three axes interact, and for anyone who has wondered what an oklch lightness chroma hue triple actually produces, moving the sliders for a minute explains it better than the specification does.",
+      "The oklch color playground lets you vary Lightness, Chroma and Hue directly. Result shows the resulting solid HEX with a Copy button. This is an OKLCH coordinate experiment rather than an HSL editor, a contrast checker or a theme generator. The component has no source HEX field for loading an existing color and no control for choosing a different output gamut or formatting model.\n\nLightness spans 0 through 100 in the interface, Chroma spans 0 through 40, and Hue spans 0 through 360 degrees. The first two labels display a percent sign. Internally, the code divides the first two slider numbers by 100, so Lightness 60 and Chroma 20 request L 0.60 and C 0.20. The chroma label is a scaling convention for this UI, not a promise that 20 means twenty percent of the maximum chroma possible at that hue.\n\nEach accepted slider change updates the conversion immediately, without a Calculate action. Integer slider steps correspond to increments of 0.01 in requested L and C, and one degree in h. The initial values are Lightness 60, Chroma 20 and Hue 260. There is no direct numerical text entry, alpha option, gamut-warning indicator, saved-coordinate preset or Reset button in the component.\n\nWorked example: leave those initial settings at 60, 20 and 260. Executing the actual conversion expression requests oklch(0.6 0.2 260) and returns #2E79F5. This checked HEX is displayed as the Result swatch. The tool’s Copy control transfers that HEX string rather than the OKLCH expression used internally. If you need the coordinates later, record the printed slider values as well as the color you copied.\n\nThe shared toHex helper converts the OKLCH request into sRGB and formats eight-bit channels. Coordinates outside sRGB are clipped at channel boundaries during HEX formatting. Consequently, the final color can have measured lightness, chroma or hue different from the request. Raising Chroma does not guarantee that every step produces a distinct or more colorful HEX; multiple requests can reach similar clipped channel combinations. The page provides no fitted-chroma algorithm or alternate wide-gamut output to preserve those requests.\n\nHue is circular, so 0 and 360 represent the same direction when other coordinates allow visible color. At zero chroma, hue changes have little or no visible effect. Extreme lightness settings can also collapse distinctions after conversion, especially when combined with nonzero chroma. The generator does not remove duplicate results or measure a perceptual distance between successive slider positions. Visual similarity alone therefore does not establish that an input control failed.\n\nOKLCH lightness is not WCAG relative luminance, and chroma is not HSL saturation. This page computes neither a contrast ratio nor a safe text/background companion, so test a selected HEX in its intended pairing before use. It does not import images, name colors, emit a palette ramp or save an adjustment history. The preview represents a solid screen color; it is not a measurement of physical brightness, printing accuracy or another device’s rendering. Copy keepers before moving on, and distinguish requested coordinates from the final sRGB bytes when comparing this playground with another tool.",
     howTo: [
-      { step: "Drag the Lightness slider and watch how the colour's apparent weight changes." },
-      { step: "Raise Chroma to move from dusty towards vivid without affecting lightness." },
-      { step: "Sweep Hue to move around the wheel at a constant weight and saturation." },
-      { step: "Copy the hex value from the result swatch." },
+      { step: "Move Lightness, Chroma and Hue while reading their printed values." },
+      { step: "Inspect Result, remembering that out-of-sRGB requests are clipped during HEX conversion." },
+      { step: "Copy the HEX swatch and record the coordinate values separately if you need the original request." },
     ],
     whenToUse:
-      "Use this when you need to control lightness and vividness independently — building scales, levelling a palette, or understanding what a perceptual model does. Use HSL-based tools when you specifically want the older model's behaviour. For the neighbouring steps, see the {{color-wheel-theory-guide|color wheel theory guide}} and the bezold effect visualizer.",
+      "Use this playground for direct OKLCH requests. {{hsl-channel-adjuster|HSL Channel Adjuster}} uses another coordinate model, and {{relative-luminance-calculator|Relative Luminance Calculator}} measures the WCAG luminance of a resulting HEX.",
     faqs: [
       {
-        q: "What does chroma mean here?",
-        a: "How far the colour sits from grey, on the axis of its hue. Zero is neutral, and higher values move towards the most vivid version of that hue the display can produce.",
+        q: "What does Chroma 20% mean in this playground?",
+        a: "The UI number is divided by 100, requesting C 0.20. It is not a measured percentage of the hue’s available sRGB gamut.",
       },
       {
-        q: "Why does the swatch stop changing at high chroma?",
-        a: "The requested colour has left the range the display can render for that hue and lightness. The closest displayable colour is returned, so further slider movement has no visible effect.",
+        q: "Does Copy give me oklch() code?",
+        a: "The component exposes a HEX Result swatch. Copy transfers that HEX, not the internal OKLCH expression.",
       },
       {
-        q: "How is this different from an HSL picker?",
-        a: "Lightness here means roughly the same perceived weight at every hue, whereas in HSL the same lightness value looks brighter for yellows and darker for blues.",
+        q: "Why can increased chroma stop changing the result much?",
+        a: "Out-of-sRGB requests can clip channels during conversion. Different requested coordinates can then produce similar or identical final HEX values.",
       },
       {
-        q: "Can I build a whole palette?",
-        a: "Not in one go — the playground returns a single colour. A scale is built by holding lightness constant and recording the values as you vary chroma or hue.",
-      },
-      {
-        q: "What does the oklch color playground not do?",
-        a: "The maximum chroma available differs by hue and by lightness — yellows and greens can go further at high lightness, blues and violets further at lower ones — so the same chroma value is inside the display's range for some combinations and outside it for others. When the requested colour falls outside the range a screen",
+        q: "Can I paste an existing HEX to initialize these sliders?",
+        a: "There is no source-color text field. The component begins from its fixed coordinates and exposes the three sliders directly.",
       },
     ],
   },
 
   "opacity-calculator": {
+    privacy: "The opacity inputs and both representations are computed in page state. Copy on Effective solid color writes that flattened HEX value; this calculator does not store a calculation history.",
     keywords: [
       "opacity calculator",
-      "alpha blending calculator",
-      "color with transparency over background",
-      "hex with alpha",
-      "what color does 50 percent opacity look like",
     ],
     intro:
-      "The opacity calculator composites a foreground color over a background at any opacity and reports both the resulting solid color and the hex-with-alpha equivalent.",
+      "Opacity Calculator separates a blended solid result from a translucent CSS color. Choose Background, Foreground and Opacity to inspect both representations.",
     content:
-      "The opacity calculator takes a background colour, a foreground colour and an opacity percentage, and returns the flattened result. Below the result swatch it prints a CSS declaration — the foreground colour written as an eight-digit hex value whose last two digits carry the alpha. Everything updates as the sliders and colour fields move.\n\nThe problem it solves is one of the most common sources of colour bugs in interface work. A translucent colour has no single appearance: what you see depends entirely on what is behind it. A white overlay at twenty percent over a dark header is a mid grey; the same overlay over a photograph is unpredictable. Developers write the alpha value and test it against one background, then ship it into a component that sits on another, and the result either disappears or muddy. Calculating the composite in advance turns an assumption into a number.\n\n- The arithmetic behind the flattened value is straightforward.\n- Each channel of the result is the background channel plus the difference between the foreground and background channels, scaled by the opacity.\n- At zero percent the result is exactly the background, at one hundred percent exactly the foreground, and in between it moves linearly along the line between them.\n- That linear movement in the red, green and blue channels matches how browsers composite opaque layers over each other, which is why the swatch and the browser agree rather than approximately agreeing.\n\nThe declaration underneath is the other useful half. It expresses the same colour as a single eight-digit hex value — six digits for the colour and two for the alpha — which is a portable way to write translucency when you already know the surface it will sit on. Setting that flattened value instead of a translucent one removes a dependency on the backdrop: the element will look the same whatever is behind it, which is exactly what you want for a badge, a tag or a chip that appears in several contexts.\n\nThe obvious workflow is to settle the appearance first and the notation second. Set the two colours, drag the opacity slider until the composite looks right, and then choose which of the two outputs you need: the flattened colour for a fixed surface, or the hex-with-alpha value for a translucent layer you intend to keep. Comparing the two is itself instructive — it shows how much a translucent token's appearance depends on context.\n\nTwo limits are worth knowing.\n\n- Anyone who has asked what color does 50 percent opacity look like over a given surface will recognise the problem this solves, and here it is answered exactly rather than approximately.\n- The composite is calculated in the standard eight-bit sRGB channels that browsers use by default, so it will not match an application that composites in a linear-light space; for web work that is the right choice, and for print or film pipelines it is not.\n- And there is no support for stacking several translucent layers — one foreground over one background is the whole computation, so three layers means three passes.\n\nUsed as an alpha blending calculator, it answers a question that otherwise requires a screenshot and a colour picker: what colour does this actually end up being. As a way to work out what a color with transparency over background produces, or to derive the hex with alpha that reproduces it, it is quicker than the loop of guessing, rendering and sampling.",
+      "The opacity calculator reports how an opaque foreground color blended at a selected fraction with an opaque background becomes one solid HEX. Its Blended result contains an Effective solid color swatch. Below that, CSS shows an eight-digit HEX background declaration for the original foreground with an encoded alpha byte. These are distinct outputs: one already includes the chosen background’s contribution, while the other remains a translucent foreground color.\n\nSet Background and Foreground using their Color fields, which accept complete three- or six-digit HEX or the adjacent native chooser. Move Opacity between 0 and 100 percent in one-percent steps. Results update directly; there is no Calculate button. The Effective solid color swatch has Copy, while the CSS line has no separate Copy button. Select that line manually if you need the declaration rather than the flattened swatch value.\n\nFor each RGB channel, the blended calculation is background plus (foreground minus background) times a, where a is Opacity divided by 100. The helper rounds the result to an eight-bit byte. It uses encoded RGB interpolation rather than linear-light or OKLCH mixing. The CSS alpha byte is calculated independently by rounding 255 times a and formatting it as two hexadecimal digits. Appending that byte to foreground #RRGGBB creates #RRGGBBAA.\n\nWorked example: choose Background #FF0000, Foreground #FFFFFF and Opacity 50 percent. Running the tool’s mix function returns Effective solid color #FF8080. The CSS expression produces background: #FFFFFF80; because 127.5 rounds to alpha byte 128, or hexadecimal 80. This checked declaration is white with alpha, not the flattened pink. Its eight-bit alpha corresponds to 128/255, which is slightly above exactly one-half, so it is a quantized approximation of the slider fraction.\n\nAt zero percent, the solid result equals Background and the CSS color ends in 00. At 100 percent, the solid result equals Foreground and its CSS alpha ends in FF. When the two inputs are identical, the flattened result stays unchanged across opacity settings, although the CSS alpha byte still changes. The fields do not accept preexisting alpha values, so this is not a general compositor for two translucent layers or arbitrary multiple backgrounds.\n\nThe declaration sets a background color, not the CSS opacity property for an entire element. Applying opacity to a whole element can also affect its content and children, which is a different use. The generated line contains no selector, gradient or text-color assignment. When placed over a different underlying surface, its visible appearance can differ from Effective solid color because the tool’s selected Background is not encoded into that translucent foreground declaration.\n\nFor accessibility, check the actual flattened colors used in the final layout. This calculator provides no contrast threshold badge and does not evaluate text on images, layered filters or blend modes. Incomplete HEX drafts leave the previous accepted inputs active beside the validation message. The current two inputs and opacity setting are not saved as a sequence of calculations. Copy the solid swatch or record the CSS text before changing them, taking care to preserve which representation you intend to reuse.",
     howTo: [
-      { step: "Set the Background colour to the surface the element will actually sit on." },
-      { step: "Set the Foreground colour to the translucent colour." },
-      { step: "Drag the opacity slider until the flattened result looks right." },
-      { step: "Copy the result as a solid colour, or the declaration underneath as a hex value with alpha." },
+      { step: "Enter the underlying Background and the desired Foreground as solid HEX colors." },
+      { step: "Move Opacity to the foreground percentage." },
+      { step: "Copy Effective solid color or manually select the CSS declaration, according to whether you need a flattened or translucent color." },
     ],
     whenToUse:
-      "Use this when a translucent colour needs to be judged against a specific surface, or when a flattened equivalent is needed so an element looks the same everywhere. Use the contrast checker when the question is legibility rather than appearance. The opacity layering calculator is the same arithmetic framed as a stack to flatten, and the {{contrast-checker|contrast checker}} is what to run on the flattened value before it carries text.",
+      "Use this calculator for a foreground/background blend with alpha output. {{color-mixer-2|Color Mixer}} compares two-color RGB mixtures without an alpha declaration; {{overlay-color-generator|Overlay Color Generator}} previews image overlays with blend modes.",
     faqs: [
       {
-        q: "What does the eight-digit hex value mean?",
-        a: "Six digits for the colour and two for the alpha channel, which is how CSS writes a translucent colour in hex. It is the input colour, not the composite.",
+        q: "Why are Effective solid color and CSS different HEX values?",
+        a: "The solid swatch includes the selected background. CSS retains the foreground channels and adds an alpha byte, leaving composition to its later background.",
       },
       {
-        q: "Why does the same translucent colour look different elsewhere?",
-        a: "Because a translucent colour has no fixed appearance — it is the backdrop showing through. This calculator flattens one specific pairing so the result can be written as a solid value instead.",
+        q: "Is hexadecimal alpha 80 exactly 50%?",
+        a: "It represents 128/255, about 50.196%. The tool rounds the slider fraction to one of 256 alpha-byte levels.",
       },
       {
-        q: "Does the composite match what the browser renders?",
-        a: "For ordinary web work, yes. Both composite linearly in the eight-bit red, green and blue channels, so the swatch and the rendered page agree.",
+        q: "Does the CSS line set the opacity of an entire element?",
+        a: "It sets a translucent background color. It does not emit the element-wide opacity property.",
       },
       {
-        q: "Can I stack three layers?",
-        a: "Only one foreground over one background at a time. For a stack, calculate resulting pairs in sequence, feeding each flattened colour in as the next background.",
-      },
-      {
-        q: "Does the result account for anything below the background?",
-        a: "No. It is a two-colour blend: the foreground is composited over the single background you set, so anything stacked underneath that background is outside the calculation. The flattened value is exact for the pair you entered.",
+        q: "Where is the opacity CSS Copy button?",
+        a: "Only the solid swatch has Copy in this component. The CSS line must be selected and copied manually.",
       },
     ],
   },

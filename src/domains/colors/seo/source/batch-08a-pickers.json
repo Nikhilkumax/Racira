@@ -2,42 +2,35 @@
   {
     "slug": "color-picker",
     "keywords": [
-      "color picker",
-      "pick a color online",
-      "hex color picker",
-      "color picker with recent colors"
+      "color picker"
     ],
-    "intro": "The color picker is a focused colour chooser with a large preview and a running row of the colors you have used recently, remembered in the browser between visits.",
-    "content": "The color picker is a deliberately small tool: choose a colour, see it, and get back to it. The left panel holds the chooser along with a large block filled with the current value, so you can judge the colour at a useful size rather than in a tiny input. The right panel is a grid called Recent, which fills with the colours you have settled on. It is the plainest of the picking tools, and most of its value sits in that Recent row rather than in the chooser itself, which is the part every colour picker has.\n\nThe history behaviour is worth describing precisely, because it is the one feature here that is not obvious:\n\n- Every colour you select is moved to the front of the list, and a value already in the list is repositioned rather than duplicated, so nothing appears twice.\n- The list is capped at twelve entries, and the oldest falls off the end as new ones arrive.\n- Clicking any swatch in the row loads it back into the chooser, which turns the row into a set of shortcuts rather than just a record.\n\nThat record persists between visits. The list is written to the browser's own local storage under a fixed key, and it is read back when the page loads. One small ordering detail protects the stored data: the component reads the saved list once on mount and only begins saving after that read has landed, so the initial default colour never overwrites history that was about to be restored. It is the kind of detail that is invisible when it is right and infuriating when it is wrong.\n\nThe practical case for the tool is iteration. When you are sampling and adjusting, the colour you want is very often the one you had thirty seconds ago, before you wandered two steps away from it. Having the last dozen candidates one click away removes a great deal of going backwards. It is equally useful when a colleague sends a value to try: set it, judge it, and it stays available in the row while you compare it against what came before.\n\nThere are limits, and they follow from how the storage works:\n\n- The history lives in one browser on one device, so it does not follow you to another machine or another browser, and clearing site data removes it.\n- There is no way to pin a colour permanently, because a twelve-item history is a working memory rather than a favourites list.\n- This picker cannot sample from anything: it has no eyedropper, no screen sampling and no image input, since those need their own tools.\n\nKeep it as a hex color picker with a short memory and it does its job well. Reach for the image colour picker when the value you want already exists in a picture, and the interactive wheel when you would rather explore harmonies than set one value. When what you need is simply to pick a color online, look at it large, and keep it close at hand, this is the one to open. It is a color picker with recent colors and nothing else, and that narrow promise is precisely why it stays out of the way.",
+    "intro": "Choose a HEX color and preview it beside a Recent history of up to 12 colors. The color picker accepts typed HEX values or the browser’s color control.",
+    "content": "The color picker combines a Color field, a large preview rectangle and a Recent section. It is useful when you already have a HEX value to inspect or want to choose a color visually and return to it later. Changes appear immediately after a complete value is accepted; there is no Generate or Apply button. The preview shows one solid color rather than a sample layout, image or text contrast result.\n\nUse the small colored square beside Color to open the browser’s native color chooser. Its appearance and available controls depend on the browser and operating system. Alternatively, type three or six hexadecimal digits in the text box, with or without a leading hash. Letters A through F may be uppercase or lowercase. Three-digit shorthand repeats each digit, so #0F0 expands to #00FF00. The input is styled in uppercase, even though normalized values used internally can be lowercase.\n\nWorked example: enter #0F0 in Color. The tool’s HEX acceptance check returns true, and its normalization function returns #00ff00. The large rectangle therefore becomes the same green as #00FF00. After the change, the green color joins Recent. Select a different color and click that green Recent tile to restore it to the preview. This example checks shorthand expansion; the tool does not display an RGB conversion row or a separate calculated output panel.\n\nRecent is maintained as a list with the current value first. When the same stored value is selected again, the matching entry is removed from its earlier position before being placed at the front. The list is cut off after 12 entries, so older entries disappear as more colors are chosen. The code compares stored strings directly rather than deduplicating by a perceptual color distance. Treat the tiles as a short working history rather than a permanent palette collection with named slots.\n\nHistory is loaded from the browser’s localStorage entry named racira-recent after the page mounts. Updates are written back there, which allows colors to remain after closing and reopening the page in the same browser profile. A private browsing session or clearing site data can remove that history. There is no on-page clear-history button, favorites list, account synchronization or palette download. If a color matters beyond the next few selections, record its HEX text separately.\n\nAn unfinished value stays visible in the text box and produces an input warning while the preview keeps the last accepted color. For example, #12 is incomplete and does not replace the active color. CSS names, rgb() text, hsl() text and eight-digit alpha HEX are outside this field’s accepted input forms. An empty field also raises a prompt to enter a HEX color. Finish the value before judging whether the preview has updated.\n\nThe preview is a visual aid for a solid screen color. It does not calculate accessibility, simulate printing, identify a nearest name or offer a Copy button. Selecting an appealing tile says nothing about its contrast against a page background. When transferring a choice into another application, use the text field’s value and check the destination’s background separately. Browser display settings can also affect how the same numeric color looks.",
     "howTo": [
-      "Set a colour with the chooser; the large block fills with the current value at a size you can judge.",
-      "Watch the Recent grid: each colour you settle on moves to the front, and the twelfth-oldest falls off the end.",
-      "Click any swatch in the row to load that colour back into the chooser.",
-      "Copy the hex value from the field when you are ready to use it."
+      "Enter a complete three- or six-digit HEX value in Color, or open the colored square’s chooser.",
+      "Inspect the large solid preview after the value is accepted.",
+      "Click a tile in Recent to reuse an earlier color; select and copy the Color text when you need its value elsewhere."
     ],
-    "whenToUse": "Use this picker when you are choosing and comparing individual colors and want the last few close to hand. Use the image color picker to sample from a picture, or the interactive wheel to explore relationships. Use the {{image-color-picker|image color picker}} when the value already exists in a picture, the {{screen-color-picker|screen color picker}} when it is on screen rather than in a file, and the favorites picker when the set should be curated rather than merely recent.",
+    "whenToUse": "Use this picker for a solid color you can type or choose visually. For a coordinate inside a file, open {{image-color-picker|Image Color Picker}}; for a foreground and background decision, use {{contrast-checker|Contrast Checker}}.",
     "faqs": [
       {
-        "q": "How many recent colors are kept?",
-        "a": "Twelve. Each new choice moves to the front of the list, so values you come back to stay within reach while the oldest drops off."
+        "q": "Why are my Recent colors still here after reopening the page?",
+        "a": "Color Picker writes its 12-entry history to racira-recent in localStorage. It persists in the same browser profile until replaced or removed through site-data controls."
       },
       {
-        "q": "Does the history survive a reload?",
-        "a": "Yes. It is stored in the browser's local storage and restored on load, with the save held back until the stored list has been read so it is not overwritten."
+        "q": "Where is the Copy button in Color Picker?",
+        "a": "This picker has no Copy button. Select the HEX text in Color and copy it using your keyboard or context menu."
       },
       {
-        "q": "Can I save favorites permanently?",
-        "a": "No. The list is a rolling history of twelve entries, not a pinned collection, and it is cleared if you clear the browser's site data."
+        "q": "Why does the preview stay green while I type #12?",
+        "a": "The field commits only complete three- or six-digit HEX input. #12 remains an invalid draft, so the preview continues to show the previous accepted value."
       },
       {
-        "q": "Can it pick a color from an image or the screen?",
-        "a": "No. This one is a plain chooser. The image color picker handles sampling from a picture, and there are separate tools for screen sampling."
-      },
-      {
-        "q": "Does the recent row survive a page refresh?",
-        "a": "Yes. The list is written to the browser's local storage under a fixed key and read back on load; it is lost only when you clear site data or when the twelve-entry cap pushes old values out."
+        "q": "Can Color Picker save a named favorite?",
+        "a": "Recent tiles have no names or favorite setting. The list holds at most 12 stored values, with new selections displacing older ones."
       }
-    ]
+    ],
+    "privacy": "Color Picker computes the preview in the page and saves Recent colors in this browser’s localStorage under racira-recent. That history can survive closing the tab; clearing this site’s stored data removes it. The picker code does not send color selections to an API."
   },
   {
     "slug": "color-picker-with-history",
@@ -126,27 +119,27 @@
       "screen color picker tool",
       "hex color picker tool"
     ],
-    "intro": "The eyedropper tool samples any pixel on your screen using the browser's native EyeDropper API, returning the color as a hex value you can copy.",
-    "content": "The eyedropper tool is a single button and a result. Press Open eyedropper and the browser takes over: the cursor becomes a sampling target that you can move anywhere, over any application or window, not just this page. Click on a pixel and the tool fills a large swatch with the colour it found, along with the hex value and a copy button. Press Escape instead and nothing is picked, with a short cancelled message shown in place of a result.\n\nWhat the tool hands back is deliberately minimal:\n\n- One native EyeDropper call, where the browser takes over the cursor and can sample any window rather than only this page.\n- The result arrives as an sRGB hex value on a large swatch with a copy button.\n- Escape cancels instead of picking, leaving a short cancelled message in place of a result.\n\nThe mechanism behind it is the EyeDropper API, a browser-level sampling interface rather than a canvas trick. That distinction is the whole reason the tool is useful: because the browser is doing the sampling, it can read pixels outside the page — a desktop application, a video frame, a PDF, another browser tab — which no page-based colour picker can do. It also means the colour that comes back is the colour as rendered, after any display scaling and colour management the system has applied, which is usually what you want when matching something on screen.\n\nThe honest caveat is support. The API is implemented in the Chromium family — Chrome, Edge and Opera — and not in Firefox or Safari. The page detects this after loading and, where the API is missing, replaces the button with a plain statement of what to use instead. That detection is deliberately done on the client rather than during the render, so the page does not disagree with itself between the server and the browser.\n\nThe workflow is as direct as the tool. Open the dropper, move to whatever you are matching, click, and copy the value from the swatch. Because there is no intermediate state — no image upload, no zoom-and-click on a canvas — it is the right choice when the thing you are sampling is already on screen and you simply need its value. It is a poor choice when the source is a file on disk or a design asset, since there is nothing to sample until it is displayed.\n\nA couple of practical points:\n\n- The result arrives as a hex code and nothing else, so for rgb() or hsl() form the value goes through a converter.\n- Sampling a very small feature can be awkward at high display scaling, in which case zooming the source first helps.\n- Nothing can be sampled until it is displayed: a file on disk or a design asset has to be opened on screen first.\n\nAs a screen color picker tool it covers the case that image-based samplers cannot, and as a hex color picker tool it returns a value ready to paste. When you need to pick color from screen — matching an existing brand asset in another window, or grabbing a colour from a video — this is the shortest path available in a browser, and when you need to sample color from anywhere inside an uploaded image instead, the image colour picker is the tool to use.",
+    "intro": "Request the browser?s native EyeDropper chooser, where supported, and read its selected sRGB HEX. The result swatch provides Copy without saving a picked-color history.",
+    "content": "The eyedropper tool is a single button and a result. Press Open eyedropper and the browser takes over: its native chooser lets you select a visible pixel wherever that browser permits, including outside this page. Click on a pixel and the tool fills a large swatch with the colour it found, along with the hex value and a copy button. Press Escape instead and nothing is picked, with a cancellation or error message shown; an earlier picked value remains available.\n\nWhat the tool hands back is deliberately minimal:\n\n- One native EyeDropper call, where the browser takes over the cursor and can select outside this page where supported.\n- The result arrives as an sRGB hex value on a large swatch with a copy button.\n- Escape cancels instead of picking, showing a cancellation or error message without clearing a prior selection.\n\nThe mechanism behind it is the EyeDropper API, a browser-level sampling interface rather than a canvas trick. That distinction is the whole reason the tool is useful: because the browser is doing the sampling, it can read pixels outside the page — a desktop application, a video frame, a PDF, another browser tab — instead of limiting the choice to pixels in an uploaded image canvas. The component receives the browser’s sRGBHex response rather than original image-file bytes or a design document’s color metadata. Scaling, rendering and the browser’s sampling implementation can affect what is selected. Do not treat a sampled HEX as a calibrated measurement of the display or proof of an asset’s source value.\n\nThe capability gate checks whether window.EyeDropper exists after the component mounts. If it does, Open eyedropper is shown; otherwise the page displays its unsupported-browser notice. This is a runtime check of the available interface, not a compatibility promise for every version or operating system. The component catches a rejected open() request and shows its error message, using Cancelled when none is available.\n\nThe workflow is as direct as the tool. Open the dropper, move to whatever you are matching, click, and copy the value from the swatch. Because there is no intermediate state — no image upload, no zoom-and-click on a canvas — it is the right choice when the thing you are sampling is already on screen and you simply need its value. It is a poor choice when the source is a file on disk or a design asset, since there is nothing to sample until it is displayed.\n\nA couple of practical points:\n\n- The result arrives as a hex code and nothing else, so for rgb() or hsl() form the value goes through a converter.\n- Sampling a very small feature can be awkward at high display scaling, in which case zooming the source first helps.\n- Nothing can be sampled until it is displayed: a file on disk or a design asset has to be opened on screen first.\n\nAs a screen color picker tool it covers the case that image-based samplers cannot, and as a hex color picker tool it returns a value ready to paste. When you need to pick color from screen — matching an existing brand asset in another window, or grabbing a colour from a video — this delegates the selection to the browser’s own interface, and when you need to sample color from anywhere inside an uploaded image instead, the image colour picker is the tool to use.\n\nWorked example: if the native chooser returns sRGBHex #12ab34, executing the actual go handler stores that string in Picked and the swatch displays #12AB34. Copy writes the returned HEX string. This controlled-return check does not claim that a particular operating system or screen pixel was tested.",
     "howTo": [
       "Press Open eyedropper; the cursor turns into a sampling target.",
       "Move over whatever you are matching — any window, not just this page — and click the pixel.",
       "Read the hex value from the large swatch and copy it.",
-      "Press Escape instead to cancel, which leaves nothing picked."
+      "Press Escape to cancel the current request; an earlier picked value remains available if one exists."
     ],
-    "whenToUse": "Use this when the colour you need is already visible somewhere on screen and you want it as a value in one click. Use the image colour picker when you need to sample from an uploaded file, or the palette extractor when you want an image's several main colours rather than one pixel. For a file on disk the {{image-color-picker|image color picker}} samples an uploaded image, and the {{color-palette-extractor|palette extractor}} returns an image's main colors instead of one pixel.",
+    "whenToUse": "Use the native chooser for a pixel the browser permits you to select on screen. {{image-color-picker|Image Color Picker}} samples an uploaded file, while {{color-palette-extractor|Color Palette Extractor}} clusters a file into representative colors.",
     "faqs": [
       {
         "q": "Which browsers support it?",
-        "a": "The EyeDropper API works in Chrome, Edge and Opera. Firefox and Safari do not implement it, and the page shows a message explaining that instead of a button when support is missing."
+        "a": "The component checks for window.EyeDropper after mounting. It shows Open eyedropper only when that interface exists, otherwise displaying its unsupported notice. Availability depends on the browser and context."
       },
       {
         "q": "Can I sample colours outside the browser window?",
-        "a": "Yes, and that is the advantage of using the native API. The browser performs the sampling, so you can pick from any application, video frame or document on screen."
+        "a": "The browser’s native interface can sample outside this page where supported. The component does not provide its own screen capture or guarantee access to every application or protected surface."
       },
       {
         "q": "What happens if I press Escape?",
-        "a": "The pick is cancelled and no swatch appears. The page reports the cancellation in place of a result rather than leaving a stale value on screen."
+        "a": "The request rejects and the page shows its message, or Cancelled if none is supplied. A previously picked swatch is not cleared; with no previous selection there is still no result swatch."
       },
       {
         "q": "What format is the result?",
@@ -156,7 +149,8 @@
         "q": "Can I sample a colour from a file that is not open on screen?",
         "a": "No. The browser samples rendered pixels, so an image has to be displayed before it can be picked. For files, the image color picker reads an uploaded picture directly."
       }
-    ]
+    ],
+    "privacy": "Sampling is delegated to the browser’s native EyeDropper interface. This component receives the selected sRGB HEX and keeps it in page memory, without uploading a screen image or writing a picked-color history. Copy places that returned value on the clipboard."
   },
   {
     "slug": "screen-color-picker",
@@ -199,42 +193,36 @@
   },
   {
     "slug": "pixel-color-picker",
+    "intro": "Pixel Color Picker samples one coordinate on a decoded image canvas. It returns the sampled RGB as HEX, with large source images resized before that pixel read.",
     "keywords": [
-      "pixel color picker",
-      "read pixel color from image",
-      "get exact pixel hex",
-      "sample image pixel value"
+      "pixel color picker"
     ],
-    "intro": "The pixel color picker reads the exact color of any pixel in an uploaded image — click the canvas and the precise hex value appears, computed from the image data itself.",
-    "content": "Upload an image and the pixel color picker lays it on a canvas where every pixel is addressable. Move the crosshair cursor over the picture and click; the tool reads the raw image data at that exact coordinate and returns the stored RGB value as a hex code. There is no averaging with neighbours, no downscaling guess, no compression of the sample into an approximate name — you get the color the file actually contains at that spot, down to the last bit the format preserved.\n\nReading a pixel this way has its own character:\n\n- A crosshair click reads a single pixel at that exact coordinate, with no averaging over neighbouring pixels.\n- The value comes back as a hex swatch at full size, so you can be certain the read landed where you meant it to.\n- The read comes from the browser's image decoder, so PNG values stay bit-exact while JPEG values reflect whatever the codec stored.\n\nReading a pixel color from an image this way is the ground truth for every other color workflow. When you are checking whether an export pipeline shifted a brand color, the question is what value survived in the file, and only pixel-level access answers it. The same goes for matching a gradient stop, verifying a soft edge, or pulling the exact highlight tone out of a photograph: the swatch panel shows the picked value at full size next to its hex so you can be certain the read landed on the pixel you intended.\n\nThe canvas is capped at a generous working size for display, but sampling happens against the rendered image data, and you can zoom by uploading a cropped region if you need to separate two adjacent pixels. Because the read comes from the browser's image decoder, PNG values are bit-exact, while JPEG values reflect whatever the codec stored — which is precisely the point when you are diagnosing compression artifacts: the shifts are visible as values, not just as texture.\n\nThere is no magnifier and no coordinate readout here, which shapes how the tool is used:\n\n- The image is shown at the size the layout gives it, so to read pixel color from image detail at that scale the file has to be uploaded as a cropped region first.\n- Textured areas return whichever single pixel sits under the cursor rather than a representative tone, and when the goal is to get exact pixel hex that single read is the whole answer.\n- Nothing carries over between clicks, so the sample image pixel value has to be recorded by hand if it is needed later.\n\nOne caveat is worth knowing before the numbers are treated as absolute:\n\n- The browser decodes the file to sRGB first, and any colour profile baked into the asset is applied during that decode, so the value you copy is what CSS, a canvas and a design tool will agree with rather than the raw number stored in a wide-gamut original.\n- Large files are downsampled before they are read, so hair, foliage and fine texture are averaged with their neighbours rather than reported exactly.\n- Transparency has no special handling: a click on an area the image does not cover reads as black, because only the colour channels are sampled.\n\nIf your work continues past the single sample, the multi-color picker accumulates several picks into one palette, and the format converters turn the hex into rgb(), hsl() or OKLCH strings. For live screen sampling instead of file sampling, the screen color picker drives the browser's native loupe. But for the plain question of what exact pixel hex this image holds here — the pixel color picker stays the sharpest instrument on the bench.",
+    "content": "The pixel color picker reads the RGB bytes at one clicked position in its displayed canvas. The result appears in Picked color, with a HEX label and Copy button. This coordinate-based operation is different from clustering the image into a palette or averaging a region. It does not promise an untouched byte from the original file: decoding, canvas drawing and any resizing happen before the pixel is sampled.\n\nChoose a source through Drop an image here, or click to upload. The dropzone advertises PNG, JPG, WebP and GIF, checks image type and attempts to decode the first selected file. Once the image is visible, click inside its canvas to update Picked color. Replace image returns to the upload state. There is no zoom slider, magnifier, coordinate text input, sample-history panel or region-selection control in this component.\n\nThe drawing effect limits the longest canvas dimension to 800 pixels. Its scale is the smaller of one and 800 divided by the longest decoded source dimension. A 1600 by 1000 image therefore draws into an 800 by 500 canvas; a smaller source is not enlarged by that rule. Browser resizing can blend neighboring source detail. The sampled pixel is exact for the resulting canvas location, but that is not necessarily the original full-resolution image pixel.\n\nFor a click, the handler subtracts the displayed canvas’s left and top offsets from the pointer location. It divides by the displayed width and height, multiplies by the internal canvas dimensions, and floors those coordinates. It then calls getImageData for one pixel and passes red, green and blue to rgbToHex. The returned alpha is not encoded into the output. CSS layout resizing is therefore accounted for separately from the earlier image downsampling.\n\nWorked example: load a 100 by 100 opaque image filled with RGB(255, 0, 0) and click its center. The image is below the resize limit, and the actual sampling handler reads those channels at the mapped coordinate. Running its RGB-to-HEX helper returns #ff0000, displayed as #FF0000 in Picked color. The Copy button writes that HEX string. The check uses a known flat region rather than assuming a compressed photo’s edge has a particular byte value.\n\nPicked color initially holds #3B82F6 before a sample is taken. Loading or replacing a file does not itself calculate a representative color, and replacing the image does not explicitly clear that picked value. Click after the new canvas draws before treating the displayed HEX as a measurement of the new source. Each subsequent click replaces the one current result; Copy does not add it to a collection of earlier positions.\n\nTransparency is a further limit: six-digit RGB does not describe how a partially transparent pixel will appear over a particular background. Antialiased borders and JPEG artifacts can also produce intermediate values, and downscaling may erase tiny features. Prepare a crop externally when you need to inspect a small region more closely; the interface cannot restore details lost in its resized sample. This tool supplies no image download, palette export, color-name lookup, print profile or contrast result. Keep the source and coordinate context with any copied value when exact interpretation matters.",
     "howTo": [
-      "Drop an image into the upload area; it renders on the sampling canvas.",
-      "Click the exact pixel you want — the crosshair cursor marks the read position.",
-      "Copy the returned hex value, shown on a full-size swatch beside the image."
+      "Choose the source image through the upload area and wait for its canvas.",
+      "Click the desired location in the displayed image, checking that Picked color updates after the click.",
+      "Use Copy on the result or Replace image for another source."
     ],
-    "whenToUse": "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the multi-color picker collects a series of single samples into one palette.",
+    "whenToUse": "Use this picker for a deliberate coordinate in a file. {{color-palette-extractor|Color Palette Extractor}} finds representative groups across an image; {{eyedropper-tool|Eyedropper Tool}} delegates screen sampling to the browser’s native interface.",
     "faqs": [
       {
-        "q": "How exact is the value it returns?",
-        "a": "It reads the image data directly, so PNG results are bit-exact to what the file stores. JPEG and other lossy formats return whatever the codec stored, which is exactly what you want when diagnosing compression."
+        "q": "Does Pixel Color Picker preserve original-resolution bytes on large PNGs?",
+        "a": "It reads the drawn canvas, whose longest dimension is capped at 800 pixels. Downsampling can blend source pixels even when the original file is lossless."
       },
       {
-        "q": "Can I pick from a specific zoomed region?",
-        "a": "Upload a cropped version of the region. Sampling addresses a pixel of the displayed image, so cropping enlarges the area each pixel covers and makes adjacent colors easier to separate."
+        "q": "Why can the pixel result still show the previous image’s color after replacement?",
+        "a": "Replacing the file does not explicitly reset the picked state. Click the newly drawn canvas to take a measurement from that source."
       },
       {
-        "q": "Does uploading send my image anywhere?",
-        "a": "No. The image stays in your browser; the canvas and the pixel read both happen locally."
+        "q": "Can the pixel HEX describe a transparent pixel’s full appearance?",
+        "a": "The handler ignores the alpha channel when formatting HEX. Background composition is not represented by that six-digit result alone."
       },
       {
-        "q": "What is the difference between this and the eyedropper?",
-        "a": "The eyedropper samples the live screen via the browser's native API; this tool samples pixels inside an uploaded image file, so it also works in browsers without the EyeDropper interface."
-      },
-      {
-        "q": "Does it read the original file byte-for-byte?",
-        "a": "No. The file is decoded to sRGB and drawn onto a canvas capped at 800 pixels on its long side, so the value matches what the browser renders; PNG values stay bit-exact at that size, while JPEG values reflect what the codec stored."
+        "q": "Does each pixel click add a swatch to Color Picker’s Recent history?",
+        "a": "This component only replaces its picked state. It does not write racira-recent or retain a list of sampled positions."
       }
-    ]
+    ],
+    "privacy": "Pixel sampling decodes the selected file through a browser object URL and reads its local canvas. This picker has no image-upload API call or stored sample history; Copy places the current RGB HEX on the clipboard, independently of Color Picker’s Recent list."
   },
   {
     "slug": "multi-color-picker",
@@ -319,82 +307,68 @@
   {
     "slug": "image-color-picker",
     "keywords": [
-      "image color picker",
-      "pick color from image",
-      "eyedropper for images",
-      "sample pixel color from photo",
-      "hex from image pixel"
+      "image color picker"
     ],
-    "intro": "The image color picker turns an uploaded photo into a sampling surface — click any point and read that pixel's exact hex value.",
-    "content": "The image color picker puts an uploaded image on a canvas beneath a crosshair cursor. Click anywhere and the pixel under the pointer is read and shown in a panel as a large swatch with its hex value and a copy button. Clicking again replaces the value, so the same image can be sampled repeatedly without reloading, and a Replace image button clears the state for a different file.\n\nThe accuracy of the sample comes from how the click is converted:\n\n- The image is drawn onto a canvas at a maximum of 800 pixels on its long side, and the click position is converted from the element's rendered bounds into canvas coordinates, so the value is the pixel actually under the pointer.\n- Reads come from the browser's decoder: PNG values are bit-exact, JPEG values reflect whatever the codec stored.\n- There is one mode — point and click, one colour at a time — with a Replace image button to clear the state for a different file.\n\nThe accuracy of the sample is worth explaining, because it is the part a naive implementation gets wrong. The canvas is displayed at whatever size the layout gives it, which is usually not the size of the canvas itself. The tool handles that by measuring the element's rendered bounds and converting the click position into canvas coordinates using the ratio between the two, then reading a single pixel at those coordinates. That means the value you get is the pixel actually under the pointer, not the pixel at the unscaled coordinate — a distinction that matters enormously on a wide image, where the two can be hundreds of pixels apart.\n\nOne consequence of the approach is that you are sampling the rendered image rather than the original file:\n\n- Very large files are downsampled before they are read, and colours from fine detail — hair, foliage, texture — are averaged with their neighbours.\n- Areas the image does not cover are transparent pixels, and sampling one returns black rather than nothing, since the sampler reads colour channels and ignores the alpha value.\n- There is no magnifier or zoom, no averaging over a small radius, and no history — each click replaces the last — so a palette cannot be assembled here.\n\nThe tool has one mode and does it well: point and click, one colour at a time. Textured areas give whichever single pixel is under the cursor rather than a representative tone, which is precisely what makes the read trustworthy when the question is what value sits at that spot.\n\nIf the immediate task is to pick color from image content — one specific point rather than a general impression — this is the fastest route there is, which is why the division of labour matters: what you do next. For a single colour read off an image, this is the right tool: quick, exact, no setup. For several colours from one image, an extraction tool that clusters the pixels will give you a more useful answer than clicking repeatedly, because it finds the colours that actually dominate rather than the ones you happened to click. For an image's overall tone, an average or dominant colour tool answers the question directly.\n\nUsed as an eyedropper for images, then, this is the direct route: upload a photo, click the point you care about, and copy hex from image pixel data — or work in the other direction and sample pixel color from photo content when matching a design to a picture. One click, one value, no interpretation in between.",
+    "intro": "Upload an image and click its displayed canvas to read one sampled color as HEX. Large images are reduced to a maximum canvas dimension of 800 pixels before sampling.",
+    "content": "The image color picker reads the RGB channels at the location you click on a canvas and shows them in Picked color. It answers a coordinate-specific question: what color is at this displayed spot? It does not search the whole image for its most frequent color or assemble a palette. Each new click replaces the previous sample, leaving one result with a Copy button.\n\nBegin with Drop an image here, or click to upload. The chooser advertises PNG, JPG, WebP and GIF and accepts an image file that the browser can decode. The dropzone checks the first file only, rejects a non-image MIME type and reports a decode error for an unreadable image. This is a file workflow; there is no URL input or screen-wide eyedropper. Once loaded, the canvas and Picked color appear together, and Replace image returns to file selection.\n\nThe drawing step uses a scale factor equal to the smaller of 1 and 800 divided by the longer original dimension. Thus a 1600 by 1000 image becomes a canvas of 800 by 500 pixels, while a 400 by 200 image is not enlarged. The browser draws the decoded image into that canvas. A reduced image can blend neighboring source pixels during resizing, so a canvas sample is not always the untouched value at a coordinate in the original file.\n\nWorked example: load a 100 by 100 opaque PNG whose pixels are RGB(255, 0, 0), then click near its center. Because it is smaller than the 800-pixel limit and uniformly colored, the sampled channels are 255, 0 and 0. Running the tool’s rgbToHex function on those channels returns #ff0000; Picked color displays #FF0000. The Copy button copies the result string. This gives a predictable test without relying on the uncertain color of an edge in a photograph.\n\nTo translate a pointer location, the handler subtracts the displayed canvas’s left and top edges, divides by its displayed width and height, then multiplies by its internal dimensions. It floors the resulting coordinates and reads one pixel using getImageData. This accounts for a canvas that is displayed smaller by the page layout. The handler passes only the red, green and blue channels to HEX conversion; the alpha channel is not included in the result.\n\nTransparency is therefore a limitation. A sampled pixel’s RGB triplet alone does not describe its appearance when composited onto a background. Do not interpret a six-digit result as a full transparent color specification. Likewise, JPEG artifacts, antialiased boundaries and canvas downscaling can produce intermediate colors. Sampling inside a flat region is easier to interpret than clicking exactly where two shapes meet. For a tiny feature in a large image, prepare a crop beforehand because this tool has no zoom or magnifier control.\n\nPicked color initially contains #3B82F6, so wait for the image to draw and click before treating that value as a measurement. Replacing an image does not explicitly reset the picked value; the next canvas click supplies a new measurement. There is no sample history, automatic collection, editable marker or download of an annotated image. Copy a useful HEX value before taking another sample if you need to compare several positions.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Click anywhere on the image — the cursor is a crosshair to make the target clear.",
-      "Read or copy the hex value from the picked-colour panel.",
-      "Click again elsewhere to sample a different point, or replace the image to start over."
+      "Choose a decodable image through Drop an image here, or click to upload.",
+      "Click inside the loaded canvas, preferably within a flat region rather than on an edge.",
+      "Read Picked color and use its Copy button, or choose Replace image to load another file."
     ],
-    "whenToUse": "Use this when you need the exact colour of a specific point in an image. Use a palette extractor when you need the image's several main colours, or the dominant colour finder when you want a single representative value rather than a chosen point. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the {{dominant-color-finder|dominant color finder}} answers the overall-tone question directly.",
+    "whenToUse": "Choose this tool for a deliberate point in a file. {{color-palette-extractor|Color Palette Extractor}} groups an image into several colors, while {{webcam-color-picker|Webcam Color Picker}} samples a camera feed or snapshot.",
     "faqs": [
       {
-        "q": "Is the value exact?",
-        "a": "It is the exact pixel under the pointer in the rendered image. Large files are downsampled to 800 pixels on the long side before display, so very fine detail is averaged away."
+        "q": "Does Image Color Picker read the original full-resolution pixel?",
+        "a": "It reads the displayed canvas. Images with a dimension above 800 pixels are scaled down first, so a sampled pixel can combine source details."
       },
       {
-        "q": "Why did I get black from an empty area?",
-        "a": "Transparent pixels have no colour, and the sampler reads only the colour channels, so clicking outside the subject returns black."
+        "q": "Why does Picked color show #3B82F6 before I click the image?",
+        "a": "That is the initial state value, not a color extracted automatically. Click the loaded canvas to replace it with a measurement."
       },
       {
-        "q": "Is there a magnifier or zoom?",
-        "a": "No. Sampling is a plain click at the cursor position, so precisely hitting a small feature on a large image takes care."
+        "q": "Does the image sample include transparency?",
+        "a": "The handler reads a pixel but passes only its RGB channels to rgbToHex. The output is six-digit HEX and does not preserve the pixel’s alpha channel."
       },
       {
-        "q": "Can I collect several colours into a palette?",
-        "a": "Not here — each click replaces the previous value. For a palette from one image, use an extraction tool that clusters the image's colours."
-      },
-      {
-        "q": "Can I zoom in before clicking a pixel?",
-        "a": "There is no zoom or magnifier — the image is shown at the size the layout gives it. Uploading a cropped region of the file is the way to separate two adjacent pixels."
+        "q": "Can Image Color Picker remember a list of sample positions?",
+        "a": "It keeps one picked value and has no marker list or sample history. Copy each value you want to retain before clicking another location."
       }
-    ]
+    ],
+    "privacy": "The image picker opens the selected file through a browser object URL and draws it to a local canvas. Its sampling handler reads canvas pixels without an image-upload API call. The Copy control writes the sampled HEX value to your clipboard when used."
   },
   {
     "slug": "webcam-color-picker",
     "keywords": [
-      "webcam color picker",
-      "pick color from camera",
-      "capture color from webcam",
-      "live camera color sample"
+      "webcam color picker"
     ],
-    "intro": "The webcam color picker turns your camera into a sampling surface: grab a frame from the webcam and pick a color straight out of the live snapshot.",
-    "content": "Some colors are not in a file or on the desktop — they are in the world. Paint on a wall, a fabric swatch, a printed proof, a leaf. The webcam color picker bridges that last gap: point your camera at the thing, capture a snapshot, and pick a color out of the frame with a click. The color travels from the physical object to a hex value without a screenshot-and-crop detour, which is the entire appeal of a live camera color sample.\n\nThe workflow is two stages by design:\n\n- First the frame: whatever the camera sees is frozen into a still, so the target cannot drift between aiming and picking.\n- Then the pick: the snapshot sits on a canvas like any uploaded image, and the value you click is read from the frame's own pixels as a hex code.\n- The captured frame stays local — the camera stream never leaves the browser, and the browser asks permission before the camera turns on at all.\n\nHonesty about lighting is part of the tool's contract:\n\n- A camera renders the world through white balance, exposure and the sensor's own colour response, so the hex is the colour as the camera saw it in that light — an excellent match for matching things in similar light, and only an approximation of the object's true surface colour.\n- Nothing is corrected for you: no auto-white-balance pass and no named-colour guesses, because a capture is only trustworthy while the chain from photon to hex stays short and visible.\n- The sample is only as good as the frame: distance changes colour, the shadow of the hand ruins a reference, and a capture worth trusting is usually taken twice under different light and compared.\n\nPhysically pointing a camera at something is a different act from picking on screen, and it has its own discipline. Distance changes colour: a patch sampled from arm's length is lit differently from one sampled close up, and the shadow of the hand holding the object is a reliable way to ruin a reference. Diffuse daylight from a window is the flattering source, a desk lamp adds a warm cast and a single overhead tube adds green, so a capture worth trusting is usually taken twice under different light and compared.\n\nWhere the object is small, filling the frame with it before freezing gives the sampler more pixels to work with and makes the pick color from camera step less of a gamble on one noisy patch. Used that way the webcam becomes a colourimeter for the physical world, good enough to match a paint chip, a fabric swatch or a piece of packaging against a digital palette without leaving the page or borrowing a scanner.\n\nThe same frame can yield several samples, and the stack viewer or multi-color picker will collect a series of picks if the job is a palette from a scene rather than a single value. As a webcam color picker it deliberately does nothing smarter than freeze and sample — no auto-white-balance corrections, no named-color guesses — because a capture color from webcam tool is only trustworthy while its chain from photon to hex stays short and visible.",
+    "intro": "Start a camera, click its live feed, or capture a still frame and sample that instead. Picked Color shows the clicked pixel as a copyable HEX value.",
+    "content": "The webcam color picker samples a camera image rather than measuring a material’s intrinsic color. Its Camera Feed section provides Start Camera and, once running, Capture Snapshot and Stop Camera. A live frame can be clicked directly; freezing is optional. Picked Color displays the current HEX result beside a Copy control. The initial #3B82F6 swatch is a starting value, not evidence that the camera has already measured something.\n\nStart Camera requests video using the browser’s getUserMedia interface with an environment-facing preference and audio disabled. The browser chooses an available camera and may ask for permission. There is no camera-device dropdown in this page. While the request is pending the button reads Starting Camera, and Capture Snapshot stays disabled until the video reports that playback is ready. A denied request, missing device or unsupported browser context produces a message in the Camera Feed section.\n\nClicking the moving video copies the current frame into an internal canvas at the video’s reported width and height, then reads the pixel under the pointer. Capture Snapshot instead draws the frame and switches the visible sampling surface to that canvas. You must still click a position in the snapshot to update Picked Color. Resume Live reveals the moving video again. This separates choosing a stable frame from choosing the coordinate you want to inspect.\n\nWorked example: suppose a captured frame contains an opaque patch whose sampled pixel channels are RGB(18, 171, 52). Clicking within that patch sends those three values to the same rgbToHex helper used by this tool. The checked result is #12ab34, displayed as #12AB34 in Picked Color. This is a numeric sampling example, not a promise that pointing a camera at a physical green object will yield that HEX value. Illumination and camera processing determine the frame’s actual pixels.\n\nThe sampling method maps pointer offsets within the displayed video or canvas onto its internal pixel dimensions, rounds down and clamps each coordinate to the available bounds. It reads one pixel, not a neighborhood average. HEX encoding rounds and bounds each RGB channel to the range 0 through 255, converts it to a two-digit hexadecimal number, and joins the three components. There is no spectral measurement, reference-card correction or nearest-color-name calculation in this flow.\n\nCamera exposure, white balance, reflections and sensor noise can move a sample even when an object does not change. A shadow or highlight is a different image color from the surrounding surface. For a useful comparison, hold the scene steady, capture a frame and sample away from glare or boundaries. If repeated live clicks differ slightly, that can reflect successive frames. A snapshot gives a repeatable frame to click, but does not calibrate its colors or undo the camera’s processing.\n\nStop Camera stops every track in the active stream and clears the video source. If you already captured a snapshot, it remains visible and can still be sampled after stopping. Merely capturing a snapshot leaves the stream running, so use Stop Camera when finished with capture. Leaving the component also stops its tracks. The tool provides no saved photo gallery, snapshot download or multi-sample palette; each click replaces the previous picked value. Record important values with Copy before resuming or taking a different sample.",
     "howTo": [
-      "Allow camera access, frame the object, and capture a still.",
-      "Click the exact spot in the snapshot whose color you want.",
-      "Copy the hex value from the swatch panel."
+      "Click Start Camera, allow the browser’s video request, and wait for playback.",
+      "Click the live feed to sample immediately, or press Capture Snapshot and then click a point in the still frame.",
+      "Copy the HEX value in Picked Color; use Resume Live for another frame or Stop Camera to end the active stream."
     ],
-    "whenToUse": "Use this when the color exists physically — paint, fabric, print, nature — and a camera is the only sensor you have. Use the image color picker when the source is already a file, and the screen color picker when the color is on screen rather than in the world. When the source is already a file the {{image-color-picker|image color picker}} reads it directly, and for a colour already on screen the {{screen-color-picker|screen color picker}} skips the camera entirely.",
+    "whenToUse": "Use camera sampling when your source is in front of a lens and an approximate image color is sufficient. If you already have a photo file, {{image-color-picker|Image Color Picker}} avoids camera permissions and changing live frames.",
     "faqs": [
       {
-        "q": "Why does the picked color differ from the real object?",
-        "a": "Cameras apply white balance, exposure and their own color response, so you get the color as seen in that light. Include a known reference in the frame when the true surface color matters."
+        "q": "Does Capture Snapshot turn off my camera?",
+        "a": "Capturing freezes the visible frame but leaves the media stream running. Press Stop Camera to stop its tracks; a captured snapshot remains available for sampling."
       },
       {
-        "q": "Is my camera feed uploaded anywhere?",
-        "a": "No. The stream and the snapshot both stay in your browser; the pick is read from the local frame."
+        "q": "Can I sample Webcam Color Picker without capturing a still?",
+        "a": "Clicking the live video draws its current frame into a canvas and samples the clicked coordinate directly. Capture Snapshot is useful when you want a stable frame."
       },
       {
-        "q": "Can I pick several colors from one snapshot?",
-        "a": "The frame stays on the canvas until replaced, so you can click as many points as you like — pair it with the stack viewer to collect a set."
+        "q": "Why is Capture Snapshot disabled after I press Start Camera?",
+        "a": "It is enabled only after the video reports that it is playing. If access fails, read the Camera Feed error and resolve the permission, device or browser-context issue."
       },
       {
-        "q": "Why freeze a frame instead of picking live?",
-        "a": "A still guarantees the pixel under your click is the pixel you read; live video drifts between aiming and clicking, which quietly corrupts the sample."
-      },
-      {
-        "q": "Does the camera stream or the snapshot ever leave the browser?",
-        "a": "No. The stream is decoded in the page and the frozen frame stays local, which is why the capture works without an account or an upload."
+        "q": "Does this webcam result identify the true paint or fabric color?",
+        "a": "It identifies a pixel in the camera image. The tool does not calibrate illumination or camera response, so the HEX value is not a physical material measurement."
       }
-    ]
+    ],
+    "privacy": "This camera tool requests video without audio and samples frames through a canvas in the page. Its capture code has no feed-upload request. Stop Camera stops the active tracks; a frozen snapshot stays in page memory, and Copy places the selected HEX value on your clipboard."
   },
   {
     "slug": "color-comparison-tool",

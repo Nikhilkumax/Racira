@@ -1,42 +1,35 @@
 [
   {
     "slug": "random-color-generator",
-    "keywords": [
-      "random color generator",
-      "random hex colors",
-      "generate random colors",
-      "random color palette hex",
-      "color generator random"
-    ],
-    "intro": "The random color generator produces ten unconstrained random colors at once as copyable hex swatches, and regenerates the whole set on demand.",
-    "content": "The random color generator shows ten random colours as a grid of swatches, each with its hex value and a copy button, and a button that replaces the entire set with ten new ones. It appears after the page loads rather than in the initial HTML, because the values are generated on the client so that the server and browser never disagree about them.\n\nTen is the fixed count. There is no way to ask for three or for fifty, and no way to keep one swatch while the others change — pressing the button replaces everything, so a colour worth keeping should be copied first. Within those constraints the tool is about as simple as it can be: one button, ten values, nothing to configure.\n\nThe interesting property is how unconstrained the values are. Each of the ten is drawn uniformly across the whole colour space rather than from any usable band, which is what makes the tool able to generate random colors that are genuinely unpredictable rather than merely varied, so a set will typically include a few that would never be chosen deliberately: near-blacks, colours that read as muddy brownish greys because their channels happened to land close together, and the occasional almost-white. That is the nature of a uniform random hex value, and it is worth knowing rather than treating as a defect — this generator is not trying to produce a palette, and it will not.\n\nWhat it is actually for is placeholders and practical decisions. Ten arbitrary values at once is a convenient supply of distinct colours for a chart with ten series, a table with ten categories, or a set of mock-ups where the colours only need to be different from each other. It is also useful in testing: a random value is a quick way to check that a component handles an unexpected colour, or that a layout survives an awkward one. And for anyone staring at an undecided colour choice, generated options are often enough to clarify what is wanted by ruling things out.\n\n- If the goal is something usable rather than merely arbitrary, the neighbouring tools are structured differently.\n- A random palette generator produces a smaller set that still has no relationship between its colours; the themed generators draw from bands that are known to work in a design; and an accessible palette generator filters its output so that every colour clears a contrast threshold against a chosen background.\n- The distinction matters — a random set is a source of variety, not a source of a scheme.\n\n- Limits: exactly ten colours per press, no history and no seed so a set cannot be reproduced, no locking or editing of individual swatches, no contrast checking, and no palette logic of any kind, since every value is independent.\n- Used as a random hex colors supply it does one job quickly, and when you need a random color palette hex values can be copied out of, ten at a time is a more practical unit than one.\n- For a color generator random enough to be genuinely unpredictable while still giving you copyable values, the one button and the fixed count are the whole interface.",
+    "intro": "Random Color Generator displays ten independent HEX draws. Generate again replaces all ten without a hue constraint, uniqueness filter or palette harmony rule.",
+    "content": "The random color generator fills a ten-swatch grid from independent RGB draws. Despite the singular tool name, each initial generation and each press of Generate again produces ten entries. The page is useful for inspecting arbitrary solid screen colors, not for obtaining a coordinated five-color harmony, a daily color or a deterministic result derived from personal information.\n\nAn initial set appears after the component mounts. Generate again replaces the full array, while Copy on a swatch transfers that one HEX value. There is no count selector, seed input, hue constraint, per-swatch lock or individual reroll. The colors may wrap into multiple rows according to the layout, but the order is simply the sequence of generated values rather than a ranking by brightness or suitability.\n\nThe source calls Array.from with length ten and randomHex as its generator. That helper uses Culori random() without specifying another mode, so the installed implementation draws normalized red, green and blue channels independently in RGB. HEX formatting rounds those channel values to bytes and joins them as #RRGGBB. The procedure does not choose a random HSL hue with fixed saturation, produce OKLCH presets or filter values by their contrast against white.\n\nWorked example: a controlled execution with every random channel draw set to 0.5 returns ten copies of #808080. The normalized channels become 127.5 before byte rounding, yielding 128 in each position. This checked output uses the same randomHex function as the component and demonstrates that duplicate colors are permitted. The interface does not expose a control for forcing those draws; an ordinary Generate again press uses fresh random values.\n\nDifferent floating-point draws can round to identical byte triplets, and identical or similar swatches can appear in the same generation. No minimum color distance is enforced. A set can also contain no usable dark text, neutral surface or vivid accent for a particular design. It is not a defect when a random set lacks those roles, because this component performs no role assignment or coordinated palette selection.\n\nGenerated values are opaque six-digit HEX rather than alpha colors, named CSS values or downloadable images. The swatches do not include separate decimal RGB labels. Copying a swatch does not copy the whole array or preserve the generator state. The component provides no combined CSS block, JSON export or shareable seed identifier. If you need to keep a set, copy its members before replacing it; Generate again has no previous-set recovery or undo action.\n\nThe preview does not measure accessibility, print reproduction or device calibration. A color that looks attractive in its isolated tile can still fail as text on a chosen background. Use actual pair measurements when adopting a value in a page or chart. This route is also independent of Color Picker’s Recent storage: it does not add generated colors to that history. Reloading creates a new working state rather than looking up an earlier roll, and a repeated result can occur by chance without implying that a daily or cached palette was selected.",
     "howTo": [
-      "Load the page — ten random swatches appear.",
-      "Copy any value you want to keep from its swatch.",
-      "Press the button to replace the whole set with ten new colours."
+      "Wait for the initial ten HEX swatches to populate.",
+      "Press Generate again to replace the full set of RGB draws.",
+      "Copy a chosen swatch before another generation replaces it."
     ],
-    "whenToUse": "Use this when you need a batch of clearly different colours for placeholders, categories or testing. Use a themed, palette or accessible generator when the colours have to be usable rather than merely random. For the neighbouring steps, see the {{flag-color-extractor|flag color extractor}} and the {{brand-color-library|brand color library}}, or pair it with the {{birth-month-color-generator|birth month color generator}}, or pair it with the {{color-matching-game|color matching game}}, or pair it with the {{color-memory-game|color memory game}}, or pair it with the {{cool-color-generator|cool color generator}}, or pair it with the {{earth-tone-color-generator|earth tone color generator}}, or pair it with the {{emotion-color-finder|emotion color finder}}, or pair it with the {{lucky-color-generator|lucky color generator}}, or pair it with the {{lucky-number-color|lucky number color}}, or pair it with the {{muted-color-generator|muted color generator}}, or pair it with the {{neon-color-generator|neon color generator}}, or pair it with the {{pastel-color-generator|pastel color generator}}, or pair it with the {{rgb-cube-visualizer|rgb cube visualizer}}, or pair it with the {{warm-color-generator|warm color generator}}, or pair it with the {{zodiac-color-generator|zodiac color generator}}.",
+    "whenToUse": "Use this route for ten unconstrained colors. {{random-palette-generator|Random Palette Generator}} supplies a separate five-swatch draw, and {{muted-color-generator|Muted Color Generator}} restricts an OKLCH recipe instead.",
     "faqs": [
       {
-        "q": "How many colours are generated?",
-        "a": "Ten at a time, always. The count is fixed, and pressing the button replaces all ten rather than adding to them."
+        "q": "Why does Random Color Generator show ten colors?",
+        "a": "The component requests ten randomHex results both on initialization and on Generate again. There is no count control."
       },
       {
-        "q": "Why do the swatches appear after the page loads?",
-        "a": "The values are generated in the browser rather than on the server, so the initial HTML and the first render cannot disagree. The grid is empty for that first moment."
+        "q": "Can the random-color grid contain repeated HEX values?",
+        "a": "It does not deduplicate. Independent draws and byte rounding can produce repeated or nearly matching colors."
       },
       {
-        "q": "Are the colours constrained to look good?",
-        "a": "No. Each is drawn uniformly across the whole colour space, so near-blacks, near-whites and muddy mid-tones all appear regularly. It supplies variety rather than a scheme."
+        "q": "Does Generate again reroll only one selected tile?",
+        "a": "The action replaces the complete ten-entry array. The page has no selection or lock mechanism."
       },
       {
-        "q": "Can I lock a colour I like and regenerate the rest?",
-        "a": "No. Each press replaces the entire set, and there is no seed, so a set cannot be reproduced. Copy anything worth keeping before regenerating."
-      },
-      {
-        "q": "What does the random color generator not do?",
-        "a": "Used as a random hex colors supply it does one job quickly, and when you need a random color palette hex values can be copied out of, ten at a time is a more practical unit than one. For a color generator random enough to be genuinely unpredictable while still giving you copyable values, the one button and the fixed co"
+        "q": "Are generated colors saved to Color Picker’s Recent list?",
+        "a": "This component does not read or write racira-recent. Copy a keeper yourself before replacing the random set."
       }
+    ],
+    "privacy": "Random Color Generator creates RGB draws in memory and retains only its current ten values. Its swatch Copy action writes the chosen HEX without saving rolls or modifying the separate Color Picker history.",
+    "keywords": [
+      "random color generator"
     ]
   },
   {

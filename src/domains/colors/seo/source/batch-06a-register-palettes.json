@@ -1,242 +1,200 @@
 [
   {
     "slug": "pastel-palette-generator",
-    "keywords": [
-      "pastel palette generator",
-      "soft pastel colors",
-      "random pastel palette",
-      "high lightness low chroma"
-    ],
-    "intro": "The pastel palette generator rolls five hues and pins every one at lightness 0.88 with chroma 0.08, so each press produces soft pastel colors from a register rather than from taste.",
-    "content": "Pastel is a register, not a hue, and the pastel palette generator enforces that distinction mechanically. Each press rolls five random hues and then places every one at OKLCH lightness 0.88 with chroma 0.08. The hues are genuinely unpredictable; the tone is not. That split is what makes a random pastel palette reliable: two presses share no colours and still look like members of one family, because the only free variable is the hue circle.\n\n- Fixed by the tool: five swatches, lightness 0.88, chroma 0.08.\n- Left to chance: the five hues, drawn independently across the full circle.\n- One press on load, and a complete re-roll each time the button is pressed.\n- Each swatch shows its hex value; there is no copy block and no CSS output on this page.\n\nThe arithmetic runs in OKLCH rather than HSL for a specific reason. Lightness in OKLCH tracks perceived brightness, so 0.88 is a real statement about how pale the result looks, while an HSL lightness of 88 percent can still look vivid on some hues and washed out on others. Chroma 0.08 sits comfortably inside the sRGB gamut for every hue, which is why nothing here clips or muddies: the extreme hues stay clean instead of turning into approximations of themselves. The strip is generated after the component mounts, so the server and the browser never disagree about which colours were rolled.\n\n- No hue coordination: the five colours have no relationship to each other, only to the register.\n- High lightness means weak contrast against white. These colours are surfaces and scrims, not text.\n- Nothing in the strip is dark enough to serve as a border, an icon colour or a heading.\n- No CSS output, no alpha and no save: the values are copied swatch by swatch.\n\nAnother way to read the register is as a two-variable constraint: high lightness low chroma is what the eye reports as pastel, and both halves are needed. Raise lightness without capping chroma and the colours turn candy-bright; cap chroma without raising lightness and they become dusty earth tones. The tool applies both at the same values every time, which is why the roll produces soft pastel colors by construction rather than by opinion.\n\nUse it where softness is the requirement — a marketing surface behind dark text, a seasonal card, a hero that must not compete with its own copy — and add the dark half of the palette deliberately, since the register cannot supply it. The neon generator is this page's opposite bet with the same random-hue mechanism, the tints tool extends one chosen hue into pastel territory by hand, and the accessible palette generator is the way to find text colours that survive on top of whatever you roll. Because a roll cannot be reproduced, the palette worth keeping is the one you copy out by hand at the moment you like it rather than the one you plan to roll again later. That habit is the whole craft of working with a random register.",
+    "intro": "The pastel palette generator draws five random hue angles at fixed OKLCH lightness and chroma. Generate pastel palette replaces the set, with a Copy button on each HEX swatch.",
+    "content": "The pastel palette generator makes five independent hue choices while requesting lightness 0.88 and chroma 0.08 for every color. Those settings favor pale, relatively low-chroma results. The word pastel describes this numerical recipe rather than a collection sampled from an illustration, an image or a named brand. The generator has no base-color input, so a particular brand HEX cannot be used to constrain its hues.\n\nWait for the first five swatches to populate after the page initializes. Press Generate pastel palette to replace them all. Each swatch shows a HEX label and Copy control. There is no combined CSS block, palette-size setting or per-swatch lock. If one color is useful, copy it before generating again: the next press replaces every slot, and the component has no previous-palette recall.\n\nThe actual random variable is an integer hue h calculated as floor(Math.random() times 360). Each draw can select an angle from 0 through 359 degrees. The tool then formats OKLCH(0.88, 0.08, h) as sRGB HEX. It does not choose HSL saturation or lightness, and it does not use a harmony rule to space the five hues. Two draws may choose the same integer angle, so repeated swatches are possible even within a single palette.\n\nWorked example: a controlled run of the tool’s own generator with hue draws 0, 90, 180, 270 and 359 degrees returns #FFC2D5, #ECD69B, #9CE9D9, #C3D6FF and #FFC2D6. These values were checked by executing the generator with controlled random inputs. They illustrate the conversion path; the interface has no seed or angle entry that requests this exact set. A normal press chooses its own five random angles.\n\nNotice that the 0-degree and 359-degree example colors are very close. Hue wraps at 360 degrees, so those requests sit only one degree apart around the circle. Independent randomness supplies no minimum separation. Even different requested angles can produce visually similar pale colors, and conversion rounds channels to eight-bit RGB bytes. A five-position result should not be read as a promise of five strongly distinguishable chart categories.\n\nHEX output also limits the colors to sRGB. A requested OKLCH color that falls outside that gamut has channels clipped during formatting; fixed requested lightness and chroma therefore need not remain identical when measured from the final HEX strings. This page has no clipping indicator, gamut selector or wide-gamut CSS output. Judge and record the HEX swatches actually shown rather than assuming the intermediate coordinates are preserved perfectly.\n\nThe pale recipe does not include an intentional dark text companion. It also does not test contrast against white, black or another generated swatch. Before assigning a color to a button, label or background, measure the intended foreground/background pair using the copied values. There is no alpha control, image recoloring or automatic theme-role assignment. If you need a softer version of a specific existing color, start from that color in a lightness tool instead of repeatedly rolling unrelated hues here.",
     "howTo": [
-      "Open the page and read the roll that is already there — five pastel-register swatches.",
-      "Press the button to roll five new hues; the register stays fixed while the colours change.",
-      "Copy the hex values worth keeping before rolling again, because the previous set is not recoverable.",
-      "Choose text and borders separately: this register supplies surfaces, not legible foregrounds."
+      "Let the initial five pastel swatches appear.",
+      "Select Generate pastel palette to draw a new set of integer hue angles.",
+      "Use a swatch’s Copy button before another generation replaces the colors."
     ],
-    "whenToUse": "Use this when the brief says soft rather than when it says a colour. The {{neon-palette-generator|neon generator}} is the loud opposite register with the same mechanism, the {{color-tints-generator|tints generator}} lightens one chosen hue into pastel territory by hand, and the {{accessible-palette-generator|accessible palette generator}} finds foreground colours that pass on the light surfaces this page produces.",
+    "whenToUse": "For random pale candidates, use this fixed recipe. {{color-tints-generator|Color Tints Generator}} works from a supplied base, while {{contrast-checker|Contrast Checker}} measures a selected pastel against its intended text color.",
     "faqs": [
       {
-        "q": "What exactly is fixed, and what is random?",
-        "a": "Lightness at 0.88, chroma at 0.08 and the count of five are fixed; the five hues are random. The register never drifts, whatever the roll produces."
+        "q": "What hue range does the pastel button draw from?",
+        "a": "It draws integer OKLCH hue angles from 0 through 359 degrees, independently for each of the five swatches."
       },
       {
-        "q": "Why can two rolls share no colours and still match?",
-        "a": "Because tone rather than hue is what a pastel family shares. Both rolls sit at the same lightness and chroma, which is the register the eye reads as pastel."
+        "q": "Can a pastel roll repeat a hue within the same set?",
+        "a": "The generator does not reject duplicates or nearby angles. Five independent draws can repeat an angle or produce colors that look almost identical."
       },
       {
-        "q": "Can these colours carry text?",
-        "a": "Not against white. Lightness 0.88 leaves very little headroom, which is why the register suits surfaces and needs a dark companion for anything that has to be read."
+        "q": "Can I enter a brand HEX into this pastel generator?",
+        "a": "This page has no color input. Its lightness and chroma are fixed, and the five hue angles come from random draws."
       },
       {
-        "q": "Does it offer a chromatic scale or a palette size option?",
-        "a": "No. Five swatches at one register is the whole tool, and there is no count control, no hue constraint and no export beyond copying values individually."
-      },
-      {
-        "q": "How do I get a pastel version of my brand colour specifically?",
-        "a": "Set that hue by hand in the tints tool instead: it raises lightness while keeping the hue and chroma you started from, rather than rolling an unrelated set."
+        "q": "Why is the pastel example not reproducible with a seed control?",
+        "a": "The worked example controls random inputs while running the source function. The page itself exposes only Generate pastel palette and individual Copy buttons."
       }
+    ],
+    "privacy": "Pastel draws and the current swatch list stay in this component’s page state. There is no saved-palette operation; Copy places one HEX result on the clipboard.",
+    "keywords": [
+      "pastel palette generator"
     ]
   },
   {
     "slug": "neon-palette-generator",
-    "keywords": [
-      "neon palette generator",
-      "vibrant neon colors",
-      "high chroma roll",
-      "dark backdrop"
-    ],
-    "intro": "The neon palette generator rolls five hues at lightness 0.75 and chroma 0.3, the vivid edge a screen can show, so every press produces vibrant neon colors against a dark surface.",
-    "content": "Neon is the opposite register from pastel, and the neon palette generator gets there the same way: fix the tone, randomise the hue. Each press draws five hues and places every one at OKLCH lightness 0.75 with chroma 0.3. That chroma sits at the edge of what an sRGB display can represent, which is what a high chroma roll is for — the colours read as emissive rather than merely saturated, the visual shorthand screens use for glowing gas tubes they cannot actually emit.\n\n- Fixed by the tool: five swatches, lightness 0.75, chroma 0.3.\n- Left to chance: the five hues, drawn independently.\n- A roll on load and a full re-roll on each press of the button.\n- No preset, no CSS block and no alpha: the strip is a set of hex values to copy individually.\n\nChroma 0.3 is not reachable for every hue in sRGB, and that is where the register gets interesting. Hues near the primaries and their intermediates — vivid green, cyan, magenta — convert cleanly; hues whose maximum chroma falls short get their channels clipped during conversion, so some rolls land closer to a rich saturated colour than to true neon. The clipping is not a defect but it is visible, and it explains why two presses can feel different in intensity even though the parameters never changed. Values are printed as hex, the sRGB reduction of the requested colour rather than the request itself.\n\n- Out-of-gamut requests are clipped per hue, so intensity varies between rolls.\n- The strip supplies accents only. Nothing in it is dark enough to be the surface neon needs.\n- Contrast on white is poor and unchecked; these colours are for dark backgrounds.\n- No export, no count control and no way to lock a hue you liked before re-rolling.\n\nSeen on a dark backdrop, these values gain apparent luminance, because the dark surface suppresses everything except the colour itself — the reason a set that looks gaudy on a white mock becomes convincing at night. Placement is the whole craft of the register: vibrant neon colors earn their keep as thin strokes, small badges and single accents rather than as large type or full-width fills.\n\nUse it where visibility is the job: an accent on a near-black dashboard, a call to action that has to out-shout a busy page, a poster that will be viewed on a phone at night. Pair it with the dark-mode palette generator for the surface it needs, and check text pairs with the contrast checker, because a colour that reads as light on black can still fail as text. Where the brief wants softness instead, the pastel generator is the same mechanism at the other end of the register. One practical habit helps either way: decide the surface before judging the accents, because a neon roll is only ever as good as the darkness it is shown against. Judge it there, never on the white preview the page opens on.",
+    "intro": "Generate neon palette requests five high-chroma OKLCH colors with random integer hues. The swatches show their sRGB HEX conversions, which can differ in intensity after clipping.",
+    "content": "The neon palette generator explores a high-chroma color recipe rather than simulating a physical light source. It requests OKLCH lightness 0.75 and chroma 0.30 at five independently chosen hue angles. The displayed colors are ordinary six-digit HEX values. They do not include a glow effect, animation, blur, fluorescent-ink specification or extra brightness beyond what the resulting screen colors provide.\n\nGenerate neon palette is the main control. An initial set appears after client initialization, and every press replaces the entire five-swatch group. Copy on a swatch transfers that color’s HEX string. There is no background control in this generator, no individual reroll, and no field for entering an anchor color. Previewing an accent against your chosen background requires taking the copied value into that separate context.\n\nFor each slot, the code multiplies Math.random() by 360 and floors it to an integer angle between 0 and 359. It converts OKLCH(0.75, 0.30, h) to sRGB HEX. All five share those requested lightness and chroma settings, but the hue choices have no complementary, analogous or other spacing constraint. Repeated or adjacent hues are allowed. This is an OKLCH construction, not an HSL saturation preset.\n\nWorked example: executing the actual generator with controlled hue selections of 0, 90, 180, 270 and 359 degrees produces #FF12A6, #F69900, #00E3B5, #6B90FF and #FF14AA. The normal interface cannot request those angles or replay this example from a seed; it is a checked illustration of the function’s inputs and outputs. The nearly matching first and last values also show how angles near the wraparound can yield very similar swatches.\n\nChroma 0.30 is outside the available sRGB range for many lightness/hue combinations. The conversion clips RGB channels into the valid interval before formatting HEX. Some example colors therefore have a channel at 00 or FF, and their final measured lightness, chroma and hue need not equal the requested OKLCH coordinates. The page provides no out-of-gamut flag, option to lower chroma uniformly or alternative OKLCH CSS string. Use the final HEX when reproducing a color elsewhere.\n\nThe set is not guaranteed to work as five text colors. High chroma does not determine contrast against a specific surface, and a vivid-looking accent can still fail a readability check. Test the exact foreground/background pair you intend to use, including any opacity or blending applied later. The generator does not choose a dark background for you or restrict the output to colors that pass against black. It also does not simulate color-vision differences.\n\nIf you need only one accent, copy the useful swatch and disregard the rest; the tool does not require using the group together. Save any combination you want before the next press because no undo or stored history exists here. The count remains five, with no token names or combined export block. For a pale direction instead of this saturated request, choose a different recipe rather than expecting repeated neon rolls to lower their chroma or lightness settings.",
     "howTo": [
-      "Open the page for the roll already generated, or press the button for a new set of five hues.",
-      "Copy the accents worth keeping — the set is not stored and cannot be re-rolled back.",
-      "Set a near-black or deep navy surface from the dark-mode generator to judge them properly.",
-      "Check any text pairing against the contrast checker before shipping it."
+      "Wait for the first neon HEX swatches to load.",
+      "Press Generate neon palette to replace all five hue selections.",
+      "Copy a candidate and test it against the background on which you will use it."
     ],
-    "whenToUse": "Use this when visibility matters more than calm — accents, highlights and nightlife-facing surfaces. The {{pastel-palette-generator|pastel palette generator}} pins the quiet end of the same axis, the {{dark-mode-palette-generator|dark mode palette generator}} supplies the surface neon needs to read as light, and the {{contrast-checker|contrast checker}} verifies any pair that has to carry text.",
+    "whenToUse": "Use this generator to explore saturated candidates. {{pastel-palette-generator|Pastel Palette Generator}} requests a paler recipe; {{dark-mode-palette-generator|Dark Mode Palette Generator}} offers separate dark surface candidates rather than modifying these neon swatches.",
     "faqs": [
       {
-        "q": "Why do some rolls look less electric than others?",
-        "a": "Because chroma 0.3 is outside the sRGB gamut for many hues. Those colours are clipped during conversion, so the result is a rich saturated colour rather than a true neon."
+        "q": "Does the neon generator add a glow around the colors?",
+        "a": "Its output is a set of solid HEX swatches. Glow, blur and lighting effects are not generated."
       },
       {
-        "q": "Are these real neon colours?",
-        "a": "No screen emits gas-tube light. What the register simulates is the vivid edge of sRGB, which is as close as a display gets and is what neon means in screen design."
+        "q": "Why can neon swatches have different measured chroma?",
+        "a": "The requests all use OKLCH chroma 0.30, but many exceed sRGB. RGB channel clipping can change the final measured chroma differently for each hue."
       },
       {
-        "q": "Why must the background be dark?",
-        "a": "High-chroma colours only read as emissive against something much darker; on white they vibrate at the edges and lose authority. The dark-mode generator supplies the right surface."
+        "q": "Does Generate neon palette guarantee contrast against black?",
+        "a": "The code applies no contrast filter against black or any other background. Check the copied color in its intended pairing."
       },
       {
-        "q": "Can I keep one hue and re-roll the others?",
-        "a": "Not here — every press replaces all five swatches. Copy the keepers out first, then roll again and build around them."
-      },
-      {
-        "q": "Is the strip safe to use as text colour?",
-        "a": "Not automatically. Brightness and chroma say nothing about legibility, so measure any pairing with the contrast checker rather than judging from the swatch."
+        "q": "Can I reroll just the weakest neon swatch?",
+        "a": "The button replaces all five slots together. There is no lock or per-color generation control."
       }
+    ],
+    "privacy": "Neon Palette Generator keeps its current random colors in memory and does not save a roll history. A swatch’s Copy control writes its HEX value to the clipboard.",
+    "keywords": [
+      "neon palette generator"
     ]
   },
   {
     "slug": "earth-tone-palette-generator",
-    "keywords": [
-      "earth tone palette generator",
-      "warm natural colors",
-      "muted earthy palette",
-      "natural color scheme"
-    ],
-    "intro": "The earth tone palette generator builds five colours from a fixed run of warm hues with a lightness ramp from 0.35 to 0.65 and chroma rolled between 0.06 and 0.14 — warm natural colors with a controlled weight.",
-    "content": "The earth tone palette generator is a themed preset rather than a random register, and the difference shows in what stays constant. It draws from a fixed run of hues — 30, 50, 80, 20 and 10 — climbs a lightness ramp from 0.35 at the first swatch to 0.65 at the last, and rolls each colour's chroma somewhere between 0.06 and 0.14 on every regenerate. The result is a natural color scheme whose shape never changes and whose weight shifts slightly each time.\n\n- Hues: 30, 50, 80, 20 and 10 — warm ochre, gold, olive and clay territory, in that order.\n- Lightness: a straight ramp across the strip, 0.35, 0.425, 0.5, 0.575 and 0.65.\n- Chroma: rolled independently per swatch within the band 0.06 to 0.14.\n- Output: five uppercase hex values, plus a CSS block of --color-1 through --color-5 custom properties with a copy button.\n\nSeparating the deterministic parts from the random one is what makes the palette usable in a project. The hue order and the lightness ramp mean the strip always reads as soil to sand, darkest first, so the tokens can be assigned to roles with confidence: the first swatch is a surface, the last is a light accent, and the middle three are body colours. Only the chroma is rolled, which is the part a viewer notices least — a muted earthy palette stays recognisably itself whether the roll comes in grey or warm. Regenerate and the ordering holds.\n\nThat is why the strip is best described as warm natural colors with a memory. Roll it a dozen times and the palette's identity stays put while its warmth moves within a narrow range; a colour chosen from one roll will still sit comfortably beside a colour chosen from the next, which is not true of a fully random palette. That consistency is what lets the preset serve as a design token source rather than as a mood board of one-off ideas, and it matters when a palette has to survive several rounds of review.\n\n- No preset selector on this page: the component holds a single preset, so the only control is Regenerate.\n- No complementary or cool colour by design, so pairing the set with something contrasting is a manual job.\n- Nothing beyond the ramp ends: no deep ink below lightness 0.35 and no near-white above 0.65.\n- The CSS block carries hex values only — no contrast guidance, no roles and no tokens for a dark theme.\n\nReach for it when warmth is the brief: packaging that echoes paper and pigment, a botanical or food brand, a surface that must not look synthetic. Because the ramp supplies both a dark and a light end, it covers surfaces and accents without help; bring in a deep neutral only if the layout needs a near-black. The forest generator is the same machinery tuned green, the beach generator is the cool coastal counterpart, and the vintage generator trades this palette's saturation for a faded, printed warmth.",
+    "intro": "Earth Tone Palette Generator uses five preset OKLCH hue directions and varies their chroma. Regenerate updates the swatches and the matching CSS custom properties.",
+    "content": "The earth tone palette generator builds a five-color set from a preset rather than extracting colors from soil, stone or a photograph. The selected route uses the Earth preset’s hues 30, 50, 80, 20 and 10 degrees in that order. Requested lightness rises from 0.35 at the first position to 0.65 at the fifth. Each position gets an independently drawn chroma between 0.06 and 0.14.\n\nThe page exposes Regenerate, five swatches with individual Copy buttons, and a CSS block with another Copy action. This route contains only one preset, so the shared component does not show a Preset dropdown here. There is no base-color field or image upload. Regenerate changes the random chroma draws; it does not reorder the hues or change the lightness endpoints. The first palette appears after the component initializes.\n\nThe method calculates position i’s lightness as 0.35 plus 0.30 times i divided by 4, for i from 0 through 4. The resulting requested levels are 0.35, 0.425, 0.50, 0.575 and 0.65. Its chroma calculation is 0.06 plus 0.08 times a random draw. Combining that value with the position’s fixed hue yields an OKLCH color, which is converted to sRGB HEX. Neither HSL lightness nor RGB channel interpolation defines this ramp.\n\nWorked example: with each random chroma draw controlled to 0.5, the actual buildPalette function requests chroma 0.10 and returns #652118, #783B12, #815C0A, #AC5F60 and #C47581. The CSS block starts with --color-1: #652118; and ends with --color-5: #C47581;. These values were checked using the Earth preset supplied by the registry’s imported presets module. A normal Regenerate press need not recreate this controlled example.\n\nThe CSS output contains five custom-property declarations, one per line, without a surrounding :root selector. Paste them inside the selector where you want the variables defined; declarations alone are not a complete stylesheet rule. The output does not assign names such as background, warning or text. The positional names remain --color-1 through --color-5 even when you regenerate, so replacing the block changes the colors used by any elements referencing those names.\n\nConversion to HEX can clip an out-of-sRGB OKLCH request. Final measured coordinates can differ from the requested ramp, and perceived warmth is not a numeric hue-name guarantee. In particular, the lighter slots can appear pinkish rather than like a literal brown material. There is no color-name classifier, print profile or promise that the set matches natural objects. Treat the Earth label as the recipe’s theme and inspect the actual swatches.\n\nThe component does not check contrast, supply text-role recommendations or ensure five distinct colors. Use the exact HEX pair when testing a label on a generated surface. There is no seed field, stored palette, lock toggle or undo after Regenerate. Preserve a useful roll by copying its CSS block or selected swatches before trying again. If you need a family derived from a particular existing brown, use a base-color tool instead; this preset cannot be anchored to a supplied HEX.",
     "howTo": [
-      "Open the page; the first roll is already generated from the preset's hues and ramp.",
-      "Press Regenerate to roll new chroma values while the hue order and the lightness ramp hold.",
-      "Copy the CSS custom-property block, or lift individual hex values from the swatches.",
-      "Assign the darkest swatches to surfaces and the lightest to accents before editing anything."
+      "Open the Earth route and inspect the five generated swatches.",
+      "Use Regenerate to redraw chroma while keeping the hue sequence and lightness ladder.",
+      "Copy one HEX swatch or the CSS declarations, placing those declarations inside your own selector."
     ],
-    "whenToUse": "Use this when the palette should feel warm and material rather than digital. The {{forest-nature-palette-generator|forest palette generator}} applies the same preset machinery to greens, the {{ocean-beach-palette-generator|beach palette generator}} is the cool coastal version, and the {{vintage-retro-palette-generator|vintage retro generator}} takes the warmth in a faded, printed direction.",
+    "whenToUse": "Choose Earth for this fixed warm hue recipe. {{forest-nature-palette-generator|Forest & Nature Palette Generator}} uses another preset; {{monochromatic-palette-generator|Monochromatic Palette Generator}} derives lightness variations from a specific base instead.",
     "faqs": [
       {
-        "q": "What does Regenerate actually change?",
-        "a": "Only the chroma of each swatch, rolled within the band 0.06 to 0.14. The hues, their order and the lightness ramp are fixed by the preset."
+        "q": "What does Regenerate change in the Earth preset?",
+        "a": "It draws a new chroma for each slot within 0.06 to 0.14. The hue order and requested lightness levels remain fixed."
       },
       {
-        "q": "Why is the first swatch always the darkest?",
-        "a": "Because lightness follows the strip index: 0.35 at the first swatch rising to 0.65 at the last. That ramp is what makes the tokens assignable to roles."
+        "q": "Why can the light Earth swatches look pink?",
+        "a": "The final slots use hues 20 and 10 at higher requested lightness. The Earth name does not constrain the results to named browns."
       },
       {
-        "q": "Can I add a cool colour to contrast with the set?",
-        "a": "Not from this page — the preset holds warm hues only. Bring one in from the complementary generator or take a deep navy from the shades tools."
+        "q": "Is the Earth CSS block ready as a standalone stylesheet?",
+        "a": "It contains declarations --color-1 through --color-5 without a selector. Place the block inside :root or another appropriate CSS rule."
       },
       {
-        "q": "Is there a preset dropdown on these themed pages?",
-        "a": "Only where a component holds several presets. Each themed page here holds exactly one, so the selector is hidden and Regenerate is the single control."
-      },
-      {
-        "q": "Does the CSS block include anything beyond hex values?",
-        "a": "No. It writes --color-1 through --color-5 as uppercase hex custom properties and offers one copy button; roles, themes and contrast notes are yours to add."
+        "q": "Can Earth Tone Palette Generator derive a set from my brown HEX?",
+        "a": "This page exposes a fixed preset and Regenerate. It has no input for a chosen base color."
       }
+    ],
+    "privacy": "Earth’s working palette is generated in this page and is not saved by the component. Copying the CSS block or a swatch puts that selected text on your clipboard.",
+    "keywords": [
+      "earth tone palette generator"
     ]
   },
   {
     "slug": "ocean-beach-palette-generator",
-    "keywords": [
-      "ocean beach palette generator",
-      "coastal color scheme",
-      "cool blue palette",
-      "sand accent tones"
-    ],
-    "intro": "The ocean beach palette generator runs a fixed coastal colour scheme — blues at 200 and 180, a yellow and an orange sand accent, and a closing blue at 220 — along a lightness ramp from 0.55 to 0.85.",
-    "content": "Coastal colour has a shape: cool blues for water and sky, warm sand notes for the shore, and a lot of light. The ocean beach palette generator encodes that shape as a preset. Its hues are 200, 180, 50, 30 and 220 in order, its lightness climbs from 0.55 to 0.85 across the strip, and each swatch's chroma is rolled between 0.08 and 0.16 when you regenerate. The mix of two blues, two warm accents and a returning blue is what makes the set read as a place rather than as a palette.\n\n- Hues: a cyan-blue at 200, a teal at 180, a sand yellow at 50, a warmer orange at 30, and a blue at 220 to close.\n- Lightness: 0.55, 0.625, 0.7, 0.775 and 0.85 across the five swatches.\n- Chroma: rolled per swatch in the band 0.08 to 0.16.\n- Output: five hex swatches plus a copyable block of CSS custom properties.\n\nThe ordering does more work than it first appears. Because lightness rises with the index while the warm hues sit in the middle of the run, the sand accents land mid-ramp and the final swatch returns to blue at the lightest value — so the strip reads as sky, shore, sky again rather than as a list of colours. Anyone assigning roles gets a sensible starting point: the early blues are surfaces, the warm middle notes are highlights, and the closing blue is the lightest surface in the set.\n\n- The palette is bright throughout: nothing below lightness 0.55, so it supplies no dark tone for text or borders.\n- The warm accents are easy to mistake for the palette's purpose; they are accents, and using them as surfaces turns the scheme into something else.\n- Cool blue palettes like this one are the classic case for checking contrast, since light blues fail against white far more often than they look like they would.\n- No preset selector, no transparency and no tokens beyond hex custom properties.\n\nRead as a coastal color scheme, the two blues do the structural work and the two warm notes do the talking. Sand accent tones are what stop a shoreline palette from becoming another cool corporate blue, and giving them the middle of the lightness ramp keeps them between light and shadow rather than at either extreme, which makes them easy to reach for as highlights and hard to confuse with the base of the design.\n\nUse it for travel and hospitality brands, wellness surfaces, anything that should feel like weather and water. Pair it with a deep navy from the shades tools when the layout needs an anchor, and keep the sand hues for emphasis rather than for large fills. The forest generator is the green version of the same preset machinery, the earth-tone generator the warm inland counterpart, and the sunset generator the version of this palette that happens at dusk. Note how much the whole set depends on lightness: bring the same hues down into the 0.35 to 0.55 band and the coastal feeling disappears.",
+    "intro": "The Ocean & Beach preset combines cool and warm hue requests in a fixed order. Regenerate redraws chroma while keeping the five requested lightness levels.",
+    "content": "The ocean beach palette generator uses the Beach preset attached to this route. Its five hue angles are 200, 180, 50, 30 and 220 degrees. That order includes two warm directions between cooler ones, so the result is not an all-blue ocean scale. It is a themed numerical recipe, with no image sampling and no attempt to identify the colors of a specific coastline or beach photograph.\n\nRegenerate is the control for a fresh variation. The first set is created after initialization; the button replaces all five swatches and updates the CSS block underneath them. Copy on a swatch transfers one HEX value, while the CSS block’s Copy transfers five custom-property declarations. This single-preset route does not show the shared component’s Preset selector. There is no upload area, base-color input, beach-location field or count setting.\n\nThe calculations take place in OKLCH. Requested lightness follows 0.55 plus 0.30 times i divided by 4 for the five positions i equals 0 through 4. That gives 0.55, 0.625, 0.70, 0.775 and 0.85. Chroma is drawn separately for each position as 0.08 plus 0.08 times Math.random(). Each request combines those coordinates with its fixed hue, then converts the result to sRGB HEX. Hue angles are not randomized by this preset.\n\nWorked example: controlling all five random draws to 0.5 makes requested chroma 0.12. Executing the tool’s buildPalette function with its imported Beach parameters returns #00858D, #009F8A, #DA8757, #F99888 and #64E0FF. The middle two outputs show the warm part of the sequence. Its copied CSS begins --color-1: #00858D; and includes --color-3: #DA8757;. The example is checked under controlled draws; ordinary Regenerate presses have no seed control to replay it.\n\nThe CSS panel emits positional variables --color-1 through --color-5. It does not emit a gradient or a selector around the declarations. To use them in a stylesheet, insert them inside an appropriate rule and reference the variables from your own properties. If you want a gradient, choose stops deliberately in a gradient tool; simply placing these five declarations in CSS does not paint one. The generator also does not export an image of a sea or sand texture.\n\nSome requested OKLCH coordinates can exceed sRGB, especially when chroma rises at a particular lightness and hue. HEX conversion clips RGB channels, potentially changing the final color’s measured hue and lightness. Consequently, a rising requested L sequence is not a promise that the visible swatches form a perfectly uniform perceptual ramp. There is no gamut indicator or automatic correction that keeps every coordinate of the requests intact.\n\nA beach-themed set supplies candidates rather than accessible foreground/background roles. Warm and cool membership alone does not identify a readable pair or guarantee distinguishable chart categories. Test the final HEX values against the intended backgrounds, and retain labels or other distinctions where color carries meaning. No history, per-slot lock or undo keeps a previous shore-inspired roll. Copy any values worth retaining before regenerating; for a palette anchored to your own photo, this preset has no way to incorporate the file.",
     "howTo": [
-      "Open the page for the initial coastal roll.",
-      "Press Regenerate to re-roll chroma while the coastal hue order and the light ramp stay put.",
-      "Copy the custom-property block, or take individual hex values from the swatches.",
-      "Add a deep neutral from the shade tools before the palette has to carry body text."
+      "Review the initial cool and warm swatches on the Ocean & Beach page.",
+      "Press Regenerate to vary chroma without changing the five preset hue directions.",
+      "Copy an individual HEX or the CSS block, then add a selector when using its declarations in a stylesheet."
     ],
-    "whenToUse": "Use this when the palette should feel light, cool and place-specific — travel, hospitality, wellness and anything marine. The {{earth-tone-palette-generator|earth palette generator}} is the warm inland counterpart, the {{forest-nature-palette-generator|forest palette generator}} the green one, and the {{sunset-palette-generator|sunset palette generator}} the same coast at the end of the day.",
+    "whenToUse": "This preset is useful for its built-in beach sequence. For colors from an actual scene, use {{color-palette-extractor|Color Palette Extractor}}; for CSS made from selected stops, use {{linear-gradient-generator|Linear Gradient Generator}}.",
     "faqs": [
       {
-        "q": "Where do the warm colours fit in the strip?",
-        "a": "In the middle. The hue order runs cool, cool, warm, warm, cool, and lightness rises across it, so the sand accents arrive mid-ramp and the closing blue is the lightest swatch."
+        "q": "Is this Ocean & Beach page the all-blue Ocean preset?",
+        "a": "Its registry component is the Beach preset, with hue angles 200, 180, 50, 30 and 220. Two warm slots are part of the recipe."
       },
       {
-        "q": "Why does the palette have no dark colour?",
-        "a": "Its lightness range starts at 0.55 by design, which keeps the set bright and coastal. Dark tones have to come from elsewhere — the shade tools or a navy from another generator."
+        "q": "Can I enter a beach photograph here?",
+        "a": "The preset generator has no file input. It generates colors from fixed OKLCH hue and lightness settings with random chroma."
       },
       {
-        "q": "What varies when I regenerate?",
-        "a": "Chroma only, rolled between 0.08 and 0.16 per swatch. The hues, their order and the lightness ramp are the preset and never change."
+        "q": "Does the beach CSS output paint a gradient?",
+        "a": "It defines five color variables only, without a selector. Gradient direction, stop positions and the gradient declaration must be created separately."
       },
       {
-        "q": "Do light blues really need contrast checking?",
-        "a": "Yes. Pale, low-chroma blues look darker than they measure, and pairs that seem fine in a mock often fail against white text. Measure the pair rather than trusting the swatch."
-      },
-      {
-        "q": "Can I use the sand colours as surfaces?",
-        "a": "They will work, but the palette stops reading as coastal: the warm notes are there to punctuate two blues rather than to carry the layout."
+        "q": "What stays fixed between Beach regenerations?",
+        "a": "The hue sequence and lightness values 0.55, 0.625, 0.70, 0.775 and 0.85 stay fixed; each chroma draw can change."
       }
+    ],
+    "privacy": "The Beach preset creates its current colors locally in page memory without a photo-upload workflow. Its Copy actions transfer either a single HEX or the displayed CSS declarations to the clipboard.",
+    "keywords": [
+      "ocean beach palette generator"
     ]
   },
   {
     "slug": "forest-nature-palette-generator",
-    "keywords": [
-      "forest nature palette generator",
-      "green color palette",
-      "woodland palette",
-      "deep natural greens"
-    ],
-    "intro": "The forest nature palette generator turns a fixed green run — hues 120, 90, 70, 140 and 40 — into five deep natural greens along a lightness ramp from 0.3 to 0.6.",
-    "content": "The forest nature palette generator is the darkest preset in the themed family, and that is deliberate. Its hues are 120, 90, 70, 140 and 40 — a run that moves from true green through moss and olive to an earthy yellow-green — and its lightness climbs only from 0.3 to 0.6, so the strip lives where greens are dense. The first swatch is close to a canopy shadow, the last is a leaf in light, and the chroma of each is rolled between 0.08 and 0.16 on regenerate.\n\n- Five hues: 120, 90, 70, 140 and 40, in that order.\n- Lightness ramp: 0.3, 0.375, 0.45, 0.525 and 0.6.\n- Chroma: rolled per swatch within 0.08 to 0.16.\n- Output: five hex swatches and a copyable CSS custom-property block.\n\nBecause the ramp starts dark, this green color palette is unusually good at supplying surfaces. Deep green at 0.3 and 0.375 can carry light text, the middle values serve as borders and secondary surfaces, and the two lightest swatches work as accents or as marks on a dark background. That is the opposite of the coastal and light presets, which supply brightness first and leave the shadows to other tools — and it is the reason a woodland palette suits products that are read at night or used outdoors.\n\n- No blue or purple in the run, so the set cannot supply a cool neutral for text or an information colour.\n- The darkest swatches are still not near-black, so a true ink tone has to be added if the layout needs one.\n- Green is the palette's point, which makes it a poor fit for status colours: greens already mean success in most interfaces.\n- No preset selector, no alpha and no gradient output, only the hex tokens.\n\nGreen covers an unusually wide stretch of the visible gamut, spanning more chroma than any other hue family at the same lightness, so a low chroma ceiling is exactly what keeps deep natural greens from turning acidic. Capping chroma between 0.08 and 0.16 also holds every swatch inside the sRGB gamut at these lightness values, which is why the strip prints clean hex values without clipping — a claim the brighter presets cannot always make.\n\nUse it for surfaces in calm, earthy or outdoor products, for botanical branding, and for any interface that should feel like it is used by lamp light rather than by daylight. The earth-tone generator pairs naturally with it for warm accents, the dark-mode generator supplies a cooler near-black when the layout needs one, and the light-mode generator is the place to look if the palette instead has to sit around a bright surface. One caution in the other direction: a green set is a commitment, since most interfaces already use green to mean success, so keep the palette's middle values away from status work. Two of the five — the olive at hue 70 and the yellow-green at 40 — also read as yellowish rather than green at small sizes, so they work better as accents than as the palette's identity.",
+    "intro": "Forest & Nature Palette Generator combines green, yellow and warm hue requests. Its Regenerate button changes chroma rather than choosing a new set of hue directions.",
+    "content": "The forest nature palette generator is a five-slot preset with requested hues 120, 90, 70, 140 and 40 degrees in OKLCH. It includes warm directions alongside green-oriented ones. Those angles belong to this page’s fixed Forest recipe. They are OKLCH directions rather than HSL hue labels, and the resulting colors can include yellow-brown and orange-looking values alongside greens. This page’s lightness endpoints are 0.30 and 0.60, and its chroma range is 0.08 to 0.16.\n\nRegenerate draws a new chroma for every slot. The five swatches show their resulting HEX colors and Copy actions, followed by a CSS section with a Copy button for the complete declaration list. There is just one preset on this route, so no Preset dropdown is visible. Neither a source image nor a base HEX can be entered here, and the number of colors cannot be increased with a control.\n\nFor each position i from 0 to 4, requested lightness is 0.30 plus 0.30 times i divided by 4. The five levels are therefore 0.30, 0.375, 0.45, 0.525 and 0.60. Chroma is calculated as 0.08 plus 0.08 times a random draw. These are OKLCH coordinates, not HSL percentages or RGB channel values. Converting each request to sRGB HEX produces the labels and color fills displayed in the swatches.\n\nWorked example: a controlled call to the tool’s actual buildPalette function, using this route’s imported Forest settings and random draws of 0.5, returns #273400, #5A3B00, #7E4600, #417B34 and #BB6546. Requested chroma is 0.12 for every slot in that check. The first CSS declaration is --color-1: #273400; and the fourth is --color-4: #417B34;. The ordinary interface does not expose a seed that recreates those random draws.\n\nThis output is not a measurement of vegetation or an archive of botanical colors. The title names a theme, not a color classifier that forces every swatch to be green. For example, the checked middle and last colors have warm brown or orange appearances. If you need the actual dominant green in a photo, use image analysis rather than trying to make Regenerate reproduce a material you can see elsewhere.\n\nThe CSS block supplies five custom properties named by position, without wrapping them in :root or assigning semantic roles. Add an appropriate selector when pasting them into a stylesheet. There is no generated forest illustration, texture, gradient or design-token hierarchy beyond those declarations. Copy the whole block before replacing a roll if the combination matters; the component does not save earlier palettes or allow one swatch to be locked while the others change.\n\nDark requested colors do not automatically make safe backgrounds for every light text choice. Contrast depends on the final HEX pair, and the generator performs no contrast or color-vision test. Out-of-sRGB coordinates can also be clipped during HEX conversion, altering their measured lightness, chroma or hue. The page has no gamut warning or print-profile conversion. Evaluate the resulting swatches as screen colors and verify any pair that will carry text, icons or adjacent data categories.",
     "howTo": [
-      "Open the page for the initial forest roll.",
-      "Press Regenerate to re-roll chroma while the green run and the dark ramp stay fixed.",
-      "Copy the CSS block for tokens, or pick individual hex values from the swatches.",
-      "Assign the two darkest swatches to surfaces and the lightest to marks and accents."
+      "Inspect the five Forest & Nature swatches and their position-based CSS variables.",
+      "Select Regenerate to redraw chroma inside the Forest preset’s range.",
+      "Copy the HEX values or CSS declarations you need before replacing the roll."
     ],
-    "whenToUse": "Use this when a palette should feel wooded, quiet and dark rather than bright. The {{earth-tone-palette-generator|earth palette generator}} supplies the warm accents this run lacks, the {{dark-mode-palette-generator|dark mode palette generator}} covers the deeper surfaces a layout may still need, and the {{light-mode-palette-generator|light mode palette generator}} answers the opposite brief.",
+    "whenToUse": "Use this Forest recipe for a themed starting set. {{dominant-color-finder|Dominant Color Finder}} measures a representative color from an uploaded image, while {{contrast-checker|Contrast Checker}} tests an exact pair you select.",
     "faqs": [
       {
-        "q": "Why is this palette darker than the other themed pages?",
-        "a": "Its lightness ramp runs from 0.3 to 0.6 rather than into the 0.7 to 0.85 range, which is what gives it usable surfaces instead of light accents."
+        "q": "Why are some Forest & Nature results brown or orange?",
+        "a": "The preset contains hue directions 90, 70 and 40 as well as 120 and 140. Its theme does not require every result to be green."
       },
       {
-        "q": "Does it include any cool colour?",
-        "a": "No. The run is greens and yellow-greens only, so a cool neutral for text has to come from another tool or from a neutral built off one of these hues."
+        "q": "Which Forest chroma range does this route use?",
+        "a": "The registry imports the Forest preset with chroma 0.08 to 0.16 and lightness 0.30 to 0.60. Regenerate draws within that chroma interval."
       },
       {
-        "q": "What changes on Regenerate?",
-        "a": "Chroma only, rolled between 0.08 and 0.16 for each swatch. Hue order and the lightness ramp are fixed parts of the preset."
+        "q": "Does Forest generation change the hue angles?",
+        "a": "The five angles remain 120, 90, 70, 140 and 40 degrees. Only chroma is redrawn by the regeneration control."
       },
       {
-        "q": "Can I use a green from this set for a success state?",
-        "a": "Better not, unless the whole interface is green. In most products green already communicates success, so a green status colour made from this palette would collide with the brand."
-      },
-      {
-        "q": "Is the lightest green usable as text on the darkest one?",
-        "a": "Probably, since the ramp spans 0.3 to 0.6, but measure it: the contrast checker answers that question properly, and the pair is inside the palette so it is easy to test."
+        "q": "Can the Forest CSS variables identify leaves, bark and soil automatically?",
+        "a": "They are named --color-1 through --color-5 by position. The tool does not inspect objects or assign material names to the results."
       }
+    ],
+    "privacy": "The Forest preset needs no uploaded image and keeps the current generated list in page state. Clipboard copies persist independently of that list when you use Copy.",
+    "keywords": [
+      "forest nature palette generator"
     ]
   },
   {
     "slug": "sunset-palette-generator",
-    "keywords": [
-      "sunset palette generator",
-      "warm gradient palette",
-      "dusk colors",
-      "sunset hues"
-    ],
-    "intro": "The sunset palette generator spreads five dusk hues — 10, 30, 350, 50 and 320 — along a lightness ramp from 0.55 to 0.78, giving a warm gradient palette whose chroma rolls between 0.15 and 0.22.",
-    "content": "A sunset is a gradient before it is a palette, and this preset is built the way the sky looks: a warm red at the bottom of the range, a gold in the middle, and pink at the top. The sunset palette generator uses hues 10, 30, 350, 50 and 320 in that order, raises lightness from 0.55 to 0.78 across the strip, and rolls each swatch's chroma between 0.15 and 0.22 — the most saturated band in the themed family, which is what makes the result read as glowing rather than merely warm.\n\n- Hues: a blood orange at 10, a gold at 30, a rose at 350, a yellow at 50 and a pink-magenta at 320.\n- Lightness: 0.55, 0.6075, 0.665, 0.7225 and 0.78 across the five swatches.\n- Chroma: rolled per swatch in the 0.15 to 0.22 range.\n- Output: five hex swatches and a copyable block of CSS custom properties.\n\nThe ordering is the reason the strip is useful for gradients rather than just for swatches. Hues alternate between the warm and the pink side of red while lightness climbs monotonically, so adjacent swatches blend into one another instead of jumping, and interpolating between them — by hand or with the gradient tools — produces a dusk ramp rather than a colour wheel. That is also why the palette is best judged on a large surface: five related warm hues at close lightness look nearly identical on small chips and unmistakably like a sky at full width. The sunset hues also stay inside one narrow band of the wheel, which is what keeps the ramp coherent rather than rainbow-like.\n\n- No dark tone: the range stops at 0.55, so the palette cannot supply a night sky or a text colour.\n- No cool complement, which makes a pure sunset set hard to use for information design on its own.\n- Warm, saturated colours vibrate against each other when used as adjacent text on a coloured surface; measure any pair before trusting it.\n- No preset selector, no export beyond hex tokens and no gradient string in the CSS block.\n\nRead as a warm gradient palette, the strip has a second use beyond swatches: five values along a rising ramp are enough for the gradient tools to interpolate into as many steps as a surface needs. Dusk colors also carry a shorthand no other preset does — the set reads as an ending, which suits launch imagery, seasonal sections and surfaces meant to feel like a moment rather than a brand.\n\nUse it for hero surfaces, seasonal campaigns and anything that should feel like late light — and pair it with a deep ink for text, because the whole strip is too bright to carry type. Where a gradient is the actual goal, take the five values into the gradient tools and let them interpolate the ramp; where the palette has to read as daylight rather than dusk, the beach generator is the cool counterpart and the light-mode generator covers the bright end. Keep the five values with any surface that used them: the combination is easy to reproduce and very hard to remember.",
+    "intro": "Sunset Palette Generator requests warm and magenta hue directions along a fixed lightness ladder. It outputs five HEX swatches and matching CSS variables rather than a gradient.",
+    "content": "The sunset palette generator uses hue requests 10, 30, 350, 50 and 320 degrees in OKLCH. Its five positions climb a requested lightness ramp from 0.55 to 0.78, while each color’s chroma is drawn within 0.15 to 0.22. This is a theme preset, not an analysis of the sky at a chosen place or time. There is no date, location, photograph or weather input behind the Sunset label.\n\nUse Regenerate to request a new variation. The button redraws chroma values for all five positions, updating both the swatches and CSS section. A Copy button on each swatch transfers that HEX; Copy below the CSS transfers all five declarations. The single-preset route hides the shared Preset selector. It offers no hue editor, lightness slider, palette-size control or base-color field, so it cannot be anchored to a particular orange or pink you supply.\n\nThe underlying buildPalette method assigns L as 0.55 plus 0.23 times i divided by 4. For positions 0 through 4, those levels are 0.55, 0.6075, 0.665, 0.7225 and 0.78. Chroma is 0.15 plus 0.07 times Math.random(). Each fixed hue combines with its assigned L and drawn C to form an OKLCH request, which is converted to a six-digit sRGB HEX value. No HSL interpolation or pixel sampling is involved.\n\nWorked example: controlling the five random draws to 0.5 yields chroma 0.185. Running the tool’s own buildPalette with the imported Sunset preset returns #C43058, #DB4938, #E35AA3, #FD7B16 and #EA8CFF. Its CSS contains --color-2: #DB4938; and --color-5: #EA8CFF; in their corresponding positions. These checked results are one controlled example; pressing Regenerate ordinarily chooses new draws, with no visible seed control for replaying that example.\n\nThe output is a list of colors rather than a painted gradient. Its CSS panel contains declarations --color-1 through --color-5 without a selector or background property. Wrap the declarations in the rule you intend to use. If you want the colors to blend across a surface, choose actual gradient stops and positions in a gradient generator. The order here follows the preset’s hue sequence and assigned lightness steps, not an automatic search for smooth RGB transitions.\n\nBecause the requests are fairly high in chroma, some may fall outside sRGB. HEX formatting clips channels instead of preserving every requested OKLCH coordinate. A final swatch can have a changed measured hue, lightness or chroma, and adjacent colors need not look evenly spaced. The page does not report clipping or offer a method to fit all five requests into gamut together. The final HEX values are the colors you can reproduce in ordinary CSS.\n\nSunset-inspired colors are not automatically readable on one another, and the generator does not choose text companions or test a contrast threshold. Check any foreground/background combination you select rather than inferring safety from a bright-looking preview. There is no lock, undo, saved roll or image export on this page. Copy useful values before regenerating; the CSS block can preserve the whole group externally, but the component itself will not recall the preceding palette.",
     "howTo": [
-      "Open the page for the initial dusk roll.",
-      "Press Regenerate to re-roll chroma while the hue order and the rising ramp stay fixed.",
-      "Copy the CSS block for tokens, or take the hex values across to the gradient tools.",
-      "Add a dark ink colour separately, since nothing in this strip can carry text."
+      "Review the initial Sunset swatches and CSS declarations.",
+      "Press Regenerate to change chroma across the fixed hue and lightness recipe.",
+      "Copy a color or the CSS list; use a separate gradient tool if you need a painted transition."
     ],
-    "whenToUse": "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The gradient interpolator turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
+    "whenToUse": "Use Sunset for its fixed warm/magenta directions. {{linear-gradient-generator|Linear Gradient Generator}} can build a gradient from chosen colors, and {{ocean-beach-palette-generator|Ocean & Beach Palette Generator}} provides a different themed sequence.",
     "faqs": [
       {
-        "q": "Why is the hue order so mixed rather than simply warm-first?",
-        "a": "It alternates across the warm and pink sides of red while lightness climbs, which is what lets neighbouring swatches blend into a dusk gradient instead of jumping between families."
+        "q": "Does Sunset generate a time-specific sky palette?",
+        "a": "It uses fixed hue angles and lightness levels with random chroma. There are no location, date or weather controls."
       },
       {
-        "q": "What is the highest chroma in the themed presets?",
-        "a": "This one, at 0.22, with the earth and forest presets well below it. Saturation is what makes the set read as glowing light rather than as warm earth."
+        "q": "What chroma does the checked Sunset example use?",
+        "a": "Controlled draws of 0.5 request C 0.185, the midpoint of this preset’s 0.15 to 0.22 interval."
       },
       {
-        "q": "Can any of these colours carry text?",
-        "a": "None of them comfortably: the whole ramp is bright and saturated. Use the set for surfaces and artwork, and pair it with a deep ink for anything that must be read."
+        "q": "Why is there no background gradient in Sunset’s CSS block?",
+        "a": "The generated block only declares --color-1 through --color-5. A selector and any gradient property must be supplied separately."
       },
       {
-        "q": "Does the CSS output include a gradient?",
-        "a": "No, it writes hex custom properties only. The values can be pasted into the gradient tools when an actual ramp is what the design needs."
-      },
-      {
-        "q": "What varies between regenerates?",
-        "a": "Chroma per swatch, inside the 0.15 to 0.22 band. The sunset hues, their order and the rising lightness are fixed by the preset."
+        "q": "Can I preserve a Sunset color while regenerating its neighbors?",
+        "a": "Regenerate replaces the five chroma draws together. The page has no swatch lock, so copy a keeper before generating again."
       }
+    ],
+    "privacy": "Sunset generation computes a five-color list in the current page and does not retain previous rolls. Using Copy exports selected text to the clipboard rather than saving a palette in this component.",
+    "keywords": [
+      "sunset palette generator"
     ]
   }
 ]

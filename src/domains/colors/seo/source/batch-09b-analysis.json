@@ -41,42 +41,35 @@
   },
   {
     "slug": "brand-color-extractor",
-    "keywords": [
-      "brand color extractor",
-      "extract colors from a logo",
-      "get brand colors from an image",
-      "dominant colors from an image"
-    ],
-    "intro": "The brand color extractor pulls the dominant colors out of a logo or screenshot and presents them as a copyable palette you can start a brand system from.",
-    "content": "The brand color extractor reads an image you provide and returns its dominant colors as a palette you can copy. Upload a logo, a screenshot or a photograph, and the tool samples the pixels and groups them into clusters, then shows each cluster as a swatch with its hex value. It is the fastest way to answer the practical question of what colors an existing brand actually uses, without opening a design application or sampling pixels by hand.\n\n- The clustering is a k-means pass over the sampled pixels.\n- The image is scaled down first so the analysis stays fast and so large flat regions do not overwhelm the statistics, then the pixels are repeatedly assigned to the nearest of a set of cluster centers and the centers are recomputed until they settle.\n- Each final center is a color that represents a meaningful portion of the image.\n- The colors slider controls how many clusters the tool looks for, so you can ask for a tight, opinionated palette or a broader survey.\n\nThat slider is the most useful control and the one to spend time on. Asking for two colors from a logo with a primary and a background usually returns exactly those, cleanly separated. Asking for sixteen from the same image will split near-identical shades into separate swatches and start reporting anti-aliasing artefacts and gradients as if they were colours. A good rule is to start low, inspect the result, and only raise the count if a colour you can clearly see in the image is missing from the palette.\n\n- Two honest limitations are worth stating.\n- First, the extraction ignores transparency, so pixels that are mostly transparent are skipped and a logo on a transparent background may lose colours that only exist at low opacity.\n- Second, the palette is a statistical summary, not a specification: it tells you what colours are present and roughly how common they are, but it cannot tell you which one is the brand's intentional primary.\n- The ordering reflects how much of the image each cluster covers, so a large white background will usually dominate, and you will often want to skim past it to find the accents.\n\nIn practice the tool is a starting point for recreating or documenting a visual identity. Extract the colors, then verify the important ones by checking a flat region of the source rather than trusting a swatch that may have averaged two similar tones. For accessibility work, the extracted palette is the input, not the answer: run the key pairs through a contrast checker before you build UI on top of them. Everything runs locally in the browser, so sensitive logos and unreleased screenshots never leave your machine.\n\nThe common use is to extract colors from a logo you have been handed as an image rather than as a specification, or to get brand colors from an image of an existing page. It also answers the broader question of what the dominant colors from an image are, which is useful when a photograph, not a logo, is setting the mood of a design.",
+    "intro": "Brand Color Extractor samples an uploaded image and clusters its colors. It reports representative HEX centers rather than looking up a brand guide or identifying an organization.",
+    "content": "The brand color extractor analyzes a logo, screenshot or other image you supply. It uses the same extraction component as the general image palette tool, with Colors controlling a requested group of 2 through 16 centers. The initial count is 8. A Brand label does not mean the tool recognizes an organization, checks a trademark or retrieves approved colors from a company’s website or design documentation.\n\nLoad a file through Drop an image here, or click to upload. The browser must be able to decode it as an image; the dropzone advertises PNG, JPG, WebP and GIF and checks the first file only. Once loaded, the page shows its preview, a Colors slider and Extracted palette. Changing the slider recalculates the centers. Use each swatch’s Copy button for a HEX value, or Replace image to choose a different source file.\n\nBefore clustering, the image is reduced to a canvas with its longest dimension no greater than 80 pixels, retaining at least one pixel in each dimension. Pixels whose alpha is below 128 are excluded. The RGB bytes of the remaining pixels enter a k-means procedure. Alpha is neither clustered nor copied into the resulting six-digit HEX values, so transparent logo edges are not represented as full RGBA samples in the output.\n\nInitial centers are chosen at evenly spaced offsets through the sampled pixel array. Eight assignment-and-mean-update iterations use squared Euclidean RGB distance. Each nonempty cluster’s channel averages become its updated center; an empty cluster keeps its prior center. Center channels are rounded at the end. The method has no knowledge of which pixels belong to a logo’s primary symbol, wordmark, background or antialiased outline.\n\nWorked example: supply a small opaque two-by-two logo test image with a red first row and blue second row, then set Colors to 2. Calling the actual extraction functions on its sampled RGB data returns #FF0000 and #0000FF. This known-input check avoids compression and resizing. A screenshot of the same colors at a different scale or with antialiasing can produce additional intermediate center values, especially when the requested count stays at 8.\n\nCentroids are representative averages and need not be exact source pixels. The returned order is not a ranking by brand importance or pixel coverage. Duplicate centers are possible when the image has fewer meaningful color groups than the requested count, and an image containing only excluded transparent pixels can yield no palette. There are no percentages, role names, official-value badges or export of a complete brand guide. Copying one swatch transfers one center rather than the whole image’s palette.\n\nFor an exact approved brand value, compare against the owner’s actual reference material instead of treating a compressed screenshot’s centroid as authoritative. Crop or prepare the intended source externally when unrelated backgrounds dominate; this interface has no crop or region-selection control. The tool also does not test text contrast or generate accessible roles from the centers. Record useful values before replacing the file or changing Colors, because there is no saved extraction history, multi-file workspace or undo list on this page.",
     "howTo": [
-      "Drop a logo, screenshot or photograph onto the upload area.",
-      "Start with a low colors count and raise it only if a visible color is missing.",
-      "Inspect the swatches and identify which ones are intentional brand colors.",
-      "Copy the hex values you want to keep and verify key text pairs for contrast."
+      "Choose the logo or screenshot using the upload area.",
+      "Set Colors to the number of RGB centers you want to inspect.",
+      "Copy relevant values from Extracted palette and compare them with any authoritative brand reference you already have."
     ],
-    "whenToUse": "Use this extractor when you want to discover the colors already present in a logo or screenshot. Use the palette from image tool when you want a clean, evenly distributed palette to design with, and a contrast checker when you need to validate the extracted colors for text. The {{color-palette-extractor|palette extractor}} and the {{dominant-color-finder|dominant color finder}} answer the same question with different shapes — a set and a single value — and the palette importer takes a list back in by hand.",
+    "whenToUse": "Use this extractor for supplied brand imagery. {{pixel-color-picker|Pixel Color Picker}} reads a specific coordinate, while {{brand-palette-generator|Brand Palette Generator}} creates unrelated suggestions from typed name characters.",
     "faqs": [
       {
-        "q": "How many colors can it find?",
-        "a": "Between two and sixteen, controlled by the colors slider. Lower counts give cleaner, more intentional palettes; higher counts start to include anti-aliasing and gradient artefacts."
+        "q": "Does Brand Color Extractor confirm official logo colors?",
+        "a": "It clusters sampled pixels from the supplied file. It does not consult an organization’s brand documentation or verify whether a HEX center is approved."
       },
       {
-        "q": "Why is white often the first swatch?",
-        "a": "Clusters are ordered by how much of the image they cover. A large background, frequently white, occupies the most pixels, so it usually dominates the list."
+        "q": "Does the extractor distinguish the wordmark from its background?",
+        "a": "There is no semantic object separation. All retained sample pixels participate in the RGB clustering."
       },
       {
-        "q": "Does transparency affect the result?",
-        "a": "Pixels that are mostly transparent are skipped during sampling, so a logo on a transparent background may not report colors that only exist at low opacity."
+        "q": "Why can a screenshot yield colors absent from the original logo artwork?",
+        "a": "Scaling, compression and antialiasing change sampled pixels, and centroid averaging can create representative colors that are not exact original pixels."
       },
       {
-        "q": "Is my image uploaded anywhere?",
-        "a": "No. Sampling and clustering run entirely in your browser; the file is never sent to a server."
-      },
-      {
-        "q": "Does it handle transparent logos?",
-        "a": "Mostly transparent pixels are skipped, so a logo with a soft alpha edge yields its visible content rather than a muddied set, and there is no alpha channel in the output. The count slider is the other control to watch: asking for two colours from a busy image merges distinct areas into one entry."
+        "q": "Can I crop a brand image inside the extractor?",
+        "a": "The component has no crop or region-selection tool. It processes the selected file’s reduced canvas as a whole."
       }
+    ],
+    "privacy": "The supplied brand image is decoded in the browser and sampled through a local canvas. This extractor does not call a brand-recognition or file-upload service; swatch Copy writes the chosen HEX center to the clipboard.",
+    "keywords": [
+      "brand color extractor"
     ]
   },
   {
@@ -240,83 +233,68 @@
   },
   {
     "slug": "color-histogram",
-    "keywords": [
-      "color histogram",
-      "image color histogram",
-      "rgb histogram generator",
-      "analyze image colors"
-    ],
-    "intro": "The color histogram charts how an image's pixels are distributed across the red, green and blue channels, with one bucket per value, so you can read exposure and color balance at a glance.",
-    "content": "- The color histogram reads an image you upload and charts how its pixels are distributed across the red, green and blue channels.\n- Each channel gets its own bar chart with two hundred and fifty-six buckets, one for every possible value, so you can see at a glance whether an image is dark and clipped, bright and blown out, or spread comfortably across the range.\n- It is the diagnostic you want before color-correcting a photograph, or before deciding whether a scanned document is usable.\n\nA histogram is a count, not a picture. The horizontal axis runs from the darkest value to the lightest and the vertical axis shows how many pixels fall into each bucket, scaled so the tallest bar fills the chart. Because the three channels are drawn separately, a color cast is easy to spot: if the red distribution sits noticeably to the right of the blue, the image is warm, and a green curve pushed toward the shadows suggests too much magenta in the midtones.\n\nReading an image color histogram well takes a little practice. A healthy exposure usually shows a broad, roughly bell-shaped spread that reaches both ends without piling up against either wall. A spike pressed against the far left means crushed shadows with lost detail; a spike on the right means clipped highlights that cannot be recovered. A single tall, narrow spike in the middle often indicates a flat, low-contrast image, or a large area of uniform color such as a studio backdrop.\n\n- The tool scales the image down before sampling, so very large files stay responsive, and pixels that are mostly transparent are skipped.\n- That matters for the common case of a logo with a soft alpha edge, which would otherwise distort the counts with invisible areas.\n- If a histogram looks strange, transparency is usually the reason rather than a bug: an image with a large transparent region is charting only its visible pixels.\n\nAs an rgb histogram generator it complements the palette tools elsewhere in this section. A palette extractor answers which colors an image contains; the histogram answers how those colors are distributed and whether the tonal range is healthy. Reach for it when you want to analyze image colors rather than name them, and remember it measures the whole frame rather than pointing at a region, so it works best alongside your eyes rather than as a replacement for them.\n\nA histogram is also worth reading in pairs. Compare the charts for two frames from the same shoot, or for a brand color alongside its photographic rendering, and the difference in spread tells you more than either chart alone. If one image crowds both ends of the range and the other sits comfortably inside it, the first has been pushed harder in editing and will be harder to match. Because the tool samples every visible pixel, it also quietly flags images that are effectively single tone: a chart with one dominant spike and very little else is a flat graphic or a silhouette rather than a photograph, and it will not respond to tonal adjustments the way a photograph does.",
+    "intro": "Color Histogram counts sampled red, green and blue byte values independently. It renders channel bars rather than extracting named colors or a combined hue distribution.",
+    "content": "The color histogram tool displays three channel charts after an image is selected: R channel, G channel and B channel. Each chart has 256 bins corresponding to channel byte values from zero through 255. The charts count channels independently, so they do not directly identify which red, green and blue values occurred together as complete pixel colors. This is a frequency view rather than a palette or a list of HEX swatches.\n\nStart the histogram by choosing a source at Drop an image here, or click to upload. The dropzone checks image type and browser decodability for the first file. The charts appear after sampling, and Replace image returns to choosing a source. There are no bin-count controls, mode selectors, per-channel checkboxes, tooltip inspectors or Copy/download actions. The component does not present a separate Generate button, image editor or color-picker cursor.\n\nThe imageFileToPixels helper reduces the source to at most 200 pixels on the longest dimension, rounding canvas dimensions and keeping each at least one pixel. It omits samples whose alpha is below 128. For every retained pixel [r, g, b], the code increments r[r], g[g] and b[b] in three separate 256-element count arrays. It does not transform into HSL, OKLCH or linear-light luminance before making these channel histograms.\n\nWorked example: provide a small opaque two-pixel image containing red #FF0000 and blue #0000FF. Running the actual histogram effect increments red bins 0 and 255 once each, green bin 0 twice, and blue bins 0 and 255 once each. All other bins remain zero. This checked input shows why a green-channel spike at zero does not mean the image contains a green object: both pixels simply have zero in their green channel.\n\nBar heights share a single denominator equal to the largest count across all three channel arrays, with a minimum of one. Each SVG chart uses height 80 in its coordinate system and sets a bin’s bar height to 80 times its count divided by that shared maximum. In the two-pixel example, green’s bin-zero bar reaches 80 while each populated red and blue bar reaches 40. The component’s responsive layout controls the displayed screen size of those charts.\n\nCounts refer to the reduced retained sample, not necessarily every pixel of the full-resolution original. Resizing and source compression can change the distribution, and transparent pixels below the cutoff do not contribute. If no pixels remain, the arrays contain zeros and the shared denominator stays at least one, yielding empty bars rather than a meaningful color profile. There is no transparent-pixel count, frequency table or percent-coverage readout to supplement the charts.\n\nThe plots do not provide an exposure diagnosis, print profile, white-balance recommendation or accessibility result. A spike at a channel value alone cannot establish a dominant full RGB color because the channel correlation is not shown. Use an actual dominant-color or palette tool for representative HEX values. This route does not store previous histograms, compare two files or export chart data. Keep the source image if you need to reproduce the display later; Replace image changes the working source without a history panel.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Read the three charts: each channel runs from darkest to lightest along the horizontal axis.",
-      "Look for a broad spread that reaches both ends when judging exposure.",
-      "Upload a second frame to compare two charts side by side."
+      "Select a decodable image through the upload area.",
+      "Inspect the separate R, G and B bin distributions, remembering that counts share one maximum scale.",
+      "Choose Replace image to inspect another source; there is no chart-data export control."
     ],
-    "whenToUse": "Use the histogram to judge exposure and color balance before corrections. Use the palette from image tool to extract the colors themselves, and the dominant color finder when you need a single representative value. A palette tool such as the {{color-palette-extractor|palette extractor}} or the {{dominant-color-finder|dominant color finder}} answers which colours are present, which is a different question from how they are distributed.",
+    "whenToUse": "Use histograms for channel distributions. {{dominant-color-finder|Dominant Color Finder}} returns a full RGB representative, while {{color-palette-extractor|Color Palette Extractor}} clusters several representative colors. {{color-replacer|Color Replacer}} is a separate target-matching operation rather than a bin counter.",
     "faqs": [
       {
-        "q": "What do the axes represent?",
-        "a": "The horizontal axis runs from the darkest to the lightest value and the vertical axis shows how many pixels fall in each bucket, scaled to the tallest bar."
+        "q": "Do all three histogram charts use independent height scales?",
+        "a": "They use one maximum count across the combined R, G and B arrays, so bar heights can be compared between channels."
       },
       {
-        "q": "What does a spike at the edge mean?",
-        "a": "A spike at the left means crushed shadows and a spike at the right means clipped highlights. Detail in those regions cannot be recovered by editing."
+        "q": "Why can the green chart spike at zero in a red-and-blue image?",
+        "a": "Both red and blue pixels can have a green byte of zero. The chart counts that channel value rather than green-colored objects."
       },
       {
-        "q": "Why is each channel drawn separately?",
-        "a": "Separate curves make a color cast visible. If one channel sits noticeably to a side, the image is tinted in that direction."
+        "q": "Does the histogram count every original-resolution pixel?",
+        "a": "The helper samples a canvas limited to 200 pixels on its long side and omits alpha values below 128."
       },
       {
-        "q": "Does it handle transparent PNGs?",
-        "a": "Mostly transparent pixels are skipped when sampling, so a logo with soft edges charts only its visible content."
-      },
-      {
-        "q": "Does the chart tell me whether an image is correctly exposed?",
-        "a": "No. It counts and plots how pixels are distributed across the red, green and blue channels; whether that distribution is right depends on the image's intent, and no target, warning or verdict is offered. Very large files are scaled down before sampling, so the counts describe a reduced read of the image."
+        "q": "Can I copy a histogram’s numerical bin table?",
+        "a": "The component renders SVG bars and Replace image only. It has no count-table, Copy or data-download interface."
       }
+    ],
+    "privacy": "Histogram counts are computed from a browser canvas sample of the selected file. The chart component has no image-upload API, saved histogram history or clipboard/export control.",
+    "keywords": [
+      "color histogram"
     ]
   },
   {
     "slug": "dominant-color-finder",
-    "keywords": [
-      "dominant color finder",
-      "find dominant color of image",
-      "extract dominant color",
-      "image dominant color",
-      "most common color in image"
-    ],
-    "intro": "The dominant color finder extracts the single most common color from an image by counting its pixels into quantised buckets and returning the mean of the largest one.",
-    "content": "- The dominant color finder is a one-drop tool.\n- Upload an image and it returns a single swatch labelled Dominant, with the hex value underneath and a copy button beside it.\n- A Replace image button resets the state so another file can be measured.\n- There are no settings to adjust, because the question — what colour does this image mostly consist of — has one answer.\n\nGetting that answer right is more interesting than it sounds, because there are two plausible readings of the phrase and they behave very differently when you set out to find dominant color of image data. One is to average every pixel. That is easy, and it is usually wrong for the purpose: averaging a photograph blends the sky, the subject and the shadows into a muddy mid-tone that appears nowhere in the picture. The other reading, which is what this tool does, is to count how much of the image each colour occupies and return the most popular one.\n\nThe counting is done by quantising. Each channel is reduced to five bits — thirty-two levels instead of two hundred and fifty-six — and every pixel is filed into a bucket keyed by its quantised colour. The largest bucket wins, and the swatch shows the mean of the actual pixel values that landed there, so the result is a true colour from the image rather than the coarse centre of a bucket. Quantising matters for a practical reason: without it, a photograph with smooth gradients would spread its pixels across thousands of near-identical values and no single bucket would represent anything. With it, visually identical colours are treated as identical, which is what the eye does anyway.\n\nTwo details of the sampling are worth knowing. The image is downscaled before it is read, which averages fine detail away and makes the counting fast — so the answer reflects the image as a whole rather than the sharpest texture within it. And pixels that are more than half transparent are skipped entirely, which is why a fully transparent image produces a message instead of a colour; nothing was sampled. Partially transparent areas are read at their stated colour, so a logo with soft edges will be judged on its opaque body.\n\nThe usual workflow is to measure first and design second. Run a photograph through the tool to extract dominant color for a card, a banner or a background tint — the image dominant color is usually a better basis for the surrounding interface than a colour picked by eye — and then build outward from that value — a border, a tinted background panel or an accent — so the page and the image agree without the colour being picked by eye. It is equally useful in reverse for checking a delivery: a brand shot that returns a muddy grey rather than the intended green tells you the composition has more background than subject.\n\n- Where it stops: one colour, not a palette, so a photograph with two equally weighted themes will report whichever narrowly wins.\n- There is no cropping or region selection, so a large border or letterbox band can dominate the count.\n- And the result is a screen-sampled approximation, not a colour-managed measurement of the original file.\n- For the common case — grabbing the most common color in image content, in one upload — this is the shortest path from an image to its dominant color, and the one that most reliably matches what a person would name if asked what colour the picture is.",
+    "intro": "Dominant Color Finder counts nearby sampled RGB values into buckets. It returns the mean of the most populated bucket rather than averaging the whole image.",
+    "content": "The dominant color finder returns one representative HEX from an uploaded image. It groups nearby sampled RGB pixels, selects the group with the largest count, and averages only that group’s channels. This distinguishes its result from an average of every image pixel, which can blend unrelated large color regions into a color that represents neither. The output appears as a Dominant swatch with Copy.\n\nChoose a file using Drop an image here, or click to upload. The dropzone validates its type and decodability before processing the first selected image. A successful sample produces the result automatically, without a Generate button. Replace image returns to selecting a source. The page has no color-count slider, region selector, exact-pixel cursor or percentage threshold for dominance. It is a one-color analysis rather than a full palette editor.\n\nThe sampling helper draws the image into a canvas with a longest dimension of at most 100 pixels. Rounded dimensions are kept at least one pixel, and pixels whose alpha is below 128 are omitted. Each retained RGB triplet is assigned to a bucket by shifting each byte right by three bits, giving 32 levels per channel. This groups nearby byte values before counting, rather than requiring exact equality between every pixel.\n\nFor the winning bucket, the helper sums its original red, green and blue bytes and divides each sum by the bucket’s population. It rounds the means and formats them with rgbToHex. The result is not necessarily an exact source pixel, since several nearby values can contribute to a bucket mean. No perceptual OKLCH distance, clustering iteration or color-name database participates in this particular method.\n\nWorked example: use a small opaque image with sampled pixels red #FF0000, red #FF0000 and blue #0000FF. Running dominantColor on those triplets returns [255, 0, 0], and HEX conversion gives #FF0000. The red bucket has two members while blue has one. A whole-image average would instead mix red and blue, demonstrating why this checked result reports the prevalent group rather than the overall arithmetic mean.\n\nIf buckets tie in population, the implementation retains the first bucket encountered with that winning count; it does not apply a brightness, hue or semantic preference to break the tie. Large images can change after downsampling, and antialiased or compressed edges affect the sample. A background covering most of the retained sample can win even when a small foreground object is visually important. There is no object-recognition or background-removal stage.\n\nWhen no retained pixels exist, the tool displays No opaque pixels found in this image. Despite that label, the cutoff retains alpha 128 through 255, so partially transparent samples can contribute alongside fully opaque ones. The component does not report coverage percentage, runner-up buckets, a histogram or contrast. Copy transfers the single result HEX rather than a complete analysis report. Keep the source and chosen use context when adopting the color, because dominance alone does not establish a safe text pairing or a brand’s approved value, and this page retains no history of analyzed files.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Read the single swatch and its hex — the bucket covering the most area wins, so the answer is the colour the image is most made of.",
-      "Reach for the palette extractor when the image has more than one theme.",
-      "Use the value as the base for a scheme rather than as a finished decision."
+      "Upload the image whose prevalent sampled color group you want to find.",
+      "Read the Dominant swatch, or the empty-sample message for excluded transparent input.",
+      "Press Copy for its HEX or Replace image for a different source."
     ],
-    "whenToUse": "Use this when you want one representative colour from an image — to tint a card, blend a photograph into a layout, or check what an image actually consists of. Use the image colour picker for sampling a specific spot, and a palette extractor when you need the image's several main colours instead of one. When a set rather than a single answer is wanted, the {{color-palette-extractor|palette extractor}} returns a whole palette and the {{color-histogram|color histogram}} shows the distribution behind it — and once the dominant colour is found, the {{color-replacer|color replacer}} is what swaps it for a different value across the image.",
+    "whenToUse": "Use dominance for one prevalent group. {{color-histogram|Color Histogram}} shows separate channel distributions, and {{color-palette-extractor|Color Palette Extractor}} supplies several RGB centers rather than one winning bucket.",
     "faqs": [
       {
-        "q": "Is the dominant colour the same as the average colour?",
-        "a": "No, and that is the difference that matters. An average blends every pixel into a mid-tone that need not appear in the image; the dominant colour is whichever colour covers the most area."
+        "q": "Is Dominant Color Finder the average of the entire image?",
+        "a": "It averages only the most populated 5-bit RGB bucket. Other buckets do not contribute to that result."
       },
       {
-        "q": "How many colours are considered?",
-        "a": "Each channel is quantised to 32 levels, giving roughly 32,000 distinct buckets. Similar shades count as the same colour, which is what makes the most popular one meaningful."
+        "q": "Can a large background win over a small logo or object?",
+        "a": "All retained pixels are counted without object recognition. A large background region can therefore supply the dominant bucket."
       },
       {
-        "q": "Can I pick a region of the image?",
-        "a": "No. The whole image is sampled, so a large background or border will influence the result. Crop the image first if only part of it matters."
+        "q": "How are equally populated dominant buckets resolved?",
+        "a": "The first encountered bucket with the winning population remains selected. There is no additional hue or brightness tie-breaker."
       },
       {
-        "q": "Why did I get a message instead of a colour?",
-        "a": "The image had no pixels that were at least half opaque, so there was nothing to count. Fully transparent PNGs are the usual cause."
-      },
-      {
-        "q": "What if an image has two equally dominant colours?",
-        "a": "It returns one value, not a palette: the largest histogram bucket wins and its mean is reported, so a border or letterbox band can dominate the answer. There is no cropping or region selection to exclude it, and a fully transparent image reports that no opaque pixels were found."
+        "q": "Why is the dominant HEX not always an exact pixel value?",
+        "a": "The winning bucket can contain nearby RGB values, and its channel means are rounded to create the reported representative."
       }
+    ],
+    "privacy": "Dominance is calculated from a locally decoded image sample without a remote color-analysis request. Copy exports the one resulting HEX; analyzed-file history and coverage reports are not stored by this component.",
+    "keywords": [
+      "dominant color finder"
     ]
   },
   {

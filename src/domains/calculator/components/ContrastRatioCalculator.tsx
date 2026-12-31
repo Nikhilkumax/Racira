@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 import { useState, useEffect } from "react";
 import Breadcrumb from "@/components/Breadcrumb";
 import AdPlaceholder from "@/components/AdPlaceholder";
@@ -50,7 +51,7 @@ function calcContrast(fgHex: string, bgHex: string): ContrastResult | null {
   const lighter = Math.max(fgLum, bgLum);
   const darker = Math.min(fgLum, bgLum);
   const ratio = (lighter + 0.05) / (darker + 0.05);
-  const r = parseFloat(ratio.toFixed(2));
+  const r = ratio;
   const aaNormal = r >= 4.5;
   const aaLarge = r >= 3.0;
   const aaaNormal = r >= 7.0;
@@ -60,14 +61,14 @@ function calcContrast(fgHex: string, bgHex: string): ContrastResult | null {
   const breakdown = [
     { label: `Foreground (${f(fgHex)}) Relative Luminance`, value: fgLum.toFixed(4) },
     { label: `Background (${f(bgHex)}) Relative Luminance`, value: bgLum.toFixed(4) },
-    { label: "Contrast Ratio", value: `${r}:1` },
+    { label: "Contrast Ratio", value: `${formatContrastRatio(r)}:1` },
     { label: "WCAG AA — Normal Text (4.5:1)", value: aaNormal ? "PASS" : "FAIL" },
     { label: "WCAG AA — Large Text (3.0:1)", value: aaLarge ? "PASS" : "FAIL" },
     { label: "WCAG AAA — Normal Text (7.0:1)", value: aaaNormal ? "PASS" : "FAIL" },
     { label: "WCAG AAA — Large Text (4.5:1)", value: aaaLarge ? "PASS" : "FAIL" },
   ];
   const summaryStats = [
-    { label: "Contrast Ratio", value: `${r}:1` },
+    { label: "Contrast Ratio", value: `${formatContrastRatio(r)}:1` },
     { label: "FG Luminance", value: fgLum.toFixed(4) },
     { label: "BG Luminance", value: bgLum.toFixed(4) },
     { label: "AA Normal Text", value: aaNormal ? "PASS" : "FAIL" },
@@ -194,7 +195,7 @@ export default function ContrastRatioCalculator() {
             {result && (<>
               <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5">
                 <div className={`text-xs font-bold uppercase tracking-wider mb-1 ${selectedPass ? "text-emerald-600" : "text-red-500"}`}>Contrast Ratio</div>
-                <div className="text-4xl font-extrabold tracking-tight">{result.ratio}:1</div>
+                <div className="text-4xl font-extrabold tracking-tight">{formatContrastRatio(result.ratio)}:1</div>
                 <div className="text-sm text-muted-foreground mt-1">
                   {level.toUpperCase()} {textType === "large" ? "Large Text" : "Normal Text"}: <span className={`font-bold ${selectedPass ? "text-emerald-600" : "text-red-500"}`}>{selectedPass ? "PASS" : "FAIL"}</span> · #${result.fgHex} on #${result.bgHex}
                 </div>

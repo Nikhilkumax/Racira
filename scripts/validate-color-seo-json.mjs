@@ -126,12 +126,16 @@ for (const { file, tool } of allTools) {
   if (!tool.intro || !tool.intro.trim()) errors.push(`${slug}: missing intro`);
   if (!tool.content || !tool.content.trim()) errors.push(`${slug}: missing content`);
   if (!tool.whenToUse || !tool.whenToUse.trim()) errors.push(`${slug}: missing whenToUse`);
+  if (tool.privacy !== undefined && (typeof tool.privacy !== "string" || !tool.privacy.trim())) {
+    errors.push(`${slug}: privacy must be a non-empty string when supplied`);
+  }
 
   // ── no emphasis markup anywhere ────────────────────────────────────────────
   const allText = [
     tool.intro,
     tool.content,
     tool.whenToUse,
+    tool.privacy,
     ...(tool.keywords || []),
     ...(tool.howTo || []).map((h) => (typeof h === "string" ? h : h?.step)),
     ...(tool.faqs || []).flatMap((f) => [f?.q, f?.a]),
@@ -148,6 +152,7 @@ for (const { file, tool } of allTools) {
   const linkable = [
     ["intro", tool.intro],
     ["content", tool.content],
+    ["privacy", tool.privacy],
     ...(tool.howTo || []).map((h, i) => [`howTo[${i}]`, typeof h === "string" ? h : h?.step]),
     ...(tool.faqs || []).flatMap((f, i) => [[`faqs[${i}].q`, f?.q], [`faqs[${i}].a`, f?.a]]),
   ];

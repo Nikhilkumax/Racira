@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, RefTable, Res, ResBox, Sel, fmtTrim } from "../ui";
@@ -34,7 +35,7 @@ export default function WcagFontSizeChecker() {
   ];
 
   const checks = [
-    { name: "AA contrast (1.4.3)", pass: Number.isFinite(r) && r >= aa, detail: `needs ${aa}:1 — you have ${Number.isFinite(r) ? fmtTrim(r, 2) : "—"}:1` },
+    { name: "AA contrast (1.4.3)", pass: Number.isFinite(r) && r >= aa, detail: `needs ${aa}:1 — you have ${Number.isFinite(r) ? formatContrastRatio(r) : "—"}:1` },
     { name: "AAA contrast (1.4.6)", pass: Number.isFinite(r) && r >= aaa, detail: `needs ${aaa}:1` },
     { name: "Body text size (best practice)", pass: px >= 16, detail: px >= 16 ? "16px or larger" : "below the 16px body-text norm" },
     { name: "Large-text classification", pass: true, detail: large ? "counts as large text" : "counts as normal text" },

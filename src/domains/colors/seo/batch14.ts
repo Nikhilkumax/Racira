@@ -19,44 +19,37 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_14: Record<string, ToolSeo> = {
   "dark-mode-palette-generator": {
+    privacy: "Dark preset variations are held as the current list in this page. There is no theme-upload request or stored roll history; Copy transfers selected color text to your clipboard.",
     keywords: [
       "dark mode palette generator",
-      "dark ui color palette",
-      "near black surfaces",
-      "dark theme colors",
     ],
     intro:
-      "The dark mode palette generator produces five near-black and deep-tinted surfaces from a fixed blue-violet run with lightness between 0.15 and 0.4 — a dark ui color palette, not an accent set.",
+      "Dark Mode Palette Generator explores five low-lightness color requests. It supplies swatches and CSS variables, without selecting text colors or verifying their contrast.",
     content:
-      "Dark interfaces are built from surfaces, and surfaces are where most dark themes go wrong: pure black flattens elevation and makes every layer look identical. This preset addresses that directly. Dark theme colors are generated from five blue-leaning hues — 220, 240, 260, 200 and 280 — with lightness climbing a narrow ramp from 0.15 to 0.4 and chroma rolled between 0.04 and 0.12, which is enough tint to separate layers without the surfaces reading as colours in their own right.\n\n- Hues: blue at 220, indigo at 240, violet at 260, cyan-blue at 200 and purple at 280.\n- Lightness: 0.15, 0.2125, 0.275, 0.3375 and 0.4 — five usable depth levels.\n- Chroma: rolled per swatch inside 0.04 to 0.12, keeping the tint subtle.\n- Output: five hex swatches and a copyable CSS custom-property block.\n\nA cast of a few degrees of blue or violet is what keeps near black surfaces from looking muddy, and it is also why dark themes are usually built on a tinted rather than a neutral base: pure greys sit beside each other ambiguously, while even a low-chroma tint gives the eye something to anchor elevation to. The ramp's five levels map naturally onto a surface ladder — page, panel, card, raised control, hover — which is the structure a dark ui color palette is actually for.\n\n- It supplies surfaces only. Text colours, accent colours and status colours all have to come from somewhere else.\n- Nothing in the set is dark enough to be a shadow and nothing is light enough to be a divider; both are separate jobs.\n- Chroma is low by design, so any colour used as an accent will need checking against every one of the five surfaces it might sit on.\n- No preset selector, no alpha and no theme tokens beyond the hex custom properties.\n\nChoosing between the five levels is easier if they are named before they are used. A dark mode palette generator of this design works best with the ramp mapped explicitly — surface, raised surface, control, overlay, emphasis — because names survive a redesign while hex values do not, and because a dark theme with unnamed levels drifts a little every time someone adds a component.\n\nUse it as the base layer of a dark theme and build the rest deliberately: pick one accent, confirm it passes against the lightest and darkest surfaces in the strip with the contrast checker, and keep text near-white rather than pure white so the surfaces retain a visible hierarchy. The light-mode generator is the mirror image of this page for a bright interface, the neon generator supplies the accents this palette is designed to carry, and the shade tools extend the ladder if five levels are not enough. Keep the palette honest as the theme grows: every new surface should come from the ramp rather than from a fresh guess. Five values cover most interfaces; a sixth needs a reason rather than a habit.",
+      "The dark mode palette generator produces five color candidates from a Dark preset. Its OKLCH hue directions are 220, 240, 260, 200 and 280 degrees, with requested lightness spanning 0.15 to 0.40. Each slot draws chroma between 0.04 and 0.12. This is a set of tinted dark colors, not an automatic conversion of an existing site theme or a complete design system with assigned component roles.\n\nThe visible action is Regenerate. After the initial palette appears, this button changes all five chroma draws and refreshes the swatches and CSS block. Every swatch has Copy for its individual HEX, and the CSS section has Copy for the five declarations. This route supplies only one preset, so there is no Preset menu. It has no input for a light theme, accent color, desired contrast ratio or preferred dark background.\n\nThe shared calculation assigns lightness as 0.15 plus 0.25 times i divided by 4 for positions 0 through 4. That creates requested L values 0.15, 0.2125, 0.275, 0.3375 and 0.40. Chroma is 0.04 plus 0.08 times Math.random(), evaluated independently at each fixed hue. These OKLCH requests are converted to sRGB HEX. The algorithm does not darken a supplied HEX value by a percentage or invert a light-mode palette’s RGB channels.\n\nWorked example: fixing each random draw at 0.5 requests chroma 0.08. Executing the actual buildPalette with the route’s imported Dark parameters returns #001022, #001B39, #0E264E, #004347 and #404272. The CSS begins --color-1: #001022; and its last declaration is --color-5: #404272;. This controlled example checks the recipe’s output; the normal Regenerate control has no seed option to request exactly that sequence.\n\nThe declarations use the names --color-1 through --color-5 and omit a selector. Place them inside an appropriate CSS rule before referencing them. You can choose to use different slots for page and panel surfaces, but those role assignments are your own: the generator does not label a swatch as a hover state, border, shadow or accessible text. It supplies no light text companion, success/error set or media-query rules that switch a site into dark mode.\n\nThe requested lightness ladder does not guarantee a usable elevation scale in the final interface. Hues differ across slots, and sRGB conversion can clip an out-of-gamut request, changing its measured coordinates. Adjacent swatches may be hard to distinguish on a particular display or in a small element. The page has no gamut warning, perceptual-distance measurement or simulation of shadows and overlapping layers to verify those uses.\n\nBefore using a dark color behind text, check the exact HEX foreground/background pair, including muted text and interactive states. Being low in requested lightness does not guarantee a pass with every bright accent, and the tool performs no contrast check. No palette history, locking or undo retains earlier variations. Copy the CSS block to keep a set before regenerating. If you need to transform a particular existing brand color rather than explore these five preset hue directions, this route has no base input to perform that task.",
     howTo: [
-      { step: "Open the page and read the five surface levels, darkest first." },
-      { step: "Press Regenerate to re-roll the tint chroma while the depth ramp stays fixed." },
-      { step: "Assign the levels to page, panel, card, control and hover states in that order." },
-      { step: "Check any accent or text colour against both the darkest and the lightest surfaces." },
+      { step: "Wait for the five low-lightness swatches and CSS values to appear." },
+      { step: "Use Regenerate to explore new chroma draws inside the fixed Dark preset." },
+      { step: "Copy selected HEX colors or the CSS list, then test the text and accents you plan to put on those surfaces." },
     ],
     whenToUse:
-      "Use this as the surface base of a dark interface. The {{light-mode-palette-generator|light mode palette generator}} is the mirror for bright themes, the {{neon-palette-generator|neon palette generator}} supplies the accents these surfaces are built to carry, and the {{contrast-checker|contrast checker}} settles which text colour survives on each level.",
+      "This preset supplies dark surface candidates. {{light-mode-palette-generator|Light Mode Palette Generator}} is a separate bright recipe, and {{contrast-checker|Contrast Checker}} can test your chosen text against a copied dark value.",
     faqs: [
       {
-        q: "Why not just use pure black for a dark theme?",
-        a: "Because black gives elevation nothing to work with: every layer looks the same, and shadows have no room to read. A tinted near-black at lightness 0.15 keeps depth visible.",
+        q: "Does Dark Mode Palette Generator convert my existing light theme?",
+        a: "It has no theme input. It generates its own five preset hue directions with fixed lightness positions and random chroma.",
       },
       {
-        q: "How do I map five swatches onto an interface?",
-        a: "Treat them as a surface ladder — page, panel, card, raised control and hover — from the darkest to the lightest. The ramp was designed to give that many levels.",
+        q: "Does the Dark CSS include a prefers-color-scheme rule?",
+        a: "The output is five custom-property declarations without a selector. Media queries and theme-switching rules are not generated.",
       },
       {
-        q: "Does the palette include text or accent colours?",
-        a: "No. It is surfaces only, so text, accents and status colours have to be chosen and verified separately against these five values.",
+        q: "Are Dark swatches labeled with elevation roles?",
+        a: "The labels are HEX values and the CSS variables are positional. Page, panel, hover and other roles must be assigned and evaluated separately.",
       },
       {
-        q: "Why is there a blue or violet tint rather than a neutral grey?",
-        a: "Tinted darks separate from one another more clearly than greys of the same lightness, which makes elevation legible without raising contrast.",
-      },
-      {
-        q: "Can I use a saturated accent on these surfaces?",
-        a: "Yes, and low-chroma darks are ideal backdrops for one, but check the accent against the lightest surface as well as the darkest — mid-level surfaces are where contrast usually breaks.",
+        q: "Why can two Dark levels be hard to distinguish?",
+        a: "Their final separation depends on differing hues, chroma draws, HEX conversion and the viewing context. The tool does not enforce a minimum contrast or color distance between neighbors.",
       },
     ],
   },
@@ -149,89 +142,73 @@ export const SEO_BATCH_14: Record<string, ToolSeo> = {
   },
 
   "dominant-color-finder": {
+    privacy: "Dominance is calculated from a locally decoded image sample without a remote color-analysis request. Copy exports the one resulting HEX; analyzed-file history and coverage reports are not stored by this component.",
     keywords: [
       "dominant color finder",
-      "find dominant color of image",
-      "extract dominant color",
-      "image dominant color",
-      "most common color in image",
     ],
     intro:
-      "The dominant color finder extracts the single most common color from an image by counting its pixels into quantised buckets and returning the mean of the largest one.",
+      "Dominant Color Finder counts nearby sampled RGB values into buckets. It returns the mean of the most populated bucket rather than averaging the whole image.",
     content:
-      "- The dominant color finder is a one-drop tool.\n- Upload an image and it returns a single swatch labelled Dominant, with the hex value underneath and a copy button beside it.\n- A Replace image button resets the state so another file can be measured.\n- There are no settings to adjust, because the question — what colour does this image mostly consist of — has one answer.\n\nGetting that answer right is more interesting than it sounds, because there are two plausible readings of the phrase and they behave very differently when you set out to find dominant color of image data. One is to average every pixel. That is easy, and it is usually wrong for the purpose: averaging a photograph blends the sky, the subject and the shadows into a muddy mid-tone that appears nowhere in the picture. The other reading, which is what this tool does, is to count how much of the image each colour occupies and return the most popular one.\n\nThe counting is done by quantising. Each channel is reduced to five bits — thirty-two levels instead of two hundred and fifty-six — and every pixel is filed into a bucket keyed by its quantised colour. The largest bucket wins, and the swatch shows the mean of the actual pixel values that landed there, so the result is a true colour from the image rather than the coarse centre of a bucket. Quantising matters for a practical reason: without it, a photograph with smooth gradients would spread its pixels across thousands of near-identical values and no single bucket would represent anything. With it, visually identical colours are treated as identical, which is what the eye does anyway.\n\nTwo details of the sampling are worth knowing. The image is downscaled before it is read, which averages fine detail away and makes the counting fast — so the answer reflects the image as a whole rather than the sharpest texture within it. And pixels that are more than half transparent are skipped entirely, which is why a fully transparent image produces a message instead of a colour; nothing was sampled. Partially transparent areas are read at their stated colour, so a logo with soft edges will be judged on its opaque body.\n\nThe usual workflow is to measure first and design second. Run a photograph through the tool to extract dominant color for a card, a banner or a background tint — the image dominant color is usually a better basis for the surrounding interface than a colour picked by eye — and then build outward from that value — a border, a tinted background panel or an accent — so the page and the image agree without the colour being picked by eye. It is equally useful in reverse for checking a delivery: a brand shot that returns a muddy grey rather than the intended green tells you the composition has more background than subject.\n\n- Where it stops: one colour, not a palette, so a photograph with two equally weighted themes will report whichever narrowly wins.\n- There is no cropping or region selection, so a large border or letterbox band can dominate the count.\n- And the result is a screen-sampled approximation, not a colour-managed measurement of the original file.\n- For the common case — grabbing the most common color in image content, in one upload — this is the shortest path from an image to its dominant color, and the one that most reliably matches what a person would name if asked what colour the picture is.",
+      "The dominant color finder returns one representative HEX from an uploaded image. It groups nearby sampled RGB pixels, selects the group with the largest count, and averages only that group’s channels. This distinguishes its result from an average of every image pixel, which can blend unrelated large color regions into a color that represents neither. The output appears as a Dominant swatch with Copy.\n\nChoose a file using Drop an image here, or click to upload. The dropzone validates its type and decodability before processing the first selected image. A successful sample produces the result automatically, without a Generate button. Replace image returns to selecting a source. The page has no color-count slider, region selector, exact-pixel cursor or percentage threshold for dominance. It is a one-color analysis rather than a full palette editor.\n\nThe sampling helper draws the image into a canvas with a longest dimension of at most 100 pixels. Rounded dimensions are kept at least one pixel, and pixels whose alpha is below 128 are omitted. Each retained RGB triplet is assigned to a bucket by shifting each byte right by three bits, giving 32 levels per channel. This groups nearby byte values before counting, rather than requiring exact equality between every pixel.\n\nFor the winning bucket, the helper sums its original red, green and blue bytes and divides each sum by the bucket’s population. It rounds the means and formats them with rgbToHex. The result is not necessarily an exact source pixel, since several nearby values can contribute to a bucket mean. No perceptual OKLCH distance, clustering iteration or color-name database participates in this particular method.\n\nWorked example: use a small opaque image with sampled pixels red #FF0000, red #FF0000 and blue #0000FF. Running dominantColor on those triplets returns [255, 0, 0], and HEX conversion gives #FF0000. The red bucket has two members while blue has one. A whole-image average would instead mix red and blue, demonstrating why this checked result reports the prevalent group rather than the overall arithmetic mean.\n\nIf buckets tie in population, the implementation retains the first bucket encountered with that winning count; it does not apply a brightness, hue or semantic preference to break the tie. Large images can change after downsampling, and antialiased or compressed edges affect the sample. A background covering most of the retained sample can win even when a small foreground object is visually important. There is no object-recognition or background-removal stage.\n\nWhen no retained pixels exist, the tool displays No opaque pixels found in this image. Despite that label, the cutoff retains alpha 128 through 255, so partially transparent samples can contribute alongside fully opaque ones. The component does not report coverage percentage, runner-up buckets, a histogram or contrast. Copy transfers the single result HEX rather than a complete analysis report. Keep the source and chosen use context when adopting the color, because dominance alone does not establish a safe text pairing or a brand’s approved value, and this page retains no history of analyzed files.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Read the single swatch and its hex — the bucket covering the most area wins, so the answer is the colour the image is most made of." },
-      { step: "Reach for the palette extractor when the image has more than one theme." },
-      { step: "Use the value as the base for a scheme rather than as a finished decision." },
+      { step: "Upload the image whose prevalent sampled color group you want to find." },
+      { step: "Read the Dominant swatch, or the empty-sample message for excluded transparent input." },
+      { step: "Press Copy for its HEX or Replace image for a different source." },
     ],
     whenToUse:
-      "Use this when you want one representative colour from an image — to tint a card, blend a photograph into a layout, or check what an image actually consists of. Use the image colour picker for sampling a specific spot, and a palette extractor when you need the image's several main colours instead of one. When a set rather than a single answer is wanted, the {{color-palette-extractor|palette extractor}} returns a whole palette and the {{color-histogram|color histogram}} shows the distribution behind it — and once the dominant colour is found, the {{color-replacer|color replacer}} is what swaps it for a different value across the image.",
+      "Use dominance for one prevalent group. {{color-histogram|Color Histogram}} shows separate channel distributions, and {{color-palette-extractor|Color Palette Extractor}} supplies several RGB centers rather than one winning bucket.",
     faqs: [
       {
-        q: "Is the dominant colour the same as the average colour?",
-        a: "No, and that is the difference that matters. An average blends every pixel into a mid-tone that need not appear in the image; the dominant colour is whichever colour covers the most area.",
+        q: "Is Dominant Color Finder the average of the entire image?",
+        a: "It averages only the most populated 5-bit RGB bucket. Other buckets do not contribute to that result.",
       },
       {
-        q: "How many colours are considered?",
-        a: "Each channel is quantised to 32 levels, giving roughly 32,000 distinct buckets. Similar shades count as the same colour, which is what makes the most popular one meaningful.",
+        q: "Can a large background win over a small logo or object?",
+        a: "All retained pixels are counted without object recognition. A large background region can therefore supply the dominant bucket.",
       },
       {
-        q: "Can I pick a region of the image?",
-        a: "No. The whole image is sampled, so a large background or border will influence the result. Crop the image first if only part of it matters.",
+        q: "How are equally populated dominant buckets resolved?",
+        a: "The first encountered bucket with the winning population remains selected. There is no additional hue or brightness tie-breaker.",
       },
       {
-        q: "Why did I get a message instead of a colour?",
-        a: "The image had no pixels that were at least half opaque, so there was nothing to count. Fully transparent PNGs are the usual cause.",
-      },
-      {
-        q: "What if an image has two equally dominant colours?",
-        a: "It returns one value, not a palette: the largest histogram bucket wins and its mean is reported, so a border or letterbox band can dominate the answer. There is no cropping or region selection to exclude it, and a fully transparent image reports that no opaque pixels were found.",
+        q: "Why is the dominant HEX not always an exact pixel value?",
+        a: "The winning bucket can contain nearby RGB values, and its channel means are rounded to create the reported representative.",
       },
     ],
   },
 
   "duotone-generator": {
+    privacy: "Duotone processing decodes the local file into a browser canvas and remaps its RGB bytes there. This component neither uploads the processed image nor saves a treatment history, and it exposes no download or clipboard output.",
     keywords: [
       "duotone generator",
-      "duotone effect",
-      "duotone image",
-      "convert image to duotone",
-      "two color image effect",
     ],
     intro:
-      "The duotone generator maps an image onto a two-color gradient, replacing every pixel with a blend between a shadow colour and a highlight colour chosen by its brightness.",
+      "Duotone Generator remaps image brightness between two chosen endpoint colors. Shadow and Highlight affect the local canvas without producing a downloadable file.",
     content:
-      "The duotone generator takes an image and two colours — labelled Shadow and Highlight — and rebuilds the image from nothing but those two values. Upload through the dropzone and the canvas appears beside the controls; change either colour and the image is redrawn immediately. Replace image clears the file so another can be loaded.\n\nThe transformation is a gradient map, which is the defining characteristic of a duotone effect. For each pixel the tool first computes a single brightness value from the original colour, then uses that brightness as a position along a line drawn between the shadow colour and the highlight colour. Bright pixels land near the highlight, dark pixels near the shadow, and everything in between is interpolated. Nothing of the original hue survives — two photographs of the same scene lit differently will come out with the same colours if their brightness patterns match, which is why a duotone image always looks as though it was made from two inks.\n\n- The luminance figure uses the Rec.601 weights — roughly 0.299 red, 0.587 green and 0.114 blue — the same weighting older video systems used.\n- Green therefore contributes noticeably more to perceived brightness than blue, so two colours of identical intensity on screen can sit at different points on the gradient.\n- It is a good general approximation, and the one most image tooling has historically used.\n\nThe image is also scaled down to a maximum of eight hundred pixels on its longest side before it is processed. That keeps the effect responsive while dragging a colour picker, and it means the canvas you see is a working preview rather than a full-resolution render. For picking colours that is the right trade — the effect is a global mapping, so the palette decision looks the same at any size — but it does mean the canvas is not what you would want to ship to print.\n\nWhere the tool fits is quick art direction, or as a way to convert image to duotone for a set of assets that need a house style. A two color image effect like this is a reliable way to make a set of mismatched photographs feel like one family: apply the same shadow and highlight to all of them and the differences in lighting and colour cast disappear. It also works as a background treatment, pushing an image back so foreground text can sit on top without competing. Choosing the two colours is the whole craft here — a light highlight and a dark shadow give contrast, while two mid-tones give a flat, poster-like result that suits a stylised look.\n\nBe clear about the output route, because there is none built in. The result is drawn onto a canvas and there is no download button, so the way to keep it is to right-click the canvas and save the image, or capture it. Combined with the eight-hundred-pixel working size, that makes this a tool for exploring and deciding, after which the same two colours can be applied at full resolution in an image editor.",
+      "The duotone generator recolors a supplied image using Shadow and Highlight endpoints. It calculates one brightness-like value per pixel and interpolates the two selected RGB colors by that fraction. The result appears on a canvas. This is different from placing a CSS overlay over an unchanged image or extracting a palette of its existing colors; the component rewrites canvas RGB channels according to its two-color mapping.\n\nBegin the duotone treatment by selecting a source at Drop an image here, or click to upload. Once it is decoded, choose Shadow and Highlight using complete three- or six-digit HEX values or their native color squares. The canvas updates whenever either accepted endpoint changes. Choose Replace image to select a different duotone input. There is no Apply button, strength slider, endpoint swap control, Copy action or image-download button in this implementation.\n\nThe source is drawn into a canvas with its longest dimension limited to 800 pixels. Each source pixel’s fraction is (0.299 times red plus 0.587 times green plus 0.114 times blue) divided by 255. For each output channel, the method uses shadow channel plus (highlight channel minus shadow channel) times that fraction. Assigning to the clamped byte array rounds the resulting channel values. The original alpha byte is left unchanged.\n\nWorked example: choose Shadow #FF0000 and Highlight #0000FF, and supply a small opaque two-pixel image containing black followed by white. Executing the actual processing effect returns red RGB(255, 0, 0) for the black pixel and blue RGB(0, 0, 255) for the white pixel, with both alpha bytes still 255. Black’s fraction is zero and white’s is one, so this checked input reaches the two requested endpoints directly.\n\nIntermediate source pixels produce mixtures between the endpoint bytes. This weighted encoded-RGB fraction is not the gamma-linearized WCAG relative-luminance method, and the interpolation does not occur in OKLCH. Original hue is not retained: two source colors with the same weighted fraction receive the same mapped color. Choosing a lighter Shadow than Highlight also does not trigger automatic reordering; the names describe which source end is mapped, not a validated ordering of the chosen endpoint brightness.\n\nIf Shadow and Highlight are identical, every visible source pixel maps to that same RGB value while retaining its alpha. Large source images lose detail through downscaling before the mapping. The two chosen endpoints remain the same while the sample detail changes. The page supplies no crop, zoom, profile conversion or histogram to inspect that process. Browser-decodable image input is required; corrupt or unsupported files are rejected by the dropzone.\n\nThe canvas preview is the only processed-image output. It is not saved back to the source file and cannot be downloaded with a built-in control on this route. The tool also does not verify text contrast over the duotone image or choose endpoints for accessibility. Check the intended use across bright and dark regions separately. An incomplete endpoint draft keeps the prior accepted value active, and there is no saved treatment history or undo list. Record the two HEX endpoints if you want to reproduce the settings in another application.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Set the Shadow colour for the darkest tones in the image." },
-      { step: "Set the Highlight colour for the brightest tones and watch the canvas redraw." },
-      { step: "Right-click the canvas to save the result, or reuse the same two colours at full resolution elsewhere." },
+      { step: "Upload a decodable source image." },
+      { step: "Set Shadow and Highlight to the endpoint HEX colors and inspect the updated canvas." },
+      { step: "Use Replace image for another source, recording the endpoints manually if you need to reproduce the treatment." },
     ],
     whenToUse:
-      "Use this when a set of images needs a consistent look, or when a photograph has to recede behind foreground content. Use the image recolour tool when you want to change the hue of an image while keeping its tonal structure similar to the original. When the hues should shift without collapsing to two colours, the {{image-recolor-tool|image recolor tool}} keeps the tonal structure and moves the hue instead, and a single tint over the whole frame is what the {{overlay-color-generator|overlay color generator}} previews.",
+      "Use this two-endpoint mapping for a canvas treatment. {{overlay-color-generator|Overlay Color Generator}} previews CSS blending over an image, and {{image-recolor-tool|Image Recolor Tool}} maps brightness toward one tint.",
     faqs: [
       {
-        q: "Does any of the original colour survive?",
-        a: "No. Each pixel keeps only its brightness, which is then mapped between your two colours. Original hues are discarded entirely.",
+        q: "What does Shadow mean if I choose a bright endpoint color?",
+        a: "Shadow names the endpoint for source pixels whose weighted fraction is zero. The component does not force that selected color to be darker than Highlight.",
       },
       {
-        q: "Why does the image look smaller than the file I uploaded?",
-        a: "It is scaled to a maximum of 800 pixels on the longest side before processing, so the canvas is a working preview. The colour choice transfers unchanged to a full-resolution edit.",
+        q: "Does Duotone use the WCAG luminance formula?",
+        a: "It uses encoded-RGB weights 0.299, 0.587 and 0.114 for its mapping fraction, without WCAG gamma linearization.",
       },
       {
-        q: "How do I download the duotone image?",
-        a: "There is no download button. Right-click the canvas and save the image, or note the two colours and apply them at full resolution in an image editor.",
+        q: "Is image transparency preserved in duotone processing?",
+        a: "The loop changes only the RGB channels and leaves each source alpha byte unchanged.",
       },
       {
-        q: "Which colour should be the shadow?",
-        a: "Usually the darker, more muted of the two, since it stands in for the image's dark tones. Swapping them inverts the effect and is a quick way to produce a negative-feeling variant.",
-      },
-      {
-        q: "What happens if the two colours are close in brightness?",
-        a: "The map flattens: the image's tonal detail lives entirely in the distance between the shadow and the highlight colour, so a pair of near-matches collapses the picture towards one tone. Keeping one end clearly darker than the other is what gives the effect its depth.",
+        q: "Can I download the duotone canvas using a built-in control?",
+        a: "The route has a preview canvas and Replace image, but no image-download or save action.",
       },
     ],
   },

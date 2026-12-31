@@ -240,10 +240,10 @@ export default function SeoContent({ seo, toolName, h1, basePath = "/colors", li
           </Fragment>
         )}
 
-        {/* Privacy & Security — the same verbatim block on every authored tool. */}
+        {/* Authored disclosures can describe tool-specific storage and processing. */}
         <Fragment>
           <h2>Privacy &amp; Security</h2>
-          <p>{PRIVACY_SECURITY_BLOCK}</p>
+          <p>{seo.privacy ?? PRIVACY_SECURITY_BLOCK}</p>
         </Fragment>
 
         {seo.faqs && seo.faqs.length > 0 && (

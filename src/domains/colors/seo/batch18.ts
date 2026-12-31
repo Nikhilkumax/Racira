@@ -149,133 +149,109 @@ export const SEO_BATCH_18: Record<string, ToolSeo> = {
   },
 
   "image-color-picker": {
+    privacy: "The image picker opens the selected file through a browser object URL and draws it to a local canvas. Its sampling handler reads canvas pixels without an image-upload API call. The Copy control writes the sampled HEX value to your clipboard when used.",
     keywords: [
       "image color picker",
-      "pick color from image",
-      "eyedropper for images",
-      "sample pixel color from photo",
-      "hex from image pixel",
     ],
     intro:
-      "The image color picker turns an uploaded photo into a sampling surface — click any point and read that pixel's exact hex value.",
+      "Upload an image and click its displayed canvas to read one sampled color as HEX. Large images are reduced to a maximum canvas dimension of 800 pixels before sampling.",
     content:
-      "The image color picker puts an uploaded image on a canvas beneath a crosshair cursor. Click anywhere and the pixel under the pointer is read and shown in a panel as a large swatch with its hex value and a copy button. Clicking again replaces the value, so the same image can be sampled repeatedly without reloading, and a Replace image button clears the state for a different file.\n\nThe accuracy of the sample comes from how the click is converted:\n\n- The image is drawn onto a canvas at a maximum of 800 pixels on its long side, and the click position is converted from the element's rendered bounds into canvas coordinates, so the value is the pixel actually under the pointer.\n- Reads come from the browser's decoder: PNG values are bit-exact, JPEG values reflect whatever the codec stored.\n- There is one mode — point and click, one colour at a time — with a Replace image button to clear the state for a different file.\n\nThe accuracy of the sample is worth explaining, because it is the part a naive implementation gets wrong. The canvas is displayed at whatever size the layout gives it, which is usually not the size of the canvas itself. The tool handles that by measuring the element's rendered bounds and converting the click position into canvas coordinates using the ratio between the two, then reading a single pixel at those coordinates. That means the value you get is the pixel actually under the pointer, not the pixel at the unscaled coordinate — a distinction that matters enormously on a wide image, where the two can be hundreds of pixels apart.\n\nOne consequence of the approach is that you are sampling the rendered image rather than the original file:\n\n- Very large files are downsampled before they are read, and colours from fine detail — hair, foliage, texture — are averaged with their neighbours.\n- Areas the image does not cover are transparent pixels, and sampling one returns black rather than nothing, since the sampler reads colour channels and ignores the alpha value.\n- There is no magnifier or zoom, no averaging over a small radius, and no history — each click replaces the last — so a palette cannot be assembled here.\n\nThe tool has one mode and does it well: point and click, one colour at a time. Textured areas give whichever single pixel is under the cursor rather than a representative tone, which is precisely what makes the read trustworthy when the question is what value sits at that spot.\n\nIf the immediate task is to pick color from image content — one specific point rather than a general impression — this is the fastest route there is, which is why the division of labour matters: what you do next. For a single colour read off an image, this is the right tool: quick, exact, no setup. For several colours from one image, an extraction tool that clusters the pixels will give you a more useful answer than clicking repeatedly, because it finds the colours that actually dominate rather than the ones you happened to click. For an image's overall tone, an average or dominant colour tool answers the question directly.\n\nUsed as an eyedropper for images, then, this is the direct route: upload a photo, click the point you care about, and copy hex from image pixel data — or work in the other direction and sample pixel color from photo content when matching a design to a picture. One click, one value, no interpretation in between.",
+      "The image color picker reads the RGB channels at the location you click on a canvas and shows them in Picked color. It answers a coordinate-specific question: what color is at this displayed spot? It does not search the whole image for its most frequent color or assemble a palette. Each new click replaces the previous sample, leaving one result with a Copy button.\n\nBegin with Drop an image here, or click to upload. The chooser advertises PNG, JPG, WebP and GIF and accepts an image file that the browser can decode. The dropzone checks the first file only, rejects a non-image MIME type and reports a decode error for an unreadable image. This is a file workflow; there is no URL input or screen-wide eyedropper. Once loaded, the canvas and Picked color appear together, and Replace image returns to file selection.\n\nThe drawing step uses a scale factor equal to the smaller of 1 and 800 divided by the longer original dimension. Thus a 1600 by 1000 image becomes a canvas of 800 by 500 pixels, while a 400 by 200 image is not enlarged. The browser draws the decoded image into that canvas. A reduced image can blend neighboring source pixels during resizing, so a canvas sample is not always the untouched value at a coordinate in the original file.\n\nWorked example: load a 100 by 100 opaque PNG whose pixels are RGB(255, 0, 0), then click near its center. Because it is smaller than the 800-pixel limit and uniformly colored, the sampled channels are 255, 0 and 0. Running the tool’s rgbToHex function on those channels returns #ff0000; Picked color displays #FF0000. The Copy button copies the result string. This gives a predictable test without relying on the uncertain color of an edge in a photograph.\n\nTo translate a pointer location, the handler subtracts the displayed canvas’s left and top edges, divides by its displayed width and height, then multiplies by its internal dimensions. It floors the resulting coordinates and reads one pixel using getImageData. This accounts for a canvas that is displayed smaller by the page layout. The handler passes only the red, green and blue channels to HEX conversion; the alpha channel is not included in the result.\n\nTransparency is therefore a limitation. A sampled pixel’s RGB triplet alone does not describe its appearance when composited onto a background. Do not interpret a six-digit result as a full transparent color specification. Likewise, JPEG artifacts, antialiased boundaries and canvas downscaling can produce intermediate colors. Sampling inside a flat region is easier to interpret than clicking exactly where two shapes meet. For a tiny feature in a large image, prepare a crop beforehand because this tool has no zoom or magnifier control.\n\nPicked color initially contains #3B82F6, so wait for the image to draw and click before treating that value as a measurement. Replacing an image does not explicitly reset the picked value; the next canvas click supplies a new measurement. There is no sample history, automatic collection, editable marker or download of an annotated image. Copy a useful HEX value before taking another sample if you need to compare several positions.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Click anywhere on the image — the cursor is a crosshair to make the target clear." },
-      { step: "Read or copy the hex value from the picked-colour panel." },
-      { step: "Click again elsewhere to sample a different point, or replace the image to start over." },
+      { step: "Choose a decodable image through Drop an image here, or click to upload." },
+      { step: "Click inside the loaded canvas, preferably within a flat region rather than on an edge." },
+      { step: "Read Picked color and use its Copy button, or choose Replace image to load another file." },
     ],
     whenToUse:
-      "Use this when you need the exact colour of a specific point in an image. Use a palette extractor when you need the image's several main colours, or the dominant colour finder when you want a single representative value rather than a chosen point. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the {{dominant-color-finder|dominant color finder}} answers the overall-tone question directly.",
+      "Choose this tool for a deliberate point in a file. {{color-palette-extractor|Color Palette Extractor}} groups an image into several colors, while {{webcam-color-picker|Webcam Color Picker}} samples a camera feed or snapshot.",
     faqs: [
       {
-        q: "Is the value exact?",
-        a: "It is the exact pixel under the pointer in the rendered image. Large files are downsampled to 800 pixels on the long side before display, so very fine detail is averaged away.",
+        q: "Does Image Color Picker read the original full-resolution pixel?",
+        a: "It reads the displayed canvas. Images with a dimension above 800 pixels are scaled down first, so a sampled pixel can combine source details.",
       },
       {
-        q: "Why did I get black from an empty area?",
-        a: "Transparent pixels have no colour, and the sampler reads only the colour channels, so clicking outside the subject returns black.",
+        q: "Why does Picked color show #3B82F6 before I click the image?",
+        a: "That is the initial state value, not a color extracted automatically. Click the loaded canvas to replace it with a measurement.",
       },
       {
-        q: "Is there a magnifier or zoom?",
-        a: "No. Sampling is a plain click at the cursor position, so precisely hitting a small feature on a large image takes care.",
+        q: "Does the image sample include transparency?",
+        a: "The handler reads a pixel but passes only its RGB channels to rgbToHex. The output is six-digit HEX and does not preserve the pixel’s alpha channel.",
       },
       {
-        q: "Can I collect several colours into a palette?",
-        a: "Not here — each click replaces the previous value. For a palette from one image, use an extraction tool that clusters the image's colours.",
-      },
-      {
-        q: "Can I zoom in before clicking a pixel?",
-        a: "There is no zoom or magnifier — the image is shown at the size the layout gives it. Uploading a cropped region of the file is the way to separate two adjacent pixels.",
+        q: "Can Image Color Picker remember a list of sample positions?",
+        a: "It keeps one picked value and has no marker list or sample history. Copy each value you want to retain before clicking another location.",
       },
     ],
   },
 
   "image-recolor-tool": {
+    privacy: "The selected file is decoded locally and its canvas RGB bytes are remapped in the page. This recolor component does not upload or overwrite the source file, store treatment history or provide a clipboard/export operation.",
     keywords: [
       "image recolor tool",
-      "recolor an image",
-      "tint an image one color",
-      "monochrome image tint",
-      "change image color online",
     ],
     intro:
-      "The image recolor tool repaints an entire photo in one color, keeping its brightness detail while replacing every hue with a single tint you choose.",
+      "Image Recolor Tool maps source brightness toward Tint color. It processes the local canvas without region selection or a downloadable recolored-file control.",
     content:
-      "The image recolor tool takes an uploaded image and a tint colour and rebuilds the picture as a single-hue monochrome. Drop a file onto the upload area, choose a tint, and the canvas beside the controls redraws immediately. Change the tint and it redraws again; Replace image clears the file. There are no other settings, because there is no second colour involved.\n\n- The transformation is the same family as a duotone, with one end of the gradient removed.\n- Each pixel's brightness is computed from its original colour, and that brightness is then used to scale the tint.\n- The result is that white areas become exactly the tint colour, black areas stay black, and every mid-tone becomes a darker version of the tint.\n- The hue of the original image is discarded completely — two photographs of the same subject will come out with identical colouring if their brightness patterns agree.\n\nThe most useful consequence of that formula is a rule for choosing the tint. Because the brightest pixels are painted with the tint at full strength, the tint defines the ceiling of the image's brightness: nothing in the result can be lighter than the tint itself. Choose a deep navy and the whole picture darkens, including anything that was bright; choose a pale yellow and it brightens. That single sentence explains most of the surprising results people get from this kind of tool, and it is the reason a mid-tone tint reproduces the original's overall weight most faithfully.\n\nA second property, visible only in comparison, is that this tool works at the image's native resolution. The canvas is sized to the file rather than downsampled first, so fine detail survives — a useful distinction from the duotone generator in this domain, which caps its working size for responsiveness. The trade is that very large files take longer to process on every tint change.\n\nThe obvious uses are making a set of mismatched images look deliberate — to recolor an image set with one brand colour so the differences in native colouring disappear — and pushing an image back so it works as a background behind text. The same formula gives the classic monochrome image tint, where a photograph is reduced to a single hue so that composition and contrast become the subject rather than colour. It is also a quick way to see an image's structure, because removing the hue leaves only form and contrast, which is often the fastest check on whether a composition works.\n\nTwo limits are worth stating.\n\n- The transparency channel is left untouched, so a PNG with soft edges keeps them, which is usually what you want and occasionally surprising when a mostly transparent image recolours unevenly.\n- And there is no export: the result is drawn on a canvas with no download button, so the route to keeping it is to save the canvas from the browser or reproduce the effect at full resolution in an image editor.\n\nCompared with its neighbours, this is the simplest option in the group — one tint, no second colour, no tonal mapping to arrange. Where the duotone generator maps brightness between two chosen colours, this maps it between black and one colour, which is the classic monochrome approach. If the goal is to tint an image one color so that a set of photographs finally look like they belong together, or to change image color online without installing anything, one upload and one colour is the whole workflow.",
+      "The image recolor tool applies a single tint across an uploaded image by preserving a brightness-like fraction rather than the original hue. Its control after upload is Tint color, with Replace image to choose another file. The result is a processed canvas. The operation is not selective object replacement, an AI segmentation task or a CSS overlay layer drawn on top of unchanged image pixels.\n\nUse Drop an image here, or click to upload and choose a browser-decodable image. The dropzone validates the first file as an image before passing it to the component. Enter a complete three- or six-digit HEX in Tint color or use its native chooser. The effect reruns when the accepted tint or source changes. There is no Apply button, tolerance slider, mask editor, intensity control, Copy button or image-download action on this route.\n\nThe processing canvas uses the source image’s decoded dimensions rather than the reduced palette-extraction sample. It draws the original image, reads its RGBA bytes and computes a fraction for each pixel: (0.299 red plus 0.587 green plus 0.114 blue) divided by 255. Each output RGB channel is the corresponding Tint color byte multiplied by that fraction. Assigning into the clamped byte array rounds the channel value, and the alpha byte is left unchanged.\n\nWorked example: set Tint color to #FF0000 and load a small opaque image with one white pixel and one black pixel. Executing the actual ImageRecolor effect changes white to RGB(255, 0, 0) and keeps black at RGB(0, 0, 0), with both alpha bytes still 255. White has fraction one and black has fraction zero. These checked outputs show that choosing red does not replace every pixel with solid red regardless of source brightness.\n\nThe weighted fraction uses encoded RGB bytes and is not the gamma-linearized WCAG relative-luminance calculation. Original colors with equal weighted fractions map to the same tinted RGB, so hue information is deliberately discarded. With Tint color black, all output RGB values become black while retaining transparency. With a white tint, the RGB output becomes a weighted grayscale image rather than a restoration of the original color photograph.\n\nThere is no automatic selection of the foreground object or protection of a background region. Every pixel read by the loop participates, including pixels belonging to text or scenery. Large decoded images use proportionally larger canvas memory, and the interface supplies no crop, zoom or downscale control for this operation. File decoding and canvas processing depend on browser support for the source image. The original file itself is not overwritten.\n\nThe processed canvas is a preview, with no built-in save or download workflow. The component also does not calculate contrast over the recolored picture or determine whether important visual distinctions survive. Inspect the actual use case across bright and dark areas. An unfinished Tint color draft leaves the previous accepted tint active with a field error. No recoloring history or undo collection is stored, so record the source and tint separately if you want to reproduce the treatment in another session or application.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Choose the tint colour — remember that the brightest parts of the image take the tint at full strength." },
-      { step: "Adjust the tint until the overall brightness feels right." },
-      { step: "Save the canvas from the browser, or reuse the tint at full resolution in an image editor." },
+      { step: "Load the image whose brightness you want to map to a tint." },
+      { step: "Set Tint color and inspect both bright and dark regions of the updated canvas." },
+      { step: "Use Replace image for another source; record the tint manually because this preview has no export control." },
     ],
     whenToUse:
-      "Use this when a photograph needs to be rendered in a single hue — brand-consistent imagery, background treatments, or unifying a set of mismatched pictures. Use the duotone generator when two colours should map the tonal range instead of one. The {{duotone-generator|duotone generator}} maps the image between two chosen tones rather than tinting with one, and the {{color-replacer|color replacer}} swaps a single target colour instead of tinting every pixel.",
+      "Use one-tint mapping for brightness-weighted recoloring. {{duotone-generator|Duotone Generator}} maps between two endpoints, while {{overlay-color-generator|Overlay Color Generator}} previews a separate CSS blend layer. This differs from {{color-replacer|Color Replacer}}, which matches a target color by channel tolerance.",
     faqs: [
       {
-        q: "Does any of the original colour remain?",
-        a: "No. Only brightness survives; every pixel is repainted with the tint at an intensity set by its original lightness.",
+        q: "Does Tint color replace every pixel with the exact selected HEX?",
+        a: "Each tint channel is multiplied by the source pixel’s weighted brightness fraction. Only a white source pixel reaches the full tint bytes.",
       },
       {
-        q: "Why did the whole image get darker?",
-        a: "Because the brightest pixels are painted with the tint at full strength, so nothing can be lighter than the tint itself. A darker tint darkens everything.",
+        q: "Does Image Recolor preserve alpha?",
+        a: "The processing loop rewrites RGB channels and retains each original alpha byte.",
       },
       {
-        q: "How is this different from the duotone generator?",
-        a: "A duotone maps brightness between two chosen colours. This maps it between black and one colour, and it also processes at the image's native resolution rather than downsampling first.",
+        q: "Can this recolor only a selected object?",
+        a: "The component has no mask, region selector or object segmentation. It applies the mapping across the full decoded canvas.",
       },
       {
-        q: "How do I save the result?",
-        a: "There is no download button. Save the canvas through the browser, or note the tint and apply the same effect at full resolution elsewhere.",
-      },
-      {
-        q: "How do I choose the tint colour?",
-        a: "Pick the tint that the brightest parts of the image should become, because each pixel is multiplied by the tint in proportion to its own luminance — a mid-tone pixel lands roughly halfway between black and the tint, so the tint reads darkest wherever the image was darkest.",
+        q: "Is there a built-in recolored-image download?",
+        a: "This route displays a processed canvas and Replace image. It does not expose a save or download action.",
       },
     ],
   },
 
   "image-theme-generator": {
+    privacy: "Image Theme Generator derives its role candidates from a locally decoded canvas sample. It does not submit an image to a theme service or save a theme collection; Copy transfers one selected HEX value.",
     keywords: [
       "image theme generator",
-      "generate theme from image",
-      "ui theme from photo",
-      "image color scheme",
-      "build palette from image",
     ],
     intro:
-      "The image theme generator clusters an uploaded image into six colors and assigns them to interface roles — background, surface, primary, secondary, accent and foreground.",
+      "Image Theme Generator labels six image-palette centers as theme candidates. The labels follow array order, without optimizing colors for the assigned roles.",
     content:
-      "- One upload returns six swatches, each with a role name above it and its hex value below: background, surface, primary, secondary, accent and foreground.\n- The colours are grouped by similarity rather than picked one by one.\n- A Replace image button resets the state, and there are no settings.\n\nClustering is what makes the output usable rather than arbitrary. Rather than picking six pixels, the tool groups the image's pixels by similarity so that each of the six results represents a genuine region of colour — enough sky, enough foliage, enough of whatever dominates. On a landscape, that tends to produce several related greens and blues with one warm note, which is a far better starting point than six random samples would be.\n\nThe role labels are the part to approach with care, and understanding how they are assigned saves a lot of confusion. The six clusters come out of the algorithm in an order determined by how the clustering seeds, and the labels are applied to that order positionally — the first cluster is called background, the second surface, and so on down to foreground. Nothing in the process looks at whether a colour is dark enough to be a background or light enough to be readable as text. So the swatch labelled foreground may well be a mid-tone that cannot be read on the swatch labelled background, and the one labelled background may be the most vivid colour in the picture.\n\nThat is a real limitation, and it is best treated as a starting point rather than a finished theme. The useful move is to read the six values, then decide the roles yourself: sort them by lightness, put the darkest where text or a border belongs, the lightest under the largest surface, and keep one vivid colour as the accent. Running a contrast check between whichever pair you settle on for text and surface is the essential next step, since a palette that looks cohesive is not automatically legible.\n\nA second property worth knowing is determinism. The clustering is seeded at fixed positions rather than randomly, so the same image produces the same six colours every time — on a reload, on a second upload, on a different day. For something whose output is destined for a stylesheet, that stability is important: a theme that shifts between runs would be unusable.\n\nWhere this fits is at the start of a design rather than the end. A product built around photography — a travel app, a recipe site, a portfolio — can take its palette from its own imagery, which guarantees that the interface and the pictures agree instead of merely coexisting. The six clusters are usually enough to establish a tonal hierarchy without inventing anything, and having the colours come from the content removes the usual round of subjective argument.\n\n- Limits worth naming: six colours and six fixed labels, no control over the count, no contrast checking, no export beyond copying individual swatches, and a bias towards whatever covers the most area — so a small but vivid detail may not survive clustering at all.\n- There is no way to generate theme from image with one region weighted over another; the whole frame participates equally.\n- Used as an image theme generator, it answers build palette from image in one upload, and with the labels reassigned to match how the interface is actually built the result is a ui theme from photo that is at least guaranteed to be an image color scheme drawn from the picture itself.",
+      "The image theme generator turns sampled image colors into six labeled swatches: background, surface, primary, secondary, accent and foreground. The method gives those names to the returned palette positions in order. It does not analyze semantic objects in the image, infer a brand system or search for the best background/foreground combination. The labels are suggestions for organizing candidates, not verified accessible theme roles.\n\nBegin at Drop an image here, or click to upload and choose a decodable image file. The dropzone accepts an image MIME type and checks whether the browser can decode the first file. Once six centers are available, the role swatches appear with individual Copy buttons. Replace image returns to the chooser. This route has no center-count slider, role reassignment editor, contrast target, color input or Generate button after upload.\n\nThe shared image-palette path reduces the source to at most 80 pixels on its longest dimension, with rounded dimensions kept at least one pixel. Pixels with alpha below 128 are excluded. Eight rounds of RGB k-means assign retained pixels to their nearest center by squared channel distance and update centers with arithmetic means. Requested count is six. The method does not use OKLCH clustering, foreground detection or a color-name lookup.\n\nThe six HEX centers are not sorted by lightness, population or contrast before labels are attached. Position zero becomes background and position five becomes foreground regardless of their relative brightness. This makes it particularly important to inspect the actual assigned pair. The interface does not promise that the named foreground is the best readable color for the named background, and it does not choose black or white as a fallback text companion.\n\nWorked example: supply a small opaque image filled with #FF0000. Running the actual kmeansPalette function for six centers returns six copies of #ff0000. The tool therefore labels #FF0000 as background, surface, primary, secondary, accent and foreground. This checked result demonstrates positional naming and duplicate-center behavior. It is not a six-color accessible red theme: using the identical foreground and background would have a contrast ratio of one.\n\nDuplicate or near-duplicate centers are possible whenever an image has fewer meaningful color groups than the requested six. The component only renders the role group when at least six palette entries are available. If all sampled pixels were excluded as transparent, it can show no role swatches. Compression, resizing and antialiased edges also influence the RGB sample and may produce averaged colors that never occurred as exact pixels in the original file.\n\nCopying a role swatch transfers one HEX string, without a role name, CSS variable wrapper or framework theme object. There is no combined export, raster download, region crop or saved-theme collection. Keep useful values before selecting another file. For a real interface, measure every intended text/surface pairing and assign roles deliberately rather than treating the labels as an accessibility report. If you need to control the requested count or inspect more image colors before deciding roles, use the general palette extractor instead.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Read the six swatches and their hex values." },
-      { step: "Reassign the role labels yourself — sort by lightness and reserve the most vivid colour as the accent." },
-      { step: "Check contrast between the text and surface pairings you intend to use." },
+      { step: "Upload the image you want to sample." },
+      { step: "Inspect all six role-labeled swatches, checking the actual background and foreground values rather than trusting their names." },
+      { step: "Copy individual candidates and validate role pairings separately before using them in a theme." },
     ],
     whenToUse:
-      "Use this when a project's palette should come from its own imagery — photography-led products, portfolios, editorial layouts. Use the palette extractor when you want the colours without interface roles attached, or the dominant colour finder for a single value. Since the roles arrive unchecked, the palette accessibility checker is where the pairs a real interface depends on get audited, and a wider set derived from one of the swatches is what the single color to full palette builds, or pair it with the {{css-gradient-animation-generator|css gradient animation generator}}.",
+      "Use these role labels as a starting organization. {{color-palette-extractor|Color Palette Extractor}} offers a selectable count, while {{contrast-checker|Contrast Checker}} can measure any proposed foreground/background pair.",
     faqs: [
       {
-        q: "How are the roles decided?",
-        a: "Positionally — the six clusters come out of the algorithm in an order and the labels are applied to that order. No colour property is checked, so the labels are suggestions rather than judgements.",
+        q: "How does Image Theme Generator choose its foreground role?",
+        a: "It assigns the sixth returned cluster center to foreground. It does not optimize that choice for contrast against the first center.",
       },
       {
-        q: "Is the result accessible?",
-        a: "Not necessarily. There is no contrast checking, and a swatch labelled foreground may not be readable on the one labelled background. Test any pairing you intend to ship.",
+        q: "Why can every image-theme role have the same HEX?",
+        a: "A uniform or low-color sample can produce duplicate centers. The role labels do not enforce unique color values.",
       },
       {
-        q: "Does the same image give the same theme?",
-        a: "Yes. The clustering is seeded deterministically, so the six colours are identical on every upload and after every reload.",
+        q: "Does this image theme include a framework configuration export?",
+        a: "The interface provides individual Copy buttons on role swatches. It does not emit a combined framework object or CSS variable block.",
       },
       {
-        q: "How many colours are produced?",
-        a: "Six, always. The count is fixed, and there is no control over how the clusters are formed.",
-      },
-      {
-        q: "Can I rename or reassign a role after the fact?",
-        a: "Not on the page — the six labels are fixed, and the roles are names attached to the clustered values rather than a mapping you can edit. The workable route is to copy the six hex values out and reassign them in your own tokens, which is where roles really live anyway.",
+        q: "Why might a fully transparent image show no theme swatches?",
+        a: "Pixels below alpha 128 are omitted from clustering. With no retained sample pixels, no six-center palette is available to label.",
       },
     ],
   },

@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Row, Sel, SliderNum, TextInput } from "../ui";
@@ -109,7 +110,7 @@ export default function TextGradientMaker() {
         </div>
         <ResBox>
           <Res name="gradient" label="Gradient" value={gradient} />
-          <Res name="worst" label="Worst stop contrast on white" value={`${worst.toFixed(2)}:1`} />
+          <Res name="worst" label="Worst stop contrast on white" value={`${formatContrastRatio(worst)}:1`} />
           <Res
             name="aa"
             label="AA large text (3:1)"

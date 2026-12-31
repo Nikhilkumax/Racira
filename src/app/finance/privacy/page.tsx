@@ -30,7 +30,7 @@ export default function Privacy() {
       summary={`This policy explains what personal information ${FINANCE_SITE.copyrightName} collects, how we use it, and how we protect your privacy when you read our articles or contact our team.`}
       highlight={{
         title: "Our privacy commitment",
-        body: "We collect only what you type into the contact form, keep it for 12 months, and never sell it.",
+        body: "Contact form messages are kept for 12 months and are not sold. Website requests and advertising cookies are described below and in the platform privacy policy.",
       }}
       sections={[
         {
@@ -73,7 +73,7 @@ export default function Privacy() {
         {
           heading: "Cookies",
           body: [
-            "The editor administration panel uses essential session cookies strictly required for authenticated editorial staff to log in and manage content. Regular readers browsing public pages receive no first-party tracking cookies.",
+            "The editor administration panel uses essential session cookies strictly required for authenticated editorial staff to log in and manage content. Public advertising pages can also use cookies from Google's consent and advertising services when that integration is enabled.",
             "Advertising and analytics cookies, including those used by Google AdSense, are covered in the [Racira platform Privacy Policy](/privacy-policy). Please refer to that document for platform-wide cookie and tracking disclosures.",
           ],
         },

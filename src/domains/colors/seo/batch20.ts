@@ -13,43 +13,37 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_20: Record<string, ToolSeo> = {
   "monochromatic-palette-generator": {
+    privacy: "The monochromatic strip is calculated from the Color field in page state. This component has no palette-storage or upload operation; its Copy buttons write individual result strings to the clipboard.",
     keywords: [
       "monochromatic palette generator",
-      "variations on a single hue",
-      "monochromatic color scheme",
-      "lightness steps of one hue",
     ],
     intro:
-      "The monochromatic palette generator holds one hue and returns five lightness steps from it: the base plus two steps above and two below. It is the only harmony in this set that never rotates hue.",
+      "Build five OKLCH lightness variations from one HEX base. The middle swatch is the base, with two darker and two lighter calculations around it.",
     content:
-      "A monochromatic palette generator does not move around the wheel at all. It holds the base's hue and chroma and walks its lightness, returning five steps: 0.30 and 0.15 below the base, the base itself in the middle, and 0.15 and 0.30 above it. That fixed set of lightness steps of one hue is what makes a monochromatic color scheme read as a single colour seen at five depths. It is the safest palette in the domain, and the one with no hue contrast at all to lean on.\n\nThe work happens in OKLCH, where lightness is a perceptual axis rather than a channel value, so the five steps look evenly spaced to the eye. Hue and chroma come straight from the base, which is why the five variations on a single hue share a temperature and a character rather than drifting into grey as they lighten. Where the base sits close to the top or bottom of the range, a step is clamped so the value stays valid; at the extremes the set compresses and one or two steps may land on the same near-white or near-black value.\n\n- The steps are fixed at 0.15 and 0.30 below and above the base. There is no control over the spacing.\n- The count is fixed at five, with no count control to add or remove a step.\n- No contrast check. Low separation is the class of problem this palette creates, so pairs must be verified elsewhere.\n- No ordering control: the strip runs darkest to lightest, with the base in the middle.\n- No hue or chroma controls. The base decides the colour, and the only thing the rule varies is how light each step is.\n\nUse the monochrome set when a single colour has to carry a whole surface: a section background through three tints, a text hierarchy, or a data chart that steps through one family. Assign roles along the lightness axis. The darkest step lands on text, the middle steps on surfaces and borders, and the lightest on backgrounds, and the palette stops needing a second hue. Because the steps share a chroma, the set keeps a consistent saturation even when a step lands near white.\n\nWhere a point of emphasis is unavoidable, bring in one accent from the complementary generator rather than adding another step, because a monochromatic color scheme has no built-in contrast to spare. Keep the base value with the palette; the five steps are reproducible from that one input and the fixed increments, which makes the set easy to recreate or hand off.\n\nGiven how much of an interface is neutral by nature, a monochrome set often covers more of a screen than any other rule. It supplies the surfaces, borders and type weights a layout already needs, and the fixed increments keep those steps consistent across components rather than re-invented on every screen. Because hue and chroma travel together, a saturated base yields saturated steps and a muted base yields a muted set, so the family keeps its character even at the pale end. As a first palette it is also the most forgiving, because there is nothing to balance between hues, only distance along one axis.",
+      "The monochromatic palette generator makes a fixed five-color strip from the Color input. Its rule changes OKLCH lightness while carrying the base’s chroma and hue into each calculation. This is a lightness exploration rather than a search for five independently chosen colors. The original input sits in the third position, making it possible to compare the calculated steps with the value you supplied.\n\nType a complete three- or six-digit HEX code in Color, or use the colored square to choose a base visually. A complete value updates the strip immediately. There is no Generate button, harmony selector or count slider on this dedicated page. Each swatch shows a HEX label and a Copy button. The layout can wrap the five swatches into rows, but their source order remains the same: lower-lightness calculations first, the base in the center, then higher-lightness calculations.\n\nThe method first converts the base to OKLCH coordinates L, C and h. In the shared helper those coordinates are rounded to four decimal places for lightness and chroma, and one decimal place for hue. The five requested lightness values are L minus 0.30, L minus 0.15, L itself, L plus 0.15 and L plus 0.30. Calculated values are clamped between 0 and 1 before conversion to sRGB HEX. The center keeps the original base string rather than recalculating it.\n\nWorked example: entering #FF0000 returns #8E0000, #C60000, #FF0000, #FF5B48 and #FF937B in that order. These values were checked by running harmonyColors with the mono rule. The red base converts to approximately OKLCH(0.6280, 0.2577, 29.2), so the requested lightness coordinates are 0.3280, 0.4780, 0.6280, 0.7780 and 0.9280. Copying the fourth swatch therefore gives #FF5B48 as the displayed six-digit color, rather than a white-mixing percentage or an HSL instruction.\n\nHolding the requested hue and chroma does not guarantee that the final HEX colors retain exactly those coordinates. Some OKLCH coordinates lie outside sRGB; conversion to HEX clips RGB channels to their valid range. That can shift apparent hue and reduce or alter the resulting chroma. In particular, a bright saturated base can produce lighter outputs that look less saturated or more orange. The page exposes the final swatches, not a gamut warning or the intermediate OKLCH values.\n\nLightness clamping also matters near the endpoints. A very pale base has little room for two higher steps, while a very dark base has little room below it. Requested coordinates can coincide after clamping, so five positions do not promise five distinct HEX values. Neutral inputs have little chroma to carry across the steps. There is no control to widen or narrow the 0.15 spacing, replace a single swatch, or reorder the output.\n\nUse the strip to compare candidate depths for one color family, then test the exact foreground and background you plan to use. Equal differences in OKLCH lightness are not a contrast-ratio guarantee, and adjacent swatches can be unsuitable for text on each other. This page neither assigns semantic roles nor checks readability. Incomplete HEX input remains a draft with an error while the previous strip stays active; CSS color names, alpha HEX and functional color strings are not accepted by this Color field.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the five swatches, darkest to lightest, with the base in the middle." },
-      { step: "Copy the hex value of any step." },
+      { step: "Set Color to the HEX base whose lightness range you want to explore." },
+      { step: "Compare the five swatches, using the third position to locate the unchanged base." },
+      { step: "Press Copy on an individual step and check its intended text/background pairing separately." },
     ],
     whenToUse:
-      "Use the monochromatic generator when one hue has to do all the work and the palette should feel calm and continuous. The {{analogous-palette-generator|analogous generator}} is the neighbouring-hues alternative, the {{color-tints-generator|tints}} and {{color-shades-generator|shades}} tools build longer ramps from a single value, and the {{complementary-palette-generator|complementary generator}} supplies the one accent a monochrome set often needs. Check any text pair with the {{contrast-checker|contrast checker}}, because lightness alone carries the hierarchy here.",
+      "Choose the five-step strip for a compact comparison around a base. {{color-shades-generator|Color Shades Generator}} explores the darker direction in more steps, while {{color-tints-generator|Color Tints Generator}} explores the lighter direction.",
     faqs: [
       {
-        q: "Why does this one return five colors while the others return two to four?",
-        a: "Because the rule varies lightness instead of hue. Five steps, two above the base and two below, is what gives the set enough range to build a surface and a text hierarchy from one colour.",
+        q: "Which monochromatic swatch preserves my original HEX?",
+        a: "The third of five positions is the base string. The other four are calculated from its rounded OKLCH coordinates with fixed lightness offsets.",
       },
       {
-        q: "Does the hue ever change?",
-        a: "No. The lightness steps of one hue keep the hue and chroma fixed and move lightness only, which is why the set never drifts towards grey or towards a neighbouring hue.",
+        q: "Why can a monochromatic result shift hue after HEX conversion?",
+        a: "Hue is held in the requested OKLCH coordinates, but a requested color outside sRGB is clipped when converted to HEX. Its final measured hue can therefore differ.",
       },
       {
-        q: "Why do some steps look almost identical near a very light base?",
-        a: "Steps are clamped at the ends of the lightness range. A near-white base has little room above it, so the top steps compress and can land on similar values.",
+        q: "What happens to monochromatic steps above lightness 1?",
+        a: "Calculated lightness is clamped to 1, just as values below 0 are clamped to 0. This can collapse multiple positions to the same requested endpoint.",
       },
       {
-        q: "Can I change the spacing or the number of steps?",
-        a: "No. The increments are fixed at 0.15 and 0.30 and the count is fixed at five. For longer, finer ramps the tints and shades tools stretch a single value further.",
-      },
-      {
-        q: "Is a monochrome palette safe for text?",
-        a: "Safer than most, but not automatically. Lightness is the only tool it has, so check the pair anyway; the contrast checker confirms whether a step can carry text against another.",
+        q: "Are the monochromatic offsets percentages of the original lightness?",
+        a: "They are absolute OKLCH increments of 0.15 and 0.30, added to or subtracted from L. They are not 15% and 30% multipliers of the base.",
       },
     ],
   },
@@ -143,45 +137,37 @@ export const SEO_BATCH_20: Record<string, ToolSeo> = {
   },
 
   "muted-color-generator": {
+    privacy: "Muted requests are generated locally from random numbers and held in the current component state. Copy exports one HEX; this route does not save a palette history or read previously selected colors.",
     keywords: [
       "muted color generator",
-      "muted color palette",
-      "desaturated colors",
-      "low saturation palette",
-      "muted tones generator",
     ],
     intro:
-      "The muted color generator produces five colors at very low saturation, drawn from anywhere on the wheel, for palettes that should feel restrained rather than vivid.",
+      "Muted Color Generator draws five independent OKLCH requests within a low-chroma range. Generate muted palette replaces all five candidates at once.",
     content:
-      "The muted color generator returns five swatches, each with its hex value and a copy button, and a button that generates another set. It has no configuration: the tool exists to produce colours inside a specific band, and the band is the whole specification.\n\n- That band is defined mostly by saturation, which is held between roughly 0.03 and 0.07 in a perceptual colour space — very close to grey, but not grey.\n- At that level a colour still has a recognisable identity: a muted blue reads as blue, a muted olive reads as olive, and neither shouts.\n- Lightness varies between about forty and seventy percent, which keeps every swatch in the mid-range where a colour is legible on either a light or a dark surface, and the hue is unconstrained, spanning the whole wheel.\n\nThat last choice is the one that shapes how the palette behaves, and it is worth being clear about.\n\n- Each of the five swatches is generated independently, with its own random hue, so the result is not a family of related colours — it is five separate muted colours that happen to share a tonal character.\n- Sometimes that produces a pleasing spread across the wheel; sometimes it produces several near-neighbours and one outlier.\n- The generator does not coordinate the hues, because its subject is saturation rather than harmony.\n\nWhat follows from that is how to use it. This is a generator to harvest from rather than to accept whole. Generate a set, keep the two or three that work together, and generate again for the rest — or take a single colour as a starting point and let a harmony or monochromatic tool derive the related steps from it, which will give a more coherent scheme. Reaching straight for the copy button and shipping all five is what produces the slightly arbitrary feel that muted palettes are sometimes accused of.\n\nWhere the tool is genuinely strong is the case that motivated it. Many design briefs call for restraint — editorial sites, portfolios, wellness and lifestyle brands, anything where the imagery should carry the colour and the interface should get out of the way. Saturated colours fight that brief; greys alone can feel unfinished. Muted tones occupy the space in between, and producing five of them at a consistent level of restraint by hand is genuinely fiddly, because the eye adjusts as you go and the first colour starts to look vivid next to the fourth.\n\nWorth knowing: there is no contrast checking, and low-saturation colours are the ones most likely to fail against a surface at a similar lightness, so any pairing needs testing. There is also no way to constrain the hue range, so a palette that should stay cool cannot be nudged that way, and there is no history — generating again replaces the set, so copy anything worth keeping before pressing the button.\n\nUsed as a desaturated colors source, though, it does its one job well. For a muted color palette that should read as quiet, or as a low saturation palette for a design that lets imagery lead, this hands over muted tones at a consistent restraint in a click. As a muted tones generator it is far easier than mixing each colour towards grey by eye, because the eye recalibrates as you go and the first colour always starts to look vivid next to the fourth.",
+      "The muted color generator uses a low-chroma OKLCH recipe to make five solid color candidates. Its requested hue spans the full circle, lightness ranges from 0.40 to 0.70, and chroma ranges from 0.03 to 0.07. Muted refers to that relatively small chroma interval. It is not a filter that desaturates an uploaded image or a command that mutes an existing brand palette you supply.\n\nAfter initialization, five swatches appear with individual Copy buttons. Generate muted palette requests another full set. There is no base Color field, saturation slider, hue selector, palette-size setting or combined CSS panel. The button does not retain a favored slot while replacing the others. Copy any candidate you want before generating again because the component provides no saved-roll list or undo control.\n\nFor each position, the source draws hue h from 0 through 360, lightness L from 0.40 through 0.70 and chroma C from 0.03 through 0.07 using separate Math.random calls. It wraps hue into the circular range and converts the OKLCH request to sRGB HEX. All three coordinates can change between generations; this differs from themed preset generators that hold hue and lightness positions fixed while drawing only chroma.\n\nWorked example: controlling every random draw to 0.5 gives requested hue 180 degrees, L 0.55 and C 0.05. Executing the component’s actual effect produces five copies of #507B73. The identical output follows from giving every slot the same controlled coordinates; the implementation does not reject duplicates. A normal press does not expose those coordinates or provide a seed field for recreating this check.\n\nThe requested hue is a continuous draw rather than an integer-degree bucket. Output remains byte-rounded HEX, so different floating-point requests can converge to the same or similar final colors. Low chroma also makes neighboring hue changes subtle. A five-slot muted set is therefore not a promise of five categories that are easy to distinguish in a small chart, nor does it ensure a balance of warm and cool hues.\n\nThese coordinates are OKLCH lightness and chroma, not HSL percentages. A muted value can still be too light or too close to a surface for readable text, and a smaller chroma does not automatically improve a specific contrast ratio. HEX conversion can clip a request outside sRGB, changing the measured coordinates. There is no gamut indicator, color-distance display, contrast badge or color-vision simulation on this page.\n\nThe component supplies opaque HEX values only, without alpha, role names or a dark/light theme pairing. Its Copy action transfers one swatch rather than the entire palette. Use the actual final value against the intended background when deciding how to adopt it, and retain other distinctions when color carries meaning. The current roll is independent of the date and any Color Picker history. If you need to reduce chroma from a particular known HEX rather than explore unrelated random inputs, a base-driven tone generator is the appropriate separate workflow.",
     howTo: [
-      { step: "Press the generate button to produce five muted swatches." },
-      { step: "Keep the ones that work together and generate again for the rest." },
-      { step: "Copy individual hex values — or take one colour into a harmony tool to derive related steps." },
-      { step: "Check contrast on any pairing you intend to use for text and background." },
+      { step: "Let the five muted candidates populate." },
+      { step: "Press Generate muted palette for another set of independent hue, lightness and chroma draws." },
+      { step: "Copy the desired HEX and test it in its intended context before replacing the roll." },
     ],
     whenToUse:
-      "Use this when a design should be restrained and the imagery supplies the colour — editorial, portfolio, lifestyle. Use the muted tones from a single brand colour when the palette has to stay tied to a specific hue, which a harmony or monochromatic tool will do. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+      "Use this low-chroma random recipe for candidate colors. {{color-tones-generator|Color Tones Generator}} instead reduces chroma from a supplied base, while {{warm-color-generator|Warm Color Generator}} restricts hue to a warmer interval.",
     faqs: [
       {
-        q: "Why are the colours so close to grey?",
-        a: "Saturation is held between roughly 0.03 and 0.07 in perceptual terms — enough for each colour to keep its identity, little enough that nothing shouts.",
+        q: "What makes this muted recipe different from a tone ramp?",
+        a: "It draws five unrelated OKLCH colors within ranges. A tone ramp starts from a supplied base and reduces its chroma in ordered steps.",
       },
       {
-        q: "Are the five colours related to each other?",
-        a: "No. Each is generated independently with its own random hue, so the set shares a tonal character rather than a family relationship. Keeping two or three and regenerating is usually better than using all five.",
+        q: "Does Generate muted palette change only hue?",
+        a: "The effect independently redraws hue, lightness and chroma for each position. None of those coordinates is fixed to its previous value.",
       },
       {
-        q: "Does the generator avoid contrast problems?",
-        a: "No. Low-saturation colours at similar lightness to their surface are exactly the ones that fail, so any pairing needs checking before it ships.",
+        q: "Why can muted swatches be hard to tell apart?",
+        a: "Low chroma and unconstrained independent draws can yield similar final HEX colors. No minimum separation is enforced.",
       },
       {
-        q: "Can I keep the palette for next time?",
-        a: "Not in the tool — generating again replaces the set. Copy the hex values you want to keep first.",
-      },
-      {
-        q: "What does the muted color generator not do?",
-        a: "Each of the five swatches is generated independently, with its own random hue, so the result is not a family of related colours — it is five separate muted colours that happen to share a tonal character. Sometimes that produces a pleasing spread across the wheel; sometimes it produces several near-neighbours and one ou",
+        q: "Can I lower the chroma range further with a control?",
+        a: "The 0.03–0.07 interval is fixed in the recipe. The page has no coordinate-range editor.",
       },
     ],
   },
@@ -231,45 +217,37 @@ export const SEO_BATCH_20: Record<string, ToolSeo> = {
   },
 
   "neumorphism-generator": {
+    privacy: "The two shadow colors and declarations are derived from the current settings in the page. Copy transfers that CSS block; no raised-surface design history is saved.",
     keywords: [
       "neumorphism generator",
-      "neumorphism css",
-      "soft ui shadows",
-      "css box shadow generator",
-      "soft ui design generator",
     ],
     intro:
-      "The neumorphism generator writes the soft UI shadow recipe — a background colour, a two-sided box shadow and a corner radius — with sliders for distance and blur.",
+      "Neumorphism Generator previews two opposing shadows around a surface matching Background. Its CSS uses lightness offsets from that color and a fixed 20px radius.",
     content:
-      "- The neumorphism generator has three controls, and the first is the one that defines the style: a Background colour that sets both the element and the surface it sits on.\n- Distance, from two to forty pixels, sets how far the two shadows are offset; blur, from two to eighty, sets how soft their edges are.\n- The preview shows a rounded square floating in a larger panel of the same colour, so the effect is judged as it will actually appear.\n\nThe CSS card holds three declarations, and together they are the complete neumorphism css recipe — the surface colour, the paired shadow and the radius. Reading the output as soft ui shadows rather than as a shadow is the mental shift the style requires. The first paints the background. The second is the interesting one — a box shadow with two entries, the first offset down and to the right in a darker tone, the second offset up and to the left in a lighter tone. That pairing is the entire technique: where a conventional shadow models light coming from one direction and blocking on the far side, this models an element pressed out of, or into, a surface that shares its colour. The third declaration rounds the corners, and the rounding matters more than it looks, because a soft shadow on a square corner reads as a glow rather than as moulded material.\n\nBoth shadow colours are derived rather than chosen. The darker entry is the background colour reduced in brightness by a fixed amount, and the lighter entry is the background colour raised by the same amount, so the relationship between the three is preserved whatever colour you pick. That is why the tool needs only one colour field: the shadows are always eight percent of lightness away from the surface in each direction, which is the standard proportion for the effect.\n\n- That derivation explains the style's signature constraint: because the shadow colours are close to the background, the effect only reads where the surface is a mid-tone with room on both sides.\n- On pure white there is nothing lighter to highlight with and the raised edge disappears; on near-black there is nothing darker to shade with.\n- Colours in the light-middle range — greys, pale blues, soft greens — are where it behaves, which is exactly the range the default sits in.\n\nThe two sliders control how pronounced the moulding is. Distance sets how far the light appears to travel, and with it how deep the element seems to sit; large values with a small blur produce a hard-edged, almost cartoonish relief, while small values keep it subtle. Blur controls the softness, and a blur that is much larger than the distance produces the diffuse, pillow-like appearance the style is known for.\n\nWhat the tool does not offer is worth stating plainly. There is no inset variant, so a pressed or recessed state — the usual way a soft UI button shows interaction — cannot be generated here and has to be written by hand; the CSS is short enough to adapt. The corner radius is fixed at twenty pixels. There is no second surface colour, so the element and its background are always the same value. And since the shadow tones are derived rather than picked, a design that wants warm highlights on a cool surface is out of reach.\n\nUsed as a neumorphism generator, though, it covers the parts that are tedious: computing two derived tones and writing the paired shadow correctly. As a css box shadow generator it produces one very specific recipe, and as a starting point for a soft UI design it hands over the recipe as a copyable block so a raised surface can be styled in one paste. Used as a soft ui design generator, the three declarations it returns are the foundation of the whole style, and the two derived tones are the part most people get wrong when writing it by hand.",
+      "The neumorphism generator builds a raised-looking solid surface using two box shadows. Background controls both the outer preview surface and the central shape. Distance sets equal horizontal and vertical offsets, and Blur controls their shared blur radius. The light and dark shadow colors are calculated from the background in OKLCH rather than supplied through editable shadow-color fields or chosen by a contrast optimization search.\n\nUse a complete three- or six-digit HEX in Background or select it with the native color square. Distance ranges from 2 to 40 pixels and Blur from 2 to 80 pixels. The preview and CSS block update after accepted changes without another generation action. Copy transfers the declarations. There are no inset/pressed switches, shape selectors, separate X/Y controls, spread slider or text input for the preview shape’s contents.\n\nThe method converts Background to rounded OKLCH coordinates. Its light shadow requests L plus 0.08, and its dark shadow requests L minus 0.08, with L clamped to zero through one. Requested chroma and hue remain those of the background. The values are converted to sRGB HEX, then inserted into two shadows: positive Distance on both axes for dark, and negative Distance on both axes for light. Both use the selected Blur and omit a spread term.\n\nWorked example: set Background #808080, Distance 12 pixels and Blur 24 pixels. Running the actual lighten, darken and CSS expressions gives light #989898 and dark #696969. The block is background: #808080; box-shadow: 12px 12px 24px #696969, -12px -12px 24px #989898; border-radius: 20px;. These checked coordinates and declarations match the fixed two-shadow construction, rather than a single black shadow with adjustable transparency.\n\nOn very light or dark inputs, lightness clamping can compress one side of the calculated separation. Saturated requests can also exceed sRGB and have channels clipped during HEX conversion. The final measured shadow colors may not retain the exact requested coordinates. The generator supplies no gamut indicator, automatic shadow-strength target or guarantee that both shadows remain perceptually balanced across all backgrounds.\n\nThe copied block is only the central element’s styling. It does not include its dimensions, placement or the surrounding surface’s background rule. To reproduce the same-color effect, keep the surrounding context aligned with your chosen Background as needed. The preview uses its own fixed geometry, while the CSS exports a fixed 20-pixel corner radius. It does not supply a complete button component, interaction states or focus treatment, even though a raised shape can look like a control.\n\nA subtle edge treatment is not a verified accessible boundary. The component performs no contrast check for the shape, its shadows or any text you later place on it. Assess focus, hover and pressed states separately if it is used interactively. Invalid Background drafts leave the last accepted result active. There is no stored design history, undo or image-download function; save the CSS before replacing settings. The two shadow colors are internal derivations rather than separately copyable swatches, so the copied declaration block is the available export.",
     howTo: [
-      { step: "Set the Background colour — a mid-tone works best, since the shadows are derived from it." },
-      { step: "Adjust Distance to control how far the surface appears to lift." },
-      { step: "Adjust Blur for softness; a blur much larger than the distance gives the pillow-like look." },
-      { step: "Copy the block and add an inset variant by hand if you need a pressed state." },
+      { step: "Set Background to the surface HEX." },
+      { step: "Adjust Distance and Blur for the two opposing shadows." },
+      { step: "Copy CSS and provide the surrounding layout and background needed by your design." },
     ],
     whenToUse:
-      "Use this when a light, tactile surface is wanted — dashboard cards, resting buttons, control panels. Use the glassmorphism generator when the surface should be translucent over an image instead of moulded out of its background. A shadow that belongs to its surface without the moulding is what the shadow color generator derives, and when two shadows are more than the design needs, the {{box-shadow-color-tool|box shadow color tool}} builds a single one with its geometry and colour exposed.",
+      "Use paired shadows for this same-color surface effect. {{box-shadow-color-tool|Box Shadow Color Tool}} provides separate X/Y, blur and spread controls; {{contrast-checker|Contrast Checker}} evaluates solid-color text pairs independently.",
     faqs: [
       {
-        q: "Why does the element need the same colour as its background?",
-        a: "Because the whole effect comes from light and shade on a single material. A different element colour breaks the illusion, and the shadow tones would no longer read as derived from the surface.",
+        q: "Can I switch the neumorphic shape to an inset style?",
+        a: "This component emits two outer shadows and has no inset or pressed-state switch.",
       },
       {
-        q: "Can I generate an inset or pressed state?",
-        a: "Not here — only the raised version is written. Adding the inset keyword to the shadow by hand produces the pressed variant.",
+        q: "How are the light and dark neumorphic colors derived?",
+        a: "The helpers request background OKLCH lightness plus and minus 0.08, retaining requested chroma and hue before HEX conversion.",
       },
       {
-        q: "Why does nothing show on a white background?",
-        a: "The highlight shadow is a lighter version of the surface, and there is nothing lighter than white. The effect needs a mid-tone with room on both sides of it.",
+        q: "Why does the copied block not style the outer preview surface?",
+        a: "It contains declarations for the central element only. Dimensions, placement and the surrounding surface belong to your own layout.",
       },
       {
-        q: "Are the shadow colours adjustable?",
-        a: "No, they are derived from the background — eight percent lighter for one and eight percent darker for the other. A warm highlight on a cool surface would need hand-editing.",
-      },
-      {
-        q: "Can the highlight and the shade have different offsets?",
-        a: "No — they are exact mirrors of each other, both driven by the one distance slider. That symmetry is what makes the surface look moulded, so a lopsided pair is a manual edit of the copied declaration rather than a setting here.",
+        q: "Can I change the neumorphic corner radius here?",
+        a: "The exported radius is fixed at 20px. Background, Distance and Blur are the controls exposed on this route.",
       },
     ],
   },

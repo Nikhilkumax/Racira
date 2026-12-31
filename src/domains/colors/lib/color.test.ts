@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   applyCVDToImageData,
+  contrastRatio,
   getMaterialUiPalette,
   getRelativeLuminance,
   isCompleteHex,
@@ -10,7 +11,43 @@ import {
   toHex8,
   toOklchString,
   toRgbString,
+  wcag,
 } from "./color";
+import { formatContrastRatio } from "../../../lib/color-contrast";
+import { contrastRatio as typographyContrast, parseHex, ratioVerdict } from "../../typography/components/tools/color";
+
+test("contrast thresholds use the unrounded ratio and display truncates below each boundary", () => {
+  const belowAA = contrastRatio("#70787D", "#FFFFFF");
+  assert.ok(Math.abs(belowAA - 4.495179631797214) < 1e-12);
+  assert.equal(wcag("#70787D", "#FFFFFF").aa_normal, false);
+  assert.equal(wcag("#70787D", "#FFFFFF").aaa_large, false);
+  assert.equal(formatContrastRatio(belowAA), "4.49");
+  for (const [hex, threshold, expected] of [
+    ["#949494", 3, 3.0334698257384747],
+    ["#767676", 4.5, 4.542224959605253],
+    ["#595959", 7, 7.004729208035935],
+  ] as const) {
+    const raw = contrastRatio(hex, "#FFFFFF");
+    assert.ok(Math.abs(raw - expected) < 1e-12, hex);
+    assert.ok(raw >= threshold && raw < threshold + 0.05, hex);
+    const result = wcag(hex, "#FFFFFF");
+    assert.equal(result.aa_large, true);
+    assert.equal(result.aa_normal, raw >= 4.5);
+    assert.equal(result.aaa_large, raw >= 4.5);
+    assert.equal(result.aaa_normal, raw >= 7);
+    assert.ok(Number(formatContrastRatio(raw)) >= threshold, hex);
+    const typography = typographyContrast(parseHex(hex)!, parseHex("#FFFFFF")!);
+    assert.ok(Math.abs(typography - raw) < 1e-12);
+    assert.equal(ratioVerdict(typography, false)[0].pass, raw >= 4.5);
+  }
+  assert.equal(wcag("#959595", "#FFFFFF").aa_large, false);
+  assert.equal(formatContrastRatio(contrastRatio("#959595", "#FFFFFF")), "2.99");
+  for (const threshold of [3, 4.5, 7]) {
+    assert.ok(Number(formatContrastRatio(threshold - 0.000001)) < threshold);
+    assert.equal(Number(formatContrastRatio(threshold)), threshold);
+  }
+  assert.equal(contrastRatio("#000000", "#FFFFFF"), 21);
+});
 
 test("hex commits distinguish RGB, RGBA, and incomplete drafts", () => {
   assert.equal(isCompleteHex("#F00"), true);

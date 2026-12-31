@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ColorField } from "@/domains/colors/components/color-field";
 import { Swatch } from "@/domains/colors/components/swatch";
@@ -91,8 +92,8 @@ export function RelativeLuminanceCalculator() {
         <Row label="Linear R (× 0.2126)" value={rLin.toFixed(4)} />
         <Row label="Linear G (× 0.7152)" value={gLin.toFixed(4)} />
         <Row label="Linear B (× 0.0722)" value={bLin.toFixed(4)} />
-        <Row label="Contrast vs White" value={`${vsWhite.toFixed(2)}:1`} />
-        <Row label="Contrast vs Black" value={`${vsBlack.toFixed(2)}:1`} />
+        <Row label="Contrast vs White" value={`${formatContrastRatio(vsWhite)}:1`} />
+        <Row label="Contrast vs Black" value={`${formatContrastRatio(vsBlack)}:1`} />
       </Section>
     </div>
   );
@@ -345,7 +346,7 @@ export function ColorReplacer() {
       const r = toRgb255(replace);
       for (let i = 0; i < data.data.length; i += 4) {
         const d = data.data;
-        if (Math.abs(d[i] - t.r) < tol && Math.abs(d[i + 1] - t.g) < tol && Math.abs(d[i + 2] - t.b) < tol) {
+        if (Math.abs(d[i] - t.r) <= tol && Math.abs(d[i + 1] - t.g) <= tol && Math.abs(d[i + 2] - t.b) <= tol) {
           d[i] = r.r; d[i + 1] = r.g; d[i + 2] = r.b;
         }
       }
@@ -826,7 +827,7 @@ function GradientBuilder({ kind, initialAngle = 90, initialStops, format = "css"
       <Section title="Stops">
         <div className="grid gap-3">
           {stops.map((s, i) => (
-            <div key={i} className="grid grid-cols-[1fr_2fr_auto] gap-3 items-end">
+            <div key={i} className="colors-stop-row grid grid-cols-[1fr_2fr_auto] gap-3 items-end">
               <ColorField value={s.color} onChange={(v) => { const n = [...stops]; n[i] = { ...n[i], color: v }; setStops(n); }} label={`Stop ${i + 1}`} />
               <div>
                 <Label>Position: {s.pos}%</Label>
@@ -969,7 +970,7 @@ export function ContrastChecker() {
           <p className="mt-2 text-sm">Smaller body text for preview.</p>
         </div>
       </Section>
-      <Section title={`Contrast ratio: ${r.ratio}:1`}>
+      <Section title={`Contrast ratio: ${formatContrastRatio(r.ratio)}:1`}>
         <div className="grid gap-2">
           <Badge pass={r.aa_normal} label="WCAG AA — Normal text" />
           <Badge pass={r.aa_large} label="WCAG AA — Large text" />
@@ -1001,7 +1002,7 @@ export function AccessiblePairFinder() {
               <div className="flex items-center justify-center p-6 text-lg font-semibold" style={{ background: base, color: x.color }}>Aa</div>
               <div className="px-3 py-2">
                 <p className="font-mono text-xs uppercase">{x.color}</p>
-                <p className="text-xs text-muted-foreground">{x.ratio}:1</p>
+                <p className="text-xs text-muted-foreground">{formatContrastRatio(x.ratio)}:1</p>
               </div>
             </div>
           ))}
@@ -1032,7 +1033,7 @@ export function ReadabilityChecker() {
           <p key={s} style={{ fontSize: s }} className="mb-2">{s}px — {text}</p>
         ))}
       </div>
-      <p className="text-sm text-muted-foreground">Contrast ratio: <span className="font-mono">{contrastRatio(fg, bg)}:1</span></p>
+      <p className="text-sm text-muted-foreground">Contrast ratio: <span className="font-mono">{formatContrastRatio(contrastRatio(fg, bg))}:1</span></p>
     </div>
   );
 }

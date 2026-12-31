@@ -49,87 +49,73 @@ export const SEO_BATCH_5: Record<string, ToolSeo> = {
   },
 
   "color-histogram": {
+    privacy: "Histogram counts are computed from a browser canvas sample of the selected file. The chart component has no image-upload API, saved histogram history or clipboard/export control.",
     keywords: [
       "color histogram",
-      "image color histogram",
-      "rgb histogram generator",
-      "analyze image colors",
     ],
     intro:
-      "The color histogram charts how an image's pixels are distributed across the red, green and blue channels, with one bucket per value, so you can read exposure and color balance at a glance.",
+      "Color Histogram counts sampled red, green and blue byte values independently. It renders channel bars rather than extracting named colors or a combined hue distribution.",
     content:
-      "- The color histogram reads an image you upload and charts how its pixels are distributed across the red, green and blue channels.\n- Each channel gets its own bar chart with two hundred and fifty-six buckets, one for every possible value, so you can see at a glance whether an image is dark and clipped, bright and blown out, or spread comfortably across the range.\n- It is the diagnostic you want before color-correcting a photograph, or before deciding whether a scanned document is usable.\n\nA histogram is a count, not a picture. The horizontal axis runs from the darkest value to the lightest and the vertical axis shows how many pixels fall into each bucket, scaled so the tallest bar fills the chart. Because the three channels are drawn separately, a color cast is easy to spot: if the red distribution sits noticeably to the right of the blue, the image is warm, and a green curve pushed toward the shadows suggests too much magenta in the midtones.\n\nReading an image color histogram well takes a little practice. A healthy exposure usually shows a broad, roughly bell-shaped spread that reaches both ends without piling up against either wall. A spike pressed against the far left means crushed shadows with lost detail; a spike on the right means clipped highlights that cannot be recovered. A single tall, narrow spike in the middle often indicates a flat, low-contrast image, or a large area of uniform color such as a studio backdrop.\n\n- The tool scales the image down before sampling, so very large files stay responsive, and pixels that are mostly transparent are skipped.\n- That matters for the common case of a logo with a soft alpha edge, which would otherwise distort the counts with invisible areas.\n- If a histogram looks strange, transparency is usually the reason rather than a bug: an image with a large transparent region is charting only its visible pixels.\n\nAs an rgb histogram generator it complements the palette tools elsewhere in this section. A palette extractor answers which colors an image contains; the histogram answers how those colors are distributed and whether the tonal range is healthy. Reach for it when you want to analyze image colors rather than name them, and remember it measures the whole frame rather than pointing at a region, so it works best alongside your eyes rather than as a replacement for them.\n\nA histogram is also worth reading in pairs. Compare the charts for two frames from the same shoot, or for a brand color alongside its photographic rendering, and the difference in spread tells you more than either chart alone. If one image crowds both ends of the range and the other sits comfortably inside it, the first has been pushed harder in editing and will be harder to match. Because the tool samples every visible pixel, it also quietly flags images that are effectively single tone: a chart with one dominant spike and very little else is a flat graphic or a silhouette rather than a photograph, and it will not respond to tonal adjustments the way a photograph does.",
+      "The color histogram tool displays three channel charts after an image is selected: R channel, G channel and B channel. Each chart has 256 bins corresponding to channel byte values from zero through 255. The charts count channels independently, so they do not directly identify which red, green and blue values occurred together as complete pixel colors. This is a frequency view rather than a palette or a list of HEX swatches.\n\nStart the histogram by choosing a source at Drop an image here, or click to upload. The dropzone checks image type and browser decodability for the first file. The charts appear after sampling, and Replace image returns to choosing a source. There are no bin-count controls, mode selectors, per-channel checkboxes, tooltip inspectors or Copy/download actions. The component does not present a separate Generate button, image editor or color-picker cursor.\n\nThe imageFileToPixels helper reduces the source to at most 200 pixels on the longest dimension, rounding canvas dimensions and keeping each at least one pixel. It omits samples whose alpha is below 128. For every retained pixel [r, g, b], the code increments r[r], g[g] and b[b] in three separate 256-element count arrays. It does not transform into HSL, OKLCH or linear-light luminance before making these channel histograms.\n\nWorked example: provide a small opaque two-pixel image containing red #FF0000 and blue #0000FF. Running the actual histogram effect increments red bins 0 and 255 once each, green bin 0 twice, and blue bins 0 and 255 once each. All other bins remain zero. This checked input shows why a green-channel spike at zero does not mean the image contains a green object: both pixels simply have zero in their green channel.\n\nBar heights share a single denominator equal to the largest count across all three channel arrays, with a minimum of one. Each SVG chart uses height 80 in its coordinate system and sets a bin’s bar height to 80 times its count divided by that shared maximum. In the two-pixel example, green’s bin-zero bar reaches 80 while each populated red and blue bar reaches 40. The component’s responsive layout controls the displayed screen size of those charts.\n\nCounts refer to the reduced retained sample, not necessarily every pixel of the full-resolution original. Resizing and source compression can change the distribution, and transparent pixels below the cutoff do not contribute. If no pixels remain, the arrays contain zeros and the shared denominator stays at least one, yielding empty bars rather than a meaningful color profile. There is no transparent-pixel count, frequency table or percent-coverage readout to supplement the charts.\n\nThe plots do not provide an exposure diagnosis, print profile, white-balance recommendation or accessibility result. A spike at a channel value alone cannot establish a dominant full RGB color because the channel correlation is not shown. Use an actual dominant-color or palette tool for representative HEX values. This route does not store previous histograms, compare two files or export chart data. Keep the source image if you need to reproduce the display later; Replace image changes the working source without a history panel.",
     howTo: [
-      { step: "Drop an image onto the upload area." },
-      { step: "Read the three charts: each channel runs from darkest to lightest along the horizontal axis." },
-      { step: "Look for a broad spread that reaches both ends when judging exposure." },
-      { step: "Upload a second frame to compare two charts side by side." },
+      { step: "Select a decodable image through the upload area." },
+      { step: "Inspect the separate R, G and B bin distributions, remembering that counts share one maximum scale." },
+      { step: "Choose Replace image to inspect another source; there is no chart-data export control." },
     ],
     whenToUse:
-      "Use the histogram to judge exposure and color balance before corrections. Use the palette from image tool to extract the colors themselves, and the dominant color finder when you need a single representative value. A palette tool such as the {{color-palette-extractor|palette extractor}} or the {{dominant-color-finder|dominant color finder}} answers which colours are present, which is a different question from how they are distributed.",
+      "Use histograms for channel distributions. {{dominant-color-finder|Dominant Color Finder}} returns a full RGB representative, while {{color-palette-extractor|Color Palette Extractor}} clusters several representative colors. {{color-replacer|Color Replacer}} is a separate target-matching operation rather than a bin counter.",
     faqs: [
       {
-        q: "What do the axes represent?",
-        a: "The horizontal axis runs from the darkest to the lightest value and the vertical axis shows how many pixels fall in each bucket, scaled to the tallest bar.",
+        q: "Do all three histogram charts use independent height scales?",
+        a: "They use one maximum count across the combined R, G and B arrays, so bar heights can be compared between channels.",
       },
       {
-        q: "What does a spike at the edge mean?",
-        a: "A spike at the left means crushed shadows and a spike at the right means clipped highlights. Detail in those regions cannot be recovered by editing.",
+        q: "Why can the green chart spike at zero in a red-and-blue image?",
+        a: "Both red and blue pixels can have a green byte of zero. The chart counts that channel value rather than green-colored objects.",
       },
       {
-        q: "Why is each channel drawn separately?",
-        a: "Separate curves make a color cast visible. If one channel sits noticeably to a side, the image is tinted in that direction.",
+        q: "Does the histogram count every original-resolution pixel?",
+        a: "The helper samples a canvas limited to 200 pixels on its long side and omits alpha values below 128.",
       },
       {
-        q: "Does it handle transparent PNGs?",
-        a: "Mostly transparent pixels are skipped when sampling, so a logo with soft edges charts only its visible content.",
-      },
-      {
-        q: "Does the chart tell me whether an image is correctly exposed?",
-        a: "No. It counts and plots how pixels are distributed across the red, green and blue channels; whether that distribution is right depends on the image's intent, and no target, warning or verdict is offered. Very large files are scaled down before sampling, so the counts describe a reduced read of the image.",
+        q: "Can I copy a histogram’s numerical bin table?",
+        a: "The component renders SVG bars and Replace image only. It has no count-table, Copy or data-download interface.",
       },
     ],
   },
 
   "color-inverter": {
+    privacy: "Color Inverter calculates from its active HEX within the page. Its Copy buttons transfer individual swatch strings, without creating a stored inversion history.",
     keywords: [
       "color inverter",
-      "invert a color",
-      "invert hex color",
-      "negative color generator",
     ],
     intro:
-      "The color inverter returns the exact opposite of any color by subtracting each channel from its maximum, giving you a clean RGB negative with a copy-ready hex value.",
+      "Color Inverter computes the RGB negative of one accepted HEX value. Its Original and Inverted swatches let you compare and copy the two results.",
     content:
-      "The color inverter returns the opposite of any color by subtracting each of its channels from the maximum. The result is the classic RGB negative: red becomes cyan, green becomes magenta, blue becomes yellow, and greys map to other greys. You pick a color, and the tool shows the original and the inverted value side by side with copy-ready hex, which makes it easy to use the result immediately in code or in a design file.\n\n- The arithmetic is exact and simple.\n- Each channel, from zero to two hundred and fifty-five, is subtracted from that maximum, so the red, green and blue values are mirrored around the midpoint.\n- Because each channel inverts independently, saturated colors invert to other saturated colors and neutrals stay neutral, which makes the operation predictable.\n- A very dark color inverts to a very light one and vice versa, so the luminance of the result is the mirror of the input.\n\nUse it whenever you need to invert a color as part of a technical transformation: generating a dark-theme counterpart for a light-theme value, finding the exact opposite for a debug overlay, or building a negative filter for an image pipeline. Because the operator is its own inverse, applying it twice returns the original color exactly, which makes it safe in a round trip and easy to verify by inspection rather than by trust.\n\n- The inversion is not the same as a perceptual complement, and it is worth knowing the difference.\n- Rotating hue by one hundred and eighty degrees in a perceptual space keeps lightness and saturation while swinging the hue; subtracting channels in RGB also flips the lightness, so a light blue becomes a dark yellow rather than a light orange.\n- If your goal is a harmonious opposite, a perceptual complement is usually the better choice.\n- When you specifically want the literal photographic negative, this is the invert hex color operation you want.\n\nAs a negative color generator it is a small, single-purpose tool, and that is the point. It calculates one result accurately and shows it with a copy button, with no options to misconfigure. Pair it with the color format converter when the inverted value needs to be expressed in another notation, or with the color distance calculator when you want to know how far the inversion actually moved the color in a measurable sense.\n\nBear in mind what the result is for. An inverted color is almost never a color you would choose for a design; it is a transformation step. It shows up in image-processing pipelines that build a negative filter, in test harnesses that need a guaranteed-unique color against a known background, and in dark-mode migrations, where inverting an existing light value gives a fast first draft that you then adjust by hand. Because the arithmetic is trivial to reproduce, the inverted value also makes a decent audit entry: if a stored color and its recorded negative ever stop matching, something upstream has changed the original. Treated as a starting point rather than a finished color, the inverted value saves you the arithmetic and gives you something concrete to tune.",
+      "The color inverter takes one solid Color and calculates its RGB channel inverse. It displays Original on the input side and Inverted as the larger result swatch. Both have a HEX label and Copy button. This is a numerical negative of channel bytes, not a photographic inversion filter or a harmony calculation based on rotating a perceptual hue coordinate.\n\nEnter a complete three- or six-digit HEX in Color or choose through the native square. The input field accepts an optional hash and either letter case. Once accepted, the result updates immediately, with no Invert button to press. Three-digit shorthand is expanded before inversion, so #F00 follows the same channel calculation as #FF0000 and produces cyan. The page has no file upload, alpha option, inversion amount slider or choice between algorithms. It operates on one opaque color rather than every pixel of an image or an entire website’s theme.\n\nThe method converts the input to red, green and blue bytes and computes 255 minus each one. It passes those three new channel values to rgbToHex, which formats #RRGGBB. There is no gamma decoding, OKLCH conversion or lightness constraint in this inversion. Because the transformation is applied independently to each byte, a high input channel becomes low in the output and a zero channel becomes 255.\n\nWorked example: Color #123456 has channels 18, 52 and 86. Running the tool’s invertColor helper yields 237, 203 and 169, encoded as #EDCBA9. Applying that same helper to #EDCBA9 returns #123456, so the byte operation is reversible. For another endpoint, #FF0000 becomes #00FFFF: red’s 255 becomes zero and its two zero channels become 255. Those checked outputs describe RGB inversion specifically.\n\nBlack and white swap: #000000 inverts to #FFFFFF and white inverts to black. Equal-channel grays remain equal-channel grays after inversion, but integer channels have no exact self-inverse midpoint because solving x equals 255 minus x gives 127.5. For example, #808080 becomes #7F7F7F rather than staying unchanged. This small difference is expected from eight-bit encoding rather than a failed color normalization.\n\nAn inverse is not automatically a readable foreground for its original. Mid-gray inputs and their inverted grays can have very little luminance separation. The component does not calculate contrast, label accessibility or optimize a pair for text. It also does not claim that its RGB negative is the same as an OKLCH complement; a complementary palette tool may return a different opposite hue because it uses another color model and another rule.\n\nThe preview cannot predict physical ink mixtures, a camera negative’s processing or a display’s calibration. It simply renders the accepted HEX and computed HEX as screen swatches. Copying Inverted copies one color string, not a CSS filter declaration or an instruction that inverts an element’s contents. Invalid or unfinished Color drafts leave the preceding valid comparison visible with a field warning. There is no undo list, recent inversion history or combined export on this page, so record the values you need before replacing the input.",
     howTo: [
-      { step: "Set the colour in the field." },
-      { step: "Read the inverted swatch beside it." },
-      { step: "Copy the hex value for the transformation you are building." },
-      { step: "Check the contrast if the inverted value will carry text — the inversion is arithmetic and can take the pair too close." },
+      { step: "Set Color to the solid HEX whose RGB inverse you want." },
+      { step: "Compare Original with Inverted after the automatic calculation." },
+      { step: "Use Copy on the desired swatch, checking contrast separately if it will be paired with another color." },
     ],
     whenToUse:
-      "Use the inverter for literal RGB negatives such as dark-theme counterparts and negative filters. Use a complement finder when you want a harmonious opposite that keeps the original lightness rather than flipping it. The complement finder produces the perceptual opposite rather than the negative, and the {{contrast-checker|contrast checker}} is where an inverted pair gets judged before it is used.",
+      "Use this inverter for the byte negative. {{complementary-palette-generator|Complementary Palette Generator}} calculates an OKLCH hue opposite, and {{contrast-checker|Contrast Checker}} measures whether an original/inverse pair is readable.",
     faqs: [
       {
-        q: "How is the inversion calculated?",
-        a: "Each red, green and blue channel is subtracted from 255, so the values mirror around the midpoint. The operation is exact and lossless.",
+        q: "Does RGB inversion guarantee contrast with the original?",
+        a: "Near-midpoint grays invert to very similar grays. The operation does not enforce a contrast threshold.",
       },
       {
-        q: "Is this the same as a complementary color?",
-        a: "No. A perceptual complement rotates the hue while keeping lightness; inversion also flips lightness, so a light color becomes a dark opposite.",
+        q: "Why does #808080 invert to #7F7F7F?",
+        a: "Each input byte 128 is subtracted from 255, giving 127. The exact mathematical midpoint 127.5 is not an integer RGB byte.",
       },
       {
-        q: "What happens if I invert twice?",
-        a: "You get the original color back exactly, because the operation is its own inverse. That makes it safe to use in a round trip.",
+        q: "Will applying inversion twice recover the input?",
+        a: "For a normalized opaque RGB byte triplet, subtracting each channel from 255 twice restores its original bytes.",
       },
       {
-        q: "Can it invert a whole image?",
-        a: "This tool inverts a single color. The image effects section applies the same idea across every pixel for a negative filter.",
-      },
-      {
-        q: "Is an inverted colour the same as the complementary colour?",
-        a: "No. Inversion subtracts each channel from two hundred and fifty-five, which is an arithmetic negative rather than a perceptual relationship: a mid blue inverts to a dull amber, while its complement on the wheel is a warm orange at the same lightness and chroma.",
+        q: "Can Color Inverter invert an uploaded photograph?",
+        a: "This component has one Color field and swatch output. It has no image input or per-pixel inversion workflow.",
       },
     ],
   },

@@ -1,0 +1,67 @@
+/* Tool content shares the platform container; these rules only constrain its
+   children. In particular, scrollable exports must not widen a grid track. */
+.colors-live-tool :where(*) {
+  min-width: 0;
+}
+
+.colors-live-tool {
+  overflow-wrap: anywhere;
+}
+
+.colors-live-tool :where(input, textarea, select, canvas, img, video, svg) {
+  max-width: 100%;
+}
+
+.colors-live-tool :where(canvas, img, video) {
+  height: auto;
+}
+
+.colors-live-tool pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.colors-live-tool table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.colors-live-tool [role="tablist"] {
+  height: auto;
+  flex-wrap: wrap;
+}
+
+.colors-live-tool [role="tab"] {
+  white-space: normal;
+}
+
+@media (max-width: 639px) {
+  .colors-live-tool [class~="grid-cols-5"],
+  .colors-live-tool [class~="grid-cols-6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .colors-live-tool .colors-stop-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .colors-live-tool .colors-tool-card .flex:not(.flex-col) {
+    flex-wrap: wrap;
+  }
+
+  /* Keep the picker and editable HEX on one row, with a shrinkable text field. */
+  .colors-live-tool .colors-tool-card .flex:has(> input[type="color"]) {
+    flex-wrap: nowrap;
+  }
+
+  .colors-live-tool input[type="color"] {
+    flex-shrink: 0;
+  }
+
+  .colors-live-tool .colors-tool-card button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

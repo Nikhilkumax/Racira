@@ -82,42 +82,35 @@
   {
     "slug": "random-palette-generator",
     "keywords": [
-      "random palette generator",
-      "random five color palette",
-      "surprise palette",
-      "roll a palette"
+      "random palette generator"
     ],
-    "intro": "The random palette generator rolls five independent colours per press — no harmony rule, no register, just a surprise palette to react to.",
-    "content": "Unconstrained randomness is a legitimate design tool, and the random palette generator is the plainest version of it. One press rolls a random five color palette; each swatch is an independent draw, so the five have no relationship to each other by construction and no relationship to any earlier roll. There is nothing to configure and nothing to remember, which is exactly what makes it useful at the start of a project when the problem is not having an opinion yet.\n\nThe page is a button and a strip. It arrives with one roll already generated, filling a grid that runs two columns wide on a phone and five across on a desktop, and the button re-rolls the whole set rather than one swatch. Each swatch shows its hex value, ready to copy.\n\n- Five independent colours per roll, drawn without a harmony constraint.\n- A fresh set on page load, and a full re-roll on every press of the button.\n- Nothing is seeded, stored or shared, so no two visits produce the same set.\n- The values are ordinary hex strings and can be copied straight into any tool that follows.\n\nIt helps to have a way to judge a roll quickly: look for one value that could carry a surface, one that could carry an accent and one that could carry text. Rolls that supply all three are rare, and that rarity is the useful signal — a surprise palette is a source of individual colours, so the roll a palette habit is best spent collecting them rather than waiting for a finished set.\n\nThe honest weaknesses are the reason curated registers exist. A draw that is uniform across the channel space puts a lot of mass in the muddy middle: the set will often contain two near-neighbours by accident, one colour that looks desaturated next to the rest, and nothing dark enough to serve as a surface. That is not a defect of the generator; it is what unconstrained randomness looks like, and it is why the pastel, neon and earth-tone generators pin a register instead.\n\n- - No reproducibility: there is no seed, so a roll you liked cannot be regenerated exactly. Copy the values you want to keep.\n- No coordination between swatches: no complementary or analogous structure is imposed, and none is guaranteed to emerge.\n- No neutrality: the set seldom contains a usable background or a neutral for text.\n- No text-safety signal: nothing here reports contrast, so every pair has to be checked before it carries copy.\n\nTreat it as an idea generator with a short memory. Roll until something catches, copy the two or three swatches that earned their place, and build the rest deliberately: the shade and tint tools for depth from the keepers, the sorter to give the strip an order, and the register-specific generators when the brief already says soft, electric or earthy. When a roll is nearly right, keep the good slots and re-roll the rest rather than restarting from nothing, which is how a random page turns into a real palette.",
+    "intro": "Generate five independent random RGB colors and copy their HEX values. Each press replaces all five swatches without applying a harmony rule.",
+    "content": "The random palette generator supplies five unrelated color draws as a starting point for exploration. Once the page initializes, it generates a first set automatically. Generate random palette replaces the entire set with five new draws. There is no input value to configure, so the result depends on random channel draws rather than a base hue, image, keyword or daily seed.\n\nEach swatch has a HEX label and Copy button. You can copy a promising color before generating again, but the component offers no lock switch, individual reroll, undo control or saved palette list. The count stays at five. The responsive grid may display the set across several rows, which changes its visual arrangement without introducing an ordering rule. These are the colors from that draw, not a ranking of their usefulness or frequency.\n\nThe actual method calls randomHex five times. That helper uses Culori’s random function without a mode argument, whose default in the installed implementation is RGB. Red, green and blue are drawn independently within their normalized channel ranges, and the result is formatted as six-digit HEX. It does not draw an HSL hue with fixed saturation and lightness. Nor does it apply OKLCH harmony rotations, perceptual spacing, a pastel register or a contrast filter after generating the colors.\n\nWorked example: a controlled check of the same functions supplies RGB channel draws that round to black, white, red, green and blue in succession. Calling randomHex five times with those controlled draws returns #000000, #FFFFFF, #FF0000, #00FF00 and #0000FF in that order. This is a reproducible check of the generator’s RGB-to-HEX path, not a palette you can request through the interface. Ordinary presses use fresh Math.random values, so they should not be expected to recreate that sample or any earlier set.\n\nFor each channel, HEX formatting represents the rounded 8-bit value using two hexadecimal digits, joining red, green and blue as #RRGGBB. Different random floating-point draws can round to the same channel bytes. Duplicate colors are therefore possible both within one set and across visits. No deduplication or minimum color-distance requirement is applied, and there is no promise that every click produces a numerically unique set. Randomness here provides variety rather than a guarantee of visual difference.\n\nThe five independent draws may cluster in similar colors, include no usable neutral, or offer inadequate contrast for a foreground/background pair. They are not automatically coordinated just because they appear together. Compare individual candidates against your actual layout before adopting a whole set. If you need a specific relationship to one anchor, a harmony generator answers that requirement more directly than repeatedly generating unconstrained colors. If you need a known contrast ratio, measure it using the copied HEX pair.\n\nBecause there is no seed field or stored history, preserve a set outside the tool before pressing Generate random palette again. Copy each of its five values if the combination matters; copying one swatch does not copy the others. The page does not generate a shareable palette identifier, export a theme file or select a daily palette. Its first swatches appear when generation initializes; if that group has no useful candidate, Generate random palette replaces it without requiring another page visit or changing an input. A reroll can happen to resemble an earlier set, so judging variation by eye alone is not a reliable test of the random method.",
     "howTo": [
-      "Open the page and respond to the roll that is already there.",
-      "Press generate to roll a fresh five-colour set; repeat until something catches your eye.",
-      "Copy the hex values worth keeping before rolling again, since the old set is not recoverable.",
-      "Build the rest deliberately — neutrals, shades and an order — from the keepers."
+      "Wait for the initial five swatches to populate after the page initializes.",
+      "Press Generate random palette whenever you want to replace all five RGB draws.",
+      "Use Copy on each color worth retaining before the next press; there is no previous-set recall."
     ],
-    "whenToUse": "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the palette locker is where keepers go while the rest of the set is re-rolled.",
+    "whenToUse": "Use independent draws when you want unstructured starting colors. {{analogous-palette-generator|Analogous Palette Generator}} instead follows a fixed relationship to one anchor; {{contrast-checker|Contrast Checker}} checks whether a selected random pair can serve as text and background.",
     "faqs": [
       {
-        "q": "Are the five colours coordinated in any way?",
-        "a": "No. Each swatch is an independent random draw with no harmony rule applied, so any coordination that appears in a roll is coincidence rather than design."
+        "q": "Does Random Palette Generator use HSL or RGB sampling?",
+        "a": "The current randomHex helper calls Culori random() with its default RGB mode. Its three RGB channel draws are then formatted as HEX."
       },
       {
-        "q": "Can I reproduce a set I liked?",
-        "a": "No — there is no seed and nothing is stored. Copy the hex values you want before pressing generate again, because the previous roll cannot be recovered."
+        "q": "Can a random palette contain the same HEX twice?",
+        "a": "The implementation allows duplicates, and different floating-point draws can round to identical RGB bytes."
       },
       {
-        "q": "Why do random sets so often look muddy?",
-        "a": "Because a uniform draw across channel space spends a lot of its range on desaturated mid-tones. Registers like pastel and neon exist precisely to pin the output away from that middle."
+        "q": "How can I reproduce the black-white-red-green-blue example?",
+        "a": "That example uses controlled channel draws when checking the actual functions. The interface has no seed or channel-input controls, so an ordinary press cannot request it."
       },
       {
-        "q": "Does it guarantee a dark colour or a neutral for text?",
-        "a": "It guarantees nothing. A roll is just as likely to be all mid-tones as to include a usable surface, so plan on adding a neutral from the shade tools."
-      },
-      {
-        "q": "Can I lock colours from one roll and roll the others?",
-        "a": "Not in this page — every press replaces all five. Copy the keepers elsewhere first, then roll again and build the set around them."
+        "q": "Does copying one random swatch preserve the entire set?",
+        "a": "Copy transfers that swatch’s HEX only. Save all five separately if you want the complete set before pressing Generate random palette again."
       }
-    ]
+    ],
+    "privacy": "Random draws and the current five-color list are created in the page. This generator has no palette-history storage or submission call; Copy writes only the selected result to the clipboard."
   },
   {
     "slug": "palette-locker",
@@ -321,42 +314,35 @@
   },
   {
     "slug": "accessible-palette-generator",
-    "keywords": [
-      "accessible palette generator",
-      "wcag aa colors",
-      "4.5 contrast",
-      "foreground colors for a background"
-    ],
-    "intro": "The accessible palette generator picks a background and rolls foreground colours that clear WCAG AA against it, keeping five that reach a 4.5:1 contrast ratio.",
-    "content": "Contrast is a property of a pair, not of a colour, so this tool starts where the problem actually is: you choose the background, and it hunts for foreground colours that work on top of it. That is the reverse of the way most palettes are built, and it is the reason the page exists — a set of wcag aa colors is far easier to assemble when the surface is fixed first and the text colours are fitted to it.\n\nThe mechanism is rejection sampling against the WCAG ratio. A random colour is generated, its contrast ratio against your background is computed with the same formula the rest of the domain uses, and the colour is kept only if the ratio reaches 4.5:1 — the AA threshold for normal-size text. The loop repeats until five colours have passed or two hundred attempts have been spent, and it runs again whenever the background changes.\n\n- Threshold: a 4.5 contrast ratio, the AA requirement for body text, applied to every candidate.\n- Target: up to five foreground colours, each previewed as sample text on your chosen background with its hex value underneath.\n- Budget: two hundred attempts per run, which is generous for most backgrounds and occasionally insufficient for hard ones.\n- Refresh: changing the background colour regenerates the set rather than adding to it.\n\nThe failure mode is worth knowing, because it is predictable rather than random. Mid-grey backgrounds are the hardest case: at 4.5:1 against a mid-tone, the acceptable colours form two narrow bands at the extremes, so a run can end with fewer than five swatches or with a set dominated by near-black and near-white. Very dark and very light backgrounds are easy, which is why the tool is most useful against the pale surfaces that most interfaces actually use. Two hundred attempts is a budget rather than a guarantee: an accessible palette generator can return three colours on an awkward surface, and that is the mechanism working as designed rather than a fault.\n\n- AA only. There is no 7:1 AAA mode, and no 3:1 option for large text, icons or component boundaries.\n- One background at a time: a palette that has to work on both light and dark surfaces needs two runs and a merge.\n- The colours are random apart from the contrast rule, so they carry no hue relationships and no curation.\n- Nothing is checked for colour-vision deficiency, and nothing is exported — the values are copied by hand.\n\nUse it to fill the last awkward slot of a palette: the text colour, the icon tint, the border that has to be seen against a known surface. Where the relationship runs the other way — a fixed foreground colour that needs a background — the pair finder searches for partners instead, and where the question is not compliance but legibility, the readability checker adds the APCA reading that WCAG ratios do not provide. It is built for the case where the surface is settled and the foreground colors for a background are the open question, so run it after the layout is decided rather than before.",
+    "intro": "Accessible Palette Generator filters random RGB colors against the Background field. It displays up to five foreground samples whose unrounded contrast is at least 4.5:1.",
+    "content": "The accessible palette generator searches for foreground colors against one Background value. Its Accessible foreground colors (AA) section shows each accepted candidate as Sample text on that background, together with its HEX label. This is a contrast filter for that one pair relationship, not an evaluation of a full website or a guarantee that all foreground candidates are distinguishable from one another.\n\nChange Background using its native chooser or a complete three- or six-digit HEX value. The component begins a new random search after the background changes and after its initial mount. There is no Regenerate button, target-threshold selector or foreground input. The displayed result tiles have no Copy controls; select their HEX labels manually to transfer them. A candidate that passes for the selected background still needs a new check if you later place it on a different surface.\n\nFor each attempt, randomHex draws a color using Culori’s default RGB random generation and formats it as HEX. The code compares that candidate’s unrounded WCAG contrast against Background with the fixed threshold 4.5. Passing candidates are appended until five have been found or 200 attempts have been made. There is no OKLCH harmony construction, lightness walk or deliberate coordination between the accepted hues. Duplicate accepted colors are allowed.\n\nWorked example: use #FFFFFF as Background and supply the controlled candidate sequence #70787D, #000000, #111111, #222222, #333333 and #444444 while executing the actual search effect. It rejects #70787D because its ratio is 4.495179631797214, then accepts the five darker values in order. This checked example exercises the real filter rather than claiming that the normal random search can be seeded through the interface. The page has no candidate-list or seed field.\n\nThe comparison uses relative luminance from linearized sRGB. For luminances Llight and Ldark, contrast equals (Llight plus 0.05) divided by (Ldark plus 0.05). The raw result must meet 4.5 before a color is accepted. This matters near the boundary: rounding a result below 4.5 for display must not turn it into an accepted pair. The tool does not display each candidate’s numerical ratio, but its filter uses the full value.\n\nFive results are a goal rather than a guaranteed count. The attempt limit can finish with fewer candidates, especially for backgrounds whose passing color region is small. There is no message distinguishing an exhausted search from a temporarily empty result area. If the accepted list has repeated colors, that follows from independent draws without deduplication; the component does not enforce a minimum color distance or a curated balance of warm, cool and neutral choices.\n\nA 4.5:1 pair addresses the normal-text AA contrast threshold and the corresponding large-text AAA threshold. It does not establish every accessibility requirement, a 7:1 normal-text result, or color-vision distinguishability. Translucency, gradients, disabled states and backgrounds behind images are not modeled. Use opaque final HEX values in the exact intended pairing, and retain other cues when color conveys meaning. An invalid Background draft leaves the last accepted background active; there is no saved search history or export of a complete accessible theme.",
     "howTo": [
-      "Set the background colour the interface will actually use.",
-      "Read the five candidates: each is previewed as sample text on that background.",
-      "Copy the hex values that fit the design; regenerate by nudging the background if the roll is unpromising.",
-      "Confirm each pair with the contrast checker, and add an APCA read if you need more than compliance."
+      "Set Background to the solid HEX surface you want to test.",
+      "Wait for the search to populate up to five foreground Sample tiles.",
+      "Select a candidate’s HEX text manually, keeping its tested background with it."
     ],
-    "whenToUse": "Use this when the surface is fixed and the text colours are the open question. The {{contrast-checker|contrast checker}} verifies any pair afterwards, the 10 colour palette generator builds a related hue family instead of a contrast-filtered set, and the WCAG AAA checker is the tool when the requirement is 7:1 rather than 4.5:1.",
+    "whenToUse": "Use this fixed-threshold search for candidate foregrounds. {{contrast-checker|Contrast Checker}} measures a pair you choose, while {{minimum-contrast-auto-fixer|Minimum Contrast Auto-Fixer}} lists neutral candidates against a base.",
     "faqs": [
       {
-        "q": "What contrast threshold does it target?",
-        "a": "4.5:1 — the WCAG AA requirement for normal-size text. Every candidate is measured against your background and kept only if it reaches the threshold."
+        "q": "Does this foreground search always return five colors?",
+        "a": "It stops after five acceptances or 200 attempts. Exhausting the attempt limit can leave fewer than five results."
       },
       {
-        "q": "Why did I get fewer than five colours?",
-        "a": "The generator stops after two hundred attempts. Mid-grey backgrounds are the hard case, because very few colours reach 4.5:1 against them, so the loop can run out of budget."
+        "q": "Can the accessible foreground list contain duplicates?",
+        "a": "Accepted draws are appended without a uniqueness check or minimum-distance filter. Duplicate or similar HEX colors are possible."
       },
       {
-        "q": "Does it produce AAA-level colours?",
-        "a": "Not specifically. The threshold is fixed at AA, so a returned colour may or may not also clear 7:1. Check candidates with the AAA checker when that level is required."
+        "q": "Why is #70787D rejected on white despite rounding near 4.5?",
+        "a": "Its raw ratio is about 4.49518, below 4.5. Acceptance uses the unrounded value rather than a rounded display."
       },
       {
-        "q": "Can it check a palette that has to work on light and dark?",
-        "a": "Run it once per background and compare: a colour set that satisfies both is the intersection of the two results, and nothing here computes that for you."
-      },
-      {
-        "q": "Are the generated colours related to each other?",
-        "a": "No. Apart from the contrast rule they are random, so they share no hue relationships. Treat them as usable foreground candidates rather than as a designed palette."
+        "q": "Can I select a 7:1 target in Accessible Palette Generator?",
+        "a": "The threshold is fixed at 4.5, and the page has no target selector. Use a contrast checker to evaluate a chosen candidate against a stricter threshold."
       }
+    ],
+    "privacy": "The foreground search uses random draws and the Background value in page memory. This component has no submitted candidate list, saved search history or Copy button.",
+    "keywords": [
+      "accessible palette generator"
     ]
   }
 ]

@@ -102,44 +102,37 @@ export const SEO_BATCH_19: Record<string, ToolSeo> = {
   },
 
   "light-mode-palette-generator": {
+    privacy: "Light Mode Palette Generator holds its current variation in component state. Copying exports only the chosen swatch or CSS text; the generator does not save prior variations.",
     keywords: [
       "light mode palette generator",
-      "light ui color palette",
-      "tinted white surfaces",
-      "light background palette",
     ],
     intro:
-      "The light mode palette generator produces five tinted white and pale blue surfaces from a fixed run with lightness between 0.85 and 0.97 — a light ui color palette built for bright themes.",
+      "Light Mode Palette Generator creates five high-lightness color candidates from a preset. The output is a set of HEX values and declarations, without text-role or contrast guarantees.",
     content:
-      "Bright interfaces live or die on surfaces that are nearly white but not identical to each other, and that is precisely the band this preset occupies. Its hues are 220, 200, 180, 0 and 30 — blue, cyan-blue, teal, a red and an orange — with lightness climbing from 0.85 to 0.97 and chroma rolled between 0.02 and 0.08. The tints are barely visible as colours and entirely visible as layers, which is the point of a light background palette.\n\n- Hues: 220, 200, 180, 0 and 30, giving blue, cyan, teal, red and orange casts.\n- Lightness: 0.85, 0.88, 0.91, 0.94 and 0.97 — five steps from soft tint to near paper.\n- Chroma: rolled per swatch in the very narrow band 0.02 to 0.08.\n- Output: five hex swatches and a copyable CSS custom-property block.\n\nThe narrow chroma band is what makes the result usable rather than decorative. At 0.02 a surface reads as white with an attitude; at 0.08 it is a distinguishable tint that can still sit behind dark text without competing. Because the ramp tops out at 0.97, the lightest swatch behaves like paper, and the darkest gives a footer or sidebar somewhere to sit without turning into a block of colour. Tinted white surfaces also avoid the pitfall of pure white in bright themes, where every subtle elevation change is invisible and the page reads as flat.\n\n- Text colours are not included: dark ink, muted ink and link colours all have to come from elsewhere.\n- Nothing in the set is dark enough for a border or a divider that must read clearly against the lightest surface.\n- The warm casts at hue 0 and 30 are easy to overuse; one warm surface plus four cool ones is the balance the preset implies.\n- No preset selector, no transparency, no theme tokens beyond the five hex custom properties.\n\nNaming the levels matters here for the same reason it does in a dark theme. A light mode palette generator is really a surface contract: page, panel, card, control and hover, one value each, so that a new component cannot invent its own near-white. Written down that way, a light ui color palette stops being a set of colours and becomes the rule that keeps a bright interface coherent as it grows.\n\nUse it as the base of a bright theme and assign it as a ladder: page, panel, card, raised control, hover state, from the lightest to the darkest. Then choose one accent and verify it against the two extremes with the contrast checker, because pale surfaces make accents look stronger than they measure. The dark-mode generator mirrors this page for night themes, the neutral shades tools supply the greys and inks this preset deliberately leaves out, and the CSS variables generator writes the ladder out as named tokens once the levels are assigned. A theme built from five named surfaces is far easier to audit than one assembled from dozens of near-whites.",
+      "The light mode palette generator combines requested OKLCH hue angles 220, 200, 180, 0 and 30 degrees with a lightness ramp from 0.85 to 0.97. Chroma varies independently between 0.02 and 0.08. The first three directions are cool, while the final two introduce warmer tints. This is a numerical Light preset rather than a procedure that adapts another palette to an existing website’s bright theme.\n\nThe control labeled Regenerate draws another chroma for every position. The initial set appears after page initialization, and both the swatches and CSS list follow the current roll. Copy on an individual swatch transfers its HEX value. The CSS block has a separate Copy button for its five declarations. There is no Preset selector on this single-preset route, no anchor HEX, and no control to choose how close the lightest result should be to white.\n\nRequested lightness is calculated as 0.85 plus 0.12 times i divided by 4. The resulting five L values are 0.85, 0.88, 0.91, 0.94 and 0.97. Each chroma draw follows 0.02 plus 0.06 times Math.random(). Combining these with the fixed hues forms OKLCH requests that are converted to sRGB HEX. The method does not mix five specified percentages of white into an input color and does not normalize all swatches to one hue.\n\nWorked example: controlling the five random draws to 0.5 requests C 0.05. Running the tool’s buildPalette function with the imported Light parameters returns #AAD6E5, #B2E2E4, #BEEDE2, #FFDEEA and #FFE9E1. The copied CSS includes --color-3: #BEEDE2; for the third slot. These exact HEX values were checked from the source function under those controlled inputs; ordinary regeneration has no seed field for reproducing that example on demand.\n\nThe CSS block names colors --color-1 through --color-5 and contains no surrounding selector. Wrap the declarations in a rule such as :root before referencing them from your own styles. It does not generate body text, muted text, links, borders or status colors. It also does not emit a dark/light toggle or CSS media query. A pale background candidate is only one part of a theme, so choose the rest using the actual roles and states that your page needs.\n\nVery light OKLCH requests can exceed sRGB even with modest chroma. HEX conversion clips RGB channels when necessary, and the final swatches may not preserve the requested hue, chroma or lightness exactly. Do not infer that every tint is an untouched wide-gamut request or that the final measured lightness gaps are uniform. The page shows no gamut indicator, contrast measurements or perceptual-distance report for adjacent levels.\n\nNear-white colors often require dark foregrounds, but this generator does not pick or validate a companion. Check the intended text and icon colors against each generated surface rather than assuming a light-looking preview guarantees readability. Similar tints may also be too subtle to distinguish a control boundary or a selected state without another cue. There is no history, per-slot lock or undo after Regenerate. Copy a useful set before replacing it; if the goal is to lighten a specific known color, a base-driven tool is needed instead of this unrelated preset.",
     howTo: [
-      { step: "Open the page for the initial set of pale surfaces." },
-      { step: "Press Regenerate to re-roll the tint chroma while the lightness ladder stays fixed." },
-      { step: "Assign the five levels to page, panel, card, control and hover states." },
-      { step: "Choose a dark ink and an accent separately, then measure both against the extremes." },
+      { step: "Review the five pale Light preset swatches after initialization." },
+      { step: "Click Regenerate to redraw chroma while the lightness positions and hue order stay fixed." },
+      { step: "Copy the CSS list or individual HEX values and verify their intended dark foreground colors." },
     ],
     whenToUse:
-      "Use this as the surface base of a bright interface that needs more structure than plain white provides. The {{dark-mode-palette-generator|dark mode palette generator}} is the mirror for night themes, the {{css-color-variables-generator|CSS variables generator}} writes the levels out as named tokens, and the {{contrast-checker|contrast checker}} verifies the ink you pair with them.",
+      "Use Light for pale surface exploration. {{dark-mode-palette-generator|Dark Mode Palette Generator}} provides an independent low-lightness recipe, while {{color-tints-generator|Color Tints Generator}} works from a color you supply.",
     faqs: [
       {
-        q: "Are these colours or just pale greys?",
-        a: "Tinted surfaces. The chroma band is 0.02 to 0.08, so at the low end they read as white with a cast, and at the high end as a clearly distinguishable tint.",
+        q: "Does the Light preset contain only cool tints?",
+        a: "Its last two hue requests are 0 and 30 degrees, so warm tints are part of the five-color recipe.",
       },
       {
-        q: "Why not use pure white for a light theme?",
-        a: "Because elevation becomes invisible. Several near-whites at different lightness give cards, panels and hover states something to separate by, which one flat white cannot do.",
+        q: "Can I set the Light preset’s maximum lightness?",
+        a: "The requested endpoint is fixed at 0.97. The page has no endpoint or lightness control.",
       },
       {
-        q: "Where do text colours come from?",
-        a: "Elsewhere — this preset supplies surfaces only. A dark ink, a muted ink and a link colour all have to be chosen and checked against these values.",
+        q: "Does copying Light’s CSS switch my site to light mode?",
+        a: "It copies five variable declarations. Selectors, theme rules, media queries and assignments to actual elements must be written separately.",
       },
       {
-        q: "Why is one warm tint included among the cool ones?",
-        a: "For contrast of temperature. A single warm surface gives notices, highlights or a sidebar a distinct register without introducing a saturated colour into a quiet palette.",
-      },
-      {
-        q: "Why does regenerating barely change the palette?",
-        a: "Because only the tint chroma is re-rolled, inside the narrow 0.02 to 0.08 band. The five-step lightness ladder and the hue order are fixed, so the set keeps its structure.",
+        q: "Do Light results retain their requested OKLCH coordinates in HEX?",
+        a: "Out-of-sRGB requests can have channels clipped during formatting, so final measured coordinates may differ from the recipe.",
       },
     ],
   },

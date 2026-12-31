@@ -162,122 +162,101 @@
   },
   {
     "slug": "muted-color-generator",
-    "keywords": [
-      "muted color generator",
-      "muted color palette",
-      "desaturated colors",
-      "low saturation palette",
-      "muted tones generator"
-    ],
-    "intro": "The muted color generator produces five colors at very low saturation, drawn from anywhere on the wheel, for palettes that should feel restrained rather than vivid.",
-    "content": "The muted color generator returns five swatches, each with its hex value and a copy button, and a button that generates another set. It has no configuration: the tool exists to produce colours inside a specific band, and the band is the whole specification.\n\n- That band is defined mostly by saturation, which is held between roughly 0.03 and 0.07 in a perceptual colour space — very close to grey, but not grey.\n- At that level a colour still has a recognisable identity: a muted blue reads as blue, a muted olive reads as olive, and neither shouts.\n- Lightness varies between about forty and seventy percent, which keeps every swatch in the mid-range where a colour is legible on either a light or a dark surface, and the hue is unconstrained, spanning the whole wheel.\n\nThat last choice is the one that shapes how the palette behaves, and it is worth being clear about.\n\n- Each of the five swatches is generated independently, with its own random hue, so the result is not a family of related colours — it is five separate muted colours that happen to share a tonal character.\n- Sometimes that produces a pleasing spread across the wheel; sometimes it produces several near-neighbours and one outlier.\n- The generator does not coordinate the hues, because its subject is saturation rather than harmony.\n\nWhat follows from that is how to use it. This is a generator to harvest from rather than to accept whole. Generate a set, keep the two or three that work together, and generate again for the rest — or take a single colour as a starting point and let a harmony or monochromatic tool derive the related steps from it, which will give a more coherent scheme. Reaching straight for the copy button and shipping all five is what produces the slightly arbitrary feel that muted palettes are sometimes accused of.\n\nWhere the tool is genuinely strong is the case that motivated it. Many design briefs call for restraint — editorial sites, portfolios, wellness and lifestyle brands, anything where the imagery should carry the colour and the interface should get out of the way. Saturated colours fight that brief; greys alone can feel unfinished. Muted tones occupy the space in between, and producing five of them at a consistent level of restraint by hand is genuinely fiddly, because the eye adjusts as you go and the first colour starts to look vivid next to the fourth.\n\nWorth knowing: there is no contrast checking, and low-saturation colours are the ones most likely to fail against a surface at a similar lightness, so any pairing needs testing. There is also no way to constrain the hue range, so a palette that should stay cool cannot be nudged that way, and there is no history — generating again replaces the set, so copy anything worth keeping before pressing the button.\n\nUsed as a desaturated colors source, though, it does its one job well. For a muted color palette that should read as quiet, or as a low saturation palette for a design that lets imagery lead, this hands over muted tones at a consistent restraint in a click. As a muted tones generator it is far easier than mixing each colour towards grey by eye, because the eye recalibrates as you go and the first colour always starts to look vivid next to the fourth.",
+    "intro": "Muted Color Generator draws five independent OKLCH requests within a low-chroma range. Generate muted palette replaces all five candidates at once.",
+    "content": "The muted color generator uses a low-chroma OKLCH recipe to make five solid color candidates. Its requested hue spans the full circle, lightness ranges from 0.40 to 0.70, and chroma ranges from 0.03 to 0.07. Muted refers to that relatively small chroma interval. It is not a filter that desaturates an uploaded image or a command that mutes an existing brand palette you supply.\n\nAfter initialization, five swatches appear with individual Copy buttons. Generate muted palette requests another full set. There is no base Color field, saturation slider, hue selector, palette-size setting or combined CSS panel. The button does not retain a favored slot while replacing the others. Copy any candidate you want before generating again because the component provides no saved-roll list or undo control.\n\nFor each position, the source draws hue h from 0 through 360, lightness L from 0.40 through 0.70 and chroma C from 0.03 through 0.07 using separate Math.random calls. It wraps hue into the circular range and converts the OKLCH request to sRGB HEX. All three coordinates can change between generations; this differs from themed preset generators that hold hue and lightness positions fixed while drawing only chroma.\n\nWorked example: controlling every random draw to 0.5 gives requested hue 180 degrees, L 0.55 and C 0.05. Executing the component’s actual effect produces five copies of #507B73. The identical output follows from giving every slot the same controlled coordinates; the implementation does not reject duplicates. A normal press does not expose those coordinates or provide a seed field for recreating this check.\n\nThe requested hue is a continuous draw rather than an integer-degree bucket. Output remains byte-rounded HEX, so different floating-point requests can converge to the same or similar final colors. Low chroma also makes neighboring hue changes subtle. A five-slot muted set is therefore not a promise of five categories that are easy to distinguish in a small chart, nor does it ensure a balance of warm and cool hues.\n\nThese coordinates are OKLCH lightness and chroma, not HSL percentages. A muted value can still be too light or too close to a surface for readable text, and a smaller chroma does not automatically improve a specific contrast ratio. HEX conversion can clip a request outside sRGB, changing the measured coordinates. There is no gamut indicator, color-distance display, contrast badge or color-vision simulation on this page.\n\nThe component supplies opaque HEX values only, without alpha, role names or a dark/light theme pairing. Its Copy action transfers one swatch rather than the entire palette. Use the actual final value against the intended background when deciding how to adopt it, and retain other distinctions when color carries meaning. The current roll is independent of the date and any Color Picker history. If you need to reduce chroma from a particular known HEX rather than explore unrelated random inputs, a base-driven tone generator is the appropriate separate workflow.",
     "howTo": [
-      "Press the generate button to produce five muted swatches.",
-      "Keep the ones that work together and generate again for the rest.",
-      "Copy individual hex values — or take one colour into a harmony tool to derive related steps.",
-      "Check contrast on any pairing you intend to use for text and background."
+      "Let the five muted candidates populate.",
+      "Press Generate muted palette for another set of independent hue, lightness and chroma draws.",
+      "Copy the desired HEX and test it in its intended context before replacing the roll."
     ],
-    "whenToUse": "Use this when a design should be restrained and the imagery supplies the colour — editorial, portfolio, lifestyle. Use the muted tones from a single brand colour when the palette has to stay tied to a specific hue, which a harmony or monochromatic tool will do. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+    "whenToUse": "Use this low-chroma random recipe for candidate colors. {{color-tones-generator|Color Tones Generator}} instead reduces chroma from a supplied base, while {{warm-color-generator|Warm Color Generator}} restricts hue to a warmer interval.",
     "faqs": [
       {
-        "q": "Why are the colours so close to grey?",
-        "a": "Saturation is held between roughly 0.03 and 0.07 in perceptual terms — enough for each colour to keep its identity, little enough that nothing shouts."
+        "q": "What makes this muted recipe different from a tone ramp?",
+        "a": "It draws five unrelated OKLCH colors within ranges. A tone ramp starts from a supplied base and reduces its chroma in ordered steps."
       },
       {
-        "q": "Are the five colours related to each other?",
-        "a": "No. Each is generated independently with its own random hue, so the set shares a tonal character rather than a family relationship. Keeping two or three and regenerating is usually better than using all five."
+        "q": "Does Generate muted palette change only hue?",
+        "a": "The effect independently redraws hue, lightness and chroma for each position. None of those coordinates is fixed to its previous value."
       },
       {
-        "q": "Does the generator avoid contrast problems?",
-        "a": "No. Low-saturation colours at similar lightness to their surface are exactly the ones that fail, so any pairing needs checking before it ships."
+        "q": "Why can muted swatches be hard to tell apart?",
+        "a": "Low chroma and unconstrained independent draws can yield similar final HEX colors. No minimum separation is enforced."
       },
       {
-        "q": "Can I keep the palette for next time?",
-        "a": "Not in the tool — generating again replaces the set. Copy the hex values you want to keep first."
-      },
-      {
-        "q": "What does the muted color generator not do?",
-        "a": "Each of the five swatches is generated independently, with its own random hue, so the result is not a family of related colours — it is five separate muted colours that happen to share a tonal character. Sometimes that produces a pleasing spread across the wheel; sometimes it produces several near-neighbours and one ou"
+        "q": "Can I lower the chroma range further with a control?",
+        "a": "The 0.03–0.07 interval is fixed in the recipe. The page has no coordinate-range editor."
       }
+    ],
+    "privacy": "Muted requests are generated locally from random numbers and held in the current component state. Copy exports one HEX; this route does not save a palette history or read previously selected colors.",
+    "keywords": [
+      "muted color generator"
     ]
   },
   {
     "slug": "warm-color-generator",
-    "keywords": [
-      "warm color generator",
-      "warm colors palette",
-      "red orange yellow colors",
-      "generate warm colors"
-    ],
-    "intro": "The warm color generator produces five colours drawn from the red, orange and yellow band of the wheel, with a single button that re-rolls the whole set.",
-    "content": "One button does all of it: Generate warm palette. Each press fills five swatches with new colours drawn from the warm arc of the hue circle, from three hundred and forty degrees around through red and orange to eighty degrees. The colours are generated after the page mounts rather than during rendering, so a fresh load never starts with an empty grid and the first paint is stable.\n\nThe arc is defined in OKLCH and covers the warm half of the wheel deliberately. The band runs from just before red, through the reds and oranges, to the yellow-green boundary, so nothing in the set can drift into blues, greens or purples. Hue is randomised within that band, which means one press can produce an orange-heavy set and the next a red-heavy one, and both are still unmistakably warm.\n\n- Lightness is held between roughly fifty-five and seventy-five percent and chroma between about 0.12 and 0.2, the range that keeps a colour warm without turning it into a pastel or a fluorescent accent.\n- All three values are randomised independently, so there is no guarantee the five colours harmonise with each other: they share a temperature, not a scheme, and the result is best read as a pool of candidates rather than a finished palette.\n\nThat distinction is the practical point. Building a warm colors palette usually starts from a mood rather than a fixed brand value — a food brand, an autumn campaign, a hospitality interface, a warning set that should feel energetic rather than alarming. Generating five plausible hues in one press is a faster way to explore that space than dragging a picker along the warm edge by hand.\n\nWhat it will not do is keep a hue. There is no lock, no seed, no single-colour mode and no way to ask for warmer or milder; every press is a fresh draw from the same band. Nothing is printed except the hex value on each swatch, and there is no naming, no contrast checking, no gradient or token export and no distinction between a warm accent and a warm surface.\n\nCompare the output with its neighbours and the narrowness is the point. The cool generator draws from the opposite arc of the wheel, the pastel and neon generators fix a lightness or a chroma and let hue travel the whole circle, and the themed presets fix both. This one fixes nothing except the band, so two presses in a row give genuinely different palettes while both stay warm — which is what makes it good for exploring a direction rather than for producing a specification.\n\nLimits, side by side with the useful part: five colours, one band, one button and no control beyond pressing it again.\n\n- Used as a warm color generator it is exactly as narrow as that sounds, and it earns its place by removing the hardest step — choosing the first red.\n- To generate warm colors here means working with red orange yellow colors as a starting point, five hex values to react to rather than an empty picker.",
+    "intro": "Warm Color Generator samples a fixed warm-oriented OKLCH range. Generate warm palette redraws all coordinates independently for each of five swatches.",
+    "content": "The warm color generator explores a fixed OKLCH hue interval from minus 20 to 80 degrees. Negative hue requests are wrapped into the circular range, so the interval includes directions just below zero as well as positive angles. Lightness is drawn from 0.55 to 0.75 and chroma from 0.12 to 0.20. The Warm label identifies this recipe rather than classifying an image, estimating a physical color temperature or looking up a named color collection.\n\nFive swatches appear after the component initializes. Generate warm palette replaces all five, with Copy available individually. There is no color input, temperature-in-kelvin field, palette count, lock control or adjustable hue boundary. The page does not let you enter a cool color and convert it to a warm equivalent. It selects new requests independently, so the next generation does not preserve the lightness or identity of a previous candidate.\n\nFor each swatch, the code uses separate random draws for h, L and C. Hue is minus 20 plus 100 times its draw, lightness is 0.55 plus 0.20 times another draw, and chroma is 0.12 plus 0.08 times a third. Hue is wrapped before forming the OKLCH string. The shared toHex helper converts that request to sRGB and formats an opaque six-digit result. No HSL saturation control or RGB warmth filter participates.\n\nWorked example: set every draw to 0.5 while executing the actual generation effect. The requested hue is 30 degrees, L 0.65 and C 0.16, producing #E06351 in all five slots. This checked example illustrates the midpoint recipe rather than a fixed palette you can select through the interface. Normal presses use fresh draws; there is no visible seed or coordinate input that forces this particular result.\n\nThe five hues need not form an ordered progression. Because each coordinate is redrawn independently, one slot can be lighter and another darker regardless of its position in the grid. Repeated or similar colors are also possible, with no uniqueness or minimum-distance filter. Warm membership does not imply that the set contains a neutral surface, text companion or semantic warning/success distinction. Decide those roles using the actual colors and the context where they will appear.\n\nSome high-chroma requests may fall outside sRGB, where HEX formatting clips channels. The final measured hue, lightness or chroma can differ from the requested recipe. There is no gamut report, alternate wide-gamut output or print-profile conversion. The values are screen-color candidates, not measured thermal radiation, lighting white balance or guaranteed reproduction of paint, fire or sunlight.\n\nIf a candidate will be used for text, check it against the intended solid background rather than assuming a warm hue meets a contrast requirement. This generator supplies no AA/AAA badges or color-vision result. Copy retains only one HEX on the clipboard, without exporting the generation parameters or a complete palette file. Earlier rolls are not stored, and the date, zodiac or brand name have no role in the drawing process. Save keepers before generating again when you need an exact color for later work.",
     "howTo": [
-      "Press Generate warm palette; five colours appear in the red, orange and yellow band.",
-      "Press again to re-roll the set — each press is a fresh draw from the same arc.",
-      "Note the hex value of any swatch worth keeping before pressing again, since nothing is locked."
+      "Inspect the five warm-recipe swatches after initialization.",
+      "Use Generate warm palette to redraw hue, lightness and chroma together.",
+      "Copy individual candidates before replacing the set."
     ],
-    "whenToUse": "Use this when a project needs a warm starting point and the hue matters less than the temperature — food, hospitality, autumn campaigns. Use the themed palette generators when the whole set should follow a concept, or the cool colour generator when the mood is the opposite one. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+    "whenToUse": "Use Warm for this bounded random hue recipe. {{cool-color-generator|Cool Color Generator}} explores another interval, while {{hsl-channel-adjuster|HSL Channel Adjuster}} gives direct control of a different set of coordinates.",
     "faqs": [
       {
-        "q": "Which hues can appear?",
-        "a": "Only the warm arc: from about three hundred and forty degrees through red and orange to eighty degrees. Blues, greens and purples are outside the band and cannot be produced."
+        "q": "Does Warm Color Generator accept a color to warm up?",
+        "a": "It has no source Color field. Each generated swatch is a new random request inside the fixed OKLCH ranges."
       },
       {
-        "q": "Are the five colours designed to work together?",
-        "a": "Not as a scheme. They share a temperature range but each is drawn independently, so the set is a pool of candidates rather than a harmony."
+        "q": "Why does the warm hue interval start below zero?",
+        "a": "Hue is circular. Requests from −20 to 0 degrees wrap into 340 to 360 degrees before conversion."
       },
       {
-        "q": "Can I regenerate to keep one colour?",
-        "a": "No. There is no lock and no seed, so a re-roll replaces all five. Copy a hex value you want to keep before pressing the button again."
+        "q": "Are the warm swatches sorted from darkest to lightest?",
+        "a": "They retain their draw order. Lightness is independently randomized rather than sorted after generation."
       },
       {
-        "q": "Does this produce pastels or neon colours?",
-        "a": "Neither. Lightness stays between about fifty-five and seventy-five percent and chroma between 0.12 and 0.2, which keeps the colours warm and moderately saturated."
-      },
-      {
-        "q": "What does the warm color generator not do?",
-        "a": "Used as a warm color generator it is exactly as narrow as that sounds, and it earns its place by removing the hardest step — choosing the first red. To generate warm colors here means working with red orange yellow colors as a starting point, five hex values to react to rather than an empty picker."
+        "q": "Is this a color-temperature calculator in kelvin?",
+        "a": "The Warm title refers to a hue recipe. No kelvin input, spectral calculation or lighting calibration is provided."
       }
+    ],
+    "privacy": "Warm colors are drawn in page memory without a source-file upload or lookup request. The component keeps only its current set and uses Copy for individual HEX values.",
+    "keywords": [
+      "warm color generator"
     ]
   },
   {
     "slug": "cool-color-generator",
-    "keywords": [
-      "cool color generator",
-      "cool color palette",
-      "generate a cool color scheme",
-      "cyan blue violet palette"
-    ],
-    "intro": "The cool color generator builds a five-color palette from the cool half of the wheel, drawing each swatch from the cyan, blue and violet band.",
-    "content": "- The cool color generator produces a palette of five swatches drawn from the cool side of the colour wheel, and it is that restriction rather than any cleverness in the generation that defines it.\n- Press the button and the five slots are filled from a hue band running from about 180 degrees through blue and on to 280, which in plain terms means cyan, blue and violet.\n- Nothing warm can appear, however many times you press, because the warm end of the wheel is simply outside the range the generator draws from.\n- That makes it a useful escape hatch when a design needs a cool direction and you want options rather than a theory lesson.\n\nThe lightness range is mid, from about 50 to 75 percent, and saturation sits between a modest and a fairly strong level. Those bounds are what keep the output usable as a palette rather than a set of novelty colours: nothing comes out near-black or neon, so the swatches are plausible as surfaces, accents or chart series without adjustment. Each of the three properties is drawn independently for each swatch, which has a consequence worth knowing before you use the result.\n\n- That consequence is that the palette is genuinely a palette and not a ramp.\n- Because hue, lightness and saturation all vary independently, there is no guaranteed progression from light to dark, and no guarantee that the five swatches are spread out rather than clustered.\n- Press repeatedly and you will sometimes get five colours that sit very close together, and sometimes a set with a clear lead colour and four supporting tones.\n- That is the price of generating rather than curating, and it is also why the button is the whole interface: if a set does not work, generating another costs nothing.\n\nThe swatches are drawn once the page is interactive rather than baked into the markup, so a cool color palette appears on load and changes on each press. Every swatch carries its hex value and a copy button, which means the result can be lifted into a project without a second step. What you do not get is any guidance about roles: nothing in the output says which of the five should be a background and which an accent, and that assignment is the part that actually determines whether a palette works.\n\nTypical uses are starting points rather than finished schemes. It is a reasonable way to begin a dashboard, an internal tool, a technical product page or anything where the brief says cool or calm without being more specific. It is equally useful as a prompt when you are stuck on direction, because looking at five cyan and blue options side by side is faster than trying to imagine them. From there, the natural next steps are to build a ramp around the colour you choose using the shade and tint tools, and to check your chosen pairings before they are used for text.\n\nTwo limits are worth stating plainly. The generator does not check its own output: it says nothing about whether the five colours have enough contrast to be used together, so a set that looks coherent can still contain a pair that fails as text and background, and a contrast checker is the tool for that question. Nor does it produce relationships: if you need a complement or a triad rather than a range, the harmony tools compute those angles exactly.\n\nRead it as a cool color generator in the practical sense: one control, five values, all of them from the cool half of the spectrum, ready to copy. When the goal is simply to generate a cool color scheme — a cyan blue violet palette with mid lightness and moderate saturation — the value of starting here is that the whole warm end of the wheel is ruled out for you, and deciding between five options is a much smaller problem than deciding between all of them.",
+    "intro": "Cool Color Generator makes five independent requests inside a fixed OKLCH range. Generate cool palette replaces the set rather than adjusting a color you enter.",
+    "content": "The cool color generator draws requested OKLCH hue angles between 180 and 280 degrees. It combines them with independently selected lightness from 0.50 to 0.75 and chroma from 0.10 to 0.20. This produces a bounded recipe of cool-oriented screen colors rather than a measured classification of a material’s temperature, an image’s white balance or a named brand’s palette.\n\nThe page starts with five swatches after initialization. Its action is Generate cool palette, and each result has Copy. There is no Color field for an anchor, hue-boundary slider, count setting or control to keep an individual slot. A press redraws every coordinate for every swatch. The grid’s order follows the generation sequence; it is not sorted into a smooth cyan-to-blue-to-purple scale or a dark-to-light ladder.\n\nThe effect calculates hue as 180 plus 100 times a random draw, lightness as 0.50 plus 0.25 times another draw, and chroma as 0.10 plus 0.10 times a third. After hue wrapping, those values form an OKLCH string for the shared toHex helper. The result is six-digit sRGB HEX. The procedure is distinct from an HSL hue sweep or reducing red bytes in a user-supplied color to make it look cooler.\n\nWorked example: controlling each random call to 0.5 requests hue 230 degrees, L 0.625 and C 0.15. Running the actual makeStyledColor effect in cool mode produces five #0096D0 swatches. They match because the controlled inputs match for each slot; duplicate results are not filtered out. Normal use has no seed field or coordinate inputs for replaying this exact test, and ordinarily the draws vary across slots.\n\nDifferent coordinate requests can round to the same HEX or yield colors close enough to be hard to distinguish. The generator enforces neither a minimum distance nor a balance of pale and dark tones. Five colors in one hue interval are not necessarily five useful adjacent chart categories. There is also no automatic choice of neutral text, surface or state colors to accompany the generated group.\n\nRequested chroma and lightness can exceed what sRGB supports at some hues, causing channel clipping during HEX formatting. The final measured coordinates may therefore move away from the requested range in perceptual terms. The interface does not report that clipping, retain wide-gamut OKLCH strings or provide printing profiles. Judge the actual HEX labels when comparing output with another tool, and compare its color model before expecting identical results from similar numeric angles.\n\nCopy transfers a single result, not the full palette or its random parameters. The component does not save older rolls or add values to Color Picker’s Recent storage, so record keepers before generating again. It has no color-vision simulation or contrast badges. Check any candidate against its real background when using it for text or icons, and use labels or patterns where color conveys meaning. If the aim is to adjust one existing color rather than discover new candidates, choose a channel or hue-adjustment workflow with an explicit base input.",
     "howTo": [
-      "Press the generate button to roll five colours from the cool range.",
-      "Press again for a fresh roll — the set is random each time.",
-      "Copy the values you want to keep before rerolling, because nothing is stored.",
-      "Reach for the warm generator when the set needs the other side of the scale."
+      "Wait for the first cool-oriented swatches.",
+      "Press Generate cool palette when you want a completely new set of draws.",
+      "Use Copy on each HEX candidate you intend to keep."
     ],
-    "whenToUse": "Use it for a cool starting point — dashboards, technical products, calm interfaces — or as a prompt when you know a direction is cool but not yet which hue. Use the harmony tools when you need an exact relationship and the shade or tint generators to build a ramp from a chosen swatch. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+    "whenToUse": "Use Cool for new candidates inside this fixed interval. {{warm-color-generator|Warm Color Generator}} samples a warmer recipe, and {{rgb-channel-adjuster|RGB Channel Adjuster}} lets you construct a particular color directly.",
     "faqs": [
       {
-        "q": "Why can no warm colors appear?",
-        "a": "Because the generator draws its hues from a band running roughly from 180 to 280 degrees, which covers cyan, blue and violet. The warm end of the wheel is outside that range entirely."
+        "q": "Does Cool Color Generator convert an entered warm HEX?",
+        "a": "The page has no input color. It independently draws five new OKLCH requests from fixed ranges."
       },
       {
-        "q": "Do the five colors form a light-to-dark ramp?",
-        "a": "No. Hue, lightness and saturation are drawn independently for each swatch, so the set may be evenly spread or may cluster. It is a palette rather than a progression."
+        "q": "What is the cool recipe’s midpoint example?",
+        "a": "Controlled draws of 0.5 request h 230, L 0.625 and C 0.15, which the source converts to #0096D0."
       },
       {
-        "q": "Will the colors work together for text?",
-        "a": "Not automatically. The generator does not measure its own output, so check any pairing you intend for text with a contrast checker before using it."
+        "q": "Can cool candidates repeat within a generation?",
+        "a": "No uniqueness check is applied, and byte formatting can map different requests to the same HEX result."
       },
       {
-        "q": "How do I get a different set?",
-        "a": "Press the button. Every press redraws all five swatches, so regenerating until a set feels right is the intended way to use it and costs nothing."
-      },
-      {
-        "q": "What does the cool color generator not do?",
-        "a": "Because hue, lightness and saturation all vary independently, there is no guaranteed progression from light to dark, and no guarantee that the five swatches are spread out rather than clustered. Press repeatedly and you will sometimes get five colours that sit very close together, and sometimes a set with a clear lead "
+        "q": "Can I edit the 180–280° hue range here?",
+        "a": "The interval is defined in the recipe. The interface exposes generation and swatch Copy, without range controls."
       }
+    ],
+    "privacy": "Cool requests are generated within the component from random numbers, with only the current five results retained. Copy sends one HEX to the clipboard and does not update a stored color-history list.",
+    "keywords": [
+      "cool color generator"
     ]
   },
   {
@@ -322,42 +301,35 @@
   },
   {
     "slug": "color-matching-game",
-    "keywords": [
-      "color matching game",
-      "match color pairs game",
-      "memory card color game",
-      "color matching practice",
-      "find matching colors"
-    ],
-    "intro": "The color matching game deals twelve face-down cards built from six colours and asks you to clear the grid by turning over matching pairs.",
-    "content": "Each round deals twelve cards from six colours: the six are generated at a fixed lightness and chroma with random hues, each is duplicated into a pair, and the twelve are shuffled across the grid. Face-down cards are empty bordered squares and a face-up card shows its colour, so the grid gives nothing away until a card is turned.\n\nThe rules are the ones the shape implies. Two cards can be open at a time; turning the second one counts as a flip, and if the two colours match, the pair stays face up after a brief pause. If they do not match, both turn back down again about seven-tenths of a second later, which is long enough to register the colours and short enough to keep the round moving.\n\nThe progress panel keeps two figures. Pairs found counts cleared pairs out of six, and Flips counts the attempts — the number that actually measures how well the round went, since a pair found in the first few flips says more than the fact of clearing the grid eventually. Both reset when a new deal is made.\n\nWhere the game is more than a distraction is in the hue set it deals. Six colours at the same lightness and the same chroma differ only by hue angle, and with random hues drawn from the full circle it is entirely possible to get two greens and no yellow — so the practical skill is holding a shade in memory long enough to match it against one that looks similar but is not identical. That is the same judgement an interface asks for when two near-identical accent colours have to be told apart.\n\nThe button below the figures reshuffles at any time and reads Play again once all six pairs are cleared, so a finished round can be restarted without hunting for a control. There is no timer, no score attached beyond the flip count, no difficulty setting and nothing stored between visits.\n\nPlaying a few rounds is also a reasonable check on a palette that has gone stale. Colours that can be told apart comfortably in a design file are sometimes revealed here as near-identities — two greens a few degrees apart will cost extra flips, and a set that produces them is a set that will produce unreadable charts later. Read that way the color matching game is more than a break in the work: it is a quick, if indirect, test of whether a palette's colours are actually distinguishable, and a match color pairs game is a pleasant way to discover that they are not.\n\n- Limits: six pairs, twelve cards, random hues each deal, a flip counter and nothing else — no timer, no best score, no hint, no difficulty.\n- As a color matching practice game it is a memory card color game with an honest count, and for anyone who wants to find matching colors under time pressure there is deliberately no clock here at all.",
+    "intro": "Color Matching Game hides twelve color cards in six pairs. Reveal two at a time, track Pairs found and Flips, and start over with Reshuffle or Play again.",
+    "content": "The color matching game presents twelve hidden cards under Match the pairs. Six generated color values are each duplicated, then their card entries are shuffled into a grid. Clicking a hidden card reveals its solid color, and clicking another compares the two values. Progress reports Pairs found out of six and Flips. The game is a browser activity, not a clinical assessment of vision, a standardized memory score or a way to certify color discrimination.\n\nChoose two different unmatched cards. After the second reveal, further flips are blocked until the pair is resolved. Identical color strings become a matched pair after 350 milliseconds and stay visible. A mismatch hides both cards after 700 milliseconds. Clicking an already open or matched card is ignored. There is no keyboard-answer text field, adjustable difficulty, visible countdown timer or per-card Copy button in this component.\n\nFlips increases once when a second card completes an attempt, not once for every individual reveal. The first card of an attempt does not increment it. Pairs found is half the number of matched card indices. Matching uses equality of the generated HEX strings rather than a similarity score, nearest color name or a tolerance setting. Two colors that look close but have different values do not count as a pair.\n\nWorked example: in a controlled board, cards at indices 0 and 1 both contain #FF0000. Execute the actual flip handlers for those two cards. Flips becomes 1; after the 350-millisecond callback, Pairs found becomes 1 / 6 and both indices remain matched. This checked example uses known card contents to verify scoring. The ordinary page does not display indices or offer a field for requesting that exact board arrangement.\n\nReshuffle deals a new twelve-card board, clears the open and matched indices, and resets Flips to zero. It first cancels any pending resolution timeout, so an old match cannot mark cards on the new board and an old mismatch cannot hide newly opened cards. Leaving the component also cancels its pending timeout. These cleanup paths apply whether the two currently revealed cards match or differ; restarting does not need to wait for either delay.\n\nOnce all six pairs are found, the same restart control reads Play again instead of Reshuffle. There is no win animation, elapsed-time record, leaderboard or stored best score. Generated colors request OKLCH lightness 0.62 and chroma 0.17 with independently selected integer hue angles, then convert to sRGB HEX. Duplicate base draws are possible, so more than two cards can share a color. Any two currently unmatched cards with identical strings can then form a pair.\n\nThe shuffle uses randomized sorting rather than claiming a statistically uniform distribution. Gamut clipping and nearby hue draws can also produce colors that are difficult to distinguish on a particular display. The activity does not adjust for individual color-vision differences or screen calibration. Its score describes the current board only. No card layout or progress history is saved, so a fresh visit or restart begins another working game. Use the explicit restart button when changing boards rather than assuming a previous attempt’s card locations will remain valid.",
     "howTo": [
-      "Turn over one card to reveal its colour.",
-      "Turn a second card; a matching pair stays face up, a mismatch turns both back down.",
-      "Clear all six pairs, then press Reshuffle or Play again for a new deal."
+      "Reveal two different hidden cards and wait for their match or mismatch resolution.",
+      "Continue pairing identical colors while reading Pairs found and the two-card-attempt Flips counter.",
+      "Use Reshuffle to reset immediately, or Play again after all six pairs are matched."
     ],
-    "whenToUse": "Use this as a light way to practise distinguishing near-identical hues, or as a break between palette work. Use the colour memory test when the question is recall of a single shade, or the naming challenge when the vocabulary is what needs testing. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+    "whenToUse": "Use the game for informal pair matching. {{color-blindness-simulator|Color Blindness Simulator}} offers separate algorithmic previews, while {{random-color-generator|Random Color Generator}} shows generated colors without a hidden-card task.",
     "faqs": [
       {
-        "q": "How many cards and colours are there?",
-        "a": "Twelve cards built from six colours, each duplicated into a pair and shuffled. Pairs found counts up to six."
+        "q": "Does Flips count each card click?",
+        "a": "It increases once for each completed two-card attempt. Revealing just the first card does not increment the counter."
       },
       {
-        "q": "What are the six colours?",
-        "a": "They are generated fresh each deal at a fixed lightness and chroma with random hues, so two deals rarely produce the same set and similar hues can appear together."
+        "q": "What happens if I reshuffle while two cards are waiting?",
+        "a": "The pending match or mismatch timeout is canceled before the new board and zeroed progress are set. Old callbacks cannot alter that new board."
       },
       {
-        "q": "Is the move count a score?",
-        "a": "It is the flip count — every pair of turns increments it. A low figure is the good result, and there is no other scoring."
+        "q": "Are pending game timers stopped when I leave the page?",
+        "a": "The component’s effect cleanup clears the pending resolution timeout on unmount."
       },
       {
-        "q": "Is there a timer or a saved best?",
-        "a": "Neither. The round starts with a reshuffle button, keeps only the two figures during play, and forgets everything when the page is reloaded."
-      },
-      {
-        "q": "What does the color matching game not do?",
-        "a": "As a color matching practice game it is a memory card color game with an honest count, and for anyone who wants to find matching colors under time pressure there is deliberately no clock here at all."
+        "q": "Can a board contain more than two cards of the same color?",
+        "a": "The six base draws are not deduplicated. Repeated HEX values can create more than one possible pairing for that color."
       }
+    ],
+    "privacy": "The deck, current reveals, matched indices and attempt count remain in component memory. This game does not submit scores or save board history; its pending timer is canceled on restart and unmount.",
+    "keywords": [
+      "color matching game"
     ]
   },
   {

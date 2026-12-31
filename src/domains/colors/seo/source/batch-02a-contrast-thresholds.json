@@ -1,42 +1,35 @@
 [
   {
     "slug": "contrast-checker",
-    "keywords": [
-      "contrast checker",
-      "wcag contrast ratio",
-      "aa and aaa contrast",
-      "text and background contrast"
-    ],
-    "intro": "Contrast Checker takes a text color and a background color and reports the WCAG contrast ratio between them, together with the four pass-or-fail verdicts that follow from that one number.",
-    "content": "Contrast Checker takes a text color and a background color and reports the WCAG contrast ratio between them, together with the four pass-or-fail verdicts that follow from that one number. The preview block renders your pair as a large heading above smaller body text, so the verdicts can be read directly against the thing they are judging. Because both AA and AAA contrast levels are decided from that one pair, the page doubles as a combined text and background contrast report rather than a test of a single threshold.\n\nEverything is decided from the single ratio the tool prints, and every threshold is shown at once instead of one level at a time:\n\n- WCAG AA, normal text — 4.5 to 1, the baseline for running body copy, and the ratio most teams treat as the shipping gate.\n- WCAG AA, large text — 3 to 1, the relaxed level that applies to text at roughly 24px, or 18.66px when bold.\n- WCAG AAA, normal text — 7 to 1, the enhanced level for body copy.\n- WCAG AAA, large text — 4.5 to 1, the enhanced level for large type.\n\nThose thresholds all read from the same calculation, which is the standard WCAG 2.x contrast ratio. Each color is converted to sRGB, each channel is linearised out of its gamma curve, and the three linear values are weighted 0.2126 red, 0.7152 green and 0.0722 blue to give a relative luminance. The ratio is then the lighter luminance plus 0.05 divided by the darker luminance plus 0.05, which is why the scale runs from 1 to 1 for a color against itself up to 21 to 1 for pure black on pure white. This page rounds the result to two decimal places, because the thresholds sit close enough together that one decimal is not always enough to tell a pass from a fail.\n\nSome limits are worth knowing before you treat a green badge as the whole story.\n\n- The verdicts are text thresholds only. A 3 to 1 pass says a pair is acceptable for large type, and says nothing about whether the same pair can carry a paragraph.\n- Only two colors are compared. A card, border or third surface layered behind the pair is not part of the calculation.\n- Alpha is not an input. A translucent overlay has to be flattened against its real backdrop before the number means anything.\n- The ratio is a property of two colors alone. Font weight, size and antialiasing change how a pair feels in use but never move the number.\n- Non-text elements are out of scope. Component boundaries and focus rings are also judged at 3 to 1 here, but the component and focus checks exist because the conditions that make them pass are different.\n\nStart with the pair you actually intend to ship, then read the badges in order of how the text will be used. Running body copy needs the AA normal badge, headings and display type can live with AA large, and AAA is worth chasing only where the contrast it demands does not flatten the design. If a pair sits just under a threshold and the color matters, adjust the background instead of the text color: a small change in the larger area moves the ratio further and is less visible once rendered.",
+    "intro": "Contrast Checker evaluates Text and Background against four fixed text-contrast checks. It compares the raw ratio and truncates only the number shown in the interface.",
+    "content": "The contrast checker evaluates two opaque solid colors entered as Text and Background. Its result section reports one contrast ratio plus four badges: WCAG AA — Normal text, WCAG AA — Large text, WCAG AAA — Normal text and WCAG AAA — Large text. The preview contains a Large heading and smaller body text so you can inspect the pairing, but those preview elements do not change how the mathematical ratio is calculated.\n\nSet either input with its native color square or type a complete three- or six-digit HEX code. Values can include a leading hash, and shorthand expands to a full color. Accepted changes recalculate immediately, with no Check or Generate button. The fields do not accept CSS names, rgb() or hsl() expressions, or alpha-bearing HEX. There are no ratio Copy buttons, font-size inputs or automatic color adjustment controls in this specific checker.\n\nThe method converts each sRGB channel to a normalized value s between zero and one. Linearized channels use s divided by 12.92 for s at or below 0.04045, and ((s plus 0.055) divided by 1.055) raised to 2.4 otherwise. Relative luminance is 0.2126 times linear red plus 0.7152 times linear green plus 0.0722 times linear blue. Contrast is (lighter luminance plus 0.05) divided by (darker luminance plus 0.05).\n\nThe thresholds are 4.5 for AA normal text, 3 for AA large text, 7 for AAA normal text and 4.5 for AAA large text. These comparisons use the unrounded ratio. The displayed number is truncated to at most two decimal places, so a result slightly below a threshold cannot be rounded up to its passing label. Reversing the two colors preserves the numerical ratio, although their roles in an actual design still differ.\n\nWorked example: set Text to #70787D and Background to #FFFFFF. Running the tool’s own wcag function returns raw ratio 4.495179631797214: AA normal fails, AA large passes, AAA normal fails and AAA large fails. The displayed ratio is 4.49:1. This checked boundary example is why displaying 4.5 and using that rounded number for decisions would be misleading. As an endpoint check, black on white has ratio 21:1 and passes all four badges.\n\nThe checker does not inspect a rendered page, photograph, gradient or text layered over several backgrounds. If translucency or blending changes a color in your design, first determine the actual composited colors rather than entering only a nominal foreground HEX. Nor does a passing badge establish keyboard access, readable typography, color-vision distinction or every other accessibility requirement. The tool measures this pair under its solid-color assumptions.\n\nAn invalid draft stays in the input while the preview and badges retain the last accepted pair. Finish editing before recording a new result. The current values are not stored as a comparison history, and there is no one-click swap, save report or screenshot export. Use the badge appropriate to the intended text size; a passing large-text result should not be applied to normal body copy simply because the preview’s large heading looks readable.",
     "howTo": [
-      "Set the text color in the first swatch and the background color in the second.",
-      "Read the contrast ratio printed in the second panel's title, to two decimal places.",
-      "Check the four badges below it, and note which of AA and AAA your pair satisfies for normal and large text.",
-      "Judge the preview block as well as the numbers, since a pair can pass at 4.5 to 1 and still read thinly at small sizes."
+      "Enter solid HEX colors in Text and Background.",
+      "Read the truncated ratio and the four separate AA/AAA normal/large-text badges.",
+      "Check the badge matching your intended text use, keeping the accepted HEX pair with the result."
     ],
-    "whenToUse": "Use the contrast checker as the general-purpose gate for a single text-and-background pair, because it answers every WCAG 2.x threshold at once and does not commit you to one level. Reach for the contrast ratio calculator when the ratio itself is the deliverable, and the WCAG 2.1 AA checker or WCAG 2.1 AAA checker when a project has already committed to one level and you want a single verdict. Pairs that involve a visible boundary rather than text belong with the UI component contrast checker and focus indicator contrast checker, and any pair you suspect survives contrast but fails real reading should go through the text readability checker, or pair it with the {{minimum-contrast-auto-fixer|minimum contrast auto-fixer}}, or pair it with the {{color-blindness-simulator|color blindness simulator}}.",
+    "whenToUse": "Use this checker for a chosen pair. {{accessible-palette-generator|Accessible Palette Generator}} searches random foreground candidates, while {{relative-luminance-calculator|Relative Luminance Calculator}} exposes the channel and luminance calculation for one color.",
     "faqs": [
       {
-        "q": "Why does a pair pass AA but fail AAA?",
-        "a": "The two levels gate on different numbers. AA asks for 4.5 to 1 for normal text, while AAA asks for 7 to 1, so a ratio of, say, 5.8 to 1 satisfies every AA badge and neither AAA one. The badges are computed independently from the same ratio, so nothing is inconsistent when they disagree."
+        "q": "Why does #70787D on white show 4.49 instead of 4.5?",
+        "a": "Its raw ratio is about 4.49518. Display truncation keeps it below 4.5, and the unrounded comparison correctly fails AA normal and AAA large text."
       },
       {
-        "q": "My pair reads 4.4 to 1 and looks fine. Is the fail a rounding artefact?",
-        "a": "No. The badge is compared against the ratio rounded to two decimals, so 4.4 to 1 is genuinely below the 4.5 threshold rather than a display shortcut. Moving either color by a few percent of lightness is usually enough to clear it."
+        "q": "Does swapping Text and Background change the contrast ratio?",
+        "a": "The luminances are ordered before division, so the mathematical ratio is symmetric. The checker has no dedicated swap control."
       },
       {
-        "q": "Does the checker use the contrast ratio or the newer APCA formula?",
-        "a": "It uses the WCAG 2.x contrast ratio throughout, which is the formula the AA and AAA thresholds are defined against. The label on the WCAG 3.0 APCA page makes clear that no APCA calculation happens in this tool."
+        "q": "Does a large-text Pass imply normal body text passes?",
+        "a": "The requirements differ. AA large uses 3, while AA normal uses 4.5; read the appropriate separate badge."
       },
       {
-        "q": "Can I check a color with transparency in it?",
-        "a": "The two swatches take solid colors, so there is no alpha channel to evaluate. Composite the translucent color onto its real backdrop first, then paste the resulting opaque color in, otherwise the ratio will be measured against a background that is not what ships."
-      },
-      {
-        "q": "Which badge should I use for a button label?",
-        "a": "It depends on how the label is set. At ordinary body size the AA normal badge applies; at roughly 24px, or 18.66px bold, the AA large badge is the correct bar. The component check covers the button's own boundary, which is a separate requirement from its label."
+        "q": "Can this checker evaluate an eight-digit transparent HEX?",
+        "a": "These fields accept three- and six-digit HEX only. Determine the final solid composite first when testing a translucent design."
       }
+    ],
+    "privacy": "Text and Background are used for calculations in page state without a pair-submission request. This checker has no result history, report storage or clipboard control.",
+    "keywords": [
+      "contrast checker"
     ]
   },
   {

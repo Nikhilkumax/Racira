@@ -50,43 +50,37 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
   },
 
   "pixel-color-picker": {
+    privacy: "Pixel sampling decodes the selected file through a browser object URL and reads its local canvas. This picker has no image-upload API call or stored sample history; Copy places the current RGB HEX on the clipboard, independently of Color Picker’s Recent list.",
     keywords: [
       "pixel color picker",
-      "read pixel color from image",
-      "get exact pixel hex",
-      "sample image pixel value",
     ],
     intro:
-      "The pixel color picker reads the exact color of any pixel in an uploaded image — click the canvas and the precise hex value appears, computed from the image data itself.",
+      "Pixel Color Picker samples one coordinate on a decoded image canvas. It returns the sampled RGB as HEX, with large source images resized before that pixel read.",
     content:
-      "Upload an image and the pixel color picker lays it on a canvas where every pixel is addressable. Move the crosshair cursor over the picture and click; the tool reads the raw image data at that exact coordinate and returns the stored RGB value as a hex code. There is no averaging with neighbours, no downscaling guess, no compression of the sample into an approximate name — you get the color the file actually contains at that spot, down to the last bit the format preserved.\n\nReading a pixel this way has its own character:\n\n- A crosshair click reads a single pixel at that exact coordinate, with no averaging over neighbouring pixels.\n- The value comes back as a hex swatch at full size, so you can be certain the read landed where you meant it to.\n- The read comes from the browser's image decoder, so PNG values stay bit-exact while JPEG values reflect whatever the codec stored.\n\nReading a pixel color from an image this way is the ground truth for every other color workflow. When you are checking whether an export pipeline shifted a brand color, the question is what value survived in the file, and only pixel-level access answers it. The same goes for matching a gradient stop, verifying a soft edge, or pulling the exact highlight tone out of a photograph: the swatch panel shows the picked value at full size next to its hex so you can be certain the read landed on the pixel you intended.\n\nThe canvas is capped at a generous working size for display, but sampling happens against the rendered image data, and you can zoom by uploading a cropped region if you need to separate two adjacent pixels. Because the read comes from the browser's image decoder, PNG values are bit-exact, while JPEG values reflect whatever the codec stored — which is precisely the point when you are diagnosing compression artifacts: the shifts are visible as values, not just as texture.\n\nThere is no magnifier and no coordinate readout here, which shapes how the tool is used:\n\n- The image is shown at the size the layout gives it, so to read pixel color from image detail at that scale the file has to be uploaded as a cropped region first.\n- Textured areas return whichever single pixel sits under the cursor rather than a representative tone, and when the goal is to get exact pixel hex that single read is the whole answer.\n- Nothing carries over between clicks, so the sample image pixel value has to be recorded by hand if it is needed later.\n\nOne caveat is worth knowing before the numbers are treated as absolute:\n\n- The browser decodes the file to sRGB first, and any colour profile baked into the asset is applied during that decode, so the value you copy is what CSS, a canvas and a design tool will agree with rather than the raw number stored in a wide-gamut original.\n- Large files are downsampled before they are read, so hair, foliage and fine texture are averaged with their neighbours rather than reported exactly.\n- Transparency has no special handling: a click on an area the image does not cover reads as black, because only the colour channels are sampled.\n\nIf your work continues past the single sample, the multi-color picker accumulates several picks into one palette, and the format converters turn the hex into rgb(), hsl() or OKLCH strings. For live screen sampling instead of file sampling, the screen color picker drives the browser's native loupe. But for the plain question of what exact pixel hex this image holds here — the pixel color picker stays the sharpest instrument on the bench.",
+      "The pixel color picker reads the RGB bytes at one clicked position in its displayed canvas. The result appears in Picked color, with a HEX label and Copy button. This coordinate-based operation is different from clustering the image into a palette or averaging a region. It does not promise an untouched byte from the original file: decoding, canvas drawing and any resizing happen before the pixel is sampled.\n\nChoose a source through Drop an image here, or click to upload. The dropzone advertises PNG, JPG, WebP and GIF, checks image type and attempts to decode the first selected file. Once the image is visible, click inside its canvas to update Picked color. Replace image returns to the upload state. There is no zoom slider, magnifier, coordinate text input, sample-history panel or region-selection control in this component.\n\nThe drawing effect limits the longest canvas dimension to 800 pixels. Its scale is the smaller of one and 800 divided by the longest decoded source dimension. A 1600 by 1000 image therefore draws into an 800 by 500 canvas; a smaller source is not enlarged by that rule. Browser resizing can blend neighboring source detail. The sampled pixel is exact for the resulting canvas location, but that is not necessarily the original full-resolution image pixel.\n\nFor a click, the handler subtracts the displayed canvas’s left and top offsets from the pointer location. It divides by the displayed width and height, multiplies by the internal canvas dimensions, and floors those coordinates. It then calls getImageData for one pixel and passes red, green and blue to rgbToHex. The returned alpha is not encoded into the output. CSS layout resizing is therefore accounted for separately from the earlier image downsampling.\n\nWorked example: load a 100 by 100 opaque image filled with RGB(255, 0, 0) and click its center. The image is below the resize limit, and the actual sampling handler reads those channels at the mapped coordinate. Running its RGB-to-HEX helper returns #ff0000, displayed as #FF0000 in Picked color. The Copy button writes that HEX string. The check uses a known flat region rather than assuming a compressed photo’s edge has a particular byte value.\n\nPicked color initially holds #3B82F6 before a sample is taken. Loading or replacing a file does not itself calculate a representative color, and replacing the image does not explicitly clear that picked value. Click after the new canvas draws before treating the displayed HEX as a measurement of the new source. Each subsequent click replaces the one current result; Copy does not add it to a collection of earlier positions.\n\nTransparency is a further limit: six-digit RGB does not describe how a partially transparent pixel will appear over a particular background. Antialiased borders and JPEG artifacts can also produce intermediate values, and downscaling may erase tiny features. Prepare a crop externally when you need to inspect a small region more closely; the interface cannot restore details lost in its resized sample. This tool supplies no image download, palette export, color-name lookup, print profile or contrast result. Keep the source and coordinate context with any copied value when exact interpretation matters.",
     howTo: [
-      { step: "Drop an image into the upload area; it renders on the sampling canvas." },
-      { step: "Click the exact pixel you want — the crosshair cursor marks the read position." },
-      { step: "Copy the returned hex value, shown on a full-size swatch beside the image." },
+      { step: "Choose the source image through the upload area and wait for its canvas." },
+      { step: "Click the desired location in the displayed image, checking that Picked color updates after the click." },
+      { step: "Use Copy on the result or Replace image for another source." },
     ],
     whenToUse:
-      "Use this when the source is a file and the answer must be exact — export checks, gradient stops, edge inspection. Use the screen color picker for colors living in other applications, and the dominant color tool when you want the overall color of an image rather than one coordinate's value. When several colours are wanted rather than one coordinate, an {{color-palette-extractor|extraction tool}} clusters the pixels, and the multi-color picker collects a series of single samples into one palette.",
+      "Use this picker for a deliberate coordinate in a file. {{color-palette-extractor|Color Palette Extractor}} finds representative groups across an image; {{eyedropper-tool|Eyedropper Tool}} delegates screen sampling to the browser’s native interface.",
     faqs: [
       {
-        q: "How exact is the value it returns?",
-        a: "It reads the image data directly, so PNG results are bit-exact to what the file stores. JPEG and other lossy formats return whatever the codec stored, which is exactly what you want when diagnosing compression.",
+        q: "Does Pixel Color Picker preserve original-resolution bytes on large PNGs?",
+        a: "It reads the drawn canvas, whose longest dimension is capped at 800 pixels. Downsampling can blend source pixels even when the original file is lossless.",
       },
       {
-        q: "Can I pick from a specific zoomed region?",
-        a: "Upload a cropped version of the region. Sampling addresses a pixel of the displayed image, so cropping enlarges the area each pixel covers and makes adjacent colors easier to separate.",
+        q: "Why can the pixel result still show the previous image’s color after replacement?",
+        a: "Replacing the file does not explicitly reset the picked state. Click the newly drawn canvas to take a measurement from that source.",
       },
       {
-        q: "Does uploading send my image anywhere?",
-        a: "No. The image stays in your browser; the canvas and the pixel read both happen locally.",
+        q: "Can the pixel HEX describe a transparent pixel’s full appearance?",
+        a: "The handler ignores the alpha channel when formatting HEX. Background composition is not represented by that six-digit result alone.",
       },
       {
-        q: "What is the difference between this and the eyedropper?",
-        a: "The eyedropper samples the live screen via the browser's native API; this tool samples pixels inside an uploaded image file, so it also works in browsers without the EyeDropper interface.",
-      },
-      {
-        q: "Does it read the original file byte-for-byte?",
-        a: "No. The file is decoded to sRGB and drawn onto a canvas capped at 800 pixels on its long side, so the value matches what the browser renders; PNG values stay bit-exact at that size, while JPEG values reflect what the codec stored.",
+        q: "Does each pixel click add a swatch to Color Picker’s Recent history?",
+        a: "This component only replaces its picked state. It does not write racira-recent or retain a list of sampled positions.",
       },
     ],
   },
@@ -260,169 +254,145 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
   },
 
   "webcam-color-picker": {
+    privacy: "This camera tool requests video without audio and samples frames through a canvas in the page. Its capture code has no feed-upload request. Stop Camera stops the active tracks; a frozen snapshot stays in page memory, and Copy places the selected HEX value on your clipboard.",
     keywords: [
       "webcam color picker",
-      "pick color from camera",
-      "capture color from webcam",
-      "live camera color sample",
     ],
     intro:
-      "The webcam color picker turns your camera into a sampling surface: grab a frame from the webcam and pick a color straight out of the live snapshot.",
+      "Start a camera, click its live feed, or capture a still frame and sample that instead. Picked Color shows the clicked pixel as a copyable HEX value.",
     content:
-      "Some colors are not in a file or on the desktop — they are in the world. Paint on a wall, a fabric swatch, a printed proof, a leaf. The webcam color picker bridges that last gap: point your camera at the thing, capture a snapshot, and pick a color out of the frame with a click. The color travels from the physical object to a hex value without a screenshot-and-crop detour, which is the entire appeal of a live camera color sample.\n\nThe workflow is two stages by design:\n\n- First the frame: whatever the camera sees is frozen into a still, so the target cannot drift between aiming and picking.\n- Then the pick: the snapshot sits on a canvas like any uploaded image, and the value you click is read from the frame's own pixels as a hex code.\n- The captured frame stays local — the camera stream never leaves the browser, and the browser asks permission before the camera turns on at all.\n\nHonesty about lighting is part of the tool's contract:\n\n- A camera renders the world through white balance, exposure and the sensor's own colour response, so the hex is the colour as the camera saw it in that light — an excellent match for matching things in similar light, and only an approximation of the object's true surface colour.\n- Nothing is corrected for you: no auto-white-balance pass and no named-colour guesses, because a capture is only trustworthy while the chain from photon to hex stays short and visible.\n- The sample is only as good as the frame: distance changes colour, the shadow of the hand ruins a reference, and a capture worth trusting is usually taken twice under different light and compared.\n\nPhysically pointing a camera at something is a different act from picking on screen, and it has its own discipline. Distance changes colour: a patch sampled from arm's length is lit differently from one sampled close up, and the shadow of the hand holding the object is a reliable way to ruin a reference. Diffuse daylight from a window is the flattering source, a desk lamp adds a warm cast and a single overhead tube adds green, so a capture worth trusting is usually taken twice under different light and compared.\n\nWhere the object is small, filling the frame with it before freezing gives the sampler more pixels to work with and makes the pick color from camera step less of a gamble on one noisy patch. Used that way the webcam becomes a colourimeter for the physical world, good enough to match a paint chip, a fabric swatch or a piece of packaging against a digital palette without leaving the page or borrowing a scanner.\n\nThe same frame can yield several samples, and the stack viewer or multi-color picker will collect a series of picks if the job is a palette from a scene rather than a single value. As a webcam color picker it deliberately does nothing smarter than freeze and sample — no auto-white-balance corrections, no named-color guesses — because a capture color from webcam tool is only trustworthy while its chain from photon to hex stays short and visible.",
+      "The webcam color picker samples a camera image rather than measuring a material’s intrinsic color. Its Camera Feed section provides Start Camera and, once running, Capture Snapshot and Stop Camera. A live frame can be clicked directly; freezing is optional. Picked Color displays the current HEX result beside a Copy control. The initial #3B82F6 swatch is a starting value, not evidence that the camera has already measured something.\n\nStart Camera requests video using the browser’s getUserMedia interface with an environment-facing preference and audio disabled. The browser chooses an available camera and may ask for permission. There is no camera-device dropdown in this page. While the request is pending the button reads Starting Camera, and Capture Snapshot stays disabled until the video reports that playback is ready. A denied request, missing device or unsupported browser context produces a message in the Camera Feed section.\n\nClicking the moving video copies the current frame into an internal canvas at the video’s reported width and height, then reads the pixel under the pointer. Capture Snapshot instead draws the frame and switches the visible sampling surface to that canvas. You must still click a position in the snapshot to update Picked Color. Resume Live reveals the moving video again. This separates choosing a stable frame from choosing the coordinate you want to inspect.\n\nWorked example: suppose a captured frame contains an opaque patch whose sampled pixel channels are RGB(18, 171, 52). Clicking within that patch sends those three values to the same rgbToHex helper used by this tool. The checked result is #12ab34, displayed as #12AB34 in Picked Color. This is a numeric sampling example, not a promise that pointing a camera at a physical green object will yield that HEX value. Illumination and camera processing determine the frame’s actual pixels.\n\nThe sampling method maps pointer offsets within the displayed video or canvas onto its internal pixel dimensions, rounds down and clamps each coordinate to the available bounds. It reads one pixel, not a neighborhood average. HEX encoding rounds and bounds each RGB channel to the range 0 through 255, converts it to a two-digit hexadecimal number, and joins the three components. There is no spectral measurement, reference-card correction or nearest-color-name calculation in this flow.\n\nCamera exposure, white balance, reflections and sensor noise can move a sample even when an object does not change. A shadow or highlight is a different image color from the surrounding surface. For a useful comparison, hold the scene steady, capture a frame and sample away from glare or boundaries. If repeated live clicks differ slightly, that can reflect successive frames. A snapshot gives a repeatable frame to click, but does not calibrate its colors or undo the camera’s processing.\n\nStop Camera stops every track in the active stream and clears the video source. If you already captured a snapshot, it remains visible and can still be sampled after stopping. Merely capturing a snapshot leaves the stream running, so use Stop Camera when finished with capture. Leaving the component also stops its tracks. The tool provides no saved photo gallery, snapshot download or multi-sample palette; each click replaces the previous picked value. Record important values with Copy before resuming or taking a different sample.",
     howTo: [
-      { step: "Allow camera access, frame the object, and capture a still." },
-      { step: "Click the exact spot in the snapshot whose color you want." },
-      { step: "Copy the hex value from the swatch panel." },
+      { step: "Click Start Camera, allow the browser’s video request, and wait for playback." },
+      { step: "Click the live feed to sample immediately, or press Capture Snapshot and then click a point in the still frame." },
+      { step: "Copy the HEX value in Picked Color; use Resume Live for another frame or Stop Camera to end the active stream." },
     ],
     whenToUse:
-      "Use this when the color exists physically — paint, fabric, print, nature — and a camera is the only sensor you have. Use the image color picker when the source is already a file, and the screen color picker when the color is on screen rather than in the world. When the source is already a file the {{image-color-picker|image color picker}} reads it directly, and for a colour already on screen the {{screen-color-picker|screen color picker}} skips the camera entirely.",
+      "Use camera sampling when your source is in front of a lens and an approximate image color is sufficient. If you already have a photo file, {{image-color-picker|Image Color Picker}} avoids camera permissions and changing live frames.",
     faqs: [
       {
-        q: "Why does the picked color differ from the real object?",
-        a: "Cameras apply white balance, exposure and their own color response, so you get the color as seen in that light. Include a known reference in the frame when the true surface color matters.",
+        q: "Does Capture Snapshot turn off my camera?",
+        a: "Capturing freezes the visible frame but leaves the media stream running. Press Stop Camera to stop its tracks; a captured snapshot remains available for sampling.",
       },
       {
-        q: "Is my camera feed uploaded anywhere?",
-        a: "No. The stream and the snapshot both stay in your browser; the pick is read from the local frame.",
+        q: "Can I sample Webcam Color Picker without capturing a still?",
+        a: "Clicking the live video draws its current frame into a canvas and samples the clicked coordinate directly. Capture Snapshot is useful when you want a stable frame.",
       },
       {
-        q: "Can I pick several colors from one snapshot?",
-        a: "The frame stays on the canvas until replaced, so you can click as many points as you like — pair it with the stack viewer to collect a set.",
+        q: "Why is Capture Snapshot disabled after I press Start Camera?",
+        a: "It is enabled only after the video reports that it is playing. If access fails, read the Camera Feed error and resolve the permission, device or browser-context issue.",
       },
       {
-        q: "Why freeze a frame instead of picking live?",
-        a: "A still guarantees the pixel under your click is the pixel you read; live video drifts between aiming and clicking, which quietly corrupts the sample.",
-      },
-      {
-        q: "Does the camera stream or the snapshot ever leave the browser?",
-        a: "No. The stream is decoded in the page and the frozen frame stays local, which is why the capture works without an account or an upload.",
+        q: "Does this webcam result identify the true paint or fabric color?",
+        a: "It identifies a pixel in the camera image. The tool does not calibrate illumination or camera response, so the HEX value is not a physical material measurement.",
       },
     ],
   },
 
   "complementary-palette-generator": {
+    privacy: "The complement is calculated in the page without a color-submission request. This component retains only its current input in page state and offers clipboard copying for each swatch.",
     keywords: [
       "complementary palette generator",
-      "color and its opposite",
-      "complementary color pairs",
-      "opposite color generator",
     ],
     intro:
-      "The complementary palette generator takes one base color and returns it together with its direct opposite on the wheel, exactly 180 degrees away. The result is a fixed two-color pair: the base you set, and the complement the rule derives from it.",
+      "Find the opposite requested OKLCH hue for one HEX color. The output contains the unchanged base and a calculated complement converted to sRGB HEX.",
     content:
-      "Complementary is the most decisive harmony there is: take the base hue, add 180 degrees, and the result is the color and its opposite across the wheel. The complementary palette generator performs that rotation in OKLCH, holding your base's lightness and chroma steady while the hue swings to the far side. What comes back is one of the simplest complementary color pairs available, the base and its complement, drawn as swatches you can copy straight into a stylesheet. The count is set by the rule rather than by a setting: complementary is a two-color relationship and this tool adds no third value. Nothing here is random, so the same base always returns the same pair.\n\nThe rotation happens in OKLCH, and hue is the only coordinate that moves. Lightness and chroma are taken from the base, so both halves of the pair are exactly as light and as saturated as the color you set; a complementary color pair is therefore a pure hue relationship rather than a tonal one. Because OKLCH is perceptually even, the complement lands where the eye expects it rather than where a naive RGB turn would place it, which is why the pair reads as a genuine opposite rather than a slightly tilted relative. The base always appears first in the strip, so the color you must keep is never ambiguous.\n\n- The count is fixed at two. There is no count control and no third color, however much the layout might want one.\n- Only the 180 degree relationship is available here. The analogous, triadic, tetradic and split-complementary rules each live in their own tool.\n- No contrast check. Both members inherit the same lightness, which is the exact case where text over color tends to fail, so pairings have to be verified elsewhere.\n- No ordering or sorting. The strip stays in derivation order, base first, and the two swatches are never ranked by lightness or hue.\n- No lightness or chroma controls. The only input is the base color; every tonal decision belongs to the tints or shades tools afterwards.\n\nUse the pair by assigning roles rather than splitting the space evenly. A reliable pattern keeps one member as the surface and the other as the accent, with the accent confined to a small area, because equal areas of two complements compete and only area settles that competition. Where both members have to carry text, split either one into a lightness ramp first so the pair gains depth to work with. Warning colour work, iconography and sports kits are the classic homes for the rule, since there two colours must be unmistakably distinct at a glance.\n\nAs an opposite color generator this tool gives the raw relationship in a single step, with no wheel to read and no ruler to hold. Choose a base that already sits where you want the set to live, because everything derived here arrives at the base's own weight: a mid-tone base gives a mid-tone complement and a muted base gives a muted one. Keep a note of the base you used, since the complement is reproducible from it and from nothing else.",
+      "The complementary palette generator produces a pair rather than a complete interface palette. The first swatch is your base, and the second comes from rotating its OKLCH hue by 180 degrees while requesting the same lightness and chroma. The pair can help explore a contrasting color direction, but the word complementary here specifies the calculation’s color space. It does not mean channel inversion, paint mixing or guaranteed text readability.\n\nEnter the starting code in Color or open the small native color chooser next to it. The text field accepts complete three- and six-digit HEX, with or without a hash. Results react to valid changes without a Generate button. Each swatch has a label and Copy button; there is no combined-palette export, editable angle or secondary input that lets you choose a different partner. The first value is preserved so you can compare the generated color with its source.\n\nThe method converts the input to OKLCH and obtains rounded coordinates: four decimal places for lightness L and chroma C, and one for hue h. It calculates the partner at (h plus 180) modulo 360 degrees. L and C are retained in that requested coordinate. The calculated partner is formatted as a six-digit sRGB HEX color, which limits the result to the RGB gamut represented by that format. No intermediate coordinate table is displayed in the tool itself.\n\nWorked example: set Color to #FF0000. The actual harmonyColors call with the complementary rule returns #FF0000 followed by #00A9DB. Red’s rounded OKLCH coordinates are approximately L 0.6280, C 0.2577 and h 29.2 degrees, making the partner’s requested hue 209.2 degrees. This is why the checked output is a blue-cyan HEX color rather than #00FFFF. Subtracting red’s RGB channels from 255 would give cyan, but that is an inversion calculation and is not the method used here.\n\nAt high chroma, the opposite OKLCH coordinate may not fit into sRGB. Conversion clips RGB channels to the allowed range instead of preserving every requested coordinate exactly. The resulting HEX color can therefore have different measured chroma, lightness or hue from the request. The tool does not display an out-of-gamut warning or offer a gamut-mapping selector. Keep the copied HEX as the actual result when comparing this tool with another calculator, and check that both calculators use the same method before treating a mismatch as an error.\n\nNeutral inputs offer little hue information to rotate. Two gray-looking outputs are possible when the base has no appreciable chroma; choosing a complement does not automatically create saturation. A base near black or white also leaves limited room for a vivid opposite at the requested lightness. The result count stays at two even if the colors look alike. There is no automatic neutral background, dark text color or semantic role assignment.\n\nComplementary hue spacing alone says nothing about the contrast ratio between the two final colors. They can be poor foreground and background partners despite their different hues. Test any text combination using the exact HEX results and intended font size in a contrast tool. If the Color field contains an unfinished draft, the previous pair remains visible beside the input error. Finish the HEX entry before copying the new pair, and save any useful result before replacing the base because this page has no history or undo control.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the two swatches: the base, then its 180° complement." },
-      { step: "Copy the hex value from either swatch." },
+      { step: "Supply a complete HEX value in Color or choose it through the adjacent color square." },
+      { step: "Read the base first and its calculated OKLCH complement second." },
+      { step: "Copy the second swatch for an opposite-hue candidate, then verify any foreground/background pairing." },
     ],
     whenToUse:
-      "Use the complementary generator when a decisive two-color contrast is the goal, such as an accent against a surface. The {{split-complementary-palette-generator|split-complementary generator}} trades some of that punch for two softer neighbours, the {{triadic-palette-generator|triadic generator}} adds a third voice, and the 10-color palette generator lets you compare rules without leaving the page. Verify any text-on-color pairing with the {{contrast-checker|contrast checker}}, and use the palette sorters when the strip needs an order, or pair it with the {{brand-palette-generator|brand palette generator}}, or pair it with the {{color-format-converter|color format converter}}, or pair it with the {{corporate-palette-generator|corporate palette generator}}.",
+      "Use this pair to explore a single opposite hue. For RGB channel inversion, choose {{color-inverter|Color Inverter}}; to explore two neighbors around the opposite direction, use {{split-complementary-palette-generator|Split-Complementary Palette Generator}}.",
     faqs: [
       {
-        q: "Why do the two colors look evenly matched in weight?",
-        a: "By design. The rule copies the base's lightness and chroma to the complement, so only the hue changes. Vary one side's lightness with the tints or shades tools when a member has to recede.",
+        q: "Why does red produce #00A9DB as its complement?",
+        a: "The tool rotates red’s OKLCH hue from about 29.2 to 209.2 degrees, then converts the requested color to sRGB HEX. It does not invert RGB channels or rotate HSL hue.",
       },
       {
-        q: "Can I get more than two colors from this tool?",
-        a: "No. Complementary is a two-color relationship and the count follows from the rule, so the output is exactly the base and its opposite. For three or four colours, use the triadic or tetradic generator.",
+        q: "Is a complementary pair automatically readable as text and background?",
+        a: "Opposite hue positions are not a contrast-ratio test, and the final colors can have insufficient luminance separation.",
       },
       {
-        q: "Is this the same as an HSL complement?",
-        a: "Often not. This tool rotates hue in OKLCH, a perceptually uniform space, so the opposite lands where vision expects it. Tools that rotate in HSL or RGB can return a complement that looks tilted or muted.",
+        q: "Can I type a second color to compare with my base here?",
+        a: "There is one Color input. The second swatch is calculated from it rather than entered independently.",
       },
       {
-        q: "Can I use the two colors as text and background?",
-        a: "Check them first. Same-lightness pairs frequently miss contrast thresholds; the contrast checker returns the ratio, and the minimum contrast auto-fixer can nudge one side until it passes.",
-      },
-      {
-        q: "Which swatch is my original color?",
-        a: "The first one, on the left, in every case. The complement always follows it, so the base you set is never ambiguous in the strip.",
+        q: "Does the complement preserve OKLCH chroma exactly in HEX?",
+        a: "The request uses the same chroma, but conversion can clip channels for an out-of-sRGB result. The final HEX color may not retain that requested chroma.",
       },
     ],
   },
 
   "triadic-palette-generator": {
+    privacy: "The triadic component derives both partners in page state and has no saved-palette operation. Its individual Copy actions place the selected HEX result on your clipboard.",
     keywords: [
       "triadic palette generator",
-      "three evenly spaced colors",
-      "triadic color scheme",
-      "120 degree color harmony",
     ],
     intro:
-      "The triadic palette generator builds a three-color scheme from any base: the base plus the two hues 120° and 240° away. It returns three evenly spaced colors and no more.",
+      "Create three requested OKLCH hue positions separated by 120 degrees. The base stays first, followed by two calculated partners rendered as HEX swatches.",
     content:
-      "A triadic palette generator performs the wheel's equilateral triangle: take the base, add 120 degrees, and add 240. The three resulting hues are evenly spaced, so no member of the triadic color scheme sits next to another and none dominates by geometry. The tool returns three evenly spaced colors, the base first and the two derived hues after it, with the base's lightness and chroma carried through to all three. That even spacing is the source of the set's balance, and it is the reason a triad reads as a committee of equals rather than as a pair with a spare.\n\nThe rotation runs in OKLCH, and hue is the only coordinate that changes. Lightness and chroma are read from the base, so all three swatches carry the same weight and differ only by their 120 degree color harmony positions around the wheel. Because OKLCH is perceptually even, those positions land where the eye expects the triangle to be rather than where a naive RGB rotation would scatter them. The result is the flat, poster-like set triads are known for: three evenly spaced colors held at a single tonal level.\n\n- The spacing is fixed at 120 degrees. There is no control over the triangle's size or rotation beyond choosing the base.\n- The count is fixed at three. There is no count control and no extra leg.\n- No contrast check, so equal-weight hues must be verified elsewhere before they carry text.\n- No ordering or sorting: the strip stays in derivation order, base then plus 120 then plus 240.\n- No lightness or chroma controls. The base is the only input, so ramps are built afterwards with the tints and shades tools.\n\nUse the triad where three equal voices are wanted and none should stand above the others: illustration, poster work, or a small categorical chart. In an interface, assign roles rather than areas. Let one leg take most of the surface, let a second carry the hierarchy, and save the third for the rare moment that must be found quickly, because without a role the three evenly spaced hues compete for the same job. If a palette needs four voices instead of three, the tetradic generator extends the same geometry to a rectangle; if the balance feels too broad, the split-complementary generator settles for a quieter pair.\n\nThe triangle is also the most durable of the small schemes. Because no leg is anyone's neighbour, darkening one for a night mode or desaturating another for print keeps the relationship recognisable under changes that would wreck a pair or a random set, which is why triads hold up in a design system rather than only in a single composition.\n\nThe scheme is also a natural teaching device, because the arithmetic is exact: set a primary red and the triangle lands on the yellow and blue of the school wheel, then move the base and watch all three legs rotate in lockstep. In production the same precision is what makes a triad reproducible, because the two derived hues are a fixed 120 degrees from the base, so a token set built on it can be regenerated from one value without drift. Test the triangle on real content rather than the swatch row, since three equal-weight hues read very differently once one of them is given a large surface.",
+      "The triadic palette generator turns one Color input into a three-position hue comparison. Its rule requests the base hue, that hue plus 120 degrees, and that hue plus 240 degrees in OKLCH. These positions divide the requested hue circle into three equal arcs. The result is a set of candidates for comparison rather than a finished theme with automatically chosen text, surface and border colors.\n\nStart with a complete HEX color in the Color field, or use its adjacent colored square to choose visually. The field accepts three or six hexadecimal digits with an optional hash. This dedicated triadic page fixes the rule and updates immediately; there is no Generate button, adjustable angle or palette-size control. Each swatch provides its own Copy button and HEX label. The base remains first even if another swatch is darker or looks more visually dominant.\n\nThe shared helper obtains OKLCH coordinates from the input, rounding lightness L and chroma C to four decimal places and hue h to one. It retains the original base string, then builds two requested colors using the same L and C at (h plus 120) modulo 360 and (h plus 240) modulo 360. Those partners are converted to sRGB HEX. The tool’s interface shows the resulting colors, not their requested coordinates or a plotted triangle.\n\nWorked example: setting Color to #FF0000 produces #FF0000, #00AE00 and #4E70FF. Running harmonyColors with the triadic rule confirms this order. Red’s rounded OKLCH hue is 29.2 degrees; the two partner requests therefore use 149.2 and 269.2 degrees at approximately L 0.6280 and C 0.2577. The green and blue HEX outputs are the conversion results for this implementation, so substituting pure #00FF00 and #0000FF would misstate what the tool actually returns.\n\nEqual requested angular gaps should not be confused with equal measured gaps in the final sRGB colors. A requested partner can exceed the gamut available to HEX, and channel clipping during conversion can alter its hue, chroma and lightness. The final swatches can therefore depart from an ideal OKLCH triangle. There is no gamut-warning marker, option to reduce chroma uniformly, or export of unmodified wide-gamut OKLCH strings on this page.\n\nThe three colors also do not come with a guarantee of equal prominence. Hue relationships do not account for the area occupied by each color, surrounding colors or the luminance differences relevant to reading text. A vivid trio can be hard to balance if all three are used at equal size. Try the copied values in their intended roles and test foreground/background pairs rather than assuming a triad supplies a safe text color. Low-chroma bases can yield three very similar-looking candidates despite the angular separation.\n\nThere are no locks, shuffle controls or saved triads. If you change Color, both partners are recalculated together. An incomplete code remains in the field as a draft while the old accepted trio remains visible, so check for an input warning before recording an output. Names such as red, functional CSS strings and eight-digit transparency codes are outside this field’s accepted forms. For a wider working palette, retain a chosen triadic candidate and develop separate lightness variations deliberately instead of expecting this three-color output to include all needed neutrals.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the three swatches: base, +120°, +240°." },
-      { step: "Copy the hex value of any swatch." },
+      { step: "Enter your HEX anchor in Color and locate it in the first swatch." },
+      { step: "Inspect the partners requested at plus 120 and plus 240 degrees in OKLCH hue." },
+      { step: "Copy a triadic candidate and evaluate it alongside the actual background or neighboring colors you intend to use." },
     ],
     whenToUse:
-      "Use the triadic generator when three equal, well-separated hues are the goal and no colour should dominate by geometry. The {{tetradic-palette-generator|tetradic generator}} extends the same idea to four, the {{analogous-palette-generator|analogous generator}} gives a quieter neighbouring run, and the {{split-complementary-palette-generator|split-complementary generator}} suits a base plus two supporting hues. Verify any text pairing with the {{contrast-checker|contrast checker}}, and reach for the palette sorters when the strip needs an order.",
+      "Choose the triad to explore three equally spaced requested hue directions. {{tetradic-palette-generator|Tetradic Palette Generator}} adds a fourth direction with 90-degree steps; {{analogous-palette-generator|Analogous Palette Generator}} stays closer to the anchor.",
     faqs: [
       {
-        q: "Why are the three colors equally vivid?",
-        a: "The rule copies the base's lightness and chroma to all three legs, so the hue triangle is pure. Real interfaces usually vary lightness across the legs, and the tints and shades tools build those ramps.",
+        q: "Does this triadic generator always output pure RGB primaries?",
+        a: "For #FF0000 it returns #FF0000, #00AE00 and #4E70FF because its rotations are in OKLCH rather than a recipe for pure RGB primaries.",
       },
       {
-        q: "Which of the three should dominate?",
-        a: "Geometry does not decide that, usage does. A common split gives one leg the surface, one the text and one the accents, with the contrast checker confirming which legs can carry text.",
+        q: "Are triadic swatches sorted by brightness?",
+        a: "They remain in rule order: base, plus 120 degrees and plus 240 degrees. There is no brightness sorting step.",
       },
       {
-        q: "Is this just any three colors?",
-        a: "No. The 120 degree separation is what makes it triadic: the hues are maximally spaced for a three-color set. Three arbitrary colors share none of that balance.",
+        q: "Can I keep one triadic partner fixed while changing the base?",
+        a: "The page recalculates both generated partners from Color and has no locking control. Copy a partner elsewhere before changing the anchor.",
       },
       {
-        q: "Can I start from a colour I already have?",
-        a: "That is the intended flow. Set your existing brand or image colour as the base and the other two legs derive from it, keeping the scheme anchored to the colour you must keep.",
-      },
-      {
-        q: "Can I change the count to two or four?",
-        a: "No. The triadic color scheme is three colours and the count follows from the rule, with no count control. Two legs is the complementary generator's job and four is the tetradic generator's.",
+        q: "Do the final HEX triad hues stay exactly 120 degrees apart?",
+        a: "The requested OKLCH positions do. Conversion to sRGB can clip channels and alter the final measured hue angles, especially for saturated bases.",
       },
     ],
   },
 
   "tetradic-palette-generator": {
+    privacy: "The square tetrad is computed from the current Color input in the page. Its component does not write palette history or submit the input to an endpoint; Copy writes a single swatch to the clipboard.",
     keywords: [
       "tetradic palette generator",
-      "four color rectangle harmony",
-      "tetradic color scheme",
-      "double complementary palette",
     ],
     intro:
-      "The tetradic palette generator derives four hues from one base: the base plus 90°, 180° and 270°, forming the wheel's rectangle. It is the widest standard harmony here, and it returns exactly four colors.",
+      "Explore four OKLCH hue positions at 90-degree intervals from a HEX base. This implementation uses a square tetrad with the base followed by three calculated partners.",
     content:
-      "A tetradic palette generator draws the wheel's rectangle: base, base plus 90, base plus 180 and base plus 270. Read another way, that is a double complementary palette, two complementary pairs sharing one wheel, which is why the four color rectangle harmony offers more vocabulary than any other standard scheme. The richness cuts both ways, though. Four strong hues at equal weight compete, and the geometry itself gives no hierarchy to settle the fight, so this is the rule that most rewards discipline.\n\nThe rotation is applied in OKLCH, and hue is the only coordinate that moves. Lightness and chroma come from the base, so all four swatches share a single weight and differ only in where they sit on the wheel, which keeps the tetradic color scheme flat and predictable. Because OKLCH is perceptually even, the rectangle's corners land where the eye expects them. Where the base sits near the ends of the lightness range, the derived values keep its weight rather than darkening or lightening on their own.\n\n- The geometry is fixed at 90, 180 and 270 degrees. The rectangle cannot be stretched or rotated except by changing the base.\n- The count is fixed at four. There is no count control and no fifth colour.\n- No contrast check. Equal-weight hues still need verifying before they carry text.\n- No ordering or sorting: the strip keeps derivation order, base then plus 90 then plus 180 then plus 270.\n- No lightness or chroma controls. The base is the only input, so any ramps are built afterwards with the tints and shades tools.\n\nTreat the rectangle as two pairs rather than four equals. Let one complementary pair carry the dominant load, surface and primary accent, and hold the second pair in reserve for secondary accents, links and states. That reading turns the tetradic color scheme from a shouting match into a system, and it is why the double complementary palette keeps appearing in design systems that need four hue families without descending into rainbow. A rough proportion of seventy, twenty, seven and three works because the eye reads the two largest hues as structure and the two smallest as accents.\n\nFour hues is also the point at which a palette starts to need governance rather than selection. Check the arrangement against real content instead of the swatch row, because four voices only work while three of them stay quiet. If four prove one too many, the triadic generator is the same idea with a point removed, and it is usually the more manageable scheme.\n\nThe rectangle is also a useful frame for a brand system with fixed accents, because the shape is anchored to the base and the two pairs stay a known distance from the brand hue. In practice that makes it possible to reserve one pair for product surfaces and the other for marketing, without either drifting into an unrelated set. Rotating the base lets the same proportions be tried at different temperatures, so the shape can be kept while the mood is swapped, and the whole rectangle can be reproduced later from the base value alone.",
+      "The tetradic palette generator returns four swatches from one base Color. Its implementation is a square tetrad: the requested hue offsets are 0, 90, 180 and 270 degrees. Tetradic schemes can also describe other four-hue rectangles, but this page has no rectangle-angle control and does not choose an arbitrary spacing. Understanding that fixed square rule makes the output reproducible and explains which four directions you are comparing.\n\nSet Color with three or six HEX digits, optionally starting with a hash, or choose it through the small native color control. Four labeled swatches appear and update on every accepted change. There is no Generate button, size setting or editable secondary anchor. Copy on each swatch transfers that one value. The first position is always the original base, followed by the plus-90-degree, plus-180-degree and plus-270-degree calculations in that order.\n\nTo compute the partners, the shared color helper converts the base to OKLCH and rounds L and C to four decimal places and h to one. It retains requested lightness and chroma while wrapping h plus each offset around 360 degrees. These three requested coordinates are converted back to sRGB HEX; the base itself is not regenerated from the rounded coordinates. The four positions therefore describe a square in the requested hue space, not necessarily a perfect square when the final HEX colors are measured again.\n\nWorked example: entering #FF0000 gives #FF0000, #7B9900, #00A9DB and #A34FFF. These values were checked by running harmonyColors with the tetradic rule. The approximate base hue of 29.2 degrees produces requested partner hues of 119.2, 209.2 and 299.2 degrees. The third output is the same opposite-hue request used by the complementary rule for red. The second and fourth supply another requested opposite pair across the square.\n\nThe four results do not guarantee matched perceived saturation or brightness. High-chroma requests can fall beyond sRGB and have channels clipped when formatted as HEX. This conversion can shift the measured coordinates differently for each hue, even though all generated requests began with the same L and C. No gamut chart or warning accompanies the strip, and the tool does not lower every color’s chroma together to preserve the square inside a smaller gamut.\n\nA four-hue group can suggest multiple accents, but it does not provide neutral text or background roles automatically. Using all four colors at the same visual weight is a design decision, not a consequence of the algorithm. Try selecting a main direction and reserving others for smaller distinctions. Check any labels and backgrounds using their actual HEX values: two requested opposite pairs still say nothing about whether a text contrast threshold is met. Nearly neutral inputs can also produce four weakly differentiated or coincident-looking swatches.\n\nChanging the base replaces the three partners together; there is no per-swatch lock, reshuffle, saved set or combined export. Record the values you want before experimenting further. A partial or invalid HEX entry keeps the last valid set visible while the field shows an error. CSS names, rgb() expressions and alpha-bearing HEX are not accepted forms in this input. If another palette calculator returns a different four-color rectangle, compare its angle rule and color space before expecting identical results from this square OKLCH construction.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the four swatches: base, +90°, +180°, +270°." },
-      { step: "Split the rectangle into two pairs and assign roles before copying values." },
+      { step: "Type a complete HEX anchor in Color or select it with the adjacent chooser." },
+      { step: "Read the four positions as base, plus 90, plus 180 and plus 270 degrees of requested OKLCH hue." },
+      { step: "Copy the swatches you want to retain before changing the anchor or testing a different harmony." },
     ],
     whenToUse:
-      "Use the tetradic generator when a scheme genuinely needs four hue families anchored to one colour. The {{triadic-palette-generator|triadic generator}} is the same geometry with a point removed and is easier to govern, the {{split-complementary-palette-generator|split-complementary generator}} is the quieter three-colour option, and the 10-color palette generator lets you compare these rules side by side. Confirm which legs can carry text with the {{contrast-checker|contrast checker}}, and use the palette sorters to expose the structure of the strip.",
+      "Use the square tetrad when four requested hue directions are useful to compare. {{triadic-palette-generator|Triadic Palette Generator}} reduces the set to three directions, and {{contrast-checker|Contrast Checker}} evaluates the readability of a selected pair.",
     faqs: [
       {
-        q: "Why is it called a double complementary palette?",
-        a: "Because the rectangle is two complementary pairs sharing a wheel: the base and its opposite, plus the two hues 90 degrees either side. The classic tetradic color scheme and the double complementary palette are the same shape.",
+        q: "Is this tetradic rule a square or an adjustable rectangle?",
+        a: "It is a fixed square with offsets of 0, 90, 180 and 270 degrees in requested OKLCH hue. There is no rectangle-spacing control.",
       },
       {
-        q: "How do I keep four colors from looking chaotic?",
-        a: "Treat them as two pairs rather than four equals. Let one pair dominate the surface and the primary accent, and keep the second pair for secondary accents so three of the four hues stay quiet.",
+        q: "Which tetradic positions form the two opposite pairs?",
+        a: "Positions one and three request opposite hues, as do positions two and four. Final HEX coordinates can shift during conversion.",
       },
       {
-        q: "Can I adjust the angles between the four colors?",
-        a: "No. The four color rectangle harmony is fixed at 90, 180 and 270 degrees, and only the base changes the placement. A square arrangement is the same tool started from a different hue.",
+        q: "Why is the red tetrad’s third color the complementary tool’s output?",
+        a: "Both rules request the same plus-180-degree OKLCH partner from red. With #FF0000 as the base, that partner converts to #00A9DB.",
       },
       {
-        q: "Which of the four should carry text?",
-        a: "Whichever the contrast checker approves against its background. Equal-weight hues rarely pass on their own, so darken one leg with the shades tool before assigning it to text.",
-      },
-      {
-        q: "Can I drop down to three colors later?",
-        a: "Yes, and often you should. Copy the legs that earned their place into the triadic generator or the palette locker, where a smaller set is easier to govern.",
+        q: "Can Tetradic Palette Generator export a complete four-color theme?",
+        a: "It exposes individual HEX swatches with Copy buttons. It does not assign theme roles or supply a combined theme export.",
       },
     ],
   },
@@ -514,44 +484,37 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
   },
 
   "random-palette-generator": {
+    privacy: "Random draws and the current five-color list are created in the page. This generator has no palette-history storage or submission call; Copy writes only the selected result to the clipboard.",
     keywords: [
       "random palette generator",
-      "random five color palette",
-      "surprise palette",
-      "roll a palette",
     ],
     intro:
-      "The random palette generator rolls five independent colours per press — no harmony rule, no register, just a surprise palette to react to.",
+      "Generate five independent random RGB colors and copy their HEX values. Each press replaces all five swatches without applying a harmony rule.",
     content:
-      "Unconstrained randomness is a legitimate design tool, and the random palette generator is the plainest version of it. One press rolls a random five color palette; each swatch is an independent draw, so the five have no relationship to each other by construction and no relationship to any earlier roll. There is nothing to configure and nothing to remember, which is exactly what makes it useful at the start of a project when the problem is not having an opinion yet.\n\nThe page is a button and a strip. It arrives with one roll already generated, filling a grid that runs two columns wide on a phone and five across on a desktop, and the button re-rolls the whole set rather than one swatch. Each swatch shows its hex value, ready to copy.\n\n- Five independent colours per roll, drawn without a harmony constraint.\n- A fresh set on page load, and a full re-roll on every press of the button.\n- Nothing is seeded, stored or shared, so no two visits produce the same set.\n- The values are ordinary hex strings and can be copied straight into any tool that follows.\n\nIt helps to have a way to judge a roll quickly: look for one value that could carry a surface, one that could carry an accent and one that could carry text. Rolls that supply all three are rare, and that rarity is the useful signal — a surprise palette is a source of individual colours, so the roll a palette habit is best spent collecting them rather than waiting for a finished set.\n\nThe honest weaknesses are the reason curated registers exist. A draw that is uniform across the channel space puts a lot of mass in the muddy middle: the set will often contain two near-neighbours by accident, one colour that looks desaturated next to the rest, and nothing dark enough to serve as a surface. That is not a defect of the generator; it is what unconstrained randomness looks like, and it is why the pastel, neon and earth-tone generators pin a register instead.\n\n- - No reproducibility: there is no seed, so a roll you liked cannot be regenerated exactly. Copy the values you want to keep.\n- No coordination between swatches: no complementary or analogous structure is imposed, and none is guaranteed to emerge.\n- No neutrality: the set seldom contains a usable background or a neutral for text.\n- No text-safety signal: nothing here reports contrast, so every pair has to be checked before it carries copy.\n\nTreat it as an idea generator with a short memory. Roll until something catches, copy the two or three swatches that earned their place, and build the rest deliberately: the shade and tint tools for depth from the keepers, the sorter to give the strip an order, and the register-specific generators when the brief already says soft, electric or earthy. When a roll is nearly right, keep the good slots and re-roll the rest rather than restarting from nothing, which is how a random page turns into a real palette.",
+      "The random palette generator supplies five unrelated color draws as a starting point for exploration. Once the page initializes, it generates a first set automatically. Generate random palette replaces the entire set with five new draws. There is no input value to configure, so the result depends on random channel draws rather than a base hue, image, keyword or daily seed.\n\nEach swatch has a HEX label and Copy button. You can copy a promising color before generating again, but the component offers no lock switch, individual reroll, undo control or saved palette list. The count stays at five. The responsive grid may display the set across several rows, which changes its visual arrangement without introducing an ordering rule. These are the colors from that draw, not a ranking of their usefulness or frequency.\n\nThe actual method calls randomHex five times. That helper uses Culori’s random function without a mode argument, whose default in the installed implementation is RGB. Red, green and blue are drawn independently within their normalized channel ranges, and the result is formatted as six-digit HEX. It does not draw an HSL hue with fixed saturation and lightness. Nor does it apply OKLCH harmony rotations, perceptual spacing, a pastel register or a contrast filter after generating the colors.\n\nWorked example: a controlled check of the same functions supplies RGB channel draws that round to black, white, red, green and blue in succession. Calling randomHex five times with those controlled draws returns #000000, #FFFFFF, #FF0000, #00FF00 and #0000FF in that order. This is a reproducible check of the generator’s RGB-to-HEX path, not a palette you can request through the interface. Ordinary presses use fresh Math.random values, so they should not be expected to recreate that sample or any earlier set.\n\nFor each channel, HEX formatting represents the rounded 8-bit value using two hexadecimal digits, joining red, green and blue as #RRGGBB. Different random floating-point draws can round to the same channel bytes. Duplicate colors are therefore possible both within one set and across visits. No deduplication or minimum color-distance requirement is applied, and there is no promise that every click produces a numerically unique set. Randomness here provides variety rather than a guarantee of visual difference.\n\nThe five independent draws may cluster in similar colors, include no usable neutral, or offer inadequate contrast for a foreground/background pair. They are not automatically coordinated just because they appear together. Compare individual candidates against your actual layout before adopting a whole set. If you need a specific relationship to one anchor, a harmony generator answers that requirement more directly than repeatedly generating unconstrained colors. If you need a known contrast ratio, measure it using the copied HEX pair.\n\nBecause there is no seed field or stored history, preserve a set outside the tool before pressing Generate random palette again. Copy each of its five values if the combination matters; copying one swatch does not copy the others. The page does not generate a shareable palette identifier, export a theme file or select a daily palette. Its first swatches appear when generation initializes; if that group has no useful candidate, Generate random palette replaces it without requiring another page visit or changing an input. A reroll can happen to resemble an earlier set, so judging variation by eye alone is not a reliable test of the random method.",
     howTo: [
-      { step: "Open the page and respond to the roll that is already there." },
-      { step: "Press generate to roll a fresh five-colour set; repeat until something catches your eye." },
-      { step: "Copy the hex values worth keeping before rolling again, since the old set is not recoverable." },
-      { step: "Build the rest deliberately — neutrals, shades and an order — from the keepers." },
+      { step: "Wait for the initial five swatches to populate after the page initializes." },
+      { step: "Press Generate random palette whenever you want to replace all five RGB draws." },
+      { step: "Use Copy on each color worth retaining before the next press; there is no previous-set recall." },
     ],
     whenToUse:
-      "Use this when you want options rather than a rule — early exploration, mood boards, a fresh angle on a stale brief. The {{daily-color-palette-generator|daily palette generator}} is the same roll with a day-sized frame around it, the {{pastel-palette-generator|pastel palette generator}} pins the opposite register when the brief already says soft, and the palette locker is where keepers go while the rest of the set is re-rolled.",
+      "Use independent draws when you want unstructured starting colors. {{analogous-palette-generator|Analogous Palette Generator}} instead follows a fixed relationship to one anchor; {{contrast-checker|Contrast Checker}} checks whether a selected random pair can serve as text and background.",
     faqs: [
       {
-        q: "Are the five colours coordinated in any way?",
-        a: "No. Each swatch is an independent random draw with no harmony rule applied, so any coordination that appears in a roll is coincidence rather than design.",
+        q: "Does Random Palette Generator use HSL or RGB sampling?",
+        a: "The current randomHex helper calls Culori random() with its default RGB mode. Its three RGB channel draws are then formatted as HEX.",
       },
       {
-        q: "Can I reproduce a set I liked?",
-        a: "No — there is no seed and nothing is stored. Copy the hex values you want before pressing generate again, because the previous roll cannot be recovered.",
+        q: "Can a random palette contain the same HEX twice?",
+        a: "The implementation allows duplicates, and different floating-point draws can round to identical RGB bytes.",
       },
       {
-        q: "Why do random sets so often look muddy?",
-        a: "Because a uniform draw across channel space spends a lot of its range on desaturated mid-tones. Registers like pastel and neon exist precisely to pin the output away from that middle.",
+        q: "How can I reproduce the black-white-red-green-blue example?",
+        a: "That example uses controlled channel draws when checking the actual functions. The interface has no seed or channel-input controls, so an ordinary press cannot request it.",
       },
       {
-        q: "Does it guarantee a dark colour or a neutral for text?",
-        a: "It guarantees nothing. A roll is just as likely to be all mid-tones as to include a usable surface, so plan on adding a neutral from the shade tools.",
-      },
-      {
-        q: "Can I lock colours from one roll and roll the others?",
-        a: "Not in this page — every press replaces all five. Copy the keepers elsewhere first, then roll again and build the set around them.",
+        q: "Does copying one random swatch preserve the entire set?",
+        a: "Copy transfers that swatch’s HEX only. Save all five separately if you want the complete set before pressing Generate random palette again.",
       },
     ],
   },
@@ -772,130 +735,109 @@ export const SEO_BATCH_31: Record<string, ToolSeo> = {
   },
 
   "pastel-palette-generator": {
+    privacy: "Pastel draws and the current swatch list stay in this component’s page state. There is no saved-palette operation; Copy places one HEX result on the clipboard.",
     keywords: [
       "pastel palette generator",
-      "soft pastel colors",
-      "random pastel palette",
-      "high lightness low chroma",
     ],
     intro:
-      "The pastel palette generator rolls five hues and pins every one at lightness 0.88 with chroma 0.08, so each press produces soft pastel colors from a register rather than from taste.",
+      "The pastel palette generator draws five random hue angles at fixed OKLCH lightness and chroma. Generate pastel palette replaces the set, with a Copy button on each HEX swatch.",
     content:
-      "Pastel is a register, not a hue, and the pastel palette generator enforces that distinction mechanically. Each press rolls five random hues and then places every one at OKLCH lightness 0.88 with chroma 0.08. The hues are genuinely unpredictable; the tone is not. That split is what makes a random pastel palette reliable: two presses share no colours and still look like members of one family, because the only free variable is the hue circle.\n\n- Fixed by the tool: five swatches, lightness 0.88, chroma 0.08.\n- Left to chance: the five hues, drawn independently across the full circle.\n- One press on load, and a complete re-roll each time the button is pressed.\n- Each swatch shows its hex value; there is no copy block and no CSS output on this page.\n\nThe arithmetic runs in OKLCH rather than HSL for a specific reason. Lightness in OKLCH tracks perceived brightness, so 0.88 is a real statement about how pale the result looks, while an HSL lightness of 88 percent can still look vivid on some hues and washed out on others. Chroma 0.08 sits comfortably inside the sRGB gamut for every hue, which is why nothing here clips or muddies: the extreme hues stay clean instead of turning into approximations of themselves. The strip is generated after the component mounts, so the server and the browser never disagree about which colours were rolled.\n\n- No hue coordination: the five colours have no relationship to each other, only to the register.\n- High lightness means weak contrast against white. These colours are surfaces and scrims, not text.\n- Nothing in the strip is dark enough to serve as a border, an icon colour or a heading.\n- No CSS output, no alpha and no save: the values are copied swatch by swatch.\n\nAnother way to read the register is as a two-variable constraint: high lightness low chroma is what the eye reports as pastel, and both halves are needed. Raise lightness without capping chroma and the colours turn candy-bright; cap chroma without raising lightness and they become dusty earth tones. The tool applies both at the same values every time, which is why the roll produces soft pastel colors by construction rather than by opinion.\n\nUse it where softness is the requirement — a marketing surface behind dark text, a seasonal card, a hero that must not compete with its own copy — and add the dark half of the palette deliberately, since the register cannot supply it. The neon generator is this page's opposite bet with the same random-hue mechanism, the tints tool extends one chosen hue into pastel territory by hand, and the accessible palette generator is the way to find text colours that survive on top of whatever you roll. Because a roll cannot be reproduced, the palette worth keeping is the one you copy out by hand at the moment you like it rather than the one you plan to roll again later. That habit is the whole craft of working with a random register.",
+      "The pastel palette generator makes five independent hue choices while requesting lightness 0.88 and chroma 0.08 for every color. Those settings favor pale, relatively low-chroma results. The word pastel describes this numerical recipe rather than a collection sampled from an illustration, an image or a named brand. The generator has no base-color input, so a particular brand HEX cannot be used to constrain its hues.\n\nWait for the first five swatches to populate after the page initializes. Press Generate pastel palette to replace them all. Each swatch shows a HEX label and Copy control. There is no combined CSS block, palette-size setting or per-swatch lock. If one color is useful, copy it before generating again: the next press replaces every slot, and the component has no previous-palette recall.\n\nThe actual random variable is an integer hue h calculated as floor(Math.random() times 360). Each draw can select an angle from 0 through 359 degrees. The tool then formats OKLCH(0.88, 0.08, h) as sRGB HEX. It does not choose HSL saturation or lightness, and it does not use a harmony rule to space the five hues. Two draws may choose the same integer angle, so repeated swatches are possible even within a single palette.\n\nWorked example: a controlled run of the tool’s own generator with hue draws 0, 90, 180, 270 and 359 degrees returns #FFC2D5, #ECD69B, #9CE9D9, #C3D6FF and #FFC2D6. These values were checked by executing the generator with controlled random inputs. They illustrate the conversion path; the interface has no seed or angle entry that requests this exact set. A normal press chooses its own five random angles.\n\nNotice that the 0-degree and 359-degree example colors are very close. Hue wraps at 360 degrees, so those requests sit only one degree apart around the circle. Independent randomness supplies no minimum separation. Even different requested angles can produce visually similar pale colors, and conversion rounds channels to eight-bit RGB bytes. A five-position result should not be read as a promise of five strongly distinguishable chart categories.\n\nHEX output also limits the colors to sRGB. A requested OKLCH color that falls outside that gamut has channels clipped during formatting; fixed requested lightness and chroma therefore need not remain identical when measured from the final HEX strings. This page has no clipping indicator, gamut selector or wide-gamut CSS output. Judge and record the HEX swatches actually shown rather than assuming the intermediate coordinates are preserved perfectly.\n\nThe pale recipe does not include an intentional dark text companion. It also does not test contrast against white, black or another generated swatch. Before assigning a color to a button, label or background, measure the intended foreground/background pair using the copied values. There is no alpha control, image recoloring or automatic theme-role assignment. If you need a softer version of a specific existing color, start from that color in a lightness tool instead of repeatedly rolling unrelated hues here.",
     howTo: [
-      { step: "Open the page and read the roll that is already there — five pastel-register swatches." },
-      { step: "Press the button to roll five new hues; the register stays fixed while the colours change." },
-      { step: "Copy the hex values worth keeping before rolling again, because the previous set is not recoverable." },
-      { step: "Choose text and borders separately: this register supplies surfaces, not legible foregrounds." },
+      { step: "Let the initial five pastel swatches appear." },
+      { step: "Select Generate pastel palette to draw a new set of integer hue angles." },
+      { step: "Use a swatch’s Copy button before another generation replaces the colors." },
     ],
     whenToUse:
-      "Use this when the brief says soft rather than when it says a colour. The {{neon-palette-generator|neon generator}} is the loud opposite register with the same mechanism, the {{color-tints-generator|tints generator}} lightens one chosen hue into pastel territory by hand, and the {{accessible-palette-generator|accessible palette generator}} finds foreground colours that pass on the light surfaces this page produces.",
+      "For random pale candidates, use this fixed recipe. {{color-tints-generator|Color Tints Generator}} works from a supplied base, while {{contrast-checker|Contrast Checker}} measures a selected pastel against its intended text color.",
     faqs: [
       {
-        q: "What exactly is fixed, and what is random?",
-        a: "Lightness at 0.88, chroma at 0.08 and the count of five are fixed; the five hues are random. The register never drifts, whatever the roll produces.",
+        q: "What hue range does the pastel button draw from?",
+        a: "It draws integer OKLCH hue angles from 0 through 359 degrees, independently for each of the five swatches.",
       },
       {
-        q: "Why can two rolls share no colours and still match?",
-        a: "Because tone rather than hue is what a pastel family shares. Both rolls sit at the same lightness and chroma, which is the register the eye reads as pastel.",
+        q: "Can a pastel roll repeat a hue within the same set?",
+        a: "The generator does not reject duplicates or nearby angles. Five independent draws can repeat an angle or produce colors that look almost identical.",
       },
       {
-        q: "Can these colours carry text?",
-        a: "Not against white. Lightness 0.88 leaves very little headroom, which is why the register suits surfaces and needs a dark companion for anything that has to be read.",
+        q: "Can I enter a brand HEX into this pastel generator?",
+        a: "This page has no color input. Its lightness and chroma are fixed, and the five hue angles come from random draws.",
       },
       {
-        q: "Does it offer a chromatic scale or a palette size option?",
-        a: "No. Five swatches at one register is the whole tool, and there is no count control, no hue constraint and no export beyond copying values individually.",
-      },
-      {
-        q: "How do I get a pastel version of my brand colour specifically?",
-        a: "Set that hue by hand in the tints tool instead: it raises lightness while keeping the hue and chroma you started from, rather than rolling an unrelated set.",
+        q: "Why is the pastel example not reproducible with a seed control?",
+        a: "The worked example controls random inputs while running the source function. The page itself exposes only Generate pastel palette and individual Copy buttons.",
       },
     ],
   },
 
   "neon-palette-generator": {
+    privacy: "Neon Palette Generator keeps its current random colors in memory and does not save a roll history. A swatch’s Copy control writes its HEX value to the clipboard.",
     keywords: [
       "neon palette generator",
-      "vibrant neon colors",
-      "high chroma roll",
-      "dark backdrop",
     ],
     intro:
-      "The neon palette generator rolls five hues at lightness 0.75 and chroma 0.3, the vivid edge a screen can show, so every press produces vibrant neon colors against a dark surface.",
+      "Generate neon palette requests five high-chroma OKLCH colors with random integer hues. The swatches show their sRGB HEX conversions, which can differ in intensity after clipping.",
     content:
-      "Neon is the opposite register from pastel, and the neon palette generator gets there the same way: fix the tone, randomise the hue. Each press draws five hues and places every one at OKLCH lightness 0.75 with chroma 0.3. That chroma sits at the edge of what an sRGB display can represent, which is what a high chroma roll is for — the colours read as emissive rather than merely saturated, the visual shorthand screens use for glowing gas tubes they cannot actually emit.\n\n- Fixed by the tool: five swatches, lightness 0.75, chroma 0.3.\n- Left to chance: the five hues, drawn independently.\n- A roll on load and a full re-roll on each press of the button.\n- No preset, no CSS block and no alpha: the strip is a set of hex values to copy individually.\n\nChroma 0.3 is not reachable for every hue in sRGB, and that is where the register gets interesting. Hues near the primaries and their intermediates — vivid green, cyan, magenta — convert cleanly; hues whose maximum chroma falls short get their channels clipped during conversion, so some rolls land closer to a rich saturated colour than to true neon. The clipping is not a defect but it is visible, and it explains why two presses can feel different in intensity even though the parameters never changed. Values are printed as hex, the sRGB reduction of the requested colour rather than the request itself.\n\n- Out-of-gamut requests are clipped per hue, so intensity varies between rolls.\n- The strip supplies accents only. Nothing in it is dark enough to be the surface neon needs.\n- Contrast on white is poor and unchecked; these colours are for dark backgrounds.\n- No export, no count control and no way to lock a hue you liked before re-rolling.\n\nSeen on a dark backdrop, these values gain apparent luminance, because the dark surface suppresses everything except the colour itself — the reason a set that looks gaudy on a white mock becomes convincing at night. Placement is the whole craft of the register: vibrant neon colors earn their keep as thin strokes, small badges and single accents rather than as large type or full-width fills.\n\nUse it where visibility is the job: an accent on a near-black dashboard, a call to action that has to out-shout a busy page, a poster that will be viewed on a phone at night. Pair it with the dark-mode palette generator for the surface it needs, and check text pairs with the contrast checker, because a colour that reads as light on black can still fail as text. Where the brief wants softness instead, the pastel generator is the same mechanism at the other end of the register. One practical habit helps either way: decide the surface before judging the accents, because a neon roll is only ever as good as the darkness it is shown against. Judge it there, never on the white preview the page opens on.",
+      "The neon palette generator explores a high-chroma color recipe rather than simulating a physical light source. It requests OKLCH lightness 0.75 and chroma 0.30 at five independently chosen hue angles. The displayed colors are ordinary six-digit HEX values. They do not include a glow effect, animation, blur, fluorescent-ink specification or extra brightness beyond what the resulting screen colors provide.\n\nGenerate neon palette is the main control. An initial set appears after client initialization, and every press replaces the entire five-swatch group. Copy on a swatch transfers that color’s HEX string. There is no background control in this generator, no individual reroll, and no field for entering an anchor color. Previewing an accent against your chosen background requires taking the copied value into that separate context.\n\nFor each slot, the code multiplies Math.random() by 360 and floors it to an integer angle between 0 and 359. It converts OKLCH(0.75, 0.30, h) to sRGB HEX. All five share those requested lightness and chroma settings, but the hue choices have no complementary, analogous or other spacing constraint. Repeated or adjacent hues are allowed. This is an OKLCH construction, not an HSL saturation preset.\n\nWorked example: executing the actual generator with controlled hue selections of 0, 90, 180, 270 and 359 degrees produces #FF12A6, #F69900, #00E3B5, #6B90FF and #FF14AA. The normal interface cannot request those angles or replay this example from a seed; it is a checked illustration of the function’s inputs and outputs. The nearly matching first and last values also show how angles near the wraparound can yield very similar swatches.\n\nChroma 0.30 is outside the available sRGB range for many lightness/hue combinations. The conversion clips RGB channels into the valid interval before formatting HEX. Some example colors therefore have a channel at 00 or FF, and their final measured lightness, chroma and hue need not equal the requested OKLCH coordinates. The page provides no out-of-gamut flag, option to lower chroma uniformly or alternative OKLCH CSS string. Use the final HEX when reproducing a color elsewhere.\n\nThe set is not guaranteed to work as five text colors. High chroma does not determine contrast against a specific surface, and a vivid-looking accent can still fail a readability check. Test the exact foreground/background pair you intend to use, including any opacity or blending applied later. The generator does not choose a dark background for you or restrict the output to colors that pass against black. It also does not simulate color-vision differences.\n\nIf you need only one accent, copy the useful swatch and disregard the rest; the tool does not require using the group together. Save any combination you want before the next press because no undo or stored history exists here. The count remains five, with no token names or combined export block. For a pale direction instead of this saturated request, choose a different recipe rather than expecting repeated neon rolls to lower their chroma or lightness settings.",
     howTo: [
-      { step: "Open the page for the roll already generated, or press the button for a new set of five hues." },
-      { step: "Copy the accents worth keeping — the set is not stored and cannot be re-rolled back." },
-      { step: "Set a near-black or deep navy surface from the dark-mode generator to judge them properly." },
-      { step: "Check any text pairing against the contrast checker before shipping it." },
+      { step: "Wait for the first neon HEX swatches to load." },
+      { step: "Press Generate neon palette to replace all five hue selections." },
+      { step: "Copy a candidate and test it against the background on which you will use it." },
     ],
     whenToUse:
-      "Use this when visibility matters more than calm — accents, highlights and nightlife-facing surfaces. The {{pastel-palette-generator|pastel palette generator}} pins the quiet end of the same axis, the {{dark-mode-palette-generator|dark mode palette generator}} supplies the surface neon needs to read as light, and the {{contrast-checker|contrast checker}} verifies any pair that has to carry text.",
+      "Use this generator to explore saturated candidates. {{pastel-palette-generator|Pastel Palette Generator}} requests a paler recipe; {{dark-mode-palette-generator|Dark Mode Palette Generator}} offers separate dark surface candidates rather than modifying these neon swatches.",
     faqs: [
       {
-        q: "Why do some rolls look less electric than others?",
-        a: "Because chroma 0.3 is outside the sRGB gamut for many hues. Those colours are clipped during conversion, so the result is a rich saturated colour rather than a true neon.",
+        q: "Does the neon generator add a glow around the colors?",
+        a: "Its output is a set of solid HEX swatches. Glow, blur and lighting effects are not generated.",
       },
       {
-        q: "Are these real neon colours?",
-        a: "No screen emits gas-tube light. What the register simulates is the vivid edge of sRGB, which is as close as a display gets and is what neon means in screen design.",
+        q: "Why can neon swatches have different measured chroma?",
+        a: "The requests all use OKLCH chroma 0.30, but many exceed sRGB. RGB channel clipping can change the final measured chroma differently for each hue.",
       },
       {
-        q: "Why must the background be dark?",
-        a: "High-chroma colours only read as emissive against something much darker; on white they vibrate at the edges and lose authority. The dark-mode generator supplies the right surface.",
+        q: "Does Generate neon palette guarantee contrast against black?",
+        a: "The code applies no contrast filter against black or any other background. Check the copied color in its intended pairing.",
       },
       {
-        q: "Can I keep one hue and re-roll the others?",
-        a: "Not here — every press replaces all five swatches. Copy the keepers out first, then roll again and build around them.",
-      },
-      {
-        q: "Is the strip safe to use as text colour?",
-        a: "Not automatically. Brightness and chroma say nothing about legibility, so measure any pairing with the contrast checker rather than judging from the swatch.",
+        q: "Can I reroll just the weakest neon swatch?",
+        a: "The button replaces all five slots together. There is no lock or per-color generation control.",
       },
     ],
   },
 
   "earth-tone-palette-generator": {
+    privacy: "Earth’s working palette is generated in this page and is not saved by the component. Copying the CSS block or a swatch puts that selected text on your clipboard.",
     keywords: [
       "earth tone palette generator",
-      "warm natural colors",
-      "muted earthy palette",
-      "natural color scheme",
     ],
     intro:
-      "The earth tone palette generator builds five colours from a fixed run of warm hues with a lightness ramp from 0.35 to 0.65 and chroma rolled between 0.06 and 0.14 — warm natural colors with a controlled weight.",
+      "Earth Tone Palette Generator uses five preset OKLCH hue directions and varies their chroma. Regenerate updates the swatches and the matching CSS custom properties.",
     content:
-      "The earth tone palette generator is a themed preset rather than a random register, and the difference shows in what stays constant. It draws from a fixed run of hues — 30, 50, 80, 20 and 10 — climbs a lightness ramp from 0.35 at the first swatch to 0.65 at the last, and rolls each colour's chroma somewhere between 0.06 and 0.14 on every regenerate. The result is a natural color scheme whose shape never changes and whose weight shifts slightly each time.\n\n- Hues: 30, 50, 80, 20 and 10 — warm ochre, gold, olive and clay territory, in that order.\n- Lightness: a straight ramp across the strip, 0.35, 0.425, 0.5, 0.575 and 0.65.\n- Chroma: rolled independently per swatch within the band 0.06 to 0.14.\n- Output: five uppercase hex values, plus a CSS block of --color-1 through --color-5 custom properties with a copy button.\n\nSeparating the deterministic parts from the random one is what makes the palette usable in a project. The hue order and the lightness ramp mean the strip always reads as soil to sand, darkest first, so the tokens can be assigned to roles with confidence: the first swatch is a surface, the last is a light accent, and the middle three are body colours. Only the chroma is rolled, which is the part a viewer notices least — a muted earthy palette stays recognisably itself whether the roll comes in grey or warm. Regenerate and the ordering holds.\n\nThat is why the strip is best described as warm natural colors with a memory. Roll it a dozen times and the palette's identity stays put while its warmth moves within a narrow range; a colour chosen from one roll will still sit comfortably beside a colour chosen from the next, which is not true of a fully random palette. That consistency is what lets the preset serve as a design token source rather than as a mood board of one-off ideas, and it matters when a palette has to survive several rounds of review.\n\n- No preset selector on this page: the component holds a single preset, so the only control is Regenerate.\n- No complementary or cool colour by design, so pairing the set with something contrasting is a manual job.\n- Nothing beyond the ramp ends: no deep ink below lightness 0.35 and no near-white above 0.65.\n- The CSS block carries hex values only — no contrast guidance, no roles and no tokens for a dark theme.\n\nReach for it when warmth is the brief: packaging that echoes paper and pigment, a botanical or food brand, a surface that must not look synthetic. Because the ramp supplies both a dark and a light end, it covers surfaces and accents without help; bring in a deep neutral only if the layout needs a near-black. The forest generator is the same machinery tuned green, the beach generator is the cool coastal counterpart, and the vintage generator trades this palette's saturation for a faded, printed warmth.",
+      "The earth tone palette generator builds a five-color set from a preset rather than extracting colors from soil, stone or a photograph. The selected route uses the Earth preset’s hues 30, 50, 80, 20 and 10 degrees in that order. Requested lightness rises from 0.35 at the first position to 0.65 at the fifth. Each position gets an independently drawn chroma between 0.06 and 0.14.\n\nThe page exposes Regenerate, five swatches with individual Copy buttons, and a CSS block with another Copy action. This route contains only one preset, so the shared component does not show a Preset dropdown here. There is no base-color field or image upload. Regenerate changes the random chroma draws; it does not reorder the hues or change the lightness endpoints. The first palette appears after the component initializes.\n\nThe method calculates position i’s lightness as 0.35 plus 0.30 times i divided by 4, for i from 0 through 4. The resulting requested levels are 0.35, 0.425, 0.50, 0.575 and 0.65. Its chroma calculation is 0.06 plus 0.08 times a random draw. Combining that value with the position’s fixed hue yields an OKLCH color, which is converted to sRGB HEX. Neither HSL lightness nor RGB channel interpolation defines this ramp.\n\nWorked example: with each random chroma draw controlled to 0.5, the actual buildPalette function requests chroma 0.10 and returns #652118, #783B12, #815C0A, #AC5F60 and #C47581. The CSS block starts with --color-1: #652118; and ends with --color-5: #C47581;. These values were checked using the Earth preset supplied by the registry’s imported presets module. A normal Regenerate press need not recreate this controlled example.\n\nThe CSS output contains five custom-property declarations, one per line, without a surrounding :root selector. Paste them inside the selector where you want the variables defined; declarations alone are not a complete stylesheet rule. The output does not assign names such as background, warning or text. The positional names remain --color-1 through --color-5 even when you regenerate, so replacing the block changes the colors used by any elements referencing those names.\n\nConversion to HEX can clip an out-of-sRGB OKLCH request. Final measured coordinates can differ from the requested ramp, and perceived warmth is not a numeric hue-name guarantee. In particular, the lighter slots can appear pinkish rather than like a literal brown material. There is no color-name classifier, print profile or promise that the set matches natural objects. Treat the Earth label as the recipe’s theme and inspect the actual swatches.\n\nThe component does not check contrast, supply text-role recommendations or ensure five distinct colors. Use the exact HEX pair when testing a label on a generated surface. There is no seed field, stored palette, lock toggle or undo after Regenerate. Preserve a useful roll by copying its CSS block or selected swatches before trying again. If you need a family derived from a particular existing brown, use a base-color tool instead; this preset cannot be anchored to a supplied HEX.",
     howTo: [
-      { step: "Open the page; the first roll is already generated from the preset's hues and ramp." },
-      { step: "Press Regenerate to roll new chroma values while the hue order and the lightness ramp hold." },
-      { step: "Copy the CSS custom-property block, or lift individual hex values from the swatches." },
-      { step: "Assign the darkest swatches to surfaces and the lightest to accents before editing anything." },
+      { step: "Open the Earth route and inspect the five generated swatches." },
+      { step: "Use Regenerate to redraw chroma while keeping the hue sequence and lightness ladder." },
+      { step: "Copy one HEX swatch or the CSS declarations, placing those declarations inside your own selector." },
     ],
     whenToUse:
-      "Use this when the palette should feel warm and material rather than digital. The {{forest-nature-palette-generator|forest palette generator}} applies the same preset machinery to greens, the {{ocean-beach-palette-generator|beach palette generator}} is the cool coastal version, and the {{vintage-retro-palette-generator|vintage retro generator}} takes the warmth in a faded, printed direction.",
+      "Choose Earth for this fixed warm hue recipe. {{forest-nature-palette-generator|Forest & Nature Palette Generator}} uses another preset; {{monochromatic-palette-generator|Monochromatic Palette Generator}} derives lightness variations from a specific base instead.",
     faqs: [
       {
-        q: "What does Regenerate actually change?",
-        a: "Only the chroma of each swatch, rolled within the band 0.06 to 0.14. The hues, their order and the lightness ramp are fixed by the preset.",
+        q: "What does Regenerate change in the Earth preset?",
+        a: "It draws a new chroma for each slot within 0.06 to 0.14. The hue order and requested lightness levels remain fixed.",
       },
       {
-        q: "Why is the first swatch always the darkest?",
-        a: "Because lightness follows the strip index: 0.35 at the first swatch rising to 0.65 at the last. That ramp is what makes the tokens assignable to roles.",
+        q: "Why can the light Earth swatches look pink?",
+        a: "The final slots use hues 20 and 10 at higher requested lightness. The Earth name does not constrain the results to named browns.",
       },
       {
-        q: "Can I add a cool colour to contrast with the set?",
-        a: "Not from this page — the preset holds warm hues only. Bring one in from the complementary generator or take a deep navy from the shades tools.",
+        q: "Is the Earth CSS block ready as a standalone stylesheet?",
+        a: "It contains declarations --color-1 through --color-5 without a selector. Place the block inside :root or another appropriate CSS rule.",
       },
       {
-        q: "Is there a preset dropdown on these themed pages?",
-        a: "Only where a component holds several presets. Each themed page here holds exactly one, so the selector is hidden and Regenerate is the single control.",
-      },
-      {
-        q: "Does the CSS block include anything beyond hex values?",
-        a: "No. It writes --color-1 through --color-5 as uppercase hex custom properties and offers one copy button; roles, themes and contrast notes are yours to add.",
+        q: "Can Earth Tone Palette Generator derive a set from my brown HEX?",
+        a: "This page exposes a fixed preset and Regenerate. It has no input for a chosen base color.",
       },
     ],
   },

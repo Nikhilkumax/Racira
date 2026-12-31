@@ -8,44 +8,37 @@ import type { ToolSeo } from "@/components/shared/seo-types";
  */
 export const SEO_BATCH_23: Record<string, ToolSeo> = {
   "color-tints-generator": {
+    privacy: "Tint calculations use only the active base in this component. Copy transfers one result string, while previous ramps are not saved as a browser history by this tool.",
     keywords: [
       "color tints generator",
-      "tints of a color",
-      "lighter shades of a color",
-      "generate tints",
-      "tint palette hex",
     ],
     intro:
-      "The color tints generator produces ten progressively lighter versions of any color, each as a copyable hex value, by stepping lightness towards white while holding the hue and saturation.",
+      "Color Tints Generator walks from a base toward higher OKLCH lightness in ten fixed steps. The output is HEX, with gamut clipping possible for saturated requests.",
     content:
-      "The color tints generator takes one colour and returns a strip of ten swatches. Pick a colour and the tool will generate tints of a color as a strip of ten swatches, each carrying its hex value and a copy button. There is nothing else to configure, and the count is fixed at ten.\n\n- A tint, in the sense this tool uses the word, is a colour moved towards white: hue and saturation are preserved and only lightness changes.\n- That is what separates a tint from a shade, which moves towards black, and from a tone, which moves towards grey.\n- Both of the other operations have their own generators in this domain, and using the wrong one is a common source of muddy palettes — a shade of a mid blue is recognisably the same colour, whereas moving it towards grey loses its identity entirely.\n\nThe spacing is even in perceptual terms, which matters more here than it might sound. The ten tints are placed at fixed fractions of the distance between the base colour's lightness and full white — one eleventh, two elevenths, and so on to ten elevenths — so the first step is a subtle lift and the last is very nearly white, with each swatch the same amount lighter than the one before it. Because the arithmetic works in a perceptual colour space rather than in the red, green and blue channels, the steps look evenly spaced rather than bunching up at the light end, which is what usually happens when lightness is nudged naively.\n\nOne property of the ladder is worth knowing before you use it. The base colour is not included in the strip: all ten swatches are lighter than the colour you picked, and the lightest is a near-white with only a trace of the original hue. That means the strip tells you where to go next rather than confirming where you are, and if the base itself belongs in the palette it has to be added separately.\n\nA second property follows from the spacing being relative. The tints are fractions of the distance from your colour's lightness to white, so the same ten-step ladder describes a much larger perceived change for a dark base than for a light one. A near-black produces ten steps that span most of the tonal range; a pale base produces ten steps that are all fairly close together. Neither is wrong, but it is worth choosing a base colour deliberately rather than assuming the ladder behaves the same way from any starting point.\n\nIn use, the strip is what a design system needs for hover states, backgrounds at descending emphasis, disabled states and surface layers. Working down the strip from the lightest tint gives a natural set of inset surfaces, and taking two or three adjacent tints gives a family that stays clearly related. Because each swatch copies independently, assembling a token file from the results is a paste rather than a series of conversions.\n\n- Limits: ten tints and no more, always lighter, never darker, no inclusion of the base, no contrast checking, and no export beyond the individual swatch values.\n- Used as a color tints generator, though, it covers the operation that palettes most often need, and for anyone who wants ten lighter shades of a color with the values attached it is one colour pick and a copy — a tint palette hex list without any arithmetic by hand.",
+      "The color tints generator produces ten lighter-direction requests from one Color input. Its method advances OKLCH lightness toward one while keeping the base’s requested chroma and hue. It does not use the two-color RGB mixer or a percentage of white as its interpolation model. The output is a strip of six-digit HEX colors, with an individual Copy action on each swatch.\n\nEnter a complete three- or six-digit HEX in Color or choose it with the small native color control. The ten results update as soon as the field accepts a value. No Generate or Apply action is needed. Count and spacing are fixed by the component, and there are no editable stop positions, lock controls or combined CSS output. The original base is not inserted into the generated list, so the first swatch is already one step along the requested lightness path.\n\nThe helper obtains rounded base coordinates L, C and h in OKLCH. For index i from zero to nine, requested lightness equals L plus (1 minus L) times (i plus 1) divided by 11. This divides the remaining distance to lightness one into eleven intervals and returns the first ten. Each request retains C and h before conversion to sRGB HEX. The last requested level is one interval short of one, rather than an explicit white endpoint.\n\nWorked example: using Color #FF0000 and running the actual tints function for ten results gives #FF241A, #FF372A, #FF4737, #FF5543, #FF634F, #FF705A, #FF7C66, #FF8971, #FF957C and #FFA187. The helper’s rounded base L is 0.6280, so the requested increments are about 0.03382 per position. These checked final HEX values are not a list of red/white RGB mixtures, and the pale end remains visibly colored.\n\nA strong chroma at high requested lightness may exceed sRGB. Formatting as HEX clips RGB channels, altering the final color’s measured coordinates. Raising L while preserving the request’s C does not guarantee that the resulting HEX is close to white, preserves its original saturation or lies at evenly spaced measured lightness levels. The interface does not show a gamut flag, perform a coordinated chroma reduction or emit the unmodified wide-gamut OKLCH request.\n\nA white base has no remaining lightness distance, so every step requests the same endpoint. A nearly white base offers very little room for ten distinct byte-rounded values. Neutral bases stay neutral in the requested construction because their chroma is zero or very small. Distinct array positions therefore should not be mistaken for ten guaranteed distinguishable surface levels. There is no deduplication or minimum-distance requirement on the output.\n\nIf the colors will sit behind text, test the final selected HEX against the actual foreground instead of relying on the word tint. No contrast ratios, role recommendations or color-vision simulations appear in this page. Alpha input, CSS names and functional color expressions are outside the Color field’s accepted forms. An incomplete draft leaves the last valid ramp in place with a warning. The component remembers only its working base, so copy values you want to retain before trying another color or moving to a different tool.",
     howTo: [
-      { step: "Pick the base colour with the field at the top." },
-      { step: "Read the strip of ten swatches, which run from a subtle lift to almost white." },
-      { step: "Copy individual values from the swatches for surface layers, hovers and disabled states." },
+      { step: "Set Color to the base HEX whose lighter direction you want to explore." },
+      { step: "Compare the ten higher-lightness requests after their HEX conversion." },
+      { step: "Use Copy on a useful tint and measure any foreground/background pairing separately." },
     ],
     whenToUse:
-      "Use this when a palette needs lighter variants of one colour — surface layers, hover states, backgrounds at lower emphasis. Use the shade generator for darker variants, or the tone generator when the colour should also lose saturation. The {{color-shades-generator|shade generator}} and {{color-tones-generator|tone generator}} are the sibling ladders for darker and duller versions, and the lighten tool handles a single one-off step.",
+      "Use this tool for higher lightness around a supplied hue. {{color-mixer-2|Color Mixer}} performs RGB mixing with white if that is the method you need; {{color-shades-generator|Color Shades Generator}} explores the darker direction.",
     faqs: [
       {
-        q: "What is the difference between a tint and a shade?",
-        a: "A tint moves a colour towards white and a shade moves it towards black. Both preserve the hue, so a tint is the lighter of the two directions.",
+        q: "Does the tint ramp explicitly end at white?",
+        a: "It returns ten of eleven intervals toward lightness one. It does not insert a white endpoint for an ordinary nonwhite base.",
       },
       {
-        q: "Is the base colour included in the strip?",
-        a: "No. All ten swatches are lighter than the colour you chose, with the last one close to white. Add the base separately if the palette needs it.",
+        q: "Why do red’s generated tints remain quite colorful?",
+        a: "The requests keep red’s OKLCH chroma rather than reducing it as L rises. High-lightness requests can also be clipped during sRGB conversion.",
       },
       {
-        q: "Why does a dark base give a wider range?",
-        a: "Because the steps are fractions of the distance from the base lightness to white. A dark colour has further to travel, so the same ten steps span a larger perceived change.",
+        q: "What happens when I generate tints from white?",
+        a: "There is no remaining distance to higher lightness, so the requested positions coincide and can all produce white.",
       },
       {
-        q: "Do the tints keep the original hue and saturation?",
-        a: "Yes. Only lightness changes, and it changes in a perceptual colour space, so the steps look evenly spaced rather than bunching up at the light end.",
-      },
-      {
-        q: "Is the original colour part of the tint strip?",
-        a: "No. The base is not one of the ten tints and nothing darker appears either: each entry is a fraction of the way from the base towards white, so the strip always reads as lighter versions of one hue.",
+        q: "Can I choose twenty tint steps on this page?",
+        a: "The component always calls the helper with ten results and exposes no count control.",
       },
     ],
   },
@@ -137,43 +130,37 @@ export const SEO_BATCH_23: Record<string, ToolSeo> = {
   },
 
   "split-complementary-palette-generator": {
+    privacy: "Split-complementary calculations use the current input within the page. No palette is saved by this component; selecting Copy transfers only the chosen swatch’s HEX string to the clipboard.",
     keywords: [
       "split complementary palette generator",
-      "base plus two neighbors of its complement",
-      "split complementary color scheme",
-      "150 and 210 degree harmony",
     ],
     intro:
-      "The split-complementary palette generator returns three colors: the base plus the two hues 150° and 210° away, the neighbours of the base's complement. It is the softer cousin of the complementary pair.",
+      "Generate a base and two hue partners at plus 150 and plus 210 degrees in OKLCH. The three displayed HEX values follow a fixed split-complementary rule.",
     content:
-      "A split complementary palette generator takes the base and derives the two hues that sit either side of its opposite, at 150 and 210 degrees. In other words it is the base plus two neighbors of its complement, which gives a split complementary color scheme its characteristic tension: the same pull as a complementary pair, resolved into two supporting hues instead of one. The tool returns exactly three swatches, base first and the two derived hues after it, all at the base's own lightness and chroma. The count follows from the rule, and the 150 and 210 degree harmony is what sets it apart from its blunter relative.\n\nThe rotation happens in OKLCH, and hue is the only coordinate that moves. Lightness and chroma are read from the base, so every swatch shares one weight and the set differs only by hue. That shared weight is what keeps the two derived hues reading as support rather than as competition. Because OKLCH is perceptually even, the shoulders of the complement land where the eye expects them, so the scheme reads as a deliberate softening of the opposite rather than as three near-arbitrary hues.\n\n- The angles are fixed at 150 and 210 degrees. There is no control for widening or narrowing the split.\n- The count is fixed at three. There is no count control and no fourth hue.\n- No contrast check. The three hues sit at one lightness and usually need adjusting before they carry text.\n- No ordering or sorting: the strip keeps derivation order, base then plus 150 then plus 210.\n- No lightness or chroma controls, so the base is the only input and tonal work happens afterwards in the tints and shades tools.\n\nReach for the split when the pure complement feels too loud but a single hue feels too plain. It suits a base plus two accents that must feel related to the opposite side of the wheel without shouting, such as a primary colour with two companion accents or a headline hue with two quieter supports. Assign the base the largest area and let the derived hues share the accent work, because three equal-weight hues compete for the same space. Where all three must carry text, split one of them into a lightness ramp first.\n\nThe practical difference from a complementary pair is one of temperature and of volume. A complementary set is a duel between two colours; a split-complementary set is a base with a warm and a cool supporter, which is easier to place into a layout because the accent responsibility is divided. Keep a record of the base, since the whole trio is reproducible from that single value and the rule.\n\nThe two supporters are usually one warm and one cool, because they sit on opposite sides of the complement. That gives a split complementary color scheme a built-in temperature range that a single accent cannot provide, which is why the rule works well for editorial layouts where a headline colour needs both a highlight and a quieter counterpoint. As with every rule here the trio is deterministic, so a settled set can be regenerated for a token file rather than copied by hand.",
+      "The split complementary palette generator explores the two sides of an opposite hue instead of returning the opposite itself. Its first swatch preserves your base, followed by a partner requested at a 150-degree rotation and another at 210 degrees. The exact 180-degree complement is absent. This gives three color directions to compare without pretending the tool has assigned background, text or accent roles for you.\n\nThe only parameter is Color, entered as a complete three- or six-digit HEX value or chosen through the small browser color control. The output changes as soon as the field accepts a value. You do not need to press Generate, and there is no split-angle slider on this page. Copy buttons belong to individual swatches. If you want to keep all three, copy and record their values before editing the base; the generator does not maintain a palette history.\n\nInternally, the tool converts the base to rounded OKLCH coordinates. Lightness L and chroma C are rounded to four decimal places, while hue h is rounded to one. It forms requested colors at h plus 150 degrees and h plus 210 degrees, wrapping each angle around 360. Both requests reuse L and C. The requested hues are 30 degrees to either side of h plus 180, but conversion back to sRGB HEX can change their measured coordinates.\n\nWorked example: type #FF0000 into Color. The tool’s own harmonyColors function with the split rule returns #FF0000, #00B48C and #0090FF. The red base has a rounded OKLCH hue of 29.2 degrees, so the two requested partner hues are 179.2 and 239.2 degrees. These outputs were checked with the current shared helper. They are not an HSL red-green-blue recipe, and the central opposite from the complementary page, #00A9DB for this input, is not included in the split output.\n\nRequested lightness and chroma are shared across the two rotations, but the resulting sRGB swatches need not have identical measured lightness or chroma. Saturated OKLCH requests can fall outside the sRGB gamut and have RGB channels clipped during HEX formatting. This may make one arm of the split look stronger or more saturated than the other. The tool provides no balancing step, gamut visualization or control for lowering chroma before conversion.\n\nDo not read the three positions as a light-to-dark scale. Their order follows the base and the two angular offsets, not luminance sorting. They can all be too bright or too close in contrast for text use. A neutral base can also yield little visible separation because rotating a nearly chromaless input has little effect. The page does not guarantee three distinct, accessible or equally prominent colors, and it performs no color-vision simulation on the result.\n\nA practical use is to compare two alternative accent directions around one chosen anchor. Copy each candidate and evaluate it against the actual surfaces in your design. You can choose one arm rather than using both; the output does not prescribe proportions. For labels or chart categories, retain distinctions beyond hue alone and check the final foreground/background pairs. A partially typed HEX code leaves the last valid trio in place with a field error, so confirm the complete base before treating the visible trio as new output. Functional CSS strings and alpha HEX are not accepted inputs here.",
     howTo: [
-      { step: "Set the base color with the picker or by typing a hex value." },
-      { step: "Read the three swatches: base, +150°, +210°." },
-      { step: "Copy the hex value of any swatch." },
+      { step: "Choose the anchor HEX in Color to produce the split trio immediately." },
+      { step: "Read the first swatch as the base, then compare the plus-150-degree and plus-210-degree partners." },
+      { step: "Copy either partner individually, or record all three before changing the anchor." },
     ],
     whenToUse:
-      "Use the split-complementary generator when a base needs two softer supporters rather than one decisive opposite. The {{complementary-palette-generator|complementary generator}} is the pure pair and is blunter, the {{triadic-palette-generator|triadic generator}} is a fully balanced three, and the {{analogous-palette-generator|analogous generator}} keeps everything on one side of the wheel. Check any text pair with the {{contrast-checker|contrast checker}}, and use the palette sorters if the three hues need an order.",
+      "This split is useful for comparing alternatives around an opposite hue. {{complementary-palette-generator|Complementary Palette Generator}} supplies only the direct opposite, while {{triadic-palette-generator|Triadic Palette Generator}} uses 120-degree spacing.",
     faqs: [
       {
-        q: "How is this different from a complementary pair?",
-        a: "It replaces the single opposite with the two hues either side of it, so the contrast is spread across two supporters instead of one. The complementary generator returns the blunter two-color version.",
+        q: "Does the split-complementary trio contain the direct complement?",
+        a: "The two generated positions use plus 150 and plus 210 degrees from the base, leaving the direct plus-180-degree position out.",
       },
       {
-        q: "Why 150 and 210 degrees?",
-        a: "They are the two neighbours of the 180 degree complement, 30 degrees to either side. That is what makes the split complementary color scheme read as related to the opposite while staying softer.",
+        q: "Which split partner is the second swatch?",
+        a: "The second position is the plus-150-degree OKLCH request. The third is plus 210 degrees, after hue wrapping and conversion to HEX.",
       },
       {
-        q: "Can I narrow or widen the split?",
-        a: "No. The 150 and 210 degree harmony is fixed by the rule and only the base moves the three hues. Other spreads belong to the triadic and tetradic tools.",
+        q: "Can I make the two split arms narrower on this page?",
+        a: "The offsets are fixed. There is no control for changing the 30-degree distance on either side of the requested opposite hue.",
       },
       {
-        q: "Which hue should dominate?",
-        a: "Usually the base. Give it the largest area and let the two derived hues carry accents, since they sit at the same lightness and compete if given equal space.",
-      },
-      {
-        q: "Can the three colours work as text on colour?",
-        a: "Not reliably at a shared lightness. Run the pair through the contrast checker and darken or lighten one side; the tints and shades tools make that ramp quickly.",
+        q: "Why can one split partner look stronger than the other?",
+        a: "Both start with the same requested lightness and chroma, but different hue directions can exceed sRGB differently. Channel clipping can change the final balance.",
       },
     ],
   },
@@ -222,88 +209,73 @@ export const SEO_BATCH_23: Record<string, ToolSeo> = {
   },
 
   "sunset-palette-generator": {
+    privacy: "Sunset generation computes a five-color list in the current page and does not retain previous rolls. Using Copy exports selected text to the clipboard rather than saving a palette in this component.",
     keywords: [
       "sunset palette generator",
-      "warm gradient palette",
-      "dusk colors",
-      "sunset hues",
     ],
     intro:
-      "The sunset palette generator spreads five dusk hues — 10, 30, 350, 50 and 320 — along a lightness ramp from 0.55 to 0.78, giving a warm gradient palette whose chroma rolls between 0.15 and 0.22.",
+      "Sunset Palette Generator requests warm and magenta hue directions along a fixed lightness ladder. It outputs five HEX swatches and matching CSS variables rather than a gradient.",
     content:
-      "A sunset is a gradient before it is a palette, and this preset is built the way the sky looks: a warm red at the bottom of the range, a gold in the middle, and pink at the top. The sunset palette generator uses hues 10, 30, 350, 50 and 320 in that order, raises lightness from 0.55 to 0.78 across the strip, and rolls each swatch's chroma between 0.15 and 0.22 — the most saturated band in the themed family, which is what makes the result read as glowing rather than merely warm.\n\n- Hues: a blood orange at 10, a gold at 30, a rose at 350, a yellow at 50 and a pink-magenta at 320.\n- Lightness: 0.55, 0.6075, 0.665, 0.7225 and 0.78 across the five swatches.\n- Chroma: rolled per swatch in the 0.15 to 0.22 range.\n- Output: five hex swatches and a copyable block of CSS custom properties.\n\nThe ordering is the reason the strip is useful for gradients rather than just for swatches. Hues alternate between the warm and the pink side of red while lightness climbs monotonically, so adjacent swatches blend into one another instead of jumping, and interpolating between them — by hand or with the gradient tools — produces a dusk ramp rather than a colour wheel. That is also why the palette is best judged on a large surface: five related warm hues at close lightness look nearly identical on small chips and unmistakably like a sky at full width. The sunset hues also stay inside one narrow band of the wheel, which is what keeps the ramp coherent rather than rainbow-like.\n\n- No dark tone: the range stops at 0.55, so the palette cannot supply a night sky or a text colour.\n- No cool complement, which makes a pure sunset set hard to use for information design on its own.\n- Warm, saturated colours vibrate against each other when used as adjacent text on a coloured surface; measure any pair before trusting it.\n- No preset selector, no export beyond hex tokens and no gradient string in the CSS block.\n\nRead as a warm gradient palette, the strip has a second use beyond swatches: five values along a rising ramp are enough for the gradient tools to interpolate into as many steps as a surface needs. Dusk colors also carry a shorthand no other preset does — the set reads as an ending, which suits launch imagery, seasonal sections and surfaces meant to feel like a moment rather than a brand.\n\nUse it for hero surfaces, seasonal campaigns and anything that should feel like late light — and pair it with a deep ink for text, because the whole strip is too bright to carry type. Where a gradient is the actual goal, take the five values into the gradient tools and let them interpolate the ramp; where the palette has to read as daylight rather than dusk, the beach generator is the cool counterpart and the light-mode generator covers the bright end. Keep the five values with any surface that used them: the combination is easy to reproduce and very hard to remember.",
+      "The sunset palette generator uses hue requests 10, 30, 350, 50 and 320 degrees in OKLCH. Its five positions climb a requested lightness ramp from 0.55 to 0.78, while each color’s chroma is drawn within 0.15 to 0.22. This is a theme preset, not an analysis of the sky at a chosen place or time. There is no date, location, photograph or weather input behind the Sunset label.\n\nUse Regenerate to request a new variation. The button redraws chroma values for all five positions, updating both the swatches and CSS section. A Copy button on each swatch transfers that HEX; Copy below the CSS transfers all five declarations. The single-preset route hides the shared Preset selector. It offers no hue editor, lightness slider, palette-size control or base-color field, so it cannot be anchored to a particular orange or pink you supply.\n\nThe underlying buildPalette method assigns L as 0.55 plus 0.23 times i divided by 4. For positions 0 through 4, those levels are 0.55, 0.6075, 0.665, 0.7225 and 0.78. Chroma is 0.15 plus 0.07 times Math.random(). Each fixed hue combines with its assigned L and drawn C to form an OKLCH request, which is converted to a six-digit sRGB HEX value. No HSL interpolation or pixel sampling is involved.\n\nWorked example: controlling the five random draws to 0.5 yields chroma 0.185. Running the tool’s own buildPalette with the imported Sunset preset returns #C43058, #DB4938, #E35AA3, #FD7B16 and #EA8CFF. Its CSS contains --color-2: #DB4938; and --color-5: #EA8CFF; in their corresponding positions. These checked results are one controlled example; pressing Regenerate ordinarily chooses new draws, with no visible seed control for replaying that example.\n\nThe output is a list of colors rather than a painted gradient. Its CSS panel contains declarations --color-1 through --color-5 without a selector or background property. Wrap the declarations in the rule you intend to use. If you want the colors to blend across a surface, choose actual gradient stops and positions in a gradient generator. The order here follows the preset’s hue sequence and assigned lightness steps, not an automatic search for smooth RGB transitions.\n\nBecause the requests are fairly high in chroma, some may fall outside sRGB. HEX formatting clips channels instead of preserving every requested OKLCH coordinate. A final swatch can have a changed measured hue, lightness or chroma, and adjacent colors need not look evenly spaced. The page does not report clipping or offer a method to fit all five requests into gamut together. The final HEX values are the colors you can reproduce in ordinary CSS.\n\nSunset-inspired colors are not automatically readable on one another, and the generator does not choose text companions or test a contrast threshold. Check any foreground/background combination you select rather than inferring safety from a bright-looking preview. There is no lock, undo, saved roll or image export on this page. Copy useful values before regenerating; the CSS block can preserve the whole group externally, but the component itself will not recall the preceding palette.",
     howTo: [
-      { step: "Open the page for the initial dusk roll." },
-      { step: "Press Regenerate to re-roll chroma while the hue order and the rising ramp stay fixed." },
-      { step: "Copy the CSS block for tokens, or take the hex values across to the gradient tools." },
-      { step: "Add a dark ink colour separately, since nothing in this strip can carry text." },
+      { step: "Review the initial Sunset swatches and CSS declarations." },
+      { step: "Press Regenerate to change chroma across the fixed hue and lightness recipe." },
+      { step: "Copy a color or the CSS list; use a separate gradient tool if you need a painted transition." },
     ],
     whenToUse:
-      "Use this when the palette should feel warm and glowing — hero sections, campaign pages, gradient work. The gradient interpolator turns the strip into even steps, the {{ocean-beach-palette-generator|beach palette generator}} is the cool version of the same coast, and the {{earth-tone-palette-generator|earth palette generator}} offers the same warmth at print-like saturation.",
+      "Use Sunset for its fixed warm/magenta directions. {{linear-gradient-generator|Linear Gradient Generator}} can build a gradient from chosen colors, and {{ocean-beach-palette-generator|Ocean & Beach Palette Generator}} provides a different themed sequence.",
     faqs: [
       {
-        q: "Why is the hue order so mixed rather than simply warm-first?",
-        a: "It alternates across the warm and pink sides of red while lightness climbs, which is what lets neighbouring swatches blend into a dusk gradient instead of jumping between families.",
+        q: "Does Sunset generate a time-specific sky palette?",
+        a: "It uses fixed hue angles and lightness levels with random chroma. There are no location, date or weather controls.",
       },
       {
-        q: "What is the highest chroma in the themed presets?",
-        a: "This one, at 0.22, with the earth and forest presets well below it. Saturation is what makes the set read as glowing light rather than as warm earth.",
+        q: "What chroma does the checked Sunset example use?",
+        a: "Controlled draws of 0.5 request C 0.185, the midpoint of this preset’s 0.15 to 0.22 interval.",
       },
       {
-        q: "Can any of these colours carry text?",
-        a: "None of them comfortably: the whole ramp is bright and saturated. Use the set for surfaces and artwork, and pair it with a deep ink for anything that must be read.",
+        q: "Why is there no background gradient in Sunset’s CSS block?",
+        a: "The generated block only declares --color-1 through --color-5. A selector and any gradient property must be supplied separately.",
       },
       {
-        q: "Does the CSS output include a gradient?",
-        a: "No, it writes hex custom properties only. The values can be pasted into the gradient tools when an actual ramp is what the design needs.",
-      },
-      {
-        q: "What varies between regenerates?",
-        a: "Chroma per swatch, inside the 0.15 to 0.22 band. The sunset hues, their order and the rising lightness are fixed by the preset.",
+        q: "Can I preserve a Sunset color while regenerating its neighbors?",
+        a: "Regenerate replaces the five chroma draws together. The page has no swatch lock, so copy a keeper before generating again.",
       },
     ],
   },
 
   "tailwind-css-color-exporter": {
+    privacy: "The custom scale and configuration text are calculated in the page from Color. Copy transfers text only; this exporter neither reads project configuration files nor writes them to disk.",
     keywords: [
-      "tailwind color exporter",
-      "tailwind config colors",
-      "tailwind color scale generator",
-      "generate tailwind palette",
-      "tailwind brand colors",
+      "tailwind css color exporter",
     ],
     intro:
-      "The Tailwind color exporter expands one color into an eleven-step scale from 50 to 950 and writes it as a ready-to-paste tailwind.config colors block.",
+      "Tailwind CSS Color Exporter turns one HEX base into a custom 50–950 configuration block. Copy exports the displayed CommonJS object, with its scale nested under brand.",
     content:
-      "- The Tailwind color exporter takes a single colour and produces a configuration snippet.\n- Pick a base colour and the tool builds a scale of eleven shades labelled from fifty to nine hundred and fifty, then writes them into a block of Tailwind config colors with the shades nested under a brand colour.\n- A copy button takes the whole block.\n\nThe scale is generated rather than sampled, which is the most important thing to understand about the output. Each of the eleven steps sits at a fixed lightness — the pale steps near the top of the range, the deepest near the bottom — while the hue and saturation are taken from the colour you chose. As a result every step is recognisably a version of your colour, and the whole ramp is internally consistent, with the lighter steps reading as tints and the darker ones as shades of one hue rather than as a collection of unrelated colours.\n\nOne consequence of that design is worth anticipating, because it surprises people who expect the opposite. Your chosen colour is not placed at any particular step. There is no rule that the base lands on five hundred; the ramp is a fixed lightness ladder wearing your colour, so a mid-blue may sit closest to the five hundred and six hundred steps while a pale colour sits closest to the top. If an exact value needs to appear in the scale, it has to be checked and adjusted afterwards.\n\nThe eleven steps follow the convention Tailwind adopted when it extended its own palettes: fifty at the lightest through nine hundred, with a nine hundred and fifty at the darkest for the very deepest tone. Because the scale builds from your hue and saturation, the result slots into a project that already uses the framework's naming — utilities such as the fifty, five hundred and nine hundred variants all resolve to something sensible, and the ramp behaves the way the rest of a Tailwind palette does.\n\nIn practice the workflow is a colour pick and a paste. Choose the brand colour, copy the block, drop it into the extend section of the configuration, and every shade becomes available as a utility with no further conversion. That is the whole point of exporting rather than generating a loose list of values: the output is already in the shape the build expects, so nothing has to be renamed or restructured.\n\n- Limits worth knowing: the block is written as a CommonJS module export, so a project using ES modules or the newer CSS-first configuration will need to adapt the wrapper even though the shades themselves are correct.\n- The colour name is fixed to brand, so renaming it is a manual edit; there is no dark-mode variant, no semantic aliasing and no export of other token types; and the values are hex, with no oklch form for projects that have moved to wider-gamut palettes.\n- There is also no contrast checking, so the suitability of any shade for text has to be tested separately — but within those bounds, as a tailwind color scale generator it removes the tedium of building eleven steps by hand, and for anyone who needs to generate tailwind palette shades from one brand colour or simply get tailwind brand colors into a config file, it is a single paste.",
+      "The tailwind css color exporter accepts one Color and builds eleven numbered shades in a configuration snippet. The output panel is labeled Tailwind config and contains Copy. Its colors are calculated by the local scale helper rather than retrieved from a framework’s official palette or the configuration of an existing project. The generated family name is fixed to brand, with no input for renaming it in this interface.\n\nEnter complete three- or six-digit HEX in Color or use the adjacent native chooser. The configuration updates automatically when the input commits; there is no Generate button. This route does not show the numbered color tiles of the separate palette generator, and there is no individual shade Copy button. Copy transfers the entire code block. The component has no project-file upload, configuration merge, version selector or downloadable file action.\n\nThe scale method converts the base to rounded OKLCH coordinates and retains its requested chroma and hue. It substitutes fixed lightness levels 0.97, 0.93, 0.85, 0.75, 0.65, 0.55, 0.47, 0.40, 0.32, 0.22 and 0.14 for labels 50 through 950. After sRGB HEX conversion, each label/value pair is inserted into theme.extend.colors.brand inside a module.exports object. The comment at the start names tailwind.config.js. Numeric shade keys are quoted strings in the emitted object.\n\nWorked example: Color #FF0000 produces a brand family containing 50 #ffa288, 100 #ff947b, 200 #ff7761, 300 #ff503e, 400 #ff1b13, 500 #e20000, 600 #c30000, 700 #a90000, 800 #8b0000, 900 #660000 and 950 #480000. Executing both tailwindShadesFor and the actual js expression confirms these strings and their nesting. The 500 value is recalculated at fixed L 0.55, so it is not the original red input.\n\nThis is a CommonJS configuration-shaped snippet, not a stylesheet containing CSS custom properties or a universal installer. The tool does not inspect whether your project uses a compatible configuration workflow. Review the destination format and merge the brand color family into the appropriate place yourself rather than blindly replacing an existing file. It provides no alternate ESM export, CSS-first theme syntax, semantic role mapping or dark-theme variant.\n\nHigh chroma at extreme lightness can request out-of-sRGB colors. HEX formatting clips channels, so light shades may remain surprisingly saturated and measured coordinates can differ from the requested scale. The exporter does not warn about gamut, reduce chroma across the family or calculate text contrast between shade labels. A number such as 500 is an index, not an accessibility claim or proof of a framework default value.\n\nThe Color field does not accept names, functional CSS strings or alpha HEX. Incomplete input leaves the last accepted configuration visible with an error. There is no stored export history, file overwrite or integration with your build system; copying only writes text to the clipboard. Preserve any existing theme keys when incorporating the result, and test the actual foreground/background combinations your application uses rather than assuming all generated shade pairs are readable.",
     howTo: [
-      { step: "Pick the brand colour with the field at the top." },
-      { step: "Read the eleven generated shades, which run from 50 at the lightest to 950 at the darkest." },
-      { step: "Copy the configuration block into the extend section of your Tailwind config." },
-      { step: "Rename the brand key and adjust any shade that has to match an exact value." },
+      { step: "Set Color to the HEX base for a custom brand family." },
+      { step: "Review the eleven generated values inside Tailwind config and check that the shown configuration format suits your project." },
+      { step: "Press Copy and merge the relevant object into your own configuration." },
     ],
     whenToUse:
-      "Use this when a Tailwind project needs a full shade ramp derived from a brand colour. Use the palette generator when you want to see the shades on screen without a config block, or the design token generator when the output has to be a token document instead of framework configuration. The framework's own families are laid out in the {{tailwind-color-reference|Tailwind color reference}} for comparing a derived ramp against them, and the {{contrast-checker|contrast checker}} is where the shade that will carry text gets verified.",
+      "Use this route for a configuration-shaped export. {{tailwind-palette-generator|Tailwind Palette Generator}} displays the same custom shade calculations as tiles, while {{css-color-variables-generator|CSS Color Variables Generator}} emits a stylesheet rule with editable names.",
     faqs: [
       {
-        q: "How many shades does the exported config define?",
-        a: "Eleven, from 50 to 950, following the scale Tailwind uses for its own palettes. Each sits at a fixed lightness with the hue and saturation of your colour.",
+        q: "Is brand an editable name in the Tailwind exporter?",
+        a: "The output family is fixed to brand. Rename it in the copied code if your project uses another key.",
       },
       {
-        q: "Does my colour end up at 500?",
-        a: "Not necessarily. The ramp is a fixed lightness ladder wearing your hue and saturation, so your exact colour may sit closest to a different step. Check afterwards if the precise value matters.",
+        q: "Does the exporter merge with an uploaded configuration?",
+        a: "There is no file input or merge operation. Copy supplies the displayed CommonJS snippet for manual integration.",
       },
       {
-        q: "Will the snippet work in any project?",
-        a: "The shades will, but the wrapper is a CommonJS module export. Projects using ES modules or the newer CSS-first configuration need to adapt that wrapper.",
+        q: "Are the generated red shades official Tailwind red values?",
+        a: "They come from this tool’s OKLCH lightness recipe and are not an official named palette.",
       },
       {
-        q: "Can I rename the colour key?",
-        a: "Not in the tool — the key is fixed to brand. Rename it in the copied snippet; the shades underneath are unaffected.",
-      },
-      {
-        q: "Do I need the whole config block if I only want a few shades?",
-        a: "The copy button hands over the whole snippet, and the shades inside it are individual values — taking two or three and dropping the wrapper is a manual trim when a config file is not the destination.",
+        q: "Does this output cover every Tailwind configuration workflow?",
+        a: "The page emits one CommonJS module.exports form and has no version or output-format selector. Confirm the consuming project’s requirements.",
       },
     ],
   },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AdSenseVerification } from "@/components/AdSenseVerification";
+import { PrivacyChoices } from "@/components/PrivacyChoices";
 import { ROOT_SITE } from "@/lib/site-identity";
 import "./globals.css";
 
@@ -29,7 +30,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script id="racira-consent-default" dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('set','ads_data_redaction',true);" }} />
+        {/* The regional default overrides the global fallback before Google loads.
+            EEA = EU 27 plus Iceland, Liechtenstein and Norway; GB and CH follow. */}
+        <script id="racira-consent-default" dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK','GB','CH']});gtag('set','ads_data_redaction',true);" }} />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css" />
         <AdSenseVerification />
       </head>
@@ -37,6 +40,7 @@ export default function RootLayout({
 
         <ThemeProvider>
           {children}
+          <PrivacyChoices />
         </ThemeProvider>
       </body>
     </html>

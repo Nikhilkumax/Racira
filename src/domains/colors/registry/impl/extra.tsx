@@ -455,7 +455,7 @@ export function CssVariableGenerator() {
       <Section title="Variables">
         <div className="grid gap-3">
           {colors.map((c, i) => (
-            <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
+            <div key={i} className="colors-stop-row grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
               <Input value={c.name} onChange={(e) => { const n = [...colors]; n[i] = { ...n[i], name: e.target.value }; setColors(n); }} />
               <ColorField value={c.value} onChange={(v) => { const n = [...colors]; n[i] = { ...n[i], value: v }; setColors(n); }} label="" />
               <Button variant="outline" size="sm" onClick={() => setColors(colors.filter((_, j) => j !== i))}>×</Button>

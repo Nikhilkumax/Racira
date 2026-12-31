@@ -142,44 +142,37 @@ export const SEO_BATCH_10: Record<string, ToolSeo> = {
   },
 
   "color-tones-generator": {
+    privacy: "Tone generation keeps its active base in page memory and does not record prior sets. Individual Copy buttons export the chosen HEX string to the clipboard.",
     keywords: [
       "color tones generator",
-      "desaturate a color",
-      "muted color ramp",
-      "tones of a color",
     ],
     intro:
-      "The color tones generator produces ten progressively muted versions of one color, draining saturation while holding lightness and hue exactly in place.",
+      "Color Tones Generator lowers requested OKLCH chroma from a HEX base. Ten swatches show the sRGB results without adding a gray-mixing percentage control.",
     content:
-      "The color tones generator drains the colourfulness out of a single colour and shows the result as a ramp of ten steps, from a slightly softened version of the original down to something close to a neutral grey. Every step keeps the base's hue and, crucially, its lightness, so nothing in the strip gets darker or lighter — only less saturated. Each swatch shows its hex with a copy button. It is the third member of a small family, and the property it holds constant is the one that makes it useful.\n\n- Toning works by scaling chroma while leaving lightness untouched, and the ten entries are evenly spaced fractions of the base's saturation, so the first swatch barely differs from the original and the last retains only a trace of colour.\n- Because the base itself is not one of the ten, the strip begins just inside it and moves steadily toward grey.\n- The greys it arrives at are not arbitrary: since lightness is fixed, the most muted entry is the neutral that shares the base's brightness, which is exactly the neutral that sits behind everything else in the ramp.\n\nHolding lightness is what separates this from the neighbouring tools, and the distinction is worth holding on to because the three operations solve different problems. Shading keeps chroma and lowers lightness, producing stronger dark steps. Tinting keeps chroma and raises lightness, producing softer light steps. Toning keeps lightness and lowers chroma, producing quieter versions at the same visual weight. Only the third leaves a colour's brightness alone, which is why it is the right one when a hue is simply too loud rather than too bright.\n\nThe everyday use is taming a palette without rebuilding it. A saturated brand colour can be perfect at full strength on a button and overwhelming when used for a large panel, a background band or a chart series, and the fix is usually tone rather than shade or tint. Running the same colour through this ramp produces a set of deliberately quieter variants that still read as the same family, so the page keeps its identity while shedding the shouting. It is equally useful for building subdued support colours — borders, dividers, disabled states and secondary text — from the same hue the rest of the interface uses.\n\nIt also earns its place as a diagnostic. Because brightness never changes across the strip, the ten swatches isolate saturation as the only variable, which makes it easy to see how much of a colour's impact comes from colourfulness rather than from how light or dark it is. If a design still feels strong at the muted end of the ramp, the problem is not saturation.\n\nThere are a couple of practical limits.\n\n- Because lightness is fixed while saturation falls, the muted entries converge on a mid-tone grey, and endpoints at very high or very low lightness produce quite similar neutrals; a ramp built by mixing toward an explicit grey will separate those more clearly.\n- And muting a colour does not soften its contrast: a desaturated colour at the same lightness has roughly the same luminance as the vivid original, so a muted tone can be just as unreadable behind text as the version it came from.\n- Check pairings with a contrast checker rather than assuming that quieter means safer.\n\nUsed as a color tones generator, it answers a narrow question precisely: what does this exact hue look like at lower and lower saturation, with nothing else touched? When you want tones of a color that keep their original weight, or a muted color ramp drawn from one source rather than a set of greys chosen by eye, that precision is the whole value — and when a hue simply needs to desaturate a color rather than darken or lighten it, this is the one of the three to reach for.",
+      "The color tones generator explores decreasing chroma while keeping the base’s requested OKLCH lightness and hue. It returns ten positions, each with a HEX label and Copy button. This is a coordinate-based reduction in colorfulness rather than an RGB mixture with a chosen gray. There is no second gray-color input, percentage blend control or automatic selection of a contrasting companion.\n\nUse Color to enter three or six hexadecimal digits with an optional leading hash, or open the adjacent native chooser. Accepted input changes recalculate the ten swatches immediately. The dedicated page fixes the number of tones and their spacing. There is no Generate button, custom chroma range, stop editor or combined text export. The initial base is supplied to the helper but is not copied into an extra output position.\n\nThe method converts that base into rounded OKLCH coordinates L, C and h. For index i from zero through nine, requested chroma is C times (1 minus (i plus 1) divided by 11). Lightness and hue stay at the base’s requested coordinates. Thus chroma fractions run from 10/11 down to 1/11 rather than all the way to zero. Each requested color is converted to six-digit sRGB HEX for the swatch.\n\nWorked example: reduce chroma from the red base #FF0000. Running the source tones function with count 10 produces #F62D21, #ED4132, #E34F3F, #DA5A4B, #D06355, #C56B5E, #BA7267, #AF7970, #A37E78 and #968480. The helper uses rounded base coordinates approximately L 0.6280, C 0.2577 and h 29.2 degrees. Its final chroma request is about 0.02343, which is reduced but still nonzero; the final output is not required to be a perfectly neutral gray.\n\nRequested constant lightness does not mean constant WCAG relative luminance. Those are different quantities, and conversion to sRGB can additionally change measured coordinates through channel clipping. Early positions from a saturated base may exceed gamut while later reduced-chroma positions fit more readily. The page provides no numeric chroma labels, clipping markers or luminance report. Do not infer identical text contrast across the strip merely because the recipe holds requested L constant.\n\nFor a chromaless base, multiplication does not introduce colorfulness, so many or all positions can coincide. Nearly neutral colors can yield differences too small to see or survive byte rounding. The helper does not remove duplicate outputs, sort by measured saturation or promise a minimum visible separation. Hue has little practical effect when chroma is near zero, even though the code carries a hue coordinate through its requests.\n\nUse a tone as a candidate for a quieter accent only after checking it in the intended layout. Reduced chroma does not automatically make text readable on a surface, and the tool performs no AA/AAA classification. It also cannot tell you which position should represent a disabled state or secondary action. Incomplete HEX input leaves the preceding accepted tones visible beside an error. Current state does not include a collection of previous tone sets, so copy keepers before changing the base and use a separate checker for any exact pair decision.",
     howTo: [
-      { step: "Set the base colour with the picker." },
-      { step: "Read the strip of ten entries — lightness is held while chroma falls." },
-      { step: "Pick the muted step that fits; the far end is nearly grey." },
-      { step: "Use the saturation reducer instead when a single chosen amount is wanted." },
+      { step: "Enter the solid base in Color." },
+      { step: "Read the ten chroma-reduced results in their source order." },
+      { step: "Copy the tone you need, keeping its intended background in mind." },
     ],
     whenToUse:
-      "Use this generator when a color is too saturated rather than too bright — large panels, chart series and subdued support colors. Use the shade generator to darken instead, and the tint generator to lighten. The saturation reducer mutes one colour by a chosen amount, and the {{color-shades-generator|shade generator}} and {{color-tints-generator|tint generator}} move lightness instead of chroma.",
+      "Use tones when requested lightness should stay fixed while chroma falls. {{color-shades-generator|Color Shades Generator}} changes lightness downward, and {{relative-luminance-calculator|Relative Luminance Calculator}} measures the resulting screen luminance.",
     faqs: [
       {
-        q: "What stays the same across the ten tones?",
-        a: "Hue and lightness. Only saturation is reduced, so every step has the same brightness as the base and the ramp reads as one colour quietly receding.",
+        q: "Does the last tone request zero chroma?",
+        a: "Its requested C is one-eleventh of base C. A neutral endpoint is not inserted unless the starting chroma is already zero.",
       },
       {
-        q: "How is this different from a shade or a tint?",
-        a: "A shade lowers lightness to darken, a tint raises it to lighten, and a tone reduces saturation while holding lightness. Toning is the only one that preserves brightness.",
+        q: "Are tones produced by mixing with #808080?",
+        a: "This helper reduces OKLCH chroma directly. It does not call the RGB mixer with a gray color.",
       },
       {
-        q: "Is the most muted tone truly grey?",
-        a: "It keeps a trace of the base's hue. Because lightness does not move, it is the neutral that matches the base's brightness rather than an arbitrary grey.",
+        q: "Why does constant requested lightness not give constant text contrast?",
+        a: "OKLCH L differs from WCAG relative luminance, and sRGB conversion can alter final coordinates. Contrast must be calculated from each actual pair.",
       },
       {
-        q: "Does a muted color contrast less with text?",
-        a: "Not necessarily. Reducing saturation barely changes luminance, so a muted tone can be just as unreadable behind text as the vivid original. Check the pairing directly.",
-      },
-      {
-        q: "Why do the muted entries converge on a mid-tone?",
-        a: "Because lightness is fixed while chroma falls: at the far end the entries hold almost no colour, so there is little left to distinguish them, and the base colour is not one of the ten.",
+        q: "Can a gray base produce repeated tone swatches?",
+        a: "A base with zero or tiny chroma has little colorfulness to remove. The array still contains ten positions and performs no deduplication.",
       },
     ],
   },

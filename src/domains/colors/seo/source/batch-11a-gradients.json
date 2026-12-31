@@ -1,122 +1,101 @@
 [
   {
     "slug": "linear-gradient-generator",
-    "keywords": [
-      "linear gradient generator",
-      "css linear gradient maker",
-      "two color gradient tool",
-      "angled gradient css"
-    ],
-    "intro": "The linear gradient generator builds two-stop linear gradients with live angle control — drag the angle, set the colors, copy the CSS the browser will render.",
-    "content": "- The linear gradient generator takes the classic two-stop case and makes both of its decisions explicit: a colour field for each stop, and a single angle slider spanning the full 360 degrees.\n- A large live preview fills the panel above the controls, so the blend is judged as the browser paints it rather than in a separate swatch.\n- Underneath, one copy-ready line carries the exact linear-gradient declaration the preview is rendering — no translation step between the tool and the stylesheet.\n\nAngle is the axis most tools treat carelessly, and this one does not: the slider talks degrees the way CSS does — 0deg pointing up, 90deg pointing right, clockwise throughout — so the number you set is the number the stylesheet needs. The preview updates continuously as the angle drags, which is how you find the direction a design actually wants: not by reasoning about vectors but by watching the blend sweep until it settles. Stop positions are fixed at the extremes for the pure two-color case — the hard-stop and multi-stop tools open up interior positioning when a gradient needs more architecture.\n\nThe workflow the tool is built for is the fast one: set two colors, sweep the angle, copy. It is the right instrument for the vast population of gradients that are exactly this — a button fill, a banner wash, a card background — and the wrong one for gradient work that needs three or more stops, radial geometry or conic sweeps; the specialized generators cover those. The gradient previewer accepts hand-written CSS for editing existing values, and the exporters go beyond CSS to SVG and canvas when the gradient must leave the browser.\n\nThe two-stop gradient is the workhorse of the family and the one most often done badly, usually by eye. Two problems recur. The first is banding: interpolation through sRGB can produce a dull, grey-brown middle on a saturated pair, which is the sign that the interpolation space should be a perceptual one — a nuance the preview makes visible and a hex guess never does. The second is angle, because the same pair at the same length reads as completely different lighting depending on whether the axis runs top to bottom or across the corner, and a few degrees of rotation often changes which end the eye reads as the light source. Trying three or four angles against real content, rather than the same swatch box, is what settles which one the composition actually wants.\n\nAs a css linear gradient maker it is the definition of scoped: a two color gradient tool with an angled gradient css output that is exactly honest — what the preview shows is what the copy produces, and nothing in between needs trusting.\n\nBuilding the blend from the palette rather than from the picker is the habit worth keeping, because a two-stop gradient assembled from two existing values inherits the palette's relationships instead of introducing a pair that has to be justified later. Test it at the size it will render, too: a band that looks smooth in a thumbnail can band visibly across a full-width hero.",
+    "intro": "Linear Gradient Generator builds a CSS background from ordered color stops and an angle. Its preview and copied declaration follow the current stop list.",
+    "content": "The linear gradient generator creates a CSS linear-gradient value from an ordered set of stops. Each row has a field labeled Stop followed by its number and a Position percentage slider. Angle controls the direction, and the CSS section shows a background declaration with Copy. This route uses the shared gradient builder’s CSS mode, so it does not display the SVG, canvas-code or PNG-download options exposed by other routes.\n\nBegin by setting Stop 1 and Stop 2 to complete three- or six-digit HEX colors, using either their text fields or native choosers. Position ranges from 0 to 100 percent. Move Angle from 0 through 360 degrees to rotate the direction. The preview updates with accepted changes without a Generate action. Add stop appends a random HEX color at 50 percent; when more than two stops exist, Remove is available for the individual rows.\n\nThe builder serializes each stop as its color string followed by its percentage, joins the ordered entries with commas, and wraps them in linear-gradient(angledeg, stops). Its CSS output prefixes background: and adds a semicolon. This operation constructs browser CSS rather than calculating a raster image’s intermediate pixels itself. It does not specify an alternate interpolation space, generate accessibility results or convert the colors into a coordinated palette before joining them.\n\nWorked example: set Stop 1 to #FF0000 at Position 0%, Stop 2 to #0000FF at Position 100%, and Angle to 90 degrees. Executing the actual gradientCSS function returns linear-gradient(90deg, #FF0000 0%, #0000FF 100%). The copied declaration is background: linear-gradient(90deg, #FF0000 0%, #0000FF 100%);. CSS’s 90-degree direction runs toward the right, so this is a red-to-blue horizontal example, not a two-color solid mix.\n\nThe source preserves row order and does not sort stops when you move their positions. Out-of-order percentages are therefore handed to the browser as written, where CSS stop-fixup rules determine the rendered result. Equal positions can form abrupt transitions rather than smooth blends. Adding a stop at 50 percent may place that percentage after a row currently at 100 percent; reorder positions deliberately if you want a conventional ascending sequence.\n\nThe tool retains at least two stop rows by showing removal only above that count. There is no drag-to-reorder list, position text input, repeating-gradient switch or transparent color field. Colors accept opaque HEX rather than rgb(), named colors or alpha HEX. An incomplete stop draft retains its previous accepted color while the error is visible. The native chooser’s exact interaction depends on the browser, but the serialized CSS always uses the current accepted stop values.\n\nCopy transfers the declaration without a selector, so paste it into the CSS rule for the intended element. The visible preview’s dimensions do not establish a downloaded image size, and this page has no image-download button. A gradient also needs its own text/readability review: two endpoint colors do not certify contrast at every position along the blend. There is no stored gradient history, undo stack or shared URL encoding the stop list; save the CSS before replacing settings when you need the exact result later.",
     "howTo": [
-      "Set the start and end colors in the two fields.",
-      "Drag the angle slider until the direction reads right in the live preview.",
-      "Copy the CSS line — it is the exact declaration the preview is rendering."
+      "Set the HEX values and Position percentages for the numbered stops.",
+      "Adjust Angle, using Add stop or Remove when needed and keeping row order in mind.",
+      "Press Copy in CSS to obtain the background declaration for your own selector."
     ],
-    "whenToUse": "Use this for the classic two-stop linear gradient. Use the multi-stop builder for interior positioning, the radial and conic generators for other geometries, and the hard-stop generator when the blend should be a crisp boundary instead. When the degree value itself needs explaining, the {{gradient-angle-calculator|gradient angle calculator}} spells the same angle in turns, radians and its nearest keyword; when a value already exists and you want to look at it without rebuilding it, the {{gradient-previewer|gradient previewer}} renders it, or pair it with the {{image-theme-generator|image theme generator}}, or pair it with the {{text-gradient-generator|text gradient generator}}.",
+    "whenToUse": "Use the linear builder for a direction across a surface. {{radial-gradient-generator|Radial Gradient Generator}} uses a centered circle instead, and {{conic-gradient-generator|Conic Gradient Generator}} arranges colors around an angle.",
     "faqs": [
       {
-        "q": "How do CSS gradient angles work here?",
-        "a": "As CSS defines them: 0deg points up, 90deg points right, and values increase clockwise. The slider and the output use the same convention, so the copied number is exact."
+        "q": "Does Linear Gradient Generator sort percentage stops automatically?",
+        "a": "The serialization preserves row order. Moving a stop past another percentage does not reorder its row."
       },
       {
-        "q": "Can I position the color stops?",
-        "a": "The pure two-stop version pins them at the extremes; for interior positions, the multi-stop builder gives each stop its own percentage."
+        "q": "Where is a newly added linear stop positioned?",
+        "a": "Add stop appends a random color with Position 50%. Check the full row sequence afterward because it may follow an existing 100% stop."
       },
       {
-        "q": "Why does the preview look slightly different from my site?",
-        "a": "If colors match and CSS matches, rendering matches — differences usually come from the surrounding surface or color profile. The copied declaration is standard CSS either way."
+        "q": "Can I download a PNG from this linear route?",
+        "a": "This route renders CSS output with Copy. It does not expose the shared builder’s separate PNG download mode."
       },
       {
-        "q": "Can I get the gradient as SVG or an image?",
-        "a": "The dedicated exporters output SVG, canvas code and PNG; this generator stays CSS-only by design."
-      },
-      {
-        "q": "Do the copied stops carry their positions?",
-        "a": "Yes — each stop is written out with an explicit percentage, so a two-stop ramp arrives as 0% and 100% rather than as bare colours. That makes the declaration easy to edit later: change a number and the stop moves without you having to add positions first."
+        "q": "Does copying linear CSS include an element selector?",
+        "a": "It copies a background declaration only. Place that declaration inside the rule for the element you intend to style."
       }
+    ],
+    "privacy": "The linear builder keeps its stop list and angle in page state. Its random added colors are generated locally; Copy writes the current CSS declaration without saving a gradient history.",
+    "keywords": [
+      "linear gradient generator"
     ]
   },
   {
     "slug": "radial-gradient-generator",
-    "keywords": [
-      "radial gradient generator",
-      "radial gradient css",
-      "circular gradient css",
-      "radial gradient code",
-      "generate radial gradient"
-    ],
-    "intro": "The radial gradient generator builds a circular gradient from a list of color stops and writes the finished CSS declaration, with the ramp running outwards from the centre.",
-    "content": "- The radial gradient generator keeps the shared gradient controls — a live preview, one row per stop with a colour field and a position slider, and the CSS panel underneath — and swaps the axis for a centre.\n- There is no angle slider, because a radial gradient has no direction to set: it radiates from a point rather than running along an axis.\n\nEverything else about the stops still applies, and their meaning is worth restating for this shape. The zero percent position is the centre, not the left edge, so the first stop is the colour at the middle of the circle and the last is the colour at the outer boundary. A two-stop ramp therefore reads as a vignette or a spotlight, while adding stops creates rings — three colours produce a centre, a middle band and an outer band, which is the quickest way to build a soft halo or a button that appears lit from within.\n\nWhat the output always contains is a circle. The shape keyword is fixed: the declaration opens with a radial gradient of a circle, and the ramp is scaled to reach the corners of the element's box, which is the default sizing the browser applies when nothing else is specified. That combination behaves sensibly in most cases and is not adjustable here — there is no way to request an ellipse, to place the origin away from the centre, or to choose a different sizing keyword such as closest-side. Those are all legitimate things to want, and each would need to be written by hand into the copied declaration.\n\nPosition is the other omission worth naming. A radial gradient's centre can be moved, and moving it is often the difference between a spotlight effect and a wash, but with the centre fixed there is no control for it. In practice the workaround is the same as for the shape: copy the declaration and add the position clause manually, which is a small edit to a value that is otherwise generated correctly.\n\nThe angle slider's absence has a useful side effect, which is that the stops become the only variable. With a linear gradient it is easy to blame the direction when the ramp does not look right; here the only things to adjust are the colours and their spacing, so the effect of moving a stop is much easier to learn. That makes this a good place to experiment with stop management for its own sake, separate from direction decisions.\n\nWhere radial gradients are the right choice is when the light source matters — a soft glow behind a logo, a spotlight on a hero section, a vignette that draws the eye towards the centre of an image, a subtle interior shading on a card. They also work as decorative background layers stacked behind other elements, where the circle's soft edge blends into whatever is beneath.\n\n- Limits: one circle at a fixed centre, no ellipse, no repeat, no interpolation-space control and no conic form.\n- Within those bounds it produces a correct radial gradient css declaration in one pass, with the stops placed by drag rather than by typing numbers.\n- For a glow or a vignette it is the shortest route from a colour pair to a pasteable circular gradient css; to generate radial gradient code for anything more elaborate, the copied declaration is the right place to edit.",
+    "intro": "Radial Gradient Generator emits a circular radial-gradient from ordered stops. Its center and shape are fixed by the current implementation rather than controlled by separate inputs.",
+    "content": "The radial gradient generator builds a CSS radial-gradient using the fixed circle shape. Stops determine its colors and percentage positions, and the preview renders the browser’s interpretation. This page does not offer radius, center-position or ellipse controls. The absence of an Angle section is intentional: the shared builder hides that control for radial output because the radial string it emits does not use an angle.\n\nEdit Stop 1 and Stop 2 using complete three- or six-digit HEX values or their native color choosers. Each row’s Position slider spans 0 through 100 percent. The preview and CSS update automatically after accepted changes. Add stop appends a random HEX at Position 50%, and Remove appears for each row when the list has more than two entries. There is no Generate button, drag-to-reorder handle or direct percentage text field in this route.\n\nThe method serializes stops in their existing row order as color plus percentage, joining them into radial-gradient(circle, stops). The CSS section includes a complete background declaration and Copy action. With no explicit center or size keyword beyond circle, browser CSS defaults determine the radial geometry. This is code generation: the tool does not itself sample intermediate pixels, interpolate in a selected perceptual color space or calculate where text would be readable over the result.\n\nWorked example: set Stop 1 to #FF0000 at 0% and Stop 2 to #0000FF at 100%. Running the actual gradientCSS function in radial mode returns radial-gradient(circle, #FF0000 0%, #0000FF 100%). The copied line is background: radial-gradient(circle, #FF0000 0%, #0000FF 100%);. Changing an angle argument in a direct helper call does not alter this radial string, confirming why the page supplies no angle control for it.\n\nThe stop percentages describe the radial gradient’s progression, not horizontal coordinates within the preview. Treating Position 50% as the middle of the page from left to right would describe a different geometry. Equal-position stops can create a ring-like hard transition rather than a soft blend. The serializer does not sort rows by their percentages, so out-of-order positions are passed through and browser CSS fixup can affect the visible result.\n\nAdditional stops are appended after existing rows, even though their default percentage is 50. Set positions deliberately after adding one if the preceding row is still at 100. Two is the minimum visible stop count. The Color fields remain opaque HEX-only controls; there is no alpha setting or repeating-radial-gradient switch. An invalid draft does not replace the last valid stop color, so check the field warning before assuming a new color reached the preview.\n\nCopy writes the declaration without a selector. The route does not download a raster image, export SVG or choose a print resolution. Its current preview box is a way to inspect the CSS rather than a guarantee that the same geometry will look identical at another element size. No contrast badges, saved radial history or undo list accompany the builder. Save the output text before replacing the stops, and evaluate any foreground text across the actual gradient rather than checking only one endpoint.",
     "howTo": [
-      "Set the stop colours — the zero percent stop is the centre of the circle.",
-      "Drag the position sliders to control how far each colour reaches from the middle.",
-      "Add further stops if the gradient needs rings rather than a simple ramp.",
-      "Copy the background declaration, adding a position clause by hand if the centre should move."
+      "Set numbered Stop colors and their radial Position percentages.",
+      "Use Add stop or Remove as needed, preserving a deliberate percentage order.",
+      "Copy the CSS background declaration and place it inside the intended element’s rule."
     ],
-    "whenToUse": "Use this when the effect should radiate — glows, spotlights, vignettes, interior shading. Use the linear gradient generator when the ramp should run across the element, or a conic tool when it should sweep around it. Where a radial gradient covers a large, soft area, the noise & grain texture generator is the direct antidote to the banding that shows in the widest part of the ramp, and wrapping several of these circles onto one surface is what the {{mesh-gradient-generator|mesh gradient generator}} does.",
+    "whenToUse": "Use radial output for a centered circular progression. {{linear-gradient-generator|Linear Gradient Generator}} exposes a direction angle, while {{conic-gradient-generator|Conic Gradient Generator}} sweeps colors around the center.",
     "faqs": [
       {
-        "q": "Why is there no angle control?",
-        "a": "Because a radial gradient radiates from a point rather than running along an axis, so it has no direction to set. The angle slider only exists on the linear and conic builders."
+        "q": "Why is there no Angle slider in the radial builder?",
+        "a": "Its output is radial-gradient(circle, …), and the helper does not use an angle for that mode. The shared builder therefore hides Angle."
       },
       {
-        "q": "What does the zero percent stop mean here?",
-        "a": "The centre. The first stop is the colour at the middle of the circle and the last is the colour at the outer boundary, so a two-stop ramp reads as a vignette."
+        "q": "Can I move the radial gradient center with a control?",
+        "a": "The route has no center or radius input. Browser CSS defaults apply to the emitted circle declaration."
       },
       {
-        "q": "Can I move the centre or make it an ellipse?",
-        "a": "Not from the interface — the shape is fixed to a circle at the centre. Both changes are a small manual edit to the copied declaration."
+        "q": "Does a radial Position percentage refer to the image’s x coordinate?",
+        "a": "It refers to progression along the radial gradient, not a left-to-right coordinate in the preview box."
       },
       {
-        "q": "How do I get rings instead of a smooth ramp?",
-        "a": "Add stops. Three colours produce a centre, a middle band and an outer band, and placing two stops at the same position creates a hard-edged ring."
-      },
-      {
-        "q": "Does the ramp run out to the edge of the box or past it?",
-        "a": "Past the nearest edge. With no sizing keyword the browser scales the circle to reach the farthest corner, so a two-stop radial still has colour in the corners rather than fading out along the short side."
+        "q": "Can the radial tool emit an ellipse or repeating rings automatically?",
+        "a": "It emits the fixed circle form and has no ellipse or repeating-gradient mode. Equal stop positions can still create abrupt transitions in the copied CSS."
       }
+    ],
+    "privacy": "Radial stop edits are local working state in the page, and random added colors require no lookup service. Copy transfers the declaration to the clipboard rather than storing previous radial designs.",
+    "keywords": [
+      "radial gradient generator"
     ]
   },
   {
     "slug": "conic-gradient-generator",
-    "keywords": [
-      "conic gradient generator",
-      "conic-gradient css",
-      "conic gradient with color stops",
-      "angular gradient generator"
-    ],
-    "intro": "The conic gradient generator builds a gradient that sweeps around a centre point, with editable color stops, a from-angle control and copy-ready CSS output.",
-    "content": "- The conic gradient generator builds the gradient that travels around a point instead of across a box.\n- The controls are the shared set with one addition: a live preview, a stop list with a position slider per colour, an angle that decides where the sweep begins, and the finished CSS with a copy button.\n- Two stops are in place to begin with; more can be added, and a stop can be removed once more than two remain.\n- Between them, the simplest two-tone disc and a multi-band ring are both a few clicks away.\n\nThat circular behaviour is what makes conic different from its linear and radial relatives, and it changes what a stop position means. In a linear gradient a percentage is a distance across the element; in a conic gradient it is a fraction of the full turn, so fifty percent sits on the opposite side of the centre from zero, and one hundred percent arrives back where the sweep started. Reading the preview with that in mind makes the stop sliders predictable rather than fiddly, and it is why a two-stop conic looks like two halves rather than a smooth blend from one edge to another.\n\nThe from-angle control rotates where the sweep begins. It is set to ninety degrees by default, and dragging it moves the whole gradient around the centre without changing the colours or the spacing between them, which is how you aim the transition at a particular corner or line it up with a layout. The generated declaration takes the form of a background using a conic-gradient function with the angle first and the stop list after it, so the angle and the stops are the only two things in the output.\n\nOne consequence of the geometry is worth planning for. Because zero and one hundred percent occupy the same point on the circle, a two-stop gradient has a hard seam where the second colour meets the first. Adding a third stop at one hundred percent using the first colour closes the loop and produces a continuous ring, which is the standard fix and the reason loop-based conics usually have one more stop than you might expect. Conversely, deliberately leaving a seam is how you get a two-tone disc.\n\nBecause stop positions are independent sliders, unequal spacing and hard bands are both available. Placing two stops at the same position produces an abrupt edge rather than a blend, which is the approach behind segmented discs: a pie-chart style ring is a conic gradient with pairs of stops sharing positions. That makes this tool useful beyond decoration, since a quick segmented backdrop or a progress disc can be built here and copied out as a single declaration rather than assembled as markup.\n\nA few practical notes about the output. The CSS is emitted as a background declaration and uses the standard function with an angle and a percentage-positioned stop list, so it drops into a stylesheet, a styled component or an inline style without alteration. Everything is computed from the stops you have set, and the preview updates as you drag, so tuning is a matter of watching rather than guessing. There is no export beyond the declaration itself, which keeps the tool focused on getting the gradient right rather than on packaging it.\n\nUsed as a conic gradient generator it is fast and exact: set two stops for a disc, add a closing stop for a ring, drag the from-angle until the seam sits where it should, then copy the conic-gradient CSS straight into a stylesheet. For anything that needs an angular gradient generator — colour rings, segmented charts, decorative sweeps built from a conic gradient with color stops — the preview and the emitted declaration together are usually all you need.",
+    "intro": "Conic Gradient Generator arranges ordered color stops around a center. Angle supplies the starting rotation, while Position controls each stop’s progress through the sweep.",
+    "content": "The conic gradient generator emits CSS conic-gradient code using the shared stop editor. Its preview is a color sweep around the element’s center rather than a horizontal blend or a circular transition outward from a center. The controls include numbered Stop fields, Position percentage sliders, Add stop and Angle. The CSS section supplies Copy for a background declaration representing those current settings.\n\nSet Stop 1 and Stop 2 with opaque three- or six-digit HEX values or their native chooser squares. Position ranges from 0 to 100 percent, and Angle spans 0 to 360 degrees. Accepted edits update the preview and code automatically. Add stop appends a random color at 50 percent. When more than two rows exist, Remove can delete an individual row. There is no separate Generate button or drag handle for rearranging stops.\n\nThe formatter joins the current rows as color-and-percentage pairs and wraps them in conic-gradient(from angledeg, stops). Its Copy value adds background: before the function and a semicolon afterward. Percentages represent progression around the conic sweep, with a full turn corresponding to 100 percent. The function has no explicit at-center coordinate in its output, so this route does not let you move the center with a control.\n\nWorked example: choose Stop 1 #FF0000 at 0%, Stop 2 #0000FF at 100%, and Angle 90 degrees. Running gradientCSS in conic mode gives conic-gradient(from 90deg, #FF0000 0%, #0000FF 100%). Copy returns background: conic-gradient(from 90deg, #FF0000 0%, #0000FF 100%);. This checked serialization includes the starting rotation and the exact ordered stop list; it does not output a radial-gradient or encode a wedge chart’s data values.\n\nWhen the beginning and ending colors differ, a visible seam can occur where the sweep completes its turn. If you want matching colors at both ends, set those endpoints deliberately; the tool does not add a seam-hiding stop. Likewise, equal stop positions can form abrupt boundaries rather than soft transitions. No repeating-conic-gradient option, wedge-count control, center selector or interpolation-space dropdown appears in this implementation.\n\nThe editor preserves row order instead of sorting by percentage. A newly appended 50-percent row can follow an existing 100-percent row, so inspect positions after adding a stop. Out-of-order values remain in the CSS and are interpreted through the browser’s stop-fixup behavior. Three- and six-digit HEX are the supported input forms; alpha HEX, color names and functional CSS color expressions do not commit through the stop fields. Draft errors retain the preceding accepted stop color.\n\nPaste the copied declaration inside a selector for the element you want to style. This route has no image download, SVG exporter or automatic chart labels. It also does not test the contrast of text crossing different angular regions, nor whether colors are distinguishable as data categories. The preview’s size is not an export resolution. Current settings are not stored as a design history or shareable URL, so save the CSS before changing the list if you need to reproduce a particular sweep later.",
     "howTo": [
-      "Set the starting angle with the Angle slider.",
-      "Set each stop's colour and position, using Add stop and Remove to edit the list.",
-      "Watch the preview repaint as the stops change.",
-      "Copy the background declaration from the CSS panel."
+      "Set the numbered Stop HEX colors and Position percentages.",
+      "Adjust Angle and add or remove stops while checking their row order.",
+      "Copy the CSS declaration and place it in your chosen element’s rule."
     ],
-    "whenToUse": "Use this generator for any gradient that sweeps around a centre point: rings, discs, segmented charts and angular decoration. Use the linear or radial generator when the gradient should run across or outward instead. When the job is placing the boundaries rather than aiming the sweep, the gradient color stop editor turns the same stop maths into sliders, and a value you have written yourself can be checked in the {{gradient-previewer|gradient previewer}} — conic gradients included.",
+    "whenToUse": "Choose a conic sweep for colors around a center. {{radial-gradient-generator|Radial Gradient Generator}} changes color outward, while {{linear-gradient-generator|Linear Gradient Generator}} exposes a directional blend.",
     "faqs": [
       {
-        "q": "How is a conic gradient different from a linear one?",
-        "a": "It sweeps around a centre point rather than across the element, so stop percentages are fractions of a full turn rather than distances across the box."
+        "q": "What does Position 100% mean for a conic stop?",
+        "a": "It marks the end of one complete progression around the sweep, rather than an x coordinate across the preview."
       },
       {
-        "q": "Why is there a visible seam in my gradient?",
-        "a": "Zero and one hundred percent are the same point on the circle, so the last colour meets the first. Add a stop at one hundred percent using the first colour to close the loop."
+        "q": "Can I move the conic center from this page?",
+        "a": "The emitted function has no editable center coordinate. The route exposes stop positions and starting Angle only."
       },
       {
-        "q": "What does the angle control do?",
-        "a": "It sets where the sweep begins, rotating the whole gradient around its centre without altering the colours or the distances between stops."
+        "q": "Why can the conic preview have a seam?",
+        "a": "If the first and last colors differ, the completed turn joins different endpoints. The generator does not insert a matching endpoint automatically."
       },
       {
-        "q": "Can I make a segmented disc instead of a smooth blend?",
-        "a": "Yes. Place two stops at the same position to create an abrupt edge rather than a transition, which is how a pie-chart style ring is built."
-      },
-      {
-        "q": "Can I build a pie chart with unequal sectors?",
-        "a": "Yes — every sector is a pair of stops sharing a boundary position, and the spacing between the pairs is free, so unequal slices are just uneven gaps. The percentages have to be worked out from the data first, since the sliders take numbers rather than values."
+        "q": "Does the conic editor create chart labels or data wedges?",
+        "a": "It serializes color stops into CSS. It has no data-series input, value-to-angle calculation or chart-label generator."
       }
+    ],
+    "privacy": "Conic stop values and the starting angle are held as working state in the page. Copy transfers the CSS declaration; no generated-sweep history is saved by this component.",
+    "keywords": [
+      "conic gradient generator"
     ]
   },
   {
@@ -283,42 +262,35 @@
   },
   {
     "slug": "css-gradient-animation-generator",
-    "keywords": [
-      "css gradient animation generator",
-      "animated gradient css",
-      "css animated background",
-      "gradient animation css"
-    ],
-    "intro": "The CSS gradient animation generator produces a complete keyframes-plus-class snippet for a drifting three-colour animated gradient background, with the running animation previewed above the code.",
-    "content": "The CSS gradient animation generator is a two-part page: a panel with a live animated gradient, and a card holding the entire snippet that produces it. Copying that card gives you a @keyframes shift rule and a .animated-bg class, ready to paste into a stylesheet. There are no inputs — the colours, angle, duration and easing are fixed — so the preview and the code are guaranteed to match, which is the point of showing them side by side.\n\n- The class declares a three-stop linear gradient at 270 degrees, running blue through purple to red, and then sets background-size to 600 percent in both directions.\n- At that size the gradient is far larger than the element it paints, so only a slice of it is visible at any moment.\n- The keyframes then animate background-position from 0 percent to 100 percent and back, sliding the visible window across the oversized gradient.\n- That is what produces the sense of colours drifting past rather than the element changing colour.\n- Nothing in the snippet changes colour: the same three stops slide across the element, which is why the effect reads as movement rather than as a state change.\n\nUsing it is a two-step job: copy the block and paste it into a stylesheet, then add the class name to whichever element should carry the effect. Because the animation lives in a class rather than an inline style, any element that receives animated-bg inherits the whole effect, which makes it easy to give a hero banner, a card header or a loading placeholder a css animated background without duplicating declarations.\n\n- If the animation should carry your own brand colours, this page will not accept them.\n- The gradient, angle, duration and easing are all fixed in the emitted snippet, so any variation starts with an edit to the copied CSS.\n- The workable route is to generate the static gradient you want and reuse only the background-size and keyframes from this snippet around it.\n- The timing is a deliberately slow drift at 12 seconds, ease, infinite; shortening it reads as motion rather than ambience, and stretching it much further reads as static.\n\nWhere it belongs is behind content that is allowed to be decorative: hero sections, empty states, marketing panels. It is a poor choice directly behind body text, and worth avoiding in any interface that needs to hold attention on a task. Continuous animation also costs paint work, so the larger the element, the more it shows up in performance profiles.\n\nFinally, the snippet carries no accessibility guard. The CSS is a gradient animation, so it is exactly the kind of motion a prefers-reduced-motion query exists for, and you should wrap the animation property in a media query that disables it for people who ask for reduced motion. With that addition — and a decision about whether the drifting gradient suits the surface — this is the fastest way to get animated gradient css into a page, complete with the gradient animation css keyframes that make it move.",
+    "intro": "CSS Gradient Animation Generator provides a fixed moving-background example. Copy exports its keyframes and .animated-bg rule without color, duration or easing controls.",
+    "content": "The css gradient animation generator is a fixed template with a moving gradient preview and a CSS panel. It has no interactive color fields, duration slider, direction selector or stop editor. The word generator refers to supplying a reusable code example here, rather than building a custom animation from inputs. The page’s only output action is Copy beneath the displayed stylesheet text.\n\nThe template uses a linear gradient at 270 degrees with colors #3B82F6, #A855F7 and #EF4444. Its background size is 600% by 600%, larger than the element’s visible box. The animation named shift moves the background position over twelve seconds with ease timing and infinite repetition. The preview uses those same colors, size and animation settings, together with an inline keyframes definition for the named animation.\n\nThe keyframes set background-position to 0% 50% at the beginning, 100% 50% at the halfway point, and 0% 50% at the end. This means the position travels out and returns within one complete cycle. It does not rotate the hue, alter color-stop values or animate an element’s opacity. The copied text includes a class rule .animated-bg that applies the gradient, enlarged background and animation to an element using that class.\n\nWorked example: copy the page’s unchanged CSS. Executing its actual source expression yields a shift keyframes block with those three positions and .animated-bg containing background: linear-gradient(270deg,#3B82F6,#A855F7,#EF4444); background-size:600% 600%; animation: shift 12s ease infinite;. That is the complete fixed example produced by this implementation. There is no input you can set to make the page generate a different duration or a red-to-blue pair instead.\n\nTo use the template, retain both the keyframes and the class rule, and apply animated-bg to an element with visible dimensions. The component’s preview height does not become a copied CSS height declaration. If your project already uses an animation named shift or a class named animated-bg, review naming before inserting the snippet because the output does not namespace those identifiers. Copying the class without its referenced keyframes leaves the animation definition incomplete.\n\nThe output does not include a reduced-motion media query, pause control, focus behavior or a static fallback for users who prefer less movement. Review those requirements in the consuming project rather than assuming this short example handles them. It also performs no text contrast analysis across the moving background. A foreground that is readable on one visible region can need review as another part of the gradient moves behind it.\n\nThis route does not download video, GIF or raster frames, record the animation, or export SVG. Its preview is a browser-rendered background, and the copied artifact is stylesheet text. No seed, saved template history or customized state exists because the code remains constant. If you need different colors or timing, edit the copied stylesheet in your own project or use a separate stop builder for a static gradient; the controls to make those changes are not present on this page.",
     "howTo": [
-      "Copy the CSS block from the card under the preview.",
-      "Paste it into a stylesheet — it brings both the @keyframes rule and the .animated-bg class.",
-      "Add the class to the element that should carry the animated background.",
-      "Wrap the animation property in a prefers-reduced-motion query if the effect is decorative."
+      "Inspect the fixed moving-background preview and CSS panel.",
+      "Press Copy to obtain both shift keyframes and the .animated-bg rule.",
+      "Add the stylesheet to your project and apply the class to a sized element, reviewing naming and motion preferences there."
     ],
-    "whenToUse": "Use this when you want a ready-made drifting gradient and are happy with its fixed palette and timing. Use the linear or radial gradient generators when you need your own colours and will add the animation yourself. Where the drift has to exist without CSS animation — an email header, a slide background, a static mock — the CSS gradient to image exporter writes a gradient of your own out as a PNG, and a hand-edited version of the snippet's background value can be checked in the {{gradient-previewer|gradient previewer}} before it goes back into the keyframes.",
+    "whenToUse": "Use this route for a ready-made animation template. {{linear-gradient-generator|Linear Gradient Generator}} allows static stop and angle editing; {{text-gradient-generator|Text Gradient Generator}} supplies a static text treatment.",
     "faqs": [
       {
-        "q": "Can I change the colours or the speed?",
-        "a": "Not on this page. The gradient, angle, duration and easing are fixed in the emitted snippet. Edit the copied CSS afterwards, or generate the gradient you want separately and reuse only the background-size and keyframes."
+        "q": "Where is the duration slider in this animation generator?",
+        "a": "There are no editing controls. The copied template fixes the cycle at 12 seconds with ease timing and infinite repetition."
       },
       {
-        "q": "Why does the snippet set background-size to 600%?",
-        "a": "It makes the gradient far larger than the element, so animating background-position slides a visible window across it. Without the enlarged background size, the position change would have nothing to move across."
+        "q": "Does the animation change its color-stop values over time?",
+        "a": "The colors remain fixed while background-position moves from one side to the other and back."
       },
       {
-        "q": "How do I apply it to an element?",
-        "a": "Paste the block into your stylesheet and add the class animated-bg to the element. The keyframes rule is global; the class is what carries the background and the animation."
+        "q": "Does Copy include the preview’s height?",
+        "a": "The stylesheet includes gradient, background size, animation and keyframes, but no element height. Give the consuming element its own dimensions."
       },
       {
-        "q": "Is there a reduced-motion guard?",
-        "a": "No. The emitted CSS animates unconditionally, so if the effect is decorative you should add a prefers-reduced-motion media query that turns it off."
-      },
-      {
-        "q": "What happens if I paste the snippet twice?",
-        "a": "It duplicates the same @keyframes shift rule. CSS tolerates that — the definitions are identical, so the later one wins — but the tidier deployment is to paste the block once and put the animated-bg class on every element that should carry the effect."
+        "q": "Is reduced-motion handling included in the template?",
+        "a": "The source emits no prefers-reduced-motion rule or pause mechanism. The consuming project must address its motion requirements separately."
       }
+    ],
+    "privacy": "This page’s animation code is an embedded constant rather than submitted user input. Copy puts that stylesheet text on the clipboard; the component does not record preview frames or save customized animations.",
+    "keywords": [
+      "css gradient animation generator"
     ]
   },
   {

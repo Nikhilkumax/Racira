@@ -160,43 +160,35 @@
   },
   {
     "slug": "image-recolor-tool",
-    "keywords": [
-      "image recolor tool",
-      "recolor an image",
-      "tint an image one color",
-      "monochrome image tint",
-      "change image color online"
-    ],
-    "intro": "The image recolor tool repaints an entire photo in one color, keeping its brightness detail while replacing every hue with a single tint you choose.",
-    "content": "The image recolor tool takes an uploaded image and a tint colour and rebuilds the picture as a single-hue monochrome. Drop a file onto the upload area, choose a tint, and the canvas beside the controls redraws immediately. Change the tint and it redraws again; Replace image clears the file. There are no other settings, because there is no second colour involved.\n\n- The transformation is the same family as a duotone, with one end of the gradient removed.\n- Each pixel's brightness is computed from its original colour, and that brightness is then used to scale the tint.\n- The result is that white areas become exactly the tint colour, black areas stay black, and every mid-tone becomes a darker version of the tint.\n- The hue of the original image is discarded completely — two photographs of the same subject will come out with identical colouring if their brightness patterns agree.\n\nThe most useful consequence of that formula is a rule for choosing the tint. Because the brightest pixels are painted with the tint at full strength, the tint defines the ceiling of the image's brightness: nothing in the result can be lighter than the tint itself. Choose a deep navy and the whole picture darkens, including anything that was bright; choose a pale yellow and it brightens. That single sentence explains most of the surprising results people get from this kind of tool, and it is the reason a mid-tone tint reproduces the original's overall weight most faithfully.\n\nA second property, visible only in comparison, is that this tool works at the image's native resolution. The canvas is sized to the file rather than downsampled first, so fine detail survives — a useful distinction from the duotone generator in this domain, which caps its working size for responsiveness. The trade is that very large files take longer to process on every tint change.\n\nThe obvious uses are making a set of mismatched images look deliberate — to recolor an image set with one brand colour so the differences in native colouring disappear — and pushing an image back so it works as a background behind text. The same formula gives the classic monochrome image tint, where a photograph is reduced to a single hue so that composition and contrast become the subject rather than colour. It is also a quick way to see an image's structure, because removing the hue leaves only form and contrast, which is often the fastest check on whether a composition works.\n\nTwo limits are worth stating.\n\n- The transparency channel is left untouched, so a PNG with soft edges keeps them, which is usually what you want and occasionally surprising when a mostly transparent image recolours unevenly.\n- And there is no export: the result is drawn on a canvas with no download button, so the route to keeping it is to save the canvas from the browser or reproduce the effect at full resolution in an image editor.\n\nCompared with its neighbours, this is the simplest option in the group — one tint, no second colour, no tonal mapping to arrange. Where the duotone generator maps brightness between two chosen colours, this maps it between black and one colour, which is the classic monochrome approach. If the goal is to tint an image one color so that a set of photographs finally look like they belong together, or to change image color online without installing anything, one upload and one colour is the whole workflow.",
+    "intro": "Image Recolor Tool maps source brightness toward Tint color. It processes the local canvas without region selection or a downloadable recolored-file control.",
+    "content": "The image recolor tool applies a single tint across an uploaded image by preserving a brightness-like fraction rather than the original hue. Its control after upload is Tint color, with Replace image to choose another file. The result is a processed canvas. The operation is not selective object replacement, an AI segmentation task or a CSS overlay layer drawn on top of unchanged image pixels.\n\nUse Drop an image here, or click to upload and choose a browser-decodable image. The dropzone validates the first file as an image before passing it to the component. Enter a complete three- or six-digit HEX in Tint color or use its native chooser. The effect reruns when the accepted tint or source changes. There is no Apply button, tolerance slider, mask editor, intensity control, Copy button or image-download action on this route.\n\nThe processing canvas uses the source image’s decoded dimensions rather than the reduced palette-extraction sample. It draws the original image, reads its RGBA bytes and computes a fraction for each pixel: (0.299 red plus 0.587 green plus 0.114 blue) divided by 255. Each output RGB channel is the corresponding Tint color byte multiplied by that fraction. Assigning into the clamped byte array rounds the channel value, and the alpha byte is left unchanged.\n\nWorked example: set Tint color to #FF0000 and load a small opaque image with one white pixel and one black pixel. Executing the actual ImageRecolor effect changes white to RGB(255, 0, 0) and keeps black at RGB(0, 0, 0), with both alpha bytes still 255. White has fraction one and black has fraction zero. These checked outputs show that choosing red does not replace every pixel with solid red regardless of source brightness.\n\nThe weighted fraction uses encoded RGB bytes and is not the gamma-linearized WCAG relative-luminance calculation. Original colors with equal weighted fractions map to the same tinted RGB, so hue information is deliberately discarded. With Tint color black, all output RGB values become black while retaining transparency. With a white tint, the RGB output becomes a weighted grayscale image rather than a restoration of the original color photograph.\n\nThere is no automatic selection of the foreground object or protection of a background region. Every pixel read by the loop participates, including pixels belonging to text or scenery. Large decoded images use proportionally larger canvas memory, and the interface supplies no crop, zoom or downscale control for this operation. File decoding and canvas processing depend on browser support for the source image. The original file itself is not overwritten.\n\nThe processed canvas is a preview, with no built-in save or download workflow. The component also does not calculate contrast over the recolored picture or determine whether important visual distinctions survive. Inspect the actual use case across bright and dark areas. An unfinished Tint color draft leaves the previous accepted tint active with a field error. No recoloring history or undo collection is stored, so record the source and tint separately if you want to reproduce the treatment in another session or application.",
     "howTo": [
-      "Drop an image onto the upload area.",
-      "Choose the tint colour — remember that the brightest parts of the image take the tint at full strength.",
-      "Adjust the tint until the overall brightness feels right.",
-      "Save the canvas from the browser, or reuse the tint at full resolution in an image editor."
+      "Load the image whose brightness you want to map to a tint.",
+      "Set Tint color and inspect both bright and dark regions of the updated canvas.",
+      "Use Replace image for another source; record the tint manually because this preview has no export control."
     ],
-    "whenToUse": "Use this when a photograph needs to be rendered in a single hue — brand-consistent imagery, background treatments, or unifying a set of mismatched pictures. Use the duotone generator when two colours should map the tonal range instead of one. The {{duotone-generator|duotone generator}} maps the image between two chosen tones rather than tinting with one, and the {{color-replacer|color replacer}} swaps a single target colour instead of tinting every pixel.",
+    "whenToUse": "Use one-tint mapping for brightness-weighted recoloring. {{duotone-generator|Duotone Generator}} maps between two endpoints, while {{overlay-color-generator|Overlay Color Generator}} previews a separate CSS blend layer. This differs from {{color-replacer|Color Replacer}}, which matches a target color by channel tolerance.",
     "faqs": [
       {
-        "q": "Does any of the original colour remain?",
-        "a": "No. Only brightness survives; every pixel is repainted with the tint at an intensity set by its original lightness."
+        "q": "Does Tint color replace every pixel with the exact selected HEX?",
+        "a": "Each tint channel is multiplied by the source pixel’s weighted brightness fraction. Only a white source pixel reaches the full tint bytes."
       },
       {
-        "q": "Why did the whole image get darker?",
-        "a": "Because the brightest pixels are painted with the tint at full strength, so nothing can be lighter than the tint itself. A darker tint darkens everything."
+        "q": "Does Image Recolor preserve alpha?",
+        "a": "The processing loop rewrites RGB channels and retains each original alpha byte."
       },
       {
-        "q": "How is this different from the duotone generator?",
-        "a": "A duotone maps brightness between two chosen colours. This maps it between black and one colour, and it also processes at the image's native resolution rather than downsampling first."
+        "q": "Can this recolor only a selected object?",
+        "a": "The component has no mask, region selector or object segmentation. It applies the mapping across the full decoded canvas."
       },
       {
-        "q": "How do I save the result?",
-        "a": "There is no download button. Save the canvas through the browser, or note the tint and apply the same effect at full resolution elsewhere."
-      },
-      {
-        "q": "How do I choose the tint colour?",
-        "a": "Pick the tint that the brightest parts of the image should become, because each pixel is multiplied by the tint in proportion to its own luminance — a mid-tone pixel lands roughly halfway between black and the tint, so the tint reads darkest wherever the image was darkest."
+        "q": "Is there a built-in recolored-image download?",
+        "a": "This route displays a processed canvas and Replace image. It does not expose a save or download action."
       }
+    ],
+    "privacy": "The selected file is decoded locally and its canvas RGB bytes are remapped in the page. This recolor component does not upload or overwrite the source file, store treatment history or provide a clipboard/export operation.",
+    "keywords": [
+      "image recolor tool"
     ]
   },
   {

@@ -175,7 +175,7 @@ export function rgbToHex(r: number, g: number, b: number): string {
 }
 
 export function contrastRatio(a: string, b: string): number {
-  return Math.round(wcagContrast(a, b) * 100) / 100;
+  return wcagContrast(a, b);
 }
 
 export interface WCAGResult {

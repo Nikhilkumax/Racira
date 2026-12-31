@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmtTrim } from "../ui";
@@ -79,7 +80,7 @@ export default function ContrastTextChecker() {
           />
         </FormGrid>
         <ResBox>
-          <Res name="ratio" label="Contrast ratio" value={Number.isFinite(ratio) ? `${fmtTrim(ratio, 2)} : 1` : "—"} />
+          <Res name="ratio" label="Contrast ratio" value={Number.isFinite(ratio) ? `${formatContrastRatio(ratio)} : 1` : "—"} />
           <Res name="size" label="Text classification" value={large ? "Large text" : "Normal text"} />
           <Res
             name="lum"
@@ -119,7 +120,7 @@ export default function ContrastTextChecker() {
           </label>
         </div>
         <div className="mt-3 rounded-lg border border-border bg-card/40 p-3 font-mono text-xs text-muted-foreground">
-          {fgNorm ?? "invalid"} on {bgNorm ?? "invalid"} · {Number.isFinite(ratio) ? `${fmtTrim(ratio, 2)}:1` : "—"} ·{" "}
+          {fgNorm ?? "invalid"} on {bgNorm ?? "invalid"} · {Number.isFinite(ratio) ? `${formatContrastRatio(ratio)}:1` : "—"} ·{" "}
           {toHex(fgRgb ?? { r: 0, g: 0, b: 0 })} / {toHex(bgRgb ?? { r: 255, g: 255, b: 255 })}
         </div>
       </Panel>

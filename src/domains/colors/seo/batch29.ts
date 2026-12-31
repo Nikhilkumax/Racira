@@ -185,44 +185,37 @@ export const SEO_BATCH_29: Record<string, ToolSeo> = {
   },
 
   "color-matching-game": {
+    privacy: "The deck, current reveals, matched indices and attempt count remain in component memory. This game does not submit scores or save board history; its pending timer is canceled on restart and unmount.",
     keywords: [
       "color matching game",
-      "match color pairs game",
-      "memory card color game",
-      "color matching practice",
-      "find matching colors",
     ],
     intro:
-      "The color matching game deals twelve face-down cards built from six colours and asks you to clear the grid by turning over matching pairs.",
+      "Color Matching Game hides twelve color cards in six pairs. Reveal two at a time, track Pairs found and Flips, and start over with Reshuffle or Play again.",
     content:
-      "Each round deals twelve cards from six colours: the six are generated at a fixed lightness and chroma with random hues, each is duplicated into a pair, and the twelve are shuffled across the grid. Face-down cards are empty bordered squares and a face-up card shows its colour, so the grid gives nothing away until a card is turned.\n\nThe rules are the ones the shape implies. Two cards can be open at a time; turning the second one counts as a flip, and if the two colours match, the pair stays face up after a brief pause. If they do not match, both turn back down again about seven-tenths of a second later, which is long enough to register the colours and short enough to keep the round moving.\n\nThe progress panel keeps two figures. Pairs found counts cleared pairs out of six, and Flips counts the attempts — the number that actually measures how well the round went, since a pair found in the first few flips says more than the fact of clearing the grid eventually. Both reset when a new deal is made.\n\nWhere the game is more than a distraction is in the hue set it deals. Six colours at the same lightness and the same chroma differ only by hue angle, and with random hues drawn from the full circle it is entirely possible to get two greens and no yellow — so the practical skill is holding a shade in memory long enough to match it against one that looks similar but is not identical. That is the same judgement an interface asks for when two near-identical accent colours have to be told apart.\n\nThe button below the figures reshuffles at any time and reads Play again once all six pairs are cleared, so a finished round can be restarted without hunting for a control. There is no timer, no score attached beyond the flip count, no difficulty setting and nothing stored between visits.\n\nPlaying a few rounds is also a reasonable check on a palette that has gone stale. Colours that can be told apart comfortably in a design file are sometimes revealed here as near-identities — two greens a few degrees apart will cost extra flips, and a set that produces them is a set that will produce unreadable charts later. Read that way the color matching game is more than a break in the work: it is a quick, if indirect, test of whether a palette's colours are actually distinguishable, and a match color pairs game is a pleasant way to discover that they are not.\n\n- Limits: six pairs, twelve cards, random hues each deal, a flip counter and nothing else — no timer, no best score, no hint, no difficulty.\n- As a color matching practice game it is a memory card color game with an honest count, and for anyone who wants to find matching colors under time pressure there is deliberately no clock here at all.",
+      "The color matching game presents twelve hidden cards under Match the pairs. Six generated color values are each duplicated, then their card entries are shuffled into a grid. Clicking a hidden card reveals its solid color, and clicking another compares the two values. Progress reports Pairs found out of six and Flips. The game is a browser activity, not a clinical assessment of vision, a standardized memory score or a way to certify color discrimination.\n\nChoose two different unmatched cards. After the second reveal, further flips are blocked until the pair is resolved. Identical color strings become a matched pair after 350 milliseconds and stay visible. A mismatch hides both cards after 700 milliseconds. Clicking an already open or matched card is ignored. There is no keyboard-answer text field, adjustable difficulty, visible countdown timer or per-card Copy button in this component.\n\nFlips increases once when a second card completes an attempt, not once for every individual reveal. The first card of an attempt does not increment it. Pairs found is half the number of matched card indices. Matching uses equality of the generated HEX strings rather than a similarity score, nearest color name or a tolerance setting. Two colors that look close but have different values do not count as a pair.\n\nWorked example: in a controlled board, cards at indices 0 and 1 both contain #FF0000. Execute the actual flip handlers for those two cards. Flips becomes 1; after the 350-millisecond callback, Pairs found becomes 1 / 6 and both indices remain matched. This checked example uses known card contents to verify scoring. The ordinary page does not display indices or offer a field for requesting that exact board arrangement.\n\nReshuffle deals a new twelve-card board, clears the open and matched indices, and resets Flips to zero. It first cancels any pending resolution timeout, so an old match cannot mark cards on the new board and an old mismatch cannot hide newly opened cards. Leaving the component also cancels its pending timeout. These cleanup paths apply whether the two currently revealed cards match or differ; restarting does not need to wait for either delay.\n\nOnce all six pairs are found, the same restart control reads Play again instead of Reshuffle. There is no win animation, elapsed-time record, leaderboard or stored best score. Generated colors request OKLCH lightness 0.62 and chroma 0.17 with independently selected integer hue angles, then convert to sRGB HEX. Duplicate base draws are possible, so more than two cards can share a color. Any two currently unmatched cards with identical strings can then form a pair.\n\nThe shuffle uses randomized sorting rather than claiming a statistically uniform distribution. Gamut clipping and nearby hue draws can also produce colors that are difficult to distinguish on a particular display. The activity does not adjust for individual color-vision differences or screen calibration. Its score describes the current board only. No card layout or progress history is saved, so a fresh visit or restart begins another working game. Use the explicit restart button when changing boards rather than assuming a previous attempt’s card locations will remain valid.",
     howTo: [
-      { step: "Turn over one card to reveal its colour." },
-      { step: "Turn a second card; a matching pair stays face up, a mismatch turns both back down." },
-      { step: "Clear all six pairs, then press Reshuffle or Play again for a new deal." },
+      { step: "Reveal two different hidden cards and wait for their match or mismatch resolution." },
+      { step: "Continue pairing identical colors while reading Pairs found and the two-card-attempt Flips counter." },
+      { step: "Use Reshuffle to reset immediately, or Play again after all six pairs are matched." },
     ],
     whenToUse:
-      "Use this as a light way to practise distinguishing near-identical hues, or as a break between palette work. Use the colour memory test when the question is recall of a single shade, or the naming challenge when the vocabulary is what needs testing. For the neighbouring steps, see the {{daily-color-generator|daily color generator}} and the {{color-of-the-year-browser|color of the year browser}}.",
+      "Use the game for informal pair matching. {{color-blindness-simulator|Color Blindness Simulator}} offers separate algorithmic previews, while {{random-color-generator|Random Color Generator}} shows generated colors without a hidden-card task.",
     faqs: [
       {
-        q: "How many cards and colours are there?",
-        a: "Twelve cards built from six colours, each duplicated into a pair and shuffled. Pairs found counts up to six.",
+        q: "Does Flips count each card click?",
+        a: "It increases once for each completed two-card attempt. Revealing just the first card does not increment the counter.",
       },
       {
-        q: "What are the six colours?",
-        a: "They are generated fresh each deal at a fixed lightness and chroma with random hues, so two deals rarely produce the same set and similar hues can appear together.",
+        q: "What happens if I reshuffle while two cards are waiting?",
+        a: "The pending match or mismatch timeout is canceled before the new board and zeroed progress are set. Old callbacks cannot alter that new board.",
       },
       {
-        q: "Is the move count a score?",
-        a: "It is the flip count — every pair of turns increments it. A low figure is the good result, and there is no other scoring.",
+        q: "Are pending game timers stopped when I leave the page?",
+        a: "The component’s effect cleanup clears the pending resolution timeout on unmount.",
       },
       {
-        q: "Is there a timer or a saved best?",
-        a: "Neither. The round starts with a reshuffle button, keeps only the two figures during play, and forgets everything when the page is reloaded.",
-      },
-      {
-        q: "What does the color matching game not do?",
-        a: "As a color matching practice game it is a memory card color game with an honest count, and for anyone who wants to find matching colors under time pressure there is deliberately no clock here at all.",
+        q: "Can a board contain more than two cards of the same color?",
+        a: "The six base draws are not deduplicated. Repeated HEX values can create more than one possible pairing for that color.",
       },
     ],
   },

@@ -1,4 +1,5 @@
 "use client";
+import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
 import { Btn, Panel, PanelTitle, Res, ResBox, fmtTrim } from "../ui";
@@ -122,7 +123,7 @@ export default function ColorOnColorTextChecker() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-medium text-foreground">{pair.label}</span>
                   <span className="font-mono text-sm text-foreground">
-                    {Number.isFinite(ratio) ? `${fmtTrim(ratio, 2)}:1` : "invalid color"}
+                    {Number.isFinite(ratio) ? `${formatContrastRatio(ratio)}:1` : "invalid color"}
                   </span>
                 </div>
                 <div

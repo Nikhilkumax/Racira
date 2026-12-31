@@ -79,43 +79,35 @@
   },
   {
     "slug": "css-color-variables-generator",
-    "keywords": [
-      "css color variables generator",
-      "css custom property generator",
-      "generate css color variables",
-      "root css variables",
-      "css variable naming"
-    ],
-    "intro": "The CSS color variables generator builds a :root block of custom properties from a list of name-and-color pairs you control, so a palette can be named in the same language your project already uses.",
-    "content": "- The CSS color variables generator starts from three rows — primary, background and foreground — and lets you rewrite, remove or extend them.\n- Every row has a text field for the variable name, a colour field for its value and a button that deletes it; Add creates a new row named color plus a number, seeded with a random colour.\n- The panel beside the rows renders the live result: a :root block containing one custom property per row.\n\nThe name field is the part that earns its keep. Values are easy; naming is a decision, and it is the one that determines whether a palette survives a redesign. Type the name without the leading double dash and the generator adds it, so filling in background produces --background. That keeps the field free of syntax and reduces the temptation to type a stray character that would make the declaration invalid. Because the output is regenerated on every keystroke, you can rename a variable and watch the block change under your fingers.\n\n- There is a real design argument for semantic names here, which makes css variable naming the decision that outlives the palette.\n- A property called --background survives a rebrand, because the surface is still a surface, while --blue-500 becomes a lie the first time the brand moves off blue.\n- The generator does not enforce either approach, so it suits both: model a token set around roles for application chrome, or around scale positions when documenting a palette that has to stay faithful to a source.\n\nThe output is plain and deliberately narrow. Each row becomes one --name: value; declaration inside a single :root rule, with the value exactly as the picker produced it, in hex. Copy takes the whole block, so it drops into a stylesheet as-is. Nothing is validated: two rows with the same name produce two declarations of the same property, and the later one wins, which is how CSS works but is almost never what was intended.\n\nAs a css custom property generator it fits a specific job — you already know what the tokens are called and just want the syntax written out. The palette exporters in this domain take the opposite route: they start from a generated palette and derive names from position, which is useful for speed and awkward when the names need to match a brand guide. For preprocessor syntax there are separate SCSS and LESS generators, and for a JavaScript theme object there is a CSS-in-JS generator. This page is the one where you choose the names as well as the values.\n\nThe limitations are worth knowing before you paste. The generator emits a :root block only: no dark-mode media query, no fallback values, no comments and no grouping. Blank or malformed names are passed through untouched, so an empty field yields a declaration with no property. And every value is a hex colour, so gradients, shadows and numeric scales are out of scope. Within that remit, the shortest way to generate css color variables is to type the names you already use, set the colours, and copy one root css variables block — and the naming discipline it encourages is arguably the more durable benefit.",
+    "intro": "CSS Color Variables Generator formats editable name/color rows into a :root block. Add variable appends a random color, and Copy exports the current declarations.",
+    "content": "The css color variables generator organizes named solid colors into CSS custom properties. Its Variables section contains one name input, one HEX color control and a multiplication-sign removal button per row. The CSS section shows a :root rule with those declarations and provides Copy. Initial rows are primary #3B82F6, background #FFFFFF and foreground #0F172A; their names are editable text rather than fixed reserved theme roles.\n\nEdit a row’s name without adding the leading two hyphens: the formatter supplies those. Use the color chooser or enter complete three- or six-digit HEX for its value. Add variable appends a randomly generated HEX with a suggested name based on the current row count. The removal control deletes its row immediately. There is no Generate button, import field, reorder handle or Reset action, and removing every row is allowed.\n\nThe method maps each row to two spaces, two hyphens, the raw name, a colon, the current color value and a semicolon. It joins those lines with newlines and wraps them in :root braces. The color entry uses the shared HEX acceptance gate, but the variable-name input has no corresponding identifier validation or sanitization step. Its contents are inserted as entered rather than transformed into a safe naming convention.\n\nWorked example: keep one row, name it primary and set its value to #FF0000. Executing the component’s actual CSS expression produces a :root rule containing the declaration --primary: #FF0000; and a closing brace on the next line. This checked output declares a variable; applying it to an element still requires a consuming property such as color: var(--primary). The generator does not automatically assign the variable to text, backgrounds or buttons.\n\nNames matter because they become part of stylesheet syntax. A name already beginning with two hyphens receives two more, spaces or punctuation are not repaired, and duplicate names remain duplicate declarations. In a valid CSS rule, later declarations of the same custom property can override earlier ones. Add variable’s count-based suggestion can also reuse a name after rows have been removed. Inspect the list instead of assuming names are unique or syntactically valid.\n\nThe output is a :root block only. There is no dark-theme override, media query, fallback value, reference graph or framework token conversion. It emits solid HEX strings rather than RGB channel triplets, HSL components or wide-gamut OKLCH values. A color draft that is incomplete leaves the preceding accepted row value in the CSS with a field warning. This behavior differs from the freely editable name field, where the current text reaches the output immediately.\n\nCopy transfers the entire current rule without changing a file in your project. Paste it into a stylesheet and verify how its scope interacts with existing variables. The generator does not test contrast between a variable named foreground and one named background, nor validate semantic roles from their names. It also does not retain a saved library, undo removed rows or export a downloadable token package. Save the copied block externally before changing the list when you need to retain a particular named palette.",
     "howTo": [
-      "Replace the default names — primary, background, foreground — with the tokens your project uses, typed without the leading double dash.",
-      "Set each value with the colour field beside its name.",
-      "Use Add variable for extra tokens, and the delete button to drop any you do not need.",
-      "Copy the generated :root block from the CSS panel."
+      "Edit each variable name without a leading -- and set its solid HEX value.",
+      "Use Add variable or the row removal buttons to adjust the list, checking names for validity and uniqueness.",
+      "Press Copy in CSS and place the generated :root rule in your stylesheet."
     ],
-    "whenToUse": "Use this when the token names are already decided and you need the custom-property syntax written correctly. Use the palette exporters when you want names derived from a generated palette instead, or the SCSS and LESS generators for preprocessor syntax. When the set has to travel as a document rather than a stylesheet, the design token generator is the carrier, and one common dialect of the same syntax is written out by the {{shadcn-ui-color-exporter|shadcn/ui color exporter}}.",
+    "whenToUse": "Use this editor when you want to choose custom-property names yourself. {{tailwind-css-color-exporter|Tailwind CSS Color Exporter}} emits a configuration object, while {{contrast-checker|Contrast Checker}} can test the values behind a foreground/background naming scheme.",
     "faqs": [
       {
-        "q": "Do I type the double dash in the name field?",
-        "a": "No. Type primary and the generated declaration reads --primary. The prefix is added at output time, which keeps the field free of syntax errors."
+        "q": "Should a variable name include its leading two hyphens?",
+        "a": "The formatter adds -- automatically. Entering them in the name field adds another pair."
       },
       {
-        "q": "What happens if two variables share a name?",
-        "a": "Both declarations are emitted. CSS resolves the conflict by letting the later one win, so the second row effectively overwrites the first. Nothing warns you."
+        "q": "Does Add variable guarantee a unique name?",
+        "a": "Its suggestion is based on the current row count. Names are not deduplicated, and a previously used name can reappear after row removal."
       },
       {
-        "q": "Does it generate dark-mode variables?",
-        "a": "No. The output is a single :root block. To theme for dark mode you would duplicate the block inside a prefers-color-scheme media query yourself."
+        "q": "Are custom-property names validated before copying?",
+        "a": "The name field is inserted as entered. The generator does not repair whitespace, punctuation or duplicate identifiers."
       },
       {
-        "q": "What format are the values?",
-        "a": "Hex, taken straight from the colour field. The generator does not emit rgb(), hsl() or oklch() values, so translations between notations are not part of the output."
-      },
-      {
-        "q": "Can one variable reference another?",
-        "a": "No — the value field is a colour picker, so every property comes out as its own hex. A chain like --brand: var(--base) is a one-line edit in the copied block."
+        "q": "Does naming rows foreground and background run a contrast check?",
+        "a": "The names only become CSS identifiers. No contrast or semantic-role validation is performed."
       }
+    ],
+    "privacy": "Variable names and solid colors are held in component state and serialized in the page. Add variable generates its color locally; Copy writes the current :root text without saving a variable library or modifying project files.",
+    "keywords": [
+      "css color variables generator"
     ]
   },
   {

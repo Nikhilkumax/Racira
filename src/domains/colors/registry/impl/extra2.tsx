@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { formatContrastRatio } from "@/lib/color-contrast";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { reverseLinearGradient } from "../../lib/gradient";
 import { ColorField } from "@/domains/colors/components/color-field";
 import { Swatch } from "@/domains/colors/components/swatch";
 import { CopyButton } from "@/domains/colors/components/copy-button";
@@ -699,12 +701,18 @@ export function ColorMemoryTest() {
 
 /** Matching game: clear a shuffled grid by pairing identical swatches. */
 export function ColorMatchingGame() {
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function cancelPending() {
+    if (pending.current !== null) clearTimeout(pending.current);
+    pending.current = null;
+  }
   const [cards, setCards] = useState<Array<{ id: string; color: string }>>([]);
   const [open, setOpen] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
 
   function deal() {
+    cancelPending();
     const base = Array.from({ length: 6 }, () => toHex(`oklch(0.62 0.17 ${Math.floor(Math.random() * 360)})`));
     setCards(base.flatMap((c) => [c, c]).map((c, i) => ({ id: `${i}-${c}`, color: c })).sort(() => Math.random() - 0.5));
     setOpen([]);
@@ -712,7 +720,7 @@ export function ColorMatchingGame() {
     setMoves(0);
   }
 
-  useEffect(() => { deal(); }, []);
+  useEffect(() => { deal(); return cancelPending; }, []);
 
   function flip(i: number) {
     if (open.length === 2 || open.includes(i) || matched.includes(i)) return;
@@ -722,9 +730,9 @@ export function ColorMatchingGame() {
       setMoves((m) => m + 1);
       const [a, b] = next;
       if (cards[a].color === cards[b].color) {
-        setTimeout(() => { setMatched((m) => [...m, a, b]); setOpen([]); }, 350);
+        pending.current = setTimeout(() => { pending.current = null; setMatched((m) => [...m, a, b]); setOpen([]); }, 350);
       } else {
-        setTimeout(() => setOpen([]), 700);
+        pending.current = setTimeout(() => { pending.current = null; setOpen([]); }, 700);
       }
     }
   }
@@ -1159,7 +1167,7 @@ export function PaletteAccessibility() {
               <div key={i} className="flex items-center gap-3">
                 <div className="h-6 w-6 rounded border" style={{ background: c }} />
                 <code className="font-mono text-sm">{c.toUpperCase()}</code>
-                <span className="ml-auto text-sm">{ratio.toFixed(2)}:1 {passAA ? "✓" : "✗"}</span>
+                <span className="ml-auto text-sm">{formatContrastRatio(ratio)}:1 {passAA ? "✓" : "✗"}</span>
               </div>
             );
           })}
@@ -1201,7 +1209,7 @@ export function makeContrastChecker(thresh: number, label: string, sample: "text
           <div className="mt-3" /><ColorField label="Background" value={b} onChange={setB} />
         </Card>
         <Card title={label}>
-          <p className="text-5xl font-bold">{r.toFixed(2)}:1</p>
+          <p className="text-5xl font-bold">{formatContrastRatio(r)}:1</p>
           <p className={`mt-3 text-lg font-semibold ${pass ? "text-emerald-600" : "text-red-600"}`}>{pass ? "Pass" : "Fail"} (≥ {thresh}:1)</p>
           {sample === "ring" ? (
             <div className="mt-4 rounded-lg p-6" style={{ background: b }}>
@@ -1528,7 +1536,7 @@ export function makeVarGenerator(syntax: "scss" | "less" | "styled") {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           {colors.map((c, i) => (
-            <div key={i} className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
+            <div key={i} className="mt-2 colors-stop-row grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
               <Input value={c.name} onChange={(e) => { const n = [...colors]; n[i] = { ...n[i], name: e.target.value }; setColors(n); }} />
               <ColorField value={c.value} onChange={(v) => { const n = [...colors]; n[i] = { ...n[i], value: v }; setColors(n); }} label="" />
               <Button variant="outline" size="sm" onClick={() => setColors(colors.filter((_, j) => j !== i))}>×</Button>
@@ -1564,7 +1572,7 @@ export function makeNativeColorExport(kind: "android" | "ios" | "flutter" | "fig
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           {colors.map((c, i) => (
-            <div key={i} className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
+            <div key={i} className="mt-2 colors-stop-row grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
               <Input value={c.name} onChange={(e) => { const n = [...colors]; n[i] = { ...n[i], name: e.target.value }; setColors(n); }} />
               <ColorField value={c.value} onChange={(v) => { const n = [...colors]; n[i] = { ...n[i], value: v }; setColors(n); }} label="" />
               <Button variant="outline" size="sm" onClick={() => setColors(colors.filter((_, j) => j !== i))}>×</Button>
@@ -1587,7 +1595,7 @@ export function GradientStopEditor() {
     <div className="grid gap-6">
       <Card>
         {stops.map((s, i) => (
-          <div key={i} className="mt-2 grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
+          <div key={i} className="mt-2 colors-stop-row grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
             <ColorField value={s.c} onChange={(v) => { const n = [...stops]; n[i] = { ...n[i], c: v }; setStops(n); }} label="" />
             <div><Label>{s.p}%</Label><Slider min={0} max={100} value={[s.p]} onValueChange={(v) => { const n = [...stops]; n[i] = { ...n[i], p: v[0] }; setStops(n); }} className="mt-2" /></div>
             <Button variant="outline" size="sm" onClick={() => setStops(stops.filter((_, j) => j !== i))}>×</Button>
@@ -1742,27 +1750,7 @@ export function AnimatedGradient() {
 
 export function GradientReverser() {
   const [g, setG] = useState("linear-gradient(90deg, #3B82F6, #A855F7, #EF4444)");
-  // Reversing the order of the stops is NOT enough to reverse the ramp: each
-  // position travels with its colour, so CSS sorts them back into place and paints
-  // the original gradient. The ramp only flips when every position is mirrored
-  // (p becomes 100 - p), which also means stops written without a position have to
-  // be given one before they can be mirrored — hence the computed default below.
-  const reversed = useMemo(() => {
-    const m = g.match(/linear-gradient\(([^)]+)\)/i);
-    if (!m) return g;
-    const parts = m[1].split(",").map((s) => s.trim()).filter(Boolean);
-    const head = parts[0].includes("deg") || parts[0].includes("to ") ? parts.shift()! : null;
-    const parsed = parts.map((part, i) => {
-      const hit = part.match(/^(.*?)\s+(-?[\d.]+)%$/);
-      const color = hit ? hit[1].trim() : part;
-      const pos = hit ? parseFloat(hit[2]) : parts.length > 1 ? (i / (parts.length - 1)) * 100 : 0;
-      return { color, pos };
-    });
-    const flipped = parsed
-      .map((s) => `${s.color} ${Number((100 - s.pos).toFixed(1))}%`)
-      .reverse();
-    return `linear-gradient(${head ? head + ", " : ""}${flipped.join(", ")})`;
-  }, [g]);
+  const reversed = useMemo(() => reverseLinearGradient(g), [g]);
   return (
     <div className="grid gap-6">
       <Card>
@@ -1770,8 +1758,8 @@ export function GradientReverser() {
         <Input value={g} onChange={(e) => setG(e.target.value)} className="mt-2 font-mono" />
       </Card>
       <div className="h-24 rounded-xl border border-border" style={{ background: g }} />
-      <div className="h-24 rounded-xl border border-border" style={{ background: reversed }} />
-      <Card title="Reversed"><code className="font-mono text-sm">{reversed}</code><CopyButton value={`background: ${reversed};`} className="mt-2" /></Card>
+      <div className="h-24 rounded-xl border border-border" style={{ background: reversed ?? undefined }} />
+      <Card title="Reversed">{reversed ? <><code className="font-mono text-sm">{reversed}</code><CopyButton value={`background: ${reversed};`} className="mt-2" /></> : <p role="alert">Enter a linear-gradient with at least two literal colors and optional percentage positions. Length stops, hints and variables are not supported.</p>}</Card>
     </div>
   );
 }
