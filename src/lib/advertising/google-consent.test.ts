@@ -1,16 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vm from "node:vm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PrivacyChoices } from "../../components/PrivacyChoices";
+import { WritingAdvertisement } from "../../domains/writing/components/writing-advertisement";
 import { startGoogleConsent, type ConsentWindow } from "./google-consent";
 
-function fixture() {
+function fixture(path = "/colors/contrast-checker", width?: number) {
   const scripts: any[] = [], listeners = new Map<string, Function>();
+  let queuedBeforeCmp = 0;
   let forbidden = false, reloads = 0, assigned = "", consent: Function = () => {}, observer: Function = () => {}, removed: unknown;
-  const location = { href: "https://racira.test/colors/contrast-checker", origin: "https://racira.test", pathname: "/colors/contrast-checker", search: "", reload() { reloads++; }, assign(url: string) { assigned = url; } };
+  const url = new URL(path, "https://racira.test");
+  const location = { href: url.href, origin: url.origin, pathname: url.pathname, search: url.search, reload() { reloads++; }, assign(url: string) { assigned = url; } };
   const history = { state: null, pushState() {}, replaceState() {} };
   const originalPush = history.pushState, originalReplace = history.replaceState;
   const win = {
@@ -20,8 +22,14 @@ function fixture() {
     __tcfapi(command: string, _version: number, callback: Function, id: number) { if (command === "addEventListener") consent = callback; else removed = id; },
   } as unknown as ConsentWindow;
   const doc = {
-    body: {}, head: { appendChild(script: any) { scripts.push(script); } },
-    querySelector() { return forbidden ? {} : null; },
+    body: {}, head: { appendChild(script: any) {
+      if (scripts.length === 0) queuedBeforeCmp = win.dataLayer?.length ?? 0;
+      scripts.push(script);
+    } },
+    querySelector(selector: string) {
+      if (selector === "ins[data-writing-ad-slot]") return width === undefined ? null : { clientWidth: width, isConnected: true, dataset: {} };
+      return forbidden ? {} : null;
+    },
     createElement() { const script = { dataset: {}, remove() { scripts.splice(scripts.indexOf(script), 1); } }; return script; },
     addEventListener(name: string, fn: Function) { listeners.set(name, fn); },
     removeEventListener(name: string) { listeners.delete(name); },
@@ -30,7 +38,7 @@ function fixture() {
   globalThis.MutationObserver = class { constructor(fn: Function) { observer = fn; } observe() {} disconnect() {} } as any;
   const cleanup = startGoogleConsent(win, doc);
   return {
-    win, scripts, listeners, ready() { win.googlefc!.callbackQueue[0].CONSENT_API_READY(); },
+    win, scripts, listeners, queuedBeforeCmp, ready() { win.googlefc!.callbackQueue[0].CONSENT_API_READY(); },
     consent(data: object, success = true) { consent({ eventStatus: "useractioncomplete", listenerId: 42, ...data }, success); },
     forbid() { forbidden = true; observer(); },
     get reloads() { return reloads; }, get assigned() { return assigned; }, get removed() { return removed; },
@@ -41,17 +49,15 @@ function fixture() {
 const consentPurposes = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"];
 
 function consentBootstrap() {
-  const layout = readFileSync("src/app/layout.tsx", "utf8");
-  const code = layout.match(/__html: "([^"]+)"/)![1];
-  const sandbox: any = {}; sandbox.window = sandbox;
-  vm.runInNewContext(code, sandbox);
-  // Normalize the VM's argument objects into ordinary test-realm objects.
-  const commands = JSON.parse(JSON.stringify(sandbox.dataLayer.map((args: IArguments) => Array.from(args))));
-  return { layout, commands, global: commands[0][2], regional: commands[1][2] };
+  const f = fixture();
+  try {
+    const commands = JSON.parse(JSON.stringify(f.win.dataLayer!.map((args) => Array.from(args))));
+    return { commands, queuedBeforeCmp: f.queuedBeforeCmp, global: commands[0][2], regional: commands[1][2] };
+  } finally { f.cleanup(); }
 }
 
 test("Consent Mode v2 queues global and regional defaults before the Google loader", () => {
-  const { layout, commands, global, regional } = consentBootstrap();
+  const { commands, queuedBeforeCmp, global, regional } = consentBootstrap();
   assert.equal(commands.length, 3);
   assert.deepEqual(commands.slice(0, 2).map((command: unknown[]) => command.slice(0, 2)), [["consent", "default"], ["consent", "default"]]);
   assert.equal(global.region, undefined, "unscoped fallback covers other regions");
@@ -60,7 +66,8 @@ test("Consent Mode v2 queues global and regional defaults before the Google load
     assert.equal(regional[purpose], "denied", purpose);
   }
   assert.deepEqual(commands[2], ["set", "ads_data_redaction", true]);
-  assert(layout.indexOf('id="racira-consent-default"') < layout.indexOf("<AdSenseVerification"));
+  assert.equal(queuedBeforeCmp, 3);
+  assert.doesNotMatch(readFileSync("src/app/layout.tsx", "utf8"), /racira-consent-default|google-adsense-account/);
 });
 
 test("the denied region override covers exactly the EEA, UK and Switzerland", () => {
@@ -110,19 +117,38 @@ test("programmatic navigation, back and error markers require a fresh document",
   } finally { f.cleanup(); }
 });
 
+test("Writing requests a configured, visible reserved slot after consent and script load", () => {
+  for (const width of [undefined, 0, 300]) {
+    const f = fixture("/writing/word-count-tool", width);
+    try {
+      f.ready();
+      f.consent({ gdprApplies: true });
+      assert.equal(f.scripts.length, 1);
+      f.consent({ gdprApplies: false });
+      assert.equal(f.scripts.length, width === 300 ? 2 : 1);
+      if (width === 300) {
+        assert.equal(f.win.adsbygoogle, undefined);
+        f.scripts[1].onload();
+        assert.deepEqual(f.win.adsbygoogle, [{}]);
+      }
+    } finally { f.cleanup(); }
+  }
+});
+
 test("Privacy choices uses Google's supported callback queue and legal-page fallback", () => {
   const control = readFileSync("src/components/PrivacyChoices.tsx", "utf8");
   assert.match(control, /callbackQueue\.push\(\{ CONSENT_API_READY:/);
   assert.match(control, /showRevocationMessage/);
   assert.match(control, /href="\/\?privacy-choices=1"/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<PrivacyChoices/);
-  const f = fixture();
+  const f = fixture("/?privacy-choices=1");
   try {
-    f.win.location.href = "https://racira.test/?privacy-choices=1";
     let opened = 0;
     f.win.googlefc!.showRevocationMessage = () => opened++;
     f.ready(); f.win.googlefc!.callbackQueue[1].CONSENT_API_READY();
     assert.equal(opened, 1);
+    f.consent({ gdprApplies: false });
+    assert.equal(f.scripts.length, 1);
   } finally { f.cleanup(); }
 });
 
@@ -135,7 +161,7 @@ test("Privacy choices is server-rendered only with the published-CMP configurati
   try {
     process.env.NEXT_PUBLIC_ADSENSE_VERIFY = "snippet";
     process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "true";
-    assert.match(renderToStaticMarkup(PrivacyChoices()), />Privacy choices<\/a>/);
+    assert.match(renderToStaticMarkup(PrivacyChoices()), />Privacy and cookie settings<\/a>/);
     process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "false";
     assert.equal(renderToStaticMarkup(PrivacyChoices()), "");
     process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "true";
@@ -145,5 +171,32 @@ test("Privacy choices is server-rendered only with the published-CMP configurati
     if (previousReact === undefined) delete (globalThis as any).React; else (globalThis as any).React = previousReact;
     if (mode === undefined) delete process.env.NEXT_PUBLIC_ADSENSE_VERIFY; else process.env.NEXT_PUBLIC_ADSENSE_VERIFY = mode;
     if (enabled === undefined) delete process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED; else process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = enabled;
+  }
+});
+
+test("a Writing placement reserves a fixed size only for a configured manual ad unit", () => {
+  const saved = ["NEXT_PUBLIC_ADSENSE_VERIFY", "NEXT_PUBLIC_GOOGLE_CMP_ENABLED", "NEXT_PUBLIC_WRITING_AD_SLOT"]
+    .map((key) => [key, process.env[key]] as const);
+  const previousReact = (globalThis as any).React;
+  (globalThis as any).React = React;
+  try {
+    process.env.NEXT_PUBLIC_ADSENSE_VERIFY = "snippet";
+    process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "true";
+    delete process.env.NEXT_PUBLIC_WRITING_AD_SLOT;
+    assert.equal(renderToStaticMarkup(WritingAdvertisement()), "");
+    process.env.NEXT_PUBLIC_WRITING_AD_SLOT = "1234567890";
+    const markup = renderToStaticMarkup(WritingAdvertisement());
+    assert.match(markup, /min-\[348px\]:block/);
+    assert.match(markup, /width:300px;height:250px/);
+    assert.match(markup, /data-ad-slot="1234567890"/);
+    process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "false";
+    assert.equal(renderToStaticMarkup(WritingAdvertisement()), "");
+  } finally {
+    for (const [key, value] of saved) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+    if (previousReact === undefined) delete (globalThis as any).React;
+    else (globalThis as any).React = previousReact;
   }
 });

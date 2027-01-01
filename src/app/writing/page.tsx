@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import WritingIndexClient from "./WritingIndexClient";
+import { WritingGuide } from "@/domains/writing/components/writing-guide";
+import { WritingAdvertisement } from "@/domains/writing/components/writing-advertisement";
 
 export const metadata: Metadata = {
   alternates: {
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function WritingIndexPage() {
-  return <WritingIndexClient />;
+  return <WritingIndexClient><WritingGuide page="writing" /><WritingAdvertisement /></WritingIndexClient>;
 }

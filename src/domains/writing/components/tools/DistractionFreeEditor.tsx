@@ -13,6 +13,9 @@ export function DistractionFreeEditor() {
   const [focusMode, setFocusMode] = useState(false);
   const [storage, setStorage] = useState<"loading" | "ready" | "unavailable">("loading");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const exitRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     try {
@@ -22,6 +25,36 @@ export function DistractionFreeEditor() {
       setStorage("unavailable");
     }
   }, []);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!focusMode || !frame) return;
+    const viewport = window.visualViewport;
+    const overflow = document.body.style.overflow;
+    const fit = () => {
+      frame.style.top = `${viewport?.offsetTop ?? 0}px`;
+      frame.style.height = `${viewport?.height ?? window.innerHeight}px`;
+    };
+    document.body.style.overflow = "hidden";
+    fit();
+    viewport?.addEventListener("resize", fit);
+    viewport?.addEventListener("scroll", fit);
+    window.addEventListener("resize", fit);
+    return () => {
+      document.body.style.overflow = overflow;
+      frame.style.removeProperty("top");
+      frame.style.removeProperty("height");
+      viewport?.removeEventListener("resize", fit);
+      viewport?.removeEventListener("scroll", fit);
+      window.removeEventListener("resize", fit);
+    };
+  }, [focusMode]);
+
+  const exitFocus = () => {
+    textareaRef.current?.blur();
+    setFocusMode(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
 
   const stats = useMemo(() => {
     const words = wordTokens(text).length;
@@ -60,7 +93,15 @@ export function DistractionFreeEditor() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setFocusMode((f) => !f)}
+            ref={toggleRef}
+            aria-pressed={focusMode}
+            onClick={() => {
+              if (focusMode) exitFocus();
+              else {
+                setFocusMode(true);
+                textareaRef.current?.focus({ preventScroll: true });
+              }
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition hover:border-primary/40"
           >
             {focusMode ? (
@@ -85,16 +126,31 @@ export function DistractionFreeEditor() {
       </div>
 
       <div
+        ref={frameRef}
+        role={focusMode ? "dialog" : undefined}
+        aria-modal={focusMode || undefined}
+        aria-label={focusMode ? "Focused writing" : undefined}
+        onKeyDown={focusMode ? (event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            exitFocus();
+          } else if (event.key === "Tab") {
+            event.preventDefault();
+            if (event.target === textareaRef.current) exitRef.current?.focus();
+            else textareaRef.current?.focus({ preventScroll: true });
+          }
+        } : undefined}
         className={`relative rounded-2xl border border-border bg-card transition ${
           focusMode
-            ? "fixed inset-0 z-50 m-0 rounded-none border-0 bg-background p-0"
+            ? "!fixed inset-x-0 top-0 z-[60] m-0 flex h-[100dvh] flex-col rounded-none border-0 bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-none"
             : ""
         }`}
       >
         {focusMode && (
           <button
-            onClick={() => setFocusMode(false)}
-            className="absolute right-5 top-5 z-10 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium"
+            ref={exitRef}
+            onClick={exitFocus}
+            className="m-3 inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium"
           >
             <Minimize2 className="h-4 w-4" /> Exit focus
           </button>
@@ -109,7 +165,7 @@ export function DistractionFreeEditor() {
           placeholder="Start writing…"
           className={`block w-full resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground/60 ${
             focusMode
-              ? "h-screen px-6 py-24"
+              ? "min-h-0 flex-1 overflow-y-auto px-4 py-2 sm:px-6"
               : "min-h-[60vh] p-4 sm:p-8"
           }`}
         />

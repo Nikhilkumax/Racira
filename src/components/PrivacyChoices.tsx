@@ -13,7 +13,7 @@ export function PrivacyChoices() {
   }
   return (
     <nav aria-label="Privacy choices" className="racira-page-container py-4 text-xs text-muted-foreground">
-      <a href="/?privacy-choices=1" data-privacy-choices="true" onClick={open} className="hover:text-foreground transition-colors">Privacy choices</a>
+      <a href="/?privacy-choices=1" data-privacy-choices="true" onClick={open} className="hover:text-foreground transition-colors">Privacy and cookie settings</a>
     </nav>
   );
 }

@@ -52,6 +52,13 @@ const TermsOfService = () => (
         with them.
       </p>
 
+      <h2>Drafts and Exports</h2>
+      <p>
+        Use the storage and export information on the tool page when deciding how to keep your work.
+        Keep your own copy of material you need later. Before distributing an export, review its wording,
+        quotes, references and destination-specific formatting.
+      </p>
+
       <h2>Intellectual Property</h2>
       <p>
         Racira's original content, design and code are protected by applicable
@@ -63,9 +70,8 @@ const TermsOfService = () => (
 
       <h2>Limitation of Liability</h2>
       <p>
-        Racira shall not be liable for any direct, indirect, incidental, or consequential
-        damages arising from your use of our website or tools. You use our tools entirely
-        at your own risk.
+        Any limitation of liability applies to the extent permitted by applicable law.
+        Statutory rights that cannot be excluded continue to apply.
       </p>
 
       <h2>Third-Party Links</h2>

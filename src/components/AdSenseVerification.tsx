@@ -21,12 +21,11 @@ export function AdSenseVerification() {
   }, [pathname]);
   useEffect(() => {
     const mode = process.env.NEXT_PUBLIC_ADSENSE_VERIFY;
-    // Ownership verification is server-rendered by root metadata in meta mode.
-    if (mode === "meta") return;
     if (!pathname || !isAdvertisingRoute(pathname, financePath) || document.querySelector('[data-no-ads="true"]')) return;
     // Enable only AFTER publishing Google's certified European regulations
     // message and enabling Consent Mode in the AdSense account.
     if (mode !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
+    if ((pathname === "/writing" || pathname.startsWith("/writing/")) && !document.querySelector("ins[data-writing-ad-slot]")) return;
     return startGoogleConsent(window, document);
   }, [pathname, financePath]);
   return null;

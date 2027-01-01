@@ -159,9 +159,26 @@ const scenario = {
     assert.ok(byId("res-bibliography").textContent.length > 20);
   },
   async "distraction-free-writing-editor"(slug) {
-    await click(button("Focus mode"));
-    assert.ok(button("Exit focus"));
-    await click([...container.querySelectorAll("button")].filter((node) => node.textContent.includes("Exit focus")).at(-1));
+    const viewport = Object.assign(new window.EventTarget(), { height: 720, offsetTop: 0 });
+    const originalViewport = Object.getOwnPropertyDescriptor(window, "visualViewport");
+    Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
+    try {
+      await click(button("Focus mode"));
+      const dialog = container.querySelector('[role="dialog"]');
+      assert.equal(dialog.style.height, "720px");
+      viewport.height = 370;
+      viewport.offsetTop = 24;
+      await act(() => viewport.dispatchEvent(new window.Event("resize")));
+      assert.equal(dialog.style.height, "370px");
+      assert.equal(dialog.style.top, "24px");
+      assert.equal(document.body.style.overflow, "hidden");
+      await click(dialog.querySelector("button"));
+      assert.equal(document.body.style.overflow, "");
+      assert.equal(document.activeElement, button("Focus mode"));
+    } finally {
+      if (originalViewport) Object.defineProperty(window, "visualViewport", originalViewport);
+      else delete window.visualViewport;
+    }
     await mount(slug);
     assert.equal(field("Draft").value, examples[slug].inputs.Draft);
     const confirmClear = globalThis.confirm;

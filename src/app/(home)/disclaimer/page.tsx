@@ -35,8 +35,11 @@ const Disclaimer = () => (
       <h2>No Guarantee of Accuracy</h2>
       <p>While we make every effort to ensure our calculators produce accurate results, we do not warrant or guarantee the accuracy, reliability, or completeness of any information or calculations on this website. Actual loan payments, interest rates, investment returns, and other financial figures may differ significantly from our estimates.</p>
 
+      <h2>Writing checks and formatted references</h2>
+      <p>Review spelling and style suggestions in the context of your draft. Reading levels and times depend on the method shown by the tool. Citation formatting uses the fields you enter. Check source details against the original publication before using them in work you submit or publish.</p>
+
       <h2>No Liability</h2>
-      <p>Racira, its owners, operators, and contributors shall not be held liable for any losses, damages, or financial harm resulting from the use of, or reliance on, information or results provided on this website.</p>
+      <p>Verify the outputs you rely on. Any limitations described in the Terms of Service apply subject to mandatory rights under applicable law.</p>
 
       <h2>External Links</h2>
       <p>Our website may contain links to external websites. We do not endorse or take responsibility for the content, accuracy, or practices of any third-party websites.</p>

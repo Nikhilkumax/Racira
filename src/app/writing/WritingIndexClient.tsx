@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { Search, PenLine } from "lucide-react";
 import { publicWritingCategories, totalToolCount } from "@/domains/writing/registry";
 
-export default function Index() {
+export default function Index({ children }: { children?: React.ReactNode }) {
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -69,7 +69,7 @@ export default function Index() {
                 <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {cat.name}
                 </h2>
-                <span className="text-xs text-muted-foreground">
+                <span className="shrink-0 text-xs text-muted-foreground">
                   {cat.tools.length} tool{cat.tools.length === 1 ? "" : "s"}
                 </span>
               </div>
@@ -95,6 +95,7 @@ export default function Index() {
             </section>
           ))}
         </div>
+        {children}
       </main>
 
       <footer className="border-t border-border/70 py-8 text-sm text-muted-foreground">

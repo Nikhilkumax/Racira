@@ -31,7 +31,7 @@ test("Finance eligibility is attached only after public content checks", () => {
 test("Developer eligibility and legal exclusions retain their contract", () => {
   assert.equal(isAdvertisingRoute("/developers/json-formatter"), true);
   assert.equal(isAdvertisingRoute("/developers/regex-tester"), false);
-  for (const path of ["/privacy-policy", "/terms-of-service", "/disclaimer", "/not-a-page"]) assert.equal(isAdvertisingRoute(path), false);
+  for (const path of ["/about", "/contact", "/privacy-policy", "/terms-of-service", "/disclaimer", "/not-a-page", "/writing/scene-and-chapter-organizer"]) assert.equal(isAdvertisingRoute(path), false);
 });
 
 test("all 74 live Colors routes are eligible and all 184 hidden routes are excluded", () => {
@@ -43,10 +43,11 @@ test("all 74 live Colors routes are eligible and all 184 hidden routes are exclu
   for (const slug of hidden) assert.equal(isAdvertisingRoute(`/colors/${slug}`), false, slug);
 });
 
-test("meta mode uses server metadata and exits before any ad/CMP loader", () => {
+test("meta mode verifies ownership on the homepage alone and exits before the ad/CMP loader", () => {
   const layout=readFileSync("src/app/layout.tsx", "utf8");
-  assert.match(layout, /NEXT_PUBLIC_ADSENSE_VERIFY === "meta" \? \{ other: \{ "google-adsense-account": "ca-pub-2583149493013973"/);
+  const home=readFileSync("src/app/(home)/page.tsx", "utf8");
+  assert.doesNotMatch(layout, /google-adsense-account/);
+  assert.match(home, /NEXT_PUBLIC_ADSENSE_VERIFY === "meta" \? \{ other: \{ "google-adsense-account": ADSENSE_CLIENT/);
   const client=readFileSync("src/components/AdSenseVerification.tsx", "utf8");
-  assert(client.indexOf('if (mode === "meta") return;') < client.indexOf('return startGoogleConsent(window, document)'));
   assert.match(client, /mode !== "snippet" \|\| process\.env\.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true"/);
 });

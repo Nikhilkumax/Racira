@@ -16,9 +16,7 @@ const Contact = () => (
     <div className="racira-page-container py-12">
       <h1 className="text-4xl font-extrabold mb-4">Contact Us</h1>
       <p className="text-lg text-muted-foreground mb-8">
-        We'd love to hear from you. Whether you have a question about one of our tools,
-        want to report a bug, or have a suggestion for a new tool, our team is ready to
-        help.
+        Email the Racira operator to ask about privacy, report a tool problem or suggest an improvement.
       </p>
 
       <div className="card-calculator max-w-xl">
@@ -40,12 +38,8 @@ const Contact = () => (
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
                 {CONTACT_EMAIL}
               </a>
-              .
+              . Replace private drafts and source records with sample text before sending a report.
             </p>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Response Time</p>
-            <p className="text-lg font-semibold text-foreground">We aim to reply within 24–48 hours; timing is not guaranteed.</p>
           </div>
         </div>
       </div>

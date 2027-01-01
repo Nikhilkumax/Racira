@@ -19,6 +19,8 @@ import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
 import { getPublicWritingSeo, RelatedTools } from "@/domains/writing/components/related-tools";
 import { WRITING_TOOL_COMPONENTS } from "@/domains/writing/components/tools/registry";
+import { WritingGuide } from "@/domains/writing/components/writing-guide";
+import { WritingAdvertisement } from "@/domains/writing/components/writing-advertisement";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -91,7 +93,7 @@ function CategoryView({ category }: { category: typeof publicWritingCategories[n
       <Header mode="category" categoryName="Writing" />
       <main className="flex-1">
         <div className="racira-page-container pt-8 pb-0">
-          <nav aria-label="breadcrumb" className="flex items-center text-sm text-muted-foreground mb-6">
+          <nav aria-label="breadcrumb" className="flex flex-wrap items-center text-sm text-muted-foreground mb-6">
             <Link href="/" className="hover:text-foreground transition-colors">
               Home
             </Link>
@@ -126,6 +128,8 @@ function CategoryView({ category }: { category: typeof publicWritingCategories[n
               );
             })}
           </div>
+          <WritingGuide page={toSlug(category.name)} />
+          <WritingAdvertisement />
         </div>
       </main>
     </div>
@@ -196,6 +200,7 @@ function ToolView({ tool, categoryName }: { tool: WritingTool; categoryName: str
               shared component so the locked structure stays identical across
               domains. Link targets resolve against /writing. */}
           {seo && <SeoContent seo={seo} toolName={tool.name} basePath="/writing" linkableToolSlugs={WRITING_ALLOWLIST} />}
+          {seo && <WritingAdvertisement />}
         </div>
       </main>
     </div>

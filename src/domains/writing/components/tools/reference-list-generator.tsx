@@ -87,7 +87,7 @@ export default function ReferenceListGenerator() {
           {entries.map((entry, index) => (
             <div key={index} className="rounded-lg border border-border bg-background/40 p-3">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs text-muted-foreground">{entryLabel(entry)}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-xs text-muted-foreground">{entryLabel(entry)}</span>
                 <Btn
                   kind="ghost"
                   testid={`btn-remove-${index + 1}`}
@@ -133,8 +133,8 @@ export default function ReferenceListGenerator() {
             {rows.map((row) => (
               <li key={row.marker} className="flex flex-wrap items-baseline gap-3 border-t border-border/60 pt-2 first:border-0 first:pt-0">
                 <span className="font-mono text-xs text-primary">{row.marker}</span>
-                <span className="font-mono text-xs text-foreground">{row.inText}</span>
-                <span className="text-xs text-muted-foreground">{row.label}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-xs text-foreground">{row.inText}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] text-xs text-muted-foreground">{row.label}</span>
               </li>
             ))}
           </ul>

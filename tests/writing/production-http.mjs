@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { JSDOM } from "jsdom";
 import { WRITING_ALLOWLIST } from "../../src/domains/writing/allowlist.ts";
 import { categories, publicWritingCategories } from "../../src/domains/writing/registry.ts";
@@ -15,6 +16,9 @@ const hiddenTools = categories.flatMap(({ tools }) => tools.map(({ slug }) => `/
   .filter((path) => !visiblePaths.has(path));
 const hiddenSections = categories.map(({ name }) => `/writing/${toSlug(name)}`)
   .filter((path) => !visiblePaths.has(path));
+const wordTokens = (text) => text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’‑-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu) ?? [];
+const uniqueParagraphs = new Map();
+const adMarkup = /adsbygoogle|googlesyndication|fundingchoicesmessages|google-adsense-account|racira-consent-default|data-writing-ad-slot/i;
 
 async function read(path, status = 200) {
   const response = await fetch(new URL(path, origin), {
@@ -46,7 +50,26 @@ function getToolLinks(node) {
   return [...node.querySelectorAll('a[href^="/writing/"]')].map((anchor) => anchor.getAttribute("href")).sort();
 }
 
-await html("/writing", (document) => {
+function checkParagraphs(nodes, path) {
+  for (const node of nodes) {
+    const normalized = wordTokens(node.textContent.normalize("NFKC").toLowerCase()).join(" ");
+    const previous = uniqueParagraphs.get(normalized);
+    assert.ok(!previous || previous === path, `${path} repeats a paragraph from ${previous}: ${normalized.slice(0, 90)}`);
+    if (normalized) uniqueParagraphs.set(normalized, path);
+  }
+}
+
+function checkGuide(document, path) {
+  const guide = document.querySelector("main [data-writing-guide]");
+  assert.ok(guide, `Missing server-rendered guide: ${path}`);
+  const paragraphs = [...guide.querySelectorAll("p")];
+  const words = wordTokens(paragraphs.map((node) => node.textContent).join(" ")).length;
+  assert.ok(words >= 500, `${path} has only ${words} guide words`);
+  checkParagraphs(paragraphs, path);
+  return words;
+}
+
+const hubWords = await html("/writing", (document) => {
   assert.equal(document.querySelector('[aria-label="Search Writing Tools"]').placeholder, "Search 40 writing tools...");
   assert.match(document.title, /40 Free Writing Tools/);
   const main = document.querySelector("main");
@@ -55,24 +78,24 @@ await html("/writing", (document) => {
     const count = getToolLinks(section).length;
     assert.equal(section.querySelector("h2").nextElementSibling.textContent, `${count} tool${count === 1 ? "" : "s"}`);
   }
+  return checkGuide(document, "/writing");
 });
 
 const sections = [];
 for (const { name, tools } of publicWritingCategories) {
   const path = `/writing/${toSlug(name)}`;
-  await html(path, (document) => {
+  const guideWords = await html(path, (document) => {
     assert.equal(document.querySelector("h1").textContent, name);
     assert.deepEqual(getToolLinks(document.querySelector("main")).filter((link) => link !== "/writing"),
       tools.map(({ slug }) => `/writing/${slug}`).sort());
+    return checkGuide(document, path);
   });
-  sections.push({ path, name, tools: tools.length });
+  sections.push({ path, name, tools: tools.length, guideWords });
 }
 
 const titles = new Set();
 const headings = new Set();
-const uniqueParagraphs = new Map();
 const results = [];
-const wordTokens = (text) => text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’‑-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu) ?? [];
 
 for (const path of toolPaths) {
   results.push(await html(path, (document) => {
@@ -92,12 +115,7 @@ for (const path of toolPaths) {
     }
     const words = wordTokens(paragraphs.join(" ")).length;
     assert.ok(words >= 500, `${path} has only ${words} body words`);
-    for (const node of prose.querySelectorAll("p, li, summary")) {
-      const normalized = wordTokens(node.textContent.normalize("NFKC").toLowerCase()).join(" ");
-      const previous = uniqueParagraphs.get(normalized);
-      assert.ok(!previous || previous === path, `${path} repeats a paragraph from ${previous}: ${normalized.slice(0, 90)}`);
-      if (normalized) uniqueParagraphs.set(normalized, path);
-    }
+    checkParagraphs(prose.querySelectorAll("p, li, summary"), path);
     const relatedLinks = getToolLinks(document.querySelector('[data-related-tools="writing"]'));
     assert.equal(relatedLinks.length, 4, path);
     assert.equal(new Set(relatedLinks).size, 4, path);
@@ -106,14 +124,41 @@ for (const path of toolPaths) {
   }));
 }
 
-const unknownPaths = ["/writing/example-hidden-tool", "/writing/markdown-editor/extra"];
+const unknownPaths = ["/writing/example-hidden-tool", "/writing/markdown-editor/extra", "/example-hidden-racira-page"];
+const hiddenAudio = ["hearing-aid-frequency-reference", "silence-statistics-calculator", "sidechain-compressor", "audio-expander", "doppler-effect-simulator"]
+  .map((slug) => `/audio/${slug}`);
 const absent = [...hiddenTools, ...hiddenSections, ...unknownPaths];
-for (let offset = 0; offset < absent.length; offset += 12) {
-  await Promise.all(absent.slice(offset, offset + 12).map(async (path) => {
+const absentPaths = [...absent, ...hiddenAudio];
+for (let offset = 0; offset < absentPaths.length; offset += 12) {
+  await Promise.all(absentPaths.slice(offset, offset + 12).map(async (path) => {
     const body = await read(path, 404);
-    assert.doesNotMatch(body, /rel=["']canonical|application\/ld\+json|adsbygoogle|googlesyndication|google-adsense-account|racira-consent-default/i, path);
+    assert.doesNotMatch(body, adMarkup, path);
+    if (path.startsWith("/writing/") || path.startsWith("/audio/")) {
+      assert.doesNotMatch(body, /rel=["']canonical|application\/ld\+json/i, path);
+    }
   }));
 }
+
+const trustPages = ["/privacy-policy", "/about", "/contact", "/terms-of-service", "/disclaimer", "/finance/privacy", "/finance/disclaimer"];
+for (const path of trustPages) {
+  const body = await read(path);
+  assert.doesNotMatch(body, adMarkup, path);
+  const document = JSDOM.fragment(body);
+  assert.ok(document.querySelector("h1"), path);
+  assert.deepEqual([...document.querySelectorAll('link[rel="canonical"]')].map((node) => node.getAttribute("href")), [canonical(path)], path);
+  if (path === "/privacy-policy") {
+    assert.ok(document.querySelector('a[href="https://www.google.com/settings/ads"]'));
+    assert.ok(document.querySelector('a[href="https://www.aboutads.info/choices"]'));
+  }
+}
+
+assert.equal(await read("/ads.txt"), await readFile("public/ads.txt", "utf8"));
+const robots = await read("/robots.txt");
+const mediaRules = robots.replaceAll("\r", "").split(/\n{2,}/)
+  .find((group) => /^User-agent: Mediapartners-Google$/mi.test(group));
+assert.ok(mediaRules, "missing Mediapartners-Google group");
+assert.match(mediaRules, /^Allow: \/$/mi);
+assert.doesNotMatch(mediaRules, /^Disallow:\s*\//mi);
 
 async function readLocations(path) {
   const xml = await read(path);
@@ -132,10 +177,13 @@ const writingHub = (await readLocations("/sitemap-pages.xml")).filter((path) => 
 assert.deepEqual(writingHub, ["/writing"]);
 console.log(JSON.stringify({
   publicTools: results,
+  hubWords,
   publicSections: sections,
   hiddenToolCount: hiddenTools.length,
   hiddenSections,
   unknownPaths,
+  hiddenAudio,
+  trustPages,
   writingSitemaps,
   writingHub,
 }, null, 2));

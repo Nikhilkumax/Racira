@@ -40,6 +40,12 @@ const PrivacyPolicy = () => (
         downloads or all option fields, such as a secret-key option.
       </p>
       <p>
+        Writing tools process the text you enter in your browser. The editor,
+        sprint timer, goal tracker, meeting notes and reference list can save drafts
+        or fields in your browser profile. Clear site data to remove the saved values.
+        Clipboard copies and files you export are handled separately by your browser or device.
+      </p>
+      <p>
         Some other site features require network activity. The Finance contact form
         is described below. Voice model downloads are another example:
       </p>
@@ -120,10 +126,11 @@ const PrivacyPolicy = () => (
         <a href="https://www.google.com/settings/ads" className="text-primary hover:underline">https://www.google.com/settings/ads</a>{" "}
         or the Digital Advertising Alliance opt-out page at{" "}
         <a href="https://www.aboutads.info/choices" className="text-primary hover:underline">https://www.aboutads.info/choices</a>.
-        When the consent integration is enabled, use the &quot;Privacy choices&quot;
+        When the consent integration is enabled, use the &quot;Privacy and cookie settings&quot;
         link in the footer to reopen Google&apos;s consent message. On legal pages,
-        this link first opens the homepage so that the message does not load on
-        the legal page itself. You can also control cookies through your browser settings.
+        this opens the consent message on a separate homepage visit. You can also
+        restrict cookies in your browser or clear stored preferences there. Opting out of
+        personalization and restricting cookie storage are separate choices.
       </p>
 
       <h2>5. Third-Party Assets and Services</h2>

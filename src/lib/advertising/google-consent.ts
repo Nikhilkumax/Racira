@@ -1,5 +1,10 @@
 export const ADSENSE_CLIENT = "ca-pub-2583149493013973";
 
+const EUROPEAN_CONSENT_REGIONS = [
+  "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT",
+  "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "IS", "LI", "NO", "GB", "CH",
+];
+
 type ConsentData = {
   eventStatus?: string;
   cmpStatus?: string;
@@ -10,6 +15,9 @@ type ConsentData = {
 };
 type ConsentCallback = (data: ConsentData, success: boolean) => void;
 export type ConsentWindow = Window & {
+  dataLayer?: IArguments[];
+  gtag?: (...args: unknown[]) => void;
+  adsbygoogle?: Array<Record<string, never>>;
   googlefc?: {
     callbackQueue: Array<{ CONSENT_API_READY: () => void }>;
     showRevocationMessage?: () => void;
@@ -17,14 +25,30 @@ export type ConsentWindow = Window & {
   __tcfapi?: (command: string, version: number, callback: ConsentCallback, parameter?: number) => void;
 };
 
+function setConsentDefaults(win: ConsentWindow) {
+  win.dataLayer ??= [];
+  win.gtag ??= function () { win.dataLayer?.push(arguments); };
+  win.gtag("consent", "default", {
+    ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted",
+  });
+  win.gtag("consent", "default", {
+    ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: EUROPEAN_CONSENT_REGIONS,
+  });
+  win.gtag("set", "ads_data_redaction", true);
+}
+
 /** Only call after route eligibility and the account configuration gate pass. */
 export function startGoogleConsent(win: ConsentWindow, doc: Document) {
   let disposed = false;
   let ad: HTMLScriptElement | undefined;
   let listenerId: number | undefined;
   const initialPath = win.location.pathname;
+  const settingsOnly = new URL(win.location.href).searchParams.get("privacy-choices") === "1";
+  const writing = initialPath === "/writing" || initialPath.startsWith("/writing/");
   const forbidden = () => Boolean(doc.querySelector('[data-no-ads="true"]'));
   const reload = () => { if (!disposed) win.location.reload(); };
+  setConsentDefaults(win);
   win.googlefc = win.googlefc || { callbackQueue: [] };
   win.googlefc.callbackQueue = win.googlefc.callbackQueue || [];
   win.googlefc.callbackQueue.push({ CONSENT_API_READY: () => {
@@ -36,15 +60,27 @@ export function startGoogleConsent(win: ConsentWindow, doc: Document) {
       const granted = data.gdprApplies === false || (data.gdprApplies === true &&
         data.purpose?.consents?.["1"] === true && data.vendor?.consents?.["755"] === true);
       if (!granted) { if (ad) reload(); return; }
-      if (ad || forbidden()) return;
+      if (ad || forbidden() || settingsOnly) return;
+      const slot = writing ? doc.querySelector<HTMLElement>("ins[data-writing-ad-slot]") : null;
+      if (writing && (!slot || slot.clientWidth < 300)) return;
       ad = doc.createElement("script");
       ad.async = true;
       ad.crossOrigin = "anonymous";
       ad.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
       ad.dataset.adsenseVerify = "true";
+      if (slot) {
+        ad.onload = () => {
+          if (disposed || forbidden() || !slot.isConnected || slot.clientWidth < 300) return;
+          try {
+            (win.adsbygoogle ??= []).push({});
+          } catch {
+            slot.dataset.adRequest = "failed";
+          }
+        };
+      }
       doc.head.appendChild(ad);
     });
-    if (new URL(win.location.href).searchParams.get("privacy-choices") === "1") {
+    if (settingsOnly) {
       // A legal-page link opens a fresh eligible document before loading the CMP.
       win.googlefc?.callbackQueue.push({ CONSENT_API_READY: () => {
         if (!disposed) win.googlefc?.showRevocationMessage?.();

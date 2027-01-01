@@ -35,10 +35,9 @@ const About = () => (
 
         <h2>How our tools are built and checked</h2>
         <p>
-          Public Developer utilities on {SITE_NAME} process tool input in your browser
-          without a login. This is not a claim that every part of the website is
-          offline: pages load hosted assets, and the Finance contact form submits
-          the information you choose to send. See our{" "}
+          Public Developer and Writing tools on {SITE_NAME} process tool input in your browser.
+          Writing tool guides describe any saved drafts or source fields. Pages also load hosted
+          assets, and the Finance contact form submits the information you choose to send. See our{" "}
           <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a>{" "}
           for network, storage and advertising disclosures. If you spot a bug or tool error, please
           report it to{" "}
@@ -51,9 +50,8 @@ const About = () => (
         <h2>Our Mission</h2>
         <p>
           Racira is a unified platform of browser-based tools built around a simple idea:
-          the everyday tools you need should be fast, free, and private. Instead of
-          downloading software or juggling a dozen single-purpose websites, everything
-          lives in one place and runs right in your browser.
+          everyday work should have straightforward tools you can open in a browser.
+          Each public tool page describes its inputs, outputs and limits.
         </p>
 
         <h2>What We Offer</h2>
