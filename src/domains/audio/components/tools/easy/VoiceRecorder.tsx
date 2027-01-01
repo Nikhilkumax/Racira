@@ -14,7 +14,7 @@ export default function VoiceRecorder() {
     <RecorderToolShell
       source="mic"
       filePrefix="voice-recording"
-      hint="Recording starts right after you allow microphone access. Stop when done — the WAV downloads automatically."
+      hint="Allow microphone access to start. Stop when finished, then use the preview and Download button."
     />
   );
 }

@@ -15,7 +15,7 @@ export default function BrowserTabRecorder() {
     <RecorderToolShell
       source="display"
       filePrefix="tab-recording"
-      hint="In the share dialog pick a tab and enable “Also share tab audio” — only that tab's sound is recorded, even if you switch tabs."
+      hint="Choose a browser tab and enable its audio in the share dialog. Stop when finished, then download the WAV."
     />
   );
 }

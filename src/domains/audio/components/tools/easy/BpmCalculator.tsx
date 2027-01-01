@@ -63,7 +63,7 @@ export default function BpmCalculator() {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Tip: count along a whole section and enter the total — 8 bars of 4/4 = 32 beats.
+        Time complete beat intervals. For 8 bars of 4/4, measure from the first downbeat to the next downbeat after those bars and enter 32 beats.
       </p>
     </div>
   );

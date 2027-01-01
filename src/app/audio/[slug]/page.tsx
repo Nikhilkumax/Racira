@@ -22,6 +22,9 @@ import { RelatedTools } from "@/domains/audio/components/related-tools";
 import SeoContent from "@/components/shared/SeoContent";
 import { getToolSeo } from "@/domains/audio/registry/tool-seo";
 
+const AUDIO_PRIVACY =
+  "Audio processing runs entirely in your browser. Racira reads selected files, file names and recordings on your device and creates downloads there. The page makes separate network requests for site assets, including a third-party stylesheet, and can contact Google's consent and advertising services when configured. See the Privacy Policy in the footer for details.";
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -274,7 +277,7 @@ function ToolView({ tool, category }: { tool: any, category: typeof categories[0
               domains. Link targets resolve against /audio. */}
           {seo && (
             <SeoContent
-              seo={seo}
+              seo={{ ...seo, privacy: AUDIO_PRIVACY }}
               toolName={tool.name}
               basePath="/audio"
               linkableToolSlugs={AUDIO_ALLOWLIST}

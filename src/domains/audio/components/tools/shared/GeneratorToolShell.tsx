@@ -161,7 +161,7 @@ export default function GeneratorToolShell({
       )}
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Generated entirely in your browser — nothing is uploaded anywhere.
+        The browser generates and encodes the WAV on your device.
       </p>
     </div>
   );

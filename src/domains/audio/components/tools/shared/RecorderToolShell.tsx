@@ -357,8 +357,7 @@ export default function RecorderToolShell({
       )}
 
       <p className="text-xs text-muted-foreground">
-        Everything stays on this device: the recording is captured, decoded and encoded entirely in
-        your browser — nothing is uploaded anywhere.
+        Capture, decoding and WAV export happen in your browser. Recordings stop after at most 15 minutes.
       </p>
     </div>
   );

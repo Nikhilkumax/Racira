@@ -22,13 +22,11 @@ export interface ToolSeoHowTo {
 /**
  * Privacy & Security body for tool pages.
  *
- * Byte-identical to the text used across the PDF and Developer Tools domains
- * (`PRIVACY_SECURITY_BLOCK`), and rendered by `SeoContent` for every authored
- * tool by default. A tool can supply an authored privacy disclosure when its
- * storage or processing requires more specific wording.
+ * Default disclosure for pages using the shared SEO renderer. Tools with
+ * specific processing or storage behavior can supply their own wording.
  */
 export const PRIVACY_SECURITY_BLOCK =
-  "This tool runs entirely in your browser — no data ever leaves your device. There is no server round-trip, no upload, no logging, and no account required. Your input is processed locally using client-side JavaScript and is never stored, transmitted, or accessible to anyone else. When you close the tab, everything disappears.";
+  "The tool's instructions describe which processing runs entirely in your browser. Site assets can load from third parties. Eligible pages can contact Google's consent and advertising services when configured. See the Privacy Policy in the footer for details on site requests and cookies.";
 
 export interface ToolSeo {
   /** Source-specific storage/processing disclosure; omitted tools keep the shared copy. */

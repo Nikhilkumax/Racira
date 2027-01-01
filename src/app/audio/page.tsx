@@ -11,13 +11,13 @@ const LIVE_AUDIO_COUNT = onlyLive(categories.flatMap(c => c.tools)).length;
 
 export const metadata = {
   title: `${AUDIO_SITE.copyrightName} — Free Online Audio & Podcast Tools`,
-  description: `${LIVE_AUDIO_COUNT} free tools to convert, edit, analyze and master audio. Designed for podcasters and audio engineers. Runs entirely in your browser.`,
+  description: `${LIVE_AUDIO_COUNT} free browser tools to record, trim, clean, analyze and generate audio.`,
   alternates: {
     canonical: "/audio",
   },
   openGraph: {
     title: `${AUDIO_SITE.copyrightName} — Free Online Audio & Podcast Tools`,
-    description: `${LIVE_AUDIO_COUNT} free tools to convert, edit, analyze and master audio. No signup required.`,
+    description: `${LIVE_AUDIO_COUNT} free tools for recording, editing, analyzing and generating audio in your browser.`,
   },
   twitter: {
     card: "summary",
@@ -34,13 +34,13 @@ export default function AudioPage() {
 
       <main className="flex-1">
         <section className="pt-12 pb-8 sm:pt-16 sm:pb-10">
-          <div className="racira-page-container text-center">
+          <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
               {totalCount} Free Audio Tools —{" "}
-              <span className="hero-gradient-text">Convert, Edit & Master</span>
+              <span className="hero-gradient-text">Record, Edit, Analyze & Generate</span>
             </h1>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-              Essential utilities to convert formats, tune instruments, analyze spectrums, and master podcasts instantly. No signup required.
+            <p className="mb-6 text-base text-muted-foreground">
+              Trim and clean recordings, measure loudness, tune instruments, or generate tones and practice tracks. File tools accept up to 100 MB and 15 minutes of decoded audio. Audio processing takes place in your browser.
             </p>
             <SearchAudio />
           </div>
@@ -50,7 +50,7 @@ export default function AudioPage() {
       </main>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        {copyrightLine(AUDIO_SITE)} {AUDIO_SITE.copyrightName} — {totalCount} free audio tools. Runs entirely in your browser.
+        {copyrightLine(AUDIO_SITE)} {AUDIO_SITE.copyrightName} — {totalCount} free audio tools.
       </footer>
     </div>
   );

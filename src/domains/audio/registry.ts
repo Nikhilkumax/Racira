@@ -362,7 +362,7 @@ export const audioInventory: { name: string; tools: Tool[] }[] = [
       { name: "Volume Booster", slug: "volume-booster", description: "Boost audio volume up to safe levels", icon: inferIcon("Volume Booster", "volume-booster"), status: "live" },
       { name: "Volume Reducer", slug: "volume-reducer", description: "Reduce audio volume precisely", icon: inferIcon("Volume Reducer", "volume-reducer"), status: "live" },
       { name: "Audio Leveler", slug: "audio-leveler", description: "Automatically level audio volume", icon: inferIcon("Audio Leveler", "audio-leveler"), status: "live" },
-      { name: "Loudness Normalizer", slug: "loudness-normalizer", description: "Normalize to LUFS loudness standards", icon: inferIcon("Loudness Normalizer", "loudness-normalizer"), status: "live" },
+      { name: "Loudness Normalizer", slug: "loudness-normalizer", description: "Adjust integrated LUFS with a sample peak ceiling", icon: inferIcon("Loudness Normalizer", "loudness-normalizer"), status: "live" },
       { name: "Peak Limiter", slug: "peak-limiter", description: "Prevent audio peaks and clipping", icon: inferIcon("Peak Limiter", "peak-limiter"), status: "live" },
       { name: "RMS Normalizer", slug: "rms-normalizer", description: "Normalize audio using RMS levels", icon: inferIcon("RMS Normalizer", "rms-normalizer"), status: "live" },
       { name: "Dynamic Range Compressor", slug: "dynamic-range-compressor", description: "Professional-grade audio compression", icon: inferIcon("Dynamic Range Compressor", "dynamic-range-compressor"), status: "live" },
@@ -408,7 +408,7 @@ export const audioInventory: { name: string; tools: Tool[] }[] = [
       { name: "Vinyl Record Effect", slug: "vinyl-record-effect", description: "Add vinyl crackle and warmth", icon: inferIcon("Vinyl Record Effect", "vinyl-record-effect"), status: "live" },
       { name: "Equalizer / 3-band EQ", slug: "equalizer", description: "Adjust bass, mid and treble with a 3-band equalizer", icon: inferIcon("Equalizer / 3-band EQ", "equalizer"), status: "live" },
       { name: "Bass Booster", slug: "bass-booster", description: "Boost low frequencies with a bass shelf filter", icon: inferIcon("Bass Booster", "bass-booster"), status: "live" },
-      { name: "8D Audio Converter", slug: "8d-audio-converter", description: "Convert audio to rotating 8D spatial sound", icon: inferIcon("8D Audio Converter", "8d-audio-converter"), status: "live" },
+      { name: "8D Audio Converter", slug: "8d-audio-converter", description: "Add rotating stereo panning and a small channel delay", icon: inferIcon("8D Audio Converter", "8d-audio-converter"), status: "live" },
       { name: "Slowed + Reverb / Nightcore", slug: "slowed-reverb-nightcore", description: "Create slowed + reverb or nightcore edits", icon: inferIcon("Slowed + Reverb / Nightcore", "slowed-reverb-nightcore"), status: "live" },
     ],
   },
@@ -492,10 +492,10 @@ export const audioInventory: { name: string; tools: Tool[] }[] = [
   {
     name: "Audio Generation",
     tools: [
-      { name: "Tone Generator", slug: "tone-generator", description: "Generate pure sine wave tones", icon: inferIcon("Tone Generator", "tone-generator"), status: "live" },
+      { name: "Tone Generator", slug: "tone-generator", description: "Generate sine, square, sawtooth, triangle, and pulse tones", icon: inferIcon("Tone Generator", "tone-generator"), status: "live" },
       { name: "White Noise Generator", slug: "white-noise-generator", description: "Generate white noise", icon: inferIcon("White Noise Generator", "white-noise-generator"), status: "live" },
       { name: "Pink Noise Generator", slug: "pink-noise-generator", description: "Generate pink noise for testing", icon: inferIcon("Pink Noise Generator", "pink-noise-generator"), status: "live" },
-      { name: "Brown Noise Generator", slug: "brown-noise-generator", description: "Generate brown noise for relaxation", icon: inferIcon("Brown Noise Generator", "brown-noise-generator"), status: "live" },
+      { name: "Brown Noise Generator", slug: "brown-noise-generator", description: "Generate low-frequency weighted brown noise", icon: inferIcon("Brown Noise Generator", "brown-noise-generator"), status: "live" },
       { name: "Sine Wave Generator", slug: "sine-wave-generator", description: "Generate precise sine waves", icon: inferIcon("Sine Wave Generator", "sine-wave-generator"), status: "live" },
       { name: "Square Wave Generator", slug: "square-wave-generator", description: "Generate square waves", icon: inferIcon("Square Wave Generator", "square-wave-generator"), status: "live" },
       { name: "Sawtooth Wave Generator", slug: "sawtooth-wave-generator", description: "Generate sawtooth waves", icon: inferIcon("Sawtooth Wave Generator", "sawtooth-wave-generator"), status: "live" },
@@ -504,7 +504,7 @@ export const audioInventory: { name: string; tools: Tool[] }[] = [
       { name: "Chirp Generator", slug: "chirp-generator", description: "Generate frequency sweep chirps", icon: inferIcon("Chirp Generator", "chirp-generator"), status: "live" },
       { name: "Sweep Tone Generator", slug: "sweep-tone-generator", description: "Generate frequency sweeps", icon: inferIcon("Sweep Tone Generator", "sweep-tone-generator"), status: "live" },
       { name: "Warble Tone Generator", slug: "warble-tone-generator", description: "Generate warble test tones", icon: inferIcon("Warble Tone Generator", "warble-tone-generator"), status: "live" },
-      { name: "Binaural Beat Generator", slug: "binaural-beat-generator", description: "Generate binaural beats for focus", icon: inferIcon("Binaural Beat Generator", "binaural-beat-generator"), status: "live" },
+      { name: "Binaural Beat Generator", slug: "binaural-beat-generator", description: "Generate separate stereo tones at a chosen frequency difference", icon: inferIcon("Binaural Beat Generator", "binaural-beat-generator"), status: "live" },
       { name: "Isochronic Tone Generator", slug: "isochronic-tone-generator", description: "Generate isochronic tones", icon: inferIcon("Isochronic Tone Generator", "isochronic-tone-generator"), status: "live" },
       { name: "Solfeggio Frequency Generator", slug: "solfeggio-frequency-generator", description: "Generate Solfeggio healing frequencies", icon: inferIcon("Solfeggio Frequency Generator", "solfeggio-frequency-generator"), status: "live" },
       { name: "432 Hz Generator", slug: "432-hz-generator", description: "Generate 432 Hz tuning frequency", icon: inferIcon("432 Hz Generator", "432-hz-generator"), status: "live" },
@@ -519,7 +519,7 @@ export const audioInventory: { name: string; tools: Tool[] }[] = [
   {
     name: "Music Tools",
     tools: [
-      { name: "BPM Calculator", slug: "bpm-calculator", description: "Calculate beats per minute from taps", icon: inferIcon("BPM Calculator", "bpm-calculator"), status: "live" },
+      { name: "BPM Calculator", slug: "bpm-calculator", description: "Calculate BPM from a beat count and elapsed seconds", icon: inferIcon("BPM Calculator", "bpm-calculator"), status: "live" },
       { name: "Tap Tempo", slug: "tap-tempo", description: "Tap to find the tempo", icon: inferIcon("Tap Tempo", "tap-tempo"), status: "live" },
       { name: "Delay Time Calculator", slug: "delay-time-calculator", description: "Calculate delay times from BPM", icon: inferIcon("Delay Time Calculator", "delay-time-calculator"), status: "live" },
       { name: "Reverb Time Calculator", slug: "reverb-time-calculator", description: "Calculate reverb pre-delay and decay", icon: inferIcon("Reverb Time Calculator", "reverb-time-calculator"), status: "live" },

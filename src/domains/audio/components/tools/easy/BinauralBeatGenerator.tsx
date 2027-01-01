@@ -98,8 +98,7 @@ export default function BinauralBeatGenerator() {
       </div>
 
       <p className="mt-3 text-xs text-muted-foreground">
-        Common targets: delta 0.5–4 Hz (sleep), theta 4–8 Hz (meditation), alpha 8–13 Hz (calm focus),
-        beta 13–30 Hz (alert work).
+        The beat setting is the difference between the two channel frequencies. Use headphones to hear the channels separately.
       </p>
     </GeneratorToolShell>
   );
