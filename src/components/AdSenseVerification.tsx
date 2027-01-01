@@ -10,7 +10,7 @@ export function AdSenseVerification() {
   const [publishedPath, setPublishedPath] = useState<string | null>(null);
   useEffect(() => {
     const domain = pathname?.split("/")[1];
-    if ((domain !== "finance" && domain !== "typography") || process.env.NEXT_PUBLIC_ADSENSE_VERIFY !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
+    if ((domain !== "finance" && domain !== "typography" && domain !== "calculator") || process.env.NEXT_PUBLIC_ADSENSE_VERIFY !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
     const update = () => setPublishedPath(document.querySelector('[data-advertising-path]')?.getAttribute('data-advertising-path') ?? null);
     update();
     // Covers streamed content and removes stale eligibility on navigation.
@@ -25,6 +25,7 @@ export function AdSenseVerification() {
     // message and enabling Consent Mode in the AdSense account.
     if (mode !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
     if ((pathname === "/writing" || pathname.startsWith("/writing/")) && !document.querySelector("ins[data-writing-ad-slot]")) return;
+    if (pathname.startsWith("/calculator/") && !document.querySelector("ins[data-calculator-ad-slot]")) return;
     let cancelled = false;
     let stop: (() => void) | undefined;
     void import("@/lib/advertising/google-consent").then(({ startGoogleConsent }) => {

@@ -9,12 +9,10 @@ const components: Record<string, ComponentType> = {
   "mechanical-seal-pressure-calculator": dynamic(() => import("@/domains/calculator/components/MechanicalSealPressureCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "mean-time-between-failures-mtbf-calculator": dynamic(() => import("@/domains/calculator/components/MtbfCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "kaizen-event-savings-calculator": dynamic(() => import("@/domains/calculator/components/KaizenEventSavingsCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "solder-joint-reliability-calculator": dynamic(() => import("@/domains/calculator/components/SolderJointReliabilityCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "bridge-span-to-depth-ratio-calculator": dynamic(() => import("@/domains/calculator/components/BridgeSpanToDepthRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -27,6 +25,7 @@ if (process.env.NODE_ENV !== "production") {
   "fuel-burn-rate-calculator": dynamic(() => import("@/domains/calculator/components/FuelBurnRateCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "delta-v-budget-calculator": dynamic(() => import("@/domains/calculator/components/DeltaVBudgetCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "road-horizontal-curve-calculator": dynamic(() => import("@/domains/calculator/components/RoadHorizontalCurveCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "solder-joint-reliability-calculator": dynamic(() => import("@/domains/calculator/components/SolderJointReliabilityCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "timber-beam-bending-calculator": dynamic(() => import("@/domains/calculator/components/TimberBeamBendingCalculator"), { loading: () => <CalculatorSkeleton /> }),
   });
 }

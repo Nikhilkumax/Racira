@@ -1,4 +1,6 @@
 import { isDeveloperAllowed } from "@/domains/developers/allowlist";
+import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
+import { LIVE_CALCULATORS, calculatorCategorySlug, hasCalculatorCategoryPage } from "@/domains/calculator/scope";
 import { categories as developerCategories, categorySlug } from "@/domains/developers/registry";
 import { isAudioAllowed } from "@/domains/audio/allowlist";
 import { categories as audioCategories } from "@/domains/audio/registry";
@@ -16,6 +18,10 @@ const publicAudioCategories = new Set(audioCategories.map(({ name }) => toSlug(n
 const publicWritingCategorySlugs = new Set(publicWritingCategories.map(({ name }) => toSlug(name)));
 const publicColorCategorySlugs = new Set(publicColorCategories.map(({ slug }) => slug));
 const publicCadCategorySlugs = new Set(publicCadCategories.map(({ key }) => key));
+const publicCalculatorCategorySlugs = new Set(LIVE_CALCULATORS
+  .map(({ category }) => category)
+  .filter(hasCalculatorCategoryPage)
+  .map(calculatorCategorySlug));
 
 export function isPublicCadPath(segments: string[]): boolean {
   const [, slug] = segments;
@@ -42,6 +48,10 @@ export function stripHiddenToolLinks(html: string): string {
     if (isRetiredPath(url.pathname)) return label;
     if (segments.length === 1) return anchor;
     const [domain, slug] = segments;
+    if (domain === "calculator") {
+      return segments.length === 2 && (isCalculatorAllowed(slug) || publicCalculatorCategorySlugs.has(slug))
+        ? anchor : label;
+    }
     if (domain === "developers") {
       return segments.length === 2 && (isDeveloperAllowed(slug) || publicDeveloperCategories.has(slug))
         ? anchor : label;

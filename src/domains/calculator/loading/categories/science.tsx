@@ -9,12 +9,10 @@ const components: Record<string, ComponentType> = {
   "critical-density-of-universe-calculator": dynamic(() => import("@/domains/calculator/components/CriticalDensityOfUniverseCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "acceleration-calculator": dynamic(() => import("@/domains/calculator/components/AccelerationCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "avogadros-number-calculator": dynamic(() => import("@/domains/calculator/components/AvogadrosNumberCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "impact-crater-diameter-estimator": dynamic(() => import("@/domains/calculator/components/ImpactCraterDiameterEstimator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "density-calculator": dynamic(() => import("@/domains/calculator/components/DensityCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -104,6 +102,7 @@ if (process.env.NODE_ENV !== "production") {
   "wind-speed-power-calculator": dynamic(() => import("@/domains/calculator/components/WindSpeedPowerCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "work-power-calculator": dynamic(() => import("@/domains/calculator/components/WorkPowerCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "electric-dipole-moment-calculator": dynamic(() => import("@/domains/calculator/components/ElectricDipoleMomentCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "impact-crater-diameter-estimator": dynamic(() => import("@/domains/calculator/components/ImpactCraterDiameterEstimator"), { loading: () => <CalculatorSkeleton /> }),
   "dielectric-constant-calculator": dynamic(() => import("@/domains/calculator/components/DielectricConstantCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "tractive-effort-calculator": dynamic(() => import("@/domains/calculator/components/TractiveEffortCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "clausius-clapeyron-calculator": dynamic(() => import("@/domains/calculator/components/ClausiusClapeyronCalculator"), { loading: () => <CalculatorSkeleton /> }),

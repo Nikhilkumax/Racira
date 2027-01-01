@@ -20,14 +20,14 @@ import {
   ChevronRight
 } from "lucide-react";
 import { calculatorRegistry } from "@/domains/calculator/registry";
-import { canonicalSlug, isAliasSlug } from "@/domains/calculator/canonicalSlugs";
+import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
+import { CalculatorAdvertisement, CalculatorGuideContent } from "@/domains/calculator/guides/CalculatorGuide";
+import { getCalculatorGuide } from "@/domains/calculator/guides";
 import { CALCULATOR_SITE } from "@/domains/calculator/site";
 import { CATEGORY_SUMMARY } from "../summaryData";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool } from "@/lib/tools/liveToolFilters";
-import { getCrossDomainCanonical, isHeldBack } from "@/lib/tools/indexability";
 import {
-  LIVE_CALCULATORS,
   SHOW_SUBCATEGORIES,
   formatCalculatorCategory as formatCategory,
   getLiveCalculatorsForCategory,
@@ -70,18 +70,9 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// Tool lookup that also resolves ALIAS slugs (duplicate-content groups and
-// legacy rename aliases — see domains/calculator/canonicalSlugs.ts) to their
-// canonical registry entry, so alias URLs render the canonical tool's page
-// (same component, same name/breadcrumb) with a canonical tag instead of 404.
-const findToolBySlug = (s: string) => {
-  const canonical = canonicalSlug(s);
-  if (canonical !== s) {
-    const byCanonical = calculatorRegistry.find((t) => (t as any).slug === canonical);
-    if (byCanonical) return byCanonical;
-  }
-  return calculatorRegistry.find((t) => (t as any).slug === s);
-};
+const findToolBySlug = (slug: string) => isCalculatorAllowed(slug)
+  ? calculatorRegistry.find(tool => tool.slug === slug)
+  : undefined;
 
 export const dynamicParams = true;
 
@@ -106,13 +97,12 @@ export async function generateStaticParams() {
     });
   }
 
-  // 3. Add top ~50 live non-alias tool routes by priorityScore; remaining
+  // 3. Add up to 50 public tool routes by priorityScore; remaining
   //    calculators are rendered on-demand via dynamicParams = true.
   const seen = new Set(params.map(p => p.slug));
   const topTools = calculatorRegistry
     .filter(t => {
-      const toolSlug = (t as any).slug || toSlug((t as any).name);
-      return isLiveTool(t, "calculator") && !isAliasSlug(toolSlug);
+      return isLiveTool(t, "calculator");
     })
     .sort((a, b) => (b.priorityScore ?? 0) - (a.priorityScore ?? 0));
 
@@ -127,8 +117,7 @@ export async function generateStaticParams() {
     }
   }
 
-  // Soon-status tools and remaining live calculators are rendered on-demand
-  // via dynamicParams = true.
+  // Remaining public calculators render on demand.
 
   return params;
 }
@@ -167,28 +156,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
-  // Check if it's a tool (alias slugs resolve to their canonical entry)
   const tool = findToolBySlug(resolvedParams.slug);
 
   if (tool && isLiveTool(tool, "calculator")) {
-    const toolSlug = (tool as any).slug || toSlug((tool as any).name);
-    const title = `${tool.name} — Free Online Calculator`;
-    const description = tool.description || `Free online ${tool.name}.`;
-    // Aliases (duplicate-content groups + legacy rename aliases) canonicalize
-    // to their canonical sibling's URL; canonical slugs self-reference.
-    const canonicalUrlSlug = isAliasSlug(resolvedParams.slug) ? canonicalSlug(resolvedParams.slug) : toolSlug;
-    // Cross-domain duplicate: if this tool has its canonical in another domain,
-    // point the calculator's canonical tag to that domain instead.
-    const crossEntry = getCrossDomainCanonical(canonicalUrlSlug);
-    const canonicalDomain = crossEntry && crossEntry.nonCanonicalDomains.includes("calculator")
-      ? crossEntry.canonicalDomain
-      : "calculator";
-    const url = `https://racira.com/${canonicalDomain}/${canonicalUrlSlug}`;
-    const meta: Metadata = { title, description, alternates: { canonical: url } };
-    if (isHeldBack("calculator", canonicalUrlSlug)) {
-      meta.robots = { index: false, follow: true };
-    }
-    return meta;
+    const guide = getCalculatorGuide(resolvedParams.slug);
+    return {
+      title: `${tool.name} | Racira`,
+      description: guide?.description ?? tool.description,
+      alternates: { canonical: `https://racira.com/calculator/${resolvedParams.slug}` },
+    };
   }
 
   return { title: "Not Found" };
@@ -227,14 +203,14 @@ function CategoryView({ summary }: { summary: any }) {
       </div>
 
       <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
-        <div className="racira-page-container text-center">
+        <div className="racira-page-container">
           <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 mb-6">
             <Icon className="h-8 w-8 text-primary" />
           </div>
           <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
             {catName} Calculators
           </h1>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
+          <p className="text-base text-muted-foreground mb-6">
             {SHOW_SUBCATEGORIES
               ? `Browse ${totalCount.toLocaleString()} calculator${totalCount === 1 ? "" : "s"} across ${liveSubcategories.length} subcategor${liveSubcategories.length === 1 ? "y" : "ies"}.`
               : `Browse ${totalCount.toLocaleString()} free online ${catName.toLowerCase()} calculator${totalCount === 1 ? "" : "s"}.`}
@@ -307,11 +283,11 @@ function SubcategoryView({ parentCategory, subcategory, slug }: { parentCategory
       </div>
 
       <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
-        <div className="racira-page-container text-center">
+        <div className="racira-page-container">
           <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
             {subcategory.name} Calculators
           </h1>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
+          <p className="text-base text-muted-foreground mb-6">
             Explore {tools.length.toLocaleString()} professional-grade calculator{tools.length === 1 ? "" : "s"} for {subcategory.name.toLowerCase()}.
           </p>
         </div>
@@ -342,7 +318,12 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
   const formattedSubcategoryName = subcategory?.name || subcategoryName;
   const subcategorySlug = toSlug(formattedSubcategoryName);
 
-  const hasCatPage = hasCalculatorCategoryPage(categoryName);
+  const categoryHref = hasCalculatorCategoryPage(categoryName)
+    ? `/calculator/${categorySlug}`
+    : `/calculator#${categorySlug}`;
+  const hasSubcategoryPage = SHOW_SUBCATEGORIES &&
+    Boolean(subcategory) && fullSubcategoryCount(categoryName, formattedSubcategoryName) > 0;
+  const guide = getCalculatorGuide(slug);
 
   const componentSlug = tool.slug || slug;
   const loader = calculatorLoaderManifest[componentSlug];
@@ -351,8 +332,8 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
   const breadcrumbItems = [
     { label: "Home",                    href: "/" },
     { label: "Calculators",             href: "/calculator" },
-    ...(hasCatPage ? [{ label: formattedCategoryName, href: `/calculator/${categorySlug}` }] : []),
-    ...(SHOW_SUBCATEGORIES ? [{ label: formattedSubcategoryName, href: `/calculator/${subcategorySlug}` }] : []),
+    { label: formattedCategoryName, href: categoryHref },
+    ...(hasSubcategoryPage ? [{ label: formattedSubcategoryName, href: `/calculator/${subcategorySlug}` }] : []),
     { label: tool.name,                 href: null as string | null },
   ];
 
@@ -367,16 +348,8 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
     })),
   };
 
-  const mobileBackHref = SHOW_SUBCATEGORIES
-    ? `/calculator/${subcategorySlug}`
-    : hasCatPage
-      ? `/calculator/${categorySlug}`
-      : "/calculator";
-  const mobileBackLabel = SHOW_SUBCATEGORIES
-    ? formattedSubcategoryName
-    : hasCatPage
-      ? formattedCategoryName
-      : "Calculators";
+  const mobileBackHref = hasSubcategoryPage ? `/calculator/${subcategorySlug}` : categoryHref;
+  const mobileBackLabel = hasSubcategoryPage ? formattedSubcategoryName : formattedCategoryName;
 
   return (
     <div className="flex flex-col">
@@ -395,15 +368,11 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
           <Link href="/calculator" className="hover:text-foreground transition-colors">Calculators</Link>
-          {hasCatPage && (
-            <>
-              <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
-              <Link href={`/calculator/${categorySlug}`} className="hover:text-foreground transition-colors">
-                {formattedCategoryName}
-              </Link>
-            </>
-          )}
-          {SHOW_SUBCATEGORIES && (
+          <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
+          <Link href={categoryHref} className="hover:text-foreground transition-colors">
+            {formattedCategoryName}
+          </Link>
+          {hasSubcategoryPage && (
             <>
               <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
               <Link href={`/calculator/${subcategorySlug}`} className="hover:text-foreground transition-colors">
@@ -442,6 +411,12 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
           </Suspense>
         </RelatedCalculatorsProvider>
       </div>
+      {guide && (
+        <>
+          <CalculatorGuideContent guide={guide} />
+          <CalculatorAdvertisement path={`/calculator/${slug}`} />
+        </>
+      )}
     </div>
   );
 }
@@ -475,10 +450,6 @@ export default async function PolymorphicPage({ params }: Props) {
     }
   }
 
-  // 3. Is it a genuinely-live tool? Non-live (soon) and stub-tagged slugs 404.
-  //    Alias slugs (duplicate-content groups + legacy renames) resolve to their
-  //    canonical tool's page — same component, canonical tag points at the
-  //    canonical URL (see findToolBySlug / canonicalSlugs.ts).
   const tool = findToolBySlug(slug);
 
   if (tool && isLiveTool(tool, "calculator")) {

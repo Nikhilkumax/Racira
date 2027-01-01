@@ -46,6 +46,8 @@ export function startGoogleConsent(win: ConsentWindow, doc: Document) {
   const initialPath = win.location.pathname;
   const settingsOnly = new URL(win.location.href).searchParams.get("privacy-choices") === "1";
   const writing = initialPath === "/writing" || initialPath.startsWith("/writing/");
+  const calculator = initialPath.startsWith("/calculator/");
+  const manualSlot = writing ? "ins[data-writing-ad-slot]" : calculator ? "ins[data-calculator-ad-slot]" : null;
   const forbidden = () => Boolean(doc.querySelector('[data-no-ads="true"]'));
   const reload = () => { if (!disposed) win.location.reload(); };
   setConsentDefaults(win);
@@ -61,8 +63,8 @@ export function startGoogleConsent(win: ConsentWindow, doc: Document) {
         data.purpose?.consents?.["1"] === true && data.vendor?.consents?.["755"] === true);
       if (!granted) { if (ad) reload(); return; }
       if (ad || forbidden() || settingsOnly) return;
-      const slot = writing ? doc.querySelector<HTMLElement>("ins[data-writing-ad-slot]") : null;
-      if (writing && (!slot || slot.clientWidth < 300)) return;
+      const slot = manualSlot ? doc.querySelector<HTMLElement>(manualSlot) : null;
+      if (manualSlot && (!slot || slot.clientWidth < 300)) return;
       ad = doc.createElement("script");
       ad.async = true;
       ad.crossOrigin = "anonymous";

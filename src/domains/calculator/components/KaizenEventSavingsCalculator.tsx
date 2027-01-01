@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -25,7 +24,7 @@ interface KaizenInputs {
   decimals: number;
 }
 
-const DEFAULTS: KaizenInputs = {
+export const DEFAULTS: KaizenInputs = {
   hoursSavedPerWeek: 12,
   laborRate: 38,
   qualityCostBefore: 60000,
@@ -65,16 +64,16 @@ interface KaizenResult {
   grossSavings: number;
   netSavings: number;
   annualHoursSaved: number;
-  paybackMonths: number;
+  paybackMonths: number | null;
   firstYearNet: number;
-  roiPct: number;
+  roiPct: number | null;
   paybackVerdict: string;
   paybackColor: string;
   meetsTarget: boolean;
   breakdown: BreakdownRow[];
 }
 
-function calculateKaizen(input: KaizenInputs): KaizenResult {
+export function calculateKaizen(input: KaizenInputs): KaizenResult {
   const blank = (errorMsg: string): KaizenResult => ({
     valid: false,
     errorMsg,
@@ -86,9 +85,9 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
     grossSavings: 0,
     netSavings: 0,
     annualHoursSaved: 0,
-    paybackMonths: 0,
+    paybackMonths: null,
     firstYearNet: 0,
-    roiPct: 0,
+    roiPct: null,
     paybackVerdict: "",
     paybackColor: "text-muted-foreground",
     meetsTarget: false,
@@ -114,8 +113,12 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
   ];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every field to total the savings.");
   if (input.hoursSavedPerWeek < 0 || input.overtimeHoursPerWeek < 0) return blank("Saved hours cannot be negative.");
-  if (input.laborRate <= 0) return blank("The labor rate must be greater than zero.");
-  if (input.workingWeeks <= 0 || input.workingWeeks > 52) return blank("Working weeks should be between 1 and 52.");
+  if (nums.some(v => Math.abs(v) > 1e9)) return blank("Enter figures of one billion or less.");
+  if (input.overtimeHoursPerWeek > input.hoursSavedPerWeek) {
+    return blank("Overtime saved is part of total hours saved and cannot exceed it.");
+  }
+  if (input.laborRate < 0) return blank("The labor rate cannot be negative.");
+  if (input.workingWeeks < 1 || input.workingWeeks > 52) return blank("Working weeks should be between 1 and 52.");
   if (input.overtimePremium < 1) return blank("The overtime premium cannot be below 1.0.");
   if (input.qualityReductionPct < 0 || input.qualityReductionPct > 100) {
     return blank("The quality cost reduction should be between 0% and 100%.");
@@ -133,9 +136,11 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
     input.paybackTargetMonths,
   ];
   if (nonNegative.some((v) => v < 0)) return blank("Costs, values and the payback target cannot be negative.");
-  if (input.eventCost <= 0) return blank("The kaizen event cost must be greater than zero for a payback figure.");
 
-  const d = Math.max(0, Math.min(2, input.decimals));
+  if (!Number.isInteger(input.decimals) || input.decimals < 0 || input.decimals > 2) {
+    return blank("Choose zero, one or two decimal places.");
+  }
+  const d = input.decimals;
   const laborSavings = input.hoursSavedPerWeek * input.workingWeeks * input.laborRate;
   const overtimeSavings =
     input.overtimeHoursPerWeek * input.workingWeeks * input.laborRate * (input.overtimePremium - 1);
@@ -146,18 +151,22 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
   const grossSavings = laborSavings + overtimeSavings + qualitySavings + inventorySavings + spaceSavings;
   const netSavings = grossSavings - input.recurringCosts;
 
-  const annualHoursSaved = input.hoursSavedPerWeek * input.workingWeeks + input.overtimeHoursPerWeek * input.workingWeeks;
-  const paybackMonths = netSavings > 0 ? (input.eventCost / netSavings) * 12 : Infinity;
+  const annualHoursSaved = input.hoursSavedPerWeek * input.workingWeeks;
+  const paybackMonths = netSavings > 0 ? (input.eventCost / netSavings) * 12 : null;
   const firstYearNet = netSavings - input.eventCost;
-  const roiPct = input.eventCost > 0 ? (netSavings / input.eventCost) * 100 : 0;
+  const roiPct = input.eventCost > 0 ? (firstYearNet / input.eventCost) * 100 : null;
+  if ((paybackMonths !== null && !Number.isFinite(paybackMonths)) ||
+      (roiPct !== null && !Number.isFinite(roiPct))) {
+    return blank("The payback or return is outside the numerical range.");
+  }
 
-  const meetsTarget = Number.isFinite(paybackMonths) && paybackMonths <= input.paybackTargetMonths;
-  const paybackVerdict = !Number.isFinite(paybackMonths)
+  const meetsTarget = paybackMonths !== null && paybackMonths <= input.paybackTargetMonths;
+  const paybackVerdict = paybackMonths === null
     ? "The event never pays back at these figures"
     : meetsTarget
       ? `Pays back inside the ${fmt(input.paybackTargetMonths, 0)}-month target`
       : `Pays back after the ${fmt(input.paybackTargetMonths, 0)}-month target`;
-  const paybackColor = !Number.isFinite(paybackMonths) ? "text-red-600" : meetsTarget ? "text-emerald-600" : "text-orange-600";
+  const paybackColor = paybackMonths === null ? "text-red-600" : meetsTarget ? "text-emerald-600" : "text-orange-600";
 
   const breakdown: BreakdownRow[] = [
     {
@@ -165,7 +174,7 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
       value: money(laborSavings, d),
     },
     {
-      label: `Overtime avoided · ${fmt(input.overtimeHoursPerWeek, 1)} h/wk at ×${fmt(input.overtimePremium, 2)}`,
+      label: `Overtime premium avoided · ${fmt(input.overtimeHoursPerWeek, 1)} h/wk at ×${fmt(input.overtimePremium, 2)}`,
       value: money(overtimeSavings, d),
     },
     {
@@ -186,7 +195,7 @@ function calculateKaizen(input: KaizenInputs): KaizenResult {
     { label: "One-off kaizen event cost", value: money(input.eventCost, d) },
     {
       label: "Payback period",
-      value: Number.isFinite(paybackMonths) ? `${fmt(paybackMonths, 1)} months` : "never",
+      value: paybackMonths !== null ? `${fmt(paybackMonths, 1)} months` : "never",
     },
   ];
 
@@ -302,21 +311,21 @@ export default function KaizenEventSavingsCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): KaizenInputs => ({
-    hoursSavedPerWeek: parseFloat(hoursSavedPerWeek) || 0,
-    laborRate: parseFloat(laborRate) || 0,
-    qualityCostBefore: parseFloat(qualityCostBefore) || 0,
-    eventCost: parseFloat(eventCost) || 0,
-    workingWeeks: parseFloat(workingWeeks) || 0,
-    overtimeHoursPerWeek: parseFloat(overtimeHoursPerWeek) || 0,
-    overtimePremium: parseFloat(overtimePremium) || 1,
-    qualityReductionPct: parseFloat(qualityReductionPct) || 0,
-    inventoryReduction: parseFloat(inventoryReduction) || 0,
-    carryingRatePct: parseFloat(carryingRatePct) || 0,
-    spaceReleased: parseFloat(spaceReleased) || 0,
-    spaceRate: parseFloat(spaceRate) || 0,
-    recurringCosts: parseFloat(recurringCosts) || 0,
-    paybackTargetMonths: parseFloat(paybackTargetMonths) || 0,
-    decimals: parseFloat(decimals),
+    hoursSavedPerWeek: readCalculatorNumber(hoursSavedPerWeek),
+    laborRate: readCalculatorNumber(laborRate),
+    qualityCostBefore: readCalculatorNumber(qualityCostBefore),
+    eventCost: readCalculatorNumber(eventCost),
+    workingWeeks: readCalculatorNumber(workingWeeks),
+    overtimeHoursPerWeek: readCalculatorNumber(overtimeHoursPerWeek),
+    overtimePremium: readCalculatorNumber(overtimePremium),
+    qualityReductionPct: readCalculatorNumber(qualityReductionPct),
+    inventoryReduction: readCalculatorNumber(inventoryReduction),
+    carryingRatePct: readCalculatorNumber(carryingRatePct),
+    spaceReleased: readCalculatorNumber(spaceReleased),
+    spaceRate: readCalculatorNumber(spaceRate),
+    recurringCosts: readCalculatorNumber(recurringCosts),
+    paybackTargetMonths: readCalculatorNumber(paybackTargetMonths),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<KaizenInputs>(() => DEFAULTS);
@@ -344,66 +353,37 @@ export default function KaizenEventSavingsCalculator() {
     setRecurringCosts(String(DEFAULTS.recurringCosts));
     setPaybackTargetMonths(String(DEFAULTS.paybackTargetMonths));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateKaizen(DEFAULTS));
   };
 
-  const hoursNum = parseFloat(hoursSavedPerWeek);
-  const rateNum = parseFloat(laborRate);
-  const qualityNum = parseFloat(qualityCostBefore);
-  const eventNum = parseFloat(eventCost);
+  const hoursNum = readCalculatorNumber(hoursSavedPerWeek);
+  const rateNum = readCalculatorNumber(laborRate);
+  const qualityNum = readCalculatorNumber(qualityCostBefore);
+  const eventNum = readCalculatorNumber(eventCost);
   const errors = {
     hoursSavedPerWeek: !Number.isFinite(hoursNum) || hoursNum < 0 ? "Cannot be negative" : "",
-    laborRate: !Number.isFinite(rateNum) || rateNum <= 0 ? "Must be greater than zero" : "",
+    laborRate: !Number.isFinite(rateNum) || rateNum < 0 ? "Enter a non-negative rate" : "",
     qualityCostBefore: !Number.isFinite(qualityNum) || qualityNum < 0 ? "Cannot be negative" : "",
-    eventCost: !Number.isFinite(eventNum) || eventNum <= 0 ? "Must be greater than zero" : "",
+    eventCost: !Number.isFinite(eventNum) || eventNum < 0 ? "Enter a non-negative event cost" : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "What counts as savings from a kaizen event?",
-      answer:
-        "Anything the improvement permanently removes from the cost base: labour hours released from a process, overtime no longer worked, scrap and rework that stops happening, inventory that frees up cash, floor space that can be used for something else, and avoided expediting or warranty costs. A saving only counts if it is recurring and measurable — a one-off clean-up is not a saving.",
-    },
-    {
-      question: "Which labour rate should I use?",
-      answer:
-        "Use the fully burdened rate: base wage plus payroll taxes, benefits, shift premiums and supervision overhead, which is typically 1.25 to 1.5 times the base wage. Using the bare wage overstates payback, because the released hours do not release the payroll taxes and benefits that come with them unless the headcount actually changes.",
-    },
-    {
-      question: "How is inventory reduction valued?",
-      answer:
-        "Inventory does not save its full value when it drops — the cash is released once, while the recurring saving is the carrying cost no longer incurred: capital cost, storage, insurance, obsolescence and handling, commonly estimated at 20 to 30 percent of inventory value per year. The calculator applies that annual rate rather than counting the whole reduction as a yearly gain.",
-    },
-    {
-      question: "What payback period makes a kaizen event worthwhile?",
-      answer:
-        "Most manufacturing kaizen events are expected to pay back within six to twelve months, and events that need longer usually mean the scope was too broad for a one-week workshop. A short payback is also the strongest argument for the next event, so track the actual result after the event against what was projected here rather than treating the projection as the outcome.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Engineering", href: "/calculator#engineering" },
-          { label: "Kaizen Event Savings Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Kaizen Event Savings Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Event & Labour">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="hours-saved"
-                  label="Weekly Hours Saved"
+                  label="Total weekly hours saved"
                   value={hoursSavedPerWeek}
                   onChange={setHoursSavedPerWeek}
                   onEnter={runCalculate}
@@ -428,7 +408,7 @@ export default function KaizenEventSavingsCalculator() {
                   tooltip="Fully burdened hourly cost of the labour released."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                 <CompactInput
                   id="quality-cost"
                   label="Annual Scrap & Rework Cost"
@@ -492,7 +472,7 @@ export default function KaizenEventSavingsCalculator() {
                         min="0"
                         step="any"
                         suffix="h/wk"
-                        tooltip="Overtime hours no longer worked after the event."
+                        tooltip="Overtime hours included in the total hours saved."
                       />
                       <CompactInput
                         id="overtime-premium"
@@ -506,7 +486,7 @@ export default function KaizenEventSavingsCalculator() {
                         tooltip="Premium multiplier paid for overtime; 1.5 is typical."
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                       <CompactInput
                         id="quality-reduction"
                         label="Quality Cost Reduction"
@@ -533,7 +513,7 @@ export default function KaizenEventSavingsCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Inventory, Space & Target">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="inventory-reduction"
                         label="Inventory Released"
@@ -594,7 +574,7 @@ export default function KaizenEventSavingsCalculator() {
                         tooltip="The payback the event is expected to beat."
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                       <CompactInput
                         id="kaizen-decimals"
                         label="Decimals"
@@ -634,7 +614,7 @@ export default function KaizenEventSavingsCalculator() {
           </div>
 
           {/* RIGHT: RESULTS */}
-          <div className="flex flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
+          <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
             {!results.valid && (
               <div className="bg-destructive/10 border-l-4 border-destructive rounded-lg p-5">
                 <div className="text-sm font-bold text-destructive mb-1 uppercase tracking-wider">Check your inputs</div>
@@ -645,23 +625,25 @@ export default function KaizenEventSavingsCalculator() {
             {/* 1. PRIMARY RESULT CARD */}
             <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 text-center relative overflow-hidden">
               <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">Net Annual Savings</div>
-              <div className="text-4xl font-extrabold text-foreground mb-1 tracking-tight">
+              <div className="break-words text-4xl font-extrabold text-foreground mb-1 tracking-tight">
                 {results.valid ? money(results.netSavings, calcInputs.decimals) : "—"}
               </div>
               <div className="text-sm text-muted-foreground font-medium">
                 {results.valid
-                  ? `${money(calcInputs.eventCost, calcInputs.decimals)} event cost recovered in ${Number.isFinite(results.paybackMonths) ? `${fmt(results.paybackMonths, 1)} months` : "no finite period"}`
+                  ? `${money(calcInputs.eventCost, calcInputs.decimals)} event cost recovered in ${results.paybackMonths !== null ? `${fmt(results.paybackMonths, 1)} months` : "no finite period"}`
                   : "Fix the highlighted inputs to see the savings"}
               </div>
             </div>
 
-            {/* 2. 3-STAT BAR */}
-            <div className="flex items-center justify-between px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
+            {results.valid && <CopyCalculatorResult text={`Net annual savings: ${money(results.netSavings, calcInputs.decimals)}; first-year net: ${money(results.firstYearNet, calcInputs.decimals)}; payback: ${results.paybackMonths === null ? "none" : `${fmt(results.paybackMonths, 1)} months`}`} />}
+
+            {/* Key results */}
+            <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
               <div className="flex flex-col">
                 <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Payback</span>
                 <span className={`font-extrabold ${results.paybackColor}`}>
                   {results.valid
-                    ? Number.isFinite(results.paybackMonths)
+                    ? results.paybackMonths !== null
                       ? `${fmt(results.paybackMonths, 1)} mo`
                       : "never"
                     : "—"}
@@ -676,8 +658,8 @@ export default function KaizenEventSavingsCalculator() {
               </div>
               <div className="w-px h-8 bg-border"></div>
               <div className="flex flex-col">
-                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">ROI</span>
-                <span className="font-extrabold text-foreground">{results.valid ? `${fmt(results.roiPct, 0)}%` : "—"}</span>
+                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">First-year ROI</span>
+                <span className="font-extrabold text-foreground">{results.valid && results.roiPct !== null ? `${fmt(results.roiPct, 0)}%` : "Unavailable"}</span>
               </div>
             </div>
 
@@ -773,66 +755,7 @@ export default function KaizenEventSavingsCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Kaizen Event Savings Calculator?</h2>
-            <p>
-              A kaizen event savings calculator turns the improvements agreed in a focused improvement workshop into annual
-              figures: labour hours released, overtime avoided, scrap and rework reduced, inventory carrying cost removed and floor
-              space freed. It then compares the recurring saving against the one-off cost of running the event and reports the
-              payback period in months.
-            </p>
-            <p>
-              The reason to quantify rather than estimate is that event costs are real and immediate while savings accrue slowly and
-              are easy to overstate. A workshop that ties up a cross-functional team for a week, stops a line for two days and buys
-              new fixtures has a genuine bill. That bill is only justified by improvements that persist after the team returns to
-              its day jobs, so the arithmetic needs to reflect what the new standard work actually removes.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              Labour savings come from weekly hours released multiplied by working weeks and the fully burdened hourly rate — base
-              wage plus payroll taxes, benefits, shift premiums and supervision. Overtime is handled separately, because the saving
-              is the premium rather than the whole wage: an hour of overtime at time-and-a-half releases half an hour of cost if the
-              headcount does not change, which is exactly what the premium field captures.
-            </p>
-            <p>
-              Quality savings apply the expected reduction to the current annual cost of scrap, rework, sorting and containment.
-              Inventory is treated differently on purpose: releasing twenty-five thousand dollars of inventory returns cash once, but
-              the recurring saving is the carrying cost avoided — typically twenty to thirty percent per year once capital, storage,
-              insurance, handling and obsolescence are counted. Floor space is valued at an annual cost per square foot, which is
-              only a real saving if the space is genuinely used for something else or given up.
-            </p>
-            <p>
-              The total of those lines is the gross annual saving. Added recurring costs — new consumables, extra fixtures, a
-              consumable grease or a software licence — are subtracted to give the net annual saving, which is the figure that pays
-              back the event. Payback in months equals the event cost divided by the net annual saving, multiplied by twelve, and the
-              first-year net benefit subtracts the event cost from a full year of savings so the cash position at twelve months is
-              visible.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the net annual saving, with the payback period in the subtext. The three-stat bar adds the payback
-              in months — colour-coded against the target you set — the first-year net benefit and the return on the event cost.
-            </p>
-            <p>
-              The breakdown table lists each savings line with the rate and multiplier behind it, subtotals the gross saving,
-              subtracts recurring costs, and finishes with the payback period. The summary panel breaks out the annual hours
-              released and each savings category so the largest contributor is obvious at a glance.
-            </p>
-            <p>
-              Two cautions are worth carrying into the event report. First, labour savings only become cash when the hours are
-              redeployed or removed — otherwise they are capacity, which is still valuable but should be described that way.
-              Second, keep the projection and the actual result side by side after sixty and ninety days. Events whose savings are
-              never measured tend to be over-credited, and the credibility of the next event depends on how honestly this one was
-              reported.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/kaizen-event-savings-calculator" />
-          <PopularCalculators exclude="/calculator/kaizen-event-savings-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/kaizen-event-savings-calculator" />
       </div>
     </>
   );

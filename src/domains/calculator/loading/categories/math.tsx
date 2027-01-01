@@ -17,9 +17,8 @@ const components: Record<string, ComponentType> = {
   "repunit-length-calculator": dynamic(() => import("@/domains/calculator/components/RepunitLengthCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "statistics-calculator": dynamic(() => import("@/domains/calculator/components/StatisticsCalculator"), { loading: () => <CalculatorSkeleton /> }),

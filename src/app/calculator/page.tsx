@@ -19,30 +19,16 @@ import { inferIcon } from "@/components/shared/icon-map";
 import { SubcategoryCard } from "@/components/shared/SubcategoryCard";
 import { CATEGORY_SUMMARY } from "./summaryData";
 import { toSlug } from "@/lib/utils/slug";
-import { CALCULATOR_STUB_SLUGS } from "@/lib/tools/calculatorStubSlugs";
-import { calculatorRegistry } from "@/domains/calculator/registry";
 import { CALCULATOR_SITE } from "@/domains/calculator/site";
-import { isLiveTool } from "@/lib/tools/liveToolFilters";
 import {
+  LIVE_CALCULATORS,
   SHOW_SUBCATEGORIES,
   getLiveCalculatorsForCategory,
   hasCalculatorCategoryPage,
 } from "@/domains/calculator/scope";
 import { ClientGrid } from "./[slug]/ClientGrid";
 
-// Full browsable scope — genuinely live registry calculators (status live and
-// not stub-tagged), deduplicated by slug.
-const calcKey = (c: any) => (c as any).slug || toSlug((c as any).name);
-const STUB_SET = new Set<string>(CALCULATOR_STUB_SLUGS);
-const seenSlugs = new Set<string>();
-const FULL_SCOPE = calculatorRegistry.filter((c) => {
-  const key = calcKey(c);
-  if (!isLiveTool(c, "calculator")) return false;
-  if (STUB_SET.has(key)) return false;
-  if (seenSlugs.has(key)) return false;
-  seenSlugs.add(key);
-  return true;
-});
+const FULL_SCOPE = LIVE_CALCULATORS;
 const FULL_SCOPE_COUNT = FULL_SCOPE.length;
 // Marketing display total derived directly from live tools.
 const DISPLAY_COUNT = FULL_SCOPE_COUNT.toLocaleString();
@@ -111,7 +97,7 @@ export default function Home() {
             <span className="hero-gradient-text">Fast, Accurate &amp; Free</span>
           </h1>
           <p className="text-base text-muted-foreground mb-6">
-            Professional-grade financial, business, health, math, science, engineering, and everyday calculators. Every calculation happens instantly in your browser — no signup, no hidden costs.
+            Professional-grade financial, business, health, math, science, engineering, and everyday calculators. Choose a calculator by topic or search for the calculation you need.
           </p>
           <SearchCalculators count={FULL_SCOPE_COUNT} countLabel={DISPLAY_COUNT} />
         </div>
@@ -216,9 +202,7 @@ export default function Home() {
           informed decisions in every area of life.
         </p>
         <p>
-          Our calculators use standard formulas trusted by professionals worldwide. Every
-          calculation happens instantly in your browser — no sign-up, no data storage, and no hidden costs. We believe
-          quality tools should be accessible to everyone.
+          You can use the calculators without signing in. Our <Link href="/privacy-policy" className="underline">privacy policy</Link> explains how the site and its advertising services handle data.
         </p>
 
         <h2>Our Calculator Categories</h2>
@@ -226,7 +210,7 @@ export default function Home() {
           <strong>Finance:</strong> Mortgages, loans, personal finance, investing, business and crypto.
         </p>
         <p>
-          <strong>Health &amp; Fitness:</strong> BMI, BMR, TDEE, macros, and body metrics calculators.
+          <strong>Health &amp; Fitness:</strong> Calorie estimates, body metrics and classroom health models.
         </p>
         <p>
           <strong>Math &amp; Science:</strong> Statistics, algebra, geometry, physics, and chemistry tools.
@@ -235,7 +219,7 @@ export default function Home() {
           <strong>Everyday Life &amp; Education:</strong> Time, dates, lifestyle conversions, and educational calculators.
         </p>
         <p>
-          <strong>Construction &amp; Automobile:</strong> Concrete, building materials, auto loans, fuel, and mileage.
+          <strong>Construction &amp; Automobile:</strong> Vehicle costs, fuel economy and loan payments.
         </p>
 
         <h2>Trusted, Accurate, and Free</h2>

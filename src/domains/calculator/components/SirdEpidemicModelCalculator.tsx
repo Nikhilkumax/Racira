@@ -1,8 +1,7 @@
 "use client";
-import { useState, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { useState } from "react";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { RotateCcw } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
@@ -30,11 +29,18 @@ interface SirdResult {
   summaryStats: { label: string; value: string }[];
 }
 
-function calcSird(input: SirdInput): SirdResult {
-  const pop = Math.max(1, input.population);
-  const cfr = Math.min(1, Math.max(0, input.fatalityRate / 100));
-  let S = Math.max(0, pop - input.initialInfected);
-  let I = Math.min(pop, input.initialInfected);
+export function calcSird(input: SirdInput): SirdResult | null {
+  const pop = input.population;
+  if (!Number.isInteger(pop) || pop < 1 || pop > 1e9 ||
+      !Number.isInteger(input.initialInfected) || input.initialInfected < 0 || input.initialInfected > pop ||
+      !Number.isFinite(input.transmissionRate) || input.transmissionRate < 0 || input.transmissionRate > 1 ||
+      !Number.isFinite(input.recoveryRate) || input.recoveryRate < 0.000001 || input.recoveryRate > 1 ||
+      !Number.isFinite(input.fatalityRate) || input.fatalityRate < 0 || input.fatalityRate > 100 ||
+      !Number.isInteger(input.days) || input.days < 1 || input.days > 3650) return null;
+
+  const cfr = input.fatalityRate / 100;
+  let S = pop - input.initialInfected;
+  let I = input.initialInfected;
   let R = 0;
   let D = 0;
 
@@ -43,7 +49,7 @@ function calcSird(input: SirdInput): SirdResult {
 
   let peakInfected = I;
   let peakDay = 0;
-  const chartData: { day: number; infected: number; recovered: number; deceased: number }[] = [];
+  const chartData = [{ day: 0, infected: I, recovered: 0, deceased: 0 }];
 
   for (let day = 1; day <= input.days; day++) {
     const newInfections = (input.transmissionRate * S * I) / pop;
@@ -51,8 +57,8 @@ function calcSird(input: SirdInput): SirdResult {
     const deaths = newRecoveries * cfr;
     const recoveries = newRecoveries - deaths;
 
-    S = Math.max(0, S - newInfections);
-    I = Math.max(0, I + newInfections - newRecoveries);
+    S -= newInfections;
+    I += newInfections - newRecoveries;
     R += recoveries;
     D += deaths;
 
@@ -65,14 +71,14 @@ function calcSird(input: SirdInput): SirdResult {
     }
   }
 
-  const totalInfected = R + D;
+  const totalInfected = pop - S;
   const totalDeceased = D;
 
   const breakdown = [
     { label: "Population", value: pop.toLocaleString() },
     { label: "Initial Infected", value: input.initialInfected.toLocaleString() },
     { label: "Transmission Rate (β)", value: input.transmissionRate.toFixed(2) },
-    { label: "Recovery Rate (γ)", value: input.recoveryRate.toFixed(2) },
+    { label: "Removal Rate (γ)", value: input.recoveryRate.toFixed(2) },
     { label: "Basic Reproduction Number (R₀)", value: r0.toFixed(2) },
     { label: "Herd Immunity Threshold", value: `${herdImmunity.toFixed(1)}%` },
     { label: "Peak Active Infections", value: `${Math.round(peakInfected).toLocaleString()} (day ${peakDay})` },
@@ -105,21 +111,17 @@ export default function SirdEpidemicModelCalculator() {
   const [gamma, setGamma] = useState(String(DEFAULTS.recoveryRate));
   const [cfr, setCfr] = useState(String(DEFAULTS.fatalityRate));
   const [days, setDays] = useState(String(DEFAULTS.days));
-  const [result, setResult] = useState<SirdResult | null>(null);
+  const [result, setResult] = useState<SirdResult | null>(() => calcSird(DEFAULTS));
 
-  const parse = (s: string, fallback: number) => {
-    const n = parseFloat(s);
-    return Number.isFinite(n) && n >= 0 ? n : fallback;
-  };
 
   const calculate = () =>
     setResult(calcSird({
-      population: parse(population, DEFAULTS.population),
-      initialInfected: parse(initialInfected, DEFAULTS.initialInfected),
-      transmissionRate: parse(beta, DEFAULTS.transmissionRate),
-      recoveryRate: parse(gamma, DEFAULTS.recoveryRate),
-      fatalityRate: parse(cfr, DEFAULTS.fatalityRate),
-      days: Math.max(1, parse(days, DEFAULTS.days)),
+      population: readCalculatorNumber(population),
+      initialInfected: readCalculatorNumber(initialInfected),
+      transmissionRate: readCalculatorNumber(beta),
+      recoveryRate: readCalculatorNumber(gamma),
+      fatalityRate: readCalculatorNumber(cfr),
+      days: readCalculatorNumber(days),
     }));
   const reset = () => {
     setPopulation(String(DEFAULTS.population));
@@ -130,26 +132,18 @@ export default function SirdEpidemicModelCalculator() {
     setDays(String(DEFAULTS.days));
     setResult(calcSird(DEFAULTS));
   };
-  useEffect(() => {
-    setResult(calcSird(DEFAULTS));
-  }, []);
 
-  const faqs = [
-    { question: "What is the SIRD model?", answer: "SIRD is a compartmental epidemiological model that divides a population into Susceptible, Infected, Recovered, and Deceased compartments. Each day, susceptible people become infected at rate β, and infected people recover or die at rate γ, with a case fatality rate applied to recoveries." },
-    { question: "What is R₀?", answer: "The basic reproduction number R₀ = β ÷ γ is the average number of people one infected person infects in a fully susceptible population. R₀ above 1 grows an outbreak; below 1, it fades. Herd immunity is reached when roughly 1 − 1/R₀ of the population is immune." },
-    { question: "How accurate is this simulation?", answer: "It is a simplified deterministic model. Real epidemics have age structure, heterogeneous contact, seasonality, and behavior change (lockdowns, masks, vaccination), none of which are included. Use it to explore dynamics and relative effects, not to forecast real outbreaks." },
-    { question: "How do I choose β and γ?", answer: "γ is the inverse of the average infectious period (γ = 1/10 days ≈ 0.1). β = R₀ × γ, so for R₀ = 3 with γ = 0.1, use β = 0.3. Higher CFR (e.g., 2%) models a more severe disease; 0% models a non-fatal one." },
-  ];
+
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Health", href: "/calculator#health" }, { label: "SIRD Epidemic Model Calculator" }]} />
-      <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">SIRD Epidemic Model Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+      <div className="racira-page-container py-4">
+
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           <div className="card-calculator flex flex-col gap-4 !p-5 border border-border bg-card shadow-sm">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
               <div>
                 <label className="text-sm font-medium mb-1 block">Population</label>
                 <div className={inp}><input type="number" value={population} onChange={(e) => setPopulation(e.target.value)} className={ci} /></div>
@@ -163,7 +157,7 @@ export default function SirdEpidemicModelCalculator() {
                 <div className={inp}><input type="number" value={beta} onChange={(e) => setBeta(e.target.value)} step={0.01} className={ci} /></div>
               </div>
               <div>
-                <label className="text-sm font-medium mb-1 block">Recovery Rate (γ)</label>
+                <label className="text-sm font-medium mb-1 block">Removal Rate (γ)</label>
                 <div className={inp}><input type="number" value={gamma} onChange={(e) => setGamma(e.target.value)} step={0.01} className={ci} /></div>
               </div>
               <div>
@@ -185,15 +179,17 @@ export default function SirdEpidemicModelCalculator() {
           </div>
 
           <div className="flex flex-col gap-4">
-            {result && (
+            {!result && <p role="alert">Enter a whole population from 1 to 1 billion, an infected count from zero to population, transmission from 0 to 1, removal from 0.000001 to 1, fatality share from 0% to 100% and a whole duration from 1 to 3,650 days.</p>}
+          {result && (
               <>
                 <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5">
                   <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Peak Active Infections</div>
                   <div className="text-4xl font-extrabold tracking-tight text-primary">{Math.round(result.peakInfected).toLocaleString()}</div>
+                  <CopyCalculatorResult text={`Peak active: ${Math.round(result.peakInfected)} on day ${result.peakDay}; total infected: ${Math.round(result.totalInfected)}; recovered: ${Math.round(result.totalRecovered)}; deceased: ${Math.round(result.totalDeceased)}`} />
                   <div className="text-sm text-muted-foreground mt-1">on day {result.peakDay} · R₀ = {result.r0.toFixed(2)} · herd immunity at {result.herdImmunity.toFixed(1)}%</div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
                   {[["R₀", result.r0.toFixed(2)], ["Total Infected", `${Math.round(result.totalInfected).toLocaleString()}`], ["Deceased", `${Math.round(result.totalDeceased).toLocaleString()}`]].map(([l, v], i) => (
                     <div key={i} className={`p-4 text-center ${i > 0 ? "border-l border-border" : ""}`}>
                       <div className="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-1">{l}</div>
@@ -243,19 +239,7 @@ export default function SirdEpidemicModelCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">The Compartmental Approach</h2>
-            <p>The SIRD model tracks four compartments — Susceptible, Infected, Recovered, Deceased — with two daily flows: susceptible → infected at rate β·S·I/N, and infected → recovered or deceased at rate γ. Simple as it is, it reproduces the classic epidemic curve: exponential growth, a peak, then decay as the susceptible pool depletes.</p>
-            <h2 className="text-2xl font-bold mb-3">R₀ and Herd Immunity</h2>
-            <p>R₀ = β ÷ γ tells you whether an outbreak grows (R₀ {'>'} 1) or dies out (R₀ {'<'} 1). Herd immunity — the share of the population that must be immune to stop spread — is approximately 1 − 1/R₀. For R₀ = 3 that is 67%; for R₀ = 2, 50%.</p>
-            <h2 className="text-2xl font-bold mb-3">What This Model Omits</h2>
-            <p>Real outbreaks include age structure, spatial spread, seasonality, and — most importantly — behavior change and intervention. This calculator is a teaching tool for understanding dynamics (why flattening the curve works, what CFR changes do). It is not a real-outbreak forecast.</p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/sird-epidemic-model-calculator" />
-          <PopularCalculators exclude="/calculator/sird-epidemic-model-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/sird-epidemic-model-calculator" />
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 /**
  * Keep the existing slug/component wiring authoritative, but never import its
  * 1,800-entry dynamic map into an App Router server entry. Generated client
- * loaders are partitioned by category. Existing development-only tools stay
+ * loaders are partitioned by category. Hidden tool implementations stay
  * behind a compile-time NODE_ENV guard so they add no production runtime map.
  *
  * npx tsx scripts/generate-calculator-loaders.ts [--check]
@@ -92,9 +92,8 @@ const components: Record<string, ComponentType> = {
 ${active.map(render).join("\n")}
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
 ${hidden.map(render).join("\n")}

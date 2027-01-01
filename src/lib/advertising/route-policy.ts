@@ -1,4 +1,5 @@
 import { isTypographyAllowed } from "@/domains/typography/allowlist";
+import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
 import manifest from "@/generated/live-manifest.json";
 import { isColorHeld } from "@/domains/colors/hold";
 import { isTierHeldBack } from "@/lib/tools/guideTiers";
@@ -18,6 +19,10 @@ export function isAdvertisingRoute(pathname: string, publishedPath?: string | nu
     return Boolean(slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && !(ARTICLE_RESERVED_SLUGS as readonly string[]).includes(slug));
   }
   if (domain === "typography" && publishedPath !== pathname) return false;
+  if (domain === "calculator") {
+    return publishedPath === pathname && parts.length === 2 &&
+      isCalculatorAllowed(rawSlug) && manifest.calculator.tools.includes(rawSlug);
+  }
   const entry = (manifest as Record<string, { tools: string[]; categories: string[] }>)[domain];
   if (!entry || !(PUBLIC_CATEGORY_SLUGS as readonly string[]).includes(domain) || parts.length > 2) return false;
   if (!rawSlug) return true;
