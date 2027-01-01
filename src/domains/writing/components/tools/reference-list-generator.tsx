@@ -34,7 +34,7 @@ const blank = (): CitationFields => ({ sourceType: "journal-article", authors: [
  * recomputed from the final order rather than stored.
  */
 export default function ReferenceListGenerator() {
-  const [entries, setEntries] = useStoredState<CitationFields[]>(KEY, [blank()]);
+  const [entries, setEntries, , storageUnavailable] = useStoredState<CitationFields[]>(KEY, [blank()]);
   const [style, setStyle] = useState<CitationStyle>("apa7");
   const [numbered, setNumbered] = useState(true);
 
@@ -63,6 +63,7 @@ export default function ReferenceListGenerator() {
         <PanelTitle right={<span className="text-[10px] text-muted-foreground">stored in this browser</span>}>
           Sources
         </PanelTitle>
+        {storageUnavailable && <Notice tone="warn">Local sources could not be read or saved. Export your reference list to keep a copy.</Notice>}
         <div className="grid gap-3 sm:grid-cols-2">
           <Select
             name="style"

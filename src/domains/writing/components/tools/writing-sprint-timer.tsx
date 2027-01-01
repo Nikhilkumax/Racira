@@ -23,18 +23,20 @@ import {
 import { wordTokens } from "@/domains/writing/lib/text/tokenize.ts";
 
 export default function WritingSprintTimer() {
-  const [draft, setDraft] = useStoredState("racira.writing.sprint.draft", "");
-  const [minutesInput, setMinutesInput] = useStoredState("racira.writing.sprint.minutes", "25");
+  const [draft, setDraft, , draftUnavailable] = useStoredState("racira.writing.sprint.draft", "");
+  const [minutesInput, setMinutesInput, , minutesUnavailable] = useStoredState("racira.writing.sprint.minutes", "25");
   const [accumulated, setAccumulated] = useState(0);
   const [runStartedAt, setRunStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [startWords, setStartWords] = useState<number | null>(null);
+  const [completedWords, setCompletedWords] = useState<number | null>(null);
 
   const text = useDebouncedValue(draft, 250);
   const words = useMemo(() => wordTokens(text).length, [text]);
 
   const minutes = Number.parseFloat(minutesInput);
-  const durationSeconds = Number.isFinite(minutes) && minutes > 0 ? minutes * 60 : 0;
+  const seconds = minutes * 60;
+  const durationSeconds = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
 
   useEffect(() => {
     if (runStartedAt === null) return;
@@ -42,26 +44,39 @@ export default function WritingSprintTimer() {
     return () => clearInterval(id);
   }, [runStartedAt]);
 
-  const elapsed = accumulated + (runStartedAt !== null ? Math.max(0, (now - runStartedAt) / 1000) : 0);
+  const elapsed = Math.min(durationSeconds, accumulated + (runStartedAt !== null ? Math.max(0, (now - runStartedAt) / 1000) : 0));
   const remaining = Math.max(0, durationSeconds - elapsed);
   const running = runStartedAt !== null;
-  const finished = durationSeconds > 0 && elapsed >= durationSeconds;
-  const sprintWords = startWords === null ? 0 : Math.max(0, words - startWords);
+  const reachedDeadline = durationSeconds > 0 && elapsed >= durationSeconds;
+  const finished = completedWords !== null || reachedDeadline;
+  const sprintWords = completedWords ?? (startWords === null ? 0 : Math.max(0, words - startWords));
   const sprintWpm = elapsed > 5 ? (sprintWords / elapsed) * 60 : null;
 
+  useEffect(() => {
+    if (runStartedAt !== null && (reachedDeadline || durationSeconds === 0)) {
+      setAccumulated(elapsed);
+      setRunStartedAt(null);
+      if (reachedDeadline) setCompletedWords(Math.max(0, wordTokens(draft).length - (startWords ?? 0)));
+    }
+  }, [draft, durationSeconds, elapsed, reachedDeadline, runStartedAt, startWords]);
+
   const start = () => {
-    setRunStartedAt(Date.now());
-    setNow(Date.now());
-    if (startWords === null) setStartWords(words);
+    const started = Date.now();
+    setRunStartedAt(started);
+    setNow(started);
+    if (finished) setAccumulated(0);
+    setCompletedWords(null);
+    if (startWords === null || finished) setStartWords(wordTokens(draft).length);
   };
   const pause = () => {
-    setAccumulated(elapsed);
+    setAccumulated(Math.min(durationSeconds, accumulated + (runStartedAt === null ? 0 : (Date.now() - runStartedAt) / 1000)));
     setRunStartedAt(null);
   };
   const reset = () => {
     setAccumulated(0);
     setRunStartedAt(null);
     setStartWords(null);
+    setCompletedWords(null);
     setNow(Date.now());
   };
 
@@ -97,7 +112,7 @@ export default function WritingSprintTimer() {
               </Btn>
             ) : (
               <Btn testid="btn-start" onClick={start} disabled={durationSeconds === 0}>
-                {accumulated > 0 ? "Resume" : "Start sprint"}
+                {accumulated > 0 && !finished ? "Resume" : "Start sprint"}
               </Btn>
             )}
             <Btn kind="ghost" testid="btn-reset" onClick={reset}>
@@ -105,6 +120,9 @@ export default function WritingSprintTimer() {
             </Btn>
           </div>
         </div>
+        {(draftUnavailable || minutesUnavailable) && (
+          <Notice tone="warn">Local saving is unavailable. Download your draft before leaving this page.</Notice>
+        )}
         {durationSeconds === 0 && (
           <div className="mt-3">
             <Notice tone="warn">Enter a sprint length above zero to start the timer.</Notice>

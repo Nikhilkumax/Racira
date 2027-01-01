@@ -36,7 +36,7 @@ const NOTES_KEY = "racira.writing.meeting.notes";
  * browser only, and the page says so.
  */
 export default function MeetingSummaryFormatter() {
-  const [raw, setRaw] = useStoredState(NOTES_KEY, "");
+  const [raw, setRaw, , storageUnavailable] = useStoredState(NOTES_KEY, "");
   const text = useDebouncedValue(raw, 250);
   const result = useMemo(() => summarizeMeeting(text), [text]);
   const report = useMemo(() => formatMeetingSummary(result), [result]);
@@ -75,6 +75,7 @@ export default function MeetingSummaryFormatter() {
         <PanelTitle right={<span className="text-[10px] text-muted-foreground">stored in this browser</span>}>
           Your notes
         </PanelTitle>
+        {storageUnavailable && <Notice tone="warn">Local notes could not be read or saved. Keep a separate copy of your notes.</Notice>}
         <TextArea
           name="notes"
           label="Paste or type the raw notes"

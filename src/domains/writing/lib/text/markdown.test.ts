@@ -1,6 +1,6 @@
 /**
  * Unit tests for the Markdown engine. These exercise the pure rendering and
- * inspection helpers; the DOM sanitising step lives in the component.
+ * inspection helpers and inert URL rendering.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -33,6 +33,20 @@ test("renderMarkdown produces HTML and an outline", () => {
 test("renderMarkdown escapes raw HTML rather than passing it through", () => {
   const result = renderMarkdown("<script>alert(1)</script>");
   assert.equal(result.html.includes("<script>"), false);
+});
+
+test("preview renders labels without copying draft destinations into URL attributes", () => {
+  const source = "[Map](https://example.invalid/private) ![River & trees](https://example.invalid/private.png)";
+  const { html, stats } = renderMarkdown(source);
+  assert.match(html, /<span class="underline">Map<\/span>/);
+  assert.match(html, /\[Image: River &amp; trees\]/);
+  assert.doesNotMatch(html, /(?:src|href)=|example\.invalid/);
+  assert.equal(stats.images, 1);
+  assert.equal(stats.links, 1);
+});
+
+test("outline excludes headings below level three", () => {
+  assert.equal(markdownOutlineText("# Main\n\n#### Detail\n\n## Second"), "- Main\n  - Second");
 });
 
 test("markdownStats counts the tokens that describe the structure", () => {

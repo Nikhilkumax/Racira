@@ -35,17 +35,17 @@ interface HistoryEntry {
 }
 
 export default function WritingGoalTracker() {
-  const [draft, setDraft] = useStoredState("racira.writing.goal.draft", "");
-  const [goalInput, setGoalInput] = useStoredState("racira.writing.goal.target", "500");
-  const [sessionStart, setSessionStart] = useStoredState<number | null>("racira.writing.goal.sessionStart", null);
-  const [history, setHistory] = useStoredState<HistoryEntry[]>(HISTORY_KEY, []);
+  const [draft, setDraft, , draftUnavailable] = useStoredState("racira.writing.goal.draft", "");
+  const [goalInput, setGoalInput, , goalUnavailable] = useStoredState("racira.writing.goal.target", "500");
+  const [sessionStart, setSessionStart, , sessionUnavailable] = useStoredState<number | null>("racira.writing.goal.sessionStart", null);
+  const [history, setHistory, , historyUnavailable] = useStoredState<HistoryEntry[]>(HISTORY_KEY, []);
   const [tick, setTick] = useState(() => Date.now());
 
   const text = useDebouncedValue(draft, 250);
   const words = useMemo(() => wordTokens(text).length, [text]);
 
   const goal = Number.parseFloat(goalInput);
-  const goalWords = Number.isFinite(goal) && goal > 0 ? Math.round(goal) : 0;
+  const goalWords = Number.isSafeInteger(Math.round(goal)) && goal > 0 ? Math.round(goal) : 0;
 
   // Remember when this session started so the pace is measured, not assumed.
   useEffect(() => {
@@ -96,6 +96,9 @@ export default function WritingGoalTracker() {
     <StackLayout>
       <Panel>
         <PanelTitle>Today&rsquo;s goal</PanelTitle>
+        {(draftUnavailable || goalUnavailable || sessionUnavailable || historyUnavailable) && (
+          <Notice tone="warn">Some local data could not be read or saved. Download your draft before leaving this page.</Notice>
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
           <TextInput
             name="goal"

@@ -36,6 +36,12 @@ export const MIN_SMOG_SENTENCES = 30;
 /** Tokens of 7+ letters, used as the "long word" share in the analysis views. */
 export const LONG_WORD_LETTERS = 7;
 
+/** English formulas cannot score samples containing letters from other scripts. */
+export function readabilityInputStatus(text: string): "empty" | "unsupported-script" | "scorable" {
+  if (!/\p{L}/u.test(text)) return "empty";
+  return /(?!\p{Script=Latin})\p{L}/u.test(text) ? "unsupported-script" : "scorable";
+}
+
 export interface ReadabilityMetrics {
   words: number;
   sentences: number;

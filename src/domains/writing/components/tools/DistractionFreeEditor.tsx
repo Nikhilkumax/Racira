@@ -1,55 +1,52 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Download, Maximize2, Minimize2, Trash2 } from "lucide-react";
+import { Maximize2, Minimize2, Trash2 } from "lucide-react";
+import { wordTokens, sentenceTokens } from "@/domains/writing/lib/text/tokenize";
+import { DEFAULT_WPM, formatDuration } from "@/domains/writing/lib/text/stats";
+import { DownloadButton } from "./ui";
 
 const STORAGE_KEY = "racira.dfw.draft";
 
 export function DistractionFreeEditor() {
   const [text, setText] = useState("");
   const [focusMode, setFocusMode] = useState(false);
+  const [storage, setStorage] = useState<"loading" | "ready" | "unavailable">("loading");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) setText(saved);
+    try {
+      setText(localStorage.getItem(STORAGE_KEY) ?? "");
+      setStorage("ready");
+    } catch {
+      setStorage("unavailable");
+    }
   }, []);
 
-  useEffect(() => {
-    const id = setTimeout(() => localStorage.setItem(STORAGE_KEY, text), 300);
-    return () => clearTimeout(id);
-  }, [text]);
-
   const stats = useMemo(() => {
-    const trimmed = text.trim();
-    const words = trimmed ? trimmed.split(/\s+/).length : 0;
-    const chars = text.length;
-    const sentences = trimmed
-      ? (trimmed.match(/[.!?]+(?:\s|$)/g) || []).length || 1
-      : 0;
-    const readMin = Math.max(1, Math.round(words / 220));
-    return { words, chars, sentences, readMin };
+    const words = wordTokens(text).length;
+    return { words, chars: text.length, sentences: sentenceTokens(text).length };
   }, [text]);
 
-  const download = () => {
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "draft.txt";
-    a.click();
-    URL.revokeObjectURL(url);
+  const updateDraft = (draft: string) => {
+    setText(draft);
+    try {
+      localStorage.setItem(STORAGE_KEY, draft);
+      setStorage("ready");
+    } catch {
+      setStorage("unavailable");
+    }
   };
 
   const clear = () => {
     if (confirm("Clear the current draft? This cannot be undone.")) {
-      setText("");
+      updateDraft("");
       textareaRef.current?.focus();
     }
   };
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col px-5 py-10">
+    <div className="flex flex-col py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           {/* The page shell (ToolPageHeader) renders the single page h1, so
@@ -76,14 +73,10 @@ export function DistractionFreeEditor() {
               </>
             )}
           </button>
-          <button
-            onClick={download}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition hover:border-primary/40"
-          >
-            <Download className="h-4 w-4" /> Download
-          </button>
+          <DownloadButton text={text} filename="draft.txt" />
           <button
             onClick={clear}
+            disabled={!text}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-muted-foreground transition hover:border-destructive/40 hover:text-destructive"
           >
             <Trash2 className="h-4 w-4" /> Clear
@@ -108,13 +101,16 @@ export function DistractionFreeEditor() {
         )}
         <textarea
           ref={textareaRef}
+          aria-label="Draft"
+          spellCheck={false}
+          disabled={storage === "loading"}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => updateDraft(e.target.value)}
           placeholder="Start writing…"
           className={`block w-full resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground/60 ${
             focusMode
-              ? "mx-auto h-screen max-w-3xl px-6 py-24"
-              : "min-h-[60vh] p-8"
+              ? "h-screen px-6 py-24"
+              : "min-h-[60vh] p-4 sm:p-8"
           }`}
         />
       </div>
@@ -124,9 +120,12 @@ export function DistractionFreeEditor() {
           <Stat label="Words" value={stats.words} />
           <Stat label="Characters" value={stats.chars} />
           <Stat label="Sentences" value={stats.sentences} />
-          <Stat label="Read time" value={`${stats.readMin} min`} />
+          <Stat label="Read time" value={formatDuration((stats.words / DEFAULT_WPM) * 60)} />
         </div>
-        <span className="text-xs">Autosaved locally</span>
+        <span role="status" className="text-xs">{
+          storage === "loading" ? "Loading local draft…" :
+            storage === "unavailable" ? "Local saving unavailable. Download your draft to keep it." : "Autosaved locally"
+        }</span>
       </div>
     </div>
   );

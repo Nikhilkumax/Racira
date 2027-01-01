@@ -60,7 +60,8 @@ export default function RichTextEditor() {
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>): void => {
     if (!event.ctrlKey && !event.metaKey) return;
     const key = event.key.toLowerCase();
-    const spec = RICH_MARKS.find((mark) => mark.shortcut.toLowerCase().endsWith(`+${key}`));
+    const shortcut = `ctrl+${event.shiftKey ? "shift+" : ""}${key}`;
+    const spec = RICH_MARKS.find((mark) => mark.shortcut.toLowerCase() === shortcut);
     if (!spec) return;
     event.preventDefault();
     applyMark(spec.id);
@@ -114,6 +115,7 @@ export default function RichTextEditor() {
         <textarea
           data-testid="in-document"
           aria-label="Document text"
+          spellCheck={false}
           value={doc.text}
           rows={14}
           onKeyDown={handleKeyDown}

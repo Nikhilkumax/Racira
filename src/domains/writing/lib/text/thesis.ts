@@ -5,6 +5,8 @@
  * that has turned the sentence into a paragraph.
  */
 
+import { wordTokens } from "./tokenize.ts";
+
 export interface ThesisParts {
   topic: string;
   position: string;
@@ -50,7 +52,7 @@ export function thesisChecks(parts: ThesisParts, thesis = buildThesis(parts)): T
   if (hedge) checks.push({ id: "hedge", note: `A hedge ("${thesis.match(hedge)?.[0]}") softens the claim; state it and defend it.` });
   const vague = VAGUE.find((pattern) => pattern.test(thesis));
   if (vague) checks.push({ id: "vague", note: `A vague word ("${thesis.match(vague)?.[0]}") could mean anything; be specific.` });
-  const words = thesis.split(/\s+/).filter(Boolean).length;
+  const words = wordTokens(thesis).length;
   if (words > 40) checks.push({ id: "length", note: `The thesis runs ${words} words: if it needs more than one sentence, it is probably two claims.` });
   if (words > 0 && words < 6) checks.push({ id: "short", note: "The thesis is very short; add the position or a reason." });
   return checks;

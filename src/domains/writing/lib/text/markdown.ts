@@ -3,9 +3,8 @@
  *
  * This uses the project's existing markdown-it dependency with raw HTML
  * disabled, so anything that looks like a tag in the source is escaped before it
- * reaches the renderer — the editor can render to HTML without a separate
- * sanitising step for its own content, and the component still runs DOMPurify
- * over the result as a belt-and-braces measure.
+ * reaches the renderer. Preview links and images are inert so that a draft's
+ * destinations never become navigation or resource URLs.
  *
  * The module is pure and synchronous: given a source string it returns HTML, the
  * heading outline and a token-count summary. Nothing touches the network.
@@ -14,6 +13,12 @@ import MarkdownIt from "markdown-it";
 import { wordTokens } from "./tokenize.ts";
 
 const md = new MarkdownIt({ html: false, linkify: true, typographer: false, breaks: false });
+md.renderer.rules.link_open = () => '<span class="underline">';
+md.renderer.rules.link_close = () => "</span>";
+md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+  const alt = renderer.renderInlineAsText(tokens[index].children ?? [], options, env);
+  return `<span>[Image${alt ? `: ${md.utils.escapeHtml(alt)}` : ""}]</span>`;
+};
 
 export interface MarkdownHeading {
   level: number;
@@ -78,16 +83,15 @@ export function renderMarkdown(source: string): MarkdownResult {
     headings.push({ level, text: text || "(untitled heading)", slug: headingSlug(text) });
   }
   return {
-    html: md.render(source),
+    html: md.renderer.render(tokens, md.options, {}),
     headings,
     outline: headings.filter((heading) => heading.level <= 3),
-    stats: markdownStats(source),
+    stats: markdownStats(source, tokens),
   };
 }
 
 /** Counts that describe the source itself, not the rendered HTML. */
-export function markdownStats(source: string): MarkdownStats {
-  const tokens = md.parse(source, {});
+export function markdownStats(source: string, tokens = md.parse(source, {})): MarkdownStats {
   const stats: MarkdownStats = {
     words: wordTokens(source).length,
     characters: source.length,
@@ -149,8 +153,7 @@ export function markdownToPlainText(source: string): string {
 }
 
 /** A copyable Markdown outline: every heading, indented by level. */
-export function markdownOutlineText(source: string): string {
-  return renderMarkdown(source)
-    .headings.map((heading) => `${"  ".repeat(Math.max(0, heading.level - 1))}- ${heading.text}`)
+export function markdownOutlineText(source: string, headings = renderMarkdown(source).outline): string {
+  return headings.map((heading) => `${"  ".repeat(Math.max(0, heading.level - 1))}- ${heading.text}`)
     .join("\n");
 }

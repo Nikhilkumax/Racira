@@ -38,6 +38,8 @@ test("words: intra-word hyphen is re-joined", () => {
 test("words: emoji and standalone punctuation are not words", () => {
   assert.deepEqual(words("emoji \u{1f600} here"), ["emoji", "here"]);
   assert.deepEqual(words("Hello, world!"), ["Hello", "world"]);
+  assert.deepEqual(words("😀 🇮🇳 1️⃣ 👨‍👩‍👧‍👧"), []);
+  assert.deepEqual(words("Don't re-edit.\nयह है 中文"), ["Don't", "re-edit", "यह", "है", "中文"]);
 });
 
 test("words: numbers count as words, CJK does not split", () => {

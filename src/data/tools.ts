@@ -169,7 +169,7 @@ export const categories: Category[] = [
     title: "Writing Tools",
     tagline: "WORDS, SHARPENED.",
     description:
-      "Write, edit, summarize, and improve content with AI-assisted writing tools.",
+      "Draft, proofread, count, format, and summarize text with browser-based writing tools.",
     icon: Pen,
     status: "active",
     highlights: ["AI Write", "Grammar", "Summarize", "Rewrite"],

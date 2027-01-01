@@ -13,6 +13,7 @@ import {
   MIN_RELIABLE_WORDS,
   fleschBand,
   gradeLabel,
+  readabilityInputStatus,
   readabilityMetrics,
   readabilityNotes,
   readabilityScores,
@@ -20,6 +21,14 @@ import {
 
 /** Counts for `SIMPLE`, true by construction: 12 words, 2 sentences, 12 syllables. */
 const SIMPLE = "The cat sat on the mat. The dog ran to the park.";
+
+test("English grade eligibility rejects Hindi, CJK, and non-letter input", () => {
+  assert.equal(readabilityInputStatus("यह एक परीक्षण है।"), "unsupported-script");
+  assert.equal(readabilityInputStatus("这是一个测试。"), "unsupported-script");
+  assert.equal(readabilityInputStatus("It's well-known.\nWe met at the café. 😀"), "scorable");
+  assert.equal(readabilityInputStatus("😀 1️⃣ 123"), "empty");
+  assert.equal(readabilityInputStatus(""), "empty");
+});
 const SIMPLE_WORDS = 12;
 const SIMPLE_SENTENCES = 2;
 const SIMPLE_SYLLABLES = 12;

@@ -104,9 +104,9 @@ function CategoryView({ category }: { category: typeof publicWritingCategories[n
           </nav>
         </div>
         <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
-          <div className="racira-page-container text-center">
+          <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">{category.name}</h1>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base text-muted-foreground">
               Free browser-based {category.name.toLowerCase()} tools.
             </p>
           </div>

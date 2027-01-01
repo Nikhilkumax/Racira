@@ -14,7 +14,7 @@ import {
   StackLayout,
   TextArea,
 } from "./ui";
-import { markdownOutlineText, markdownStats, renderMarkdown } from "@/domains/writing/lib/text/markdown.ts";
+import { markdownOutlineText, renderMarkdown } from "@/domains/writing/lib/text/markdown.ts";
 
 const SAMPLE = [
   "# A draft in Markdown",
@@ -39,15 +39,10 @@ const SAMPLE = [
 
 /**
  * Markdown editor: source on the left, rendered preview and the heading outline
- * on the right. The renderer runs with raw HTML disabled, so a tag in the source
- * is shown as text rather than becoming markup — there is no sanitiser to run
- * because there is nothing unsafe to strip.
+ * on the right. The renderer escapes raw HTML and keeps URLs out of the preview.
  */
 export default function MarkdownEditor() {
   const [source, setSource] = useState(SAMPLE);
-  // The preview is filled in after mount: the renderer's HTML is stable, but
-  // keeping it out of the server pass means hydration can never disagree with
-  // the static markup.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -55,8 +50,8 @@ export default function MarkdownEditor() {
   // library's output is stable, but keeping it out of the server pass means
   // hydration can never disagree with the static markup.
   const result = useMemo(() => (mounted ? renderMarkdown(source) : null), [mounted, source]);
-  const stats = useMemo(() => (mounted ? markdownStats(source) : null), [mounted, source]);
-  const outline = useMemo(() => (mounted ? markdownOutlineText(source) : ""), [mounted, source]);
+  const stats = result?.stats;
+  const outline = result ? markdownOutlineText(source, result.outline) : "";
 
   // The page shell owns the document's single `<h1>`, so a heading in the
   // preview is shifted down one level: an author's `#` renders as an `<h2>`.
@@ -64,7 +59,7 @@ export default function MarkdownEditor() {
     () => (result?.html ?? "").replace(/<(\/?)h([1-5])([ >])/g, (_, close: string, level: string, tail: string) => `<${close}h${Number(level) + 1}${tail}`),
     [result],
   );
-  const headings = result?.headings ?? [];
+  const headings = result?.outline ?? [];
 
   return (
     <StackLayout>
@@ -126,9 +121,8 @@ export default function MarkdownEditor() {
         <PanelTitle>Scope and limits</PanelTitle>
         <div className="space-y-2">
           <Notice>
-            The renderer implements CommonMark plus tables, strikethrough, autolinks and task lists through markdown-it.
-            Raw HTML in the source is escaped, so a pasted tag is shown as text; code blocks are printed as plain text
-            rather than syntax-highlighted.
+            The renderer supports CommonMark, tables, strikethrough and automatic link recognition. Raw HTML is escaped.
+            Links appear as underlined labels and images appear as text labels so the preview makes no requests to their destinations.
           </Notice>
           <Notice tone="warn">
             The preview is a reading aid, not a publishing pipeline: there is no Word or PDF export, no diagram or math

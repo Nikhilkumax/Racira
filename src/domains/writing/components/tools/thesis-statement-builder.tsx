@@ -14,6 +14,7 @@ import {
   TextInput,
 } from "./ui";
 import { buildThesis, thesisChecks, thesisReport, type ThesisParts } from "@/domains/writing/lib/text/thesis.ts";
+import { wordTokens } from "@/domains/writing/lib/text/tokenize.ts";
 
 /**
  * Thesis statement builder: assemble a thesis from a topic, a position and the
@@ -63,7 +64,7 @@ export default function ThesisStatementBuilder() {
           <HeroStat label="Thesis" value="—" testid="res-empty" sub="fill in a topic and a position" />
         ) : (
           <>
-            <HeroStat label="Words" value={thesis.split(/\s+/).filter(Boolean).length} testid="res-words" sub="aim for one sentence" />
+            <HeroStat label="Words" value={wordTokens(thesis).length} testid="res-words" sub="aim for one sentence" />
             <OutputBlock name="thesis" value={thesis} maxHeight={160} mono={false} />
           </>
         )}

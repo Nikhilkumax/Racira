@@ -145,7 +145,7 @@ export default function FootnoteFormatter() {
             <ResultBox>
               <ResultRow name="markers" label="Markers in the body" value={String(analysis.occurrences.length)} />
               <ResultRow name="matched" label="Notes matched" value={String(analysis.pairs.length)} />
-              <ResultRow name="notes" label="Notes provided" value={String(analysis.notes.length)} />
+              <ResultRow name="note-count" label="Notes provided" value={String(analysis.notes.length)} />
               <ResultRow name="style" label="Marker style used" value={analysis.style} />
             </ResultBox>
             <div className="mt-4 space-y-3">

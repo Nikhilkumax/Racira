@@ -29,36 +29,46 @@ export function useDebouncedValue<T>(value: T, delay = 250): T {
 export function useStoredState<T>(
   key: string,
   initial: T,
-): [T, (value: T | ((previous: T) => T)) => void, boolean] {
+): [T, (value: T | ((previous: T) => T)) => void, boolean, boolean] {
   const [value, setValue] = useState<T>(initial);
   const [hydrated, setHydrated] = useState(false);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
+  const current = useRef(value);
 
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(key);
-      if (raw !== null) setValue(JSON.parse(raw) as T);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        const previous = current.current;
+        if (Array.isArray(previous) ? !Array.isArray(parsed) : previous !== null && typeof parsed !== typeof previous) {
+          throw new Error("Invalid stored value");
+        }
+        current.current = parsed as T;
+        setValue(current.current);
+      }
     } catch {
-      // Ignore unreadable/corrupt storage — the tool still works in memory.
+      setStorageUnavailable(true);
     }
     setHydrated(true);
   }, [key]);
 
   const update = useCallback(
     (next: T | ((previous: T) => T)) => {
-      setValue((previous) => {
-        const resolved = typeof next === "function" ? (next as (p: T) => T)(previous) : next;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(resolved));
-        } catch {
-          // Storage full or blocked (private mode) — keep the in-memory value.
-        }
-        return resolved;
-      });
+      const resolved = typeof next === "function" ? (next as (p: T) => T)(current.current) : next;
+      current.current = resolved;
+      setValue(resolved);
+      try {
+        window.localStorage.setItem(key, JSON.stringify(resolved));
+        setStorageUnavailable(false);
+      } catch {
+        setStorageUnavailable(true);
+      }
     },
     [key],
   );
 
-  return [value, update, hydrated];
+  return [value, update, hydrated, storageUnavailable];
 }
 
 export function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -67,7 +77,7 @@ export function Panel({ children, className = "" }: { children: React.ReactNode;
 
 export function PanelTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">{children}</h2>
       {right}
     </div>
@@ -118,6 +128,7 @@ export function TextArea({
       <textarea
         data-testid={`in-${name}`}
         aria-label={label}
+        spellCheck={false}
         dir={dir}
         value={value}
         rows={rows}
@@ -155,6 +166,8 @@ export function TextInput({
         data-testid={`in-${name}`}
         aria-label={label}
         type={type}
+        spellCheck={false}
+        autoComplete="off"
         dir={dir}
         inputMode={type === "number" ? "decimal" : undefined}
         value={value}
@@ -278,8 +291,9 @@ export function CopyButton({ text, label = "Copy", testid }: { text: string; lab
       throw new Error("clipboard unavailable");
     } catch {
       // Fallback for insecure contexts / older browsers.
+      const area = document.createElement("textarea");
       try {
-        const area = document.createElement("textarea");
+        area.setAttribute("aria-hidden", "true");
         area.value = text;
         area.setAttribute("readonly", "");
         area.style.position = "fixed";
@@ -287,10 +301,11 @@ export function CopyButton({ text, label = "Copy", testid }: { text: string; lab
         document.body.appendChild(area);
         area.select();
         const ok = document.execCommand("copy");
-        document.body.removeChild(area);
         done(ok ? "copied" : "failed");
       } catch {
         done("failed");
+      } finally {
+        area.remove();
       }
     }
   }, [text]);
@@ -316,21 +331,29 @@ export function DownloadButton({
   label?: string;
   testid?: string;
 }) {
+  const [failed, setFailed] = useState(false);
   const download = useCallback(() => {
-    const blob = new Blob([text], { type: mime });
-    const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = filename;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
+    let url: string | undefined;
+    try {
+      url = URL.createObjectURL(new Blob([text], { type: mime }));
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    } finally {
+      anchor.remove();
+      const objectUrl = url;
+      if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    }
   }, [text, filename, mime]);
 
   return (
     <Btn kind="ghost" onClick={download} testid={testid ?? "download"} disabled={text.length === 0}>
-      {label}
+      {failed ? "Download failed. Retry" : label}
     </Btn>
   );
 }
@@ -347,7 +370,7 @@ export function ResultRow({
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-2 last:border-0">
       <span className="text-xs text-muted-foreground">{label}</span>
-      <span data-testid={name ? `res-${name}` : undefined} className="text-right font-mono text-sm font-medium text-foreground">
+      <span data-testid={name ? `res-${name}` : undefined} className="min-w-0 break-words text-right font-mono text-sm font-medium text-foreground">
         {value}
       </span>
     </div>

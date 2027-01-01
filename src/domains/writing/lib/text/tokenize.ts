@@ -35,7 +35,7 @@ export interface Token {
 const HYPHEN_JOINERS = new Set(["-", "\u2010", "\u2011"]);
 
 /** Fallback word pattern: letters/numbers with internal apostrophes or hyphens. */
-const WORD_FALLBACK = /[\p{L}\p{N}]+(?:['\u2019\u2010\u2011-][\p{L}\p{N}]+)*/gu;
+const WORD_FALLBACK = /[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['\u2019\u2010\u2011-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu;
 
 /** Fallback sentence splitter: chunk up to and including trailing punctuation. */
 const SENTENCE_FALLBACK = /[^.!?\u2026\n]+[.!?\u2026]+[)\]'"\u2019\u201d]*\s*|[^.!?\u2026\n]+(?:\n|$)/g;
@@ -68,20 +68,22 @@ export const hasIntlSegmenter = Boolean(SegmenterImpl);
  */
 export function wordTokens(text: string, locale = "en"): Token[] {
   if (!text) return [];
+  // ICU can mark keycap digits as words. Mask the emoji without shifting offsets.
+  const withoutKeycaps = text.replace(/[0-9#*]\uFE0F?\u20E3/g, (keycap) => " ".repeat(keycap.length));
   const segmenter = makeSegmenter("word", locale);
   if (!segmenter) {
     const out: Token[] = [];
-    for (const match of text.matchAll(WORD_FALLBACK)) {
+    for (const match of withoutKeycaps.matchAll(WORD_FALLBACK)) {
       out.push({ text: match[0], index: match.index ?? 0 });
     }
     return out;
   }
 
-  const wordLike = [...segmenter.segment(text)].filter((s) => s.isWordLike === true);
   const out: Token[] = [];
   let pending: Token | null = null;
 
-  for (const segment of wordLike) {
+  for (const segment of segmenter.segment(withoutKeycaps)) {
+    if (segment.isWordLike !== true) continue;
     if (!pending) {
       pending = { text: segment.segment, index: segment.index };
       continue;

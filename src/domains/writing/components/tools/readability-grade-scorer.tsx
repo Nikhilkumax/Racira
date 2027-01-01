@@ -18,6 +18,7 @@ import {
 import {
   fleschBand,
   gradeLabel,
+  readabilityInputStatus,
   readabilityNotes,
   readabilityScores,
 } from "@/domains/writing/lib/text/readability.ts";
@@ -30,7 +31,8 @@ import { DEFAULT_WPM, formatDuration } from "@/domains/writing/lib/text/stats.ts
 export default function ReadabilityGradeScorer() {
   const [raw, setRaw] = useState("");
   const text = useDebouncedValue(raw, 250);
-  const scores = useMemo(() => readabilityScores(text), [text]);
+  const status = readabilityInputStatus(text);
+  const scores = useMemo(() => readabilityScores(status === "scorable" ? text : ""), [status, text]);
   const notes = useMemo(() => readabilityNotes(scores), [scores]);
 
   const hasText = scores.words > 0 && scores.sentences > 0;
@@ -78,7 +80,9 @@ export default function ReadabilityGradeScorer() {
 
       <Panel>
         <PanelTitle>Reading level</PanelTitle>
-        {!hasText ? (
+        {status === "unsupported-script" ? (
+          <Notice tone="warn">These formulas are for English. Grades are unavailable for text containing non-Latin letters.</Notice>
+        ) : !hasText ? (
           <EmptyState />
         ) : (
           <>

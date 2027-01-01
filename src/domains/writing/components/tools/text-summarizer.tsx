@@ -18,6 +18,9 @@ import {
   useDebouncedValue,
 } from "./ui";
 import { SUMMARY_METHOD, formatSummaryReport, summarize } from "@/domains/writing/lib/text/summarize.ts";
+import { sentenceTokens } from "@/domains/writing/lib/text/tokenize.ts";
+
+const MAX_SENTENCES = 400;
 
 const LENGTH_OPTIONS = [
   { value: "10", label: "About 10% of the sentences" },
@@ -39,8 +42,9 @@ export default function TextSummarizer() {
   const text = useDebouncedValue(raw, 250);
 
   const percent = Number.parseInt(length, 10);
-  const result = useMemo(() => summarize(text, { targetPercent: percent }), [text, percent]);
-  const hasText = text.trim().length > 0;
+  const tooLong = useMemo(() => sentenceTokens(text).length > MAX_SENTENCES, [text]);
+  const result = useMemo(() => summarize(tooLong ? "" : text, { targetPercent: percent }), [text, percent, tooLong]);
+  const hasText = result.sentences.length > 0;
   const report = useMemo(() => formatSummaryReport(result), [result]);
   const summaryText = useMemo(
     () => result.selected.map((sentence) => sentence.text).join(" "),
@@ -83,7 +87,9 @@ export default function TextSummarizer() {
 
       <Panel>
         <PanelTitle>Extractive summary</PanelTitle>
-        {!hasText ? (
+        {tooLong ? (
+          <Notice tone="warn">Use at most {MAX_SENTENCES} sentences at a time. Split your text into sections and summarize each separately.</Notice>
+        ) : !hasText ? (
           <EmptyState />
         ) : (
           <>

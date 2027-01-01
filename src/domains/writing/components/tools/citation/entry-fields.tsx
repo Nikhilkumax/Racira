@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { Select, TextArea, TextInput } from "../ui";
 import {
   SOURCE_TYPES,
   formatAuthorInput,
   parseAuthorsInput,
+  type CitationAuthor,
   type CitationFields,
   type SourceType,
 } from "@/domains/writing/lib/text/citation.ts";
@@ -35,8 +37,15 @@ export default function EntryFields({ fields, onChange, idSuffix = "", showType 
   const legal = fields.sourceType === "case" || fields.sourceType === "statute";
 
   const set = (key: keyof CitationFields) => (value: string) => onChange({ ...shown(fields), [key]: value });
-  const setAuthors = (value: string) => onChange({ ...fields, authors: parseAuthorsInput(value) });
-  const authorsText = fields.authors.map(formatAuthorInput).join("\n");
+  const [authorDraft, setAuthorDraft] = useState<{ text: string; parsed: CitationAuthor[] }>();
+  const setAuthors = (text: string) => {
+    const parsed = parseAuthorsInput(text);
+    setAuthorDraft({ text, parsed });
+    onChange({ ...fields, authors: parsed });
+  };
+  const authorsText = authorDraft?.parsed === fields.authors
+    ? authorDraft.text
+    : fields.authors.map(formatAuthorInput).join("\n");
 
   return (
     <div className="space-y-3">

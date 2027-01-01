@@ -6,7 +6,6 @@
  * the rate shown in the UI and adjustable by the user.
  */
 import {
-  averageWordLength,
   codePoints,
   countLines,
   countParagraphs,
@@ -89,16 +88,28 @@ export function textStats(text: string, options: TextStatsOptions = {}): TextSta
   let uniqueWords = 0;
   let longestWord = "";
   let shortestWord = "";
+  let longestLength = 0;
+  let shortestLength = Infinity;
+  let totalLength = 0;
   const seen = new Set<string>();
+  const lengths = new Map<string, number>();
   for (const token of tokens) {
     const key = token.text.toLocaleLowerCase(locale);
     if (!seen.has(key)) {
       seen.add(key);
       uniqueWords += 1;
     }
-    const length = wordLength(token.text);
-    if (longestWord === "" || length > wordLength(longestWord)) longestWord = token.text;
-    if (shortestWord === "" || length < wordLength(shortestWord)) shortestWord = token.text;
+    const length = lengths.get(token.text) ?? wordLength(token.text);
+    lengths.set(token.text, length);
+    totalLength += length;
+    if (length > longestLength) {
+      longestWord = token.text;
+      longestLength = length;
+    }
+    if (length < shortestLength) {
+      shortestWord = token.text;
+      shortestLength = length;
+    }
   }
 
   const words = tokens.length;
@@ -119,7 +130,7 @@ export function textStats(text: string, options: TextStatsOptions = {}): TextSta
     punctuation: countMatches(text, PUNCT_RE),
     symbols: countMatches(text, SYMBOL_RE),
     whitespace: countMatches(text, SPACE_RE),
-    avgWordLength: averageWordLength(tokens),
+    avgWordLength: words > 0 ? totalLength / words : 0,
     longestWord,
     shortestWord,
     avgSentenceLength: sentenceTokensList.length > 0 ? words / sentenceTokensList.length : 0,
