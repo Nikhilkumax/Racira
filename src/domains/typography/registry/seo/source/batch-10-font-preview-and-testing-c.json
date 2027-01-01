@@ -1,41 +1,41 @@
 [
   {
     "slug": "variable-font-sliders",
+    "metaDescription": "Adjust variable font weight and optical size, compare raw CSS axes with registered properties, and copy styling that matches the selected preview mode.",
     "keywords": [
-      "variable font sliders",
+      "variable font",
       "optical size",
-      "font variation settings",
-      "registered property"
+      "font-weight"
     ],
-    "intro": "The variable font sliders drive the real axes of the variable families this domain loads, one slider per axis, and report what each axis is doing. Optical size is the interesting one, since it changes the drawing of the face rather than its weight.",
-    "content": "The variable font sliders expose one control per axis for each variable family in the catalogue, render the sample at the resulting settings and export either form of the CSS.\n\n- Seven families carry variable axes here: five with a weight axis alone, and three that add an optical size axis, with one of those also offering a softness axis.\n- Weight runs from 300 to 700 in steps of ten, optical size ranges differ per family, and the softness axis runs from 0 to 100 in steps of five.\n- Every axis is driven through font variation settings in the preview, so moving a slider changes the rendering immediately.\n- Two CSS modes are offered: the raw tag form, and the registered properties form which writes font-weight and enables automatic optical sizing.\n- The axis reference table lists each tag, its name, its range and the registered CSS property that maps to it, and marks the axes that have no standard property at all.\n\nThe distinction the panel draws is the reason the tool exists. A raw tag list overrides everything it touches and does not participate in inheritance or the cascade, while a registered property behaves like any other CSS property and inherits properly. Weight has a registered property, optical size has one, width maps to font stretch, and italic maps to font style, but a custom axis such as softness has no property and can only be reached through the raw tag form. The optical size readout builds on the same idea: it compares the axis value with the actual type size and calls the pairing matched when the two are within a quarter of each other, because an optical size axis is designed to track the rendered size, and a face set at a display optical size in body text looks wrong in a way that is hard to name.\n\n- Only the axes declared for each family are exposed, so a variable file with an axis the domain does not request cannot be driven here.\n- The ranges come from the webfont request rather than from the file itself, so a face whose real range is narrower will clamp silently.\n- The preview always enables automatic optical sizing, which means the optical size slider and the rendered size interact.\n- Weight readouts are a number on an axis, not a named weight, so 500 here is not guaranteed to match the family's medium.\n- Nothing reports the file size cost of a variable family against a static subset of the same faces.\n\nUse it when a variable family is being evaluated, when an optical size axis needs understanding before it is used in production, or when a custom axis has to be seen before a design commits to it. The readout comparing the axis with the rendered size is the part that most often changes a decision. Where the axes have to be exported into a stylesheet for the whole family, the CSS variable font builder writes the full set, and where the axis ranges need to be read out of a file, the variable font axis exporter does that. The CSS variable font builder produces the declarations, the variable font axis exporter reads real axis ranges from a file, and the font rendering preview covers how the result rasterises at small sizes.",
+    "intro": "Variable Font Sliders exposes the weight and optical size axes available for selected families. Compare direct axis settings with the browser's automatic optical sizing on a specimen.",
+    "content": "A variable font can contain continuous changes within one face. The weight axis, written as wght, lets a type designer include values between familiar static weights such as 400 and 700. The optical size axis, opsz, can change the shapes themselves to suit the scale at which text will be read. Depending on the face, changes might affect stroke contrast, spacing or the details that are prominent at text and display sizes. These adjustments are easier to see on a repeated word or a line with curved and straight letterforms.\n\nThe family selector presents only axes offered by this tool's preview request. Fraunces, Source Serif 4 and DM Sans show both weight and optical size with their own ranges. Other choices show weight alone. Choosing a new family resets its axis controls to that family's starting values. Type size changes the displayed CSS font size independently of the optical value. In direct mode you can deliberately compare two optical settings at the same screen size. In the standard CSS mode the preview uses font-weight and automatic optical sizing where the face supports it, so the manual opsz control is disabled.\n\nA reproducible example uses Fraunces. Set Type size to 48px, Weight to 500 and Optical size to 24 in font-variation-settings mode. The CSS uses a font size of 48px and a variation list containing the two entries “wght” 500 and “opsz” 24. The axes stay explicit when you change Type size. Switch to font-weight / optical-sizing and the same 48px specimen now uses weight 500, font-optical-sizing auto and a normal variation setting. The CSS output changes with the preview, and switching back restores the manual value you selected.\n\nAvoid treating the optical size readout as a required match between two units. Your own comparison can be more informative than the rough distance between the values. A small optical setting used for a large label can be an intentional choice. Automatic optical sizing lets the browser and font choose the appropriate design, which can be useful across a responsive type scale. Use the direct setting when a specific optical drawing is part of the design that you want to preserve.\n\nThe exported rules assume the destination has access to the same variable face and ranges. With a static fallback, a nonstandard weight can resolve to a nearby available face, and the optical setting can have no effect. The tool exposes the catalog axes listed in the reference table, and it does not inspect uploaded font files or enumerate every axis in a vendor's full release.",
     "howTo": [
-      { "step": "Choose the variable family, which resets the sliders to that family's defaults and shows how many axes it declares." },
-      { "step": "Move each axis slider and watch the sample, remembering to compare the optical size readout against the type size as you change it." },
-      { "step": "Switch the CSS mode and compare the two forms, then read the axis table to see which of the axes has no registered property." },
-      { "step": "Copy the exported CSS and prefer the registered properties wherever the table lists one, since they inherit." }
+      "Choose a family and enter a phrase with characters that reveal the difference between settings.",
+      "Set Type size before comparing the Weight and, where offered, Optical size sliders. Keep the phrase fixed while you adjust one axis.",
+      "Switch CSS mode to compare the manual settings with automatic optical sizing. Copy the shown rule when the preview has the behavior you want."
     ],
-    "whenToUse": "Reach for it when a variable family is being assessed before it is adopted, when an optical size axis needs to be seen at several sizes, or when a custom axis such as softness has to be justified to a reviewer. The size against axis readout settles the last of those quickly. For production declarations the {{css-variable-font-builder|CSS variable font builder}} writes the whole family, the {{variable-font-axis-exporter|variable font axis exporter}} reads the real ranges out of a file rather than from the request, and the {{font-previewer|font previewer}} is the tool for judging a static setting instead.",
+    "whenToUse": "The {{font-previewer|Font Previewer}} has line height, tracking and italics for general specimens. The {{font-face-generator|Font Face Generator}} helps declare a variable weight range for a file your project hosts.",
+    "privacy": "Google Fonts supplies this page's fixed family and axis requests. The sample text and your current slider values are applied locally. Changing a slider does not build a new external font URL.",
     "faqs": [
       {
-        "q": "Why prefer the registered properties over raw tags?",
-        "a": "Because they behave like normal CSS. A registered property such as font-weight or font-optical-sizing inherits, participates in the cascade, and can be changed by a media query without disturbing other axes, whereas a raw tag list replaces the entire axis state at once and overrides whatever else was set. The raw form is for axes with no standard property, such as softness."
+        "q": "Does changing Type size reset my axis settings?",
+        "a": "Changing size leaves your manual settings where they were. Choosing a different family resets its axes."
       },
       {
-        "q": "What is optical size actually changing?",
-        "a": "The drawing of the face, not its scale. A variable family with an optical size axis carries a set of design parameters that shift from text proportions to display proportions, with the counters opening and the strokes thinning as the size grows. That is why setting a display optical size in body copy looks subtly wrong rather than obviously broken."
+        "q": "What is the difference between 500 and a named Medium weight?",
+        "a": "500 is a CSS numeric weight value. The visual result depends on the selected face and how its weight changes."
       },
       {
-        "q": "Why does the readout call a pairing mismatched?",
-        "a": "Because it compares the axis value with the rendered size and flags them as mismatched when they differ by more than a quarter of the size. With automatic optical sizing enabled the two normally track each other, so a mismatch means the axis has been moved by hand away from what the size would choose. Sometimes that is deliberate, and the readout is the record of it."
+        "q": "Why is the optical control unavailable in standard mode?",
+        "a": "Standard mode uses automatic optical sizing, so it does not apply the manual opsz value until you switch back to direct axis settings."
       },
       {
-        "q": "Do all seven families have the same axes?",
-        "a": "No. Five of them expose only a weight axis, two add optical size, and one carries a third softness axis on top of both. The axis count is reported for whichever family is selected, and the sliders are rebuilt when the family changes, so the control set always matches the file being tested."
+        "q": "Which face has the broadest optical range here?",
+        "a": "Fraunces is listed from 9 to 144 in the axis reference."
       },
       {
-        "q": "Is a variable font always the lighter choice?",
-        "a": "Not necessarily. A variable file carries every weight and axis, so it is usually heavier than a single static face and lighter than the set of statics it replaces. The tool does not weigh the file, so the trade has to be made on the real figures: one variable file against the three or four weights a design actually uses."
+        "q": "Will a copied rule create the font resource?",
+        "a": "The rule applies a face already available to the project. A separate font source must provide the required variation data."
       }
     ]
   },
@@ -81,41 +81,41 @@
   },
   {
     "slug": "font-pairing-suggester",
+    "metaDescription": "Compare ranked heading and body font pairs for editorial, product, brand, technical and warm briefs. Preview any proposed pairing with your own copy.",
     "keywords": [
-      "font pairing suggester",
-      "rule based scorer",
-      "brief fit",
-      "ranked shortlist"
+      "font pairing",
+      "heading",
+      "body"
     ],
-    "intro": "The font pairing suggester scores every heading and body combination in the catalogue against three rules, ranks them and shows its reasoning. It is a shortlist machine rather than an oracle: it removes the combinations that fail structurally and leaves the choice to the preview.",
-    "content": "The font pairing suggester scores every ordered pair of faces in the catalogue against a brief, then returns a ranked shortlist of eight and previews the top three.\n\n- Five briefs are offered: editorial and long-form reading, product interface, brand and marketing, technical documentation, and a warm humanist brief.\n- Each candidate pair is scored by a rule based scorer, and every ordered combination is evaluated rather than a hand-picked list.\n- The first rule adds three points when the two faces differ in classification, because the roles have to read apart before anything else matters.\n- The second rule scores the brief fit: a serif or display heading suits an editorial page, a sans or monospace heading suits a product or technical one, and the warm brief spreads its favour more evenly.\n- The third rule removes a monospace heading outside a technical brief and adds a point for a display heading, since display faces are expressive by design.\n\nThe shortlist is the useful part, and the reasoning column is what makes it arguable rather than opaque. Each row states why it ranked, either naming the classification difference and the brief fit or admitting that the two faces share a classification and would have to be differentiated by weight instead. Only eight pairs are shown from the full set of ordered combinations, and clicking a heading face in the table loads that pair into the preview below, where the heading sample and the body sample are rendered together at their respective sizes. Each row also reports its score, so the gap between the top suggestion and the fifth is visible and a close score can be treated as a tie to be judged visually.\n\n- The rules are structural and simple: they say nothing about how the two faces look together on the page.\n- Classification comes from the catalogue's own labels, so a face whose label is broad, such as a serif that behaves like a display face, is scored on the label rather than on its behaviour.\n- The scorer ranks heading and body roles only, so caption, interface and quotation roles are outside it.\n- Weights, sizes and measures are not considered, so a pair that scores well can still be set badly.\n- Eight suggestions are shown from the full set, and the underlying order is broken by score rather than by diversity, so a shortlist can contain similar combinations.\n\nUse it when a project needs a pairing quickly and the alternatives keep collapsing into the same handful of familiar combinations, or when a client wants the reasoning behind a pairing rather than an assertion. The why column is what makes the second case work. Where an editorial pair has to be chosen deliberately rather than suggested, the serif and sans pairing tool presents curated combinations with their rationale, and where a display and body pairing is the shape of the brief, the display body pairing tool reports the size ratio. The serif sans pairing tool and the display body pairing tool cover those two shapes directly, the multi font comparison measures faces against each other, and the heading and caption pairing covers the third role a page usually needs.",
+    "intro": "Font Pairing Suggester ranks ordered combinations from a small catalog and lets you compare a heading and body together. The same two faces can score differently when you exchange their roles.",
+    "content": "A heading can carry a distinct voice while leaving the prose to a steadier face. That division of work is the starting point for this font pairing tool. Select a brief and the shortlist changes because the scorer gives different points to heading classifications. Editorial gives serif headings the strongest brief-fit score. Product favors sans headings. Brand gives display headings the greatest brief fit, while technical considers both monospace and sans options. The warm brief gives sans and serif headings equal brief-fit points, so their place in the shortlist also reflects the body partner.\n\nClassification contributes to the score whenever two families differ. A technical brief also rewards a monospace body because documentation may contain examples and identifiers. Outside technical work, a monospace body loses points, as does display type used for body text in any brief. The single score does not predict reading speed or assign personality to individual font files. Its role is to provide a clear, repeatable shortlist from the 13 families included in the tool. Across those families there are 156 ordered choices before ranking, because each heading can be matched to any of the other twelve faces.\n\nTry the Editorial choice with the default catalog. The first row is Fraunces paired with Inter. Fraunces earns three points as a serif heading, and the difference between serif and sans earns three more points. Inter as the body incurs no penalty, so the pair scores 6. Several rows can equal that score because the rules work with classifications and brief fit. Within a tie the catalog order gives a consistent result. Select the Fraunces heading in another row to see a different body beneath your unchanged text.\n\nA monospace body can help a technical hierarchy, but long blocks of proportional prose and monospaced commands may need different roles in a finished manual. For a similar reason, a display face that makes a product name memorable may make dense settings screens harder to scan. Try an actual label, heading and sentence before committing. The fixed preview weights and sizes are useful for quick comparisons. A production layout may need additional adjustments for responsive wrapping and for text at the extreme ends of your hierarchy.\n\nWhen a combination seems too similar, look at the visible heading length and the texture of the body line. Be cautious with nearly identical families whose small differences may look accidental. There is also room for a deliberately quiet pairing. Classification points are a priority inside this particular scoring model, and a typographer can choose a low-scoring combination with a stronger fit for a particular document.",
     "howTo": [
-      { "step": "Choose the brief that describes what the page is for, which re-scores every combination immediately." },
-      { "step": "Read the shortlist from the top, paying more attention to the why column than to the scores." },
-      { "step": "Click a heading face in the table to load that pair into the preview, then judge it on the heading and body samples together." },
-      { "step": "Take the two or three pairs that survive the preview and set them at real sizes before deciding, since the ranking is structural rather than visual." }
+      "Choose the brief that best matches the page. Use the table to see which faces and rules contribute to the ranking.",
+      "Replace both samples with text from the destination. Compare the first three combinations under equivalent content.",
+      "Select a heading name in a specific row to isolate that pair. Use Show top three to restore the overview while retaining your samples."
     ],
-    "whenToUse": "Reach for it when a pairing is needed quickly, when the shortlist keeps producing the same familiar combinations, or when the reasoning behind a pairing has to be shown to someone else. Where the brief is editorial and the choice should be deliberate, the {{serif-sans-pairing-tool|serif sans pairing tool}} presents curated combinations with their rationale, the {{display-body-pairing-tool|display body pairing tool}} covers a hero line against body copy, and the {{font-harmony-visualizer|font harmony visualizer}} shows how the chosen faces sit together across several roles.",
+    "whenToUse": "The {{font-previewer|Font Previewer}} provides separate size, weight and letter-spacing controls once a face makes the shortlist. Use the {{type-scale-generator|Type Scale Generator}} to plan the heading and body sizes independently of the pair.",
+    "privacy": "The shortlist is calculated in your browser. Preview fonts come from fixed Google Fonts requests. Custom headings and body samples stay in the page and are excluded from those requests.",
     "faqs": [
       {
-        "q": "How many combinations are actually scored?",
-        "a": "Every ordered pair of faces in the catalogue with no face paired with itself, which is the count reported in the results box. The shortlist is the top eight of those. Because it is an exhaustive scan rather than a curated list, a suggestion can surface that no one would have typed into a search."
+        "q": "Can I change the wording without changing a score?",
+        "a": "The score depends on the candidate families and selected brief, while the sample fields affect the preview."
       },
       {
-        "q": "Why does the first rule reward a classification difference?",
-        "a": "Because the fastest way for two roles to read apart is for the two faces to be visibly different in kind, and hierarchy that relies only on size is easier to lose. A serif heading over a sans body separates by shape as well as by size, so the pairing survives being set at sizes closer together than you intended."
+        "q": "What happens when I pick the same heading in two rows?",
+        "a": "Each row includes a specific body family. The selection uses the complete pair for that row."
       },
       {
-        "q": "What happens when both faces share a classification?",
-        "a": "The pair is still scored, but the reasoning column says so plainly and suggests differentiating by weight instead. That is a legitimate approach, and it is the one most single-family systems use. The suggester reports it rather than hiding it, so a same-classification pair is visible as a deliberate choice rather than a scoring accident."
+        "q": "Why can two suggestions share a score?",
+        "a": "Many families share a classification. A tie identifies candidates that earned the same points under the rules."
       },
       {
-        "q": "Can I trust the ranking as a quality judgement?",
-        "a": "Not as a quality judgement, because the scorer knows nothing about how the faces look together. It knows classification and the brief, which is enough to remove combinations that fail structurally. The preview of the top three is where the real decision happens, and a lower-scoring pair that previews well is a better answer than the top one."
+        "q": "Are the body and heading interchangeable?",
+        "a": "Each position has different scoring rules and preview settings. Swapping the roles creates a separate candidate."
       },
       {
-        "q": "Why does a monospace heading lose points outside a technical brief?",
-        "a": "Because a monospaced heading makes a specific promise about the content, namely that it is code or data. Outside a technical brief that promise is wrong, and no amount of spacing will make it read as a general heading. The penalty is a way of encoding that judgement rather than a statement about monospace design."
+        "q": "Can I use a family outside this catalog?",
+        "a": "The ranks cover the 13 available preview families. Other families can be compared in your destination project."
       }
     ]
   },

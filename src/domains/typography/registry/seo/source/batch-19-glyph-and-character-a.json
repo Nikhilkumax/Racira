@@ -41,81 +41,81 @@
   },
   {
     "slug": "unicode-character-explorer",
+    "metaDescription": "Browse selected Unicode blocks, filter by name or hexadecimal code point, and inspect a character's block, decimal value, UTF-8 bytes and HTML reference.",
     "keywords": [
-      "unicode character explorer",
-      "unicode block",
+      "Unicode block",
       "code point",
-      "utf-8 bytes"
+      "UTF-8"
     ],
-    "intro": "The Unicode character explorer indexes the blocks that matter to typography, with each block's range, size and a curated printable sample, plus an inspector for any character you paste. Samples are curated rather than generated because a whole block rendered blindly is mostly unassigned slots.",
-    "content": "The Unicode character explorer pairs a searchable index of Unicode blocks with an inspector for individual characters, which is the combination that answers the two questions typography work raises: which block does this belong to, and what exactly is this character in code.\n\nThe inspector reports four encodings for any character pasted into it.\n\n- The code point in hexadecimal with its decimal value, so the same character can be described in either notation.\n- The block it belongs to, looked up by range rather than by name, which matters for characters near a boundary.\n- Its utf-8 bytes and its hexadecimal HTML entity, which are the two forms a front-end task usually needs.\n- A copy button for the character itself, since the point of inspecting is usually to reuse it.\n\nThe block index holds curated samples because a block rendered wholesale is mostly gaps. Basic Latin shows the Latin alphabet, digits and punctuation; Latin Extended-A shows Central and Eastern European letters; the General Punctuation block shows the dashes, quotes and invisible spacing characters that cause real layout bugs; the symbol blocks show arrows, mathematical operators, box drawing and geometric shapes; and the emoji blocks show pictographs and faces. Filtering works on the block name and on the hexadecimal range, so a code point found elsewhere can be traced to its block by typing part of its value, and a character that has already been identified can be placed without pasting it.\n\nThe framing the tool gives the list is the part worth keeping: a font's coverage is not a count of glyphs but a set of claims, and each block a family covers costs design time and file size. Display faces generally stop after Basic Latin plus a few punctuation blocks, while text families continue through Latin Extended, Greek and Cyrillic, and specialist families extend into symbols or CJK. When a glyph is missing, the browser falls back to the next family in the stack for that character alone, which is why a mixed-script page can render with three typefaces — sometimes seamlessly, sometimes not.\n\nFour limits apply, and they are worth knowing before the index is quoted.\n\n- The index is a curated subset of the several hundred Unicode blocks, chosen for typography rather than for completeness.\n- Each sample lists printable characters only, so a block's size in code points is never the number of characters shown.\n- The character inspector describes the first character of whatever is pasted, so a sentence has to be entered one character at a time.\n- The UTF-8 byte count covers that first character only, which makes it useful for sizing a field and not for sizing a document.\n- None of this tests a specific font: whether a chosen face carries a character is a coverage question, which the missing glyph detector answers directly.\n\nThe two halves are complementary in practice — the index narrows down where a character lives, and the inspector says exactly what it is once it has been found.",
+    "intro": "Unicode Character Explorer pairs a curated block table with a quick inspection field. Use it to locate a range, identify the first code point in a specimen and copy the character itself.",
+    "content": "A Unicode block is an interval of code points organized by the Unicode Standard. Blocks make it easier to discuss related allocations, such as General Punctuation or Cyrillic, but the fact that a code point falls in a block does not confirm what a particular font can draw. Blocks have allocated ranges even when some positions are unassigned, reserved or used for controls. The tool displays the range, its size in code points and a sample of marks. The samples provide a visual entry point while keeping the table short enough to scan.\n\nFilter blocks accepts a piece of a block name. Enter Latin to see multiple related ranges, or use a hexadecimal code point to find the included block that contains it. The filter accepts numbers such as 2026 and forms with U+ or 0x prefixes. The separate Inspect a character field takes actual text. It uses the first code point, which may include two UTF-16 units for a supplementary character. Pasting the literal characters U+2026 into the inspector will therefore describe U. To look up the ellipsis itself, paste … into that field or use U+2026 in the filter.\n\nFor a checked example, enter U+2026 in Filter blocks. The General Punctuation row shows U+2000 through U+206F and lists 112 code points, the inclusive size of that interval. Enter the ellipsis symbol … in Inspect a character. The readout gives U+2026 in hex, 8230 in decimal, UTF-8 bytes E2 80 A6, and the HTML reference &#x2026;. Copy character places the ellipsis itself on the clipboard. It does not copy the letters and punctuation that make up the reference, so use the visible reference separately if a source format calls for it.\n\nUnicode identity and visual appearance are separate considerations. Two distinct characters can look alike in the same font, and a character from a script can adopt a different appearance in another font or context. If your sample uses a mark combined with a base letter, the inspector only shows one code point at a time. An accented form supplied as one code point may look identical to a base and a following mark supplied separately. These forms can behave differently in raw string comparisons.\n\nThe curated list includes examples of Latin, script ranges, arrows, symbols and emoji. An outside-catalog result does not imply an invalid Unicode value. It means the tool can identify and convert the character without associating it with one of the listed blocks. Rendering relies on the system's available fonts, so a blank space or missing glyph box can still have a valid code point and an encoding.",
     "howTo": [
-      { "step": "Paste the character you are working with into the inspector and read its code point, block and UTF-8 bytes before deciding how to write it in code." },
-      { "step": "Filter the block list by name or by part of a hexadecimal range to find the block a code point belongs to." },
-      { "step": "Read the sample column to see what the block actually contains in practice, remembering that non-printable and unassigned code points are not shown." },
-      { "step": "Copy the character or its entity from the inspector rather than retyping it, since visually identical characters can come from different blocks." }
+      "Enter part of a block name or a hexadecimal code point in Filter blocks. Use the table to check the range and the printable examples.",
+      "Paste the actual mark into Inspect a character to see its hexadecimal and decimal values, block, UTF-8 bytes and HTML reference.",
+      "Select Copy character to take the literal mark. For a longer text sequence, inspect its individual code points with the converter."
     ],
-    "whenToUse": "Reach for it when a character in a document has to be identified before it is replaced or escaped, when a face's script coverage is being discussed and the block names matter, or when a symbol that looks like a hyphen turns out to be something else entirely. The block context is what makes the identification reliable. For the coverage of a specific face the {{missing-glyph-detector|missing glyph detector}} is the direct test, the {{unicode-block-explorer|Unicode block explorer}} covers the plane structure behind the blocks, and the {{character-code-converter|character code converter}} lists every encoding of a character at once.",
+    "whenToUse": "The {{character-code-converter|Character Code Converter}} shows UTF-16 and escapes across an entire string. The {{special-character-picker|Special Character Picker}} offers a smaller table of common signs with names and direct copy buttons.",
+    "privacy": "The Unicode table and conversion run on the device. The search term and character field do not trigger a network lookup or change the page address.",
     "faqs": [
       {
-        "q": "Why are the block samples curated instead of complete?",
-        "a": "Because a block contains unassigned and control code points alongside printable characters, so rendering the whole range produces mostly empty boxes. Each sample lists the characters a designer is likely to meet, which is what makes the index readable at a glance."
+        "q": "How do I filter for an interior code point?",
+        "a": "Enter its hexadecimal value with or without a U+ prefix. The range check includes the endpoints and the values between them."
       },
       {
-        "q": "What is a block, exactly?",
-        "a": "It is a contiguous range of code points that Unicode groups by purpose or script, such as General Punctuation or Cyrillic. Blocks are the unit fonts are usually described in, since a family's coverage is naturally summarised as which blocks it supports rather than as a list of characters."
+        "q": "Does the table count only assigned characters?",
+        "a": "The count includes every position in the range, including positions with no printable character."
       },
       {
-        "q": "Why does the tool show UTF-8 bytes?",
-        "a": "Because byte length is what file size and network transfer are measured in, and it differs from the character count. A Latin letter is one byte, most accented letters and CJK characters are two or three, and an emoji is four — which is why a paragraph's weight cannot be estimated from its length in characters."
+        "q": "Why can a pasted emoji show a different first value?",
+        "a": "Some emoji use several code points for their final appearance. The first code point can be just part of that sequence."
       },
       {
-        "q": "How do I tell two similar characters apart?",
-        "a": "By code point rather than by eye. A typographic apostrophe, a prime and a straight quote can look nearly identical at small sizes but come from three different blocks, and the inspector names the block for the character you pasted. The copy button then captures the right one."
+        "q": "What does Outside this catalog mean?",
+        "a": "The value is valid for inspection but falls outside the curated ranges in the table."
       },
       {
-        "q": "Does the explorer tell me whether my font has a character?",
-        "a": "No. It describes the character and the block it lives in, not the coverage of any particular face. Whether a chosen font contains a code point depends on the file, and the missing glyph detector asks the browser's font-matching engine that question directly."
+        "q": "Can I use the HTML reference in plain text?",
+        "a": "In HTML source the parser interprets the reference. In plain text you generally want the literal character."
       }
     ]
   },
   {
     "slug": "special-character-picker",
+    "metaDescription": "Find typographic punctuation, quotes, primes, math signs and arrows. Copy one mark or build a string by adding characters in the order you need.",
     "keywords": [
-      "special character picker",
-      "html entity",
-      "numeric reference",
-      "typographic punctuation"
+      "character",
+      "string",
+      "HTML entity"
     ],
-    "intro": "The special character picker collects the characters a typist needs but cannot type: dashes, real quotes, primes, legal marks, units and arrows. Every entry carries a named html entity and a numeric reference, so it can be dropped into HTML, Markdown or plain text without guessing.",
-    "content": "The special character picker gathers the characters that a keyboard cannot produce and that copy-paste usually mangles, organised into four groups with their names and both entity forms.\n\nThe four groups, and the characters that cause the most trouble:\n\n- Typographic punctuation: the em dash and en dash, the ellipsis, the bullet, the middle dot, the section and paragraph signs, and the dagger pair.\n- Quotes and primes: curly single and double quotes, the prime and double prime used for feet and inches, and the guillemets for French and Italian setting.\n- Legal, math and units: copyright, registered and trademark marks, degrees, plus-minus, multiplication and division signs, the micro and ohm signs, and the euro.\n- Arrows and marks: the four cardinal arrows, the left-right arrow, a check mark, a star and a heart.\n\nEach row gives the character, its name, its named entity and its numeric reference, and two ways to take it away. The add button appends it to a build-a-string field that can be copied as a whole line, which is how a run of dashes and quotes is assembled for a caption or a legal line; the copy button puts that single character on the clipboard. Filtering works across the character, the name and the entity, so typing dash or arrow narrows the table without leaving the group.\n\nThe entity forms are shown side by side because they are not interchangeable in practice. A named entity is readable in source and says what it means, which is why it suits templates and documentation; a numeric reference is universal and needs no name to be defined, which is why it survives in contexts where the page's character encoding has been through too many hands. Both decode to the same character, and the group label makes the distinction obvious while the row is open rather than after something has rendered as mojibake.\n\nFour things the catalogue deliberately does not decide for you, and each one turns up in review.\n\n- It cannot tell whether the chosen font contains a character, so a correct section sign can still fall back to another face and render at a different weight.\n- It cannot arbitrate style: an en dash for a numeric range and an em dash for a break is a house rule rather than a fact, and both characters sit in the same group.\n- Every row offers an html entity and a numeric reference but no guidance for a plain text file, where neither is decoded and the character itself has to be pasted.\n- Choosing between the two entity forms is a decision about the destination rather than about the character, since both decode to the same value.\n- The catalogue is finite, so anything exotic belongs in a block explorer, which is where the search by code point lives.\n\nUse it as the everyday shelf rather than the whole repertoire: most of what a page needs is a dash, a quote or a symbol, and those are the characters the four groups cover.",
+    "intro": "Special Character Picker provides named punctuation and symbols in four groups, with a way to copy any mark on its own or assemble a custom string.",
+    "content": "A dash, quote or prime is easy to select by appearance and just as easy to mistake for a different character. The picker shows the mark next to its name and the HTML entity or numeric reference. Compare the visible shape and the label together. A prime can mark minutes or feet in suitable notation, for example, where a closing single quotation mark represents something different. Curly quotation marks can also affect line breaks and change how an imported string matches another text source. Use the named entries to keep a style choice consistent.\n\nThe group selector covers typographic punctuation; quotes and primes; legal, math and unit marks; and arrows and marks. The Filter field searches the current group by character, name and reference. Switching group leaves the filter in place, so a search that made sense for punctuation may show an empty table in the arrows group. Clear or change the filter to broaden the visible results. Searching for a numeric reference is useful when you have copied the reference from a spec and want its display character.\n\nThe Add button on each row appends the displayed mark to Build a string. You can type into that field as well, and you can edit or reorder your selection there using ordinary text entry. Copy at the end of an individual row takes that one character to the clipboard. Copy string takes the current contents of the builder, in the order you see. The table contributes only the marks you have added. A clear button empties the builder so you can begin a new sequence. Strings in the builder are capped to keep large pastes manageable.\n\nTry making a short publication marker. In Typography punctuation, filter for en dash and add the – entry. Clear the filter, switch to Legal, math & units, and search for copyright. Add ©, then put a space between the two characters in Build a string. Copy string now produces “– ©” without the surrounding quotation marks. The first character is an en dash, whose decimal reference in the table is &#8211;. If you click Copy on the © row, the clipboard instead contains the single copyright mark. This difference matters when the output will be inserted at a cursor in an editing application.\n\nThe catalog is intentionally short. It covers marks that have common uses in typography, measurements, editorial copy and notation. It does not derive a context-specific punctuation rule or resolve which quote convention applies to a language. You can use the builder to carry your own text alongside marks from the table. Keep in mind that a page that renders a character directly needs a font that covers it, while an HTML entity is interpreted only by a suitable parser.",
     "howTo": [
-      { "step": "Choose the group that matches the job and filter by the character's name, so the table stops showing the groups you do not need." },
-      { "step": "Use add to build a string when several marks belong together, or copy for a single character pasted into a document." },
-      { "step": "Pick the entity form from the row: the named form for readable source, the numeric form wherever encoding is uncertain." },
-      { "step": "Check the pasted result in the destination, since a correct character can still render from a fallback face at a different weight." }
+      "Pick the group that matches the mark you need. Narrow the table with a name, literal sign or HTML reference.",
+      "Use the row's Copy button for a single character. Use Add when you want the character appended to your working string.",
+      "Edit the working string in its field, then choose Copy string or Clear string as needed."
     ],
-    "whenToUse": "Reach for it when a page has straight quotes that should be curly, when a caption needs a real en dash rather than a hyphen, or when someone has to be handed the entity for a character instead of being told its name. The two entity forms are the practical part. For symbols beyond the catalogue the {{dingbat-and-symbol-explorer|dingbat and symbol explorer}} walks whole blocks, the {{character-code-converter|character code converter}} lists every encoding of a character at once, and the {{unicode-character-explorer|Unicode character explorer}} identifies a character whose name is unknown.",
+    "whenToUse": "If the sign is outside these groups, try the {{unicode-character-explorer|Unicode Character Explorer}}. To see exact code points and byte sequences after combining marks, use the {{character-code-converter|Character Code Converter}}.",
+    "privacy": "Filtering and composing a symbol string use the local catalog. Only the explicit Copy controls write to the device clipboard.",
     "faqs": [
       {
-        "q": "What is the difference between the named and numeric entity?",
-        "a": "Both decode to the same character; the named form is human-readable in source and the numeric form is universal. Named entities suit templates and code that is read by people, while numeric references are safer where a document may be re-encoded or processed by a system that does not know the name."
+        "q": "Will Filter find symbols from another group?",
+        "a": "It searches the active group. Switch to the likely group or clear the filter when exploring."
       },
       {
-        "q": "Why does an apostrophe sometimes look wrong after pasting?",
-        "a": "Because a straight apostrophe and a typographic one are different characters, and a font may draw them at different weights or widths. The picker supplies the typographic form; if it renders at an odd weight, the family in use does not contain it and the browser has substituted a fallback for that character alone."
+        "q": "When should I use the numeric reference as shown?",
+        "a": "A numeric reference is useful in HTML source when you want the parser to emit the corresponding character."
       },
       {
-        "q": "What are primes used for?",
-        "a": "Feet and inches, minutes and seconds, and coordinates. They are separate characters from quotes and are drawn as slanted marks rather than curls, which is why substituting a right quote for a prime is a common typesetting error that a careful reader will notice in measurements."
+        "q": "Why does the builder include characters I typed by hand?",
+        "a": "Build a string is an editable field. It preserves the text you add either from the keyboard or a table row."
       },
       {
-        "q": "Should a range use an en dash or a hyphen?",
-        "a": "An en dash is the usual choice for a numeric range such as pages 10 to 20, with a hyphen reserved for compound words. That is a style convention rather than a property of the characters, so both sit in the same group and a house style guide is what decides."
+        "q": "Can I copy a character twice into one string?",
+        "a": "Each Add click appends another occurrence in the current order."
       },
       {
-        "q": "Can I add my own characters to the list?",
-        "a": "Not to the catalogue, which is a curated set. The build-a-string field accepts anything typed or pasted into it, and the block explorers cover the rest of the symbol repertoire by code point, which is the route for a character that is not in the four groups."
+        "q": "Does the picker replace smart quotes in existing paragraphs?",
+        "a": "It copies and assembles signs. Editing quotation marks throughout a document is done in the destination editor."
       }
     ]
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Row, Sel, SliderNum, TextArea, TextInput, fmtTrim } from "../ui";
+import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Row, InputMessage, Sel, SliderNum, TextArea, TextInput, fmtTrim } from "../ui";
 
 const DEFAULT_ENTRIES = `1 · Openings|9
 2 · Scales|31
@@ -10,19 +10,31 @@ const DEFAULT_ENTRIES = `1 · Openings|9
 Appendix A · Conversions|111
 Index|127`;
 
-interface Entry {
+export interface Entry {
   title: string;
   page: string;
   level: number;
 }
 
-/**
- * Table of Contents Typesetter — builds a TOC with real leader dots. The
- * technique matters: leaders are a repeating fill between the title and the
- * page number, and the two portable ways to make them are a flex row with a
- * dotted border (uniform dots) or a repeating-linear-gradient background (exact
- * dot spacing). Print stylesheets can use `leader('.')` in CSS Paged Media.
- */
+export function parseContents(raw: string) {
+  const entries: Entry[] = [];
+  const errors: number[] = [];
+  for (const [index, line] of raw.split(/\r?\n/).entries()) {
+    if (!line.trim()) continue;
+    const separator = line.lastIndexOf("|");
+    const title = (separator < 0 ? line : line.slice(0, separator)).trim();
+    const page = separator < 0 ? "" : line.slice(separator + 1).trim();
+    if (!title || !page || page.length > 24 || /\s/.test(page)) {
+      errors.push(index + 1);
+      continue;
+    }
+    entries.push({ title, page, level: /^\s/.test(line) ? 1 : 0 });
+  }
+  return { entries, errors };
+}
+
+const escapeMarkup = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export default function TableOfContentsTypesetter() {
   const [raw, setRaw] = useState(DEFAULT_ENTRIES);
   const [title, setTitle] = useState("Contents");
@@ -33,17 +45,15 @@ export default function TableOfContentsTypesetter() {
   const [numbers, setNumbers] = useState("right");
   const [showSubs, setShowSubs] = useState("no");
 
-  const entries: Entry[] = raw
-    .split("\n")
-    .filter((l) => l.trim())
-    .map((line) => {
-      const [t, p] = line.split("|");
-      return { title: (t ?? "").trim(), page: (p ?? "").trim(), level: /^[\s·-]/.test(t ?? "") ? 1 : 0 };
-    });
+  const parsed = parseContents(raw);
+  const entries = showSubs === "yes" ? parsed.entries : parsed.entries.filter((entry) => entry.level === 0);
+  const issue = parsed.errors.length ? "Add a title and a page label of up to 24 characters on lines " + parsed.errors.join(", ") + "." :
+    parsed.entries.length > 100 ? "Use up to 100 entries at a time." :
+    !entries.length ? "Enter a contents row or turn on sub-entries." : "";
 
-  const g = Math.max(2, parseFloat(gap) || 6);
-  const ds = Math.max(1, parseFloat(dotSize) || 2);
-  const ind = Math.max(0, parseFloat(indent) || 1.25);
+  const g = Number(gap);
+  const ds = Number(dotSize);
+  const ind = Number(indent);
 
   const rows = entries.map((e) => [
     e.title,
@@ -52,37 +62,45 @@ export default function TableOfContentsTypesetter() {
     numbers === "right" ? "aligned right with leaders" : numbers === "left" ? "before the title" : "no page numbers",
   ]);
 
-  const css = `.toc { --toc-dot: ${fmtTrim(ds, 1)}px; }
-
+  const css = `.toc { font-size: 0.875rem; line-height: 1.45; }
+.toc h3 { margin-block: 0 1rem; font-size: 1.125rem; font-weight: 600; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
 .toc li {
   display: flex;
   align-items: baseline;
   gap: ${fmtTrim(g, 1)}px;
+  margin-block: 0.5em;
   font-variant-numeric: tabular-nums;
 }
-
-.toc .title { flex: 0 1 auto; }
-
-${leader === "dots"
-      ? `.toc .leader {
-  flex: 1 1 auto;
+.toc .title { min-width: 0; overflow-wrap: anywhere; }
+.toc .leader { flex: 1 1 0; min-width: 0; }
+${leader === "dots" ? `.toc .leader {
   border-bottom: ${fmtTrim(ds, 1)}px dotted currentColor;
-  transform: translateY(-0.3em); /* sit the dots on the baseline rhythm */
-}`
-      : leader === "gradient"
-        ? `.toc .leader {
-  flex: 1 1 auto;
+  transform: translateY(-0.3em);
+}` : leader === "gradient" ? `.toc .leader {
   height: 0.75em;
-  background-image: radial-gradient(circle, currentColor ${fmtTrim(ds / 2, 1)}px, transparent ${fmtTrim(ds / 2 + 0.5, 2)}px);
+  background-image: radial-gradient(circle, currentColor ${fmtTrim(ds / 2, 2)}px, transparent ${fmtTrim(ds / 2 + 0.5, 2)}px);
   background-size: ${fmtTrim(g + ds, 1)}px 100%;
   background-position: 0 60%;
   background-repeat: repeat-x;
-}`
-        : `.toc .leader { flex: 1 1 auto; }`}
+}` : ""}
+.toc .page { min-width: 0; overflow-wrap: anywhere; }
+.toc .sub { padding-inline-start: ${fmtTrim(ind, 2)}rem; }`;
 
-.toc .page { flex: 0 0 auto; }
-
-.toc .sub { padding-left: ${fmtTrim(ind, 2)}rem; opacity: 0.85; }`;
+  const html = [
+    '<section class="toc">',
+    ...(title.trim() ? ['  <h3>' + escapeMarkup(title) + '</h3>'] : []),
+    '  <ul>',
+    ...entries.map((entry) => {
+      const page = '<span class="page">' + escapeMarkup(entry.page) + '</span>';
+      const name = '<span class="title">' + escapeMarkup(entry.title) + '</span>';
+      const right = '<span class="leader" aria-hidden="true"></span>' + page;
+      return '    <li' + (entry.level ? ' class="sub"' : '') + '>' +
+        (numbers === "left" ? page : '') + name + (numbers === "right" ? right : '') + '</li>';
+    }),
+    '  </ul>',
+    '</section>',
+  ].join("\n");
 
   return (
     <CalcLayout>
@@ -96,6 +114,7 @@ ${leader === "dots"
             value={raw}
             onChange={setRaw}
             rows={8}
+            limit={12_000}
             placeholder={"1 · Openings|9"}
           />
           <Sel
@@ -130,10 +149,10 @@ ${leader === "dots"
               { value: "yes", label: "Indent sub-entries" },
             ]}
           />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid gap-3 sm:grid-cols-3">
             <SliderNum name="gap" label="Leader gap" unit="px" value={gap} onChange={setGap} min={2} max={16} step={0.5} />
-            <SliderNum name="dot" label="Dot size" unit="px" value={dotSize} onChange={setDotSize} min={1} max={4} step={0.5} />
-            <SliderNum name="indent" label="Sub indent" unit="rem" value={indent} onChange={setIndent} min={0} max={4} step={0.25} />
+            <SliderNum name="dot" label="Dot size" unit="px" value={dotSize} onChange={setDotSize} disabled={numbers !== "right" || leader === "none"} min={1} max={4} step={0.5} />
+            <SliderNum name="indent" label="Sub indent" unit="rem" value={indent} onChange={setIndent} disabled={showSubs !== "yes"} min={0} max={4} step={0.25} />
           </div>
         </div>
       </Panel>
@@ -141,46 +160,36 @@ ${leader === "dots"
       <div className="space-y-4">
         <Panel>
           <PanelTitle>Typeset contents</PanelTitle>
-          <div className="rounded-lg border border-border bg-white p-6 text-neutral-900">
-            <h3 className="mb-4 text-center text-lg font-semibold tracking-wide">{title}</h3>
-            <ul className="space-y-2 text-[13px]">
-              {entries.map((e, i) => (
-                <li
-                  key={i}
-                  className={`flex items-baseline gap-2 ${e.level === 1 && showSubs === "yes" ? "opacity-85" : ""}`}
-                  style={{ paddingLeft: e.level === 1 && showSubs === "yes" ? `${ind}rem` : 0 }}
-                >
-                  {numbers === "left" && <span className="font-mono tabular-nums">{e.page}</span>}
-                  <span className="shrink-0">{e.title}</span>
-                  {leader === "dots" && <span className="flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-current" />}
-                  {leader === "gradient" && (
-                    <span
-                      className="flex-1"
-                      style={{
-                        height: "0.75em",
-                        backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
-                        backgroundSize: `${g + ds}px 100%`,
-                        backgroundRepeat: "repeat-x",
-                        backgroundPosition: "0 60%",
-                      }}
-                    />
-                  )}
-                  {leader === "none" && <span className="flex-1" />}
-                  {numbers === "right" && <span className="font-mono tabular-nums">{e.page}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {issue ? <InputMessage>{issue}</InputMessage> : (
+            <>
+              <style>{css}</style>
+              <section className="toc rounded-lg border border-border bg-white p-3 text-sm text-neutral-900 sm:p-6">
+                {title.trim() && <h3>{title}</h3>}
+                <ul>
+                  {entries.map((entry, index) => (
+                    <li key={index} className={entry.level ? "sub" : undefined}>
+                      {numbers === "left" && <span className="page">{entry.page}</span>}
+                      <span className="title">{entry.title}</span>
+                      {numbers === "right" && <>
+                        <span className="leader" aria-hidden="true" />
+                        <span className="page">{entry.page}</span>
+                      </>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </>
+          )}
         </Panel>
 
         <Panel>
           <PanelTitle>Entry table</PanelTitle>
-          <RefTable cols={["Title", "Page", "Level", "Numbering"]} rows={rows} minWidth={520} />
+          <RefTable cols={["Title", "Page", "Level", "Numbering"]} rows={issue ? [] : rows} minWidth={520} />
           <Row label="Entries" className="mt-3">
             <span className="font-mono text-xs text-muted-foreground">{entries.length} entries</span>
           </Row>
         </Panel>
-        <CodeOut code={css} testid="toc-css" />
+        {!issue && <><CodeOut code={css} testid="toc-css" /><CodeOut code={html} title="HTML" testid="toc-html" /></>}
       </div>
     </CalcLayout>
   );

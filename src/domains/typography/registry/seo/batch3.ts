@@ -47,216 +47,216 @@ export const typographySeoBatch3: Record<string, ToolSeoEntry> = {
   },
 
   "system-font-stack-generator": {
+    metaDescription: "Compare six system font stacks, preview your own text, and copy a CSS fallback sequence for interface, serif or monospace typography.",
+    privacy: "The specimen applies a local system stack and does not load the Typography preview catalog. Your phrase stays in the preview, while the site's regular assets load separately.",
     keywords: [
-      "system font stack generator",
-      "system-ui",
-      "local fonts",
-      "generic family",
+      "system font",
+      "fallback",
+      "monospace",
     ],
     intro:
-      "The system font stack generator writes zero-download stacks built from faces already installed on macOS, iOS, Windows, Android and Linux. Every non-generic entry is a real shipped system face, and the terminal generic keeps the stack working on anything not covered.",
+      "System Font Stack Generator previews six ordered CSS family lists for interfaces, prose and code. It gives you the same stack as a font-family declaration for a project where you want to use locally available faces.",
     content:
-      "The system font stack generator produces stacks that ask for nothing over the network, using only local fonts the operating system already has. That removes the download, the flash of unstyled text and the third-party connection in one decision, at the cost of the exact face being different on each platform.\n\nSix presets cover the common cases, and each one is a real stack rather than a description.\n\n- Modern UI leads with system-ui and -apple-system, then Segoe UI, Roboto, Helvetica Neue, Arial and Noto Sans before the generic, so each platform gets its own interface face.\n- Humanist uses Segoe UI, Helvetica Neue, Lucida Grande, Tahoma and Verdana for open apertures and a warmer voice than the default interface face.\n- Neo-grotesque runs Helvetica Neue, Helvetica, Arial and Liberation Sans, which is tight, neutral and predictable for dense interfaces.\n- Transitional serif stacks Charter, Bitstream Charter, Sitka Text, Cambria and Georgia, so a serif body text is available with no webfont at all.\n- Slab serif uses Roboto Slab, Rockwell and Courier New, the least reliably installed of the six and best treated as a display flavour.\n- Monospace leads with ui-monospace and SFMono-Regular, then SF Mono, Menlo, Consolas and Liberation Mono, which is where integer metrics matter for code and tabular data.\n\nThe panel reports the face count, the terminal generic family and, pointedly, zero network requests. For a design that has to survive offline, a locked-down device or a proxy that blocks font hosts, that is not a performance preference but the only kind of stack that renders at all. The last of those is the whole proposition: nothing about the first paint waits for a font, and no third-party host sits on the critical path. The trade is that the design is not identical between platforms, which is the intended behaviour of a system stack rather than a defect. The rendered face depends on the machine, and the preview says so under the sample, since the same page on a Mac and on Windows will show different letterforms two entries down the same stack.\n\nThree limits follow from the approach, and all three are consequences of choosing local fonts.\n\n- Metrics differ between the faces in a stack, so line breaks and block heights move between platforms, and no size-adjust is available here because there is no webfont to match against.\n- The terminal generic family decides the worst case, so a stack that ends in monospace makes a strong promise about anything unusual.\n- Name availability varies by version as well as by platform, so the least common entry in a stack can be years old on some machines and absent on others.\n- Nothing can be preloaded, since there is nothing to fetch, so the stack cannot be tuned for a faster first paint — it is already the fastest option available.\n- A stack is a single declaration with no at-rules behind it, which is why it is fast and also why it cannot express a weight, a style or a character range.",
+      "A system font stack gives a browser an ordered list of faces to try on the device. The first available family can vary by operating system, and a later entry may be used when the first family does not cover a specific character. The final generic family gives the browser a choice to use when earlier names cannot serve the text. In this tool, the selectable stack includes both the names and that fallback. The readout shows how many entries are listed and which generic or terminal entry completes the sequence.\n\nChoose Modern UI for a system-oriented interface stack. It starts with system-ui and includes alternatives such as Segoe UI, Roboto and Arial. Humanist and Neo-grotesque name particular families suitable for trying a different sans look, and Transitional serif prioritizes Charter and other serif options. Slab serif starts with Rockwell and includes other choices before the generic serif fallback. Monospace invites comparison of code, identifiers and aligned digits. Preview text can be changed to match the part of a project you are planning.\n\nFor a concrete example, choose Monospace. The readout shows seven entries, and the final family is monospace. The CSS is font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;. Both specimen lines use that fallback ordering. If the first system generic resolves to a suitable font, there may be no visible effect from the other names. On a different machine or for glyphs the chosen face lacks, a later member may supply the needed outline. Copy the whole declaration if you want to retain the sequence.\n\nA safe font stack in one design can change the fit of another. For example, a flexible navigation row may accept either of two sans options without trouble, while labels constrained to a fixed width may wrap with one face and fit with another. A serif chapter opener can also change character when its first available face differs. Try a specimen that includes real sentence lengths and any symbols or numbers that affect alignment. The preview represents how your current browser resolves the list, not a picture of the same stack on multiple operating systems.\n\nThe stack itself has no font download rule. A consuming site can still introduce a webfont by adding a face with one of those names, and site assets have their own network behavior. CSS generic families and installed fonts may also vary with browser preferences, languages and user settings. Use the output when that flexibility is acceptable. Where identical metrics are essential, plan font distribution and fallback behavior within the consuming project so typography choices can be tested across its supported devices.",
     howTo: [
-      { step: "Choose the preset that matches the voice the interface needs, then read the stack and confirm each entry is one you recognise as a shipped system face." },
-      { step: "Check the terminal generic family, since that is what renders for a visitor whose platform has none of the named faces." },
-      { step: "Type a sample line and compare the two preview sizes, remembering that the rendering you see is your own platform's." },
-      { step: "Copy the declaration and, if the design depends on line breaks, verify the layout on a second operating system before shipping." },
+      { step: "Select the stack family that matches the design role, such as modern UI for navigation or monospace for a console." },
+      { step: "Enter your own words in Preview text. Compare the selected stack with another choice on the same sample." },
+      { step: "Review the final fallback and copy the declaration. Apply it to the appropriate selector and examine how the destination behaves on its target systems." },
     ],
     whenToUse:
-      "Reach for it when a page has no design reason to ship a webfont, when the first paint matters more than platform-identical letterforms, or when a project needs a serif or monospace voice without adding a single request. Zero requests is a design decision, not a compromise. Where exact letterforms do matter, the {{css-font-stack-builder|CSS font stack builder}} writes the chain around a chosen face, the {{font-loading-strategy-builder|font loading strategy builder}} budgets the files that follow, and the {{css-variable-font-builder|CSS variable font builder}} matches the fallback metrics so a swapped-in webfont does not move the layout.",
+      "Use the {{font-previewer|Font Previewer}} for adjustable specimens from a fixed webfont catalog. The {{google-fonts-css-generator|Google Fonts CSS Generator}} writes the stylesheet link when a project deliberately uses Google-hosted resources.",
     faqs: [
       {
-        q: "Does a system stack really make no requests?",
-        a: "None for the font itself. Every named entry is a face the operating system already ships, so the browser resolves the stack locally. There is no stylesheet, no font file and no third-party host involved, which removes both the download and the connection from the critical path.",
+        q: "Why does this look different on two operating systems?",
+        a: "They can supply different installed families or resolve the system generic to different fonts.",
       },
       {
-        q: "Why does the design look different on another computer?",
-        a: "Because the stack resolves to whatever that platform has installed, which is the point of the approach. A modern interface face on Windows and on macOS are different typefaces by design, each drawn for its platform's rendering. The layout is consistent while the letterforms are not.",
+        q: "Do all names get applied at the same time?",
+        a: "The browser uses the ordered list and moves further down when a family is unavailable or lacks a needed glyph.",
       },
       {
-        q: "What does system-ui resolve to?",
-        a: "The operating system's own interface face, which is the safest single entry in a stack: on platforms that support it, it always resolves and always matches the surrounding interface. Its metrics differ from the named faces that follow it, so it is best used as the first entry rather than as a fallback.",
+        q: "What does the Terminal family readout mean?",
+        a: "It shows the last entry in the fallback list, which provides a default when earlier entries do not cover the text.",
       },
       {
-        q: "Can I combine a system stack with a webfont?",
-        a: "Yes, and that is a common production arrangement: the system entry renders immediately while the webfont loads, then the webfont takes over. For it to work without a visible jump, the fallback metrics need matching with size-adjust, which the variable font builder covers, since a system stack on its own cannot express that adjustment.",
+        q: "Will this make code columns line up?",
+        a: "A monospace face supports equal-width characters for covered glyphs. Verify alignment where the text includes uncommon symbols or fallback.",
       },
       {
-        q: "Which of the presets is least reliable?",
-        a: "The slab serif, because Rockwell ships with some Windows editions and not others and Courier New is not a slab. Treat it as a display flavour with a monospace terminal rather than as a body stack, and check the rendering on the platforms the product actually supports.",
+        q: "Can I copy the sample phrases with the CSS?",
+        a: "The Copy button on the output takes the CSS declaration. Select sample text separately if you need it.",
       },
     ],
   },
 
   "font-face-generator": {
+    metaDescription: "Write a CSS @font-face rule with an installed-font lookup or file path, format hint, weight range, style, loading behavior and optional Unicode coverage.",
+    privacy: "This tool treats the file address as generated code content. It does not make a request to that address or send the family, range or weight fields to a font provider.",
     keywords: [
-      "@font-face generator",
-      "font-display",
+      "font-family",
       "unicode-range",
-      "src descriptor",
+      "font-display",
     ],
     intro:
-      "The @font-face generator writes the declaration a webfont actually needs: a local source first, a file second, and the weight, style, display and character-range fields that decide how it loads. The descriptors are what separate a working declaration from one that downloads on every page view.",
+      "Font Face Generator helps declare a font file or installed face and gives you the matching font-family usage. It shows how the descriptors fit together before you paste the rule into a stylesheet.",
     content:
-      "The @font-face generator builds a complete declaration and the matching usage rule, with the fields that change behaviour rather than the ones that merely satisfy a validator.\n\nThe descriptors it writes, and what each one decides:\n\n- Font family and an optional local source, listed first so a locally installed copy is used without a download when one exists.\n- The file URL with its format, offered as woff2, woff, truetype or opentype, with woff2 first in the list because of its size advantage.\n- The weight, which accepts a single value or a two-value range — a range is how one variable file covers several weights.\n- The style, normal, italic or oblique, which has to match the style the text asks for or the browser synthesises a slant instead.\n- The display policy, from swap, fallback, optional, block and auto, and an optional unicode-range that scopes the descriptor to a subset of characters.\n\nThe loading trade-off is reported beside the font-display choice, because font-display is the descriptor with a visible cost. Swap keeps text visible from the first paint and accepts a re-render when the webfont lands, which is the usual choice for body copy. Block hides the text for a short period and then paints the real face, which suits a logo and harms a paragraph. Optional gives the file a very short window and then never uses it for that page view, which removes layout shift entirely at the cost of the webfont often not appearing at all on a slow connection. Auto leaves the decision to the browser and is the least predictable of the five.\n\nTwo details deserve attention because they cause most of the confusion, and both live in the src descriptor. Listing a local source first is a performance win and a testing hazard: a developer with the family installed never sees the download, so the file path can be broken for weeks without anyone noticing. And a unicode-range only prevents a download when the referenced file is genuinely a subset; writing a range beside a full font file changes nothing about the bytes the page fetches, it only scopes which characters the declaration claims.\n\nWhat the generator leaves out is also a choice, and each omission points at a different follow-up.\n\n- It writes one file source, so a format chain for older browsers has to be assembled by hand and the woff2 preference is assumed rather than negotiated.\n- It does not emit the size-adjust or ascent-override descriptors that remove layout shift in a fallback, which belong with a stack rather than with a single face.\n- It cannot verify that the URL resolves, so a typo in the path produces a declaration that fails silently and shows the fallback face.\n- It does not check that a unicode-range matches the characters the subset file really contains, which is the difference between a scoped download and a request that quietly fetches a different file.\n- It generates no preload hint, so a file that is needed above the fold still waits for the stylesheet to be parsed before the browser learns about it.",
+      "An @font-face declaration gives a font a family name and tells the browser where that face can be found. This name is an alias you will use in ordinary font-family declarations. It can match a face's marketed name or be chosen to identify a project resource. An optional local name looks for an installed face. When you provide both sources, the browser considers the local name first and the file URL after it. Keeping only the file is useful if you want to avoid an older local copy that could differ from the version you distribute.\n\nThe Format menu writes the CSS format hint for the resource. Choose woff2, woff, truetype or opentype according to the actual file. Weight accepts a single number from 1 through 1000 or an ascending pair to describe a range. A range can describe a variable font that actually supports it. The style menu chooses normal, italic or oblique as a descriptor. Font-display controls part of the browser's loading and fallback behavior, with options including swap, block, fallback, optional and auto. Loading outcomes also depend on the browser, the cache and the speed of the font resource.\n\nFor a worked example, set font-family to Atlas Text, clear the local name and enter /fonts/atlas-text.woff2. Choose woff2, enter a weight range of 100 900, leave style normal and choose swap. Put U+0020-007E into the unicode-range field. The declaration includes a quoted Atlas Text alias, a url source with format(\"woff2\"), font-weight: 100 900 and unicode-range: U+0020-007E. The usage panel shows the family with a sans-serif fallback and uses a weight of 100 as a concrete example within the range. Choose a different matching weight in your own component as needed.\n\nThe local system specimen uses the entered family alias with a generic fallback. It does not fetch the supplied URL, test its headers or try to read the font file. That distinction matters when the default file path is an example or the font is not installed. Check that your project's stylesheet and asset URLs are resolved in the intended environment. A relative source path resolves in relation to the stylesheet using it. An HTTP resource may also depend on hosting configuration and policies for loading fonts across origins.\n\nThe optional unicode-range limits the code points associated with the CSS face. It does not carve a subset out of a font file. Specify the positions actually supported by your face and leave the field empty when there is no intended scope. Very broad or mismatched ranges can affect fallback and can cause the browser to consider a source for content the font cannot render. Copy the generated rule and usage together so your selectors and the font descriptors stay consistent.",
     howTo: [
-      { step: "Enter the family name and the local name, keeping the local source first so an installed copy avoids the download." },
-      { step: "Add the file URL and format, then set the weight and style to match the rules that will request the face." },
-      { step: "Choose the display policy from the trade-off readout rather than by habit, and add a character range only if the file is a real subset." },
-      { step: "Copy both outputs, then test with the local copy removed so the downloaded path is actually exercised." },
+      { step: "Enter the family alias and a local name, a font file URL, or both. Select the format that matches the file when using a URL." },
+      { step: "Set the weight or weight range and style. Choose a loading strategy and enter a Unicode range only if it reflects your planned coverage." },
+      { step: "Copy the font-face rule and the usage example into the destination CSS. Validate the resource and its rendered text in that project." },
     ],
     whenToUse:
-      "Reach for it when a webfont has to be declared correctly the first time, when text is invisible for a moment on load and the display policy needs revisiting, or when a declaration has to be audited for the fields that decide whether it downloads at all. The trade-off readout is the quickest way to explain font-display to someone who has never met it. For the fallback metrics that remove the jump, the {{css-variable-font-builder|CSS variable font builder}} covers size-adjust, the {{font-loading-strategy-builder|font loading strategy builder}} decides how many files to serve, and the {{css-font-stack-builder|CSS font stack builder}} writes the chain the usage rule joins.",
+      "Use the {{font-base64-encoder|Font Base64 Encoder}} to wrap a local file into a CSS data URI. The {{variable-font-sliders|Variable Font Sliders}} can help compare manual axis settings on the catalog faces.",
     faqs: [
       {
-        q: "Why list a local source before the file?",
-        a: "Because it avoids a download for anyone who already has the family installed, and it makes the webfont optional rather than mandatory. The trade-off is that a developer with the family installed will not notice a broken file path, so the downloaded route has to be tested deliberately by removing the local entry.",
+        q: "Does the local name have to equal my family alias?",
+        a: "It has to identify the installed font you intend the browser to try. The alias is the name you use in your own CSS.",
       },
       {
-        q: "Which font-display value should I use?",
-        a: "For body copy, swap: text is visible immediately and one re-render is acceptable. For a logo or a short display line, block can be defensible since a brief invisibility is less disruptive than a visible swap. Optional removes layout shift entirely but on a slow connection the webfont may never appear for that page view.",
+        q: "Can I generate a rule for a single weight of 600?",
+        a: "Enter 600 in font-weight and select a matching source file.",
       },
       {
-        q: "Does a unicode range reduce the download?",
-        a: "Only when the file itself is a subset. The descriptor tells the browser which characters this declaration covers, so a page that needs none of them inside the range never fetches the file. Pointing a range at a full font file still transfers the whole file once it is used.",
+        q: "Do I have to fill unicode-range for Latin text?",
+        a: "No. Omit it if you do not need to restrict the declaration to particular code points.",
       },
       {
-        q: "Can one declaration cover several weights?",
-        a: "Yes, with a weight range. A variable file declared with a range from 100 to 900 serves every weight in between, and the text requests them with ordinary font-weight values. A static file, in contrast, needs one declaration per weight, which is why the row count and the file count grow together.",
+        q: "Why might the local specimen look like a default system font?",
+        a: "A face matching your alias may be unavailable on the device. The specimen then uses a generic fallback.",
       },
       {
-        q: "What if the font arrives as several formats?",
-        a: "The generator writes one file source, since modern browsers all accept woff2. A chain for older engines has to be assembled by hand, listing each source with its format so the browser picks the first it understands. In practice the extra formats are rarely worth the complexity today.",
+        q: "Does a format hint convert a TrueType file to WOFF2?",
+        a: "The hint describes a resource. Use a file that is already encoded in the selected format.",
       },
     ],
   },
 
   "google-fonts-css-generator": {
+    metaDescription: "Generate Google Fonts CSS2 link tags and matching family rules for catalog choices, selected weights, optional italics and a font-display strategy.",
+    privacy: "This generator creates Google URLs as plain output. It makes no Google Fonts request itself. A page that includes the generated stylesheet link may send the visitor's network and browser information to Google.",
     keywords: [
-      "google fonts css generator",
-      "css2 api",
-      "preconnect",
-      "ital,wght",
+      "Google Fonts",
+      "CSS2",
+      "font-display",
     ],
     intro:
-      "The Google Fonts CSS generator turns a family and weight selection into a valid CSS2 API URL, the link tags that use it, and the CSS that applies the result. The ordering rules it implements are the ones the API actually enforces.",
+      "Google Fonts CSS Generator writes the stylesheet URL, HTML link tags and CSS rules for settings you choose from a fixed catalog. You can review the output without requesting those files on this page.",
     content:
-      "The Google Fonts CSS generator builds a CSS2 API URL from a list of families, a set of weights and a display policy, then writes the link tags and the usage rules that go with it. The URL has rules that are easy to get wrong by hand, and the tool encodes them.\n\nThe encoding rules the generator applies:\n\n- Family names are joined with plus signs, and each family becomes its own parameter in the query string.\n- Weight tuples are sorted ascending, because the API requires the order it documents and rejects a list that arrives shuffled.\n- Italic styles are expressed as ital,wght tuples, sorted first by the italic flag and then by weight, so a normal 400 and an italic 400 are two distinct entries.\n- The display parameter is appended once for the whole request, not per family.\n\nThe sorting rule is the one that costs people time, because a hand-written URL usually works until a weight is added and then starts returning an error with no useful message. The generator reports the number of families, the number of weight tuples and the length of the resulting URL, and the last of those is a rough proxy for the cost of the request: a URL asking for four families across five weights is describing a lot of files, even though it is a single link tag.\n\nAlongside the URL, the tool writes the tags to paste into the document head. Two preconnect hints come first, one for the stylesheet host and one for the file host with the crossorigin attribute, and the stylesheet link follows. The preconnects are not decoration: without them the browser discovers the font host only after parsing the stylesheet, which puts a DNS and TLS handshake on the critical path at the worst possible moment. The usage block then writes one declaration per family, choosing a monospace fallback when the family name contains mono and a sans-serif one otherwise, which is a guess rather than a measurement but a better default than nothing. A family whose name contains a space is quoted in the declaration, which is the detail a hand-written usage rule most often misses.\n\nThe request has limits that the API itself does not have, and they are worth knowing before the URL is pasted.\n\n- No variable axes or optical sizing can be requested, so a variable family has to be specified weight by weight, which costs more files for the same visual result.\n- There is no text parameter, so a request cannot be subset to the characters a page actually uses — a technique that makes the smallest possible download for a heading-only face.\n- The weight list holds five values from 300 to 700, which covers most interface work but not a family whose light or black weights are the point.\n- Nothing validates a family name against the service, so a typo produces a URL that fails at runtime with the fallback silently appearing instead.\n- The usage declarations guess their generic family from the name, which is a reasonable default rather than a match for the project's own stack.",
+      "A Google Fonts CSS2 request lists the families that a page wants and the styles to load for each one. The generator uses family checkboxes and weight buttons so the URL contains only catalog names and supported selections. It encodes spaces in multiword family names as plus signs. Weight values are ordered numerically before they are placed in the query. Selecting italics adds a separate axis, with upright tuples first and italic tuples after them. The family CSS rules refer back to those choices with an appropriate generic fallback for each catalog family.\n\nUse only the weights that the consuming page actually uses. A request for additional styles can add font transfers when those styles appear in the page, and unnecessarily broad requests can make the chosen fonts harder to account for. A website that uses a regular paragraph face and bold heading might need only two weights. If you use rich text with italic emphasis, you may want italics in the request as well. In this catalog, the generator shows a message when a selection combines italics with Space Grotesk or Manrope. It also rejects 300 when Playfair Display is selected.\n\nFor a worked example, select Inter alone and turn on weights 400 and 700. Enable Include italic styles and keep display at swap. The URL shown is https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap. The tags output encodes the ampersand for HTML source. Its usage block supplies an Inter class with a sans-serif fallback. If you turn off italics while retaining both weights, the family parameter changes to Inter:wght@400;700. The tuple count changes from four to two.\n\nThe generated HTML includes preconnect hints for the stylesheet and asset hosts along with the stylesheet link. Place these in an appropriate part of the document, then use one of the generated family rules or put the stack into application styles. The links only provide the requested faces. The CSS rule and your own selector determine which elements receive them. The menu's display value sets the font-display option in the Google Fonts stylesheet request and helps determine how the receiving page handles fallback during loading.\n\nCopying either output only puts text on the clipboard. A visitor to a page that includes the HTML can make requests to Google for styles and font files. Determine whether that deployment behavior fits your project. The tool uses a defined list of families and does not query Google's current catalog or confirm the availability of the stylesheet over the network. Test the final result in the environment where you use the links, especially for language coverage, fallback and changing support from the provider.",
     howTo: [
-      { step: "Enter one family name per line, taking names from the suggested list unless the family is known to exist on the service." },
-      { step: "Select the weights, and include italics only when an italic style is genuinely used, since each one adds tuples to the request." },
-      { step: "Choose the display policy, then copy the three head tags in order so the preconnects come before the stylesheet link." },
-      { step: "Paste the usage declarations and replace the guessed generic family with one that matches the design's fallback stack." },
+      { step: "Select the catalog families your page will use. Toggle the weight buttons to match the font styles in your design." },
+      { step: "Choose whether to request italics, and select the display strategy. Resolve any catalog compatibility message before copying." },
+      { step: "Copy the tags to the receiving HTML and the family rules to its stylesheet. Apply the rule to the parts of the page that use each family." },
     ],
     whenToUse:
-      "Reach for it when a Google Fonts request has to be written correctly rather than by trial and error, when a stylesheet link is returning an error after someone added a weight, or when a page needs the preconnect pair explained and placed. The ordering rules are the part that saves a debugging session. For self-hosted files instead of a hosted request, the {{font-face-generator|font-face generator}} writes the declarations and the {{font-loading-strategy-builder|font loading strategy builder}} sets the budget; to choose the faces themselves, the {{font-pairing-suggester|font pairing suggester}} and the {{google-fonts-pairing-picker|Google Fonts pairing picker}} work on the same catalogue.",
+      "Use the {{font-face-generator|Font Face Generator}} when you have your own hosted file. The {{system-font-stack-generator|System Font Stack Generator}} creates a family declaration based on locally available system fonts.",
     faqs: [
       {
-        q: "Why does the order of weights matter in the URL?",
-        a: "Because the API expects tuples in a documented order — italic flag first, then weight, both ascending — and rejects a request that does not match rather than sorting it for you. A hand-written URL often survives until a second weight is added, which is why the failure looks sudden.",
+        q: "Why does the HTML show an escaped ampersand?",
+        a: "In an HTML attribute the ampersand is written as an entity. The parsed link has the ordinary query separator.",
       },
       {
-        q: "What are the preconnect hints for?",
-        a: "They open the connection to the font hosts before the browser reaches the stylesheet that names them. Without them, the DNS lookup and TLS handshake to the font host happen after the CSS is parsed, which delays the font on exactly the first paint where it matters. One hint is for the CSS host and one for the file host.",
+        q: "What happens if I turn off every weight?",
+        a: "The tool asks for at least one weight and stops producing tags until the selection is valid.",
       },
       {
-        q: "Can I request a variable font this way?",
-        a: "The API supports it, but this tool does not, since it builds weight tuples from a fixed list. A variable family requested through the API still arrives as a range when the URL is written by hand; in this generator the alternative is to specify each weight individually, which costs more files for the same visual result.",
+        q: "Does Include italic styles keep the upright variations?",
+        a: "The CSS2 query includes both the 0 and 1 ital values at the selected weights.",
       },
       {
-        q: "Does adding families make the page slower?",
-        a: "It adds files, not link tags. The URL length readout is a hint rather than a measurement: what actually matters is how many weights across how many families the request describes, since each combination is a separate download. Two families at two weights is a reasonable budget; four families at five weights is not.",
+        q: "Can the tool search for a family outside the checkboxes?",
+        a: "This generator supports its displayed catalog. It does not query or autocomplete the full Google Fonts collection.",
       },
       {
-        q: "What happens if a family name is misspelled?",
-        a: "The stylesheet request fails and the browser falls back, usually with no visible error apart from the wrong typeface. Nothing in the tool checks the name against the service, so the suggested list or a quick check of the rendered page is the only verification before it ships.",
+        q: "Do two families get different weights in one output?",
+        a: "All selected families use the same active weights and italic setting. Generate separate links if each family needs different settings.",
       },
     ],
   },
 
   "css-clamp-calculator": {
+    metaDescription: "Calculate a responsive CSS clamp rule from two font sizes and viewport widths. Copy rem or pixel output and inspect five points across the fluid range.",
+    privacy: "The interpolation and code formatting run on the device. The values in the five endpoint fields are not appended to the page URL or sent to a calculation service.",
     keywords: [
-      "css clamp calculator",
-      "intercept",
-      "preferred value",
-      "viewport endpoints",
+      "clamp()",
+      "viewport",
+      "root size",
     ],
     intro:
-      "The CSS clamp calculator draws the straight line between two sizes at two viewport widths and writes the declaration that follows it. It also shows what the line does at five points across the range, which is where a wrong endpoint becomes obvious.",
+      "The CSS Clamp Calculator converts two viewport and size endpoints into a CSS expression. It gives a rem output, a pixel variant and a table showing the interpolation between your chosen widths.",
     content:
-      "The CSS clamp calculator takes two sizes and two viewport endpoints and returns the clamp declaration that interpolates between them, with every intermediate value printed. It is the single-value version of a fluid scale, and the place to get the arithmetic right before a scale depends on it.\n\nThe result comes with four readouts that make the line inspectable.\n\n- The slope, given both as pixels per pixel of viewport and in viewport units per hundred, which is the figure that goes into the declaration.\n- The intercept in pixels, which is the size at a viewport of zero before the bounds cut the line off.\n- The preferred value, written as an intercept in rem plus a slope in viewport units, which is the middle term of the clamp.\n- The growth across the range, which is simply the maximum size minus the minimum and is the figure to sanity-check first.\n\nA behaviour table then evaluates the line at nought, a quarter, a half, three quarters and all of the range. For each point it prints the viewport width, the value the line would give, the value after clamping, and whether the result is pinned or fluid. The two ends are pinned by definition, and the middle three are where a mistake shows: if the linear value at three quarters of the range is already above the maximum, the desktop endpoint is set too low and the type stops growing early. Comparing the linear column with the rendered column also shows how much of the range is actually spent in motion rather than pinned at a bound.\n\nThe arithmetic has one safeguard built in: the calculator refuses to produce a line unless the maximum viewport is larger than the minimum and the maximum size is at least the minimum size. Without that, a slope would run backwards and the clamp would snap between its bounds instead of interpolating. The exported CSS also carries a plain pixel fallback before the clamp declaration, so an engine without clamp support gets a sensible middle size rather than the minimum or nothing at all, and the pixel variant is offered separately for projects that only need the fixed value.\n\nFour limits are worth knowing before the declaration ships.\n\n- The line is straight: there is no easing, so a design that wants type to accelerate in the middle needs two clamps across two ranges rather than one.\n- The declaration responds to the viewport rather than to the component's container, so a value inside a narrow column still grows with the window; a container query is the tool for that case.\n- The rem-based intercept assumes a sixteen-pixel root, so a project with a different root shifts the fixed part of every preferred value.\n- Nothing here knows what the right endpoints are. The arithmetic is exact and the design decision is yours, which is the honest division of labour, and the behaviour table is there so the endpoints can at least be checked after the fact.",
+      "Responsive dimensions do not always need separate media queries for each size. If you want a value to grow steadily over a chosen width interval, two points define a line. The calculator determines how much the size grows for each pixel of viewport width and where that line would intersect at zero width. It expresses the constant portion in rem or pixels and supplies the viewport portion in vw. CSS clamp() applies the lower bound, the preferred expression and the upper bound in one declaration.\n\nThe Min viewport field is the width at which the design should use the smaller size. The Max viewport is the corresponding width for the larger size. The width values must be at least a pixel apart, and the size values can stay equal or increase. The root size field is a conversion reference. A root reference of 16px makes a size of 16px equal to 1rem. If you want to reason about the equation entirely in pixel units, copy the px variant and compare it with the rem form before deciding which better fits the destination.\n\nFor a checked example, enter Min font size 16px, Max font size 24px, Min viewport 320px and Max viewport 1280px. Keep the root size at 16px. The growth is 8px across a width difference of 960px. The preferred value begins at approximately 13.3333px when the width is zero, and the vw coefficient is approximately 0.8333. The rem variant is clamp(1rem, 0.8333rem + 0.8333vw, 1.5rem). At the midpoint, 800px, the unrounded preferred line gives 20px and the behavior table shows 20px as the rendered value in the model.\n\nCheck the endpoints against the device range you actually intend to cover. A common mistake is to use the width of a content column as one of the viewport numbers. The CSS uses the width of the browser viewport, which can remain large even when a panel is narrow. A second source of differences is the root font size. If users have a larger root size or the site's styles change it, the rem bounds and the rem portion of the preferred value can change their pixel equivalents. The table shows the model at your supplied reference, not an inspection of another page.\n\nThe generator gives a custom property and a sample class applying the rem rule, with a fixed-pixel fallback declaration before it. Exported coefficients are rounded to make the rule readable, so small differences from the unrounded model can occur near the endpoints. Test the applied property in its surrounding layout and with your actual content. For a whole type hierarchy, deriving every role from the same body pair can be easier to maintain than collecting unrelated clamp values.",
     howTo: [
-      { step: "Enter the minimum and maximum sizes first, since their difference is the total growth and the figure to sanity-check against the design." },
-      { step: "Enter the two viewport endpoints, ensuring the maximum is the larger and that both match real breakpoints in the design." },
-      { step: "Read the slope, intercept and preferred value, then use the behaviour table to confirm the value is still fluid in the middle of the range." },
-      { step: "Copy the CSS with its pixel fallback, or the pixel variant alone when the value does not need to grow." },
+      { step: "Enter the desired size at each viewport endpoint, moving from the narrower viewport to the wider one." },
+      { step: "Set the root size used for the rem calculation. Read the preferred term and compare the sample rows at the endpoints and midpoint." },
+      { step: "Copy the CSS rule or px variant and use it for the property in your design. Verify it at widths inside and outside the interval." },
     ],
     whenToUse:
-      "Reach for it when one value has to grow between two viewports and the arithmetic should be right the first time, when a clamp declaration is suspected of pinning too early, or when a fluid scale built elsewhere needs its individual steps checked. The behaviour table is the diagnostic. For a whole scale in one pass, the {{css-fluid-typography-builder|CSS fluid typography builder}} derives every step; the {{type-scale-generator|type scale generator}} gives the fixed sizes the endpoints come from, and the {{baseline-grid-calculator|baseline grid calculator}} checks what the resulting line boxes do to a vertical grid.",
+      "Use the {{fluid-type-scale-builder|Fluid Type Scale Builder}} to derive five role variables from one pair. The {{type-scale-generator|Type Scale Generator}} gives a fixed modular hierarchy when sizes do not need to change with viewport width.",
     faqs: [
       {
-        q: "What does the preferred value mean?",
-        a: "It is the middle term of the clamp: a fixed size in rem plus a rate of growth in viewport units. Between the two viewport endpoints that expression is the whole story, and outside them the clamp's own bound takes over. Writing the fixed part in rem is what lets it respect a visitor's font-size setting.",
+        q: "Can the minimum and maximum font sizes be equal?",
+        a: "This produces a zero slope and a constant size.",
       },
       {
-        q: "How can I tell if the endpoints are wrong?",
-        a: "Read the behaviour table. If the clamped value stops changing before the last row, the maximum size is reached too early and the upper viewport is set too low. If the value is still at its minimum by the middle row, the growth is too slow or the lower endpoint is too wide.",
+        q: "Why do I see a negative constant in some clamps?",
+        a: "A steep line can cross below zero before the smaller viewport. Positive bounds constrain the CSS result to the chosen range.",
       },
       {
-        q: "Why include a pixel fallback?",
-        a: "Because the declaration is ignored wholesale by an engine that does not parse clamp, and the fallback keeps the type at a sensible middle size in that case. It costs one extra line. The separate pixel variant exists for projects that genuinely do not want any growth and only need the computed value.",
+        q: "How many intermediate viewport samples are shown?",
+        a: "There are five rows including the endpoints and the three quarter-interval positions between them.",
       },
       {
-        q: "Can clamp replace media queries entirely?",
-        a: "For a single value, effectively yes: one declaration covers the range. What it cannot do is respond to the space a component actually has, since viewport units describe the window rather than the box. When a heading sits inside a narrow column on a wide screen, a container query is the correct tool and clamp is not.",
+        q: "When would the px variant be useful?",
+        a: "It lets you model or compare sizes without a rem conversion. For text, also test how enlarging text preferences affects the consuming design.",
       },
       {
-        q: "What range of sizes suits a clamp?",
-        a: "It suits any range where linear growth looks natural, which is most body and heading sizes. Very large display sizes often want a sublinear ramp, since the perceived difference between 96 and 128 pixels is smaller than between 16 and 21. When the growth has to slow at the top, split the range and clamp each half.",
+        q: "Does the generated fallback pick the smaller size?",
+        a: "The fixed fallback in the sample class uses the midpoint of the two sizes.",
       },
     ],
   },
 
   "text-shadow-builder": {
+    metaDescription: "Design layered CSS text shadows with horizontal and vertical offsets, blur and hex colors with alpha. Preview on your chosen background and copy the CSS.",
+    privacy: "The sample, colors and layer list are processed in the browser. CSS copy is local to the clipboard and the tool makes no requests based on your layer settings.",
     keywords: [
-      "text shadow builder",
       "text-shadow",
-      "blur radius",
-      "layers",
+      "blur",
+      "layer",
     ],
     intro:
-      "The text shadow builder stacks layers, because every convincing shadow is a stack rather than a single offset. Each layer carries its own offsets, blur radius and colour, and the declaration is written in the same order the CSS paints it.",
+      "Text Shadow Builder combines independent shadow layers into one CSS declaration. Adjust their distance, softness and colors while comparing them on a specimen.",
     content:
-      "The text shadow builder assembles a text-shadow declaration from a list of layers, previews it on real text and exports the exact CSS. Layers rather than presets is the choice that matters: a single shadow can give definition or depth, and only a stack gives both.\n\nEach layer carries four values and one of them is the reason the effect reads as depth.\n\n- Offset X and offset Y, each from minus 40 to 40 pixels, which place the layer relative to the letterform.\n- Blur radius from 0 to 60 pixels, where a hard edge and a soft halo are the two ends of the scale.\n- A colour, entered as a text field that accepts alpha — the same hex value with a two-digit alpha suffix keeps the layer from turning solid where layers overlap.\n- The layer order itself, since the first layer listed paints on top.\n\nThe order explains the standard recipe: a small offset with a tight blur and a strong colour goes first to sharpen the letter's edge against the background, and a larger offset with a wide blur and a partly transparent colour goes second to suggest the letter lifting off the surface. Reversed, the wide soft layer sits over the sharp one and the edge disappears. Alpha is the other half of the technique: two overlapping opaque layers produce a second copy of the text, while partly transparent layers accumulate into a gradient that reads as depth.\n\nThe panel also reports the declaration length, which is a rough proxy for how far the effect has travelled from a single value, and shows the layer count. Text, size from 16 to 96 pixels and weight are all adjustable, and the preview sits on a background colour you choose, since a shadow tuned on white can vanish on a dark surface. Two limitations are built into the model: values are absolute pixels, so a shadow tuned at 48 pixels becomes a disproportionate blur when the same class is applied at 16; and nothing reports the paint cost, which matters when a heavy stack sits on an element that animates.\n\nFive things are deliberately left to the component the declaration lands in.\n\n- There is no stroked or outlined letter beneath the shadow, though the two properties coexist when both are applied to the same text.\n- There is no per-character variation, so a shadow that changes along a word is a drawing exercise rather than a declaration.\n- Nothing reports the paint cost, which matters most when a heavy stack sits on an element that animates or scrolls.\n- The preview renders a single line, so a stack that behaves well on one line is not tested for how it accumulates across a paragraph.\n- The colour input is a text field: a value the browser cannot parse is skipped silently and that layer simply stops contributing to the effect.\n\nTreat the declaration as the mechanical part of the treatment, and make the surrounding decisions — size, weight, background and any outline — where the text actually lives.",
+      "A text shadow is painted from an offset silhouette of each glyph. Horizontal and vertical offsets define the direction and distance from the original text. A positive horizontal offset moves the shadow to the right, and a positive vertical offset moves it down. A negative offset has the opposite effect. Blur spreads the projected ink away from its sharp boundary. A blur of zero keeps the shape crisp and is useful for hard graphic effects or for checking exactly where the layer lands.\n\nMultiple shadows can contribute different effects. A compact layer close to the text can make edges appear distinct, while a larger translucent layer can create a softer impression of depth. The order in the list is the order exported in CSS, with the first shadow painted over later shadows. Add layer appends a layer, and Remove deletes the layer attached to that button. The color picker supplies an opaque color, while the companion hex field accepts three or six digits for opaque color or four or eight digits to include alpha. Hex alpha follows red, green and blue.\n\nThe default example uses two layers, a 0px horizontal and 2px downward offset with 4px blur in #0f172a, followed by 0px horizontal, 6px downward and 18px blur in #0f172a55. The CSS starts its text-shadow list with “0px 2px 4px #0f172a,” followed by the longer, more transparent layer. Remove the first layer and the second becomes the only declaration. If you remove both, the generated rule says text-shadow: none. Replacing the second color with #0008 creates a transparent black shadow with a single repeated alpha digit.\n\nText, Font size, Text color and Background allow you to see the setting on a sample. The CSS includes the same size, weight and colors where the class is applied. A pale shadow can be visible on a saturated sample background and disappear on a different one. Conversely, a heavy dark layer may be visually noisy at small sizes even if it gives a display heading the intended effect. Test the smallest relevant size and the real background before borrowing a treatment from a large headline.\n\nAn invalid hex draft hides the shadow and withholds the CSS until the values are corrected. The editor supports up to twelve layers and bounds offsets and blur, which makes it easier to find visually meaningful effects. The export does not animate shadows or test the resulting contrast against accessibility criteria. Altering blur and transparency also changes the edge appearance, so the same color pair can require a closer look when you move it to a small control, a label or a background with texture.",
     howTo: [
-      { step: "Start with the two default layers and read the preview, since they already demonstrate the sharp-plus-soft pairing most effects need." },
-      { step: "Set the text, its size and the background colour before tuning the layers, because both change how much shadow the eye can read." },
-      { step: "Adjust each layer's offsets and blur radius, adding an alpha value to the colour where layers overlap, and add or remove layers as the effect requires." },
-      { step: "Copy the CSS and decide whether the values should become size-relative, since the declaration is written in fixed pixels." },
+      { step: "Enter the sample and set its size, foreground and background before tuning the shadows." },
+      { step: "Edit each layer's offsets, blur and color. Use the hex field for alpha, and add or remove layers to test their individual contribution." },
+      { step: "Copy the CSS once all colors are valid. Apply the class in the destination and compare the result on its actual background." },
     ],
     whenToUse:
-      "Reach for it when a heading needs depth and a single offset looks flat, when an existing shadow has turned into an unreadable smear, or when several layers of a live effect have to be documented as one declaration. Layer order is the part worth remembering. For an edge rather than a shadow the {{outlined-text-generator|outlined text generator}} draws a stroke, for an extrusion the {{3d-text-effect-preview|3D text effect preview}} stacks hard shadows, and for a glow the {{neon-text-previewer|neon text previewer}} layers colour around a bright core.",
+      "Use the {{text-gradient-maker|Text Gradient Maker}} for color changes within the letter shapes. The {{contrast-text-checker|Contrast Text Checker}} lets you compare the underlying opaque text and background pair.",
     faqs: [
       {
-        q: "Why does layer order matter in a text shadow?",
-        a: "Because the first layer listed paints on top. A tight, strong layer above a wide, faint one gives a crisp edge with depth behind it; the same two layers in the opposite order bury the edge under the soft one. That is why the default stack starts with the definition layer and ends with the depth layer.",
+        q: "Which shadow sits above the others?",
+        a: "The first entry is painted above later shadows, while the text sits above the resulting shadow stack.",
       },
       {
-        q: "Why use colours with alpha in the layers?",
-        a: "So overlapping layers build up gradually instead of turning into a solid block. Two opaque shadows over the same letter look like two copies of the word, while partly transparent layers let the overlap read as a shadow falling away from the letters. The text colour field accepts the eight-digit hex form for exactly that.",
+        q: "Can I remove every shadow?",
+        a: "The output uses text-shadow: none when there are no layers.",
       },
       {
-        q: "Should the blur radius scale with the text size?",
-        a: "Yes. A blur of 8 pixels is a soft halo on a 16 pixel label and an invisible detail on a 72 pixel heading, so the same declaration reads differently at each size. Converting the offsets and the blur to values derived from the font size is how one effect survives a responsive scale.",
+        q: "What does the last pair of digits in #0f172a55 do?",
+        a: "It specifies alpha and makes the shade more transparent than the opaque #0f172a variant.",
       },
       {
-        q: "Does a text shadow affect layout?",
-        a: "Not for the element itself: the shadow is painted outside the box and does not change its size, so nothing reflows. It can, however, overflow a container with overflow hidden, and it does contribute to the area the browser has to composite, which is the cost to watch on animated elements.",
+        q: "Can the horizontal value be negative?",
+        a: "A negative X moves the shadow to the left.",
       },
       {
-        q: "Can I combine a shadow with an outline?",
-        a: "Yes, and the two properties coexist: the stroke draws the letter's edge while the shadow layers sit behind it. The tool covers only the shadow half, so the outline is applied where the CSS is used. Keep the stroke's paint order in mind, since a stroke painted over the fill erodes the letterform.",
+        q: "Does the generated class use my preview background?",
+        a: "It sets the background color along with the text color, size, weight and shadow treatment.",
       },
     ],
   },
@@ -348,44 +348,44 @@ export const typographySeoBatch3: Record<string, ToolSeoEntry> = {
   },
 
   "waterfall-font-preview": {
+    metaDescription: "Render one font sample at up to 14 custom pixel sizes. Compare fit and weight down a waterfall and copy CSS selectors for your chosen size ladder.",
+    privacy: "This page loads the fixed Google Fonts preview catalog. Your specimen and size ladder are held in the browser and are not included in requests for those files.",
     keywords: [
-      "waterfall font preview",
       "size ladder",
-      "editable size list",
-      "truncated rows",
+      "font weight",
+      "specimen",
     ],
     intro:
-      "The waterfall font preview renders the same sample down a size ladder, so fit, weight and rhythm can be judged at every size on one screen. The ladder is editable, which is what lets it match a real type scale rather than a generic one.",
+      "Waterfall Font Preview compares one specimen across an editable size ladder. It is useful when a family looks promising at display size and you need to see how it behaves in a caption or short label.",
     content:
-      "The waterfall font preview takes a sample, a face, a weight and a comma-separated list of sizes, then renders the sample once per size down the size ladder, each row labelled with its pixel value.\n\n- The default ladder is 12, 14, 16, 20, 24, 32, 40, 56, 72 and 96 pixels, which covers a caption through to a display heading.\n- The editable size list is typed rather than chosen, so any set of sizes can be tested, including the exact steps of a project's type scale.\n- Up to fourteen values are rendered, each clamped to a maximum of 300 pixels, and values that cannot be parsed are dropped rather than breaking the ladder.\n- Weight is chosen from five values between 300 and 700, applied to every row at once.\n- The readouts report how many sizes were rendered, the range they span, and the classification of the family being previewed.\n\nRendering every row at a single weight is the point: a waterfall is about how one setting behaves as it grows, so holding weight, tracking and leading constant is what makes the rows comparable. Each row uses a line height of 1.15 and truncates with an ellipsis, which keeps the ladder's rhythm even when the sample is long, and every row carries the full sample as a title so the truncated text can still be read by hovering. The reference panel writes the family stack followed by a comment for each size in the ladder, which is a record of what was tested rather than a usable stylesheet. That distinction matters: the ladder is a comparison instrument, and the sizes it renders come from what you type rather than from any scale the tool derives.\n\n- Truncated rows mean a long sample cannot be compared end to end at every size in the ladder; only the first part of the string is visible.\n- Fourteen sizes are the ceiling, which is enough for a ladder and not enough for a full specimen.\n- The ladder shares one weight for every row, so the interaction between size and weight has to be explored in two passes.\n- Sizes above 300 pixels are dropped silently, as are values that do not parse.\n- The reference output is a comment block rather than CSS, and it names the family rather than giving you declarations to paste.\n\nUse it when a face has to hold up across a project's whole scale rather than at one size, when a type scale has been proposed and the sizing needs checking in the real face, or when a display face is being considered for smaller sizes and the question is where it stops working. Type the scale's own steps into the ladder so the preview matches the design. Where the face needs testing at different weights as well, the variable font sliders vary two axes at once, and where several faces need the same ladder, the multi-font comparison stacks them. The font size preview answers the size question for a single face, the type scale generator derives the steps to test, and the font previewer is the display-oriented sibling with its own fixed ladder.",
+      "A designer can adjust a single size repeatedly to see what changes, but a waterfall holds all the comparison rows together. The typeface and font weight remain fixed across the rows. That makes the change in scale easier to isolate and preserves useful comparisons between a caption, a navigation label and a headline. Bring a specimen that includes the troublesome letters you expect in the project. A route label with a mix of long words and numbers may tell a different story from a short word that happens to fit easily at any size.\n\nThe size input accepts a sequence of numeric CSS pixels separated by commas or whitespace. Enter values from 1 to 300 and use up to fourteen sizes. The sequence can run in either direction or group related roles together. The rendered strip follows your entry order, while Range reports the lowest and highest values. A repeated value is allowed, which can be convenient when documenting a design scale whose two roles share a size. For evaluating a family visually, you usually get more information from distinct sizes spaced around a likely transition.\n\nAs a worked example, select Inter and set Weight to 600. Set the Size ladder to 12, 16, 24 and 48. Four rows appear in that order, and the reported range is 12 to 48px. The output supplies a shared waterfall class containing Inter and weight 600, then a numbered class for each row. The fourth rule assigns font-size: 48px to the fourth class. If you swap 24 and 48 in the input, the 48px selector moves to the third slot. That order is intentional so you can reconstruct the sequence in your own specimen markup.\n\nThe rows are single-line views, and long text can be visibly truncated at higher sizes. Large text can also expose small details that are less distinct at reading size. Evaluate the contours and spacing near the start of a long clipped row. To compare the entire wording in a tight space, first shorten the sample to a representative phrase or inspect a wrapping preview. The waterfall itself does not tell you the maximum number of characters that will fit on another page.\n\nThe displayed weight is the requested CSS weight, so it may be matched or synthesized according to the available font faces. A family with a single supplied style will give a different comparison from one offering many weights. Also check which face handles specialized symbols in your sample. The same specimen can contain fallback glyphs even when the selected family is available. The CSS block reproduces the family, weight and sizes. You supply the markup, preview width, and font loading when you use it elsewhere.",
     howTo: [
-      { step: "Choose the family and weight, then replace the default ladder with the exact size steps your scale uses, comma-separated." },
-      { step: "Set a sample long enough to show the face's rhythm but short enough to read comfortably on each row." },
-      { step: "Read the ladder from the bottom up, since a face that holds at 72px and collapses at 14px is the usual finding." },
-      { step: "Check the sizes-rendered and range readouts to confirm the ladder parsed as typed, then keep the reference block as a record of what was tested." },
+      { step: "Enter a short phrase with the letters or numbers you need to compare across the size ladder." },
+      { step: "Select the family and weight, then paste a comma-separated sequence of positive sizes up to 300px." },
+      { step: "Compare the rows and read the range. Copy the CSS and attach the numbered classes to rows in your own specimen when needed." },
     ],
     whenToUse:
-      "Reach for it when a face is being considered for a whole type scale, when a proposed scale needs checking in the real face before it is committed to a design system, or when the question is where a display face stops working as the size drops. It answers that faster than changing one previewer's size slider ten times. Where several faces are being compared on the same ladder, the {{multi-font-comparison|multi font comparison}} stacks them, the {{font-specimen-sheet|font-specimen sheet}} gives the full character set, and the {{font-line-height-tester|font line height tester}} covers the leading each row in the ladder would need.",
+      "For independent controls over wrapping, leading and tracking, use the {{font-previewer|Font Previewer}}. Use the {{type-scale-generator|Type Scale Generator}} if you need help deriving the number sequence itself.",
     faqs: [
       {
-        q: "Why can I only see part of my text on each row?",
-        a: "Because each row truncates with an ellipsis. Without it, a long sample at 96px would push the following rows off the screen and the ladder would stop being a ladder. Every row carries the full sample as its title, so hovering reveals the rest, and for a full read the sample belongs in a single-size preview instead.",
+        q: "Can I put display sizes first?",
+        a: "Enter them before the other sizes and the output follows the order you typed.",
       },
       {
-        q: "How many sizes can the ladder hold?",
-        a: "Fourteen, and each is clamped to 300 pixels. That is enough for a type scale with a step per role plus a few display sizes. Values that do not parse, or that fall outside the range, are dropped silently, which is why the sizes-rendered readout is worth checking after pasting a long list.",
+        q: "Can the size ladder contain decimals?",
+        a: "Use decimal points in numeric sizes and commas or spaces as separators.",
       },
       {
-        q: "Why is the weight the same for every row?",
-        a: "Because a waterfall compares sizes, and mixing weights would introduce a second variable. A face is usually heavier at small sizes and lighter at large ones, so the interesting interaction is between size and weight; that is explored by setting one weight, reading the ladder, then setting another and comparing the two passes.",
+        q: "What causes the ends of rows to disappear?",
+        a: "The rows intentionally occupy one line. The available preview width and measured font size determine where the visible sample clips.",
       },
       {
-        q: "Can I use the reference output as a stylesheet?",
-        a: "Not directly. It writes the family stack and a comment per size, so it records what the ladder contained rather than declaring rules. The size steps themselves are the useful part, and they belong in the type scale where they can be turned into proper classes with the leading each one needs.",
+        q: "What if a listed size is outside the allowed range?",
+        a: "The tool withholds the ladder and displays the accepted range for the entire list.",
       },
       {
-        q: "Why start the default ladder at 12px?",
-        a: "Because a waterfall is most useful when it spans the whole range a face is used across. Twelve pixels is the lower end of what appears in a real interface, 96 is a display heading, and the steps between are the common ones. Replacing the list with a project's own scale is the intended use.",
+        q: "Why does the CSS have several numbered selectors?",
+        a: "Each selector corresponds to a position in the size ladder, so repeated or reordered sizes can be used in the same order elsewhere.",
       },
     ],
   },

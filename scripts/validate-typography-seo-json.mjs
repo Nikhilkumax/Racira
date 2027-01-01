@@ -39,6 +39,7 @@
  * Exits non-zero on any error so it can gate a batch before generation.
  */
 import fs from "node:fs";
+import { publicTypographySlugs, validatePublicTypographyGuide } from "./typography-public-seo.mjs";
 import path from "node:path";
 
 const MIN_WORDS = 500;
@@ -55,8 +56,8 @@ const REGISTRY = path.join("src", "domains", "typography", "registry.ts");
 /** Inline sibling-tool link: `{{slug|display text}}`. */
 const TOOL_LINK = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
 
-const ALLOWED_KEYS = ["slug", "keywords", "intro", "content", "howTo", "whenToUse", "faqs"];
-const FORBIDDEN_KEYS = ["sections", "subHeading", "privacy", "items", "text"];
+const ALLOWED_KEYS = ["metaDescription", "privacy", "slug", "keywords", "intro", "content", "howTo", "whenToUse", "faqs"];
+const FORBIDDEN_KEYS = ["sections", "subHeading", "items", "text"];
 
 const words = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
 const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
@@ -164,7 +165,7 @@ for (const { file, tool } of allTools) {
     if (FORBIDDEN_KEYS.includes(key)) {
       errors.push(
         `${slug}: legacy key "${key}" — this domain authors the flat shape only ` +
-          `(privacy comes from the renderer, FAQs are flat { q, a })`,
+          `(FAQs are flat { q, a })`,
       );
     } else if (!ALLOWED_KEYS.includes(key)) {
       errors.push(`${slug}: unexpected key "${key}"`);
@@ -230,7 +231,7 @@ for (const { file, tool } of allTools) {
     if (linkSlug !== linkSlug.trim() || /\s/.test(linkSlug)) {
       errors.push(`${slug}: link slug "${linkSlug}" must be a bare slug with no spaces`);
     }
-    if (!liveSlugs.has(linkSlug.trim())) {
+    if (!liveSlugs.has(linkSlug.trim()) || (publicTypographySlugs.has(slug) && !publicTypographySlugs.has(linkSlug.trim()))) {
       errors.push(`${slug}: link target "${linkSlug}" is not a live registry slug`);
     }
     if (linkSlug.trim() === slug) errors.push(`${slug}: links to itself — related tools must not be self-referential`);
@@ -270,7 +271,8 @@ for (const { file, tool } of allTools) {
   // ── content band + structure ───────────────────────────────────────────────
   const content = tool.content || "";
   const wc = words(content).length;
-  if (wc < MIN_WORDS) errors.push(`${slug}: content is ${wc} words (min ${MIN_WORDS})`);
+  if (publicTypographySlugs.has(slug)) validatePublicTypographyGuide(slug, tool, errors);
+  if (!publicTypographySlugs.has(slug) && wc < MIN_WORDS) errors.push(`${slug}: content is ${wc} words (min ${MIN_WORDS})`);
   if (wc > MAX_WORDS) errors.push(`${slug}: content is ${wc} words (max ${MAX_WORDS})`);
   if (content.includes("\\")) errors.push(`${slug}: content contains a literal backslash`);
   const breaks = content.split("\n\n").length - 1;
@@ -281,7 +283,7 @@ for (const { file, tool } of allTools) {
   }
 
   const bulletBlocks = content.split(/\n{2,}/).filter((block) => /^[-•]\s/m.test(block));
-  if (bulletBlocks.length < MIN_BULLET_BLOCKS) {
+  if (!publicTypographySlugs.has(slug) && bulletBlocks.length < MIN_BULLET_BLOCKS) {
     errors.push(
       `${slug}: content has ${bulletBlocks.length} bullet block(s) — need at least ${MIN_BULLET_BLOCKS} ` +
         `(the named modes/options/formats list and the verified limitations list)`,
@@ -320,6 +322,10 @@ for (const { file, tool } of allTools) {
     links: links.length,
     bullets: bulletBlocks.length,
   });
+}
+
+for (const slug of publicTypographySlugs) {
+  if (!seenSlug.has(slug)) errors.push(slug + ": missing authored guide");
 }
 
 // ── cross-tool similarity (within and across source files) ───────────────────

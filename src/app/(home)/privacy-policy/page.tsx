@@ -151,7 +151,11 @@ const PrivacyPolicy = () => (
         </li>
         <li>
           <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code> &mdash; web
-          fonts loaded by the typography preview tools.
+          fonts loaded by the typography tools that preview the catalog. Google receives ordinary
+          request information, such as your IP address and browser headers. These pages request
+          fixed font families and styles. Sample text, file names and font files you enter or
+          select stay on your device. The Google Fonts CSS Generator creates links as text.
+          A site that uses the generated link contacts Google. Typography search terms are processed locally and excluded from search analytics.
         </li>
         <li>
           <code>huggingface.co</code> &mdash; Piper neural voice models downloaded on demand

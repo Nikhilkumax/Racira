@@ -41,121 +41,121 @@
   },
   {
     "slug": "css-clamp-calculator",
+    "metaDescription": "Calculate a responsive CSS clamp rule from two font sizes and viewport widths. Copy rem or pixel output and inspect five points across the fluid range.",
     "keywords": [
-      "css clamp calculator",
-      "intercept",
-      "preferred value",
-      "viewport endpoints"
+      "clamp()",
+      "viewport",
+      "root size"
     ],
-    "intro": "The CSS clamp calculator draws the straight line between two sizes at two viewport widths and writes the declaration that follows it. It also shows what the line does at five points across the range, which is where a wrong endpoint becomes obvious.",
-    "content": "The CSS clamp calculator takes two sizes and two viewport endpoints and returns the clamp declaration that interpolates between them, with every intermediate value printed. It is the single-value version of a fluid scale, and the place to get the arithmetic right before a scale depends on it.\n\nThe result comes with four readouts that make the line inspectable.\n\n- The slope, given both as pixels per pixel of viewport and in viewport units per hundred, which is the figure that goes into the declaration.\n- The intercept in pixels, which is the size at a viewport of zero before the bounds cut the line off.\n- The preferred value, written as an intercept in rem plus a slope in viewport units, which is the middle term of the clamp.\n- The growth across the range, which is simply the maximum size minus the minimum and is the figure to sanity-check first.\n\nA behaviour table then evaluates the line at nought, a quarter, a half, three quarters and all of the range. For each point it prints the viewport width, the value the line would give, the value after clamping, and whether the result is pinned or fluid. The two ends are pinned by definition, and the middle three are where a mistake shows: if the linear value at three quarters of the range is already above the maximum, the desktop endpoint is set too low and the type stops growing early. Comparing the linear column with the rendered column also shows how much of the range is actually spent in motion rather than pinned at a bound.\n\nThe arithmetic has one safeguard built in: the calculator refuses to produce a line unless the maximum viewport is larger than the minimum and the maximum size is at least the minimum size. Without that, a slope would run backwards and the clamp would snap between its bounds instead of interpolating. The exported CSS also carries a plain pixel fallback before the clamp declaration, so an engine without clamp support gets a sensible middle size rather than the minimum or nothing at all, and the pixel variant is offered separately for projects that only need the fixed value.\n\nFour limits are worth knowing before the declaration ships.\n\n- The line is straight: there is no easing, so a design that wants type to accelerate in the middle needs two clamps across two ranges rather than one.\n- The declaration responds to the viewport rather than to the component's container, so a value inside a narrow column still grows with the window; a container query is the tool for that case.\n- The rem-based intercept assumes a sixteen-pixel root, so a project with a different root shifts the fixed part of every preferred value.\n- Nothing here knows what the right endpoints are. The arithmetic is exact and the design decision is yours, which is the honest division of labour, and the behaviour table is there so the endpoints can at least be checked after the fact.",
+    "intro": "The CSS Clamp Calculator converts two viewport and size endpoints into a CSS expression. It gives a rem output, a pixel variant and a table showing the interpolation between your chosen widths.",
+    "content": "Responsive dimensions do not always need separate media queries for each size. If you want a value to grow steadily over a chosen width interval, two points define a line. The calculator determines how much the size grows for each pixel of viewport width and where that line would intersect at zero width. It expresses the constant portion in rem or pixels and supplies the viewport portion in vw. CSS clamp() applies the lower bound, the preferred expression and the upper bound in one declaration.\n\nThe Min viewport field is the width at which the design should use the smaller size. The Max viewport is the corresponding width for the larger size. The width values must be at least a pixel apart, and the size values can stay equal or increase. The root size field is a conversion reference. A root reference of 16px makes a size of 16px equal to 1rem. If you want to reason about the equation entirely in pixel units, copy the px variant and compare it with the rem form before deciding which better fits the destination.\n\nFor a checked example, enter Min font size 16px, Max font size 24px, Min viewport 320px and Max viewport 1280px. Keep the root size at 16px. The growth is 8px across a width difference of 960px. The preferred value begins at approximately 13.3333px when the width is zero, and the vw coefficient is approximately 0.8333. The rem variant is clamp(1rem, 0.8333rem + 0.8333vw, 1.5rem). At the midpoint, 800px, the unrounded preferred line gives 20px and the behavior table shows 20px as the rendered value in the model.\n\nCheck the endpoints against the device range you actually intend to cover. A common mistake is to use the width of a content column as one of the viewport numbers. The CSS uses the width of the browser viewport, which can remain large even when a panel is narrow. A second source of differences is the root font size. If users have a larger root size or the site's styles change it, the rem bounds and the rem portion of the preferred value can change their pixel equivalents. The table shows the model at your supplied reference, not an inspection of another page.\n\nThe generator gives a custom property and a sample class applying the rem rule, with a fixed-pixel fallback declaration before it. Exported coefficients are rounded to make the rule readable, so small differences from the unrounded model can occur near the endpoints. Test the applied property in its surrounding layout and with your actual content. For a whole type hierarchy, deriving every role from the same body pair can be easier to maintain than collecting unrelated clamp values.",
     "howTo": [
-      { "step": "Enter the minimum and maximum sizes first, since their difference is the total growth and the figure to sanity-check against the design." },
-      { "step": "Enter the two viewport endpoints, ensuring the maximum is the larger and that both match real breakpoints in the design." },
-      { "step": "Read the slope, intercept and preferred value, then use the behaviour table to confirm the value is still fluid in the middle of the range." },
-      { "step": "Copy the CSS with its pixel fallback, or the pixel variant alone when the value does not need to grow." }
+      "Enter the desired size at each viewport endpoint, moving from the narrower viewport to the wider one.",
+      "Set the root size used for the rem calculation. Read the preferred term and compare the sample rows at the endpoints and midpoint.",
+      "Copy the CSS rule or px variant and use it for the property in your design. Verify it at widths inside and outside the interval."
     ],
-    "whenToUse": "Reach for it when one value has to grow between two viewports and the arithmetic should be right the first time, when a clamp declaration is suspected of pinning too early, or when a fluid scale built elsewhere needs its individual steps checked. The behaviour table is the diagnostic. For a whole scale in one pass, the {{css-fluid-typography-builder|CSS fluid typography builder}} derives every step; the {{type-scale-generator|type scale generator}} gives the fixed sizes the endpoints come from, and the {{baseline-grid-calculator|baseline grid calculator}} checks what the resulting line boxes do to a vertical grid.",
+    "whenToUse": "Use the {{fluid-type-scale-builder|Fluid Type Scale Builder}} to derive five role variables from one pair. The {{type-scale-generator|Type Scale Generator}} gives a fixed modular hierarchy when sizes do not need to change with viewport width.",
+    "privacy": "The interpolation and code formatting run on the device. The values in the five endpoint fields are not appended to the page URL or sent to a calculation service.",
     "faqs": [
       {
-        "q": "What does the preferred value mean?",
-        "a": "It is the middle term of the clamp: a fixed size in rem plus a rate of growth in viewport units. Between the two viewport endpoints that expression is the whole story, and outside them the clamp's own bound takes over. Writing the fixed part in rem is what lets it respect a visitor's font-size setting."
+        "q": "Can the minimum and maximum font sizes be equal?",
+        "a": "This produces a zero slope and a constant size."
       },
       {
-        "q": "How can I tell if the endpoints are wrong?",
-        "a": "Read the behaviour table. If the clamped value stops changing before the last row, the maximum size is reached too early and the upper viewport is set too low. If the value is still at its minimum by the middle row, the growth is too slow or the lower endpoint is too wide."
+        "q": "Why do I see a negative constant in some clamps?",
+        "a": "A steep line can cross below zero before the smaller viewport. Positive bounds constrain the CSS result to the chosen range."
       },
       {
-        "q": "Why include a pixel fallback?",
-        "a": "Because the declaration is ignored wholesale by an engine that does not parse clamp, and the fallback keeps the type at a sensible middle size in that case. It costs one extra line. The separate pixel variant exists for projects that genuinely do not want any growth and only need the computed value."
+        "q": "How many intermediate viewport samples are shown?",
+        "a": "There are five rows including the endpoints and the three quarter-interval positions between them."
       },
       {
-        "q": "Can clamp replace media queries entirely?",
-        "a": "For a single value, effectively yes: one declaration covers the range. What it cannot do is respond to the space a component actually has, since viewport units describe the window rather than the box. When a heading sits inside a narrow column on a wide screen, a container query is the correct tool and clamp is not."
+        "q": "When would the px variant be useful?",
+        "a": "It lets you model or compare sizes without a rem conversion. For text, also test how enlarging text preferences affects the consuming design."
       },
       {
-        "q": "What range of sizes suits a clamp?",
-        "a": "It suits any range where linear growth looks natural, which is most body and heading sizes. Very large display sizes often want a sublinear ramp, since the perceived difference between 96 and 128 pixels is smaller than between 16 and 21. When the growth has to slow at the top, split the range and clamp each half."
+        "q": "Does the generated fallback pick the smaller size?",
+        "a": "The fixed fallback in the sample class uses the midpoint of the two sizes."
       }
     ]
   },
   {
     "slug": "text-shadow-builder",
+    "metaDescription": "Design layered CSS text shadows with horizontal and vertical offsets, blur and hex colors with alpha. Preview on your chosen background and copy the CSS.",
     "keywords": [
-      "text shadow builder",
       "text-shadow",
-      "blur radius",
-      "layers"
+      "blur",
+      "layer"
     ],
-    "intro": "The text shadow builder stacks layers, because every convincing shadow is a stack rather than a single offset. Each layer carries its own offsets, blur radius and colour, and the declaration is written in the same order the CSS paints it.",
-    "content": "The text shadow builder assembles a text-shadow declaration from a list of layers, previews it on real text and exports the exact CSS. Layers rather than presets is the choice that matters: a single shadow can give definition or depth, and only a stack gives both.\n\nEach layer carries four values and one of them is the reason the effect reads as depth.\n\n- Offset X and offset Y, each from minus 40 to 40 pixels, which place the layer relative to the letterform.\n- Blur radius from 0 to 60 pixels, where a hard edge and a soft halo are the two ends of the scale.\n- A colour, entered as a text field that accepts alpha — the same hex value with a two-digit alpha suffix keeps the layer from turning solid where layers overlap.\n- The layer order itself, since the first layer listed paints on top.\n\nThe order explains the standard recipe: a small offset with a tight blur and a strong colour goes first to sharpen the letter's edge against the background, and a larger offset with a wide blur and a partly transparent colour goes second to suggest the letter lifting off the surface. Reversed, the wide soft layer sits over the sharp one and the edge disappears. Alpha is the other half of the technique: two overlapping opaque layers produce a second copy of the text, while partly transparent layers accumulate into a gradient that reads as depth.\n\nThe panel also reports the declaration length, which is a rough proxy for how far the effect has travelled from a single value, and shows the layer count. Text, size from 16 to 96 pixels and weight are all adjustable, and the preview sits on a background colour you choose, since a shadow tuned on white can vanish on a dark surface. Two limitations are built into the model: values are absolute pixels, so a shadow tuned at 48 pixels becomes a disproportionate blur when the same class is applied at 16; and nothing reports the paint cost, which matters when a heavy stack sits on an element that animates.\n\nFive things are deliberately left to the component the declaration lands in.\n\n- There is no stroked or outlined letter beneath the shadow, though the two properties coexist when both are applied to the same text.\n- There is no per-character variation, so a shadow that changes along a word is a drawing exercise rather than a declaration.\n- Nothing reports the paint cost, which matters most when a heavy stack sits on an element that animates or scrolls.\n- The preview renders a single line, so a stack that behaves well on one line is not tested for how it accumulates across a paragraph.\n- The colour input is a text field: a value the browser cannot parse is skipped silently and that layer simply stops contributing to the effect.\n\nTreat the declaration as the mechanical part of the treatment, and make the surrounding decisions — size, weight, background and any outline — where the text actually lives.",
+    "intro": "Text Shadow Builder combines independent shadow layers into one CSS declaration. Adjust their distance, softness and colors while comparing them on a specimen.",
+    "content": "A text shadow is painted from an offset silhouette of each glyph. Horizontal and vertical offsets define the direction and distance from the original text. A positive horizontal offset moves the shadow to the right, and a positive vertical offset moves it down. A negative offset has the opposite effect. Blur spreads the projected ink away from its sharp boundary. A blur of zero keeps the shape crisp and is useful for hard graphic effects or for checking exactly where the layer lands.\n\nMultiple shadows can contribute different effects. A compact layer close to the text can make edges appear distinct, while a larger translucent layer can create a softer impression of depth. The order in the list is the order exported in CSS, with the first shadow painted over later shadows. Add layer appends a layer, and Remove deletes the layer attached to that button. The color picker supplies an opaque color, while the companion hex field accepts three or six digits for opaque color or four or eight digits to include alpha. Hex alpha follows red, green and blue.\n\nThe default example uses two layers, a 0px horizontal and 2px downward offset with 4px blur in #0f172a, followed by 0px horizontal, 6px downward and 18px blur in #0f172a55. The CSS starts its text-shadow list with “0px 2px 4px #0f172a,” followed by the longer, more transparent layer. Remove the first layer and the second becomes the only declaration. If you remove both, the generated rule says text-shadow: none. Replacing the second color with #0008 creates a transparent black shadow with a single repeated alpha digit.\n\nText, Font size, Text color and Background allow you to see the setting on a sample. The CSS includes the same size, weight and colors where the class is applied. A pale shadow can be visible on a saturated sample background and disappear on a different one. Conversely, a heavy dark layer may be visually noisy at small sizes even if it gives a display heading the intended effect. Test the smallest relevant size and the real background before borrowing a treatment from a large headline.\n\nAn invalid hex draft hides the shadow and withholds the CSS until the values are corrected. The editor supports up to twelve layers and bounds offsets and blur, which makes it easier to find visually meaningful effects. The export does not animate shadows or test the resulting contrast against accessibility criteria. Altering blur and transparency also changes the edge appearance, so the same color pair can require a closer look when you move it to a small control, a label or a background with texture.",
     "howTo": [
-      { "step": "Start with the two default layers and read the preview, since they already demonstrate the sharp-plus-soft pairing most effects need." },
-      { "step": "Set the text, its size and the background colour before tuning the layers, because both change how much shadow the eye can read." },
-      { "step": "Adjust each layer's offsets and blur radius, adding an alpha value to the colour where layers overlap, and add or remove layers as the effect requires." },
-      { "step": "Copy the CSS and decide whether the values should become size-relative, since the declaration is written in fixed pixels." }
+      "Enter the sample and set its size, foreground and background before tuning the shadows.",
+      "Edit each layer's offsets, blur and color. Use the hex field for alpha, and add or remove layers to test their individual contribution.",
+      "Copy the CSS once all colors are valid. Apply the class in the destination and compare the result on its actual background."
     ],
-    "whenToUse": "Reach for it when a heading needs depth and a single offset looks flat, when an existing shadow has turned into an unreadable smear, or when several layers of a live effect have to be documented as one declaration. Layer order is the part worth remembering. For an edge rather than a shadow the {{outlined-text-generator|outlined text generator}} draws a stroke, for an extrusion the {{3d-text-effect-preview|3D text effect preview}} stacks hard shadows, and for a glow the {{neon-text-previewer|neon text previewer}} layers colour around a bright core.",
+    "whenToUse": "Use the {{text-gradient-maker|Text Gradient Maker}} for color changes within the letter shapes. The {{contrast-text-checker|Contrast Text Checker}} lets you compare the underlying opaque text and background pair.",
+    "privacy": "The sample, colors and layer list are processed in the browser. CSS copy is local to the clipboard and the tool makes no requests based on your layer settings.",
     "faqs": [
       {
-        "q": "Why does layer order matter in a text shadow?",
-        "a": "Because the first layer listed paints on top. A tight, strong layer above a wide, faint one gives a crisp edge with depth behind it; the same two layers in the opposite order bury the edge under the soft one. That is why the default stack starts with the definition layer and ends with the depth layer."
+        "q": "Which shadow sits above the others?",
+        "a": "The first entry is painted above later shadows, while the text sits above the resulting shadow stack."
       },
       {
-        "q": "Why use colours with alpha in the layers?",
-        "a": "So overlapping layers build up gradually instead of turning into a solid block. Two opaque shadows over the same letter look like two copies of the word, while partly transparent layers let the overlap read as a shadow falling away from the letters. The text colour field accepts the eight-digit hex form for exactly that."
+        "q": "Can I remove every shadow?",
+        "a": "The output uses text-shadow: none when there are no layers."
       },
       {
-        "q": "Should the blur radius scale with the text size?",
-        "a": "Yes. A blur of 8 pixels is a soft halo on a 16 pixel label and an invisible detail on a 72 pixel heading, so the same declaration reads differently at each size. Converting the offsets and the blur to values derived from the font size is how one effect survives a responsive scale."
+        "q": "What does the last pair of digits in #0f172a55 do?",
+        "a": "It specifies alpha and makes the shade more transparent than the opaque #0f172a variant."
       },
       {
-        "q": "Does a text shadow affect layout?",
-        "a": "Not for the element itself: the shadow is painted outside the box and does not change its size, so nothing reflows. It can, however, overflow a container with overflow hidden, and it does contribute to the area the browser has to composite, which is the cost to watch on animated elements."
+        "q": "Can the horizontal value be negative?",
+        "a": "A negative X moves the shadow to the left."
       },
       {
-        "q": "Can I combine a shadow with an outline?",
-        "a": "Yes, and the two properties coexist: the stroke draws the letter's edge while the shadow layers sit behind it. The tool covers only the shadow half, so the outline is applied where the CSS is used. Keep the stroke's paint order in mind, since a stroke painted over the fill erodes the letterform."
+        "q": "Does the generated class use my preview background?",
+        "a": "It sets the background color along with the text color, size, weight and shadow treatment."
       }
     ]
   },
   {
     "slug": "text-gradient-maker",
+    "metaDescription": "Apply a two- or three-stop gradient to text with angle and size controls. Preview on white, compare worst stop contrast, and copy CSS with a solid fallback.",
     "keywords": [
-      "text gradient maker",
-      "background-clip",
-      "gradient text",
-      "worst stop contrast"
+      "stop",
+      "gradient",
+      "contrast"
     ],
-    "intro": "The text gradient maker builds gradient text the way CSS actually does it — a background image clipped to the letterforms with a transparent fill — and reports the contrast of the worst stop against the page. It also writes the fallback and the selection rule that gradient text needs.",
-    "content": "The text gradient maker assembles the three declarations that gradient text is made of, plus the two that keep it from failing: a background image, background-clip set to text, a transparent colour, a plain fallback colour and an explicit selection background.\n\nThe controls map onto the stops and the geometry of the ramp.\n\n- Two or three stops, chosen by a stop-count control, with a colour picker for each: from, an optional midpoint, and to.\n- An angle from 0 to 360 degrees, which decides the direction the ramp runs across the text.\n- A size from 18 to 140 pixels, since gradient text is a display treatment and rarely suits body copy.\n- A fallback colour, used by engines that cannot clip a background to text.\n\nThe generated block is worth reading line by line, because each part answers a specific failure. The clip property paints the ramp only where the letters are; the transparent colour lets the ramp show through; the plain colour before it means an engine without support paints solid text rather than nothing, and a support query then restores the transparent fill where clipping is available. The selection rule sets a background for highlighted text, which is the failure nobody notices until a reader drags across the heading and the text disappears because its fill is transparent.\n\nThe contrast half is the part that separates this from a colour picker. The tool converts each stop to a relative luminance and returns the contrast ratio of the worst stop against the surface, along with whether that ratio clears the three-to-one threshold for large text. Since a gradient's lightest stop is what a reader struggles with, the worst stop is the number that matters, and it is reported rather than averaged. The honest caveat is that the calculation assumes a white page background and evaluates the stops rather than the blended pixels between them: a two-stop ramp passes through intermediate colours, and one of those can be lighter than either endpoint. Where the treatment is used over an image or a photograph, the ratio here no longer describes what a reader sees.\n\nFive further limits shape where the treatment is safe to use.\n\n- The mid-stop control only appears in three-stop mode, so a two-stop ramp has no way to bias its own midpoint.\n- Both modes emit a linear gradient, so the stop-count control chooses how many colours the ramp passes through rather than the kind of ramp it is.\n- Nothing measures the gradient across multiple lines, and a ramp that reads well on one line can leave the last line of a wrapped heading entirely in its palest colour.\n- The worst stop contrast is evaluated at the stops rather than between them, so a blend that passes through a lighter colour than either endpoint can still fail on screen.\n- The fallback colour is a single value, so an engine without clipping gets flat text in the one colour chosen rather than an approximation of the ramp.\n\nTreat the effect as a display treatment for one or two lines, and keep the fallback colour close to the darkest stop so the unclipped version still reads.",
+    "intro": "Text Gradient Maker colors the inside of letters with a linear ramp. It shows the effect on a white preview and reports how the selected color stops compare with a size-sensitive contrast cutoff.",
+    "content": "CSS gradient text uses the text shape to clip a background image. Where the clipping and transparent fill are supported, the gradient colors are visible inside the letters. The apparent balance depends on the space available to the text. A short headline and a wrapped label may show different portions of the same ramp. Adjust Angle to change the direction of the blend and use the size control to see how the shape reads when letters occupy more or less of the available area.\n\nStop count chooses the controls you need. In Two stops, From and To represent the endpoints. The Via field becomes available with Three stops and represents the middle of the color ramp. Dark and light colors spread differently across the visible glyphs depending on angle and length. Use a deliberately chosen fallback color to keep the text legible in an environment without the clipping feature. The generated rule begins with this solid color, then uses a CSS feature query to apply the gradient treatment in supporting browsers. It sets selection colors separately.\n\nTry a high-contrast example with a two-stop ramp. Set From to #000000, To to #333333, Angle to 90 degrees and Size to 56px. The expression readout becomes linear-gradient(90deg in srgb, #000000, #333333). The lightest stop gives approximately 12.63:1 against white, so the stop check passes the large text cutoff of 3:1. Switch to Three stops and make Via white. Even though the endpoints remain dark, white against white drops the worst reported stop to 1:1 and fails the threshold. Comparing both cases demonstrates why all selected stops matter.\n\nThe stop check uses opaque colors and assumes the white background shown in the preview. For the explicit sRGB interpolation in the export, the least contrast against white occurs at a brightest stop. The CSS also gives an older syntax as a fallback where explicit sRGB interpolation is unavailable. Additional style rules, transparency, background changes and rendering can alter what readers perceive. The stop check is a color comparison under those assumptions, and it does not certify a finished page or test the fallback color.\n\nThe size cutoff treats the preview's 700-weight text as large from 18.66px, which means the 18px setting still uses the normal threshold. A small word can lose definition even where a numerical check passes because its strokes may reveal only a narrow portion of the gradient. Use the effect on the intended text and examine selected text and wrapping in the destination. A color treatment should serve the content even if the exact blend differs across layouts.",
     "howTo": [
-      { "step": "Enter the words and set the size, remembering that gradient fills suit display type rather than paragraphs." },
-      { "step": "Choose two or three stops and an angle, watching the ramp in the preview rather than picking colours in the abstract." },
-      { "step": "Read the worst stop contrast and the large-text verdict, and darken the lightest stop until it clears the threshold you need." },
-      { "step": "Copy the CSS with the fallback colour and the selection rule intact, since both exist to cover a specific failure." }
+      "Enter the text you want to style and select two or three stops. Pick colors for the active fields and rotate the angle.",
+      "Choose the type size and a solid fallback. Review the preview and the reported contrast on white for the active stops.",
+      "Copy the CSS and apply the gradient-text class to the text element. Check the effect with the destination background and rendering behavior."
     ],
-    "whenToUse": "Reach for it when a display heading wants colour that varies across the letters, when gradient text has already failed in one of the three predictable ways — no clip support, an invisible selection or a stop that is too light to read — or when the contrast of a gradient has to be checked rather than eyeballed. The worst-stop number is the one to quote. For flat coloured text the {{contrast-pairing-checker|contrast pairing checker}} is the dedicated check, the {{outlined-text-generator|outlined text generator}} and the {{shadow-text-generator|shadow text generator}} cover the other display treatments, and the {{type-scale-generator|type scale generator}} supplies the display sizes the effect is used at.",
+    "whenToUse": "For an opaque text and background pair, run the {{contrast-text-checker|Contrast Text Checker}}. Use the {{text-shadow-builder|Text Shadow Builder}} when the styling belongs outside the glyphs.",
+    "privacy": "Colors, angles and sample text are combined into CSS locally. The preview uses a CSS gradient and does not send the specimen to an image service.",
     "faqs": [
       {
-        "q": "How does gradient text work in CSS?",
-        "a": "The gradient is set as a background image on the text element, the background is clipped to the letterforms with background-clip set to text, and the text colour is made transparent so the clipped background shows through. Without the transparent fill the letters paint over the gradient and nothing appears to change."
+        "q": "Why is Via disabled in the two-stop setting?",
+        "a": "Only the endpoints contribute to the two-stop ramp. Select Three stops to use Via as a midpoint."
       },
       {
-        "q": "Why does the generated CSS include a plain colour as well?",
-        "a": "Because the clip property is not universally available and a transparent fill with no clipping paints an invisible heading. The plain colour is declared first, so an engine that cannot clip renders solid text, and a support query then replaces it with the transparent fill only where clipping works."
+        "q": "Does the fallback color change the gradient on supported engines?",
+        "a": "The color applies by default. Supporting engines show the clipped ramp after the feature query applies."
       },
       {
-        "q": "Why does selected gradient text disappear?",
-        "a": "Because the fill is transparent, so the browser's selection highlight covers a colour that is not being painted, and inverting nothing leaves nothing. Declaring a background colour for the selection pseudo-element restores a visible highlight, which is why the generated block includes that rule rather than leaving it to chance."
+        "q": "Can the contrast readout use a dark background?",
+        "a": "The readout assumes white. Test other rendering contexts separately before using the style over a dark surface."
       },
       {
-        "q": "What is the worst stop contrast and why not average it?",
-        "a": "It is the contrast ratio of the palest stop against the surface, and it is the number a reader meets at the thin end of the ramp. Averaging the stops would hide exactly the failure that matters, since a gradient with three dark stops and one very light one still has a legibility problem where the light one lands."
+        "q": "What happens when From and To match?",
+        "a": "A two-stop gradient with matching endpoints is effectively a single color where the gradient is visible."
       },
       {
-        "q": "Is the contrast check valid over an image?",
-        "a": "No. The calculation assumes a flat white surface, so it describes text on a plain background only. Over a photograph the ratio changes with every pixel behind the letters, and the practical fix is a scrim or a solid panel rather than a different gradient."
+        "q": "Why does changing text length shift where the colors appear?",
+        "a": "The gradient is drawn over the element's background area. A change in size or wrapping can reposition its visible portions."
       }
     ]
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Btn, CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, SliderNum } from "../ui";
+import { Btn, CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, SliderNum, TextInput, InputMessage } from "../ui";
 import { normalizeHex } from "../color";
 
 /**
@@ -22,25 +22,27 @@ const INITIAL: Layer[] = [
   { id: 2, x: 0, y: 6, blur: 18, color: "#0f172a55" },
 ];
 
+export function buildShadow(layers: Layer[]): string {
+  return layers.map((layer) => `${layer.x}px ${layer.y}px ${layer.blur}px ${layer.color.trim()}`).join(",\n    ");
+}
+
 export default function TextShadowBuilder() {
   const [layers, setLayers] = useState<Layer[]>(INITIAL);
   const [text, setText] = useState("Shadow play");
   const [size, setSize] = useState("48");
-  const [weight, setWeight] = useState("700");
+  const weight = 700;
   const [bg, setBg] = useState("#f8fafc");
   const [fg, setFg] = useState("#111827");
 
-  const shadow = layers
-    .filter((l) => l.blur >= 0)
-    .map((l) => `${l.x}px ${l.y}px ${l.blur}px ${l.color}`)
-    .join(",\n    ");
-
-  const css = [
-    `.shadow-text {`,
-    `  color: ${fg};`,
-    typeof shadow === "string" && shadow ? `  text-shadow:\n    ${shadow};` : "  text-shadow: none;",
-    `}`,
-  ].join("\n");
+  const valid = layers.every((layer) => /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(layer.color.trim()));
+  const shadow = buildShadow(layers);
+  const css = `.shadow-text {
+  background-color: ${bg};
+  color: ${fg};
+  font-size: ${size}px;
+  font-weight: ${weight};
+  text-shadow: ${shadow || "none"};
+}`;
 
   const update = (id: number, patch: Partial<Layer>) =>
     setLayers((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -68,7 +70,7 @@ export default function TextShadowBuilder() {
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Color</span>
                   <input
                     type="color"
-                    value={normalizeHex(l.color) ?? "#000000"}
+                    value={normalizeHex(l.color) ?? (/^#[0-9a-f]{8}$/i.test(l.color) ? l.color.slice(0, 7) : "#000000")}
                     onChange={(e) => update(l.id, { color: e.target.value })}
                     aria-label={`Layer ${l.id} color`}
                     className="h-9 w-10 cursor-pointer rounded-md border border-border bg-background"
@@ -76,9 +78,10 @@ export default function TextShadowBuilder() {
                   <input
                     type="text"
                     value={l.color}
+                    maxLength={12}
                     onChange={(e) => update(l.id, { color: e.target.value })}
                     aria-label={`Layer ${l.id} color value`}
-                    className="w-32 rounded-md border border-border bg-background px-2 py-1.5 font-mono text-xs text-foreground outline-none focus:border-primary"
+                    className="min-w-0 flex-1 rounded-md border border-border bg-background px-2 py-1.5 font-mono text-xs text-foreground outline-none focus:border-primary"
                   />
                 </div>
               </div>
@@ -89,11 +92,14 @@ export default function TextShadowBuilder() {
           <Btn
             kind="ghost"
             onClick={() => setLayers((ls) => [...ls, { id: Math.max(0, ...ls.map((x) => x.id)) + 1, x: 0, y: 1, blur: 2, color: "#0f172a" }])}
+            disabled={layers.length >= 12}
             testid="add-layer"
           >
             Add layer
           </Btn>
         </div>
+        {!valid && <InputMessage>Use hexadecimal shadow colors with 3, 4, 6 or 8 digits, including the # sign.</InputMessage>}
+        {layers.length >= 12 && <InputMessage>Remove a layer before adding another.</InputMessage>}
         <ResBox>
           <Res name="layers" label="Layers" value={String(layers.length)} />
           <Res name="css-length" label="Declaration length" value={`${shadow.length} characters`} />
@@ -104,27 +110,20 @@ export default function TextShadowBuilder() {
         <Panel>
           <PanelTitle>Preview</PanelTitle>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Text</span>
-              <input
-                type="text"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
-              />
-            </label>
+            <TextInput name="text" label="Text" value={text} onChange={setText} />
             <SliderNum name="size" label="Font size" unit="px" value={size} onChange={setSize} min={16} max={96} step={1} />
           </div>
+          {!text.trim() && <InputMessage>Enter text to preview the shadow.</InputMessage>}
           <div
-            className="mt-4 flex min-h-[140px] items-center justify-center rounded-lg border border-border p-6"
+            className="mt-4 flex min-h-[140px] items-center justify-center rounded-lg border border-border p-3 sm:p-6"
             style={{ background: bg }}
           >
             <span
               style={{
                 fontSize: `${parseFloat(size) || 48}px`,
-                fontWeight: parseFloat(weight) || 700,
+                fontWeight: weight,
                 color: fg,
-                textShadow: shadow || "none",
+                textShadow: valid ? shadow || "none" : "none",
               }}
             >
               {text}
@@ -141,7 +140,7 @@ export default function TextShadowBuilder() {
             </label>
           </div>
         </Panel>
-        <CodeOut code={css} title="CSS" testid="text-shadow-css" />
+        {valid && <CodeOut code={css} title="CSS" testid="text-shadow-css" />}
       </div>
     </CalcLayout>
   );

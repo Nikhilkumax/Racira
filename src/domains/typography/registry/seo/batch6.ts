@@ -90,44 +90,44 @@ export const typographySeoBatch6: Record<string, ToolSeoEntry> = {
   },
 
   "text-gradient-maker": {
+    metaDescription: "Apply a two- or three-stop gradient to text with angle and size controls. Preview on white, compare worst stop contrast, and copy CSS with a solid fallback.",
+    privacy: "Colors, angles and sample text are combined into CSS locally. The preview uses a CSS gradient and does not send the specimen to an image service.",
     keywords: [
-      "text gradient maker",
-      "background-clip",
-      "gradient text",
-      "worst stop contrast",
+      "stop",
+      "gradient",
+      "contrast",
     ],
     intro:
-      "The text gradient maker builds gradient text the way CSS actually does it — a background image clipped to the letterforms with a transparent fill — and reports the contrast of the worst stop against the page. It also writes the fallback and the selection rule that gradient text needs.",
+      "Text Gradient Maker colors the inside of letters with a linear ramp. It shows the effect on a white preview and reports how the selected color stops compare with a size-sensitive contrast cutoff.",
     content:
-      "The text gradient maker assembles the three declarations that gradient text is made of, plus the two that keep it from failing: a background image, background-clip set to text, a transparent colour, a plain fallback colour and an explicit selection background.\n\nThe controls map onto the stops and the geometry of the ramp.\n\n- Two or three stops, chosen by a stop-count control, with a colour picker for each: from, an optional midpoint, and to.\n- An angle from 0 to 360 degrees, which decides the direction the ramp runs across the text.\n- A size from 18 to 140 pixels, since gradient text is a display treatment and rarely suits body copy.\n- A fallback colour, used by engines that cannot clip a background to text.\n\nThe generated block is worth reading line by line, because each part answers a specific failure. The clip property paints the ramp only where the letters are; the transparent colour lets the ramp show through; the plain colour before it means an engine without support paints solid text rather than nothing, and a support query then restores the transparent fill where clipping is available. The selection rule sets a background for highlighted text, which is the failure nobody notices until a reader drags across the heading and the text disappears because its fill is transparent.\n\nThe contrast half is the part that separates this from a colour picker. The tool converts each stop to a relative luminance and returns the contrast ratio of the worst stop against the surface, along with whether that ratio clears the three-to-one threshold for large text. Since a gradient's lightest stop is what a reader struggles with, the worst stop is the number that matters, and it is reported rather than averaged. The honest caveat is that the calculation assumes a white page background and evaluates the stops rather than the blended pixels between them: a two-stop ramp passes through intermediate colours, and one of those can be lighter than either endpoint. Where the treatment is used over an image or a photograph, the ratio here no longer describes what a reader sees.\n\nFive further limits shape where the treatment is safe to use.\n\n- The mid-stop control only appears in three-stop mode, so a two-stop ramp has no way to bias its own midpoint.\n- Both modes emit a linear gradient, so the stop-count control chooses how many colours the ramp passes through rather than the kind of ramp it is.\n- Nothing measures the gradient across multiple lines, and a ramp that reads well on one line can leave the last line of a wrapped heading entirely in its palest colour.\n- The worst stop contrast is evaluated at the stops rather than between them, so a blend that passes through a lighter colour than either endpoint can still fail on screen.\n- The fallback colour is a single value, so an engine without clipping gets flat text in the one colour chosen rather than an approximation of the ramp.\n\nTreat the effect as a display treatment for one or two lines, and keep the fallback colour close to the darkest stop so the unclipped version still reads.",
+      "CSS gradient text uses the text shape to clip a background image. Where the clipping and transparent fill are supported, the gradient colors are visible inside the letters. The apparent balance depends on the space available to the text. A short headline and a wrapped label may show different portions of the same ramp. Adjust Angle to change the direction of the blend and use the size control to see how the shape reads when letters occupy more or less of the available area.\n\nStop count chooses the controls you need. In Two stops, From and To represent the endpoints. The Via field becomes available with Three stops and represents the middle of the color ramp. Dark and light colors spread differently across the visible glyphs depending on angle and length. Use a deliberately chosen fallback color to keep the text legible in an environment without the clipping feature. The generated rule begins with this solid color, then uses a CSS feature query to apply the gradient treatment in supporting browsers. It sets selection colors separately.\n\nTry a high-contrast example with a two-stop ramp. Set From to #000000, To to #333333, Angle to 90 degrees and Size to 56px. The expression readout becomes linear-gradient(90deg in srgb, #000000, #333333). The lightest stop gives approximately 12.63:1 against white, so the stop check passes the large text cutoff of 3:1. Switch to Three stops and make Via white. Even though the endpoints remain dark, white against white drops the worst reported stop to 1:1 and fails the threshold. Comparing both cases demonstrates why all selected stops matter.\n\nThe stop check uses opaque colors and assumes the white background shown in the preview. For the explicit sRGB interpolation in the export, the least contrast against white occurs at a brightest stop. The CSS also gives an older syntax as a fallback where explicit sRGB interpolation is unavailable. Additional style rules, transparency, background changes and rendering can alter what readers perceive. The stop check is a color comparison under those assumptions, and it does not certify a finished page or test the fallback color.\n\nThe size cutoff treats the preview's 700-weight text as large from 18.66px, which means the 18px setting still uses the normal threshold. A small word can lose definition even where a numerical check passes because its strokes may reveal only a narrow portion of the gradient. Use the effect on the intended text and examine selected text and wrapping in the destination. A color treatment should serve the content even if the exact blend differs across layouts.",
     howTo: [
-      { step: "Enter the words and set the size, remembering that gradient fills suit display type rather than paragraphs." },
-      { step: "Choose two or three stops and an angle, watching the ramp in the preview rather than picking colours in the abstract." },
-      { step: "Read the worst stop contrast and the large-text verdict, and darken the lightest stop until it clears the threshold you need." },
-      { step: "Copy the CSS with the fallback colour and the selection rule intact, since both exist to cover a specific failure." },
+      { step: "Enter the text you want to style and select two or three stops. Pick colors for the active fields and rotate the angle." },
+      { step: "Choose the type size and a solid fallback. Review the preview and the reported contrast on white for the active stops." },
+      { step: "Copy the CSS and apply the gradient-text class to the text element. Check the effect with the destination background and rendering behavior." },
     ],
     whenToUse:
-      "Reach for it when a display heading wants colour that varies across the letters, when gradient text has already failed in one of the three predictable ways — no clip support, an invisible selection or a stop that is too light to read — or when the contrast of a gradient has to be checked rather than eyeballed. The worst-stop number is the one to quote. For flat coloured text the {{contrast-pairing-checker|contrast pairing checker}} is the dedicated check, the {{outlined-text-generator|outlined text generator}} and the {{shadow-text-generator|shadow text generator}} cover the other display treatments, and the {{type-scale-generator|type scale generator}} supplies the display sizes the effect is used at.",
+      "For an opaque text and background pair, run the {{contrast-text-checker|Contrast Text Checker}}. Use the {{text-shadow-builder|Text Shadow Builder}} when the styling belongs outside the glyphs.",
     faqs: [
       {
-        q: "How does gradient text work in CSS?",
-        a: "The gradient is set as a background image on the text element, the background is clipped to the letterforms with background-clip set to text, and the text colour is made transparent so the clipped background shows through. Without the transparent fill the letters paint over the gradient and nothing appears to change.",
+        q: "Why is Via disabled in the two-stop setting?",
+        a: "Only the endpoints contribute to the two-stop ramp. Select Three stops to use Via as a midpoint.",
       },
       {
-        q: "Why does the generated CSS include a plain colour as well?",
-        a: "Because the clip property is not universally available and a transparent fill with no clipping paints an invisible heading. The plain colour is declared first, so an engine that cannot clip renders solid text, and a support query then replaces it with the transparent fill only where clipping works.",
+        q: "Does the fallback color change the gradient on supported engines?",
+        a: "The color applies by default. Supporting engines show the clipped ramp after the feature query applies.",
       },
       {
-        q: "Why does selected gradient text disappear?",
-        a: "Because the fill is transparent, so the browser's selection highlight covers a colour that is not being painted, and inverting nothing leaves nothing. Declaring a background colour for the selection pseudo-element restores a visible highlight, which is why the generated block includes that rule rather than leaving it to chance.",
+        q: "Can the contrast readout use a dark background?",
+        a: "The readout assumes white. Test other rendering contexts separately before using the style over a dark surface.",
       },
       {
-        q: "What is the worst stop contrast and why not average it?",
-        a: "It is the contrast ratio of the palest stop against the surface, and it is the number a reader meets at the thin end of the ramp. Averaging the stops would hide exactly the failure that matters, since a gradient with three dark stops and one very light one still has a legibility problem where the light one lands.",
+        q: "What happens when From and To match?",
+        a: "A two-stop gradient with matching endpoints is effectively a single color where the gradient is visible.",
       },
       {
-        q: "Is the contrast check valid over an image?",
-        a: "No. The calculation assumes a flat white surface, so it describes text on a plain background only. Over a photograph the ratio changes with every pixel behind the letters, and the practical fix is a scrim or a solid panel rather than a different gradient.",
+        q: "Why does changing text length shift where the colors appear?",
+        a: "The gradient is drawn over the element's background area. A change in size or wrapping can reposition its visible portions.",
       },
     ],
   },
@@ -520,44 +520,44 @@ export const typographySeoBatch6: Record<string, ToolSeoEntry> = {
   },
 
   "table-of-contents-typesetter": {
+    metaDescription: "Typeset title and page-label pairs, switch leader and numbering styles, indent sub-entries, and copy matching HTML and CSS for a table of contents.",
+    privacy: "Your titles and page labels stay in the tab. The exported HTML is assembled locally and text supplied in the entries is escaped as text.",
     keywords: [
-      "table of contents typesetter",
-      "leader dots",
-      "tabular figures",
-      "page numbers",
+      "leader",
+      "page label",
+      "sub-entry",
     ],
     intro:
-      "The table of contents typesetter builds a contents list with real leader dots, which is the part of a contents page that is easiest to get wrong. The two portable techniques are a flex row with a dotted border and a gradient background with controllable dot spacing, and the tool writes both.",
+      "Table of Contents Typesetter turns entries from plain text into a styled contents block. It gives you control over page-label position, leader dots and indentation, and exports the HTML and CSS shown in the preview.",
     content:
-      "The table of contents typesetter takes one entry per line in a title and page format, then lays out the contents page with the leader style, the page number handling and the indents you choose, and exports the CSS.\n\n- Entries are typed one per line as a title, a vertical bar and a page number, and a line beginning with a space, a middle dot or a hyphen is treated as a sub-entry.\n- Three leader styles are available: a dotted border on a flexible row, a repeating gradient with controllable dot spacing, and no leaders at all.\n- Page numbers can be right-aligned with leaders leading to them, placed before the title, or omitted entirely.\n- Leader gap runs from 2px to 16px, dot size from 1px to 4px and the sub-entry indent from 0 to 4rem.\n- The entry table reports the title, the page, whether the line was read as top level or a sub-entry, and how the page numbers are being handled.\n\nThe two leader techniques are not equivalent. A dotted border on a flexible row is the simplest and renders uniformly, but the dots are drawn by the browser's border style, so their size and spacing are not really controllable and they sit slightly above the baseline. The gradient approach draws each dot as a radial gradient tile, with the background size set to the gap plus the dot size and the repeat set to horizontal, which gives exact control over both the spacing and the diameter at the cost of a background image that has to be positioned to sit on the baseline. The numbers are set with tabular figures so the digits line up in a column, which is what lets a reader scan page numbers rather than read them, and sub-entries are marked by indentation and a slight reduction in opacity rather than by a smaller size, so the hierarchy is positional.\n\n- Level detection is a heuristic on the first character of the line, so a sub-entry has to be typed with a leading space, dot or hyphen to be treated as one.\n- Page numbers are entered by hand. Nothing counts pages or derives them from a document.\n- The left-numbered style puts the page before the title and has no leaders at all, since leaders only make sense when the number is at the end of the row.\n- Only two levels exist, top level and sub-entry, so a third level has to be built by editing the exported CSS.\n- Gradient dots are a background rather than real glyphs, so they do not appear if backgrounds are disabled when printing.\n\nUse it when a contents page is being set by hand, when a generated contents list has to be restyled to match a printed book, or when leader dots are being argued about and both techniques need comparing on the same entries. Where the contents list sits in the page geometry, the book interior layout preview gives the text block it has to fit and the running head planner settles whether the contents pages carry a head at all.",
+      "A contents page needs a reader to match the title at one side with a page label farther along the same line. Leader dots fill that distance without repeating ordinary period characters. Using layout and styling for the leader makes it expand or shrink with the available width and keeps decorative dots out of the entry's text. This tool offers a dotted border, a repeating radial-gradient leader and an option to leave the space blank. The exported leader span is decorative and hidden from assistive technology.\n\nEnter a title, a vertical bar and a page label on each line of the entries field. A page label can be a short value such as 12, iv or A-3, with no embedded whitespace. The last bar acts as the separator, so a title may itself contain a bar. A line that is indented with spaces or a tab is recognized as a sub-entry. Top level only hides those rows. Indent sub-entries includes them with the selected inset. The Sub indent control determines how far those lines move relative to top-level items. Heading labels the contents block separately from its entries.\n\nFor a worked example, paste “Introduction | vii” on one line, “Chapter One | 12” on the next, and an indented “Methods | 14” on the third. Set Sub-entries to Indent sub-entries, Sub indent to 1.25rem, Page numbers to right aligned, Leader style to dotted, and Dot size to 2px. The preview shows three entries in that order and the Methods line receives the inset. The output adds a class called sub to that row, includes decorative leader spans ahead of the page labels, and sets a 2px dotted bottom border. Choose Top level only and the Methods entry drops out of both the preview and the export.\n\nLeader gap changes the spacing between the flex items. For gradient dots it also contributes to the repeated dot interval alongside the chosen dot size. Dot size affects the border or gradient depending on the style. Left numbering puts page labels before the title without leaders, and Omitted produces titles alone. If you use leaders for print, test with the font and page measure that will be used in the final publication. Different browser and print settings can render the dotted pattern differently.\n\nThe table shows how the editor understands the input before it generates markup. If it flags a line, check the separator, title and page label. Use up to one hundred entries per block. The output preserves entered page labels and does not calculate pagination from a manuscript. Update those labels when actual pages change and connect entries to real hyperlinks yourself if the block is intended as web navigation.",
     howTo: [
-      { step: "Type the entries one per line as title, a vertical bar and the page number, prefixing sub-entries with a dash or a middle dot." },
-      { step: "Choose the leader style and the page number handling, and set the leader gap, the dot size and the sub-entry indent." },
-      { step: "Check the entry table to confirm which lines were read as sub-entries, since the level comes from the first character of the line." },
-      { step: "Copy the generated CSS, which carries the flex row, the leader technique and the tabular figures for the numbers." },
+      { step: "Enter a heading and add one title and page label per line. Indent lines that belong under another entry." },
+      { step: "Choose whether to show sub-entries and where page labels go. For right numbering, compare leader styles and adjust gap and dot size." },
+      { step: "Review the preview and entry table, then copy both HTML and CSS. Keep the page labels current as the publication changes." },
     ],
     whenToUse:
-      "Reach for it when a contents page is being set and the leader dots need to match a house style, when a contents list generated by another system has to be restyled, or when both leader techniques need comparing before one is chosen. Where the page it sits on is being planned, the {{book-interior-layout-preview|book interior layout preview}} supplies the geometry, the {{index-page-layout-preview|index page layout preview}} does the equivalent job for the index, and the {{running-head-planner|running head planner}} covers the head the contents pages carry.",
+      "Use the {{baseline-grid-calculator|Baseline Grid Calculator}} if you want the contents to use the same spacing rhythm as the publication. The {{type-scale-generator|Type Scale Generator}} can supply consistent sizes for front-matter and chapter headings. The {{drop-cap-generator|Drop Cap Generator}} can style the opening paragraph of the chapters that those entries describe.",
     faqs: [
       {
-        q: "Which leader technique should I ship?",
-        a: "The dotted border is simpler and needs no background, which suits most projects and prints reliably. The gradient version gives exact control over dot spacing and diameter, which is what a house style with a specified leader demands. If neither is critical, the border is the safer choice because it does not depend on background printing.",
+        q: "Can I label preliminary pages with roman numerals?",
+        a: "The page label is a short piece of text, so values such as vii are allowed.",
       },
       {
-        q: "Why are tabular figures needed for page numbers?",
-        a: "Because proportional digits have different widths, so a column of page numbers does not line up and the reader has to read each number rather than scan the column. Tabular figures give every digit the same width, which aligns the ones, tens and hundreds columns. The same setting is what keeps numbers from shifting as they change in a table.",
+        q: "Does a hyphen at the beginning indent an entry?",
+        a: "Whitespace at the beginning makes a sub-entry. A hyphen can remain part of an ordinary title.",
       },
       {
-        q: "How are sub-entries detected?",
-        a: "From the first character of the line. A line beginning with a space, a middle dot or a hyphen is treated as a sub-entry and gets the indent; anything else is top level. That is a heuristic rather than a parse, which is why the entry table shows the level it decided on so a misread line can be spotted before the CSS is copied.",
+        q: "How can I omit page labels in the resulting layout?",
+        a: "Select Omitted in Page numbers. The source rows still need labels so a later switch can restore them.",
       },
       {
-        q: "Can I have three levels of entry?",
-        a: "Not directly. The tool models a top level and one level of sub-entry, which covers most contents pages. A third level has to be added by editing the exported CSS, where the structure is a flex row per entry and an indent rule per level, so adding a further class is a small change rather than a rewrite.",
+        q: "Why are the dots absent when numbers are on the left?",
+        a: "Leaders fill the distance between a title and a right-side label. Left numbering keeps the label with the start of the row.",
       },
       {
-        q: "Why does the dotted border sit slightly high?",
-        a: "Because a border is drawn at the edge of the box rather than on the baseline, so the dots appear a little above where they would sit if they were type. The generated CSS compensates with a small upward transform on the leader element, which is why the value is written explicitly rather than left out.",
+        q: "Does the HTML include links to my chapters?",
+        a: "It supplies text rows and styling hooks. Connect the entries to your chapter destinations in the consuming document.",
       },
     ],
   },

@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CopyBtn, Panel, PanelTitle, RefTable, Sel, TextInput } from "../ui";
+import { CopyBtn, Panel, PanelTitle, RefTable, Sel, TextInput, InputMessage, Btn } from "../ui";
 
 interface Group {
   name: string;
   chars: { ch: string; name: string; entity?: string }[];
 }
 
-const GROUPS: Group[] = [
+export const GROUPS: Group[] = [
   {
     name: "Typography punctuation",
     chars: [
@@ -50,7 +50,7 @@ const GROUPS: Group[] = [
       { ch: "≈", name: "Almost equal", entity: "&asymp; / &#8776;" },
       { ch: "≠", name: "Not equal", entity: "&ne; / &#8800;" },
       { ch: "µ", name: "Micro sign", entity: "&micro; / &#181;" },
-      { ch: "Ω", name: "Ohm sign", entity: "&Omega; / &#937;" },
+      { ch: "Ω", name: "Greek capital omega (ohms)", entity: "&Omega; / &#937;" },
       { ch: "€", name: "Euro", entity: "&euro; / &#8364;" },
     ],
   },
@@ -86,7 +86,7 @@ export default function SpecialCharacterPicker() {
     : active.chars;
 
   const all = GROUPS.flatMap((g) => g.chars);
-  const readout = [custom, ...filtered.map((c) => c.ch)].join("");
+
 
   return (
     <div className="space-y-4">
@@ -104,24 +104,29 @@ export default function SpecialCharacterPicker() {
           <TextInput name="custom" label="Build a string" value={custom} onChange={setCustom} placeholder="type here…" />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <CopyBtn text={readout} label="Copy string" testid="special-copy" />
+          <CopyBtn text={custom} label="Copy string" testid="special-copy" />
+          <Btn kind="ghost" disabled={!custom} onClick={() => setCustom("")}>Clear string</Btn>
           <span className="text-xs text-muted-foreground">
             {all.length} characters catalogued · {filtered.length} shown
           </span>
         </div>
         <div className="mt-3 rounded-lg border border-border bg-background p-3 font-mono text-sm break-all text-foreground" data-testid="special-readout">
-          {readout || "(nothing selected)"}
+          {custom || "Add characters or type a string."}
         </div>
       </Panel>
 
       <Panel>
         <PanelTitle>{group}</PanelTitle>
+        {!filtered.length && <InputMessage>No characters in this group match the filter.</InputMessage>}
+        {custom.length >= 2000 && <InputMessage>Clear or shorten the string before adding more characters.</InputMessage>}
         <RefTable
           cols={["", "Character", "Name", "HTML entity / numeric", ""]}
           rows={filtered.map((c) => [
             <button
               key="add"
               type="button"
+              disabled={custom.length + c.ch.length > 2000}
+              aria-label={`Add ${c.name}`}
               onClick={() => setCustom((v) => v + c.ch)}
               className="rounded border border-border px-2 py-1 text-xs hover:bg-accent"
             >
@@ -137,7 +142,7 @@ export default function SpecialCharacterPicker() {
             <CopyBtn key="copy" text={c.ch} label="Copy" />,
           ])}
           minWidth={520}
-          note="Pick inserts into the string above; Copy copies that single character to the clipboard."
+          note="Add appends to the string above; Copy copies that single character to the clipboard."
         />
       </Panel>
     </div>

@@ -2,8 +2,9 @@
 import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
-import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmtTrim } from "../ui";
-import { contrastRatio, normalizeHex, parseHex, ratioVerdict, relativeLuminance, toHex } from "../color";
+import { isLargeText, numberInRange } from "../calculations";
+import { InputMessage, CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmtTrim } from "../ui";
+import { contrastRatio, normalizeHex, parseHex, ratioVerdict, relativeLuminance } from "../color";
 
 /**
  * Contrast Text Checker — WCAG 2.x contrast for one text/background pair.
@@ -18,11 +19,11 @@ export default function ContrastTextChecker() {
 
   const fgRgb = parseHex(fg);
   const bgRgb = parseHex(bg);
-  const px = parseFloat(size) || 0;
+  const px = numberInRange(size, 1, 512);
   const wt = parseFloat(weight) || 400;
-  const large = px >= 24 || (px >= 18.66 && wt >= 700);
+  const large = isLargeText(px, wt);
   const ratio = fgRgb && bgRgb ? contrastRatio(fgRgb, bgRgb) : NaN;
-  const verdicts = Number.isFinite(ratio) ? ratioVerdict(ratio, large) : [];
+  const verdicts = Number.isFinite(ratio) && Number.isFinite(px) ? ratioVerdict(ratio, large) : [];
 
   const fgNorm = normalizeHex(fg);
   const bgNorm = normalizeHex(bg);
@@ -47,7 +48,7 @@ export default function ContrastTextChecker() {
                 type="text"
                 value={fg}
                 onChange={(e) => setFg(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-primary"
               />
             </div>
           </label>
@@ -66,7 +67,7 @@ export default function ContrastTextChecker() {
                 type="text"
                 value={bg}
                 onChange={(e) => setBg(e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-primary"
               />
             </div>
           </label>
@@ -79,9 +80,10 @@ export default function ContrastTextChecker() {
             options={[300, 400, 500, 600, 700, 800].map((x) => ({ value: String(x), label: String(x) }))}
           />
         </FormGrid>
+        {(!fgNorm || !bgNorm || !Number.isFinite(px)) && <InputMessage>Enter three- or six-digit hexadecimal colors and a font size from 1 to 512px.</InputMessage>}
         <ResBox>
           <Res name="ratio" label="Contrast ratio" value={Number.isFinite(ratio) ? `${formatContrastRatio(ratio)} : 1` : "—"} />
-          <Res name="size" label="Text classification" value={large ? "Large text" : "Normal text"} />
+          <Res name="size" label="Text classification" value={!Number.isFinite(px) ? "—" : large ? "Large text" : "Normal text"} />
           <Res
             name="lum"
             label="Relative luminance"
@@ -103,8 +105,8 @@ export default function ContrastTextChecker() {
           className="rounded-lg border border-border p-6"
           style={{ background: bgNorm ?? "#ffffff", color: fgNorm ?? "#000000" }}
         >
-          <p style={{ fontSize: `${px || 16}px`, fontWeight: wt, lineHeight: 1.5 }}>{sample}</p>
-          <p className="mt-3 opacity-80" style={{ fontSize: `${Math.max(11, (px || 16) * 0.75)}px` }}>
+          <p style={{ fontSize: `${Number.isFinite(px) ? px : 16}px`, fontWeight: wt, lineHeight: 1.5 }}>{sample.trim() || "Enter sample text to preview."}</p>
+          <p className="mt-3" style={{ fontSize: `${Math.max(11, (Number.isFinite(px) ? px : 16) * 0.75)}px` }}>
             Secondary line at 75% of the sample size — small text is where contrast failures show first.
           </p>
         </div>
@@ -113,15 +115,15 @@ export default function ContrastTextChecker() {
             <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Sample text</span>
             <input
               type="text"
+              maxLength={2000}
               value={sample}
               onChange={(e) => setSample(e.target.value)}
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
+              className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
             />
           </label>
         </div>
         <div className="mt-3 rounded-lg border border-border bg-card/40 p-3 font-mono text-xs text-muted-foreground">
-          {fgNorm ?? "invalid"} on {bgNorm ?? "invalid"} · {Number.isFinite(ratio) ? `${formatContrastRatio(ratio)}:1` : "—"} ·{" "}
-          {toHex(fgRgb ?? { r: 0, g: 0, b: 0 })} / {toHex(bgRgb ?? { r: 255, g: 255, b: 255 })}
+          {fgNorm ?? "invalid"} on {bgNorm ?? "invalid"} · {Number.isFinite(ratio) ? `${formatContrastRatio(ratio)}:1` : "—"}
         </div>
       </Panel>
     </CalcLayout>

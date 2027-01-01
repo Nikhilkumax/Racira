@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, FormGrid, Num, Panel, PanelTitle, RefTable, Res, ResBox, fmtTrim } from "../ui";
+import { fluidSize, scaleSize, numberInRange } from "../calculations";
+import { InputMessage, CalcLayout, CodeOut, FormGrid, Num, Panel, PanelTitle, RefTable, Res, ResBox, fmtTrim } from "../ui";
 
 /**
  * Fluid Type Scale Builder — turns a min/max design pair into clamp() CSS.
@@ -12,16 +13,8 @@ import { CalcLayout, CodeOut, FormGrid, Num, Panel, PanelTitle, RefTable, Res, R
  *   clamp      = clamp(minSize, preferred, maxSize)
  *
  * The whole scale is derived by multiplying the body min/max by the ratio, so
- * every step shares one viewport range and one slope.
+ * every step shares one viewport range.
  */
-const RATIOS = [
-  { value: "1.125", label: "1.125 — Major second" },
-  { value: "1.2", label: "1.200 — Minor third" },
-  { value: "1.25", label: "1.250 — Major third" },
-  { value: "1.333", label: "1.333 — Perfect fourth" },
-  { value: "1.5", label: "1.500 — Perfect fifth" },
-];
-
 const STEPS = [
   { key: "h1", label: "h1", step: 3 },
   { key: "h2", label: "h2", step: 2 },
@@ -38,27 +31,22 @@ export default function FluidTypeScaleBuilder() {
   const [root, setRoot] = useState("16");
   const [ratio, setRatio] = useState("1.25");
 
-  const vMin = parseFloat(minVw);
-  const vMax = parseFloat(maxVw);
-  const sMin = parseFloat(minSize);
-  const sMax = parseFloat(maxSize);
-  const r = parseFloat(root) || 16;
-  const q = parseFloat(ratio);
-  const valid = [vMin, vMax, sMin, sMax, r, q].every(Number.isFinite) && vMax > vMin && sMax > sMin && sMin > 0;
-
-  const slopePx = valid ? (sMax - sMin) / (vMax - vMin) : NaN;
-  const interceptPx = valid ? sMin - slopePx * vMin : NaN;
-  const preferredVw = valid ? slopePx * 100 : NaN;
-
-  const clampFor = (sizeMin: number, sizeMax: number) => {
-    const slope = (sizeMax - sizeMin) / (vMax - vMin);
-    const intercept = sizeMin - slope * vMin;
-    return `clamp(${fmtTrim(sizeMin / r, 4)}rem, ${fmtTrim(intercept / r, 4)}rem + ${fmtTrim(slope * 100, 4)}vw, ${fmtTrim(sizeMax / r, 4)}rem)`;
-  };
+  const vMin = numberInRange(minVw, 1, 10000);
+  const vMax = numberInRange(maxVw, 1, 10000);
+  const sMin = numberInRange(minSize, 1, 512);
+  const sMax = numberInRange(maxSize, 1, 512);
+  const r = numberInRange(root, 1, 128);
+  const q = numberInRange(ratio, 1, 2);
+  const body = fluidSize(sMin, sMax, vMin, vMax, r);
+  const valid = body !== null && Number.isFinite(q);
+  const slopePx = body?.slope ?? NaN;
+  const interceptPx = body?.intercept ?? NaN;
+  const preferredVw = slopePx * 100;
+  const clampFor = (sizeMin: number, sizeMax: number) => fluidSize(sizeMin, sizeMax, vMin, vMax, r)?.rem ?? "";
 
   const rows = STEPS.map(({ label, step }) => {
-    const lo = valid ? sMin * q ** step : NaN;
-    const hi = valid ? sMax * q ** step : NaN;
+    const lo = valid ? scaleSize(sMin, q, step) : NaN;
+    const hi = valid ? scaleSize(sMax, q, step) : NaN;
     return [
       label,
       valid ? `${fmtTrim(lo, 2)} – ${fmtTrim(hi, 2)}px` : "—",
@@ -71,8 +59,8 @@ export default function FluidTypeScaleBuilder() {
     ? [
         ":root {",
         ...STEPS.map(({ key, step }) => {
-          const lo = sMin * q ** step;
-          const hi = sMax * q ** step;
+          const lo = scaleSize(sMin, q, step);
+          const hi = scaleSize(sMax, q, step);
           return `  --font-size-${key}: ${clampFor(lo, hi)};`;
         }),
         "}",
@@ -93,10 +81,11 @@ export default function FluidTypeScaleBuilder() {
           <Num name="root" label="Root size" unit="px" value={root} onChange={setRoot} />
           <Num name="ratio" label="Scale ratio" value={ratio} onChange={setRatio} step={0.001} />
         </FormGrid>
+        {!valid && <InputMessage>Use sizes from 1 to 512px in ascending order, viewport widths from 1 to 10,000px at least 1px apart, a root from 1 to 128px, and a ratio from 1 to 2.</InputMessage>}
         <ResBox>
-          <Res name="slope" label="Slope" value={valid ? `${fmtTrim(preferredVw, 4)}vw per 100vw (${fmtTrim(slopePx, 5)} px/px)` : "—"} />
+          <Res name="slope" label="Slope" value={valid ? `${fmtTrim(preferredVw, 4)}vw coefficient (${fmtTrim(slopePx, 5)} px/px)` : "—"} />
           <Res name="intercept" label="Intercept" value={valid ? `${fmtTrim(interceptPx, 4)}px` : "—"} />
-          <Res name="pref" label="Preferred term" value={valid ? `${fmtTrim(interceptPx / r, 4)}rem + ${fmtTrim(preferredVw, 4)}vw` : "—"} />
+          <Res name="pref" label="Preferred term" value={valid ? body.preferred : "—"} />
         </ResBox>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           The preferred term is the straight line through your two design points: below the min viewport the font pins to the
@@ -111,10 +100,10 @@ export default function FluidTypeScaleBuilder() {
             cols={["Role", "Size range", "Step", "clamp()"]}
             rows={rows}
             minWidth={560}
-            note="Every step is the body pair multiplied by ratio^step — one slope, one viewport range."
+            note="Every step is the body pair multiplied by ratio^step — each role has its own slope over the same viewport range."
           />
         </Panel>
-        <CodeOut code={css || "/* enter a valid viewport/size pair */"} title="CSS variables" testid="fluid-scale-css" />
+        {valid && <CodeOut code={css} title="CSS variables" testid="fluid-scale-css" />}
       </div>
     </CalcLayout>
   );

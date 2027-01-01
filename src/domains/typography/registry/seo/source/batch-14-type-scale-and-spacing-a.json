@@ -1,41 +1,41 @@
 [
   {
     "slug": "baseline-grid-calculator",
+    "metaDescription": "Calculate a baseline spacing unit from body size and leading, fit a heading to whole rows, and export line-height and spacing tokens in CSS.",
     "keywords": [
-      "baseline grid calculator",
       "baseline unit",
-      "snapped line-height",
-      "spacing steps"
+      "line box",
+      "spacing"
     ],
-    "intro": "The baseline grid calculator derives the one number a vertical grid is built from — the body size times the body line-height — and then reports what a heading has to do to sit on it. The answer is usually a line-height that is a shade off the design value.",
-    "content": "The baseline grid calculator takes five numbers and returns the grid they imply. The baseline unit is the body font size multiplied by the body line-height: a 16px body at 1.5 gives a 24px unit, which is the distance between two baseline stripes and the module every other line box has to be a whole multiple of.\n\nFour values describe the grid, plus a root size for the rem conversions.\n\n- Body font size and body line-height, which together produce the baseline unit in pixels and in rem.\n- Heading font size and heading line-height, which give the heading's natural line box — the measurement that almost never lands on the grid.\n- Root size, so the unit and the spacing steps are expressed in the rem values a page actually uses.\n- The row count, which is the natural box divided by the unit and rounded to a whole number of rows with a floor of one.\n- The snapped line-height, which is that row count multiplied back by the unit and divided by the heading size, ready to paste.\n\nThe arithmetic is the interesting part. A 40px heading at a line-height of 1.2 has a 48px box; against a 24px unit that is exactly two rows, so the snapped value is unchanged and the heading was already on the grid. Change the unit to 20px and the same heading wants 48 divided by 20, which rounds to two rows — 40px, a snapped line-height of 1.0 — and the heading now sits on the grid with visibly tighter leading. The panel's own note says the box is rounded up to whole rows, while the arithmetic rounds to nearest with a one-row floor, so a box that falls just under a multiple can be pulled down as easily as up. That is worth knowing when the result looks tighter than expected rather than looser.\n\nThe output is a small stylesheet rather than a single number. It declares the baseline unit and the root size on the root element, sets the body rule with the unit as a comment, and gives the heading a snapped line-height with margins of two units above and one below. A spacing table then lists the first eight multiples of the unit in pixels and rem with a token name for each, which is how padding and margins inside the block stay on the grid instead of being chosen by eye.\n\nFour caveats apply before the stylesheet is pasted into a project.\n\n- The grid is only as good as the body rule typed into it, so a site whose real body size differs from the entered value has a grid that describes nothing.\n- Only one heading is snapped, so a full hierarchy needs the arithmetic repeated per level or a tool that handles the ladder.\n- Rounding changes the leading, which makes the heading's line-height a grid decision rather than a purely typographic one.\n- The unit is derived from the body rule alone, so a page whose body text changes size on a narrow screen has a second grid that these numbers do not describe.\n\nUse it when a page has begun to drift vertically, when a heading looks correct in isolation and wrong in the middle of a section, or when a spacing scale needs to be derived from the text rather than invented separately.",
+    "intro": "The Baseline Grid Calculator plans vertical spacing by turning the body line box into a repeatable unit. It shows how many units a heading needs before giving you CSS and eight spacing increments.",
+    "content": "A baseline grid is a way to keep successive regions of a composition in a consistent vertical rhythm. Start with a body font size and a unitless line-height. Multiplying them gives the height of one body line box, which is the baseline unit used here. It can also be used as the increment for padding or margins. Think of the unit as the vertical distance between repeated body lines. Exactly where the glyph baseline lands within the box still depends on the font and the surrounding layout.\n\nThe heading inputs describe the size and line height you would use if there were no grid. The calculator first finds the natural heading line box. If that box is not a whole multiple of the body unit, it rounds upward to the next row. The snapped unitless line-height divides the resulting box by the heading font size. In effect you reserve space for the natural line box within an integer number of grid rows. The approach can increase the line height, especially when a natural value is just past a multiple.\n\nFor example, use the defaults of 16px body size and 1.5 body line-height. The baseline unit is 24px or 1.5rem at the 16px root size. A 40px heading with line-height 1.2 has a natural box of 48px, so the tool uses exactly two rows and returns 1.2. Change Heading line-height to 1.3, leaving the heading size fixed. The heading now requires 52px before snapping, which goes up to 72px across three rows. The new heading line-height is 1.8. The first four spacing values are 24, 48, 72 and 96px in either case.\n\nThe exported CSS sets the body and h1 font sizes and line heights and includes eight spacing custom properties. It applies a two-unit starting margin and a one-unit ending margin to the heading as an example. In a real page, check how the heading margins interact with margins on neighboring blocks. Margins can collapse in ordinary flow, and borders, images or form controls also contribute to where the next line begins. Matching every value to the same token can still be helpful even where an element doesn't contain any text.\n\nA baseline grid does more for consistent spacing when readers can comfortably read the content at the chosen leading. A tight grid should leave room for accents and descenders and for wrapped headings. The math cannot inspect font metrics, prove that the glyph baselines line up, or predict the height of an arbitrary page component. Compare the suggested leading in the actual layout and account for font substitution and changes in wrapping when using it on screen.",
     "howTo": [
-      { "step": "Enter the body size and line-height first, since those two produce the baseline unit everything else is measured against." },
-      { "step": "Read the unit in both pixels and rem, and check the rem figure against the root size the project actually sets." },
-      { "step": "Enter the heading values and compare the natural line box with the snapped box to see how far off the grid it was." },
-      { "step": "Copy the stylesheet and the spacing steps together, so margins inside the block use the same module as the line boxes." }
+      "Enter the body size and a unitless body line-height that feels appropriate for your paragraphs.",
+      "Enter the heading size and desired heading leading, then check its natural and snapped line boxes side by side.",
+      "Set your root size for the rem readouts. Copy Grid CSS and adapt the spacing variables to the blocks of your document."
     ],
-    "whenToUse": "Reach for it when a section drifts vertically as it is scrolled, when a heading sits on the grid in one size and breaks it in another, or when a spacing scale has to come out of the type rather than from a separate number someone chose once. The unit is the load-bearing idea. For the size ladder above the body, the {{type-scale-generator|type scale generator}} and the {{modular-scale-calculator|modular scale calculator}} produce the steps, and the {{vertical-rhythm-builder|vertical rhythm builder}} reports the snap error across a whole scale rather than one heading.",
+    "whenToUse": "Use the {{type-scale-generator|Type Scale Generator}} to select sizes for several roles. The {{text-column-layout-builder|Text Column Layout Builder}} helps assess how the same leading works in constrained reading columns. Use the {{table-of-contents-typesetter|Table of Contents Typesetter}} to lay out the chapter labels and page numbers alongside the same spacing rhythm.",
+    "privacy": "The calculator processes size and spacing values in the browser. It exports CSS text and has no project upload or cloud save.",
     "faqs": [
       {
-        "q": "How is the baseline unit calculated?",
-        "a": "It is the body font size multiplied by the body line-height. A 16px body at 1.5 gives a 24px unit, and that number becomes the module: line boxes should be whole multiples of it, and so should the vertical margins between blocks if the rhythm is to hold down the page."
+        "q": "Will changing the root size change the heading rows?",
+        "a": "The grid is calculated in pixels first. Root size changes the rem equivalents displayed by the tool."
       },
       {
-        "q": "Why does the snapped line-height differ from the one I typed?",
-        "a": "Because the heading's natural line box is rarely a whole number of baseline units. The box is divided by the unit, rounded to a row count, multiplied back, and divided by the font size again. The result is a line-height that places the heading's baselines on the stripes at the cost of a fractionally different leading."
+        "q": "Why do some headings need an extra row for a small change?",
+        "a": "The calculator rounds the desired line box upward to keep at least the requested clearance."
       },
       {
-        "q": "Does the tool round the box up or to the nearest row?",
-        "a": "The arithmetic rounds to the nearest row with a minimum of one, while the explanatory note on the panel describes rounding up. In practice a box just under a multiple can therefore be pulled down rather than up, which is the case to look at when the snapped leading reads tighter than the entered value suggested."
+        "q": "Does the tool know my font's baseline offset?",
+        "a": "It uses font size and line height. Those two inputs alone cannot identify the baseline offset inside the box."
       },
       {
-        "q": "Should every heading be snapped to the grid?",
-        "a": "Large display headings can be left off it, since a two-line hero rarely sits beside body copy closely enough for the drift to show. The headings that matter are the ones inside running content — h2, h3 and anything with text above and below it — because that is where a misaligned baseline is visible."
+        "q": "How should I interpret an exact multiple?",
+        "a": "A 48px heading box on a 24px grid occupies two rows without needing an increase."
       },
       {
-        "q": "What are the spacing steps for?",
-        "a": "They are the first eight multiples of the baseline unit, given in pixels and rem with a token name each. Using them for padding and margins keeps the spaces between blocks in the same rhythm as the lines inside them, which is the half of a vertical grid that a line-height calculation alone does not cover."
+        "q": "Where can I use the exported spacing steps?",
+        "a": "The variables can set margins, padding or gaps whenever a whole multiple of the body unit makes sense."
       }
     ]
   },

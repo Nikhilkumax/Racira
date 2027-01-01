@@ -22,6 +22,7 @@
  * Wired into `prebuild` in package.json.
  */
 import fs from "node:fs";
+import { publicTypographySlugs, validatePublicTypographyGuide } from "./typography-public-seo.mjs";
 import path from "node:path";
 import ts from "typescript";
 
@@ -155,7 +156,8 @@ for (const slug of LOCKED_SEO_SLUGS) {
 
   const content = seo.content || "";
   const count = words(content).length;
-  if (count < MIN_WORDS) errors.push(`${slug}: content is ${count} words (min ${MIN_WORDS}).`);
+  if (publicTypographySlugs.has(slug)) validatePublicTypographyGuide(slug, seo, errors);
+  if (!publicTypographySlugs.has(slug) && count < MIN_WORDS) errors.push(`${slug}: content is ${count} words (min ${MIN_WORDS}).`);
   if (count > MAX_WORDS) errors.push(`${slug}: content is ${count} words (max ${MAX_WORDS}).`);
 
   // Guard against over-escaped paragraph separators. A content string written as
@@ -194,7 +196,7 @@ for (const slug of LOCKED_SEO_SLUGS) {
   }
   for (const [, linkSlug] of links) {
     const target = linkSlug.trim();
-    if (!liveSlugs.has(target)) errors.push(`${slug}: whenToUse links "${target}", which is not live.`);
+    if (!liveSlugs.has(target) || (publicTypographySlugs.has(slug) && !publicTypographySlugs.has(target))) errors.push(`${slug}: whenToUse links "${target}", which is not live.`);
     if (target === slug) errors.push(`${slug}: whenToUse links itself.`);
   }
 }
@@ -234,6 +236,10 @@ if (process.argv.includes("--report")) {
   }
 }
 
+for (const slug of publicTypographySlugs) {
+  if (!getToolSeo(slug)) errors.push(slug + ": missing rendered guide");
+}
+
 if (errors.length) {
   console.error(`\n\u2717 validate-typography-seo failed with ${errors.length} problem(s):`);
   for (const e of errors) console.error(`   - ${e}`);
@@ -245,9 +251,9 @@ const counts = LOCKED_SEO_SLUGS.map((s) => words((getToolSeo(s) || {}).content |
   (a, b) => a - b,
 );
 console.log(
-  `\u2713 validate-typography-seo: ${LOCKED_SEO_SLUGS.length}/${SEO_SLUGS.length} authored entry(ies) render ` +
+  `\u2713 validate-typography-seo: ${LOCKED_SEO_SLUGS.length}/${SEO_SLUGS.length} locked guide(s) in the registry ` +
     (counts.length
-      ? `(words ${counts[0]}-${counts[counts.length - 1]}, band ${MIN_WORDS}-${MAX_WORDS}, keywords present, no >90% duplicates). `
+      ? `(words ${counts[0]}-${counts[counts.length - 1]}, public guide text 550–900 words including steps, related copy and questions, keywords present, no >90% duplicates). `
       : "(none yet — no content is rendered for this domain). ") +
     `Migration backlog: ${LEGACY_SEO_SLUGS.length} legacy entry(ies) not rendered.`,
 );

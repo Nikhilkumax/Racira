@@ -37,6 +37,7 @@ interface CategorySearchProps {
   registry: ToolResult[];
   align?: "start" | "center";
   maxResults?: number;
+  trackQuery?: boolean;
 }
 
 const formatCategory = (cat: string) => {
@@ -45,7 +46,7 @@ const formatCategory = (cat: string) => {
   return cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
 };
 
-export const CategorySearch = ({ categorySlug, placeholder, registry, align = "center", maxResults = 10 }: CategorySearchProps) => {
+export const CategorySearch = ({ categorySlug, placeholder, registry, align = "center", maxResults = 10, trackQuery = true }: CategorySearchProps) => {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -103,13 +104,13 @@ export const CategorySearch = ({ categorySlug, placeholder, registry, align = "c
     : [];
 
   useEffect(() => {
-    if (open && normalizedQuery.length >= 1) {
+    if (trackQuery && open && normalizedQuery.length >= 1) {
       const timer = setTimeout(() => {
         trackSearchImpression(query, results.length);
       }, 500);
       return () => clearTimeout(timer);
     }
-  }, [query, open, results.length, normalizedQuery.length, liveRegistry.length]);
+  }, [trackQuery, query, open, results.length, normalizedQuery.length]);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -194,7 +195,7 @@ export const CategorySearch = ({ categorySlug, placeholder, registry, align = "c
       )}
 
       {open && normalizedQuery.length >= 1 && results.length === 0 && (
-        <div className="absolute z-50 top-full mt-1.5 w-full rounded-lg border border-border bg-card shadow-lg p-4 text-center text-sm text-muted-foreground">
+        <div className="absolute z-50 top-full mt-1.5 w-full rounded-lg border border-border bg-card shadow-lg p-4 text-center text-sm text-muted-foreground [overflow-wrap:anywhere]">
           No tools found for "{query}"
         </div>
       )}

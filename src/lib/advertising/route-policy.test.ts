@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { TYPOGRAPHY_ALLOWLIST } from "@/domains/typography/allowlist";
 import { isAdvertisingRoute } from "./route-policy";
 
 test("published Finance article and populated topic pages are eligible", () => {
@@ -50,5 +51,17 @@ test("meta mode verifies ownership on the homepage alone and exits before the ad
   assert.match(home, /NEXT_PUBLIC_ADSENSE_VERIFY === "meta" \? \{ other: \{ "google-adsense-account": ADSENSE_CLIENT/);
   const client=readFileSync("src/components/AdSenseVerification.tsx", "utf8");
   assert.match(client, /mode !== "snippet" \|\| process\.env\.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true"/);
-  assert(client.indexOf("isAdvertisingRoute(pathname, financePath)") < client.indexOf('import("@/lib/advertising/google-consent")'));
+  assert(client.indexOf("isAdvertisingRoute(pathname, publishedPath)") < client.indexOf('import("@/lib/advertising/google-consent")'));
+});
+
+test("Typography advertising needs a matching published page", () => {
+  for (const slug of TYPOGRAPHY_ALLOWLIST) {
+    const path = "/typography/" + slug;
+    assert.equal(isAdvertisingRoute(path, path), true, path);
+    assert.equal(isAdvertisingRoute(path), false, path);
+    assert.equal(isAdvertisingRoute(path, "/typography"), false, path);
+  }
+  for (const path of ["/typography/font-css-generator", "/typography/not-a-tool", "/typography/font-previewer/missing", "/privacy-policy"]) {
+    assert.equal(isAdvertisingRoute(path, path), false, path);
+  }
 });

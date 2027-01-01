@@ -10,44 +10,44 @@ import type { ToolSeoEntry } from "../tool-seo";
  */
 export const typographySeoBatch1: Record<string, ToolSeoEntry> = {
   "font-previewer": {
+    metaDescription: "Preview sample text in 13 typefaces and adjust size, weight, line height, letter spacing and italics. Copy the CSS and compare a fixed waterfall of sizes.",
+    privacy: "The preview requests a fixed catalog from Google Fonts. Typing a specimen changes the display in your browser, and the font request carries no specimen text. The site Privacy Policy describes separate consent and advertising requests.",
     keywords: [
-      "font previewer",
-      "preview sample text",
-      "letter spacing slider",
-      "italic toggle",
+      "font family",
+      "line height",
+      "letter spacing",
     ],
     intro:
-      "The font previewer renders your own copy in any face from the shared catalogue and adjusts the four properties that change how a setting reads. Size, weight, leading and tracking are all live, with an italic toggle, and the page also shows the same face down a size ladder.",
+      "The Font Previewer lets you set a specimen and inspect the same text at display and reading sizes. Use it to make a type choice with the words that will actually appear in your design.",
     content:
-      "The font previewer takes a sample string and five controls, then renders the preview sample text large, again down a fixed ladder of sizes, and once more as the CSS that would reproduce it.\n\n- The family list is the catalogue the whole typography domain loads, so every face in the picker has its webfonts on the page already.\n- Size runs from 12px to 160px, defaulting to 64px, which is a display size rather than a body one.\n- Weight is a row of buttons rather than a slider, so only the weights a face actually ships can be selected, and the default is 600.\n- The letter spacing slider spans minus 5 to 20 pixels in half-pixel steps, while line height spans 0.8 to 2.5 in steps of 0.05 with a default of 1.2.\n- The italic toggle switches the style, and the preview panel is sized to hold a display setting without reflowing the page as the sample changes.\n\nThe built-in ladder is the part that separates this from a single-line preview. The sample is rendered again at 14, 18, 24, 32, 48, 72 and 96 pixels with the same weight, tracking and italic setting, each row labelled in pixels and truncated with an ellipsis, so the face's behaviour across the whole range is visible without touching the sliders. That is what makes a display face that looks confident at 72px reveal whether it holds up at 18px, and vice versa. The tracking control is deliberately in pixels rather than ems, which is what a designer reaches for when nudging a heading, while the CSS panel writes the same value out with the family stack, size, weight, leading, tracking and style so the setting can be lifted into a stylesheet.\n\n- The face list is the shared catalogue. A font file that is not loaded by this domain cannot be previewed here.\n- The italic toggle applies a synthetic slant when a face ships no true italic, and nothing warns you when that happens.\n- The built-in ladder uses seven fixed sizes and a line height of 1.1, so it is not a substitute for a ladder you choose yourself.\n- No metric data is shown, so two faces that look similar here cannot be compared on x-height or cap height.\n- The output is a handful of declarations rather than a class, and nothing is saved between visits.\n\nUse it when a face is being chosen for a specific line of copy, when a heading needs its tracking nudged against a real layout, or when you want to see how a family behaves from 14px to 96px before committing to it. Where the size ladder has to match a real scale, the waterfall font preview takes an editable list of sizes, and where the copy itself matters more than the display setting, the custom text font preview prints its own word and character counts. The web font tester covers what the reader sees before the file arrives, the custom text font preview is the version built for pasting real copy, and the waterfall font preview takes an editable ladder of sizes when the 14-to-96 default does not match a project's scale.",
+      "A font family name tells you surprisingly little about how a paragraph will feel. Two faces at 32px can have different lowercase heights, finishes on their strokes, or widths for the same letters. In a headline, a wide capital M may be the letter that forces an extra line. In a recipe, invoice or map label, the width and legibility of numbers can matter more than the look of the alphabet. Choose a sample that includes the features you need to see, such as accented letters, small numerals, repeated lowercase forms and the punctuation in your real copy.\n\nThe main specimen uses the selected size in CSS pixels. Weight uses the scale from 300 through 700, with 400 useful for an everyday reading weight and 700 an obvious comparison for headings. A unitless line height multiplies your font size, so a value of 1.5 means that each line box is one and a half times the size in pixels. Letter spacing adds a fixed pixel amount between letters. Negative values pull letters closer together and make clashes easier to spot. Italic asks the browser for italic styling, which it can synthesize when a corresponding face is unavailable.\n\nFor a worked example, choose Inter, set Size to 32px and select weight 400. Set Line height to 1.5, Letter spacing to 0.5px, and enable Italic. The CSS block will show a 32px font size, 400 weight, unitless 1.5 leading, 0.5px spacing and italic style. In the main preview a line box is 48 CSS pixels high. The 14px waterfall row still uses 1.5 as the multiplier, so its line box is 21 CSS pixels high and its tracking is still 0.5px. This is one way to see why a fixed spacing adjustment can be conspicuous at smaller sizes.\n\nThe waterfall rows keep each specimen on one line to make the scale easy to scan. A clipped row is a sign to look at the wrapping main preview or at the width available in your project. Turning every sample into a short word can hide these issues. Try at least one realistic phrase before judging the fit.\n\nKeep the font source alongside the copied CSS when transferring the settings. The output selects the family and applies the styling, while the destination page is responsible for loading a webfont or falling back to its own installed faces. The look of the boldest or slanted sample also depends on which faces the destination provides. If your document includes scripts outside the font's coverage, the browser may render those characters using other fonts.",
     howTo: [
-      { step: "Paste the copy you actually want to judge into the sample field, then pick the family from the catalogue list." },
-      { step: "Drag the size slider from a display size down to a body size and back, watching whether the face keeps its character at both ends." },
-      { step: "Set the weight from the buttons, then use line height and tracking to find the setting where the sample sits comfortably." },
-      { step: "Check the same face down the waterfall panel, then copy the CSS block with the six declarations you want to keep." },
+      { step: "Paste a specimen into Sample text. Include a mix of capitals, lowercase and any digits or accented forms that matter to the design." },
+      { step: "Select a family and weight, then tune Size, Line height and Letter spacing in the main preview." },
+      { step: "Compare the fixed waterfall rows, toggle Italic if your design uses it, and copy the CSS when you have a useful setting." },
     ],
     whenToUse:
-      "Reach for it when a face is being chosen for a headline, when a setting needs a small correction to tracking or leading, or when a client needs to see the same copy in a family from the catalogue in seconds. It is the general-purpose entry point to the domain's faces. For a size ladder that matches a real type scale, the {{waterfall-font-preview|waterfall font preview}} is the closer tool, the {{font-specimen-sheet|font-specimen sheet}} lays out the full character set for a handover, and the {{custom-text-font-preview|custom text font preview}} is the version to use when the copy is a paragraph rather than a headline.",
+      "Use the {{waterfall-font-preview|Waterfall Font Preview}} when you already have a list of sizes to compare. The {{font-pairing-suggester|Font Pairing Suggester}} is useful when the heading and body need distinct faces.",
     faqs: [
       {
-        q: "Why are the weight options buttons rather than a slider?",
-        a: "Because a face only ships the weights it ships. A slider would imply that every value between 100 and 900 is available, whereas the buttons offer the weights in the catalogue. Selecting one that a particular face does not carry simply renders the nearest available weight rather than synthesising a new one.",
+        q: "Does changing the main size move the waterfall steps?",
+        a: "The waterfall stays at 14, 18, 24, 32, 48, 72 and 96px. It shares the face, tracking, weight, line height and italic state.",
       },
       {
-        q: "Is the italic real or synthesised?",
-        a: "It depends on the face. Some catalogue families ship a true italic with its own letterforms, and others do not, in which case the browser slants the roman. Nothing in the panel says which applies, so if the italic is central to a design, compare it against the roman and check whether the letterforms changed shape rather than just leaning.",
+        q: "Can I represent a data-heavy dashboard?",
+        a: "Try a line with decimals, dates and repeated numerals. This tool previews regular font settings, with no control for OpenType tabular digits.",
       },
       {
-        q: "What does the waterfall panel add?",
-        a: "It shows the same setting at seven sizes at once, from 14px to 96px, which is how you see whether a face that looks confident at display size holds together in a caption. Every row shares the weight, tracking and italic setting of the main preview, so the panel is a view of the current setting rather than a separate comparison.",
+        q: "Why is the 700 specimen especially close to 600?",
+        a: "The currently available face and the operating system's rendering can reduce the visual difference between nearby weights.",
       },
       {
-        q: "Why is tracking measured in pixels here?",
-        a: "Because that is how tracking is adjusted on a display heading: a designer nudges the space between letters by a pixel or two until the line sits right. The CSS panel writes the same pixel value, so the visual adjustment and the declaration always agree. For tracking that scales with the type size, ems are the better unit and the custom preview uses them.",
+        q: "What does 0px letter spacing mean here?",
+        a: "The browser applies no extra tracking through this setting. The font's native spacing and kerning continue to shape the text.",
       },
       {
-        q: "Can I preview a font file from my own machine?",
-        a: "Not here. The picker offers the faces this domain loads, which is deliberate: it keeps one catalogue so a family can never appear in a list without its webfont being available. A file you own has to be added to that catalogue, or tested in the declaration builder and rendered on a page of your own.",
+        q: "Will my copied CSS install the family?",
+        a: "The CSS names the family and a generic fallback. The consuming page must supply the webfont or an installed face.",
       },
     ],
   },
@@ -96,130 +96,130 @@ export const typographySeoBatch1: Record<string, ToolSeoEntry> = {
   },
 
   "type-scale-generator": {
+    metaDescription: "Build a modular type scale for body, small text and six heading roles. Choose a base and ratio, assign steps, preview the sizes and copy CSS variables.",
+    privacy: "The scale and its preview are calculated in this tab. Changes to size, ratio or role steps do not create an external request with your settings.",
     keywords: [
-      "type scale generator",
-      "scale ratio",
-      "role steps",
-      "css variables",
+      "type scale",
+      "ratio",
+      "CSS variables",
     ],
     intro:
-      "The type scale generator assigns each role on a page a step on one geometric scale, previews every role at its true size and exports the result as CSS variables. Line heights follow the usual pattern: tighter as the sizes grow.",
+      "The Type Scale Generator maps repeated size changes onto heading, body and small-text roles. It previews the resulting sizes together and provides CSS variables for a stylesheet.",
     content:
-      "The type scale generator takes a base size, a ratio and a step number for each role, then renders every role at its true size and writes the whole scale out as custom properties.\n\n- Eight roles are mapped: the six heading levels, body and a small size, each with its own step on the scale.\n- The base size runs from 10px to 24px, and the scale ratio is chosen from six named options spanning the minor third at 1.2 through to the golden ratio at 1.618.\n- Role steps are editable per role and clamped between minus six and ten, so a role can sit below the base as well as above it.\n- A role's size is the base multiplied by the ratio raised to its step, which is what makes the whole scale follow from two numbers.\n- The exported CSS variables are named per role and written in pixels to three decimal places, so no role depends on another through arithmetic in the stylesheet.\n\nThe defaults show how a conventional hierarchy is built: the first heading sits five steps above the base, the second four, and each level down loses one step until the sixth heading and the body share step zero, with the small size one step below. The preview is what makes the numbers arguable, because every role is rendered at its actual size in one column with its computed pixel value shown, and the line height is derived rather than fixed: a heading's leading falls as its size grows, from around 1.4 at the smaller steps towards 1.05 at the top, while body and small text hold steady at 1.6. That pattern exists because large type needs proportionally less leading than small type, and hard-coding one value across a scale is the usual way a heading ends up looking cramped at the top of the ladder. The span readout reports the ratio between the first heading and the body, which is the single number that describes how dramatic the scale is.\n\n- The exported sizes are in pixels, so a rem-based or fluid system has to convert them.\n- Line heights are computed by a formula rather than set per role, so a role needing unusual leading has to be overridden afterwards.\n- The scale is geometric only, so a scale built on two interleaved ratios is not representable.\n- Steps are clamped, and a value outside the range is silently reduced to the nearest bound rather than rejected.\n- Nothing checks whether two adjacent roles are actually distinguishable at their rendered sizes, which is a judgement the preview supports rather than automates.\n\nUse it when a page's hierarchy is being defined from scratch, when an existing set of sizes needs checking against a single ratio, or when the number of distinct sizes is being reduced. The span readout is the quickest summary of how the scale will feel. Where the arithmetic itself has to be inspected step by step, the modular scale calculator shows the table of multipliers, and where the scale has to be fluid across viewports, the fluid type scale builder turns the same steps into clamp values. The modular scale calculator shows the underlying table, the fluid type scale builder makes the scale responsive, and the font size preview converts the resulting sizes into rem and points.",
+      "A modular type scale begins with a base size and a multiplier. A step of zero uses the base size directly. One step up multiplies the base by the selected ratio. Taking a second step multiplies the result again, so the increase in pixels grows as you climb the scale. A negative step divides by the ratio. This makes it possible to compare hierarchy choices with one coherent set of numbers while assigning specific roles where the reading experience calls for them.\n\nThe Base font size control takes values from 10 to 24px. Ratio offers six choices, including the compact 1.2 and larger choices such as 1.5 and 1.618. Each heading role has a step field, as do body and small. You can place more than one role on the same step. The default mapping gives h6 and body the same size, so you can rely on visual cues such as weight and space when you want those roles to stay close. For a clearer distinction between headings without enlarging the entire scale, adjust only the roles that need more separation.\n\nSet the base to 16px and Ratio to 1.25. Leave body at step zero, then assign h5 to step one, h4 to step two and h3 to step three. Those four roles produce sizes of 16px, 20px, 25px and 31.25px. The CSS variables carry the resulting numbers, so the h3 line uses 31.25px. If h1 stays at step five, it reaches approximately 48.828px, and the ratio between h1 and body is about 3.052. Change the base and every role updates using its current step.\n\nThe role previews use a fixed specimen and adapt their demonstration line height. The export describes font sizes. Your project's font face, leading, layout and text content determine whether the same size will fit. When a larger specimen clips, look at the numeric readout first and then try the setting with the longest real heading. A scale that feels balanced with three words may need a smaller upper role when the headline contains a long product name.\n\nThink of the base as step zero in the calculation. Moving the Body step does not redefine that base. It changes the body variable and changes the H1 to body span reported by the tool. That distinction matters if several projects share a ratio but have different reading-size needs. A positive step can also become very large if you combine a high ratio with a high role setting. Review those sizes in their actual context before treating a full set of generated tokens as production choices.",
     howTo: [
-      { step: "Set the base size and choose the ratio, which immediately rescales every role in the preview." },
-      { step: "Adjust the step number for each role, watching the preview column as each one moves at its true size." },
-      { step: "Check that adjacent roles are still distinguishable, since two roles sharing a step will render identically." },
-      { step: "Read the span readout for the heading-to-body ratio, then copy the variables into the stylesheet." },
+      { step: "Select a base pixel size and a ratio near the hierarchy you want. A smaller ratio creates closer neighboring sizes." },
+      { step: "Assign whole-number steps from −6 to 10 to the roles. Align related roles by giving them the same step if that supports your layout." },
+      { step: "Check the preview and the H1 to body span, then copy the CSS variables and use them as font sizes in your own rules." },
     ],
     whenToUse:
-      "Reach for it when a hierarchy is being built from scratch, when a set of sizes that grew ad hoc needs reconciling against one ratio, or when the number of sizes has to be reduced without losing the levels. For the underlying arithmetic the {{modular-scale-calculator|modular scale calculator}} shows every multiplier in a table, the {{fluid-type-scale-builder|fluid type scale builder}} derives the responsive version with clamp, and the {{font-size-preview|font size preview}} converts the resulting sizes into rem and points for the stylesheet and the printer.",
+      "A {{fluid-type-scale-builder|Fluid Type Scale Builder}} is better when each role needs distinct sizes at two viewport widths. After setting sizes, check {{baseline-grid-calculator|the Baseline Grid Calculator}} for the interval between line boxes.",
     faqs: [
       {
-        q: "How many steps should a heading sit above the base?",
-        a: "Enough that the first heading dominates without the page looking like a poster. The defaults put it five steps above the base, which at the major third ratio gives a span of roughly three times the body size. A span readout between two and four times is the common working range for an editorial page, and interfaces tend to sit lower.",
+        q: "Which role sets step zero?",
+        a: "The base size is step zero. Any number of roles may use that step.",
       },
       {
-        q: "Why do smaller ratios suit interfaces?",
-        a: "Because an interface has more roles packed into a smaller range of sizes. A ratio of 1.2 or 1.25 gives distinguishable steps without any single size becoming disproportionate, while the golden ratio produces dramatic jumps that suit a display-led design with few levels. The ratio is the main lever on how much contrast the whole hierarchy has.",
+        q: "Does entering a negative number shrink the font?",
+        a: "Each negative step applies another division by the chosen ratio.",
       },
       {
-        q: "Why is the line height computed instead of set?",
-        a: "Because large type needs less leading than small type. The formula tightens the leading as sizes grow, from about 1.4 down towards 1.05 at the top of the scale, while body and small text hold at 1.6. Setting one value everywhere is what makes a large heading look cramped and a caption look loose at the same time.",
+        q: "Can two heading levels share a size?",
+        a: "Give both the same step and handle the rest of their hierarchy in your design.",
       },
       {
-        q: "What happens if two roles share a step?",
-        a: "They render at the same size, which the preview will show clearly since both rows carry their computed pixel values. That is sometimes deliberate, as with body and the sixth heading in the defaults, though a heading at body size needs to separate itself by weight or family instead. Two adjacent roles sharing a step without a reason is the commonest scale defect.",
+        q: "What does H1 to body span mean?",
+        a: "It divides the current h1 size by the current body size. Changing either role's step changes the span.",
       },
       {
-        q: "Why export the sizes as variables rather than as rules?",
-        a: "Because the scale is a decision about sizes, and the rules that apply them belong elsewhere. Emitting one variable per role means the sizes can be consumed by headings, components and utilities without each of them re-deriving the arithmetic, and a change to the ratio can be applied in one place. It also keeps the scale independent of the element names.",
+        q: "Does the export assign CSS to heading elements?",
+        a: "It defines variables on the root. Apply those variables to the selectors you use in your project.",
       },
     ],
   },
 
   "fluid-type-scale-builder": {
+    metaDescription: "Create responsive CSS clamp variables for h1, h2, h3, body and small text from two design widths, body sizes, a root size and a modular ratio.",
+    privacy: "The equations and CSS are generated on the device using the numbers in the form. The tool creates no share link or external request with your design values.",
     keywords: [
-      "fluid type scale builder",
-      "clamp",
-      "slope and intercept",
-      "viewport range",
+      "viewport",
+      "clamp()",
+      "ratio",
     ],
     intro:
-      "The fluid type scale builder turns two design points into a scale of clamp values, so type grows continuously between a narrow and a wide viewport instead of jumping at breakpoints. Every step shares one viewport range and one slope.",
+      "The Fluid Type Scale Builder turns two viewport and body-size pairs into five CSS variables. The roles grow across a shared width interval, each between its own lower and upper size.",
     content:
-      "The fluid type scale builder takes a min and max viewport, a min and max body size, a root size and a ratio, then derives the clamp value for each role on the scale.\n\n- The viewport pair defaults to 360 pixels at the narrow end and 1440 at the wide end, which is the range most designs are drawn against.\n- The body size pair defaults to 15px and 18px, so the smallest viewport gets the smaller value and the largest gets the larger one.\n- Five roles are derived: the first, second and third heading levels at three, two and one steps above the body, the body itself at step zero, and a small size one step below.\n- The ratio on which the steps are built can be set, so the whole scale follows one proportion as well as one viewport range.\n- Each role is emitted as a clamp with a minimum, a preferred term and a maximum, written in rem units against the root size you supply.\n\nThe arithmetic behind the preferred term is a straight line through the two design points, and the slope and intercept are its two parameters. The slope is the difference between the two sizes divided by the difference between the two viewport widths, and the intercept is the smaller size minus the slope multiplied by the smaller viewport width. The preferred term is then the intercept plus the slope expressed against the viewport, which is why the output reads as a fixed rem value plus a viewport-relative one. Below the minimum viewport the font pins to the minimum size and above the maximum it pins to the maximum, so the text never grows beyond the range the design was tested in. The readouts give the slope in both viewport units and pixels per pixel, the intercept in pixels, and the preferred term in its final form, which is the useful thing to check before the CSS is pasted: a very steep slope means the type will change noticeably across the range, and a preferred term whose rem component dominates means the viewport influence is small.\n\n- The scale is derived from one body pair multiplied by the ratio, so a role needing a size outside that progression has to be written by hand.\n- Only one viewport range is modelled, so a third breakpoint with its own range needs a separate calculation and a media query.\n- The output assumes a stable root size, and a document that changes its root at a breakpoint invalidates the rem components.\n- The clamp values are generated for the five roles listed, so captions, quotes and interface text are outside the scale.\n- Nothing checks the result against a real layout, so whether the largest size fits its container has to be tested on the page.\n\nUse it when a type scale has to be responsive rather than stepped, when the jumps between breakpoints are visible and unwanted, or when a design pair has been drawn at two viewport widths and the middle of the range needs filling in. The slope readout is the part to check first, since a steep line is the commonest reason a fluid scale looks wrong at the ends. Where a single fluid value is needed rather than a scale, the clamp calculator works on one dimension, and where the steps themselves need deriving, the type scale generator and the modular scale calculator do that. The CSS clamp calculator covers a single value, the type scale generator derives the steps, and the CSS fluid typography builder writes the wider set of fluid typography rules.",
+      "Design documents often specify a body size at a compact width and another at a large width. This builder uses those two points to calculate a continuous rule for the widths between them. Below the smaller viewport endpoint, the clamp keeps a lower bound. Above the larger endpoint, it sets an upper bound. The preferred part is a combination of a constant in rem and a viewport term. This means the result can grow as the viewport grows while preserving a component that responds to the site's root font size.\n\nThe ratio applies separately to both ends of the body-size range. The tool assigns h3 one step above body, h2 two steps, h1 three steps, and small one step below. Each step multiplies or divides both body sizes, so the headings with greater changes in pixels also have steeper slopes. The role table shows a pixel size range, the signed step, and the clamp() rule for that role. These rules are provided as named root variables. The tool leaves decisions about which components use those variables to you.\n\nFor a worked example, use 320px and 1280px for the min and max viewport widths. Set Min body size to 16px, Max body size to 24px, Root size to 16px and Scale ratio to 1.25. The body range displays 16 to 24px. The body variable uses clamp(1rem, 0.8333rem + 0.8333vw, 1.5rem). The h3 row applies one multiplication, so its range is 20 to 30px. The small row divides both body sizes by 1.25, giving 12.8 to 19.2px. At 800px, halfway between the design widths, the unrounded body equation gives 20px at the specified root.\n\nA viewport width is the width of the window used by vw. The CSS continues growing if the window widens even when your article column has reached its own maximum width. Compare the sizes with the width of the element you apply them to, particularly for nested sidebars or for titles next to a navigation panel. A single shared ratio can also create a display-size range too broad for a compact header. You can assign a different variable or calculate a separate rule for that feature.\n\nPut the smaller width and size in the Min fields. Viewport endpoints must be at least one pixel apart, and the ratio takes values from 1 to 2. A ratio of 1 is useful for confirming the endpoint math because every role then shares the body rule. CSS coefficients are rounded for portability and readability. And if a user's root size differs from the one used in the calculation, both rem bounds and the slope's effective crossing points in pixels can shift.",
     howTo: [
-      { step: "Enter the two viewport widths the design was drawn at, then the body size at each of them." },
-      { step: "Set the root size and the ratio, and read the slope and intercept to see how steep the line through the two points is." },
-      { step: "Check the role table, which lists each step's size range and its clamp value, and confirm adjacent steps stay distinguishable at both ends." },
-      { step: "Copy the variables, then test the largest size in its real container at the wide viewport before the scale is adopted." },
+      { step: "Enter the two viewport widths at which you have size decisions for body text." },
+      { step: "Set the body sizes, the project's reference root size and the scale ratio. Read the five size ranges to catch unintended differences." },
+      { step: "Copy the CSS variables and apply them to text roles in your stylesheet. Compare the result with your reference viewport widths and a changed browser text preference." },
     ],
     whenToUse:
-      "Reach for it when a scale has to be responsive rather than stepped, when the size jumps between breakpoints are visible, or when a design pair exists at two widths and the range between them has to be filled in continuously. For a single fluid value the {{css-clamp-calculator|CSS clamp calculator}} is the narrower tool, the {{type-scale-generator|type scale generator}} derives the steps that the fluid version grows from, and the {{modular-scale-calculator|modular scale calculator}} shows the multipliers behind the ratio.",
+      "Use the {{css-clamp-calculator|CSS Clamp Calculator}} for a single dimension with a sample table across the viewport range. The {{type-scale-generator|Type Scale Generator}} provides individually assigned steps when the whole system uses fixed sizes.",
     faqs: [
       {
-        q: "What are the slope and intercept actually computing?",
-        a: "They are the two parameters of the straight line that passes through your two design points. The slope is the size change per unit of viewport width, and the intercept is where that line would sit at a viewport of zero. Those two numbers become the preferred term of the clamp, with the intercept as a fixed rem value and the slope multiplied by the viewport as the fluid part.",
+        q: "What happens if both body sizes are equal?",
+        a: "The preferred term has a zero viewport coefficient, so each role is flat across the interval while still receiving its own scale factor.",
       },
       {
-        q: "Why does the value pin at the ends?",
-        a: "Because the clamp has a minimum and a maximum around the preferred term. Below the smaller viewport the line would keep producing smaller sizes, and above the larger one it would keep growing, so the clamp pins the value at the sizes the design was tested at. That is the entire purpose of using a clamp rather than a viewport-relative value on its own.",
+        q: "Does Root size change my website root?",
+        a: "The value converts pixels to rem in the export. It leaves the consuming page's root style and user preferences in effect.",
       },
       {
-        q: "What slope is too steep?",
-        a: "It depends on how much change the design wants across the range, but a slope that produces more than about a forty per cent size change between the two viewports tends to be visible as the window is resized. The readout gives the slope in viewport units, so a value around 0.3 to 0.5vw per hundred for body copy at a common range is typical, and higher values are usually only wanted for display headings.",
+        q: "Why does Small show a fraction of a pixel?",
+        a: "One negative step divides by the ratio and can produce a fractional CSS size.",
       },
       {
-        q: "Why are the sizes written in rem rather than pixels?",
-        a: "So the scale still respects a reader's own font size setting. A clamp whose ends are expressed in rem scales with the root, which means a reader who has set a larger base size gets a larger scale rather than the same one. The viewport-relative middle part is what makes the scale fluid, and the rem parts are what keep it accessible.",
+        q: "Is the same slope used for h1 and body?",
+        a: "Each role has a slope based on its own pixel growth spread over the same viewport interval.",
       },
       {
-        q: "Do I still need breakpoints?",
-        a: "For the type scale, usually not, since the values interpolate continuously. Layout still changes at breakpoints, so a design will keep them for columns, spacing and components. What the fluid scale removes is the type sizes changing abruptly at each one, which is the usual reason a page appears to reflow its text as the window narrows.",
+        q: "Will these variables change the line spacing?",
+        a: "Apply them to font-size. Set leading and margins where the variables are used.",
       },
     ],
   },
 
   "baseline-grid-calculator": {
+    metaDescription: "Calculate a baseline spacing unit from body size and leading, fit a heading to whole rows, and export line-height and spacing tokens in CSS.",
+    privacy: "The calculator processes size and spacing values in the browser. It exports CSS text and has no project upload or cloud save.",
     keywords: [
-      "baseline grid calculator",
       "baseline unit",
-      "snapped line-height",
-      "spacing steps",
+      "line box",
+      "spacing",
     ],
     intro:
-      "The baseline grid calculator derives the one number a vertical grid is built from — the body size times the body line-height — and then reports what a heading has to do to sit on it. The answer is usually a line-height that is a shade off the design value.",
+      "The Baseline Grid Calculator plans vertical spacing by turning the body line box into a repeatable unit. It shows how many units a heading needs before giving you CSS and eight spacing increments.",
     content:
-      "The baseline grid calculator takes five numbers and returns the grid they imply. The baseline unit is the body font size multiplied by the body line-height: a 16px body at 1.5 gives a 24px unit, which is the distance between two baseline stripes and the module every other line box has to be a whole multiple of.\n\nFour values describe the grid, plus a root size for the rem conversions.\n\n- Body font size and body line-height, which together produce the baseline unit in pixels and in rem.\n- Heading font size and heading line-height, which give the heading's natural line box — the measurement that almost never lands on the grid.\n- Root size, so the unit and the spacing steps are expressed in the rem values a page actually uses.\n- The row count, which is the natural box divided by the unit and rounded to a whole number of rows with a floor of one.\n- The snapped line-height, which is that row count multiplied back by the unit and divided by the heading size, ready to paste.\n\nThe arithmetic is the interesting part. A 40px heading at a line-height of 1.2 has a 48px box; against a 24px unit that is exactly two rows, so the snapped value is unchanged and the heading was already on the grid. Change the unit to 20px and the same heading wants 48 divided by 20, which rounds to two rows — 40px, a snapped line-height of 1.0 — and the heading now sits on the grid with visibly tighter leading. The panel's own note says the box is rounded up to whole rows, while the arithmetic rounds to nearest with a one-row floor, so a box that falls just under a multiple can be pulled down as easily as up. That is worth knowing when the result looks tighter than expected rather than looser.\n\nThe output is a small stylesheet rather than a single number. It declares the baseline unit and the root size on the root element, sets the body rule with the unit as a comment, and gives the heading a snapped line-height with margins of two units above and one below. A spacing table then lists the first eight multiples of the unit in pixels and rem with a token name for each, which is how padding and margins inside the block stay on the grid instead of being chosen by eye.\n\nFour caveats apply before the stylesheet is pasted into a project.\n\n- The grid is only as good as the body rule typed into it, so a site whose real body size differs from the entered value has a grid that describes nothing.\n- Only one heading is snapped, so a full hierarchy needs the arithmetic repeated per level or a tool that handles the ladder.\n- Rounding changes the leading, which makes the heading's line-height a grid decision rather than a purely typographic one.\n- The unit is derived from the body rule alone, so a page whose body text changes size on a narrow screen has a second grid that these numbers do not describe.\n\nUse it when a page has begun to drift vertically, when a heading looks correct in isolation and wrong in the middle of a section, or when a spacing scale needs to be derived from the text rather than invented separately.",
+      "A baseline grid is a way to keep successive regions of a composition in a consistent vertical rhythm. Start with a body font size and a unitless line-height. Multiplying them gives the height of one body line box, which is the baseline unit used here. It can also be used as the increment for padding or margins. Think of the unit as the vertical distance between repeated body lines. Exactly where the glyph baseline lands within the box still depends on the font and the surrounding layout.\n\nThe heading inputs describe the size and line height you would use if there were no grid. The calculator first finds the natural heading line box. If that box is not a whole multiple of the body unit, it rounds upward to the next row. The snapped unitless line-height divides the resulting box by the heading font size. In effect you reserve space for the natural line box within an integer number of grid rows. The approach can increase the line height, especially when a natural value is just past a multiple.\n\nFor example, use the defaults of 16px body size and 1.5 body line-height. The baseline unit is 24px or 1.5rem at the 16px root size. A 40px heading with line-height 1.2 has a natural box of 48px, so the tool uses exactly two rows and returns 1.2. Change Heading line-height to 1.3, leaving the heading size fixed. The heading now requires 52px before snapping, which goes up to 72px across three rows. The new heading line-height is 1.8. The first four spacing values are 24, 48, 72 and 96px in either case.\n\nThe exported CSS sets the body and h1 font sizes and line heights and includes eight spacing custom properties. It applies a two-unit starting margin and a one-unit ending margin to the heading as an example. In a real page, check how the heading margins interact with margins on neighboring blocks. Margins can collapse in ordinary flow, and borders, images or form controls also contribute to where the next line begins. Matching every value to the same token can still be helpful even where an element doesn't contain any text.\n\nA baseline grid does more for consistent spacing when readers can comfortably read the content at the chosen leading. A tight grid should leave room for accents and descenders and for wrapped headings. The math cannot inspect font metrics, prove that the glyph baselines line up, or predict the height of an arbitrary page component. Compare the suggested leading in the actual layout and account for font substitution and changes in wrapping when using it on screen.",
     howTo: [
-      { step: "Enter the body size and line-height first, since those two produce the baseline unit everything else is measured against." },
-      { step: "Read the unit in both pixels and rem, and check the rem figure against the root size the project actually sets." },
-      { step: "Enter the heading values and compare the natural line box with the snapped box to see how far off the grid it was." },
-      { step: "Copy the stylesheet and the spacing steps together, so margins inside the block use the same module as the line boxes." },
+      { step: "Enter the body size and a unitless body line-height that feels appropriate for your paragraphs." },
+      { step: "Enter the heading size and desired heading leading, then check its natural and snapped line boxes side by side." },
+      { step: "Set your root size for the rem readouts. Copy Grid CSS and adapt the spacing variables to the blocks of your document." },
     ],
     whenToUse:
-      "Reach for it when a section drifts vertically as it is scrolled, when a heading sits on the grid in one size and breaks it in another, or when a spacing scale has to come out of the type rather than from a separate number someone chose once. The unit is the load-bearing idea. For the size ladder above the body, the {{type-scale-generator|type scale generator}} and the {{modular-scale-calculator|modular scale calculator}} produce the steps, and the {{vertical-rhythm-builder|vertical rhythm builder}} reports the snap error across a whole scale rather than one heading.",
+      "Use the {{type-scale-generator|Type Scale Generator}} to select sizes for several roles. The {{text-column-layout-builder|Text Column Layout Builder}} helps assess how the same leading works in constrained reading columns. Use the {{table-of-contents-typesetter|Table of Contents Typesetter}} to lay out the chapter labels and page numbers alongside the same spacing rhythm.",
     faqs: [
       {
-        q: "How is the baseline unit calculated?",
-        a: "It is the body font size multiplied by the body line-height. A 16px body at 1.5 gives a 24px unit, and that number becomes the module: line boxes should be whole multiples of it, and so should the vertical margins between blocks if the rhythm is to hold down the page.",
+        q: "Will changing the root size change the heading rows?",
+        a: "The grid is calculated in pixels first. Root size changes the rem equivalents displayed by the tool.",
       },
       {
-        q: "Why does the snapped line-height differ from the one I typed?",
-        a: "Because the heading's natural line box is rarely a whole number of baseline units. The box is divided by the unit, rounded to a row count, multiplied back, and divided by the font size again. The result is a line-height that places the heading's baselines on the stripes at the cost of a fractionally different leading.",
+        q: "Why do some headings need an extra row for a small change?",
+        a: "The calculator rounds the desired line box upward to keep at least the requested clearance.",
       },
       {
-        q: "Does the tool round the box up or to the nearest row?",
-        a: "The arithmetic rounds to the nearest row with a minimum of one, while the explanatory note on the panel describes rounding up. In practice a box just under a multiple can therefore be pulled down rather than up, which is the case to look at when the snapped leading reads tighter than the entered value suggested.",
+        q: "Does the tool know my font's baseline offset?",
+        a: "It uses font size and line height. Those two inputs alone cannot identify the baseline offset inside the box.",
       },
       {
-        q: "Should every heading be snapped to the grid?",
-        a: "Large display headings can be left off it, since a two-line hero rarely sits beside body copy closely enough for the drift to show. The headings that matter are the ones inside running content — h2, h3 and anything with text above and below it — because that is where a misaligned baseline is visible.",
+        q: "How should I interpret an exact multiple?",
+        a: "A 48px heading box on a 24px grid occupies two rows without needing an increase.",
       },
       {
-        q: "What are the spacing steps for?",
-        a: "They are the first eight multiples of the baseline unit, given in pixels and rem with a token name each. Using them for padding and margins keeps the spaces between blocks in the same rhythm as the lines inside them, which is the half of a vertical grid that a line-height calculation alone does not cover.",
+        q: "Where can I use the exported spacing steps?",
+        a: "The variables can set margins, padding or gaps whenever a whole multiple of the body unit makes sense.",
       },
     ],
   },

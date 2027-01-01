@@ -81,81 +81,81 @@
   },
   {
     "slug": "text-column-layout-builder",
+    "metaDescription": "Simulate a multi-column text layout with a target width or fixed count, a gutter, rule and fill mode. Preview at a chosen width and copy the CSS.",
     "keywords": [
-      "text column layout builder",
-      "column-width",
-      "column-fill",
-      "multi-column CSS"
+      "column width",
+      "column gap",
+      "multi-column"
     ],
-    "intro": "The text column layout builder writes a multi-column CSS block from either a target column width or a fixed column count, then reports how many columns the container will really produce and how wide they will be. You choose the sizing mode, the gap, the rule, the fill behaviour, the container width and the face, and the built-in character estimate checks the result against the comfortable 40 to 75 character band.",
-    "content": "The text column layout builder turns a short panel of controls into a complete multi-column CSS block. You set the sizing mode, the count or the column width, the column gap, an optional rule, the column-fill value, the container width, the text face and the copy; the readouts report the resulting column count, the effective column width and an approximate characters-per-column figure that is labelled as too narrow, in the 40 to 75 band, or too wide.\n\n- Sizing modes: column-width, where the browser fits as many columns as the container allows, and column-count, where the number is fixed.\n- Column count from 1 to 6, or column width from 10rem to 60rem.\n- Column gap from 0 to 8rem in quarter-rem steps, defaulting to 2rem.\n- Column rule options: none, 1px solid, 1px dashed and 1px dotted.\n- column-fill: balance for equal heights or auto to fill the columns in order.\n- Container width from 240px to 1400px, defaulting to 900px, and a preview that renders two paragraphs so the break behaviour between columns is visible.\n- The generated rule always carries widows: 2, orphans: 2 and hyphens: auto.\n- A gotchas panel covering column balance, break-inside, reflow limits and print units.\n\nIn width mode the effective count is computed by adding the gap to the container and dividing by the column width plus the gap, floored, so a 900px container with 26rem columns and a 2rem gap yields the count the browser will actually fit rather than the count you hoped for. In count mode the effective width is the container minus the gaps divided by the count. The character estimate divides that width by half the 16px base size, the same average-advance assumption the preview relies on, which is why it is reported as approximate. The default gap of 2rem is 32px at that base size, a common gutter for a two-column article. The preview applies the real column properties to two paragraphs, and each paragraph carries break-inside: avoid so it is never split across a boundary, the behaviour a heading or a figure needs in production.\n\n- The rule is always 1px; thicker or hairline separators are a stylesheet edit.\n- The character estimate is an average advance rather than a measurement of the selected face.\n- Column balance is a browser estimate, so the last column can still end up shorter than its neighbours.\n- The preview container is capped at the chosen pixel width, and a fluid container behaves differently above and below that value.\n- A column layout cannot be re-ordered by the page's own grid, so the container must be wide enough for the whole set.\n\nUse it when a wide measure needs slicing: an article body, a documentation index or a print page with a specified column width. The character band is the number worth watching, and the builder reports it on every change, which is faster than measuring columns by hand. The justification question inside each column is what the justification previewer models, and the surrounding page furniture, such as running heads and column rules, belongs to the print specifications that record those decisions for production.",
+    "intro": "Text Column Layout Builder shows how a text sample flows across CSS columns. It produces a rule for fixed-count or width-based layout and estimates the measure from your chosen container.",
+    "content": "Columns give a wide reading area shorter line lengths. Artists and editors control both the width of the text and the blank space between columns. In CSS multi-column layout, a target column width tells the browser how many columns can fit, then the used widths expand to make use of available space. A fixed count asks for a specific number of columns and can create narrow measures in a tight container. These are useful alternative models depending on whether keeping a minimum reading width or showing a set number of columns is your first priority.\n\nColumn gap is measured in rem. If you want to show the division more clearly, add a solid, dashed or dotted rule in the gap. This rule is drawn between columns and uses the current text color. Balance lets the browser distribute content toward similar column heights. Auto uses sequential filling and a 24rem block height in the exported and preview styles. Very long text in auto mode can generate additional columns beyond the visible width of the block. Browser hyphenation depends on language, and the preview uses English for that setting.\n\nFor example, select width mode and set Column width to 26rem, Column gap to 2rem, and Container width to 900px. At the 16px root used for estimates, those inputs correspond to a 416px target and a 32px gap. Two columns fit because 2 × 416 plus 32 equals 864px. The browser distributes the remaining 36px across the two columns, giving an estimated 434px each. The readout estimates approximately 54 characters using half a 16px em as an average. The exported CSS declares columns: 26rem and column-gap: 2rem. Your project keeps control of the outer width.\n\nAt a narrow window the preview can be scrolled horizontally inside its panel to show the selected simulated width. This lets you compare a wide text block without widening the page. A real page uses the width available to its column container. When testing a phone layout, consider whether layout that looks balanced across multiple columns at a wide measure becomes difficult to read in a narrow block. In a fixed model, also check what happens when a large gutter consumes much of the available space.\n\nThe character count is approximate. It does not measure glyphs in the selected font or account for hyphenation, language, punctuation and actual word lengths. Very short passages may yield fewer visibly occupied columns than a width estimate predicts. A multi-column article may also contain headings or images that need their own fragmentation rules. Use the preview with the actual paragraphs to judge flow, then confirm the result with the content and elements in the destination.",
     "howTo": [
-      "Choose column-width to let the browser fit columns, or column-count to fix the number.",
-      "Set the count or the width, then adjust the gap and decide whether a rule separates the columns.",
-      "Pick balance or auto fill, set the container width, and read the resulting columns and character band.",
-      "Paste the copy and copy the generated rule, keeping widows, orphans and hyphens if the text should break cleanly."
+      "Choose width or count mode and enter the target column width or number of columns. Set Container width to model the space available.",
+      "Set the column gap, rule and fill, then choose a face and enter the prose you want to test.",
+      "Compare the estimated column width with the preview, scroll it if necessary, and copy the rule into your own stylesheet."
     ],
-    "whenToUse": "Use it when one measure has to become several: a feature article, a documentation index or a printed page whose column width is already specified. The builder answers the two questions that come first, how many columns fit and how wide each one lands, before any content is set. The breaks inside a column belong to the {{hyphenation-tester|hyphenation tester}}, and the justification of each column is what the {{text-justification-previewer|text justification previewer}} models. When the columns are part of a page design rather than a web article, the {{magazine-column-setter|magazine column setter}} carries the same decisions into print.",
+    "whenToUse": "The {{baseline-grid-calculator|Baseline Grid Calculator}} is useful for spacing around multi-column articles. Use the {{readability-score-calculator|Readability Score Calculator}} to evaluate the wording of a prose sample independently from its layout. For front matter with aligned page numbers instead of flowing prose, lay out the entries in the {{table-of-contents-typesetter|Table of Contents Typesetter}}.",
+    "privacy": "The layout itself is calculated in your browser. The preview loads a fixed Google Fonts catalog, whose requests do not receive the text in your columns.",
     "faqs": [
       {
-        "q": "What is the difference between column-width and column-count?",
-        "a": "Width mode states a preferred column width and lets the browser fit as many columns as the container allows, so the count changes with the viewport. Count mode fixes the number and lets the width fall out of the container instead."
+        "q": "Why is the estimated width larger than the target in width mode?",
+        "a": "The browser determines how many targets fit, then distributes available space among those columns."
       },
       {
-        "q": "Why do my character counts fall outside the 40-75 band?",
-        "a": "The estimate uses an average advance and the band is a readability target rather than a hard limit. Adjust the column width, the gap or the container width until the readout lands inside it."
+        "q": "Will CSS include the simulated container width?",
+        "a": "The preview uses that width for modeling. Apply the generated multi-column rule where the destination sets its own width."
       },
       {
-        "q": "Why does the last column look shorter than the others?",
-        "a": "That is column balancing, which is a browser estimate rather than a solved computation. A slightly different container width or the auto fill mode usually evens the columns out."
+        "q": "Why might Auto extend beyond the preview?",
+        "a": "Sequential fill uses 24rem of block height and can create extra columns when the passage exceeds the space."
       },
       {
-        "q": "Can I use this layout for print?",
-        "a": "The CSS is valid for print, but a fixed paper size is easier to reason about in physical units. Keep the gap and the rule sizes in millimetres or points in the print stylesheet."
+        "q": "Does the approximate character count include glyph measurements?",
+        "a": "It uses an average width of half an em at 16px. Actual text can occupy substantially different space."
       },
       {
-        "q": "Why do paragraphs never split across columns in the preview?",
-        "a": "The preview marks each paragraph break-inside: avoid so the block stays whole, which is the declaration a heading or a figure needs. Remove it where a long paragraph should be allowed to flow between columns."
+        "q": "What difference does a column rule make to text width?",
+        "a": "The rule lies inside the gap. The gap, count and available width govern the estimate."
       }
     ]
   },
   {
     "slug": "drop-cap-generator",
+    "metaDescription": "Style a paragraph's opening letter by choosing a cap face, line span, body size, line height and color. Preview modern initial-letter CSS or a float fallback.",
     "keywords": [
-      "drop cap generator",
+      "drop cap",
       "initial-letter",
-      "cap height",
-      "line boxes"
+      "line height"
     ],
-    "intro": "The drop cap generator writes the first-letter rule for an opening paragraph from the number of lines the cap should span. It offers the modern initial-letter property and the float plus font-size construction that production stylesheets still carry, and it reports the computed cap size, the indent the following lines need and how many line boxes the cap clears.",
-    "content": "The drop cap generator starts from a paragraph and a line count. You choose the cap face from the preview catalogue with the monospace families filtered out, set how many lines the letter should span, the body size, the body line height and the cap colour, and select a technique. The panel then reports the sink in lines, the float method's cap size in pixels and em, the indent needed to clear it and the number of line boxes it occupies, while the preview draws the paragraph with the calculated cap in place.\n\n- Lines spanned from 2 to 5, defaulting to 3.\n- Body size from 12px to 24px, defaulting to 16px, and body line height from 1.2 to 2.2, defaulting to 1.6.\n- Cap face from the shared catalogue, excluding the monospace families.\n- Techniques: initial-letter (modern) and float + font-size (portable).\n- A cap colour input, defaulting to a near-black ink.\n- Readouts: the sink in lines, the cap font size in pixels and em, the indent needed and the cleared line boxes.\n- The generated rule differs by technique: one initial-letter declaration, or a float with a computed font size, line height and top margin.\n\nThe float construction is computed from an assumption rather than read from the font binary: the cap height is taken as 0.7em, so the cap font size is the spanned line boxes divided by 0.7, and the cap's rendered height is that size multiplied back by 0.7. The rule then sets line-height to the line box divided by the cap size and a negative top margin equal to the overhang divided by the cap size, which is what pulls the glyph up so its top lands on the intended line boundary. The indent figure multiplies the cap size by three quarters, a working clearance rather than a measured sidebearing. The initial-letter branch is far smaller: one property whose value is the number of lines, plus a small right margin.\n\n- Cap height is assumed at 0.7em, so a face with unusually tall or short capitals needs the value checked by eye.\n- The preview always draws the float construction, even when initial-letter is the selected technique, so engine differences appear only in the stylesheet.\n- initial-letter support varies by engine, and the float branch is the one that renders everywhere.\n- The preview strips the paragraph's first character for the cap, so an opening quotation mark becomes the cap instead of a letter.\n- Body size and line height are the only typographic context offered; leading and measure are fixed by the page.\n\nUse it for a chapter opening, a long-form lede or a magazine feature where the first letter has to hold the paragraph open. Export both branches and keep the float version as the fallback, then check the three failures the preview is there to catch: a cap whose height does not land on a line boundary, a first line short enough to wrap under the cap, and a translucent colour that reads darker where the cap overlaps the indent. The related opening treatment without the sink is handled by the initial cap styler, and the chapter furniture around it belongs to the chapter header designer.",
+    "intro": "The Drop Cap Generator builds a large first letter for the opening of a paragraph. It lets you see a native initial-letter style with a fallback or work with a float-based implementation directly.",
+    "content": "An opening letter can do some of the work of a small heading without separating it from the paragraph. A drop cap sits across several body lines and leaves an indent beside those lines. This makes the shape, weight and position of the first letter unusually important. A letter with a large curved bowl can feel close to the surrounding words even with the same nominal margin as a narrow stem. Try the actual opener from the article or chapter so you can judge the spacing where the design will be used.\n\nChoose Cap face from the preview catalog, select two through five lines, and set Body size and Body line height. Cap colour changes the first letter's ink while the body stays readable in the white preview panel. Technique controls the CSS output and preview. The modern option asks supporting browsers to place the first letter with initial-letter and includes the same float rule as the base. The portable option uses the float rule alone. In both cases the paragraph carries the selected size and leading so the surrounding line boxes use the intended spacing.\n\nA numerical example starts from Body size 16px, Body line height 1.6, and Lines spanned 3. Each body line box measures 25.6px. The float calculation targets three such boxes, 76.8px, and assumes a cap height around 0.7 times the font size. The float's estimated font size is about 109.7px or 6.86em in the readout. If you choose Technique float, the exported CSS uses 6.8571em and a 0.7 line-height for the floated first letter. In the modern choice, supported browsers get initial-letter: 3 in the feature query.\n\nUse the best-supported approach for the publishing context. A float uses the estimated cap-height ratio and depends on the actual metrics of the chosen cap face. Optical alignment can differ from the approximation, particularly with unusual serifs, punctuation or a fallback font. The browser's first-letter pseudo-element determines which initial punctuation belongs with the first letter. A sample beginning with a quotation mark is worth checking before you use the style throughout an article.\n\nShort paragraphs can leave the drop cap alongside only a few words. The CSS gives the paragraph its own flow root so a floated initial remains contained. You may still need to adjust the technique or line span for narrow placements and for different language or writing directions. The tool supplies paragraph CSS and a font-family reference. If you deploy the setting in another project, arrange for that font to load and verify that the alignment agrees with the production paragraph's actual typography.",
     "howTo": [
-      "Choose the cap face and the number of lines the letter should span.",
-      "Set the body size and the body line height, then pick the initial-letter or the float technique.",
-      "Adjust the cap colour and paste the paragraph the opening belongs to.",
-      "Copy the generated first-letter rule and keep the float branch as a fallback for engines without initial-letter support."
+      "Paste the paragraph opener and choose the face and color that suit its first letter.",
+      "Set Body size and Body line height, then select the number of lines the initial should occupy.",
+      "Compare the two techniques in the preview and copy the rule you want. Apply the drop-cap class to the paragraph that needs an initial."
     ],
-    "whenToUse": "Keep it for the moments when a document genuinely opens: a chapter, a feature lede, a section that has to announce itself. The float construction is the safer default on the web because it does not depend on initial-letter support, and the initial-letter branch is the shorter rule for projects that can rely on it. The lighter opening treatments, a raised cap or small caps, are what the {{initial-cap-styler|initial cap styler}} compares, and the designed quotation case is the {{pull-quote-designer|pull quote designer}}. When the drop cap sits inside a printed page, the {{chapter-header-designer|chapter header designer}} carries the surrounding furniture.",
+    "whenToUse": "Set the surrounding text rhythm with the {{baseline-grid-calculator|Baseline Grid Calculator}}. If the opener appears in a magazine layout, use the {{text-column-layout-builder|Text Column Layout Builder}} to judge the available column width. Use the {{calligraphy-guideline-generator|Calligraphy Guideline Generator}} to set up a practice sheet when developing hand-lettered initials.",
+    "privacy": "Rendering the specimen uses a fixed Google Fonts catalog. The paragraph you type and the colors and measurements you pick stay in the page during preview.",
     "faqs": [
       {
-        "q": "Which technique should I ship?",
-        "a": "Ship the float construction unless the whole project targets engines with initial-letter support. The float rule is longer but renders consistently, and the modern property is a one-line replacement where support allows."
+        "q": "Does Lines spanned set the height of the paragraph?",
+        "a": "It sets the target for the initial. The paragraph may wrap into more lines according to its content and width."
       },
       {
-        "q": "Why does the preview look the same when I choose initial-letter?",
-        "a": "The preview always draws the float construction so the indent and clearance can be judged; the selected technique changes only the CSS that is generated. Engine differences show up when the stylesheet is applied, not in the panel."
+        "q": "Why does the tool show a float size when I choose the modern technique?",
+        "a": "The exported modern rule includes the float as its base for browsers that do not apply the feature query."
       },
       {
-        "q": "Why does the cap need a negative top margin?",
-        "a": "A floated glyph is positioned against its own line box rather than the body baseline. The margin pulls it upward so the cap's height lines up with the spanned line boxes instead of sitting low in the first line."
+        "q": "Will the same margin look equal with every capital?",
+        "a": "Letter shapes have different side bearings and overhangs. Check the area between the initial and the words with the exact face you use."
       },
       {
-        "q": "What is the indent figure for?",
-        "a": "It estimates how far the following lines must clear the cap's ink, derived from the cap size rather than the face's real sidebearings. Treat it as a starting point and confirm it visually against the opening copy."
+        "q": "What if the opening contains punctuation?",
+        "a": "The browser's first-letter rules may include adjacent punctuation. Test the real opener in the layout."
       },
       {
-        "q": "Can the cap be a ligature or a quotation mark?",
-        "a": "The rule targets the first letter, so whatever character opens the paragraph becomes the cap. A paragraph that opens with a quotation mark hangs the quote rather than a letter, which is usually not the intent."
+        "q": "Do I need to wrap the first letter in extra markup?",
+        "a": "Apply the drop-cap class to the paragraph. The generated selector targets its first-letter pseudo-element."
       }
     ]
   },

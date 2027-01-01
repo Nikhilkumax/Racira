@@ -7,10 +7,11 @@ export { isAdvertisingRoute } from "@/lib/advertising/route-policy";
 
 export function AdSenseVerification() {
   const pathname = usePathname();
-  const [financePath, setFinancePath] = useState<string | null>(null);
+  const [publishedPath, setPublishedPath] = useState<string | null>(null);
   useEffect(() => {
-    if (!pathname?.startsWith("/finance") || process.env.NEXT_PUBLIC_ADSENSE_VERIFY !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
-    const update = () => setFinancePath(document.querySelector('[data-advertising-path]')?.getAttribute('data-advertising-path') ?? null);
+    const domain = pathname?.split("/")[1];
+    if ((domain !== "finance" && domain !== "typography") || process.env.NEXT_PUBLIC_ADSENSE_VERIFY !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
+    const update = () => setPublishedPath(document.querySelector('[data-advertising-path]')?.getAttribute('data-advertising-path') ?? null);
     update();
     // Covers streamed content and removes stale eligibility on navigation.
     const observer = new MutationObserver(update);
@@ -19,7 +20,7 @@ export function AdSenseVerification() {
   }, [pathname]);
   useEffect(() => {
     const mode = process.env.NEXT_PUBLIC_ADSENSE_VERIFY;
-    if (!pathname || !isAdvertisingRoute(pathname, financePath) || document.querySelector('[data-no-ads="true"]')) return;
+    if (!pathname || !isAdvertisingRoute(pathname, publishedPath) || document.querySelector('[data-no-ads="true"]')) return;
     // Enable only AFTER publishing Google's certified European regulations
     // message and enabling Consent Mode in the AdSense account.
     if (mode !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
@@ -37,6 +38,6 @@ export function AdSenseVerification() {
       cancelled = true;
       stop?.();
     };
-  }, [pathname, financePath]);
+  }, [pathname, publishedPath]);
   return null;
 }

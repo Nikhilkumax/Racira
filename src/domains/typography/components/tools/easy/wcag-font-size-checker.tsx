@@ -2,7 +2,8 @@
 import { formatContrastRatio } from "@/lib/color-contrast";
 
 import { useState } from "react";
-import { CalcLayout, FormGrid, Num, Panel, PanelTitle, RefTable, Res, ResBox, Sel, fmtTrim } from "../ui";
+import { isLargeText, numberInRange } from "../calculations";
+import { InputMessage, CalcLayout, FormGrid, Num, Panel, PanelTitle, RefTable, Res, ResBox, Sel, fmtTrim } from "../ui";
 
 /**
  * WCAG Font Size Checker — checks a text style against the success criteria
@@ -18,12 +19,13 @@ export default function WcagFontSizeChecker() {
   const [ratio, setRatio] = useState("4.5");
   const [zoom, setZoom] = useState("200");
 
-  const px = parseFloat(size) || 0;
+  const px = numberInRange(size, 1, 512);
   const wt = parseFloat(weight) || 400;
-  const r = parseFloat(ratio);
-  const z = parseFloat(zoom) || 200;
+  const r = numberInRange(ratio, 1, 21);
+  const z = numberInRange(zoom, 100, 500);
 
-  const large = px >= 24 || (px >= 18.66 && wt >= 700);
+  const large = isLargeText(px, wt);
+  const valid = Number.isFinite(px) && Number.isFinite(r);
   const aa = large ? 3 : 4.5;
   const aaa = large ? 4.5 : 7;
 
@@ -37,11 +39,7 @@ export default function WcagFontSizeChecker() {
   const checks = [
     { name: "AA contrast (1.4.3)", pass: Number.isFinite(r) && r >= aa, detail: `needs ${aa}:1 — you have ${Number.isFinite(r) ? formatContrastRatio(r) : "—"}:1` },
     { name: "AAA contrast (1.4.6)", pass: Number.isFinite(r) && r >= aaa, detail: `needs ${aaa}:1` },
-    { name: "Body text size (best practice)", pass: px >= 16, detail: px >= 16 ? "16px or larger" : "below the 16px body-text norm" },
-    { name: "Large-text classification", pass: true, detail: large ? "counts as large text" : "counts as normal text" },
-    { name: `Resize to ${fmtTrim(z, 0)}%`, pass: z <= 200 || px >= 16, detail: "design must survive 200% zoom without loss (1.4.4)" },
   ];
-  const failures = checks.filter((c) => !c.pass).length;
 
   return (
     <CalcLayout>
@@ -59,20 +57,22 @@ export default function WcagFontSizeChecker() {
           <Num name="ratio" label="Contrast ratio" unit=":1" value={ratio} onChange={setRatio} step={0.1} />
           <Num name="zoom" label="Required zoom support" unit="%" value={zoom} onChange={setZoom} step={10} />
         </FormGrid>
+        {(!valid || !Number.isFinite(z)) && <InputMessage>Enter a font size from 1 to 512px, a contrast ratio from 1 to 21, and a zoom target from 100% to 500%.</InputMessage>}
         <ResBox>
-          <Res name="size" label="Classification" value={large ? "Large text (≥24px, or ≥18.66px bold)" : "Normal text"} />
+          <Res name="size" label="Classification" value={!valid ? "—" : large ? "Large text (≥24px, or ≥18.66px bold)" : "Normal text"} />
           <Res name="pt" label="Equivalent in points" value={`${fmtTrim(px * 0.75, 2)}pt`} />
-          <Res name="aa" label="AA requires" value={`${aa}:1`} />
-          <Res name="aaa" label="AAA requires" value={`${aaa}:1`} />
-          <Res name="fail" label="Failed checks" value={String(failures)} />
+          <Res name="aa" label="AA requires" value={valid ? `${aa}:1` : "—"} />
+          <Res name="aaa" label="AAA requires" value={valid ? `${aaa}:1` : "—"} />
+          <Res name="fail" label="Failed contrast checks" value={valid ? String(checks.filter((check) => !check.pass).length) : "—"} />
         </ResBox>
       </Panel>
 
       <div className="space-y-4">
         <Panel>
-          <PanelTitle>Checks</PanelTitle>
+          <PanelTitle>Contrast checks</PanelTitle>
+          <p className="mb-3 text-sm text-muted-foreground">Manual resize test: check your actual page at 200% and at your chosen {Number.isFinite(z) ? fmtTrim(z, 0) + "%" : "zoom"}. Look for lost content or functionality.</p>
           <div className="space-y-2">
-            {checks.map((c) => (
+            {valid && checks.map((c) => (
               <div key={c.name} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-3 py-2">
                 <div>
                   <div className="text-sm font-medium text-foreground">{c.name}</div>
@@ -93,7 +93,7 @@ export default function WcagFontSizeChecker() {
           <PanelTitle>1.4.12 text-spacing minimums</PanelTitle>
           <RefTable
             cols={["Property", "Requirement", `At ${fmtTrim(px, 2)}px`]}
-            rows={spacingRows}
+            rows={Number.isFinite(px) ? spacingRows : []}
             minWidth={380}
             note="Readers must be able to apply these without any loss of content or functionality — never lock line-height with fixed pixel heights."
           />

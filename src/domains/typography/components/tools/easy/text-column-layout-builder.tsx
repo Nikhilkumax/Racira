@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, TextArea, fmtTrim } from "../ui";
+import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, InputMessage, TextArea, fmtTrim } from "../ui";
 import { FONTS } from "../fonts";
+import { columnMeasure } from "../calculations";
 
 const SAMPLE =
   "Columns divide a wide measure into readable slices. The rules that keep a multi-column block readable are steady: keep the column width between 40 and 75 characters, keep the gutter proportional to the type size, and avoid a column that ends with a single stranded word. In CSS this is a width-driven layout: declare column-width and the browser fits as many columns as the container allows, or declare column-count and give up control of the width.";
@@ -25,24 +26,36 @@ export default function TextColumnLayoutBuilder() {
   const [container, setContainer] = useState("900");
 
   const font = FONTS.find((f) => f.name === fontName) ?? FONTS[0];
-  const n = Math.min(6, Math.max(1, Math.round(parseFloat(columns) || 2)));
-  const cw = Math.min(60, Math.max(10, parseFloat(colWidth) || 26));
-  const g = Math.min(8, Math.max(0, parseFloat(gutter) || 2));
-  const c = Math.max(240, parseFloat(container) || 900);
-  const effCols = mode === "count" ? n : Math.max(1, Math.floor((c + g * 16) / (cw * 16 + g * 16)));
-  const effWidth = mode === "count" ? (c - (n - 1) * g * 16) / n : cw * 16;
-  const chars = Math.round(effWidth / (16 * 0.5));
-
+  const n = Math.round(Number(columns));
+  const cw = Number(colWidth);
+  const gap = Number(gutter);
+  const c = Number(container);
+  const result = columnMeasure(c, gap * 16, mode, n, cw * 16);
+  const chars = Math.round(result.width / 8);
+  const styles = {
+    fontFamily: font.stack,
+    fontSize: "1rem",
+    lineHeight: 1.6,
+    columnCount: mode === "count" ? n : undefined,
+    columnWidth: mode === "width" ? `${cw}rem` : undefined,
+    columnGap: `${gap}rem`,
+    columnRule: rule === "none" ? undefined : `1px ${rule} currentColor`,
+    columnFill: fill as "balance" | "auto",
+    blockSize: fill === "auto" ? "24rem" : undefined,
+    overflow: fill === "auto" ? "auto" : undefined,
+    overflowWrap: "anywhere" as const,
+    hyphens: "auto" as const,
+  };
   const css = `.columns {
-  font-family: ${font.stack};
-  font-size: 1rem;
-  line-height: 1.6;
-  columns: ${mode === "count" ? `${n}` : `${cw}rem`};
-  column-gap: ${g}rem;
-  ${rule === "none" ? "" : `column-rule: 1px ${rule} var(--border);\n  `}column-fill: ${fill};
-  widows: 2;
-  orphans: 2;
+  font-family: ${styles.fontFamily};
+  font-size: ${styles.fontSize};
+  line-height: ${styles.lineHeight};
+  columns: ${styles.columnCount ?? styles.columnWidth};
+  column-gap: ${styles.columnGap};
+  ${styles.columnRule ? "column-rule: " + styles.columnRule + ";\n  " : ""}column-fill: ${fill};
+  ${styles.blockSize ? "block-size: " + styles.blockSize + ";\n  overflow: auto;\n  " : ""}overflow-wrap: anywhere;
   hyphens: auto;
+  white-space: pre-line;
 }`;
 
   return (
@@ -93,8 +106,8 @@ export default function TextColumnLayoutBuilder() {
           <TextArea name="text" label="Text" value={text} onChange={setText} rows={4} />
         </div>
         <ResBox>
-          <Res name="cols" label="Resulting columns" value={String(effCols)} />
-          <Res name="width" label="Effective column width" value={`${fmtTrim(effWidth, 1)}px`} />
+          <Res name="cols" label="Estimated columns across" value={String(result.count)} />
+          <Res name="width" label="Effective column width" value={`${fmtTrim(result.width, 1)}px`} />
           <Res
             name="chars"
             label="≈ characters per column"
@@ -106,27 +119,14 @@ export default function TextColumnLayoutBuilder() {
       <div className="space-y-4">
         <Panel>
           <PanelTitle>Preview</PanelTitle>
-          <div
-            data-testid="columns-preview"
-            style={{
-              fontFamily: font.stack,
-              fontSize: "16px",
-              lineHeight: 1.6,
-              columnCount: mode === "count" ? n : undefined,
-              columnWidth: mode === "width" ? `${cw}rem` : undefined,
-              columnGap: `${g}rem`,
-              columnRule: rule === "none" ? undefined : `1px ${rule} currentColor`,
-              columnFill: fill as "balance",
-              hyphens: "auto",
-              maxWidth: `${c}px`,
-            }}
-            className="text-foreground/90 [&>p]:mb-3 [&>p]:break-inside-avoid"
-          >
-            <p>{text || SAMPLE}</p>
-            <p>
-              The second paragraph shows the break behaviour between columns — headings and figures should use
-              break-inside: avoid so they are never split across a column boundary.
-            </p>
+          <p className="mb-3 text-xs text-muted-foreground">Scroll the preview to inspect the simulated width. Estimates assume a 16px root.</p>
+          {!text.trim() && <InputMessage>Enter text to preview the columns.</InputMessage>}
+          <div className="overflow-x-auto">
+            <div style={{ inlineSize: c }}>
+              <div data-testid="columns-preview" style={styles} lang="en" className="whitespace-pre-line text-foreground">
+                {text}
+              </div>
+            </div>
           </div>
         </Panel>
         <CodeOut code={css} testid="columns-css" />

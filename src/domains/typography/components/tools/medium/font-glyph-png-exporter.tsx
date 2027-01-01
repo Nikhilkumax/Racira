@@ -1,144 +1,133 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Btn, CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Row, Sel, SliderNum, TextInput, fmtTrim } from "../ui";
-import { FONTS } from "../fonts";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Btn, CalcLayout, InputMessage, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, TextInput, fmtTrim } from "../ui";
+import { FONT_BY_NAME, FONTS, waitForPreviewStylesheet } from "../fonts";
 
-/**
- * Font Glyph PNG Exporter — draws glyphs into a canvas with the browser's own
- * text engine and exports the result as a PNG data URL. Exporting from the live
- * renderer means the output has exactly the shaping, kerning and antialiasing
- * the font produces, which is what a mockup or an icon sheet needs — and it
- * stays entirely on this machine.
- */
+export function glyphGrid(text: string, size: number, columns: number, padding: number) {
+  const chars = [...new Set([...text].filter((character) => !/[\s\p{Cc}\p{Cf}]/u.test(character)))];
+  const cell = size + padding * 2;
+  const width = cell * columns;
+  const height = cell * Math.ceil(chars.length / columns);
+  return { chars, cell, width, height };
+}
+
 export default function FontGlyphPngExporter() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [fontName, setFontName] = useState("Fraunces");
   const [glyphs, setGlyphs] = useState("Aa Bb Cc 0123 &@#");
   const [size, setSize] = useState("120");
-  const [bg, setBg] = useState("#ffffff");
+  const [background, setBackground] = useState("#ffffff");
   const [ink, setInk] = useState("#111827");
-  const [cols, setCols] = useState("6");
-  const [pad, setPad] = useState("16");
-  const [dataUrl, setDataUrl] = useState("");
+  const [columns, setColumns] = useState("6");
+  const [padding, setPadding] = useState("16");
+  const [result, setResult] = useState<{ key: string; blob?: Blob; error?: string; fallback?: boolean }>();
 
-  const font = FONTS.find((f) => f.name === fontName) ?? FONTS[1];
-  const px = Math.min(320, Math.max(16, parseFloat(size) || 120));
-  const n = Math.min(12, Math.max(1, Math.round(parseFloat(cols) || 6)));
-  const p = Math.min(80, Math.max(0, parseFloat(pad) || 16));
-  const chars = [...new Set([...glyphs].filter((c) => c !== " "))];
-  const rows = Math.max(1, Math.ceil(chars.length / n));
-  const cell = px + p * 2;
-  const width = cell * n;
-  const height = cell * rows;
+  const font = FONT_BY_NAME.get(fontName) ?? FONTS[1];
+  const px = Math.round(Number(size));
+  const count = Math.round(Number(columns));
+  const pad = Math.round(Number(padding));
+  const grid = useMemo(() => glyphGrid(glyphs, px, count, pad), [glyphs, px, count, pad]);
+  const { chars, cell, width, height } = grid;
+  const issue = !chars.length ? "Enter printable characters to build a glyph sheet." :
+    chars.length > 96 || width > 4096 || height > 4096 || width * height > 8_000_000
+      ? "Use at most 96 unique characters and reduce size, padding, or rows until the canvas is within 4096px per side and 8 megapixels."
+      : "";
+  const key = JSON.stringify([fontName, glyphs, px, count, pad, ink, background]);
+  const current = result?.key === key ? result : undefined;
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = ink;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = `${px}px ${font.stack}`;
-    chars.forEach((ch, i) => {
-      const cx = (i % n) * cell + cell / 2;
-      const cy = Math.floor(i / n) * cell + cell / 2;
-      ctx.fillText(ch, cx, cy);
-    });
-    try {
-      setDataUrl(canvas.toDataURL("image/png"));
-    } catch {
-      setDataUrl("");
+    if (!canvas || issue) return;
+    let cancelled = false;
+
+    async function render(target: HTMLCanvasElement) {
+      const fontRule = `${px}px ${font.stack}`;
+      let fallback = false;
+      try {
+        const loaded = await waitForPreviewStylesheet(document);
+        if (cancelled) return;
+        await document.fonts.ready;
+        const faces = await document.fonts.load(fontRule, chars.join(""));
+        fallback = !loaded || faces.length === 0;
+      } catch {
+        fallback = true;
+      }
+      if (cancelled) return;
+      target.width = width;
+      target.height = height;
+      const context = target.getContext("2d");
+      if (!context) throw new Error("Canvas rendering is unavailable.");
+      context.fillStyle = background;
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = ink;
+      context.font = fontRule;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      chars.forEach((character, index) => {
+        const x = (index % count) * cell + cell / 2;
+        const y = Math.floor(index / count) * cell + cell / 2;
+        context.fillText(character, x, y, cell);
+      });
+      target.toBlob((blob) => {
+        if (!cancelled) setResult({ key, blob: blob ?? undefined, error: blob ? undefined : "PNG encoding returned an empty result.", fallback });
+      }, "image/png");
     }
-  }, [font, px, n, p, bg, ink, glyphs, width, height, cell, chars]);
 
-  const bytes = dataUrl ? Math.round(((dataUrl.split(",")[1] ?? "").length * 3) / 4) : 0;
+    void render(canvas).catch(() => {
+      if (!cancelled) setResult({ key, error: "The glyph sheet could not be rendered. Try a smaller canvas." });
+    });
+    return () => { cancelled = true; };
+  }, [background, cell, chars, count, font, height, ink, issue, key, px, width]);
 
-  const download = () => {
-    if (!dataUrl) return;
-    const a = document.createElement("a");
-    a.href = dataUrl;
-    a.download = `${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-glyphs.png`;
-    a.click();
-  };
+  function download() {
+    if (!current?.blob) return;
+    const href = URL.createObjectURL(current.blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = "glyph-sheet.png";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
 
   return (
     <CalcLayout>
       <Panel>
         <PanelTitle>Export</PanelTitle>
-        <Sel name="font" label="Face" value={fontName} onChange={setFontName} options={FONTS.map((f) => ({ value: f.name, label: `${f.name} — ${f.kind}` }))} />
+        <Sel name="font" label="Face" value={fontName} onChange={setFontName} options={FONTS.map((face) => ({ value: face.name, label: face.name }))} />
         <div className="mt-3 space-y-3">
-          <TextInput name="glyphs" label="Glyphs to export" value={glyphs} onChange={setGlyphs} placeholder="Aa Bb 0123 …" />
+          <TextInput name="glyphs" label="Characters to export" value={glyphs} onChange={setGlyphs} />
           <SliderNum name="size" label="Glyph size" unit="px" value={size} onChange={setSize} min={16} max={320} step={4} />
-          <SliderNum name="cols" label="Columns" value={cols} onChange={setCols} min={1} max={12} step={1} />
-          <SliderNum name="pad" label="Padding per cell" unit="px" value={pad} onChange={setPad} min={0} max={80} step={2} />
+          <SliderNum name="cols" label="Columns" value={columns} onChange={setColumns} min={1} max={12} step={1} />
+          <SliderNum name="pad" label="Padding per cell" unit="px" value={padding} onChange={setPadding} min={0} max={80} step={2} />
           <div className="grid grid-cols-2 gap-3">
-            <Row label="Background">
-              <input type="color" value={bg} onChange={(e) => setBg(e.target.value)} className="h-9 w-full rounded-lg border border-border" />
-            </Row>
-            <Row label="Ink">
-              <input type="color" value={ink} onChange={(e) => setInk(e.target.value)} className="h-9 w-full rounded-lg border border-border" />
-            </Row>
+            <label className="text-sm">Background
+              <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} className="block h-9 w-full rounded-lg border border-border" />
+            </label>
+            <label className="text-sm">Ink
+              <input type="color" value={ink} onChange={(event) => setInk(event.target.value)} className="block h-9 w-full rounded-lg border border-border" />
+            </label>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Btn onClick={download} disabled={!dataUrl} testid="download-png">
-            Download PNG
-          </Btn>
-          <a href={dataUrl || "#"} download={`${font.name}-glyphs.png`} className={`text-xs underline decoration-dotted ${dataUrl ? "text-foreground" : "pointer-events-none text-muted-foreground"}`}>
-            or open the PNG
-          </a>
+        <div className="mt-4">
+          <Btn onClick={download} disabled={!!issue || !current?.blob} testid="download-png">Download PNG</Btn>
         </div>
         <ResBox>
-          <Res name="glyphs" label="Glyphs exported" value={String(chars.length)} />
-          <Res name="canvas" label="Canvas size" value={`${width} × ${height}px`} />
-          <Res name="bytes" label="PNG size (base64 estimate)" value={bytes ? `${fmtTrim(bytes / 1024, 1)} KB` : "—"} />
-          <Res name="transparent" label="Background" value={bg.toLowerCase() === "#ffffff" ? "opaque white" : bg} />
+          <Res name="glyphs" label="Unique code points" value={String(chars.length)} />
+          <Res name="canvas" label="Canvas size" value={issue ? "—" : `${width} × ${height}px`} />
+          <Res name="bytes" label="PNG size" value={current?.blob ? `${fmtTrim(current.blob.size / 1024, 1)} KiB` : "—"} />
         </ResBox>
       </Panel>
-
-      <div className="space-y-4">
-        <Panel>
-          <PanelTitle>Canvas</PanelTitle>
-          <div className="overflow-x-auto rounded-lg border border-border bg-card/40 p-3">
-            <canvas ref={canvasRef} className="max-w-full" style={{ imageRendering: "auto" }} data-testid="glyph-canvas" />
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            The canvas is drawn at {px}px with the browser's text engine, so the PNG contains real rendered outlines — useful
-            for a spec sheet, an icon draft or a client mockup. For production iconography, export vector outlines from a
-            font editor instead: a PNG cannot scale past its pixel size.
-          </p>
-        </Panel>
-
-        <Panel>
-          <PanelTitle>Export notes</PanelTitle>
-          <ul className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-            <li>· Canvas rendering uses the same webfont the preview uses; if the font has not loaded yet, the canvas draws the fallback — re-render after the font is ready.</li>
-            <li>· For crisp results at small sizes, export at 2–4× the target size and let the design tool downscale.</li>
-            <li>· A transparent background is not offered here on purpose: PNG alpha around antialiased edges produces dark fringes when scaled in some tools.</li>
-            <li>· Nothing is uploaded — the canvas is drawn and encoded locally in this tab.</li>
-          </ul>
-        </Panel>
-
-        <CodeOut
-          title="What the export does"
-          language="html"
-          testid="png-method"
-          code={`<canvas width="${width}" height="${height}"></canvas>
-<script>
-  ctx.font = "${px}px ${font.stack}";
-  ctx.fillStyle = "${ink}";
-  ctx.fillText(glyph, cellCentreX, cellCentreY);
-  const png = canvas.toDataURL("image/png");
-  // → download as <a download href=png>
-</script>`}
-        />
-      </div>
+      <Panel>
+        <PanelTitle>Canvas</PanelTitle>
+        {issue || current?.error ? <InputMessage>{issue || current?.error}</InputMessage> : (
+          <>
+            {!current && <InputMessage>Preparing the glyph sheet…</InputMessage>}
+            {current?.fallback && <InputMessage>The selected webfont was unavailable for this sample. The sheet uses your browser’s fallback.</InputMessage>}
+            <canvas ref={canvasRef} hidden={!current?.blob} className="h-auto max-w-full" data-testid="glyph-canvas" aria-label="Glyph sheet preview" />
+          </>
+        )}
+      </Panel>
     </CalcLayout>
   );
 }

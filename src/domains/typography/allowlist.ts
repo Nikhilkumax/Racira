@@ -35,15 +35,6 @@ export const TYPOGRAPHY_ALLOWLIST: readonly string[] = [
 
 const TYPOGRAPHY_ALLOWLIST_SET = new Set<string>(TYPOGRAPHY_ALLOWLIST);
 
-export function isShowHiddenTypographyToolsEnabled(): boolean {
-  return (
-    process.env.NODE_ENV === "development" &&
-    process.env.NEXT_PUBLIC_SHOW_HIDDEN_TOOLS === "true"
-  );
-}
-
 export function isTypographyAllowed(slug?: string): boolean {
-  if (!slug) return false;
-  if (isShowHiddenTypographyToolsEnabled()) return true;
-  return TYPOGRAPHY_ALLOWLIST_SET.has(slug);
+  return !!slug && TYPOGRAPHY_ALLOWLIST_SET.has(slug);
 }

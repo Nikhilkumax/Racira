@@ -1,41 +1,41 @@
 [
   {
     "slug": "font-base64-encoder",
+    "metaDescription": "Validate a WOFF2, WOFF, TTF or OTF file locally, encode its original bytes as Base64, and copy a complete data URI or download ready-to-use font-face CSS.",
     "keywords": [
-      "font base64 encoder",
-      "base64 encoding",
+      "Base64",
       "data URI",
-      "inline font CSS"
+      "MIME"
     ],
-    "intro": "The font base64 encoder reads one local font file and returns a data: URI together with the @font-face rule that consumes it. The panel states the size cost of inlining before the URI reaches a stylesheet.",
-    "content": "The font base64 encoder turns a local font file into a data: URI. You pick the file with the file dialog, the browser reads it through FileReader, and the bytes come back through base64 encoding as data:<mime>;charset=utf-8;base64,... — nothing is uploaded, because the read happens on this machine. The panel reports the effective MIME type, the binary size, the base64 size with its inflation percentage and the final URI length in characters, so the cost of inlining is visible before you paste anything.\n\n- Accepted file types: .woff2, .woff, .ttf, .otf, .eot, plus the generic font/* filter.\n- MIME options: detect from extension, font/woff2, font/woff, font/ttf, font/otf.\n- Extension detection maps woff2, woff, ttf and otf to their font/* types and eot to application/vnd.ms-fontobject; an unrecognised extension falls back to font/woff2.\n- Outputs: a data: URI block, a usage @font-face snippet, and a CSS family name field used as the font-family in that snippet.\n- Guidance panel listing the cases where inlining is worth it, and the case where it is not.\n\nThe size figures come from the encoded string rather than from a re-read of the file: the binary figure is the base64 payload length multiplied by three and divided by four, and the base64 figure is the payload length itself. That is why the reported inflation is the familiar 33.3% — base64 uses four characters for every three bytes, so a 30 KB font arrives as roughly 40 KB of text. The generated declaration pairs that data URI with font-display: swap, and the preview truncates the URI to its first 96 characters so the panel stays readable; the full string is the one printed in the URI block above it.\n\n- One file per run. There is no batch mode, so a family with four faces means four passes.\n- No subsetting and no compression: the tool encodes the file exactly as it is, and every byte you saved by removing glyphs is yours to find elsewhere.\n- The usage snippet is a display convenience. Its src value is cut at 96 characters, so copy the URI from the URI panel when you paste into a real stylesheet.\n- Size numbers are derived from the base64 length, not measured on disk, so they are estimates within a byte or two rather than a checksum.\n- The file filter is advisory. Any file can be selected through the dialog, and nothing validates that the bytes are a font.\n\nInlining replaces a linked file with an inline font CSS block, and it earns its place in three situations: a subset under roughly 15 KB on the critical path, a self-contained SVG or HTML artifact that must not fetch extra files, and a template such as an email signature where external requests get stripped. It is the wrong tool for a full alphabet font, because the base64 block has to be parsed as part of the document and it bypasses the browser's normal font cache — the same face loaded by URL would be fetched once and reused instead. When the intent is self-hosting rather than inlining, the font CSS generator writes the file-based declaration and the character extractor produces the subset range that keeps the file small.",
+    "intro": "The Font Base64 Encoder turns a supported font file into a data URI and writes a complete CSS declaration that uses it. The bytes stay the same when the encoded payload is decoded.",
+    "content": "Base64 represents binary data with printable ASCII characters. It is a way to move the contents of a font file as text, for example inside an otherwise self-contained stylesheet. It does not compress the font, change the glyphs or convert the file to another font format. The encoder validates a WOFF2, WOFF, TrueType or OpenType file and then packages the original bytes. Choose a file up to 1 MiB. It checks the file contents and asks the browser to decode them before enabling the export.\n\nThe MIME selector normally uses automatic detection. That keeps the data URI media type and the format hint consistent with the file. Use the manual selector when a project calls for an explicit selection and match it to the detected value. A mismatch is flagged and blocks the export because editing the media type does not change the underlying bytes. The CSS family name can be your chosen alias, which you can then reference in a regular font-family declaration. Changing the alias changes the CSS text without changing the encoded font.\n\nConsider a valid WOFF2 file of 12,288 bytes. Automatic detection uses font/woff2. The encoder groups bytes in threes and writes four characters per group, so the payload is exactly 16,384 characters and the Base64 size readout reports an increase of 33.3%. The complete data URI begins with data:font/woff2;base64, and the CSS uses format(\"woff2\"). The size ratios can vary slightly because the last group may need padding. When verifying a transfer, compare decoded bytes with the source rather than comparing the length of two displays.\n\nThe visible output may be shortened to keep the page responsive. The Copy buttons still transfer the complete underlying values. Download CSS saves the full rule as a local file and is useful for supplies large enough that a clipboard or editor becomes unwieldy. Avoid manually copying a shortened value from the visible code block. A single missing character or extra placeholder at the end of a data URI can prevent decoding in the destination. Clear removes the current selection and output, and it also cancels the display of a pending read.\n\nInlining can remove an independent network request in a document that otherwise has to fetch the font. It can also make the containing asset larger and prevent independent caching and reuse of the font file. The result depends on browser and deployment settings, including whether the site's policy allows font sources from data URIs. A project must also have permission to embed the particular file. Check its license in context, and use a separately served font when caching or maintaining one shared resource is more important.",
     "howTo": [
-      "Set the CSS family name the declaration should use.",
-      "Leave MIME type on detect from extension, or choose the type explicitly when the file has no usable extension.",
-      "Choose the font file — the panel fills in the effective MIME, both sizes and the URI length.",
-      "Copy the data: URI block, or the usage snippet when you want the surrounding @font-face rule too."
+      "Choose automatic detection, then select a supported font file with Choose font file. Check that the detected format agrees with what the project expects.",
+      "Enter the family name you will reference from CSS. Review the binary size, encoded length and relative overhead before committing to embedding.",
+      "Copy the complete data URI or full declaration, or download the CSS. Clear the selected file before starting over if you want the previous result removed."
     ],
-    "whenToUse": "Reach for this when a font has to travel inside the document rather than beside it: a single small face on the critical path, a self-contained artifact, or a template that strips external requests. When the font is served from a directory instead, the {{font-css-generator|font CSS generator}} writes the file-based @font-face set and the preload hint, and the {{font-face-declaration-builder|@font-face declaration builder}} covers the single-declaration case with metric overrides. Keep the payload small first: the {{font-character-extractor|font character extractor}} produces the unicode-range list a subsetter needs, which is also what a split {{font-face-generator|@font-face generator}} setup uses to load only the ranges a page needs.",
+    "whenToUse": "For a declaration pointing to a separately hosted file, use the {{font-face-generator|Font Face Generator}}. The {{font-previewer|Font Previewer}} is suited to assessing a face from the preview catalog rather than packaging a file.",
+    "privacy": "The browser reads and validates the font locally. The file name and bytes stay in the tab and are never sent in a request. The generated URI is output text for your stylesheet.",
     "faqs": [
       {
-        "q": "Does the font file leave my device?",
-        "a": "No. The file is read with the browser's FileReader API and encoded in this tab; there is no upload step and no server round-trip, so the URI is produced entirely locally."
+        "q": "Can this encode a font with a misleading extension?",
+        "a": "Detection reads the contents. A valid file may be recognized if you can select it, and a damaged file with a valid-looking extension is rejected."
       },
       {
-        "q": "Why does the data URI come out about a third larger than the font?",
-        "a": "Base64 encodes every three bytes as four characters, which is a 33.3% increase. The panel prints both figures so the added weight is visible before the URI is committed to a stylesheet."
+        "q": "What happens when the final byte group has only one or two bytes?",
+        "a": "Base64 uses padding characters at the end, keeping the encoded length a multiple of four."
       },
       {
-        "q": "Is the reported binary size exact?",
-        "a": "It is an estimate derived from the base64 payload length rather than a second read of the file. Expect it to match the file size within a byte or two, not to act as a checksum."
+        "q": "Does Download CSS use the shortened version I see?",
+        "a": "The saved file contains the complete CSS and Base64. The shortening affects only the visible excerpt."
       },
       {
-        "q": "Why is the URI in the usage snippet shorter than the one in the URI panel?",
-        "a": "The snippet truncates the URI at 96 characters so the preview stays readable. The URI panel holds the complete string, and that is the copy to paste into production CSS."
+        "q": "Can I force font/woff2 for a TrueType file?",
+        "a": "A mismatching choice blocks output. Use automatic detection or the MIME for the validated source."
       },
       {
-        "q": "Should I inline a full family this way?",
-        "a": "No. A full alphabet inflates the document, delays parsing and defeats the browser font cache. Inline a small subset at most, and serve the rest as files."
+        "q": "Why is the binary size smaller than the Base64 length?",
+        "a": "The ASCII representation uses four encoded characters for every group of up to three source bytes."
       }
     ]
   },
@@ -201,41 +201,41 @@
   },
   {
     "slug": "font-glyph-png-exporter",
+    "metaDescription": "Arrange unique Unicode code points in a raster grid, set font, size, columns, padding and two colors, and download the locally generated PNG glyph sheet.",
     "keywords": [
-      "font glyph png exporter",
-      "png contact sheet",
+      "glyph sheet",
       "canvas",
-      "webfont"
+      "code point"
     ],
-    "intro": "The font glyph PNG exporter draws chosen characters into a canvas with the browser's own text engine and exports the sheet as a PNG. Because the live renderer does the drawing, the image carries the real shaping, kerning and antialiasing of the font.",
-    "content": "The font glyph PNG exporter takes a face and a string of characters and returns a PNG contact sheet of those glyphs. You pick from the preview catalogue, type the characters to export, set the glyph size, the column count and the padding per cell, choose background and ink colours, and the canvas redraws immediately. The panel reports how many glyphs were drawn, the canvas dimensions, an estimate of the PNG's byte weight and the background setting, and the download button saves the file with a slug derived from the family name.\n\n- Faces: every family in the preview catalogue, labelled with its name and kind.\n- Glyph size from 16px to 320px, in steps of 4, defaulting to 120px.\n- Columns from 1 to 12, defaulting to 6, and padding per cell from 0 to 80px, defaulting to 16px.\n- Background and ink are direct colour inputs; the default is a white sheet with near-black ink.\n- Characters are deduplicated and spaces are skipped, so the sheet holds one cell per distinct visible glyph.\n- Readouts: glyph count, canvas size in pixels, PNG size estimate and whether the background is still the default white.\n\nThe sheet is laid out arithmetically. A cell is the glyph size plus twice the padding, the canvas width is the cell multiplied by the column count, and the height is the cell multiplied by however many rows the character list needs. Each glyph is centred in its own cell with ctx.textAlign and ctx.textBaseline set to the middle, and the font string passed to the context is the catalogue family's full stack — so what lands in the PNG is the same face the preview uses, shaped by the same engine that renders the page. The image is read back with toDataURL, which is also where the byte estimate comes from: the encoded payload is measured and converted at the usual three-quarters ratio.\n\n- No transparent background. A white sheet is the default and the tool deliberately does not offer alpha, because layered PNG alpha around antialiased edges produces dark fringes in some design tools.\n- It is a raster export. A PNG cannot scale past its pixel size, so production iconography still belongs in a font editor that can emit outlines.\n- One glyph per cell, drawn alone. There is no pair or paragraph mode, so kerning between two letters and ligature substitution are not shown.\n- If the webfont has not finished loading, the canvas catches the fallback face — re-render after the font is ready rather than trusting the first draw.\n- Spaces are dropped instead of becoming cells, so the sheet is not a proofing of your spacing.\n\nReach for it when a designed image is the deliverable rather than a font: a spec sheet for a client, a draught of an icon set, a glyph-by-glyph comparison between two faces, or a title card made from the letters themselves. Export at two to four times the final display size and downscale in the design tool, which is the cheapest way to keep small glyphs crisp. To compare the same characters across faces, the glyph comparison tool lines them up; the glyph browser is where a face's full character map is browsed, and the font specimen sheet serves the case where a whole specimen page is wanted rather than a character grid.",
+    "intro": "The Font Glyph PNG Exporter makes a raster sheet from characters you enter. It uses the browser's text renderer and saves the canvas as a PNG from the tab.",
+    "content": "A glyph sheet can help a reviewer compare numerals, evaluate an icon-like symbol or look for an inconsistency across a small set of letters. This exporter builds a grid with one unique visible code point per cell, in order of first occurrence. It skips whitespace and formatting controls so a line of separated characters can become a compact sheet. Repeated letters do not create another cell. The font selector uses the fixed preview catalog and depends on glyph coverage provided by your browser, including fallback when a selected face lacks a character.\n\nGlyph size is a pixel setting in the canvas. Padding is added to both sides of each cell and gives outlines more space around them. Columns sets the grid width, even when the last row contains fewer characters. Rows increase as you add more unique characters. Background and Ink are separate color controls. Since the export is opaque, choose a background that works in the document or presentation where you plan to place it. The browser rasterizes the letters at the selected resolution, and the displayed canvas can fit a smaller area without affecting the file's pixel dimensions.\n\nTry entering “Aa A!” with Glyph size 40px, Columns 2 and Padding per cell 8px. The unique entries are A, a and ! in that order. Each cell measures 56px because there is 8px padding on each side of a 40px size. Two columns and two rows generate a 112 × 112px PNG. The last cell is empty. Choose a dark Ink and a white Background to compare the letter cases clearly, then check the Canvas size readout before downloading.\n\nLarger canvases cost memory even if they only contain a few visible marks, because every pixel belongs to the image. The tool accepts up to 96 unique entries, up to 4096px on either side, and at most eight million pixels. If an image is too large, reduce the type size or padding, shorten the list or change the shape of the grid. The download becomes available after the font and canvas are ready for the current settings. An error message appears when encoding or rendering cannot produce a file.\n\nA code point is a Unicode value, not necessarily a complete visible glyph when read in isolation. Some characters only look correct as a cluster or within a shaped word. A combining accent may appear apart from its base letter here, and a multicodepoint emoji can appear differently from the sequence shown in running text. Typeface outlines remain subject to the font license when exported. For a final mark that needs independent scaling, a bitmap sheet is most useful as a reference or mockup.",
     "howTo": [
-      "Pick a face from the catalogue and type the characters the sheet should contain.",
-      "Set the glyph size, the column count and the padding between cells until the grid looks right.",
-      "Choose background and ink colours, keeping the default white when the image will be composited later.",
-      "Download the PNG, or open it in a tab when you only need to check the render."
+      "Select a face and enter the characters in the order you want them to appear.",
+      "Set the glyph size, columns and padding, then choose the ink and background. Confirm that the size readout matches the resolution you need.",
+      "Wait for the canvas preview to finish and select Download PNG. If the font is unavailable, review the fallback warning before using the sheet."
     ],
-    "whenToUse": "Use it when the output is an image: a client-facing spec sheet, a glyph comparison, or a title card built from the letters themselves. Where the goal is browsing what a face contains rather than exporting a picture, the {{glyph-browser|glyph browser}} is the faster surface, and the {{glyph-comparison-tool|glyph comparison tool}} puts two faces side by side on the same characters. A full specimen with sizes, weights and text blocks is what the {{font-specimen-sheet|font specimen sheet}} produces, and characters that seem to be missing from a face are worth checking with the {{missing-glyph-detector|missing glyph detector}} before they are drawn.",
+    "whenToUse": "Use the {{unicode-character-explorer|Unicode Character Explorer}} to check the identity of an unfamiliar mark. The {{font-previewer|Font Previewer}} can show how a selected face renders the marks together in a phrase. If the sheet is a reference for handwriting practice, make a ruled companion in the {{calligraphy-guideline-generator|Calligraphy Guideline Generator}}.",
+    "privacy": "Canvas drawing and PNG encoding happen locally. The page loads fixed Google Fonts resources and the requests contain no characters from the glyph sheet. The download uses an object URL on your device.",
     "faqs": [
       {
-        "q": "Why can I not export a transparent background?",
-        "a": "Transparency around antialiased glyph edges often shows as dark fringes once an image is scaled inside a design tool. The exporter keeps the sheet opaque so the edges stay clean."
+        "q": "Does repeating a character add another tile?",
+        "a": "Each code point appears once. The first occurrence determines where it goes."
       },
       {
-        "q": "Can I use the PNG as production iconography?",
-        "a": "Not really. It is a raster image fixed at the size you exported; a PNG cannot scale cleanly past its pixel size, so icons that ship should have their outlines exported from a font editor instead."
+        "q": "Can the PNG have a transparent background?",
+        "a": "The sheet uses an opaque background picked with the Background control."
       },
       {
-        "q": "Why are some characters missing from the sheet?",
-        "a": "Duplicates are collapsed into one cell and spaces are skipped, so the sheet holds each distinct visible glyph once. A character that appears to be gone is usually a repeated one."
+        "q": "Is the image saved at the compressed display width?",
+        "a": "The canvas uses the dimensions in the readout. Any scaling to fit the tool panel only affects the on-page preview."
       },
       {
-        "q": "The canvas shows a different face than I selected — why?",
-        "a": "The canvas draws with whatever face the browser currently has loaded. If the webfont has not arrived yet, the fallback is drawn until it does; re-render after the font loads."
+        "q": "Can I verify an entire family covers a script here?",
+        "a": "Fallback is possible for individual glyphs. A sheet can show examples, but it does not establish the coverage of the original file."
       },
       {
-        "q": "Is the PNG size exact?",
-        "a": "It is an estimate computed from the length of the encoded data URL, converted at the usual three-quarters ratio. It is close enough to judge weight, not a byte-exact figure."
+        "q": "What happens to an unused cell in the last row?",
+        "a": "It remains filled with the chosen background so the PNG is a complete rectangle."
       }
     ]
   },

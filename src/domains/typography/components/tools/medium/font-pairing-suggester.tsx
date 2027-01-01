@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Res, ResBox, Sel, TextInput } from "../ui";
-import { FONTS } from "../fonts";
+import { CalcLayout, CodeOut, Panel, PanelTitle, RefTable, Res, ResBox, Sel, TextInput, InputMessage } from "../ui";
+import { FONT_BY_NAME, FONTS } from "../fonts";
 
-type Brief = "editorial" | "product" | "brand" | "technical" | "warm";
+export type Brief = "editorial" | "product" | "brand" | "technical" | "warm";
 
 const KIND_SCORE: Record<Brief, (kind: string) => number> = {
   editorial: (k) => (k === "serif" ? 3 : k === "sans" ? 1 : 0),
@@ -28,14 +28,7 @@ interface Suggestion {
  * face must be the more expressive of the two, and a technical brief needs a
  * monospace partner. The rules are shown, so the suggestions can be argued with.
  */
-export default function FontPairingSuggester() {
-  const [brief, setBrief] = useState<Brief>("editorial");
-  const [heading, setHeading] = useState("Choose a pairing in minutes");
-  const [body, setBody] = useState(
-    "The suggestion engine ranks every heading/body combination in the preview catalog by three rules and shows its reasoning, so a shortlist can be tested instead of guessed.",
-  );
-
-  const suggestions = useMemo<Suggestion[]>(() => {
+export function rankPairs(brief: Brief): Suggestion[] {
     const out: Suggestion[] = [];
     for (const h of FONTS) {
       for (const b of FONTS) {
@@ -49,7 +42,11 @@ export default function FontPairingSuggester() {
         score += KIND_SCORE[brief](h.kind);
         if (KIND_SCORE[brief](h.kind) >= 2) reasons.push(`${h.kind} heading suits a ${brief} brief`);
         if (h.kind === "mono" && brief !== "technical") score -= 2;
-        if (h.kind === "display" && h.name !== "Bebas Neue") score += 1;
+        if (b.kind === "display" || (b.kind === "mono" && brief !== "technical")) score -= 2;
+        if (brief === "technical" && b.kind === "mono") {
+          score += 3;
+          reasons.push("monospace partner for technical material");
+        }
         out.push({
           heading: h.name,
           body: b.name,
@@ -59,7 +56,19 @@ export default function FontPairingSuggester() {
       }
     }
     return out.sort((a, b) => b.score - a.score).slice(0, 8);
-  }, [brief]);
+}
+
+
+export default function FontPairingSuggester() {
+  const [brief, setBrief] = useState<Brief>("editorial");
+  const [heading, setHeading] = useState("Choose a pairing in minutes");
+  const [body, setBody] = useState(
+    "The suggestion engine ranks every heading/body combination in the preview catalog by three rules and shows its reasoning, so a shortlist can be tested instead of guessed.",
+  );
+
+  const [selected, setSelected] = useState<Suggestion>();
+  const suggestions = useMemo(() => rankPairs(brief), [brief]);
+  const previews = selected ? [selected] : suggestions.slice(0, 3);
 
   return (
     <CalcLayout>
@@ -69,7 +78,7 @@ export default function FontPairingSuggester() {
           name="brief"
           label="What the page is for"
           value={brief}
-          onChange={(v) => setBrief(v as Brief)}
+          onChange={(v) => { setBrief(v as Brief); setSelected(undefined); }}
           options={[
             { value: "editorial", label: "Editorial / long-form reading" },
             { value: "product", label: "Product UI / dashboard" },
@@ -100,15 +109,12 @@ export default function FontPairingSuggester() {
             cols={["Heading face", "Body face", "Score", "Why it ranked"]}
             rows={suggestions.map((s) => {
               const h = FONTS.find((f) => f.name === s.heading);
-              const b = FONTS.find((f) => f.name === s.body);
               return [
                 <button
                   key="h"
                   type="button"
-                  onClick={() => {
-                    setHeading(`${s.heading} — heading sample`);
-                    setBody(`Body sample set in ${s.body}, measured in the preview below.`);
-                  }}
+                  aria-pressed={selected?.heading === s.heading && selected?.body === s.body}
+                  onClick={() => setSelected(s)}
                   className="underline decoration-dotted underline-offset-2 hover:text-primary"
                   style={{ fontFamily: h?.stack }}
                 >
@@ -120,16 +126,18 @@ export default function FontPairingSuggester() {
               ];
             })}
             minWidth={620}
-            note="Click a heading face to load the pair into the preview."
+            note="Select a heading face to preview that row with your current sample text."
           />
         </Panel>
 
         <Panel>
-          <PanelTitle>Preview top three</PanelTitle>
+          <PanelTitle>{selected ? "Selected pair" : "Preview top three"}</PanelTitle>
+          {selected && <button type="button" className="mb-3 text-sm underline" onClick={() => setSelected(undefined)}>Show top three</button>}
+          {(!heading.trim() || !body.trim()) && <InputMessage>Enter heading and body samples for a complete comparison.</InputMessage>}
           <div className="space-y-5" data-testid="suggester-preview">
-            {suggestions.slice(0, 3).map((s) => {
-              const h = FONTS.find((f) => f.name === s.heading)!;
-              const b = FONTS.find((f) => f.name === s.body)!;
+            {previews.map((s) => {
+              const h = FONT_BY_NAME.get(s.heading)!;
+              const b = FONT_BY_NAME.get(s.body)!;
               return (
                 <div key={`${s.heading}-${s.body}`} className="border-b border-border/40 pb-4 last:border-0">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -156,7 +164,8 @@ score = 0
 if (heading.kind !== body.kind) score += 3      // roles must read apart
 score += briefFit(heading.kind)                 // serif for editorial, sans for product…
 if (heading.kind === "mono" && brief !== "technical") score -= 2
-if (heading.kind === "display") score += 1      // display faces are expressive by design`}
+if (body.kind === "display" || (body.kind === "mono" && brief !== "technical")) score -= 2
+if (brief === "technical" && body.kind === "mono") score += 3`}
         />
       </div>
     </CalcLayout>

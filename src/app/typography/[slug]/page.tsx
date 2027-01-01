@@ -2,37 +2,24 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight, Construction, Sparkles } from "lucide-react";
-import { categories, allToolsWithComponents, findTool, findToolWithComponent } from "@/domains/typography/registry";
+import { ChevronRight } from "lucide-react";
+import { categories, allToolsWithComponents, findToolWithComponent } from "@/domains/typography/registry";
 import { toSlug } from "@/lib/utils/slug";
 import { isLiveTool, onlyLive } from "@/lib/tools/liveToolFilters";
 import { isHeldBack } from "@/lib/tools/indexability";
-import { hasComingSoonPage } from "@/lib/tools/comingSoonPage";
-import { buildSoonMetadata } from "@/lib/tools/soonMetadata";
-import { pickRelatedTools } from "@/lib/tools/soonRelated";
-import { ComingSoonToolPage } from "@/components/shared/ComingSoonToolPage";
-import { INDEX_SOON_PAGES } from "@/domains/typography/indexing";
 import { inferIcon } from "@/components/shared/icon-map";
 import Header from "@/components/Header";
 import ToolPageHeader from "@/components/tools/shared/ToolPageHeader";
 import SeoContent from "@/components/shared/SeoContent";
 import { RelatedTools } from "@/domains/typography/components/related-tools";
+import { FontCatalogNotice } from "@/domains/typography/components/font-catalog-notice";
 import { getToolSeo } from "@/domains/typography/registry/tool-seo";
+import { FONT_STYLESHEET, usesPreviewFonts } from "@/domains/typography/components/tools/fonts";
 import { TYPOGRAPHY_SITE } from "@/domains/typography/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-/** Names repeated among this domain's upcoming tools — used to qualify labels. */
-const SOON_NAME_COUNTS = (() => {
-  const counts = new Map<string, number>();
-  for (const tool of allToolsWithComponents) {
-    if (tool.status === "live") continue;
-    counts.set(tool.name, (counts.get(tool.name) ?? 0) + 1);
-  }
-  return counts;
-})();
-
-const LIVE_TYPOGRAPHY_SLUGS = onlyLive(allToolsWithComponents, "typography").map((t) => t.slug);
+const LIVE_TYPOGRAPHY_SLUGS = onlyLive(allToolsWithComponents, "typography").filter((tool) => tool.component).map((t) => t.slug);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -40,20 +27,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     (c) => toSlug(c.name) === slug && onlyLive(c.tools, "typography").length > 0
   );
   if (category) return { title: `${category.name} — ${TYPOGRAPHY_SITE.copyrightName}`, description: `Free browser-based ${category.name} tools.`, alternates: { canonical: `/typography/${slug}` } };
-  const result = findTool(slug);
-  if (result && isLiveTool(result.tool, "typography")) {
+  const result = findToolWithComponent(slug);
+  if (result?.tool.component && isLiveTool(result.tool, "typography")) {
     return {
       title: `${result.tool.name} — ${TYPOGRAPHY_SITE.copyrightName}`,
-      description: result.tool.desc ?? "",
+      description: getToolSeo(slug)?.metaDescription ?? result.tool.desc,
       alternates: { canonical: `/typography/${slug}` },
       ...(isHeldBack("typography", result.tool.slug) ? { robots: { index: false, follow: true } } : {}),
     };
-  }
-  if (result && hasComingSoonPage(result.tool, "typography")) {
-    return buildSoonMetadata(
-      { tool: result.tool, domainKey: "typography", siteName: TYPOGRAPHY_SITE.copyrightName, categoryName: result.category, soonNameCounts: SOON_NAME_COUNTS },
-      INDEX_SOON_PAGES,
-    );
   }
   return { title: "Not Found — Racira" };
 }
@@ -66,7 +47,7 @@ export async function generateStaticParams() {
     }
   }
   for (const tool of allToolsWithComponents) {
-    if (isLiveTool(tool, "typography")) {
+    if (tool.component && isLiveTool(tool, "typography")) {
       params.push({ slug: tool.slug });
     }
   }
@@ -78,9 +59,9 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName={TYPOGRAPHY_SITE.shortName} />
-      <main className="flex-1">
+      <main className="flex-1 min-w-0" data-advertising-path={`/typography/${toSlug(category.name)}`}>
         <div className="racira-page-container pt-8 pb-0">
-          <nav aria-label="breadcrumb" className="flex items-center text-sm text-muted-foreground mb-6">
+          <nav aria-label="breadcrumb" className="flex flex-wrap items-center text-sm text-muted-foreground mb-6">
             <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="h-4 w-4 mx-1 opacity-50 shrink-0" />
             <Link href="/typography" className="hover:text-foreground transition-colors">{TYPOGRAPHY_SITE.shortName}</Link>
@@ -89,9 +70,9 @@ function CategoryView({ category }: { category: typeof categories[0] }) {
           </nav>
         </div>
         <section className="pt-8 pb-8 sm:pt-12 sm:pb-10">
-          <div className="racira-page-container text-center">
+          <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">{category.name}</h1>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">Free browser-based {category.name} tools.</p>
+            <p className="text-base text-muted-foreground">{liveTools.length} browser-based {category.name} {liveTools.length === 1 ? "tool" : "tools"}.</p>
           </div>
         </section>
         <div className="racira-page-container pb-16">
@@ -121,7 +102,8 @@ function ToolView({ tool, categoryName }: { tool: any; categoryName: string }) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header mode="category" categoryName={TYPOGRAPHY_SITE.shortName} />
-      <main className="flex-1">
+      <main className="flex-1 min-w-0" data-advertising-path={`/typography/${tool.slug}`}>
+        {usesPreviewFonts(tool.slug) && <link data-typography-fonts rel="stylesheet" href={FONT_STYLESHEET} referrerPolicy="no-referrer" />}
         <ToolPageHeader
           breadcrumbItems={[
             { label: "Home", href: "/" },
@@ -132,7 +114,8 @@ function ToolView({ tool, categoryName }: { tool: any; categoryName: string }) {
           title={tool.name}
         />
         <div className="racira-page-container pb-16">
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-6 min-h-[400px]">
+          <div className="min-w-0 rounded-xl border border-border bg-card p-3 [overflow-wrap:anywhere] sm:p-6 min-h-[400px]">
+            {usesPreviewFonts(tool.slug) && <FontCatalogNotice />}
             {React.createElement(Cmp)}
           </div>
           {/* Related tools — a separate full-width row, not part of the SEO block. */}
@@ -154,31 +137,7 @@ export default async function PolymorphicPage({ params }: PageProps) {
   );
   if (category) return <CategoryView category={category} />;
   const result = findToolWithComponent(slug);
-  if (result && isLiveTool(result.tool, "typography")) return <ToolView tool={result.tool} categoryName={result.category} />;
-
-  // Upcoming tools render a Coming Soon page instead of 404ing.
-  if (result && hasComingSoonPage(result.tool, "typography")) {
-    const related = pickRelatedTools(allToolsWithComponents, {
-      currentSlug: slug,
-      basePath: "/typography",
-      isLive: (t) => isLiveTool(t, "typography"),
-      sameGroup: (t) => (t as any).category === result.category,
-    });
-    return (
-      <ComingSoonToolPage
-        toolName={result.tool.name}
-        toolDescription={result.tool.desc ?? ""}
-        icon={result.tool.icon}
-        siteName={TYPOGRAPHY_SITE.copyrightName}
-        domainLabel="Fonts"
-        domainHref="/typography"
-        categoryName={result.category}
-        categoryHref={`/typography/${toSlug(result.category)}`}
-        relatedLive={related.live}
-        relatedSoon={related.soon}
-      />
-    );
-  }
+  if (result?.tool.component && isLiveTool(result.tool, "typography")) return <ToolView tool={result.tool} categoryName={result.category} />;
 
   notFound();
 }

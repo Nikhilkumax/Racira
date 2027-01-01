@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalcLayout, CopyBtn, Panel, PanelTitle, RefTable, Res, ResBox, TextInput } from "../ui";
+import { CalcLayout, CopyBtn, Panel, PanelTitle, RefTable, Res, ResBox, TextInput, InputMessage } from "../ui";
+import { describeCharacter } from "../encoding";
 
 /**
  * Unicode Character Explorer — browse the blocks that matter to typography,
@@ -15,7 +16,7 @@ interface Block {
   sample: string;
 }
 
-const BLOCKS: Block[] = [
+export const BLOCKS: Block[] = [
   { name: "Basic Latin", start: 0x0000, end: 0x007f, sample: "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789" },
   { name: "Latin-1 Supplement", start: 0x0080, end: 0x00ff, sample: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏ ÑÒÓÔÕÖØÙÚÛÜÝ ßàáâãäåæçèéêëìíîï ñòóôõöøùúûüýÿ" },
   { name: "Latin Extended-A", start: 0x0100, end: 0x017f, sample: "ĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſ" },
@@ -36,11 +37,20 @@ const BLOCKS: Block[] = [
   { name: "Box Drawing", start: 0x2500, end: 0x257f, sample: "─ ━ │ ┃ ┄ ┅ ┆ ┇ ┈ ┉ ┊ ┋ ┌ ┍ ┎ ┏ ┐ ┑ ┒ ┓ └ ┕ ┖ ┗ ┘ ┙ ┚ ┛" },
   { name: "Geometric Shapes", start: 0x25a0, end: 0x25ff, sample: "■ □ ▢ ▣ ▤ ▥ ▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯ ▲ △ ▴ ▵ ▶ ▷ ▸ ▹ ▼ ▽ ▾ ▿ ◀ ◁" },
   { name: "Dingbats", start: 0x2700, end: 0x27bf, sample: "✁ ✂ ✃ ✄ ✅ ✆ ✇ ✈ ✉ ✊ ✋ ✌ ✍ ✎ ✏ ✐ ✑ ✒ ✓ ✔ ✕ ✖ ✗ ✘ ✙ ✚ ✛ ✜ ✝ ✞ ✟" },
-  { name: "Emoji (pictographs)", start: 0x1f300, end: 0x1f5ff, sample: "🌀 🌈 🌍 🌞 🌟 🌠 🌰 🌱 🌲 🌳 🌴 🌵 🌶 🌷 🌸 🌹 🌺 🌻 🌼 🌽 🌾 🌿" },
-  { name: "Emoji (symbols)", start: 0x1f600, end: 0x1f64f, sample: "😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚" },
+  { name: "Miscellaneous Symbols and Pictographs", start: 0x1f300, end: 0x1f5ff, sample: "🌀 🌈 🌍 🌞 🌟 🌠 🌰 🌱 🌲 🌳 🌴 🌵 🌶 🌷 🌸 🌹 🌺 🌻 🌼 🌽 🌾 🌿" },
+  { name: "Emoticons", start: 0x1f600, end: 0x1f64f, sample: "😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚" },
 ];
 
 const hex = (n: number) => n.toString(16).toUpperCase().padStart(4, "0");
+
+export function filterBlocks(query: string) {
+  const match = /^(?:(?:u\+|0x)([0-9a-f]{1,6})|([0-9a-f]{4,6}))$/i.exec(query.trim());
+  if (match) {
+    const point = parseInt(match[1] ?? match[2], 16);
+    return BLOCKS.filter((block) => point >= block.start && point <= block.end);
+  }
+  return BLOCKS.filter((block) => block.name.toLowerCase().includes(query.toLowerCase()));
+}
 
 export default function UnicodeCharacterExplorer() {
   const [query, setQuery] = useState("");
@@ -49,14 +59,12 @@ export default function UnicodeCharacterExplorer() {
   const blocks = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return BLOCKS;
-    return BLOCKS.filter(
-      (b) => b.name.toLowerCase().includes(q) || hex(b.start).toLowerCase().includes(q) || hex(b.end).toLowerCase().includes(q),
-    );
+    return filterBlocks(q);
   }, [query]);
 
-  const inspectChar = Array.from(inspect)[0] ?? "";
-  const cp = inspectChar ? inspectChar.codePointAt(0) ?? 0 : NaN;
-  const blockHit = inspectChar ? BLOCKS.find((b) => cp >= b.start && cp <= b.end) : undefined;
+  const description = describeCharacter(inspect);
+  const inspectChar = description ? String.fromCodePoint(description.point) : "";
+  const blockHit = description ? BLOCKS.find((b) => description.point >= b.start && description.point <= b.end) : undefined;
 
   const rows = blocks.map((b) => [
     <span key="n" className="font-medium text-foreground">{b.name}</span>,
@@ -76,11 +84,13 @@ export default function UnicodeCharacterExplorer() {
           </div>
           <ResBox>
             <Res name="count" label="Blocks shown" value={String(blocks.length)} />
-            <Res name="cp" label="Code point" value={inspectChar ? `U+${hex(cp)} (${cp})` : "—"} />
+            <Res name="cp" label="Code point" value={description ? `U+${description.hex} (${description.point})` : "—"} />
             <Res name="block" label="Block" value={blockHit?.name ?? "—"} />
-            <Res name="bytes" label="UTF-8 bytes" value={inspectChar ? [...new TextEncoder().encode(inspectChar)].map((x) => x.toString(16).padStart(2, "0")).join(" ") : "—"} />
-            <Res name="entity" label="HTML entity" value={inspectChar ? `&#x${hex(cp)};` : "—"} />
+            <Res name="bytes" label="UTF-8 bytes" value={description?.utf8 ?? "—"} />
+            <Res name="entity" label="HTML entity" value={description?.html ?? "—"} />
           </ResBox>
+          {!description && <InputMessage>{inspect ? "The first UTF-16 unit is an unpaired surrogate." : "Paste a character to inspect it."}</InputMessage>}
+          {inspectChar && inspectChar !== inspect && <InputMessage>Showing the first code point.</InputMessage>}
           {inspectChar && (
             <div className="mt-3 flex items-center gap-3">
               <span className="grid h-16 w-16 place-items-center rounded-lg border border-border bg-background text-4xl">{inspectChar}</span>
@@ -105,6 +115,7 @@ export default function UnicodeCharacterExplorer() {
 
       <Panel>
         <PanelTitle>Blocks ({blocks.length})</PanelTitle>
+        {!blocks.length && <InputMessage>No catalog blocks match this filter.</InputMessage>}
         <RefTable cols={["Block", "Range", "Code points", "Sample"]} rows={rows} minWidth={720} note="Samples list printable characters only — every block contains unassigned or control code points too." />
       </Panel>
     </div>

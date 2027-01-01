@@ -46,44 +46,44 @@ export const typographySeoBatch7: Record<string, ToolSeoEntry> = {
     ],
   },
   "variable-font-sliders": {
+    metaDescription: "Adjust variable font weight and optical size, compare raw CSS axes with registered properties, and copy styling that matches the selected preview mode.",
+    privacy: "Google Fonts supplies this page's fixed family and axis requests. The sample text and your current slider values are applied locally. Changing a slider does not build a new external font URL.",
     keywords: [
-      "variable font sliders",
+      "variable font",
       "optical size",
-      "font variation settings",
-      "registered property",
+      "font-weight",
     ],
     intro:
-      "The variable font sliders drive the real axes of the variable families this domain loads, one slider per axis, and report what each axis is doing. Optical size is the interesting one, since it changes the drawing of the face rather than its weight.",
+      "Variable Font Sliders exposes the weight and optical size axes available for selected families. Compare direct axis settings with the browser's automatic optical sizing on a specimen.",
     content:
-      "The variable font sliders expose one control per axis for each variable family in the catalogue, render the sample at the resulting settings and export either form of the CSS.\n\n- Seven families carry variable axes here: five with a weight axis alone, and three that add an optical size axis, with one of those also offering a softness axis.\n- Weight runs from 300 to 700 in steps of ten, optical size ranges differ per family, and the softness axis runs from 0 to 100 in steps of five.\n- Every axis is driven through font variation settings in the preview, so moving a slider changes the rendering immediately.\n- Two CSS modes are offered: the raw tag form, and the registered properties form which writes font-weight and enables automatic optical sizing.\n- The axis reference table lists each tag, its name, its range and the registered CSS property that maps to it, and marks the axes that have no standard property at all.\n\nThe distinction the panel draws is the reason the tool exists. A raw tag list overrides everything it touches and does not participate in inheritance or the cascade, while a registered property behaves like any other CSS property and inherits properly. Weight has a registered property, optical size has one, width maps to font stretch, and italic maps to font style, but a custom axis such as softness has no property and can only be reached through the raw tag form. The optical size readout builds on the same idea: it compares the axis value with the actual type size and calls the pairing matched when the two are within a quarter of each other, because an optical size axis is designed to track the rendered size, and a face set at a display optical size in body text looks wrong in a way that is hard to name.\n\n- Only the axes declared for each family are exposed, so a variable file with an axis the domain does not request cannot be driven here.\n- The ranges come from the webfont request rather than from the file itself, so a face whose real range is narrower will clamp silently.\n- The preview always enables automatic optical sizing, which means the optical size slider and the rendered size interact.\n- Weight readouts are a number on an axis, not a named weight, so 500 here is not guaranteed to match the family's medium.\n- Nothing reports the file size cost of a variable family against a static subset of the same faces.\n\nUse it when a variable family is being evaluated, when an optical size axis needs understanding before it is used in production, or when a custom axis has to be seen before a design commits to it. The readout comparing the axis with the rendered size is the part that most often changes a decision. Where the axes have to be exported into a stylesheet for the whole family, the CSS variable font builder writes the full set, and where the axis ranges need to be read out of a file, the variable font axis exporter does that. The CSS variable font builder produces the declarations, the variable font axis exporter reads real axis ranges from a file, and the font rendering preview covers how the result rasterises at small sizes.",
+      "A variable font can contain continuous changes within one face. The weight axis, written as wght, lets a type designer include values between familiar static weights such as 400 and 700. The optical size axis, opsz, can change the shapes themselves to suit the scale at which text will be read. Depending on the face, changes might affect stroke contrast, spacing or the details that are prominent at text and display sizes. These adjustments are easier to see on a repeated word or a line with curved and straight letterforms.\n\nThe family selector presents only axes offered by this tool's preview request. Fraunces, Source Serif 4 and DM Sans show both weight and optical size with their own ranges. Other choices show weight alone. Choosing a new family resets its axis controls to that family's starting values. Type size changes the displayed CSS font size independently of the optical value. In direct mode you can deliberately compare two optical settings at the same screen size. In the standard CSS mode the preview uses font-weight and automatic optical sizing where the face supports it, so the manual opsz control is disabled.\n\nA reproducible example uses Fraunces. Set Type size to 48px, Weight to 500 and Optical size to 24 in font-variation-settings mode. The CSS uses a font size of 48px and a variation list containing the two entries “wght” 500 and “opsz” 24. The axes stay explicit when you change Type size. Switch to font-weight / optical-sizing and the same 48px specimen now uses weight 500, font-optical-sizing auto and a normal variation setting. The CSS output changes with the preview, and switching back restores the manual value you selected.\n\nAvoid treating the optical size readout as a required match between two units. Your own comparison can be more informative than the rough distance between the values. A small optical setting used for a large label can be an intentional choice. Automatic optical sizing lets the browser and font choose the appropriate design, which can be useful across a responsive type scale. Use the direct setting when a specific optical drawing is part of the design that you want to preserve.\n\nThe exported rules assume the destination has access to the same variable face and ranges. With a static fallback, a nonstandard weight can resolve to a nearby available face, and the optical setting can have no effect. The tool exposes the catalog axes listed in the reference table, and it does not inspect uploaded font files or enumerate every axis in a vendor's full release.",
     howTo: [
-      { step: "Choose the variable family, which resets the sliders to that family's defaults and shows how many axes it declares." },
-      { step: "Move each axis slider and watch the sample, remembering to compare the optical size readout against the type size as you change it." },
-      { step: "Switch the CSS mode and compare the two forms, then read the axis table to see which of the axes has no registered property." },
-      { step: "Copy the exported CSS and prefer the registered properties wherever the table lists one, since they inherit." },
+      { step: "Choose a family and enter a phrase with characters that reveal the difference between settings." },
+      { step: "Set Type size before comparing the Weight and, where offered, Optical size sliders. Keep the phrase fixed while you adjust one axis." },
+      { step: "Switch CSS mode to compare the manual settings with automatic optical sizing. Copy the shown rule when the preview has the behavior you want." },
     ],
     whenToUse:
-      "Reach for it when a variable family is being assessed before it is adopted, when an optical size axis needs to be seen at several sizes, or when a custom axis such as softness has to be justified to a reviewer. The size against axis readout settles the last of those quickly. For production declarations the {{css-variable-font-builder|CSS variable font builder}} writes the whole family, the {{variable-font-axis-exporter|variable font axis exporter}} reads the real ranges out of a file rather than from the request, and the {{font-previewer|font previewer}} is the tool for judging a static setting instead.",
+      "The {{font-previewer|Font Previewer}} has line height, tracking and italics for general specimens. The {{font-face-generator|Font Face Generator}} helps declare a variable weight range for a file your project hosts.",
     faqs: [
       {
-        q: "Why prefer the registered properties over raw tags?",
-        a: "Because they behave like normal CSS. A registered property such as font-weight or font-optical-sizing inherits, participates in the cascade, and can be changed by a media query without disturbing other axes, whereas a raw tag list replaces the entire axis state at once and overrides whatever else was set. The raw form is for axes with no standard property, such as softness.",
+        q: "Does changing Type size reset my axis settings?",
+        a: "Changing size leaves your manual settings where they were. Choosing a different family resets its axes.",
       },
       {
-        q: "What is optical size actually changing?",
-        a: "The drawing of the face, not its scale. A variable family with an optical size axis carries a set of design parameters that shift from text proportions to display proportions, with the counters opening and the strokes thinning as the size grows. That is why setting a display optical size in body copy looks subtly wrong rather than obviously broken.",
+        q: "What is the difference between 500 and a named Medium weight?",
+        a: "500 is a CSS numeric weight value. The visual result depends on the selected face and how its weight changes.",
       },
       {
-        q: "Why does the readout call a pairing mismatched?",
-        a: "Because it compares the axis value with the rendered size and flags them as mismatched when they differ by more than a quarter of the size. With automatic optical sizing enabled the two normally track each other, so a mismatch means the axis has been moved by hand away from what the size would choose. Sometimes that is deliberate, and the readout is the record of it.",
+        q: "Why is the optical control unavailable in standard mode?",
+        a: "Standard mode uses automatic optical sizing, so it does not apply the manual opsz value until you switch back to direct axis settings.",
       },
       {
-        q: "Do all seven families have the same axes?",
-        a: "No. Five of them expose only a weight axis, two add optical size, and one carries a third softness axis on top of both. The axis count is reported for whichever family is selected, and the sliders are rebuilt when the family changes, so the control set always matches the file being tested.",
+        q: "Which face has the broadest optical range here?",
+        a: "Fraunces is listed from 9 to 144 in the axis reference.",
       },
       {
-        q: "Is a variable font always the lighter choice?",
-        a: "Not necessarily. A variable file carries every weight and axis, so it is usually heavier than a single static face and lighter than the set of statics it replaces. The tool does not weigh the file, so the trade has to be made on the real figures: one variable file against the three or four weights a design actually uses.",
+        q: "Will a copied rule create the font resource?",
+        a: "The rule applies a face already available to the project. A separate font source must provide the required variation data.",
       },
     ],
   },
@@ -172,44 +172,44 @@ export const typographySeoBatch7: Record<string, ToolSeoEntry> = {
     ],
   },
   "font-pairing-suggester": {
+    metaDescription: "Compare ranked heading and body font pairs for editorial, product, brand, technical and warm briefs. Preview any proposed pairing with your own copy.",
+    privacy: "The shortlist is calculated in your browser. Preview fonts come from fixed Google Fonts requests. Custom headings and body samples stay in the page and are excluded from those requests.",
     keywords: [
-      "font pairing suggester",
-      "rule based scorer",
-      "brief fit",
-      "ranked shortlist",
+      "font pairing",
+      "heading",
+      "body",
     ],
     intro:
-      "The font pairing suggester scores every heading and body combination in the catalogue against three rules, ranks them and shows its reasoning. It is a shortlist machine rather than an oracle: it removes the combinations that fail structurally and leaves the choice to the preview.",
+      "Font Pairing Suggester ranks ordered combinations from a small catalog and lets you compare a heading and body together. The same two faces can score differently when you exchange their roles.",
     content:
-      "The font pairing suggester scores every ordered pair of faces in the catalogue against a brief, then returns a ranked shortlist of eight and previews the top three.\n\n- Five briefs are offered: editorial and long-form reading, product interface, brand and marketing, technical documentation, and a warm humanist brief.\n- Each candidate pair is scored by a rule based scorer, and every ordered combination is evaluated rather than a hand-picked list.\n- The first rule adds three points when the two faces differ in classification, because the roles have to read apart before anything else matters.\n- The second rule scores the brief fit: a serif or display heading suits an editorial page, a sans or monospace heading suits a product or technical one, and the warm brief spreads its favour more evenly.\n- The third rule removes a monospace heading outside a technical brief and adds a point for a display heading, since display faces are expressive by design.\n\nThe shortlist is the useful part, and the reasoning column is what makes it arguable rather than opaque. Each row states why it ranked, either naming the classification difference and the brief fit or admitting that the two faces share a classification and would have to be differentiated by weight instead. Only eight pairs are shown from the full set of ordered combinations, and clicking a heading face in the table loads that pair into the preview below, where the heading sample and the body sample are rendered together at their respective sizes. Each row also reports its score, so the gap between the top suggestion and the fifth is visible and a close score can be treated as a tie to be judged visually.\n\n- The rules are structural and simple: they say nothing about how the two faces look together on the page.\n- Classification comes from the catalogue's own labels, so a face whose label is broad, such as a serif that behaves like a display face, is scored on the label rather than on its behaviour.\n- The scorer ranks heading and body roles only, so caption, interface and quotation roles are outside it.\n- Weights, sizes and measures are not considered, so a pair that scores well can still be set badly.\n- Eight suggestions are shown from the full set, and the underlying order is broken by score rather than by diversity, so a shortlist can contain similar combinations.\n\nUse it when a project needs a pairing quickly and the alternatives keep collapsing into the same handful of familiar combinations, or when a client wants the reasoning behind a pairing rather than an assertion. The why column is what makes the second case work. Where an editorial pair has to be chosen deliberately rather than suggested, the serif and sans pairing tool presents curated combinations with their rationale, and where a display and body pairing is the shape of the brief, the display body pairing tool reports the size ratio. The serif sans pairing tool and the display body pairing tool cover those two shapes directly, the multi font comparison measures faces against each other, and the heading and caption pairing covers the third role a page usually needs.",
+      "A heading can carry a distinct voice while leaving the prose to a steadier face. That division of work is the starting point for this font pairing tool. Select a brief and the shortlist changes because the scorer gives different points to heading classifications. Editorial gives serif headings the strongest brief-fit score. Product favors sans headings. Brand gives display headings the greatest brief fit, while technical considers both monospace and sans options. The warm brief gives sans and serif headings equal brief-fit points, so their place in the shortlist also reflects the body partner.\n\nClassification contributes to the score whenever two families differ. A technical brief also rewards a monospace body because documentation may contain examples and identifiers. Outside technical work, a monospace body loses points, as does display type used for body text in any brief. The single score does not predict reading speed or assign personality to individual font files. Its role is to provide a clear, repeatable shortlist from the 13 families included in the tool. Across those families there are 156 ordered choices before ranking, because each heading can be matched to any of the other twelve faces.\n\nTry the Editorial choice with the default catalog. The first row is Fraunces paired with Inter. Fraunces earns three points as a serif heading, and the difference between serif and sans earns three more points. Inter as the body incurs no penalty, so the pair scores 6. Several rows can equal that score because the rules work with classifications and brief fit. Within a tie the catalog order gives a consistent result. Select the Fraunces heading in another row to see a different body beneath your unchanged text.\n\nA monospace body can help a technical hierarchy, but long blocks of proportional prose and monospaced commands may need different roles in a finished manual. For a similar reason, a display face that makes a product name memorable may make dense settings screens harder to scan. Try an actual label, heading and sentence before committing. The fixed preview weights and sizes are useful for quick comparisons. A production layout may need additional adjustments for responsive wrapping and for text at the extreme ends of your hierarchy.\n\nWhen a combination seems too similar, look at the visible heading length and the texture of the body line. Be cautious with nearly identical families whose small differences may look accidental. There is also room for a deliberately quiet pairing. Classification points are a priority inside this particular scoring model, and a typographer can choose a low-scoring combination with a stronger fit for a particular document.",
     howTo: [
-      { step: "Choose the brief that describes what the page is for, which re-scores every combination immediately." },
-      { step: "Read the shortlist from the top, paying more attention to the why column than to the scores." },
-      { step: "Click a heading face in the table to load that pair into the preview, then judge it on the heading and body samples together." },
-      { step: "Take the two or three pairs that survive the preview and set them at real sizes before deciding, since the ranking is structural rather than visual." },
+      { step: "Choose the brief that best matches the page. Use the table to see which faces and rules contribute to the ranking." },
+      { step: "Replace both samples with text from the destination. Compare the first three combinations under equivalent content." },
+      { step: "Select a heading name in a specific row to isolate that pair. Use Show top three to restore the overview while retaining your samples." },
     ],
     whenToUse:
-      "Reach for it when a pairing is needed quickly, when the shortlist keeps producing the same familiar combinations, or when the reasoning behind a pairing has to be shown to someone else. Where the brief is editorial and the choice should be deliberate, the {{serif-sans-pairing-tool|serif sans pairing tool}} presents curated combinations with their rationale, the {{display-body-pairing-tool|display body pairing tool}} covers a hero line against body copy, and the {{font-harmony-visualizer|font harmony visualizer}} shows how the chosen faces sit together across several roles.",
+      "The {{font-previewer|Font Previewer}} provides separate size, weight and letter-spacing controls once a face makes the shortlist. Use the {{type-scale-generator|Type Scale Generator}} to plan the heading and body sizes independently of the pair.",
     faqs: [
       {
-        q: "How many combinations are actually scored?",
-        a: "Every ordered pair of faces in the catalogue with no face paired with itself, which is the count reported in the results box. The shortlist is the top eight of those. Because it is an exhaustive scan rather than a curated list, a suggestion can surface that no one would have typed into a search.",
+        q: "Can I change the wording without changing a score?",
+        a: "The score depends on the candidate families and selected brief, while the sample fields affect the preview.",
       },
       {
-        q: "Why does the first rule reward a classification difference?",
-        a: "Because the fastest way for two roles to read apart is for the two faces to be visibly different in kind, and hierarchy that relies only on size is easier to lose. A serif heading over a sans body separates by shape as well as by size, so the pairing survives being set at sizes closer together than you intended.",
+        q: "What happens when I pick the same heading in two rows?",
+        a: "Each row includes a specific body family. The selection uses the complete pair for that row.",
       },
       {
-        q: "What happens when both faces share a classification?",
-        a: "The pair is still scored, but the reasoning column says so plainly and suggests differentiating by weight instead. That is a legitimate approach, and it is the one most single-family systems use. The suggester reports it rather than hiding it, so a same-classification pair is visible as a deliberate choice rather than a scoring accident.",
+        q: "Why can two suggestions share a score?",
+        a: "Many families share a classification. A tie identifies candidates that earned the same points under the rules.",
       },
       {
-        q: "Can I trust the ranking as a quality judgement?",
-        a: "Not as a quality judgement, because the scorer knows nothing about how the faces look together. It knows classification and the brief, which is enough to remove combinations that fail structurally. The preview of the top three is where the real decision happens, and a lower-scoring pair that previews well is a better answer than the top one.",
+        q: "Are the body and heading interchangeable?",
+        a: "Each position has different scoring rules and preview settings. Swapping the roles creates a separate candidate.",
       },
       {
-        q: "Why does a monospace heading lose points outside a technical brief?",
-        a: "Because a monospaced heading makes a specific promise about the content, namely that it is code or data. Outside a technical brief that promise is wrong, and no amount of spacing will make it read as a general heading. The penalty is a way of encoding that judgement rather than a statement about monospace design.",
+        q: "Can I use a family outside this catalog?",
+        a: "The ranks cover the 13 available preview families. Other families can be compared in your destination project.",
       },
     ],
   },
@@ -467,44 +467,44 @@ export const typographySeoBatch7: Record<string, ToolSeoEntry> = {
     ],
   },
   "font-glyph-png-exporter": {
+    metaDescription: "Arrange unique Unicode code points in a raster grid, set font, size, columns, padding and two colors, and download the locally generated PNG glyph sheet.",
+    privacy: "Canvas drawing and PNG encoding happen locally. The page loads fixed Google Fonts resources and the requests contain no characters from the glyph sheet. The download uses an object URL on your device.",
     keywords: [
-      "font glyph png exporter",
-      "png contact sheet",
+      "glyph sheet",
       "canvas",
-      "webfont",
+      "code point",
     ],
     intro:
-      "The font glyph PNG exporter draws chosen characters into a canvas with the browser's own text engine and exports the sheet as a PNG. Because the live renderer does the drawing, the image carries the real shaping, kerning and antialiasing of the font.",
+      "The Font Glyph PNG Exporter makes a raster sheet from characters you enter. It uses the browser's text renderer and saves the canvas as a PNG from the tab.",
     content:
-      "The font glyph PNG exporter takes a face and a string of characters and returns a PNG contact sheet of those glyphs. You pick from the preview catalogue, type the characters to export, set the glyph size, the column count and the padding per cell, choose background and ink colours, and the canvas redraws immediately. The panel reports how many glyphs were drawn, the canvas dimensions, an estimate of the PNG's byte weight and the background setting, and the download button saves the file with a slug derived from the family name.\n\n- Faces: every family in the preview catalogue, labelled with its name and kind.\n- Glyph size from 16px to 320px, in steps of 4, defaulting to 120px.\n- Columns from 1 to 12, defaulting to 6, and padding per cell from 0 to 80px, defaulting to 16px.\n- Background and ink are direct colour inputs; the default is a white sheet with near-black ink.\n- Characters are deduplicated and spaces are skipped, so the sheet holds one cell per distinct visible glyph.\n- Readouts: glyph count, canvas size in pixels, PNG size estimate and whether the background is still the default white.\n\nThe sheet is laid out arithmetically. A cell is the glyph size plus twice the padding, the canvas width is the cell multiplied by the column count, and the height is the cell multiplied by however many rows the character list needs. Each glyph is centred in its own cell with ctx.textAlign and ctx.textBaseline set to the middle, and the font string passed to the context is the catalogue family's full stack — so what lands in the PNG is the same face the preview uses, shaped by the same engine that renders the page. The image is read back with toDataURL, which is also where the byte estimate comes from: the encoded payload is measured and converted at the usual three-quarters ratio.\n\n- No transparent background. A white sheet is the default and the tool deliberately does not offer alpha, because layered PNG alpha around antialiased edges produces dark fringes in some design tools.\n- It is a raster export. A PNG cannot scale past its pixel size, so production iconography still belongs in a font editor that can emit outlines.\n- One glyph per cell, drawn alone. There is no pair or paragraph mode, so kerning between two letters and ligature substitution are not shown.\n- If the webfont has not finished loading, the canvas catches the fallback face — re-render after the font is ready rather than trusting the first draw.\n- Spaces are dropped instead of becoming cells, so the sheet is not a proofing of your spacing.\n\nReach for it when a designed image is the deliverable rather than a font: a spec sheet for a client, a draught of an icon set, a glyph-by-glyph comparison between two faces, or a title card made from the letters themselves. Export at two to four times the final display size and downscale in the design tool, which is the cheapest way to keep small glyphs crisp. To compare the same characters across faces, the glyph comparison tool lines them up; the glyph browser is where a face's full character map is browsed, and the font specimen sheet serves the case where a whole specimen page is wanted rather than a character grid.",
+      "A glyph sheet can help a reviewer compare numerals, evaluate an icon-like symbol or look for an inconsistency across a small set of letters. This exporter builds a grid with one unique visible code point per cell, in order of first occurrence. It skips whitespace and formatting controls so a line of separated characters can become a compact sheet. Repeated letters do not create another cell. The font selector uses the fixed preview catalog and depends on glyph coverage provided by your browser, including fallback when a selected face lacks a character.\n\nGlyph size is a pixel setting in the canvas. Padding is added to both sides of each cell and gives outlines more space around them. Columns sets the grid width, even when the last row contains fewer characters. Rows increase as you add more unique characters. Background and Ink are separate color controls. Since the export is opaque, choose a background that works in the document or presentation where you plan to place it. The browser rasterizes the letters at the selected resolution, and the displayed canvas can fit a smaller area without affecting the file's pixel dimensions.\n\nTry entering “Aa A!” with Glyph size 40px, Columns 2 and Padding per cell 8px. The unique entries are A, a and ! in that order. Each cell measures 56px because there is 8px padding on each side of a 40px size. Two columns and two rows generate a 112 × 112px PNG. The last cell is empty. Choose a dark Ink and a white Background to compare the letter cases clearly, then check the Canvas size readout before downloading.\n\nLarger canvases cost memory even if they only contain a few visible marks, because every pixel belongs to the image. The tool accepts up to 96 unique entries, up to 4096px on either side, and at most eight million pixels. If an image is too large, reduce the type size or padding, shorten the list or change the shape of the grid. The download becomes available after the font and canvas are ready for the current settings. An error message appears when encoding or rendering cannot produce a file.\n\nA code point is a Unicode value, not necessarily a complete visible glyph when read in isolation. Some characters only look correct as a cluster or within a shaped word. A combining accent may appear apart from its base letter here, and a multicodepoint emoji can appear differently from the sequence shown in running text. Typeface outlines remain subject to the font license when exported. For a final mark that needs independent scaling, a bitmap sheet is most useful as a reference or mockup.",
     howTo: [
-      { step: "Pick a face from the catalogue and type the characters the sheet should contain." },
-      { step: "Set the glyph size, the column count and the padding between cells until the grid looks right." },
-      { step: "Choose background and ink colours, keeping the default white when the image will be composited later." },
-      { step: "Download the PNG, or open it in a tab when you only need to check the render." },
+      { step: "Select a face and enter the characters in the order you want them to appear." },
+      { step: "Set the glyph size, columns and padding, then choose the ink and background. Confirm that the size readout matches the resolution you need." },
+      { step: "Wait for the canvas preview to finish and select Download PNG. If the font is unavailable, review the fallback warning before using the sheet." },
     ],
     whenToUse:
-      "Use it when the output is an image: a client-facing spec sheet, a glyph comparison, or a title card built from the letters themselves. Where the goal is browsing what a face contains rather than exporting a picture, the {{glyph-browser|glyph browser}} is the faster surface, and the {{glyph-comparison-tool|glyph comparison tool}} puts two faces side by side on the same characters. A full specimen with sizes, weights and text blocks is what the {{font-specimen-sheet|font specimen sheet}} produces, and characters that seem to be missing from a face are worth checking with the {{missing-glyph-detector|missing glyph detector}} before they are drawn.",
+      "Use the {{unicode-character-explorer|Unicode Character Explorer}} to check the identity of an unfamiliar mark. The {{font-previewer|Font Previewer}} can show how a selected face renders the marks together in a phrase. If the sheet is a reference for handwriting practice, make a ruled companion in the {{calligraphy-guideline-generator|Calligraphy Guideline Generator}}.",
     faqs: [
       {
-        q: "Why can I not export a transparent background?",
-        a: "Transparency around antialiased glyph edges often shows as dark fringes once an image is scaled inside a design tool. The exporter keeps the sheet opaque so the edges stay clean.",
+        q: "Does repeating a character add another tile?",
+        a: "Each code point appears once. The first occurrence determines where it goes.",
       },
       {
-        q: "Can I use the PNG as production iconography?",
-        a: "Not really. It is a raster image fixed at the size you exported; a PNG cannot scale cleanly past its pixel size, so icons that ship should have their outlines exported from a font editor instead.",
+        q: "Can the PNG have a transparent background?",
+        a: "The sheet uses an opaque background picked with the Background control.",
       },
       {
-        q: "Why are some characters missing from the sheet?",
-        a: "Duplicates are collapsed into one cell and spaces are skipped, so the sheet holds each distinct visible glyph once. A character that appears to be gone is usually a repeated one.",
+        q: "Is the image saved at the compressed display width?",
+        a: "The canvas uses the dimensions in the readout. Any scaling to fit the tool panel only affects the on-page preview.",
       },
       {
-        q: "The canvas shows a different face than I selected — why?",
-        a: "The canvas draws with whatever face the browser currently has loaded. If the webfont has not arrived yet, the fallback is drawn until it does; re-render after the font loads.",
+        q: "Can I verify an entire family covers a script here?",
+        a: "Fallback is possible for individual glyphs. A sheet can show examples, but it does not establish the coverage of the original file.",
       },
       {
-        q: "Is the PNG size exact?",
-        a: "It is an estimate computed from the length of the encoded data URL, converted at the usual three-quarters ratio. It is close enough to judge weight, not a byte-exact figure.",
+        q: "What happens to an unused cell in the last row?",
+        a: "It remains filled with the chosen background so the PNG is a complete rectangle.",
       },
     ],
   },
@@ -1013,44 +1013,44 @@ export const typographySeoBatch7: Record<string, ToolSeoEntry> = {
     ],
   },
   "calligraphy-guideline-generator": {
+    metaDescription: "Make printable calligraphy guide rows for Italic, Foundational, Copperplate and Uncial. Set nib or x-height, slant and row count, then open print controls.",
+    privacy: "The guide pattern is built from local form values. Printing sends the sheet to the print destination you choose through your browser.",
     keywords: [
-      "calligraphy guideline generator",
-      "nib width",
-      "slanted guide",
-      "line spacing",
+      "x-height",
+      "nib",
+      "slant",
     ],
     intro:
-      "The calligraphy guideline generator rules a writing page from the two things calligraphy proportions are actually taught in: nib widths for broad-edge scripts and millimetres for pointed-pen work. Slant, ascender and descender rules follow the chosen script rather than being set from scratch.",
+      "Calligraphy Guideline Generator prepares a ruled sheet for lettering practice. It converts chosen proportions into physical units and lets you print with a practice alphabet or leave the guides blank.",
     content:
-      "The calligraphy guideline generator draws the ruled sheet a calligrapher writes on, and it starts from the script rather than from the page. Four scripts are modelled, each with the proportions it is normally taught in, and the slanted guide and line spacing follow from that choice rather than being set separately.\n\n- Italic, the cancellaresca hand — five nib widths of x-height with a modest forward slant, so a two-millimetre nib gives a ten-millimetre x-height.\n- Foundational hand — four nib widths, upright, circular bowls, which is why it is the teaching script.\n- Copperplate, a pointed-pen script — no nib-width relationship at all; the proportion comes from the pointed-stroke ratio and the x-height is entered in millimetres, with a steep slant near 55 degrees.\n- Uncial — five nib widths and upright, rounded majuscule forms with almost no ascenders.\n\nFor the three broad-edge scripts the x-height is derived from the nib width rather than typed, and the panel states the arithmetic, so a 2mm nib at five widths reads as a 10mm x-height. The slant is initialised from the script and remains adjustable from 0 to 75 degrees, which matters because the pointed-pen hands sit far steeper than the broad-edge ones. Ascenders are taken at 1.6 times the x-height and descenders at 0.7, both stated as derivations in the reference table rather than presented as fixed rules of calligraphy. The millimetre-to-pixel conversion the sheet uses is 3.78, the figure approximated from a 96 dots-per-inch screen, and the line spacing is the ascender plus the x-height plus the descender plus a small gap, reported in millimetres so it can be compared with the nib on the desk.\n\nOn the page, the baseline is drawn solid and the other rules dashed, the slant appears as one skewed line per row, and the practice alphabet is set small and grey at the baseline of each row. Up to ten rows can be generated, and the print action hides the controls so only the sheet comes out. The intentional limitation of the page is that it describes proportions, not a hand: the same rules that serve a formal italic will not make a beginner's strokes even.\n\nThe printed sheet comes with a few caveats that are easy to miss.\n\n- The sheet prints at whatever scale the browser dialog uses, so a scaled job loses the millimetre relationships the table reports.\n- The pixel conversion is fixed at 3.78, so a device with a different assumed resolution shows a slightly different physical size on screen; the printed result is what carries the measurement.\n- The practice alphabet is a single line of characters and cannot be set in more than one size per sheet.\n- Copperplate proportions are entered directly, since a pointed nib has no width relationship to the x-height and the tool does not pretend otherwise.\n- Nothing checks the nib against the x-height after you override the derived value, so an unrealistic combination can be printed.\n\nUse it at the start of a calligraphy session when the nib has to be matched to a comfortable x-height, and when a script's slant or ascender rule has to be confirmed rather than remembered.",
+      "Calligraphy guides mark the baseline, the height of the main letters and the outer boundaries for ascenders and descenders. These references help you keep repeated forms proportionate as you write across a line. The appropriate x-height depends on the hand and the writing instrument. A broad-edged nib gives you a physical width that can be repeated a chosen number of times. For pointed-pen work the tool instead uses a direct x-height in millimetres. Script selects the starting relationships and the initial slant.\n\nItalic uses five nib widths for x-height, Foundational uses four, and Uncial uses five. With one of these broad-edge choices, change Nib width and the readout updates from the corresponding ratio. Copperplate uses a direct value from the x-height control and disables the nib sizing control. Slant is measured as an offset from upright. Copperplate starts at 35 degrees from upright, which corresponds to 55 degrees measured from the baseline. Set 0 degrees to remove the angled guide when practicing an upright script.\n\nFor an example using Italic, choose a 2mm nib and leave Slant at 8 degrees. Five nib widths produce an x-height of 10mm. The tool allocates 16mm for the ascender region and 7mm for the descender region. A further 4mm of spacing gives a total row height of 37mm. The slant offset per x-height is approximately 1.41mm. Choose six guide rows and you get six repeating ruled regions with these dimensions. The amount of space on one sheet depends on paper size, print margins and printer scaling.\n\nUse Practice alphabet for a short row of letters or a sequence you want to repeat. The sample provides a typographic reference and leaves the guide ratios visible. Use a shorter string if the end clips in a narrow sheet preview. For an empty writing area, clear the practice text. The tool does not draw a complete calligraphic alphabet or teach stroke order. The guides are starting proportions that can be adjusted to suit the paper, ink and exemplar you are following.\n\nPrint guidelines opens the browser's printing controls. To keep the millimetre sizing, choose actual size where the print controls offer it, and measure one row after printing. Fit to page may scale the output. If the broad-edge settings yield tall rows, reduce the row count or choose an appropriate paper size. Thin guide colors may also appear lighter on a printer than in the page preview. The preview is most useful for checking the relationships among measurements and how many lines are included before you commit paper.",
     howTo: [
-      { step: "Choose the script, which sets the nib-width relationship, the slant and the default x-height together." },
-      { step: "Enter the nib width for a broad-edge hand and read the derived x-height, or type the x-height directly for pointed-pen work." },
-      { step: "Set the slant and the number of rows, then read the line spacing in millimetres to check it against the dip of the nib." },
-      { step: "Print the page and confirm the scale is 100 percent, because the table's measurements assume it." },
+      { step: "Select a script, then adjust the nib width for a broad-edge hand or direct x-height for Copperplate." },
+      { step: "Choose the slant from upright and set how many practice rows you want. Add a short practice alphabet or clear it for a blank sheet." },
+      { step: "Read the proportions and select Print guidelines. Use an appropriate paper size and verify the resulting scale on a printed row." },
     ],
     whenToUse:
-      "Reach for it when a nib has to be matched to a comfortable x-height, when a script's slant and ascender rules need confirming in millimetres, or when a calligraphy class needs ruled sheets that follow the teaching proportions instead of a generic ruling. The nib-width arithmetic is the part worth carrying away. Where the sheet is for a drawn hand rather than a nib, the {{hand-lettering-guide-sheet|hand-lettering guide sheet}} works in x-height ratios, the {{lettering-style-previewer|lettering style previewer}} covers brush and marker traditions, and the {{monogram-letter-designer|monogram letter designer}} takes the same proportions into a single framed letter.",
+      "Use the {{baseline-grid-calculator|Baseline Grid Calculator}} when the repeated vertical interval belongs to a typeset page. The {{font-glyph-png-exporter|Font Glyph PNG Exporter}} makes a reference image of typed characters when a ruled practice sheet is unnecessary.",
     faqs: [
       {
-        q: "Why is the x-height derived from the nib width?",
-        a: "Because that is how broad-edge proportions are taught and how they stay consistent. A hand is defined as a number of nib widths tall, so the x-height changes whenever the nib does, and entering the nib once keeps the sheet matched to the pen in your hand rather than to an abstract size.",
+        q: "Which control changes x-height for a broad-edge script?",
+        a: "The nib width establishes x-height through the script's ratio. The direct x-height control is used for Copperplate.",
       },
       {
-        q: "Why does Copperplate skip the nib-width relationship?",
-        a: "Because a pointed nib has no edge width to measure. Its stroke weight comes from pressure, so the proportions are set by the pointed-stroke ratio and the x-height is entered in millimetres. The tool says so on the panel instead of inventing a width for a pen that does not have one.",
+        q: "What happens if I set the slant to zero?",
+        a: "The angled reference is removed, leaving horizontal guides for upright practice.",
       },
       {
-        q: "What millimetre figure does the sheet trust?",
-        a: "The printed one. The screen conversion uses 3.78 pixels per millimetre, taken from a 96 dots-per-inch assumption, so the on-screen ruler may be a fraction out depending on the display. Print at 100 percent and the millimetres in the table are the millimetres on the paper.",
+        q: "Can I make a blank grid for my own exemplar?",
+        a: "Clear the Practice alphabet field. The guide rows remain visible without letters.",
       },
       {
-        q: "How is the line spacing worked out?",
-        a: "It is the ascender plus the x-height plus the descender plus a small gap, all converted to millimetres. That is the smallest spacing in which a full ascender and a full descender can coexist without the next row's ascenders touching the row above's descenders.",
+        q: "Are millimetres on the screen the same as a ruler reading?",
+        a: "Display scaling can differ across screens. Measure a printed row at actual size to confirm physical sizing.",
       },
       {
-        q: "Can I use the same slant for every script?",
-        a: "You can, but the scripts disagree about it for a reason. Broad-edge hands sit near upright because the nib is held at an angle to the baseline, while pointed-pen scripts want a steep slant that suits the flex of the nib. The tool seeds each script with its own value and leaves it adjustable.",
+        q: "Why could my selected row count run onto another sheet?",
+        a: "The rows have physical heights. Paper size, printable margins and the selected proportions determine how many fit on a page.",
       },
     ],
   },

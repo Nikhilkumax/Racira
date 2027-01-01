@@ -1,41 +1,41 @@
 [
   {
     "slug": "font-previewer",
+    "metaDescription": "Preview sample text in 13 typefaces and adjust size, weight, line height, letter spacing and italics. Copy the CSS and compare a fixed waterfall of sizes.",
     "keywords": [
-      "font previewer",
-      "preview sample text",
-      "letter spacing slider",
-      "italic toggle"
+      "font family",
+      "line height",
+      "letter spacing"
     ],
-    "intro": "The font previewer renders your own copy in any face from the shared catalogue and adjusts the four properties that change how a setting reads. Size, weight, leading and tracking are all live, with an italic toggle, and the page also shows the same face down a size ladder.",
-    "content": "The font previewer takes a sample string and five controls, then renders the preview sample text large, again down a fixed ladder of sizes, and once more as the CSS that would reproduce it.\n\n- The family list is the catalogue the whole typography domain loads, so every face in the picker has its webfonts on the page already.\n- Size runs from 12px to 160px, defaulting to 64px, which is a display size rather than a body one.\n- Weight is a row of buttons rather than a slider, so only the weights a face actually ships can be selected, and the default is 600.\n- The letter spacing slider spans minus 5 to 20 pixels in half-pixel steps, while line height spans 0.8 to 2.5 in steps of 0.05 with a default of 1.2.\n- The italic toggle switches the style, and the preview panel is sized to hold a display setting without reflowing the page as the sample changes.\n\nThe built-in ladder is the part that separates this from a single-line preview. The sample is rendered again at 14, 18, 24, 32, 48, 72 and 96 pixels with the same weight, tracking and italic setting, each row labelled in pixels and truncated with an ellipsis, so the face's behaviour across the whole range is visible without touching the sliders. That is what makes a display face that looks confident at 72px reveal whether it holds up at 18px, and vice versa. The tracking control is deliberately in pixels rather than ems, which is what a designer reaches for when nudging a heading, while the CSS panel writes the same value out with the family stack, size, weight, leading, tracking and style so the setting can be lifted into a stylesheet.\n\n- The face list is the shared catalogue. A font file that is not loaded by this domain cannot be previewed here.\n- The italic toggle applies a synthetic slant when a face ships no true italic, and nothing warns you when that happens.\n- The built-in ladder uses seven fixed sizes and a line height of 1.1, so it is not a substitute for a ladder you choose yourself.\n- No metric data is shown, so two faces that look similar here cannot be compared on x-height or cap height.\n- The output is a handful of declarations rather than a class, and nothing is saved between visits.\n\nUse it when a face is being chosen for a specific line of copy, when a heading needs its tracking nudged against a real layout, or when you want to see how a family behaves from 14px to 96px before committing to it. Where the size ladder has to match a real scale, the waterfall font preview takes an editable list of sizes, and where the copy itself matters more than the display setting, the custom text font preview prints its own word and character counts. The web font tester covers what the reader sees before the file arrives, the custom text font preview is the version built for pasting real copy, and the waterfall font preview takes an editable ladder of sizes when the 14-to-96 default does not match a project's scale.",
+    "intro": "The Font Previewer lets you set a specimen and inspect the same text at display and reading sizes. Use it to make a type choice with the words that will actually appear in your design.",
+    "content": "A font family name tells you surprisingly little about how a paragraph will feel. Two faces at 32px can have different lowercase heights, finishes on their strokes, or widths for the same letters. In a headline, a wide capital M may be the letter that forces an extra line. In a recipe, invoice or map label, the width and legibility of numbers can matter more than the look of the alphabet. Choose a sample that includes the features you need to see, such as accented letters, small numerals, repeated lowercase forms and the punctuation in your real copy.\n\nThe main specimen uses the selected size in CSS pixels. Weight uses the scale from 300 through 700, with 400 useful for an everyday reading weight and 700 an obvious comparison for headings. A unitless line height multiplies your font size, so a value of 1.5 means that each line box is one and a half times the size in pixels. Letter spacing adds a fixed pixel amount between letters. Negative values pull letters closer together and make clashes easier to spot. Italic asks the browser for italic styling, which it can synthesize when a corresponding face is unavailable.\n\nFor a worked example, choose Inter, set Size to 32px and select weight 400. Set Line height to 1.5, Letter spacing to 0.5px, and enable Italic. The CSS block will show a 32px font size, 400 weight, unitless 1.5 leading, 0.5px spacing and italic style. In the main preview a line box is 48 CSS pixels high. The 14px waterfall row still uses 1.5 as the multiplier, so its line box is 21 CSS pixels high and its tracking is still 0.5px. This is one way to see why a fixed spacing adjustment can be conspicuous at smaller sizes.\n\nThe waterfall rows keep each specimen on one line to make the scale easy to scan. A clipped row is a sign to look at the wrapping main preview or at the width available in your project. Turning every sample into a short word can hide these issues. Try at least one realistic phrase before judging the fit.\n\nKeep the font source alongside the copied CSS when transferring the settings. The output selects the family and applies the styling, while the destination page is responsible for loading a webfont or falling back to its own installed faces. The look of the boldest or slanted sample also depends on which faces the destination provides. If your document includes scripts outside the font's coverage, the browser may render those characters using other fonts.",
     "howTo": [
-      { "step": "Paste the copy you actually want to judge into the sample field, then pick the family from the catalogue list." },
-      { "step": "Drag the size slider from a display size down to a body size and back, watching whether the face keeps its character at both ends." },
-      { "step": "Set the weight from the buttons, then use line height and tracking to find the setting where the sample sits comfortably." },
-      { "step": "Check the same face down the waterfall panel, then copy the CSS block with the six declarations you want to keep." }
+      "Paste a specimen into Sample text. Include a mix of capitals, lowercase and any digits or accented forms that matter to the design.",
+      "Select a family and weight, then tune Size, Line height and Letter spacing in the main preview.",
+      "Compare the fixed waterfall rows, toggle Italic if your design uses it, and copy the CSS when you have a useful setting."
     ],
-    "whenToUse": "Reach for it when a face is being chosen for a headline, when a setting needs a small correction to tracking or leading, or when a client needs to see the same copy in a family from the catalogue in seconds. It is the general-purpose entry point to the domain's faces. For a size ladder that matches a real type scale, the {{waterfall-font-preview|waterfall font preview}} is the closer tool, the {{font-specimen-sheet|font-specimen sheet}} lays out the full character set for a handover, and the {{custom-text-font-preview|custom text font preview}} is the version to use when the copy is a paragraph rather than a headline.",
+    "whenToUse": "Use the {{waterfall-font-preview|Waterfall Font Preview}} when you already have a list of sizes to compare. The {{font-pairing-suggester|Font Pairing Suggester}} is useful when the heading and body need distinct faces.",
+    "privacy": "The preview requests a fixed catalog from Google Fonts. Typing a specimen changes the display in your browser, and the font request carries no specimen text. The site Privacy Policy describes separate consent and advertising requests.",
     "faqs": [
       {
-        "q": "Why are the weight options buttons rather than a slider?",
-        "a": "Because a face only ships the weights it ships. A slider would imply that every value between 100 and 900 is available, whereas the buttons offer the weights in the catalogue. Selecting one that a particular face does not carry simply renders the nearest available weight rather than synthesising a new one."
+        "q": "Does changing the main size move the waterfall steps?",
+        "a": "The waterfall stays at 14, 18, 24, 32, 48, 72 and 96px. It shares the face, tracking, weight, line height and italic state."
       },
       {
-        "q": "Is the italic real or synthesised?",
-        "a": "It depends on the face. Some catalogue families ship a true italic with its own letterforms, and others do not, in which case the browser slants the roman. Nothing in the panel says which applies, so if the italic is central to a design, compare it against the roman and check whether the letterforms changed shape rather than just leaning."
+        "q": "Can I represent a data-heavy dashboard?",
+        "a": "Try a line with decimals, dates and repeated numerals. This tool previews regular font settings, with no control for OpenType tabular digits."
       },
       {
-        "q": "What does the waterfall panel add?",
-        "a": "It shows the same setting at seven sizes at once, from 14px to 96px, which is how you see whether a face that looks confident at display size holds together in a caption. Every row shares the weight, tracking and italic setting of the main preview, so the panel is a view of the current setting rather than a separate comparison."
+        "q": "Why is the 700 specimen especially close to 600?",
+        "a": "The currently available face and the operating system's rendering can reduce the visual difference between nearby weights."
       },
       {
-        "q": "Why is tracking measured in pixels here?",
-        "a": "Because that is how tracking is adjusted on a display heading: a designer nudges the space between letters by a pixel or two until the line sits right. The CSS panel writes the same pixel value, so the visual adjustment and the declaration always agree. For tracking that scales with the type size, ems are the better unit and the custom preview uses them."
+        "q": "What does 0px letter spacing mean here?",
+        "a": "The browser applies no extra tracking through this setting. The font's native spacing and kerning continue to shape the text."
       },
       {
-        "q": "Can I preview a font file from my own machine?",
-        "a": "Not here. The picker offers the faces this domain loads, which is deliberate: it keeps one catalogue so a family can never appear in a list without its webfont being available. A file you own has to be added to that catalogue, or tested in the declaration builder and rendered on a page of your own."
+        "q": "Will my copied CSS install the family?",
+        "a": "The CSS names the family and a generic fallback. The consuming page must supply the webfont or an installed face."
       }
     ]
   },
@@ -121,41 +121,41 @@
   },
   {
     "slug": "waterfall-font-preview",
+    "metaDescription": "Render one font sample at up to 14 custom pixel sizes. Compare fit and weight down a waterfall and copy CSS selectors for your chosen size ladder.",
     "keywords": [
-      "waterfall font preview",
       "size ladder",
-      "editable size list",
-      "truncated rows"
+      "font weight",
+      "specimen"
     ],
-    "intro": "The waterfall font preview renders the same sample down a size ladder, so fit, weight and rhythm can be judged at every size on one screen. The ladder is editable, which is what lets it match a real type scale rather than a generic one.",
-    "content": "The waterfall font preview takes a sample, a face, a weight and a comma-separated list of sizes, then renders the sample once per size down the size ladder, each row labelled with its pixel value.\n\n- The default ladder is 12, 14, 16, 20, 24, 32, 40, 56, 72 and 96 pixels, which covers a caption through to a display heading.\n- The editable size list is typed rather than chosen, so any set of sizes can be tested, including the exact steps of a project's type scale.\n- Up to fourteen values are rendered, each clamped to a maximum of 300 pixels, and values that cannot be parsed are dropped rather than breaking the ladder.\n- Weight is chosen from five values between 300 and 700, applied to every row at once.\n- The readouts report how many sizes were rendered, the range they span, and the classification of the family being previewed.\n\nRendering every row at a single weight is the point: a waterfall is about how one setting behaves as it grows, so holding weight, tracking and leading constant is what makes the rows comparable. Each row uses a line height of 1.15 and truncates with an ellipsis, which keeps the ladder's rhythm even when the sample is long, and every row carries the full sample as a title so the truncated text can still be read by hovering. The reference panel writes the family stack followed by a comment for each size in the ladder, which is a record of what was tested rather than a usable stylesheet. That distinction matters: the ladder is a comparison instrument, and the sizes it renders come from what you type rather than from any scale the tool derives.\n\n- Truncated rows mean a long sample cannot be compared end to end at every size in the ladder; only the first part of the string is visible.\n- Fourteen sizes are the ceiling, which is enough for a ladder and not enough for a full specimen.\n- The ladder shares one weight for every row, so the interaction between size and weight has to be explored in two passes.\n- Sizes above 300 pixels are dropped silently, as are values that do not parse.\n- The reference output is a comment block rather than CSS, and it names the family rather than giving you declarations to paste.\n\nUse it when a face has to hold up across a project's whole scale rather than at one size, when a type scale has been proposed and the sizing needs checking in the real face, or when a display face is being considered for smaller sizes and the question is where it stops working. Type the scale's own steps into the ladder so the preview matches the design. Where the face needs testing at different weights as well, the variable font sliders vary two axes at once, and where several faces need the same ladder, the multi-font comparison stacks them. The font size preview answers the size question for a single face, the type scale generator derives the steps to test, and the font previewer is the display-oriented sibling with its own fixed ladder.",
+    "intro": "Waterfall Font Preview compares one specimen across an editable size ladder. It is useful when a family looks promising at display size and you need to see how it behaves in a caption or short label.",
+    "content": "A designer can adjust a single size repeatedly to see what changes, but a waterfall holds all the comparison rows together. The typeface and font weight remain fixed across the rows. That makes the change in scale easier to isolate and preserves useful comparisons between a caption, a navigation label and a headline. Bring a specimen that includes the troublesome letters you expect in the project. A route label with a mix of long words and numbers may tell a different story from a short word that happens to fit easily at any size.\n\nThe size input accepts a sequence of numeric CSS pixels separated by commas or whitespace. Enter values from 1 to 300 and use up to fourteen sizes. The sequence can run in either direction or group related roles together. The rendered strip follows your entry order, while Range reports the lowest and highest values. A repeated value is allowed, which can be convenient when documenting a design scale whose two roles share a size. For evaluating a family visually, you usually get more information from distinct sizes spaced around a likely transition.\n\nAs a worked example, select Inter and set Weight to 600. Set the Size ladder to 12, 16, 24 and 48. Four rows appear in that order, and the reported range is 12 to 48px. The output supplies a shared waterfall class containing Inter and weight 600, then a numbered class for each row. The fourth rule assigns font-size: 48px to the fourth class. If you swap 24 and 48 in the input, the 48px selector moves to the third slot. That order is intentional so you can reconstruct the sequence in your own specimen markup.\n\nThe rows are single-line views, and long text can be visibly truncated at higher sizes. Large text can also expose small details that are less distinct at reading size. Evaluate the contours and spacing near the start of a long clipped row. To compare the entire wording in a tight space, first shorten the sample to a representative phrase or inspect a wrapping preview. The waterfall itself does not tell you the maximum number of characters that will fit on another page.\n\nThe displayed weight is the requested CSS weight, so it may be matched or synthesized according to the available font faces. A family with a single supplied style will give a different comparison from one offering many weights. Also check which face handles specialized symbols in your sample. The same specimen can contain fallback glyphs even when the selected family is available. The CSS block reproduces the family, weight and sizes. You supply the markup, preview width, and font loading when you use it elsewhere.",
     "howTo": [
-      { "step": "Choose the family and weight, then replace the default ladder with the exact size steps your scale uses, comma-separated." },
-      { "step": "Set a sample long enough to show the face's rhythm but short enough to read comfortably on each row." },
-      { "step": "Read the ladder from the bottom up, since a face that holds at 72px and collapses at 14px is the usual finding." },
-      { "step": "Check the sizes-rendered and range readouts to confirm the ladder parsed as typed, then keep the reference block as a record of what was tested." }
+      "Enter a short phrase with the letters or numbers you need to compare across the size ladder.",
+      "Select the family and weight, then paste a comma-separated sequence of positive sizes up to 300px.",
+      "Compare the rows and read the range. Copy the CSS and attach the numbered classes to rows in your own specimen when needed."
     ],
-    "whenToUse": "Reach for it when a face is being considered for a whole type scale, when a proposed scale needs checking in the real face before it is committed to a design system, or when the question is where a display face stops working as the size drops. It answers that faster than changing one previewer's size slider ten times. Where several faces are being compared on the same ladder, the {{multi-font-comparison|multi font comparison}} stacks them, the {{font-specimen-sheet|font-specimen sheet}} gives the full character set, and the {{font-line-height-tester|font line height tester}} covers the leading each row in the ladder would need.",
+    "whenToUse": "For independent controls over wrapping, leading and tracking, use the {{font-previewer|Font Previewer}}. Use the {{type-scale-generator|Type Scale Generator}} if you need help deriving the number sequence itself.",
+    "privacy": "This page loads the fixed Google Fonts preview catalog. Your specimen and size ladder are held in the browser and are not included in requests for those files.",
     "faqs": [
       {
-        "q": "Why can I only see part of my text on each row?",
-        "a": "Because each row truncates with an ellipsis. Without it, a long sample at 96px would push the following rows off the screen and the ladder would stop being a ladder. Every row carries the full sample as its title, so hovering reveals the rest, and for a full read the sample belongs in a single-size preview instead."
+        "q": "Can I put display sizes first?",
+        "a": "Enter them before the other sizes and the output follows the order you typed."
       },
       {
-        "q": "How many sizes can the ladder hold?",
-        "a": "Fourteen, and each is clamped to 300 pixels. That is enough for a type scale with a step per role plus a few display sizes. Values that do not parse, or that fall outside the range, are dropped silently, which is why the sizes-rendered readout is worth checking after pasting a long list."
+        "q": "Can the size ladder contain decimals?",
+        "a": "Use decimal points in numeric sizes and commas or spaces as separators."
       },
       {
-        "q": "Why is the weight the same for every row?",
-        "a": "Because a waterfall compares sizes, and mixing weights would introduce a second variable. A face is usually heavier at small sizes and lighter at large ones, so the interesting interaction is between size and weight; that is explored by setting one weight, reading the ladder, then setting another and comparing the two passes."
+        "q": "What causes the ends of rows to disappear?",
+        "a": "The rows intentionally occupy one line. The available preview width and measured font size determine where the visible sample clips."
       },
       {
-        "q": "Can I use the reference output as a stylesheet?",
-        "a": "Not directly. It writes the family stack and a comment per size, so it records what the ladder contained rather than declaring rules. The size steps themselves are the useful part, and they belong in the type scale where they can be turned into proper classes with the leading each one needs."
+        "q": "What if a listed size is outside the allowed range?",
+        "a": "The tool withholds the ladder and displays the accepted range for the entire list."
       },
       {
-        "q": "Why start the default ladder at 12px?",
-        "a": "Because a waterfall is most useful when it spans the whole range a face is used across. Twelve pixels is the lower end of what appears in a real interface, 96 is a display heading, and the steps between are the common ones. Replacing the list with a project's own scale is the intended use."
+        "q": "Why does the CSS have several numbered selectors?",
+        "a": "Each selector corresponds to a position in the size ladder, so repeated or reordered sizes can be used in the same order elsewhere."
       }
     ]
   },

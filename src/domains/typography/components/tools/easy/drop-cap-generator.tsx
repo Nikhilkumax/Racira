@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, TextArea, fmtTrim } from "../ui";
+import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, InputMessage, SliderNum, TextArea, fmtTrim } from "../ui";
+import { normalizeHex } from "../color";
 import { FONTS } from "../fonts";
 
 const SAMPLE =
@@ -13,6 +14,10 @@ const SAMPLE =
  * lines the cap spans, with an optional sink). The float/line-height version is
  * the portable fallback and is what most production stylesheets still carry.
  */
+export function floatingCapSize(size: number, leading: number, lines: number) {
+  return (size * leading * lines) / 0.7;
+}
+
 export default function DropCapGenerator() {
   const [fontName, setFontName] = useState("Playfair Display");
   const [text, setText] = useState(SAMPLE);
@@ -27,32 +32,31 @@ export default function DropCapGenerator() {
   const px = Math.max(12, parseFloat(size) || 16);
   const lh = Math.min(2.2, Math.max(1.2, parseFloat(leading) || 1.6));
 
-  /* float technique: cap font-size such that cap-height fills n line boxes.
-     Cap height ≈ 0.7em for most serif faces, so size ≈ n × lineBox / 0.7. */
-  const lineBox = px * lh;
-  const floatSize = (n * lineBox) / 0.7;
-  const floatHeight = floatSize * 0.7;
-  const paddedLines = Math.ceil(floatHeight / lineBox);
+  const floatSize = floatingCapSize(px, lh, n);
+  const css = `.drop-cap {
+  font-size: ${px}px;
+  line-height: ${lh};
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+.drop-cap::first-letter {
+  font-family: ${font.stack};
+  font-weight: 600;
+  color: ${normalizeHex(color) ?? "#111111"};
+  float: inline-start;
+  font-size: ${fmtTrim(floatSize / px, 4)}em;
+  line-height: 0.7;
+  margin-inline-end: 0.08em;
+}` + (method === "initial-letter" ? `
 
-  const css =
-    method === "initial-letter"
-      ? `.drop-cap::first-letter {
-  font-family: ${font.stack};
-  font-weight: 600;
-  color: ${color};
-  initial-letter: ${n};
-  margin-right: 0.06em;
-}`
-      : `.drop-cap::first-letter {
-  font-family: ${font.stack};
-  font-weight: 600;
-  color: ${color};
-  float: left;
-  font-size: ${fmtTrim(floatSize / px, 4)}em; /* ${fmtTrim(floatSize, 1)}px */
-  line-height: ${fmtTrim(lineBox / floatSize, 4)};
-  margin-right: 0.08em;
-  margin-top: ${fmtTrim((floatHeight - lineBox) / floatSize, 4)}em;
-}`;
+@supports (initial-letter: 2) {
+  .drop-cap::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    initial-letter: ${n};
+  }
+}` : "");
 
   return (
     <CalcLayout>
@@ -96,39 +100,16 @@ export default function DropCapGenerator() {
           <Res name="lines" label="Sink" value={`${n} line${n === 1 ? "" : "s"}`} />
           <Res name="capSize" label="Cap font size (float method)" value={`${fmtTrim(floatSize, 1)}px / ${fmtTrim(floatSize / px, 2)}em`} />
           <Res name="clear" label="Indent needed" value={`≈ ${fmtTrim(floatSize * 0.75, 1)}px`} />
-          <Res name="lines" label="Lines cleared" value={`${paddedLines} line boxes`} />
+
         </ResBox>
       </Panel>
 
       <div className="space-y-4">
         <Panel>
           <PanelTitle>Preview</PanelTitle>
-          <p
-            data-testid="dropcap-preview"
-            className="text-foreground"
-            style={{ fontFamily: font.stack, fontSize: `${px}px`, lineHeight: lh }}
-          >
-            <span
-              style={{
-                float: "left",
-                fontFamily: font.stack,
-                fontWeight: 600,
-                color,
-                fontSize: `${floatSize}px`,
-                lineHeight: 0.86,
-                marginRight: "0.08em",
-                marginTop: `${(floatHeight - lineBox) / 2}px`,
-              }}
-            >
-              {(text.trim() || SAMPLE).charAt(0)}
-            </span>
-            {(text.trim() || SAMPLE).slice(1)}
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Drop caps fail in three ways worth checking here: a float whose cap-height does not land on a line boundary;
-            a first line short enough to wrap *under* the cap; and a translucent colour that reads darker where it
-            overlaps the indent.
-          </p>
+          <style dangerouslySetInnerHTML={{ __html: css }} />
+          {text.trim() ? <p data-testid="dropcap-preview" className="drop-cap rounded bg-white p-3 text-neutral-900">{text.trim()}</p>
+            : <InputMessage>Enter a paragraph to see a styled first letter.</InputMessage>}
         </Panel>
         <CodeOut code={css} testid="dropcap-css" />
       </div>

@@ -29,6 +29,8 @@ export const PRIVACY_SECURITY_BLOCK =
   "The tool's instructions describe which processing runs entirely in your browser. Site assets can load from third parties. Eligible pages can contact Google's consent and advertising services when configured. See the Privacy Policy in the footer for details on site requests and cookies.";
 
 export interface ToolSeo {
+  /** Search description when the tool needs a longer summary than its card. */
+  metaDescription?: string;
   /** Source-specific storage/processing disclosure; omitted tools keep the shared copy. */
   privacy?: string;
   /** Target search terms. Each entry must appear verbatim in `content` (build-gated). */

@@ -10,12 +10,11 @@ const LIVE_CATEGORIES = categories
   .map((c) => ({ ...c, tools: onlyLive(c.tools, "typography") }))
   .filter((c) => c.tools.length > 0);
 import { SiteFooter } from "@/components/typography/site-header";
-import { ArrowRight, Sparkles, Search } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: TYPOGRAPHY_SITE.title,
-  description: "Font tools: font previewer, pairing, type scales, glyphs, CSS type and more.",
+  description: "Explore 25 free typography tools for comparing fonts, building type scales, checking readability and contrast, and generating CSS.",
   alternates: {
     canonical: "/typography",
   },
@@ -29,17 +28,17 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       <Header mode="category" categoryName={TYPOGRAPHY_SITE.shortName} />
-      <main>
-                <section className="pt-12 pb-8 sm:pt-16 sm:pb-10">
-          <div className="racira-page-container text-center">
+      <main data-advertising-path="/typography">
+        <section className="pt-12 pb-8 sm:pt-16 sm:pb-10">
+          <div className="racira-page-container">
             <h1 className="text-3xl sm:text-[42px] font-extrabold mb-3 leading-tight">
               Free Font Tools —{" "}
               <span className="hero-gradient-text">Preview, Pair & Scale</span>
             </h1>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-6">
-              Find perfect font pairings, generate modular scales, and preview type instantly. No signup required.
+            <p className="text-base text-muted-foreground mb-6">
+              Compare fonts, build type scales, and generate CSS with {LIVE_TYPO_COUNT} free typography tools.
             </p>
-            <CategorySearch categorySlug="typography" placeholder={LIVE_TYPO_COUNT > 0 ? `Search ${LIVE_TYPO_COUNT} font tool${LIVE_TYPO_COUNT === 1 ? "" : "s"}...` : "Search font tools..."} registry={SEARCH_REGISTRY} />
+            <CategorySearch align="start" trackQuery={false} categorySlug="typography" placeholder={LIVE_TYPO_COUNT > 0 ? `Search ${LIVE_TYPO_COUNT} font tool${LIVE_TYPO_COUNT === 1 ? "" : "s"}...` : "Search font tools..."} registry={SEARCH_REGISTRY} />
           </div>
         </section>
 

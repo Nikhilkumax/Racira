@@ -904,10 +904,12 @@ async function run() {
     // Hidden Colors entries retain valid authored links. Public pages can stop
     // linking to them without failing the inbound coverage gate.
     const authoredGaps = [...(graph?.orphans ?? []), ...(graph?.thin ?? [])]
-      .filter((slug) => cfg.marker !== "colors" || publishedSlugs?.has(slug));
-    // Audio authors retain related copy for internal previews. Only actual public
-    // pages and links can establish the reachability of a published tool.
-    const publicGraph = name === "audio" && graph ? auditPublishedLinks(name, publishedSlugs, pages) : null;
+      .filter((slug) => !["colors", "typography"].includes(cfg.marker) || publishedSlugs?.has(slug));
+    // Audio and Typography retain hidden inventory and drafts. The published
+    // link graph comes from links in the actual pages.
+    const publicGraph = (name === "audio" || (name === "typography" && pages.size > 0)) && graph
+      ? auditPublishedLinks(name, publishedSlugs, pages)
+      : null;
     const graphGaps = publicGraph?.gaps ?? authoredGaps;
     const graphFailures = (graph?.problems.length ?? 0) + (publicGraph?.problems.length ?? 0) + (cfg.gateGraph ? graphGaps.length : 0);
     if (publicGraph) notes.push(`published inbound coverage: ${publicGraph.gaps.length ? publicGraph.gaps.join(", ") : "every public tool has at least two distinct public sources"}`);

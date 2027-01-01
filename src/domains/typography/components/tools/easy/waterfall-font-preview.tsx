@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, TextInput } from "../ui";
+import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, InputMessage, Sel, TextInput } from "../ui";
 import { DEFAULT_SAMPLE, FONTS } from "../fonts";
+import { parseSizeLadder } from "../calculations";
 
 /**
  * Waterfall Font Preview — the same sample rendered down a size ladder, so
@@ -19,17 +20,14 @@ export default function WaterfallFontPreview() {
 
   const font = FONTS.find((f) => f.name === fontName) ?? FONTS[0];
   const s = parseFloat(weight) || 400;
-  const parsed = sizes
-    .split(/[,\s]+/)
-    .map((n) => parseFloat(n))
-    .filter((n) => Number.isFinite(n) && n > 0 && n <= 300)
-    .slice(0, 14);
-
+  const parsed = parseSizeLadder(sizes);
   const css = [
-    `.waterfall-${font.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")} {`,
+    ".waterfall {",
     `  font-family: ${font.stack};`,
-    ...parsed.map((size) => `  /* ${size}px */`),
-    `}`,
+    `  font-weight: ${s};`,
+    "  line-height: 1.15;",
+    "}",
+    ...parsed.map((size, i) => `.waterfall .size-${i + 1} { font-size: ${size}px; }`),
   ].join("\n");
 
   return (
@@ -58,7 +56,7 @@ export default function WaterfallFontPreview() {
           <Res name="count" label="Sizes rendered" value={String(parsed.length)} />
           <Res name="range" label="Range" value={parsed.length ? `${Math.min(...parsed)} – ${Math.max(...parsed)}px` : "—"} />
           <Res name="family" label="Family kind" value={font.kind} />
-          <Res name="loader" label="Font loading" value="webfonts preloaded by this domain's layout" />
+          <Res name="loader" label="Font loading" value="Google Fonts catalog" />
         </ResBox>
       </Panel>
 
@@ -66,22 +64,23 @@ export default function WaterfallFontPreview() {
         <Panel>
           <PanelTitle>Waterfall</PanelTitle>
           <div className="space-y-4">
-            {parsed.map((size) => (
-              <div key={size} className="flex items-baseline gap-4 border-b border-border/40 pb-3 last:border-0 last:pb-0">
+            {parsed.map((size, i) => (
+              <div key={i} className="flex items-baseline gap-4 border-b border-border/40 pb-3 last:border-0 last:pb-0">
                 <span className="w-14 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{size}px</span>
                 <span
                   className="min-w-0 flex-1 truncate text-foreground"
                   style={{ fontFamily: font.stack, fontSize: `${size}px`, fontWeight: s, lineHeight: 1.15 }}
                   title={text}
                 >
-                  {text || "Sample text"}
+                  {text}
                 </span>
               </div>
             ))}
-            {parsed.length === 0 && <p className="text-sm text-muted-foreground">Enter at least one size.</p>}
+            {!parsed.length && <InputMessage>Enter 1 to 14 sizes from 1 to 300px, separated by commas or spaces.</InputMessage>}
+            {!text.trim() && <InputMessage>Enter sample text to see the waterfall.</InputMessage>}
           </div>
         </Panel>
-        <CodeOut code={css} title="Reference" testid="waterfall-css" />
+        {parsed.length > 0 && <CodeOut code={css} title="CSS size ladder" testid="waterfall-css" />}
       </div>
     </CalcLayout>
   );

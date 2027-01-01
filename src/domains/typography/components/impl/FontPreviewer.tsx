@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 // Shared preview catalog — the /typography layout loads this exact font set
 // (see components/tools/fonts.ts). Keep one source of truth so a family can
 // never appear in the picker without its webfont being loaded.
+import { CodeOut, InputMessage, TextArea } from "../tools/ui";
 import { DEFAULT_SAMPLE, FONTS, WEIGHTS } from "../tools/fonts";
 
 export function FontPreviewer() {
@@ -14,26 +15,17 @@ export function FontPreviewer() {
   const [letterSpacing, setLetterSpacing] = useState(0);
   const [italic, setItalic] = useState(false);
 
+  const familyId = useId();
   return (
-    <div className="grid gap-8 lg:grid-cols-[320px_1fr]">
-      <aside className="space-y-6 rounded-2xl border border-border bg-card p-6 h-fit lg:sticky lg:top-24">
+    <div className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <aside className="space-y-6 rounded-2xl border border-border bg-card p-3 sm:p-6 h-fit lg:sticky lg:top-24">
+        <TextArea name="sample" label="Sample text" value={text} onChange={setText} rows={3} />
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-            Sample text
-          </label>
-          <textarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            rows={3}
-            className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+          <label htmlFor={familyId} className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
             Font family
           </label>
           <select
+            id={familyId}
             value={font.name}
             onChange={(e) =>
               setFont(FONTS.find((f) => f.name === e.target.value) ?? FONTS[0])
@@ -58,13 +50,15 @@ export function FontPreviewer() {
           onChange={setSize}
         />
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+          <div className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
             Weight
-          </label>
+          </div>
           <div className="flex flex-wrap gap-1.5">
             {WEIGHTS.map((w) => (
               <button
                 key={w}
+                type="button"
+                aria-pressed={weight === w}
                 onClick={() => setWeight(w)}
                 className={`rounded-md border px-2.5 py-1 text-xs transition-colors ${
                   weight === w
@@ -105,9 +99,11 @@ export function FontPreviewer() {
         </label>
       </aside>
 
-      <div className="space-y-6">
-        <div className="rounded-2xl border border-border bg-card p-8 md:p-12 min-h-[320px] flex items-center">
+      <div className="min-w-0 space-y-6">
+        {!text.trim() && <InputMessage>Enter sample text to preview the selected typography.</InputMessage>}
+        <div className="rounded-2xl border border-border bg-card p-3 md:p-12 min-h-[320px] flex items-center">
           <p
+            className="text-foreground"
             style={{
               fontFamily: font.stack,
               fontSize: `${size}px`,
@@ -115,8 +111,8 @@ export function FontPreviewer() {
               lineHeight,
               letterSpacing: `${letterSpacing}px`,
               fontStyle: italic ? "italic" : "normal",
-              color: "var(--foreground)",
-              wordBreak: "break-word",
+              overflowWrap: "anywhere",
+              whiteSpace: "pre-wrap",
             }}
           >
             {text || "Type something above…"}
@@ -130,7 +126,7 @@ export function FontPreviewer() {
           <div className="space-y-3">
             {[14, 18, 24, 32, 48, 72, 96].map((s) => (
               <div key={s} className="flex items-baseline gap-4">
-                <span className="w-12 text-xs text-muted-foreground tabular-nums">
+                <span className="w-12 shrink-0 text-xs text-muted-foreground tabular-nums">
                   {s}px
                 </span>
                 <span
@@ -140,30 +136,23 @@ export function FontPreviewer() {
                     fontWeight: weight,
                     fontStyle: italic ? "italic" : "normal",
                     letterSpacing: `${letterSpacing}px`,
-                    lineHeight: 1.1,
+                    lineHeight,
                   }}
-                  className="truncate"
+                  className="min-w-0 truncate"
                 >
-                  {text || "Sample text"}
+                  {text}
                 </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-6">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            CSS
-          </h3>
-          <pre className="overflow-x-auto rounded-md bg-foreground/5 p-4 text-xs leading-relaxed">
-{`font-family: ${font.stack};
+        <CodeOut title="CSS" testid="font-preview-css" code={`font-family: ${font.stack};
 font-size: ${size}px;
 font-weight: ${weight};
 line-height: ${lineHeight};
 letter-spacing: ${letterSpacing}px;
-font-style: ${italic ? "italic" : "normal"};`}
-          </pre>
-        </div>
+font-style: ${italic ? "italic" : "normal"};`} />
       </div>
     </div>
   );
@@ -186,10 +175,11 @@ function Slider({
   unit?: string;
   onChange: (n: number) => void;
 }) {
+  const inputId = useId();
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {label}
         </label>
         <span className="text-xs tabular-nums text-foreground">
@@ -198,6 +188,7 @@ function Slider({
         </span>
       </div>
       <input
+        id={inputId}
         type="range"
         min={min}
         max={max}

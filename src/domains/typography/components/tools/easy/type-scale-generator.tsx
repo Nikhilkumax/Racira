@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, fmtTrim } from "../ui";
+import { scaleSize } from "../calculations";
+import { InputMessage, CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, SliderNum, fmtTrim } from "../ui";
 
 /**
  * Type Scale Generator — assigns a geometric scale to the h1–h6/body/small
@@ -25,19 +26,19 @@ const DEFAULTS: Record<Role, number> = { h1: 5, h2: 4, h3: 3, h4: 2, h5: 1, h6: 
 export default function TypeScaleGenerator() {
   const [base, setBase] = useState("16");
   const [ratioSel, setRatioSel] = useState("1.25");
-  const [stepsJson, setStepsJson] = useState<Record<Role, number>>(DEFAULTS);
+  const [steps, setSteps] = useState<Record<Role, string>>(() => Object.fromEntries(ROLE_KEYS.map((role) => [role, String(DEFAULTS[role])])) as Record<Role, string>);
 
   const b = parseFloat(base) || 0;
   const ratio = parseFloat(ratioSel);
-  const valid = b > 0 && Number.isFinite(ratio) && ratio > 1;
+  const valid = b > 0 && Number.isFinite(ratio) && ratio > 1 && Object.values(steps).every((value) => /^(?:-?[0-9]|10)$/.test(value) && Number(value) >= -6);
 
-  const size = (step: number) => (valid ? b * ratio ** step : NaN);
+  const size = (step: number) => (valid ? scaleSize(b, ratio, step) : NaN);
   const cssName = (role: Role) => `--font-size-${role}`;
 
   const css = valid
     ? [
         ":root {",
-        ...ROLE_KEYS.map((k) => `  ${cssName(k)}: ${fmtTrim(size(stepsJson[k]), 3)}px;`),
+        ...ROLE_KEYS.map((k) => `  ${cssName(k)}: ${fmtTrim(size(Number(steps[k])), 3)}px;`),
         "}",
       ].join("\n")
     : "";
@@ -53,26 +54,29 @@ export default function TypeScaleGenerator() {
         <p className="mt-3 text-xs text-muted-foreground">
           Each role is a step on the scale: step 0 = base, +5 = five ratio multiplications above it.
         </p>
-        <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4">
           {ROLE_KEYS.map((role) => (
             <label key={role} className="flex items-center justify-between gap-2 text-sm">
               <span className="font-mono text-xs text-muted-foreground">{role}</span>
               <input
                 type="number"
                 step={1}
-                value={stepsJson[role]}
+                value={steps[role]}
                 onChange={(e) =>
-                  setStepsJson((s) => ({ ...s, [role]: Math.max(-6, Math.min(10, Math.round(parseFloat(e.target.value) || 0))) }))
+                  setSteps((s) => ({ ...s, [role]: e.target.value }))
                 }
-                className="w-16 rounded-md border border-border bg-background px-2 py-1 text-right font-mono text-xs text-foreground outline-none focus:border-primary"
+                min={-6}
+                max={10}
+                className="min-w-0 w-full max-w-16 rounded-md border border-border bg-background px-2 py-1 text-right font-mono text-xs text-foreground outline-none focus:border-primary"
               />
             </label>
           ))}
         </div>
+        {!valid && <InputMessage>Enter a whole-number step from ?6 to 10 for each role.</InputMessage>}
         <ResBox>
-          <Res name="base-out" label="Body size" value={valid ? `${fmtTrim(size(stepsJson.body), 3)}px` : "—"} />
-          <Res name="h1-out" label="H1 size" value={valid ? `${fmtTrim(size(stepsJson.h1), 3)}px` : "—"} />
-          <Res name="span" label="H1 : body span" value={valid ? `${fmtTrim(size(stepsJson.h1) / size(stepsJson.body), 3)}×` : "—"} />
+          <Res name="base-out" label="Body size" value={valid ? `${fmtTrim(size(Number(steps.body)), 3)}px` : "—"} />
+          <Res name="h1-out" label="H1 size" value={valid ? `${fmtTrim(size(Number(steps.h1)), 3)}px` : "—"} />
+          <Res name="span" label="H1 : body span" value={valid ? `${fmtTrim(size(Number(steps.h1)) / size(Number(steps.body)), 3)}×` : "—"} />
         </ResBox>
       </Panel>
 
@@ -81,8 +85,8 @@ export default function TypeScaleGenerator() {
           <PanelTitle>Preview</PanelTitle>
           <div className="space-y-2">
             {ROLE_KEYS.map((role) => {
-              const px = size(stepsJson[role]);
-              const lh = role.startsWith("h") ? Math.max(1.05, Math.min(1.4, 1.5 - px / 120)) : 1.6;
+              const px = Number(fmtTrim(size(Number(steps[role])), 3));
+              const lh = valid && role.startsWith("h") ? Math.max(1.05, Math.min(1.4, 1.5 - px / 120)) : 1.6;
               return (
                 <div key={role} className="flex items-baseline gap-3 overflow-hidden">
                   <span className="w-12 shrink-0 font-mono text-[10px] uppercase text-muted-foreground">{role}</span>
@@ -101,7 +105,7 @@ export default function TypeScaleGenerator() {
             })}
           </div>
         </Panel>
-        <CodeOut code={css || "/* enter a valid base size and ratio */"} title="CSS variables" testid="type-scale-css" />
+        {valid && <CodeOut code={css} title="CSS variables" testid="type-scale-css" />}
       </div>
     </CalcLayout>
   );

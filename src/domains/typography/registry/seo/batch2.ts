@@ -4,87 +4,87 @@ import type { ToolSeoEntry } from "../tool-seo";
 /** Racira Fonts SEO content — batch 2 (accessibility + glyph & character). */
 export const typographySeoBatch2: Record<string, ToolSeoEntry> = {
   "readability-score-calculator": {
+    metaDescription: "Measure English prose with Flesch, Flesch–Kincaid, Gunning Fog, SMOG, ARI and Coleman–Liau. See the counts behind the scores and estimated reading time.",
+    privacy: "Your prose is tokenized and scored locally. The page does not send the draft to a server for analysis or save it as a past result.",
     keywords: [
-      "readability score calculator",
-      "flesch reading ease",
-      "gunning fog index",
-      "reading grade level",
+      "readability",
+      "syllables",
+      "sentence",
     ],
     intro:
-      "The readability score calculator runs six standard readability formulas over one pasted text sample and reports them together, because no single formula is the authority. You paste the copy once and the panels return the scores, the counts they are built from and a plain-language band for the result.",
+      "Readability Score Calculator estimates English reading difficulty from the text itself. It gives both approximate counts and several scores so you can see which features drive the result.",
     content:
-      "The readability score calculator takes a block of text and applies six published formulas to it, then shows the intermediate counts on the same screen so a score can be argued with rather than just accepted.\n\n- Flesch Reading Ease returns a 0 to 100 ease score rather than a grade: 206.835 minus 1.015 times words per sentence minus 84.6 times syllables per word.\n- Flesch-Kincaid Grade gives a US school grade from 0.39 times words per sentence plus 11.8 times syllables per word minus 15.59.\n- The Gunning Fog index treats any word of three syllables or more as complex and applies 0.4 times the sum of words per sentence and 100 times the complex share.\n- SMOG, designed for health and consumer writing, takes 1.043 times the square root of complex words times 30 divided by sentences, plus 3.1291.\n- Automated Readability Index uses characters instead of syllables: 4.71 times letters per word plus 0.5 times words per sentence minus 21.43.\n- Coleman-Liau works from letters per 100 words and sentences per 100 words, weighted 0.0588 and 0.296 respectively.\n\nSyllables are approximated the way the formulas were designed to be fed. A word is split into vowel groups, one group is subtracted for a silent final e that is not a consonant plus le ending, a further group is removed for a non-syllabic es or ed ending unless the vowel pair already forms a syllable of its own, and no word is ever allowed to fall below one syllable. Words and sentences are counted from the sample as typed, complex words are those reaching three syllables, and reading time is the word count at 200 words per minute, rounded up with a floor of one minute. Sentences break on a period, exclamation mark or question mark followed by whitespace or the end of the text, so an abbreviation that ends in a period counts as a sentence boundary.\n\n- The syllable figure is an approximation, so the scores land close to, not identical to, a hand count; proper nouns and loanwords are the usual source of drift.\n- Every formula here is calibrated on English prose, so writing in another language produces a number that means nothing.\n- Only letters and digits are counted as words, so a line of punctuation or a row of symbols is skipped rather than treated as an error.\n- The formulas read surface features only. They say nothing about whether a sentence makes sense, and short sentences of hard vocabulary can still score well.\n- Nothing is highlighted sentence by sentence, so tracking down the clause that raised the grade means editing the text and running it again.\n\nTreat the reading grade level figures as a spread rather than a target: the tool averages Flesch-Kincaid, Gunning Fog, the ARI and Coleman-Liau, and that average is the number to quote when someone asks what reading level a page needs. For regulated copy, health, legal or government text, quote the weakest formula instead of the average, because the reader you are protecting sits at the bottom of the range. Readability is only one axis of legibility: a score in the plain-English band still reads badly if the measure is too wide or the leading too tight, which is where the line height optimizer and the paragraph width optimizer take over.",
+      "Readability formulas summarize visible patterns in prose. One widely used family looks at average words per sentence and syllables per word. Another emphasizes the number of characters or letters in each word. The scores therefore emphasize different kinds of complexity. A short word can still describe a difficult idea, and a long word can be familiar to readers. Treat the values as editorial clues. Look at both the counts and the prose before changing language that would be clearer to keep intact.\n\nThe input updates the readout as you type or paste. You can inspect words, sentences, estimated syllables and the count of words with three or more syllables. The calculator also shows averages and a reading-time estimate using 200 words per minute, rounded up to a whole minute. The scores table shows Flesch Reading Ease, Flesch–Kincaid Grade, Gunning Fog, SMOG, the Automated Readability Index and Coleman–Liau. SMOG is withheld until there are at least 30 sentences. A short sample warning applies even when the other scores can be calculated.\n\nFor a reproducible comparison, enter “We can read. We can write.” without the quotes. It contains six words across two sentences, and the estimator counts six syllables. The average sentence length is 3 and the syllables per word value is 1. The Flesch Reading Ease calculation is 206.835 less 1.015 times 3 and 84.6 times 1, which gives 119.19 before rounding. The output shows 119.2. That result is possible outside the customary 0 to 100 scale, especially for a very short sample. The page also shows the short-sample warning and withholds SMOG.\n\nReview the passage in sections if one document includes several distinct audiences. An executive summary and a detailed methods section often have different sentence patterns and vocabulary. Run a comparable passage before and after the same type of edits so the score shift is meaningful. Do not include a table of contents or an unrelated bibliography if you are trying to judge a body section. Abbreviations, numbers, clipped headings and dialogue can all make word or sentence counts less representative.\n\nThe formulas and English syllable approximations have limits. The tool rejects prose containing alphabetic scripts outside the Latin alphabet, and Latin lettering alone does not make non-English prose suitable for English readability scoring. Acronyms, names and words borrowed from other languages can be miscounted. For an ongoing publication, combine these measurements with reading tests or feedback on whether a reader can identify the important action or argument. The tool evaluates text patterns and does not inspect your font, line length, contrast or page navigation.",
     howTo: [
-      { step: "Paste or type the copy into the sample field. The default sample is replaced as soon as you type, and every score recomputes on each keystroke." },
-      { step: "Read the counts first — words, sentences, syllables, complex words, words per sentence, syllables per word and reading time at 200 words per minute — since these are what the formulas consume." },
-      { step: "Compare the six formula results and the average of the four grade-level scores in the interpretation panel, which also names the Flesch band the sample falls into." },
-      { step: "Edit the copy in place and watch the scores move. Rewriting one clause is usually enough to shift a grade level, so re-run rather than estimate." },
+      { step: "Paste a representative section of English prose, preferably at least 100 words across several sentences." },
+      { step: "Check the underlying counts and note any short-sample warning. Use the scores to direct attention to long sentences or clusters of complex words." },
+      { step: "Edit a comparable passage and enter it again to see how the counts change. Read the result in the context of the intended audience." },
     ],
     whenToUse:
-      "Reach for it when copy has to hit a stated reading level — a patient information sheet, a policy summary, a school text — or when a page reads heavy and you want the reason in numbers rather than opinion. It pairs naturally with the {{line-height-optimizer|line height optimizer}} because a plain-English grade still reads poorly at tight leading, and with the {{paragraph-width-optimizer|paragraph width optimizer}} when the measure rather than the prose is what is tiring the reader. Where the concern is the reader's access needs rather than the writing, the {{font-accessibility-evaluator|font accessibility evaluator}} covers the styling side of the same problem.",
+      "Check visual readability separately with the {{contrast-text-checker|Contrast Text Checker}}. For long articles, the {{text-column-layout-builder|Text Column Layout Builder}} lets you compare the same words at different reading widths.",
     faqs: [
       {
-        q: "Which of the six formulas should I quote?",
-        a: "Quote the average of the four grade-level formulas for a general audience, and the weakest of them for regulated copy. Flesch Reading Ease is the only result that is not expressed as a school grade, which makes it useful as a headline figure, but it moves with syllables per word rather than sentence length, so it can look flattering on short sentences built from hard vocabulary.",
+        q: "Why does an easy passage sometimes score above 100?",
+        a: "The Reading Ease formula is applied directly. A sample with very short words and sentences can go beyond the customary ends of its scale.",
       },
       {
-        q: "Why do Gunning Fog and SMOG disagree?",
-        a: "They treat complex words differently. Gunning Fog uses the share of complex words in the whole sample, so length dilutes it, while SMOG takes the square root of complex words multiplied by 30 divided by the sentence count, so it is far more sensitive to how many sentences the sample contains. SMOG is also the more conservative of the two on short passages, which is why it is the usual choice for health writing.",
+        q: "How many sentences does the SMOG row need?",
+        a: "The tool begins showing SMOG at 30 sentences.",
       },
       {
-        q: "Does pasting markup or code change the result?",
-        a: "Yes. Nothing strips tags, so the letters inside an element name or a CSS property are counted as words, and each tag inflates the octosyllabic and character counts. Paste the rendered prose rather than the markup, and expand any abbreviation you are actually measuring, since a period that ends an abbreviation is read as a sentence break.",
+        q: "Can I use the score for a list of isolated words?",
+        a: "Counts can be produced for short snippets, but sentence-based measures are unstable when there is little continuous prose.",
       },
       {
-        q: "Is the syllable count exact?",
-        a: "No, and it is not meant to be. Syllables come from vowel groups corrected for a silent final e and for non-syllabic es and ed endings, with a floor of one per word. That is the approximation the published formulas were fitted against, and it is why the tool reports the syllable total as a count rather than presenting it as a dictionary lookup.",
+        q: "Why do the grade estimates disagree?",
+        a: "Each equation emphasizes different features, and some count syllables while others use characters or letters.",
       },
       {
-        q: "Can I use the scores for another language?",
-        a: "No. All six formulas were calibrated on English word and sentence structure, and the syllable approximation assumes English spelling. A Spanish or German sample will return a grade, but the number is not comparable to the published bands, and the Flesch Reading Ease band names on the interpretation panel do not transfer either.",
+        q: "Does the reading-time figure reflect my specific readers?",
+        a: "It uses a fixed rate of 200 words per minute and rounds up to the next whole minute.",
       },
     ],
   },
 
   "contrast-text-checker": {
+    metaDescription: "Calculate WCAG contrast for opaque text and background colors. Compare normal and large text thresholds with a live sample and full-precision pass checks.",
+    privacy: "Color normalization, luminance and verdicts are computed locally. The specimen and hexadecimal inputs are kept out of the address and requests for site assets.",
     keywords: [
-      "contrast text checker",
-      "wcag contrast ratio",
-      "relative luminance",
-      "large text classification",
+      "contrast ratio",
+      "luminance",
+      "large text",
     ],
     intro:
-      "The contrast text checker measures one text and background pair against the WCAG 2.x contrast rules and reports the ratio, the luminance behind it and a pass or fail verdict for each level. You supply the two colours, the font size and the weight, and it decides whether the text counts as large before judging anything.",
+      "Contrast Text Checker calculates the ratio between an opaque text color and an opaque background. It shows the applicable thresholds using the size and weight you supply and displays the pair in a specimen.",
     content:
-      "The contrast text checker takes a foreground colour, a background colour, a font size in pixels and a weight, classifies the text, then measures the pair against the WCAG contrast ratio rules and returns a verdict for each conformance level that applies to it.\n\n- Both colours accept a hex field or a picker, and each value is normalised before measurement so a three-digit shorthand and a six-digit value are compared identically.\n- Font size is entered in pixels in half-pixel steps, and the weight selector spans 300 to 800.\n- Large text is classified automatically: 24px or more at any weight, or 18.66px and above once the weight reaches 700, which is the 14pt bold boundary from WCAG 1.4.3.\n- Verdicts are reported per level. AA needs 4.5 to 1 for normal text and 3 to 1 for large text; AAA needs 7 to 1 and 4.5 to 1 for the same split.\n- The preview re-renders your own string at the chosen size and weight, then prints a second line at 75 percent of that size, floored at 11px, because small text is where a weak pair fails first.\n\nThe number itself comes from the standard relative luminance formula. Each channel is linearised out of the 0 to 255 sRGB value, the three are weighted 0.2126 red, 0.7152 green and 0.0722 blue, and the ratio is the lighter luminance plus 0.05 divided by the darker luminance plus 0.05. That constant is what stops black on near-black from reporting an infinite ratio, and it is why every result carries two decimals. The panel prints both luminances to five decimals next to the normalised hex pair and the rendering-engine hex values, so a ratio that looks wrong can be traced to the colour that produced it rather than argued about.\n\n- One pair is evaluated at a time. A hover state, a placeholder, a disabled control or a focus ring needs its own run.\n- Contrast is measured between two flat colours, so text over a gradient, a photograph or a translucent overlay cannot be represented here.\n- The verdict covers the ratio only. Size and weight affect the large text classification rather than the ratio, so raising the weight does not rescue a pair that fails at body size.\n- The 3 to 1 requirement for interface borders and icons is stated in the footnote but not scored, since it applies to non-text elements rather than to a text pair.\n- Nothing reads your stylesheet. The colours measured are the ones typed in, including any that never reach production.\n\nMeasure the pairs you actually intend to ship rather than reaching for the checker at the end: the muted grey used for captions, the label inside a filled button and the placeholder text are the three that fail most often. When a pair comes up short, changing the background usually preserves the design for longer than brightening the text, because it moves the whole surface rather than one string. If the palette itself is the problem, the color on color text checker compares several pairings in a single pass, the WCAG font size checker states the thresholds and spacing minimums that apply at a given size, and the contrast pairing checker does the same work across a font pairing rather than a single sample.",
+      "The contrast ratio compares the relative luminance of two colors, weighting their red, green and blue components after conversion from sRGB to linear light. This produces ratios between 1:1 for equal luminance and 21:1 for black and white. The formula uses the lighter luminance in the numerator, so exchanging the foreground and background leaves the number unchanged. The preview looks quite different after the exchange, which is a good reminder that a ratio and the overall appearance of text answer different questions.\n\nEnter a background and text color as three- or six-digit hexadecimal values, or use the color pickers. An input such as #ABC is interpreted as #AABBCC. The picker represents an opaque color, and the calculation uses the named colors directly. Translucent layers, gradients, filtered elements and images can change the actual color behind the letters. For an overlay, identify the composite colors in the situation you want to assess before using a pair of hex values here. For a photo or other variable surface, evaluate the range of colors that can actually sit behind the text.\n\nTo reproduce the maximum, set the text to #000 and the background to #FFF. With Size at 16px and Weight at 400, the readout shows 21:1 and normal text passes AA and AAA. Change just the text to #777777. Against white the ratio is approximately 4.478:1, slightly below 4.5. It fails AA for normal text because the tool compares the unrounded number with the cutoff. If you keep the gray but set Size to 24px, the style is classified as large text. Its AA threshold becomes 3:1. AAA for large text still needs 4.5:1, so that check fails.\n\nThe controls classify regular text as large at 24px and bold text from 18.66px when Weight is 700 or higher. For AA, normal text uses 4.5:1 and large text uses 3:1. The enhanced AAA values are 7:1 and 4.5:1 respectively. The UI components row reports the numerical 3:1 check and is intended only where a non-text contrast requirement applies. It does not determine whether a border or icon is required to identify an interface component.\n\nCheck the appearance of representative text with its intended weight and size. A very thin drawing can be hard to read even where the assigned colors have a high numerical ratio. Focus styles, disabled states and text over images need their own review in context. The preview helps inspect an isolated pair. It provides no automated verdict for a whole page, and the separate secondary line is a visual illustration rather than an additional contrast classification.",
     howTo: [
-      { step: "Set the text colour and the background, either by picking from the colour wells or by typing the hex values into the fields beside them." },
-      { step: "Enter the font size in pixels and choose the weight, so the tool can classify the text as large or normal before applying a threshold." },
-      { step: "Read the contrast ratio, the classification and the luminance pair in the results box, then check the per-level verdict lines for the AA and AAA outcome." },
-      { step: "Judge the pair in the preview, including the 75 percent secondary line, and edit the sample string to your own copy before making a decision." },
+      { step: "Enter or pick the text and background colors. Look for a field message if either hex value is incomplete." },
+      { step: "Enter the size in CSS pixels and choose the weight used for the relevant text style. Read the applicable normal or large classification." },
+      { step: "Compare the AA and AAA verdicts and then inspect your own sample in the preview, especially if the assigned colors are near a cutoff." },
     ],
     whenToUse:
-      "Use it whenever a colour has to be justified against an accessibility requirement: a brand palette being applied to body copy, a caption colour that has drifted to light grey, or a dark-mode surface that was chosen by eye. It is also the fastest way to settle an argument about whether a pair is close enough, because the ratio and the thresholds are printed side by side. When the decision is about type rather than colour, the {{wcag-font-size-checker|WCAG font size checker}} covers size, spacing and resize criteria, and the {{font-accessibility-evaluator|font accessibility evaluator}} scores a whole specification in one table.",
+      "The {{wcag-font-size-checker|WCAG Font Size Checker}} turns a known contrast ratio into size-specific checks and spacing guidance. The {{text-gradient-maker|Text Gradient Maker}} reports separate stop-based contrast for a gradient on white.",
     faqs: [
       {
-        q: "What exactly counts as large text here?",
-        a: "Two conditions, either of which qualifies: 24px or larger at any weight, or 18.66px or larger once the weight reaches 700. The second boundary is the 14pt bold case from WCAG 1.4.3, and it is why the weight selector matters — the same size can be judged against different thresholds depending on the weight you choose.",
+        q: "Can I treat 4.48:1 as a passing 4.5:1?",
+        a: "The test compares the unrounded value to the actual cutoff. A ratio below 4.5 fails normal-text AA.",
       },
       {
-        q: "Why is 0.05 added to each luminance before dividing?",
-        a: "It is part of the WCAG formula and it keeps the ratio finite. Without the constant, two dark colours with luminances close to zero would produce an enormous or undefined ratio. Adding it to both terms, then dividing the larger by the smaller, compresses the scale so that black on white lands at the familiar 21 to 1 rather than at infinity.",
+        q: "Does black on white have the same ratio as white on black?",
+        a: "The calculation sorts the two luminance values before taking their ratio.",
       },
       {
-        q: "Do I need to check every state of the same pair?",
-        a: "Yes, and it is the check most often skipped. Text that is legible at rest can fail once a hover tint or a disabled opacity is applied, because both change a colour the base pair never measured. Run each state as its own pair, and treat placeholder text and focus rings as pairs in their own right rather than as details of the base state.",
+        q: "Which weight counts as bold here?",
+        a: "The tool applies the bold size threshold at numeric weight 700 and above.",
       },
       {
-        q: "Is 3 to 1 enough for icons and borders?",
-        a: "Yes, for non-text elements, which is a separate requirement from the text thresholds: interface components and graphical objects need 3 to 1 against their adjacent colour. This tool states that figure for reference but does not score it, because it evaluates a text pair rather than an icon, a border or a control outline.",
+        q: "Can I enter CSS rgba colors?",
+        a: "The fields take opaque hex triplets. Compute the final colors separately if transparency changes the pair.",
       },
       {
-        q: "Why does the AAA result fail when AA passes?",
-        a: "Because the enhanced level is a stricter target, not a stricter measurement. A pair sitting at 5 to 1 passes AA for normal text and fails AAA, which wants 7 to 1. Both verdicts describe the same measured ratio against different requirements, so the tool prints them together rather than collapsing them into a single grade.",
+        q: "Why is there a separate line for interface components?",
+        a: "Some non-text components have a 3:1 contrast requirement. Applicability depends on the component and its role.",
       },
     ],
   },
@@ -133,44 +133,44 @@ export const typographySeoBatch2: Record<string, ToolSeoEntry> = {
   },
 
   "wcag-font-size-checker": {
+    metaDescription: "Classify normal and large text from CSS size and weight, check AA and AAA from a known contrast ratio, and calculate values for a manual text-spacing test.",
+    privacy: "The checker uses local measurements and arithmetic. It does not load the page whose typography you are evaluating, and it sends no entered measurements to an external evaluator.",
     keywords: [
-      "wcag font size checker",
-      "text spacing minimums",
-      "resize text",
-      "contrast thresholds",
+      "large text",
+      "contrast",
+      "spacing",
     ],
     intro:
-      "The WCAG font size checker takes one text style and reports it against the success criteria that actually govern size and spacing, not only the contrast rule. Enter size, weight, measured contrast ratio and required zoom, and it classifies the text and scores each criterion.",
+      "WCAG Font Size Checker looks at a text style's size and weight to classify it for contrast. It also calculates spacing overrides and identifies checks you must perform in the actual layout.",
     content:
-      "The WCAG font size checker evaluates a single text style against four numbered success criteria and returns a pass or fail for each, with the thresholds that applied written next to the result.\n\n- Contrast (Minimum), 1.4.3, requires 4.5 to 1 for normal text and 3 to 1 once the text is classified as large.\n- Contrast (Enhanced), 1.4.6, raises those to 7 to 1 and 4.5 to 1 for the same two classes.\n- Large-text classification follows WCAG: 24px or more at any weight, or 18.66px or more at weight 700, with the point equivalent reported as the pixel size multiplied by 0.75.\n- Resize text, 1.4.4, is scored against the zoom level you enter: support up to 200 percent passes outright, and beyond 200 percent the check only passes when the base size is at least 16px.\n- Text spacing minimums from 1.4.12 are reported as four values converted to pixels at the current size: line height at 1.5 times the size, paragraph spacing at twice the size, letter spacing at 0.12em and word spacing at 0.16em.\n\nThe check list deliberately mixes hard criteria with best practice. AA contrast, AAA contrast, the body-text norm and the resize condition are scored and counted, while the large-text classification is printed as information rather than a verdict, which keeps the failure count in the results panel honest. Everything recomputes from the four inputs, so the spacing table moves the moment the size changes: at 16px it asks for 24px of leading, 32px between paragraphs, 1.92px of tracking and 2.56px of word spacing, and a reader has to be able to apply all four without losing content or functionality. The note under the table warns against locking line height with fixed pixel heights, which is the usual way a compliant-looking style fails the criterion in practice.\n\n- The contrast ratio is typed in rather than measured from two colours, so this tool answers which thresholds apply rather than whether a specific pair meets them.\n- The spacing minimums are targets. Nothing inspects a stylesheet or verifies that a declaration survives a user stylesheet being applied over it.\n- Reflow at 320 CSS pixels, focus appearance and target size sit outside the four criteria evaluated here.\n- The 16px body-text figure is a widely used norm rather than a WCAG minimum, and the panel labels it as best practice for that reason.\n- A fixed pixel height on a text container is not detected, even though it is the commonest reason the spacing overrides fail.\n\nUse it as the checklist for a type style before a design review: quote the classification, both contrast thresholds and the four spacing minimums for the size in question, and the conversation stops being about taste. When a style fails, fix the ratio first, since contrast is measurable and unambiguous, then move to spacing. To measure a candidate pair rather than a claimed ratio, the contrast text checker returns the real figure, the CSS line height tool covers the leading end of the spacing criterion, and the mobile font size checker handles the case where the base size passes on a desktop and fails on a phone.",
+      "Some accessibility criteria distinguish the contrast required for large text from the contrast required for normal text. In the checker, set the Font size in CSS pixels and choose the numeric weight in use. The large text cutoffs used here are 24px at regular weights or 18.66px from weight 700. The points readout uses the conversion between CSS pixels and typographic points. Enter a known contrast ratio to see how the classification affects the numerical AA and AAA checks. This tool expects the ratio itself, while a color contrast tool computes it from two colors.\n\nContrast ratios are accepted from 1 to 21. The tool checks the value you enter against the threshold before formatting it for display. For example, set Font size to 24px, Font weight to 400 and Contrast ratio to 3. The output classifies the style as large text and shows 18pt, AA requires 3:1 and AAA requires 4.5:1. The AA row passes and the AAA row fails. If you lower size to 23px without changing weight or contrast, the style becomes normal text. Its contrast cutoffs rise to 4.5:1 and 7:1, so both checks fail. Entering 18.66px and selecting 700 is another way to reach the large classification.\n\nThe spacing table provides example override values based on your entered size. At 16px, a line height of 1.5 times the size is 24px, and a paragraph interval of 2 times the size is 32px. Letter spacing of 0.12em gives 1.92px, and word spacing of 0.16em gives 2.56px. The values help construct a manual spacing test in the consuming page. The test checks whether people can apply spacing without losing information or the ability to use controls. A stylesheet can have different defaults and still support such adjustments.\n\nUse the zoom target to record a level you plan to review, alongside the 200% check described in the panel. The page cannot infer that a real site retains its labels, buttons or content at a given zoom simply from the base font size. When performing the manual test, inspect menus, fixed-height rows, placeholders, overlays and text that wraps when space changes. Include important controls close to the edges of the viewport and any text in components that only open on demand.\n\nA 16px starting point can be a convenient design convention. The contrast classification and text spacing criteria in this tool do not impose that size as a minimum. A dense status label and a long body paragraph have different design needs. Check the colors, the resizing behavior and the legibility of the actual face as separate decisions before drawing a conclusion about a page.",
     howTo: [
-      { step: "Enter the font size in pixels and select the weight, so the tool can decide whether the style is treated as large text." },
-      { step: "Type the contrast ratio you measured for the pair, and set the zoom level the design has to survive." },
-      { step: "Work through the check list, reading the detail line under each criterion — it states the threshold that applied and the value you supplied." },
-      { step: "Copy the four text-spacing minimums from the table at your chosen size and verify them against the stylesheet, remembering that a fixed pixel height will defeat them." },
+      { step: "Enter the style's CSS pixel size and weight. Enter the measured ratio using as much precision as you have." },
+      { step: "Read the classification and the two contrast results. Check the boundary again if the size or ratio is rounded in a design document." },
+      { step: "Use the spacing table to prepare overrides, and try the chosen zoom target and the 200% test in the destination." },
     ],
     whenToUse:
-      "Reach for it when a type style has to be defended against a checklist, when a designer wants to know whether 18px counts as large text, or when the spacing minimums for a given size need to be written down before a build. It is particularly useful in review, because each row states the requirement next to the measured value, which turns a vague objection into a specific number. For a full specification rather than one style, the {{font-accessibility-evaluator|font accessibility evaluator}} scores contrast, resize, spacing and reflow together, and the {{body-text-legibility-grader|body text legibility grader}} judges how the result actually reads.",
+      "If you have colors but lack a ratio, start with the {{contrast-text-checker|Contrast Text Checker}}. Use the {{font-previewer|Font Previewer}} for a visual comparison of text sizes and leading before assessing the live layout.",
     faqs: [
       {
-        q: "Why is the resize check tied to the zoom level I enter?",
-        a: "Because 1.4.4 asks that text be resizable up to 200 percent without loss of content or functionality, and any support beyond that is a design decision rather than a requirement. The check passes outright at 200 percent or below, and above it the passing condition becomes a base size of at least 16px, which is the point where a larger zoom stops breaking a layout.",
+        q: "Why is a 23px regular label still normal text?",
+        a: "The regular-weight cutoff used here is 24 CSS pixels.",
       },
       {
-        q: "Is 16px a WCAG requirement?",
-        a: "No. It is a widely adopted norm for body text, and the panel labels it as best practice rather than a criterion. Where 16px does carry weight is the resize check, which only passes above 200 percent zoom when the base size reaches it, and the large-text classification, where 24px is the real threshold.",
+        q: "What value marks large bold text?",
+        a: "At weight 700 or above, the classification changes at 18.66 CSS pixels.",
       },
       {
-        q: "Which criterion governs line height?",
-        a: "Text spacing, 1.4.12. It does not mandate a particular line height for the page as authored; it requires that a reader who applies a line height of 1.5 times the font size, paragraph spacing of twice the font size, letter spacing of 0.12em and word spacing of 0.16em can do so without anything being clipped or lost.",
+        q: "Does checking the zoom field change my browser zoom?",
+        a: "It changes a displayed test target. Run the zoom test on the page whose accessibility you want to judge.",
       },
       {
-        q: "Why does the large-text row always pass?",
-        a: "Because it is a classification rather than a criterion. Knowing whether the style counts as large text is what decides which contrast threshold the other two rows use, so the row reports the class and its consequence instead of inventing a pass or fail that WCAG does not have.",
+        q: "What do the letter and word spacing numbers represent?",
+        a: "They convert 0.12em and 0.16em into pixel values at the entered font size.",
       },
       {
-        q: "Where do the 0.12em and 0.16em figures come from?",
-        a: "They are the spacing overrides named in the text spacing criterion itself, which fixes tracking at 0.12em and word spacing at 0.16em as the values a reader must be able to apply. The table multiplies both by the current font size so the requirement arrives as pixels rather than as a ratio to convert by hand.",
+        q: "Should I round my ratio before entering it?",
+        a: "Use the full available value when possible. Near a cutoff, dropping precision may change the outcome.",
       },
     ],
   },
@@ -262,87 +262,87 @@ export const typographySeoBatch2: Record<string, ToolSeoEntry> = {
   },
 
   "character-code-converter": {
+    metaDescription: "Inspect Unicode code points, UTF-8 bytes, UTF-16 units, HTML references, CSS escapes, JavaScript escapes and URI encoding from a literal text sample.",
+    privacy: "Conversion takes place in this tab with local text encoders. Your input is not placed in the address bar or included in network requests.",
     keywords: [
-      "character code converter",
-      "code point",
-      "utf-8 bytes",
-      "css escape",
+      "Unicode",
+      "UTF-8",
+      "UTF-16",
     ],
     intro:
-      "The character code converter lists every encoding a character has, side by side: code point, decimal, HTML entity, CSS escape, JavaScript escape, UTF-8 bytes, UTF-16 units, percent-encoding and binary. It is the lookup table for anything that has to be written into code rather than typed.",
+      "Character Code Converter shows the representations of a string one code point at a time. It provides an encoding table and copyable CSS escapes for the first few values.",
     content:
-      "The character code converter takes a string and returns a table of encodings, one row per character, with the forms that different languages and file formats expect.\n\nThe columns are the useful part, and each exists because something in a codebase needs it.\n\n- The code point in hexadecimal and in decimal, which is how a character is specified in documentation and in most APIs.\n- The HTML entity in hexadecimal form, plus the CSS escape with its terminating space, which is the form that goes into a content declaration.\n- The JavaScript escape, which differs for characters above the basic multilingual plane since they need the braces form.\n- The UTF-8 byte sequence and the UTF-16 code units, which are the two byte-level counts that disagree about astral characters.\n- The percent-encoded form and the binary value of the code point, which cover URL work and the occasional bit-level check.\n\nThe implementation detail worth knowing is that the table iterates by code point rather than by UTF-16 unit. Characters above the basic plane — emoji, rare CJK ideographs — are represented in JavaScript as a surrogate pair, and a naive loop over the string would report two broken halves instead of one correct value. Iterating by code point reports the real code point, and the readouts make the difference plain: the character count, the UTF-8 byte count and the UTF-16 unit count are three different numbers, and they diverge as soon as the text contains anything outside the basic plane.\n\nBelow the table, the first six characters get copy-ready rows carrying the CSS escape and the JavaScript escape with a copy button, which is the workflow the tool is built around: find the character, take its escape, paste it into a stylesheet. One subtlety is handled there rather than left to chance, which is that a CSS escape is terminated by a space, so the copy button trims it; when the next character in a declaration is a hexadecimal digit, that space has to be put back or the escape absorbs the following character.\n\nFour limits are worth knowing before the table is treated as a specification.\n\n- The conversion stops after the first two hundred characters, which is generous for a symbol lookup and short for a paragraph.\n- The entity column shows the hexadecimal form only, since decimal entities work everywhere and the named forms are a separate catalogue.\n- The binary column is the code point rather than the UTF-8 bytes, which is the common case for bit-level work but not the only reading of the word.\n- The table lists encodings character by character, so it does not describe a whole string's size on the wire once a transport encoding is involved.\n\nWhat it does provide is the one thing documentation rarely collects in a single view: every form a character can take, side by side, so the right one can be copied rather than derived. Paste a character, take the form the destination expects, and move on.",
+      "The same visible character can be represented as a Unicode identifier, a sequence of bytes, or source code that recreates it. This page puts those representations side by side to help debug a markup or encoding mismatch. The Code point column uses the familiar U+ hexadecimal notation. The Decimal column expresses the same number in base ten, and Binary expresses it in base two. The HTML column shows a hexadecimal numeric character reference. CSS escape values use six hexadecimal digits, so the escape ends even when the next character is itself a hexadecimal digit.\n\nUTF-8 encodes Unicode values into byte sequences of different lengths. UTF-16 uses either one 16-bit unit or a pair of units for a supplementary code point. JavaScript string indexing works with those 16-bit units, which is one reason simple character counting from a string can produce a surprising result. The page groups the pair in a single row for a supplementary character and shows the two units separately within that row. The percent column applies the JavaScript URI component encoding, so it keeps characters that are permitted in that component and escapes bytes where necessary.\n\nFor example, replace the sample with the grinning face emoji 😀. The first row identifies U+1F600, decimal 128512. The bytes are F0 9F 98 80 in UTF-8, and the two UTF-16 units are D83D DE00. The percent form is %F0%9F%98%80. The counters show one code point, four UTF-8 bytes and two UTF-16 units. Copy the CSS escape from the copy-ready section if it needs to sit in a CSS string. The code point identifier and the string escape are different forms intended for different destinations.\n\nThe table displays at most the first 200 code points and offers direct CSS copy for the first six. Totals count the whole accepted text, which can be useful when a small visible excerpt is enough to diagnose an issue. The input rejects an unpaired UTF-16 surrogate and reports the damaged value without trying to convert it. Unpaired surrogates can appear when a string was cut between the units of a supplementary character. Replace the damaged fragment with valid source text if the error appears.\n\nA visual character can contain multiple code points. A letter and a combining accent may look like a single letter, and emoji sequences can join several symbols through control characters. The table keeps the sequence in the order you entered it and does not normalize the sample. This preserves the distinction between a composed letter and a visually equivalent letter-plus-mark. For debugging, that distinction can explain why equality checks disagree even when adjacent screenshots appear identical.",
     howTo: [
-      { step: "Paste the text or the single character into the input, then read the three counts to see whether anything sits outside the basic plane." },
-      { step: "Find the character's row and choose the column the destination needs: entity for markup, escape for stylesheets, bytes for storage or headers." },
-      { step: "Copy the escape from the ready-made row below the table rather than retyping it, and restore the terminating space if the next character is a hex digit." },
-      { step: "Check the character count against the byte count when sizing storage or a request, since the two differ as soon as non-ASCII characters appear." },
+      { step: "Paste the literal symbol or test string into Text or single character. The input accepts actual characters, so enter 😀 itself to inspect that emoji." },
+      { step: "Read the summary first, then match each row to the encoding or escape form your target language expects." },
+      { step: "Copy the CSS escape from one of the first six entries or select a visible value from the table for other representations." },
     ],
     whenToUse:
-      "Reach for it when a character has to be written into a stylesheet, a template or a JSON payload rather than typed, when a string's length behaves unexpectedly because it contains astral characters, or when a byte count is needed for a header or a storage calculation. The side-by-side columns save a round of documentation. For identifying an unknown character the {{unicode-character-explorer|Unicode character explorer}} gives the block context, the {{emoji-unicode-mapper|emoji Unicode mapper}} handles multi-code-point emoji sequences, and the {{special-character-picker|special character picker}} covers the punctuation characters with their named entities.",
+      "To see where a particular code point falls among common ranges, use the {{unicode-character-explorer|Unicode Character Explorer}}. The {{special-character-picker|Special Character Picker}} is convenient when you need the literal character and already know the name.",
     faqs: [
       {
-        q: "Why do the character and byte counts differ?",
-        a: "Because UTF-8 and UTF-16 spend different numbers of bytes on different characters, and astral characters cost more in both. A Latin letter is one byte and one code unit; an emoji is four bytes, two code units and one code point. The table reports all three so the relevant one can be chosen.",
+        q: "Why do code points and UTF-16 units disagree for an emoji?",
+        a: "A supplementary scalar takes two UTF-16 units but represents a single code point.",
       },
       {
-        q: "What is a CSS escape for?",
-        a: "It lets a stylesheet name a character by code point, which is how a generated content declaration can carry a glyph that would be awkward to type or unsafe to store in the file. The escape is a backslash followed by the hexadecimal value and a terminating space.",
+        q: "Can I enter the string U+1F600 to get the emoji?",
+        a: "The tool describes literal text. U+1F600 entered as text produces a row for each letter, sign and digit.",
       },
       {
-        q: "Why does the JavaScript escape look different for some characters?",
-        a: "Because characters above the basic plane cannot be written as a single four-digit escape. They need the braced form, which takes the full code point, and that syntax only exists in engines that support it. For older targets the value has to be written as a surrogate pair instead.",
+        q: "Why can two accented letters produce different rows?",
+        a: "One may have a precomposed value while the other uses a base letter and a separate combining mark.",
       },
       {
-        q: "When would I need percent-encoding?",
-        a: "Whenever a character travels in a URL, a query parameter, or a form field. The percent-encoded form is what the request actually carries, and seeing it beside the code point explains why a URL with a space or an accent often needs to be written differently from how it reads.",
+        q: "Do percentages always appear in the percent column?",
+        a: "URI component encoding leaves eligible characters such as plain Latin letters unescaped.",
       },
       {
-        q: "Can I convert a long text?",
-        a: "The table covers the first two hundred characters, which is enough for a symbol lookup or a short string and deliberately short for prose. Converting a whole document is a job for a script, and what the tool provides is the reference for the handful of characters that need attention.",
+        q: "Does a zero-width formatting mark count?",
+        a: "The table follows the Unicode sequence even when a particular value has no visible glyph.",
       },
     ],
   },
 
   "unicode-character-explorer": {
+    metaDescription: "Browse selected Unicode blocks, filter by name or hexadecimal code point, and inspect a character's block, decimal value, UTF-8 bytes and HTML reference.",
+    privacy: "The Unicode table and conversion run on the device. The search term and character field do not trigger a network lookup or change the page address.",
     keywords: [
-      "unicode character explorer",
-      "unicode block",
+      "Unicode block",
       "code point",
-      "utf-8 bytes",
+      "UTF-8",
     ],
     intro:
-      "The Unicode character explorer indexes the blocks that matter to typography, with each block's range, size and a curated printable sample, plus an inspector for any character you paste. Samples are curated rather than generated because a whole block rendered blindly is mostly unassigned slots.",
+      "Unicode Character Explorer pairs a curated block table with a quick inspection field. Use it to locate a range, identify the first code point in a specimen and copy the character itself.",
     content:
-      "The Unicode character explorer pairs a searchable index of Unicode blocks with an inspector for individual characters, which is the combination that answers the two questions typography work raises: which block does this belong to, and what exactly is this character in code.\n\nThe inspector reports four encodings for any character pasted into it.\n\n- The code point in hexadecimal with its decimal value, so the same character can be described in either notation.\n- The block it belongs to, looked up by range rather than by name, which matters for characters near a boundary.\n- Its utf-8 bytes and its hexadecimal HTML entity, which are the two forms a front-end task usually needs.\n- A copy button for the character itself, since the point of inspecting is usually to reuse it.\n\nThe block index holds curated samples because a block rendered wholesale is mostly gaps. Basic Latin shows the Latin alphabet, digits and punctuation; Latin Extended-A shows Central and Eastern European letters; the General Punctuation block shows the dashes, quotes and invisible spacing characters that cause real layout bugs; the symbol blocks show arrows, mathematical operators, box drawing and geometric shapes; and the emoji blocks show pictographs and faces. Filtering works on the block name and on the hexadecimal range, so a code point found elsewhere can be traced to its block by typing part of its value, and a character that has already been identified can be placed without pasting it.\n\nThe framing the tool gives the list is the part worth keeping: a font's coverage is not a count of glyphs but a set of claims, and each block a family covers costs design time and file size. Display faces generally stop after Basic Latin plus a few punctuation blocks, while text families continue through Latin Extended, Greek and Cyrillic, and specialist families extend into symbols or CJK. When a glyph is missing, the browser falls back to the next family in the stack for that character alone, which is why a mixed-script page can render with three typefaces — sometimes seamlessly, sometimes not.\n\nFour limits apply, and they are worth knowing before the index is quoted.\n\n- The index is a curated subset of the several hundred Unicode blocks, chosen for typography rather than for completeness.\n- Each sample lists printable characters only, so a block's size in code points is never the number of characters shown.\n- The character inspector describes the first character of whatever is pasted, so a sentence has to be entered one character at a time.\n- The UTF-8 byte count covers that first character only, which makes it useful for sizing a field and not for sizing a document.\n- None of this tests a specific font: whether a chosen face carries a character is a coverage question, which the missing glyph detector answers directly.\n\nThe two halves are complementary in practice — the index narrows down where a character lives, and the inspector says exactly what it is once it has been found.",
+      "A Unicode block is an interval of code points organized by the Unicode Standard. Blocks make it easier to discuss related allocations, such as General Punctuation or Cyrillic, but the fact that a code point falls in a block does not confirm what a particular font can draw. Blocks have allocated ranges even when some positions are unassigned, reserved or used for controls. The tool displays the range, its size in code points and a sample of marks. The samples provide a visual entry point while keeping the table short enough to scan.\n\nFilter blocks accepts a piece of a block name. Enter Latin to see multiple related ranges, or use a hexadecimal code point to find the included block that contains it. The filter accepts numbers such as 2026 and forms with U+ or 0x prefixes. The separate Inspect a character field takes actual text. It uses the first code point, which may include two UTF-16 units for a supplementary character. Pasting the literal characters U+2026 into the inspector will therefore describe U. To look up the ellipsis itself, paste … into that field or use U+2026 in the filter.\n\nFor a checked example, enter U+2026 in Filter blocks. The General Punctuation row shows U+2000 through U+206F and lists 112 code points, the inclusive size of that interval. Enter the ellipsis symbol … in Inspect a character. The readout gives U+2026 in hex, 8230 in decimal, UTF-8 bytes E2 80 A6, and the HTML reference &#x2026;. Copy character places the ellipsis itself on the clipboard. It does not copy the letters and punctuation that make up the reference, so use the visible reference separately if a source format calls for it.\n\nUnicode identity and visual appearance are separate considerations. Two distinct characters can look alike in the same font, and a character from a script can adopt a different appearance in another font or context. If your sample uses a mark combined with a base letter, the inspector only shows one code point at a time. An accented form supplied as one code point may look identical to a base and a following mark supplied separately. These forms can behave differently in raw string comparisons.\n\nThe curated list includes examples of Latin, script ranges, arrows, symbols and emoji. An outside-catalog result does not imply an invalid Unicode value. It means the tool can identify and convert the character without associating it with one of the listed blocks. Rendering relies on the system's available fonts, so a blank space or missing glyph box can still have a valid code point and an encoding.",
     howTo: [
-      { step: "Paste the character you are working with into the inspector and read its code point, block and UTF-8 bytes before deciding how to write it in code." },
-      { step: "Filter the block list by name or by part of a hexadecimal range to find the block a code point belongs to." },
-      { step: "Read the sample column to see what the block actually contains in practice, remembering that non-printable and unassigned code points are not shown." },
-      { step: "Copy the character or its entity from the inspector rather than retyping it, since visually identical characters can come from different blocks." },
+      { step: "Enter part of a block name or a hexadecimal code point in Filter blocks. Use the table to check the range and the printable examples." },
+      { step: "Paste the actual mark into Inspect a character to see its hexadecimal and decimal values, block, UTF-8 bytes and HTML reference." },
+      { step: "Select Copy character to take the literal mark. For a longer text sequence, inspect its individual code points with the converter." },
     ],
     whenToUse:
-      "Reach for it when a character in a document has to be identified before it is replaced or escaped, when a face's script coverage is being discussed and the block names matter, or when a symbol that looks like a hyphen turns out to be something else entirely. The block context is what makes the identification reliable. For the coverage of a specific face the {{missing-glyph-detector|missing glyph detector}} is the direct test, the {{unicode-block-explorer|Unicode block explorer}} covers the plane structure behind the blocks, and the {{character-code-converter|character code converter}} lists every encoding of a character at once.",
+      "The {{character-code-converter|Character Code Converter}} shows UTF-16 and escapes across an entire string. The {{special-character-picker|Special Character Picker}} offers a smaller table of common signs with names and direct copy buttons.",
     faqs: [
       {
-        q: "Why are the block samples curated instead of complete?",
-        a: "Because a block contains unassigned and control code points alongside printable characters, so rendering the whole range produces mostly empty boxes. Each sample lists the characters a designer is likely to meet, which is what makes the index readable at a glance.",
+        q: "How do I filter for an interior code point?",
+        a: "Enter its hexadecimal value with or without a U+ prefix. The range check includes the endpoints and the values between them.",
       },
       {
-        q: "What is a block, exactly?",
-        a: "It is a contiguous range of code points that Unicode groups by purpose or script, such as General Punctuation or Cyrillic. Blocks are the unit fonts are usually described in, since a family's coverage is naturally summarised as which blocks it supports rather than as a list of characters.",
+        q: "Does the table count only assigned characters?",
+        a: "The count includes every position in the range, including positions with no printable character.",
       },
       {
-        q: "Why does the tool show UTF-8 bytes?",
-        a: "Because byte length is what file size and network transfer are measured in, and it differs from the character count. A Latin letter is one byte, most accented letters and CJK characters are two or three, and an emoji is four — which is why a paragraph's weight cannot be estimated from its length in characters.",
+        q: "Why can a pasted emoji show a different first value?",
+        a: "Some emoji use several code points for their final appearance. The first code point can be just part of that sequence.",
       },
       {
-        q: "How do I tell two similar characters apart?",
-        a: "By code point rather than by eye. A typographic apostrophe, a prime and a straight quote can look nearly identical at small sizes but come from three different blocks, and the inspector names the block for the character you pasted. The copy button then captures the right one.",
+        q: "What does Outside this catalog mean?",
+        a: "The value is valid for inspection but falls outside the curated ranges in the table.",
       },
       {
-        q: "Does the explorer tell me whether my font has a character?",
-        a: "No. It describes the character and the block it lives in, not the coverage of any particular face. Whether a chosen font contains a code point depends on the file, and the missing glyph detector asks the browser's font-matching engine that question directly.",
+        q: "Can I use the HTML reference in plain text?",
+        a: "In HTML source the parser interprets the reference. In plain text you generally want the literal character.",
       },
     ],
   },

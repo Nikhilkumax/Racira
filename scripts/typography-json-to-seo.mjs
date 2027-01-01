@@ -53,6 +53,10 @@ function toolToTs(tool) {
   const lines = [];
   lines.push(`  ${JSON.stringify(tool.slug)}: {`);
 
+  for (const field of ["metaDescription", "privacy"]) {
+    if (tool[field]) lines.push(`    ${field}: ${JSON.stringify(tool[field])},`);
+  }
+
   lines.push("    keywords: [");
   for (const kw of tool.keywords || []) lines.push(`      ${JSON.stringify(kw)},`);
   lines.push("    ],");

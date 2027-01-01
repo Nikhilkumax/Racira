@@ -2,8 +2,7 @@
  * Shared font catalog for Racira Fonts preview tools.
  *
  * These 13 families are the preview set for every font-preview/waterfall/
- * pangram tool in the domain. The actual webfonts are loaded once by the
- * /typography layout (`FONT_STYLESHEET` below) — before this existed the
+ * pangram tool in the domain. The actual webfonts are loaded on preview pages (`FONT_STYLESHEET` below) — before this existed the
  * catalog was a lie: only Inter was loaded (app/layout.tsx next/font), so 12
  * of the 13 "font family" options rendered in a generic fallback face.
  */
@@ -42,7 +41,7 @@ export const FONT_STYLESHEET =
   [
     "family=Inter:wght@300..700",
     "family=Fraunces:opsz,wght@9..144,300..700",
-    "family=Playfair+Display:wght@300..700",
+    "family=Playfair+Display:wght@400..700",
     "family=Lora:wght@300..700",
     "family=Source+Serif+4:opsz,wght@8..60,300..700",
     "family=Merriweather:wght@300..700",
@@ -55,6 +54,39 @@ export const FONT_STYLESHEET =
     "family=Roboto+Slab:wght@300..700",
   ].join("&") +
   "&display=swap";
+
+const CATALOG_TOOLS = new Set([
+  "font-previewer", "font-pairing-suggester", "variable-font-sliders",
+  "waterfall-font-preview", "font-glyph-png-exporter", "drop-cap-generator",
+  "text-column-layout-builder",
+]);
+
+export function usesPreviewFonts(slug: string): boolean {
+  return CATALOG_TOOLS.has(slug);
+}
+
+const STYLE_LOADS = new WeakMap<HTMLLinkElement, Promise<boolean>>();
+
+export function waitForPreviewStylesheet(document: Document): Promise<boolean> {
+  const stylesheet = document.querySelector<HTMLLinkElement>("[data-typography-fonts]");
+  if (!stylesheet) return Promise.resolve(false);
+  if (stylesheet.sheet) return Promise.resolve(true);
+  const pending = STYLE_LOADS.get(stylesheet);
+  if (pending) return pending;
+  const load = new Promise<boolean>((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      stylesheet.removeEventListener("load", done);
+      stylesheet.removeEventListener("error", done);
+      resolve(Boolean(stylesheet.sheet));
+    };
+    const timer = setTimeout(done, 4000);
+    stylesheet.addEventListener("load", done);
+    stylesheet.addEventListener("error", done);
+  });
+  STYLE_LOADS.set(stylesheet, load);
+  return load;
+}
 
 /** Classic pangrams used by the pangram tester + specimen tools. */
 export const PANGRAMS: { label: string; text: string }[] = [

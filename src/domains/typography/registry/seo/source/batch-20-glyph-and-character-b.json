@@ -81,41 +81,41 @@
   },
   {
     "slug": "character-code-converter",
+    "metaDescription": "Inspect Unicode code points, UTF-8 bytes, UTF-16 units, HTML references, CSS escapes, JavaScript escapes and URI encoding from a literal text sample.",
     "keywords": [
-      "character code converter",
-      "code point",
-      "utf-8 bytes",
-      "css escape"
+      "Unicode",
+      "UTF-8",
+      "UTF-16"
     ],
-    "intro": "The character code converter lists every encoding a character has, side by side: code point, decimal, HTML entity, CSS escape, JavaScript escape, UTF-8 bytes, UTF-16 units, percent-encoding and binary. It is the lookup table for anything that has to be written into code rather than typed.",
-    "content": "The character code converter takes a string and returns a table of encodings, one row per character, with the forms that different languages and file formats expect.\n\nThe columns are the useful part, and each exists because something in a codebase needs it.\n\n- The code point in hexadecimal and in decimal, which is how a character is specified in documentation and in most APIs.\n- The HTML entity in hexadecimal form, plus the CSS escape with its terminating space, which is the form that goes into a content declaration.\n- The JavaScript escape, which differs for characters above the basic multilingual plane since they need the braces form.\n- The UTF-8 byte sequence and the UTF-16 code units, which are the two byte-level counts that disagree about astral characters.\n- The percent-encoded form and the binary value of the code point, which cover URL work and the occasional bit-level check.\n\nThe implementation detail worth knowing is that the table iterates by code point rather than by UTF-16 unit. Characters above the basic plane — emoji, rare CJK ideographs — are represented in JavaScript as a surrogate pair, and a naive loop over the string would report two broken halves instead of one correct value. Iterating by code point reports the real code point, and the readouts make the difference plain: the character count, the UTF-8 byte count and the UTF-16 unit count are three different numbers, and they diverge as soon as the text contains anything outside the basic plane.\n\nBelow the table, the first six characters get copy-ready rows carrying the CSS escape and the JavaScript escape with a copy button, which is the workflow the tool is built around: find the character, take its escape, paste it into a stylesheet. One subtlety is handled there rather than left to chance, which is that a CSS escape is terminated by a space, so the copy button trims it; when the next character in a declaration is a hexadecimal digit, that space has to be put back or the escape absorbs the following character.\n\nFour limits are worth knowing before the table is treated as a specification.\n\n- The conversion stops after the first two hundred characters, which is generous for a symbol lookup and short for a paragraph.\n- The entity column shows the hexadecimal form only, since decimal entities work everywhere and the named forms are a separate catalogue.\n- The binary column is the code point rather than the UTF-8 bytes, which is the common case for bit-level work but not the only reading of the word.\n- The table lists encodings character by character, so it does not describe a whole string's size on the wire once a transport encoding is involved.\n\nWhat it does provide is the one thing documentation rarely collects in a single view: every form a character can take, side by side, so the right one can be copied rather than derived. Paste a character, take the form the destination expects, and move on.",
+    "intro": "Character Code Converter shows the representations of a string one code point at a time. It provides an encoding table and copyable CSS escapes for the first few values.",
+    "content": "The same visible character can be represented as a Unicode identifier, a sequence of bytes, or source code that recreates it. This page puts those representations side by side to help debug a markup or encoding mismatch. The Code point column uses the familiar U+ hexadecimal notation. The Decimal column expresses the same number in base ten, and Binary expresses it in base two. The HTML column shows a hexadecimal numeric character reference. CSS escape values use six hexadecimal digits, so the escape ends even when the next character is itself a hexadecimal digit.\n\nUTF-8 encodes Unicode values into byte sequences of different lengths. UTF-16 uses either one 16-bit unit or a pair of units for a supplementary code point. JavaScript string indexing works with those 16-bit units, which is one reason simple character counting from a string can produce a surprising result. The page groups the pair in a single row for a supplementary character and shows the two units separately within that row. The percent column applies the JavaScript URI component encoding, so it keeps characters that are permitted in that component and escapes bytes where necessary.\n\nFor example, replace the sample with the grinning face emoji 😀. The first row identifies U+1F600, decimal 128512. The bytes are F0 9F 98 80 in UTF-8, and the two UTF-16 units are D83D DE00. The percent form is %F0%9F%98%80. The counters show one code point, four UTF-8 bytes and two UTF-16 units. Copy the CSS escape from the copy-ready section if it needs to sit in a CSS string. The code point identifier and the string escape are different forms intended for different destinations.\n\nThe table displays at most the first 200 code points and offers direct CSS copy for the first six. Totals count the whole accepted text, which can be useful when a small visible excerpt is enough to diagnose an issue. The input rejects an unpaired UTF-16 surrogate and reports the damaged value without trying to convert it. Unpaired surrogates can appear when a string was cut between the units of a supplementary character. Replace the damaged fragment with valid source text if the error appears.\n\nA visual character can contain multiple code points. A letter and a combining accent may look like a single letter, and emoji sequences can join several symbols through control characters. The table keeps the sequence in the order you entered it and does not normalize the sample. This preserves the distinction between a composed letter and a visually equivalent letter-plus-mark. For debugging, that distinction can explain why equality checks disagree even when adjacent screenshots appear identical.",
     "howTo": [
-      { "step": "Paste the text or the single character into the input, then read the three counts to see whether anything sits outside the basic plane." },
-      { "step": "Find the character's row and choose the column the destination needs: entity for markup, escape for stylesheets, bytes for storage or headers." },
-      { "step": "Copy the escape from the ready-made row below the table rather than retyping it, and restore the terminating space if the next character is a hex digit." },
-      { "step": "Check the character count against the byte count when sizing storage or a request, since the two differ as soon as non-ASCII characters appear." }
+      "Paste the literal symbol or test string into Text or single character. The input accepts actual characters, so enter 😀 itself to inspect that emoji.",
+      "Read the summary first, then match each row to the encoding or escape form your target language expects.",
+      "Copy the CSS escape from one of the first six entries or select a visible value from the table for other representations."
     ],
-    "whenToUse": "Reach for it when a character has to be written into a stylesheet, a template or a JSON payload rather than typed, when a string's length behaves unexpectedly because it contains astral characters, or when a byte count is needed for a header or a storage calculation. The side-by-side columns save a round of documentation. For identifying an unknown character the {{unicode-character-explorer|Unicode character explorer}} gives the block context, the {{emoji-unicode-mapper|emoji Unicode mapper}} handles multi-code-point emoji sequences, and the {{special-character-picker|special character picker}} covers the punctuation characters with their named entities.",
+    "whenToUse": "To see where a particular code point falls among common ranges, use the {{unicode-character-explorer|Unicode Character Explorer}}. The {{special-character-picker|Special Character Picker}} is convenient when you need the literal character and already know the name.",
+    "privacy": "Conversion takes place in this tab with local text encoders. Your input is not placed in the address bar or included in network requests.",
     "faqs": [
       {
-        "q": "Why do the character and byte counts differ?",
-        "a": "Because UTF-8 and UTF-16 spend different numbers of bytes on different characters, and astral characters cost more in both. A Latin letter is one byte and one code unit; an emoji is four bytes, two code units and one code point. The table reports all three so the relevant one can be chosen."
+        "q": "Why do code points and UTF-16 units disagree for an emoji?",
+        "a": "A supplementary scalar takes two UTF-16 units but represents a single code point."
       },
       {
-        "q": "What is a CSS escape for?",
-        "a": "It lets a stylesheet name a character by code point, which is how a generated content declaration can carry a glyph that would be awkward to type or unsafe to store in the file. The escape is a backslash followed by the hexadecimal value and a terminating space."
+        "q": "Can I enter the string U+1F600 to get the emoji?",
+        "a": "The tool describes literal text. U+1F600 entered as text produces a row for each letter, sign and digit."
       },
       {
-        "q": "Why does the JavaScript escape look different for some characters?",
-        "a": "Because characters above the basic plane cannot be written as a single four-digit escape. They need the braced form, which takes the full code point, and that syntax only exists in engines that support it. For older targets the value has to be written as a surrogate pair instead."
+        "q": "Why can two accented letters produce different rows?",
+        "a": "One may have a precomposed value while the other uses a base letter and a separate combining mark."
       },
       {
-        "q": "When would I need percent-encoding?",
-        "a": "Whenever a character travels in a URL, a query parameter, or a form field. The percent-encoded form is what the request actually carries, and seeing it beside the code point explains why a URL with a space or an accent often needs to be written differently from how it reads."
+        "q": "Do percentages always appear in the percent column?",
+        "a": "URI component encoding leaves eligible characters such as plain Latin letters unescaped."
       },
       {
-        "q": "Can I convert a long text?",
-        "a": "The table covers the first two hundred characters, which is enough for a symbol lookup or a short string and deliberately short for prose. Converting a whole document is a job for a script, and what the tool provides is the reference for the handful of characters that need attention."
+        "q": "Does a zero-width formatting mark count?",
+        "a": "The table follows the Unicode sequence even when a particular value has no visible glyph."
       }
     ]
   },

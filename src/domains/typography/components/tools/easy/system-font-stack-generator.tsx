@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel } from "../ui";
+import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel, TextInput, InputMessage } from "../ui";
 
 /**
  * System Font Stack Generator — zero-download stacks built from fonts already
@@ -9,7 +9,7 @@ import { CalcLayout, CodeOut, Panel, PanelTitle, Res, ResBox, Sel } from "../ui"
  * is a real shipped system face; the terminal generic keeps the stack working
  * on anything not covered.
  */
-const PRESETS: Record<string, { label: string; stack: string; note: string }> = {
+export const PRESETS: Record<string, { label: string; stack: string; note: string }> = {
   "modern-ui": {
     label: "Modern UI (default)",
     stack:
@@ -33,7 +33,7 @@ const PRESETS: Record<string, { label: string; stack: string; note: string }> = 
   },
   slab: {
     label: "Slab serif",
-    stack: "'Roboto Slab', Rockwell, 'Courier New', monospace",
+    stack: "Rockwell, 'Roboto Slab', 'Courier New', serif",
     note: "Display-flavoured but still local-only on most platforms.",
   },
   mono: {
@@ -63,15 +63,7 @@ export default function SystemFontStackGenerator() {
           options={Object.entries(PRESETS).map(([value, p]) => ({ value, label: p.label }))}
         />
         <div className="mt-3">
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Preview text</span>
-            <input
-              type="text"
-              value={sample}
-              onChange={(e) => setSample(e.target.value)}
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
-            />
-          </label>
+          <TextInput name="sample" label="Preview text" value={sample} onChange={setSample} />
         </div>
         <ResBox>
           <Res name="faces" label="Faces in stack" value={String(faces.length)} />
@@ -84,6 +76,7 @@ export default function SystemFontStackGenerator() {
       <div className="space-y-4">
         <Panel>
           <PanelTitle>Preview</PanelTitle>
+          {!sample.trim() && <InputMessage>Enter a preview phrase to compare system faces.</InputMessage>}
           <p style={{ fontFamily: preset.stack, fontSize: 26, lineHeight: 1.4 }} className="text-foreground">
             {sample}
           </p>

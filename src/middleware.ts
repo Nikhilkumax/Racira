@@ -11,7 +11,7 @@ import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writi
 import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
 import { isCadAllowed, isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
-import { isTypographyAllowed, isShowHiddenTypographyToolsEnabled } from "@/domains/typography/allowlist";
+import { isTypographyAllowed } from "@/domains/typography/allowlist";
 
 // Allow testing simulation of missing/malformed manifest
 let testManifestOverride: Record<string, { tools: string[]; categories: string[] }> | null | undefined = undefined;
@@ -393,10 +393,6 @@ export async function middleware(request: NextRequest) {
       }
       if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
         return NextResponse.next();
-      }
-      if (domain === "typography" && isShowHiddenTypographyToolsEnabled()) {
-        const { findTool } = await import("@/domains/typography/registry");
-        if (findTool(slug)) return NextResponse.next();
       }
       if (domain === "cad" && isHiddenCadPreviewEnabled(request.headers.get("host") ?? "")) {
         const { TOOLS_BY_SLUG } = await import("@/domains/cad/registry");
