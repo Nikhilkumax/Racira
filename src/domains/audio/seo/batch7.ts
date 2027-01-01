@@ -26,7 +26,7 @@ export const audioSeoBatch7: Record<string, ToolSeo> = {
       { step: "Listen to the preview and use the download button to save the WAV, whose suggested filename includes a timestamp." },
     ],
     whenToUse:
-      "Use {{audio-trimmer|Audio Trimmer}} to remove lead-in or room tone at the end. {{noise-reducer|Noise Reducer}} can address steady background noise in a saved take. Keep several recordings in order with {{audio-joiner|Audio Joiner}}.",
+      "Use {{audio-trimmer|Audio Trimmer}} to remove lead-in or room tone at the end. {{noise-reducer|Noise Reducer}} can address steady background noise in a saved take. Keep several recordings in order with {{audio-joiner|Audio Joiner}}. Choose {{browser-tab-recorder|Browser Tab Recorder}} to capture audio playing in a shared browser tab.",
     faqs: [
       {
         q: "Where does the preview come from?",

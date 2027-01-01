@@ -30,6 +30,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import nextEnv from "@next/env";
+import { JSDOM } from "jsdom";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -222,6 +223,26 @@ export function readPages(cfg, slugs) {
 
 // ── checks (pure enough to be re-used by --self-test) ────────────────────────
 const count = (s, re) => (s.match(re) || []).length;
+
+/** Count distinct source pages in the published editorial and related rows. */
+function auditPublishedLinks(domain, slugs, pages) {
+  const inbound = new Map([...slugs].map((slug) => [slug, new Set()]));
+  const problems = [];
+  const prefix = `/${domain}/`;
+  for (const [source, html] of pages) {
+    const markup = JSDOM.fragment(html);
+    for (const link of markup.querySelectorAll(`[data-related-tools="${domain}"] a[href], [data-seo-content="tool"] a[href]`)) {
+      const href = link.getAttribute("href");
+      if (!href.startsWith(prefix)) continue;
+      const target = href.slice(prefix.length);
+      if (target === source || !inbound.has(target)) problems.push(`${source}: invalid published link to ${href}`);
+      else inbound.get(target).add(source);
+    }
+  }
+  const gaps = [...inbound].filter(([, sources]) => sources.size < 2)
+    .map(([slug, sources]) => `${slug} (${sources.size} inbound)`);
+  return { gaps, problems };
+}
 
 export function checkJsonLd(html, required, optional = []) {
   const findings = [];
@@ -670,6 +691,14 @@ function selfTest() {
   assert("a thin page is not counted as orphaned", !g1b.orphans.includes("lonely"));
   assert("the thin fixture itself has no structural problems", g1b.problems.length === 0);
 
+  const publicAudio = auditPublishedLinks("audio", new Set(["one", "two", "three"]), new Map([
+    ["one", '<section data-seo-content="tool"><a href="/audio/two">Two</a><a href="/audio/hidden">Hidden</a></section><section data-related-tools="audio"><a href="/audio/two">Two again</a></section>'],
+    ["two", '<section data-related-tools="audio"><a href="/audio/three">Three</a></section>'],
+    ["three", '<section data-seo-content="tool"><a href="/audio/two">Two</a></section>'],
+  ]));
+  assert("published coverage counts only distinct rendered source routes", publicAudio.gaps.join(", ") === "one (0 inbound), three (1 inbound)");
+  assert("published coverage rejects rendered links to hidden tools", publicAudio.problems.length === 1);
+
   const curatedFixed = { ...curatedNoOrphan, alpha: ["orphan", "beta", "gamma", "delta"] };
   const g2 = auditGraph({ entries: entriesOrphaned, curated: curatedFixed, bySlug: {} });
   assert("orphan finding clears once a link points at the page", !g2.orphans.includes("orphan"));
@@ -874,9 +903,14 @@ async function run() {
 
     // Hidden Colors entries retain valid authored links. Public pages can stop
     // linking to them without failing the inbound coverage gate.
-    const graphGaps = [...(graph?.orphans ?? []), ...(graph?.thin ?? [])]
+    const authoredGaps = [...(graph?.orphans ?? []), ...(graph?.thin ?? [])]
       .filter((slug) => cfg.marker !== "colors" || publishedSlugs?.has(slug));
-    const graphFailures = (graph?.problems.length ?? 0) + (cfg.gateGraph ? graphGaps.length : 0);
+    // Audio authors retain related copy for internal previews. Only actual public
+    // pages and links can establish the reachability of a published tool.
+    const publicGraph = name === "audio" && graph ? auditPublishedLinks(name, publishedSlugs, pages) : null;
+    const graphGaps = publicGraph?.gaps ?? authoredGaps;
+    const graphFailures = (graph?.problems.length ?? 0) + (publicGraph?.problems.length ?? 0) + (cfg.gateGraph ? graphGaps.length : 0);
+    if (publicGraph) notes.push(`published inbound coverage: ${publicGraph.gaps.length ? publicGraph.gaps.join(", ") : "every public tool has at least two distinct public sources"}`);
     const parityFailures = pagesResult?.findings.length ?? 0;
     const catFailures = catVerify?.findings.filter((f) => !f.includes("no category breadcrumb")).length ?? 0;
     hardFailures += graphFailures + parityFailures + catFailures;
@@ -892,8 +926,9 @@ async function run() {
     console.log(`  entries ${entries.length} (${files.length} files) | categories ${ids.length} | built pages ${builtCount}`);
     if (graph) {
       console.log(`  prose links ${graph.proseStats.total} | inbound min ${graph.combStats.min} max ${graph.combStats.max} | cross-category ${graph.crossCat} (${((graph.crossCat / Math.max(1, graph.crossCat + graph.sameCat)) * 100).toFixed(1)}%)`);
-      console.log(`  orphans ${graph.orphans.length}${graph.orphans.length ? `: ${graph.orphans.join(", ")}` : ""} | thin ${graph.thin.length}${graph.thin.length ? `: ${graph.thin.join(", ")}` : ""} | uncurated rows ${graph.uncurated.length}`);
+      console.log(`  ${publicGraph ? "authored inventory: " : ""}orphans ${graph.orphans.length}${graph.orphans.length ? `: ${graph.orphans.join(", ")}` : ""} | thin ${graph.thin.length}${graph.thin.length ? `: ${graph.thin.join(", ")}` : ""} | uncurated rows ${graph.uncurated.length}`);
       if (graph.problems.length) console.log(`  link problems:\n    ${graph.problems.join("\n    ")}`);
+      if (publicGraph?.problems.length) console.log(`  public link problems:\n    ${publicGraph.problems.join("\n    ")}`);
     }
     if (pagesResult) console.log(`  parity failures ${pagesResult.findings.length}${pagesResult.findings.length ? `:\n    ${pagesResult.findings.slice(0, 12).join("\n    ")}` : ""}`);
     if (catVerify) console.log(`  category cross-check: ${catVerify.findings.length ? `${catVerify.findings.length} finding(s): ${catVerify.findings.slice(0, 5).join("; ")}` : "consistent with the rendered breadcrumb"}`);

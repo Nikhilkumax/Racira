@@ -26,7 +26,7 @@ export const audioSeoBatch4: Record<string, ToolSeo> = {
       { step: "Download the file and compare it with the original before deciding whether to run a second pass at a different strength." },
     ],
     whenToUse:
-      "{{hum-remover|Hum Remover}} targets a known mains family. {{equalizer|Equalizer}} is useful when a broad band needs adjustment. {{silence-remover|Silence Remover}} removes low-level pauses entirely.",
+      "{{hum-remover|Hum Remover}} targets a known mains family. {{equalizer|Equalizer}} is useful when a broad band needs adjustment. {{silence-remover|Silence Remover}} removes low-level pauses entirely. Capture a fresh microphone take with {{voice-recorder|Voice Recorder}} when you can move away from the source of the noise.",
     faqs: [
       {
         q: "How does the tool know what the noise sounds like?",
