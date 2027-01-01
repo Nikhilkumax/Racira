@@ -4,7 +4,7 @@
  * Noise Reducer — spectral subtraction (spectralDenoise, Node-verified 15/15:
  * noise floor −45 % at strength 0.8, tone preserved within 10 %, identity at
  * strength 0, WOLA edges exact). The noise profile is measured from the
- * file's own quietest stretch, so no noise print is needed.
+ * lowest-energy frames in the file, so no separate noise print is needed.
  */
 
 import { useState } from "react";
@@ -40,10 +40,8 @@ export default function NoiseReducer() {
       </label>
 
       <p className="text-xs text-muted-foreground">
-        The noise profile is measured from the quietest stretch of your file —
-        it should contain a moment of &ldquo;just the noise&rdquo; (a pause, room tone).
-        High strengths can add a watery artifact to noisy material; 40–70 % is
-        usually the sweet spot.
+        Quiet frames, such as pauses with room tone, help the tool estimate the background noise.
+        Higher strength can also reduce parts of the wanted sound and leave a watery artifact.
       </p>
     </EditToolShell>
   );

@@ -63,11 +63,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!isAudioAllowed(slug)) {
       return { title: tool.name, description: tool.description, robots: { index: false, follow: false } };
     }
+    const title = `${tool.name} — ${AUDIO_SITE.copyrightName}`;
+    const canonical = `/audio/${tool.slug}`;
     return {
-      title: `${tool.name} — ${AUDIO_SITE.copyrightName}`,
+      title,
       description: tool.description,
       alternates: {
-        canonical: `/audio/${tool.slug}`,
+        canonical,
+      },
+      openGraph: {
+        type: "website",
+        siteName: AUDIO_SITE.copyrightName,
+        title,
+        description: tool.description,
+        url: canonical,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: tool.description,
       },
       robots: !hasAudioToolImplementation(tool.slug)
         ? { index: false, follow: false }

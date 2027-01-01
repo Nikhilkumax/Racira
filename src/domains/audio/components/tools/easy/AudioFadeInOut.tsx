@@ -3,8 +3,6 @@
 /**
  * Audio Fade In/Out — smooth fade-in and fade-out with curve choice
  * (applyFadeIn/applyFadeOut, Node-verified: linear, exponential, equal-power).
- * The last/first sample always lands on exact silence, so downloads never end
- * in a click.
  */
 
 import { useMemo, useState } from "react";
@@ -98,10 +96,9 @@ export default function AudioFadeInOut() {
           </label>
         </div>
         <p className="text-xs text-muted-foreground">
-          Linear is the neutral choice; exponential sounds smoother because hearing
-          is logarithmic; equal power keeps loudness constant through the fade (the
-          crossfade curve) — good for DJ-style endings. Fades are capped at half the
-          file so they can never collide.
+          Linear changes gain in equal steps. Equal power keeps more gain near
+          the middle of each fade. Exponential uses a steeper curve. Each fade
+          is capped at about half the file, rounded to the nearest sample.
         </p>
       </div>
     </EditToolShell>

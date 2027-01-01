@@ -75,8 +75,8 @@ export default function AudioNormalizer() {
         <div className="flex gap-2">
           {(
             [
-              { id: "peak", label: "Peak (never clips)" },
-              { id: "rms", label: "RMS (perceived loudness)" },
+              { id: "peak", label: "Sample peak" },
+              { id: "rms", label: "RMS level" },
             ] as const
           ).map((m) => (
             <button
