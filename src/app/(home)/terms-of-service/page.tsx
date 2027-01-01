@@ -15,7 +15,7 @@ const TermsOfService = () => (
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]} />
     <div className="racira-page-container py-8 prose-finance">
       <h1 className="text-3xl font-extrabold mb-6 text-foreground">Terms of Service</h1>
-      <p><strong>Last updated:</strong> December 30, 2026</p>
+      <p>Last updated January 1, 2027</p>
 
       <h2>Acceptance of Terms</h2>
       <p>

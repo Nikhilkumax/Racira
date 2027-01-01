@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import { isAdvertisingRoute } from "@/lib/advertising/route-policy";
 export { isAdvertisingRoute } from "@/lib/advertising/route-policy";
 
-import { startGoogleConsent } from "@/lib/advertising/google-consent";
-
 export function AdSenseVerification() {
   const pathname = usePathname();
   const [financePath, setFinancePath] = useState<string | null>(null);
@@ -26,7 +24,19 @@ export function AdSenseVerification() {
     // message and enabling Consent Mode in the AdSense account.
     if (mode !== "snippet" || process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true") return;
     if ((pathname === "/writing" || pathname.startsWith("/writing/")) && !document.querySelector("ins[data-writing-ad-slot]")) return;
-    return startGoogleConsent(window, document);
+    let cancelled = false;
+    let stop: (() => void) | undefined;
+    void import("@/lib/advertising/google-consent").then(({ startGoogleConsent }) => {
+      if (!cancelled && window.location.pathname === pathname && !document.querySelector('[data-no-ads="true"]')) {
+        stop = startGoogleConsent(window, document);
+      }
+    }).catch(() => {
+      if (!cancelled) console.error("Racira could not initialize the advertising consent loader.");
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
   }, [pathname, financePath]);
   return null;
 }

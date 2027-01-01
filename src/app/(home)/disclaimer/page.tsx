@@ -15,7 +15,7 @@ const Disclaimer = () => (
 <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Disclaimer" }]} />
     <div className="racira-page-container py-8 prose-finance">
       <h1 className="text-3xl font-extrabold mb-6 text-foreground">Disclaimer</h1>
-      <p><strong>Last updated:</strong> December 30, 2026</p>
+      <p>Last updated January 1, 2027</p>
 
       <h2>General Information Only</h2>
       <p>The information provided by Racira is for general informational and educational purposes. Some calculators produce estimates or projections; encoders, parsers and formatters instead implement the specific transformations described on their pages. Their output can still be affected by unsupported input, implementation errors or destination-system behavior.</p>

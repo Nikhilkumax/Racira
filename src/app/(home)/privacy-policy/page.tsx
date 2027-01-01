@@ -16,7 +16,7 @@ const PrivacyPolicy = () => (
     <div className="racira-page-container py-12 prose-finance">
       <h1 className="text-4xl font-extrabold mb-8 text-foreground">Privacy Policy</h1>
 
-      <p>Last updated: December 31, 2026</p>
+      <p>Last updated January 1, 2027</p>
 
       <p>
         At Racira, we take your privacy seriously. This policy describes what data is
@@ -102,7 +102,7 @@ const PrivacyPolicy = () => (
         certified Google consent integration has been enabled and its consent
         callback permits advertising. Without that configuration, advertising stays disabled.
         The absence of a visible ad does not mean all ad-related requests are disabled.
-        Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this
+        When advertising is enabled, Google and participating vendors may use cookies to serve ads based on prior visits to this
         website and other websites. Google&apos;s use of advertising cookies enables it and
         its partners to serve ads to you based on your visits to this site and/or other
         sites on the Internet.

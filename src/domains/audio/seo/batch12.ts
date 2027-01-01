@@ -26,7 +26,7 @@ export const audioSeoBatch12: Record<string, ToolSeo> = {
       { step: "Press process, compare the preview against the original, then download the WAV." },
     ],
     whenToUse:
-      "Use {{audio-cutter|Audio Cutter}} to remove a mistake in the middle while keeping both sides. Apply {{audio-fade-in-out|Audio Fade In/Out}} if the trimmed boundary clicks. {{ringtone-maker|Ringtone Maker}} combines selection, a length cap and short fades.",
+      "Use {{audio-cutter|Audio Cutter}} to remove a mistake in the middle while keeping both sides. Apply {{audio-fade-in-out|Audio Fade In/Out}} if the trimmed boundary clicks. {{ringtone-maker|Ringtone Maker}} combines selection, a length cap and short fades. To save a tab recording before trimming it, capture the playback with {{browser-tab-recorder|Browser Tab Recorder}}.",
     faqs: [
       {
         q: "What happens if the end time is past the end of the file?",

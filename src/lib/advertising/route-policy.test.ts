@@ -50,4 +50,5 @@ test("meta mode verifies ownership on the homepage alone and exits before the ad
   assert.match(home, /NEXT_PUBLIC_ADSENSE_VERIFY === "meta" \? \{ other: \{ "google-adsense-account": ADSENSE_CLIENT/);
   const client=readFileSync("src/components/AdSenseVerification.tsx", "utf8");
   assert.match(client, /mode !== "snippet" \|\| process\.env\.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true"/);
+  assert(client.indexOf("isAdvertisingRoute(pathname, financePath)") < client.indexOf('import("@/lib/advertising/google-consent")'));
 });
