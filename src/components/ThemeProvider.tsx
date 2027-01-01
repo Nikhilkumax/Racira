@@ -19,9 +19,10 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("rc-theme") as Theme | null;
-    if (stored === "dark") {
-      setTheme("dark");
+    try {
+      if (localStorage.getItem("rc-theme") === "dark") setTheme("dark");
+    } catch {
+      // A storage restriction should not block rendering the app.
     }
     setMounted(true);
   }, []);
@@ -31,7 +32,11 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("rc-theme", theme);
+    try {
+      localStorage.setItem("rc-theme", theme);
+    } catch {
+      // The preference still applies for the current tab.
+    }
   }, [theme, mounted]);
 
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));

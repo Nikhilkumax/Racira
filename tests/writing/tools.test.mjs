@@ -63,13 +63,13 @@ const { act } = React;
 const container = document.querySelector("main");
 let root;
 
-async function mount(slug) {
+async function mount(slug, Wrapper = React.Fragment) {
   if (root) await act(() => root.unmount());
   const file = slug === "distraction-free-writing-editor" ? "DistractionFreeEditor" : slug;
   const imported = await import(`../../src/domains/writing/components/tools/${file}.tsx`);
   const Component = imported.default.default ?? imported.default;
   root = createRoot(container);
-  await act(() => root.render(React.createElement(Component)));
+  await act(() => root.render(React.createElement(Wrapper, null, React.createElement(Component))));
 }
 
 const byId = (name) => container.querySelector(`[data-testid="${name}"]`);
@@ -88,7 +88,7 @@ async function input(name, next) {
 
 async function click(element) {
   assert.ok(element && !element.disabled, "expected an enabled control");
-  await act(() => element.click());
+  await act(async () => element.click());
 }
 
 async function settle() {
@@ -125,6 +125,20 @@ async function exportResults() {
   }
 }
 
+async function exerciseFields(visited) {
+  const textFields = container.querySelectorAll('textarea[data-testid^="in-"], input[data-testid^="in-"]:not([type="checkbox"])');
+  for (const element of textFields) {
+    const name = element.dataset.testid.slice(3);
+    if (visited.has(name)) continue;
+    visited.add(name);
+    const original = element.value;
+    const probe = element.type === "number" ? "3" : element.type === "datetime-local" ? "2025-01-02T08:30" : "Review 12";
+    await input(name, probe);
+    assert.equal(field(name).value, probe, `edit ${name}`);
+    await input(name, original);
+  }
+}
+
 const scenario = {
   async "character-encoding-converter"() {
     await input("format", "base64");
@@ -150,6 +164,14 @@ const scenario = {
     await click([...container.querySelectorAll("button")].filter((node) => node.textContent.includes("Exit focus")).at(-1));
     await mount(slug);
     assert.equal(field("Draft").value, examples[slug].inputs.Draft);
+    const confirmClear = globalThis.confirm;
+    globalThis.confirm = () => false;
+    try {
+      await click(button("Clear"));
+      assert.equal(field("Draft").value, examples[slug].inputs.Draft);
+    } finally {
+      globalThis.confirm = confirmClear;
+    }
     await click(button("Clear"));
     await mount(slug);
     assert.equal(field("Draft").value, "");
@@ -221,6 +243,17 @@ const scenario = {
     result("res-marks", "5");
     await click(byId("reset-document"));
     result("res-marks", "0");
+    await act(() => {
+      editor.setSelectionRange(0, 10);
+      document.dispatchEvent(new window.Event("selectionchange"));
+    });
+    const cut = new window.KeyboardEvent("keydown", { key: "x", ctrlKey: true, bubbles: true, cancelable: true });
+    await act(() => editor.dispatchEvent(cut));
+    assert.equal(cut.defaultPrevented, false);
+    const strike = new window.KeyboardEvent("keydown", { key: "X", ctrlKey: true, shiftKey: true, bubbles: true, cancelable: true });
+    await act(() => editor.dispatchEvent(strike));
+    assert.equal(strike.defaultPrevented, true);
+    result("res-marks", "1");
   },
   async "spell-checker"() {
     await input("allow", "mispelled");
@@ -241,11 +274,18 @@ const scenario = {
     result("res-words", "5");
   },
   async "writing-goal-tracker"(slug) {
+    assert.equal(byId("history").querySelector("li > :last-child").textContent, "4");
+    await input("draft", "We packed two maps here.");
+    await settle();
+    result("res-words", "5");
+    await input("draft", examples[slug].inputs.draft);
+    await settle();
+    result("res-words", "4");
     await click(byId("btn-new-session"));
     await mount(slug);
     assert.equal(field("goal").value, "5");
     assert.equal(field("draft").value, "We packed two maps.");
-    result("history", /4/);
+    assert.equal(byId("history").querySelector("li > :last-child").textContent, "5");
   },
   async "writing-sprint-timer"(slug) {
     await click(byId("btn-start"));
@@ -288,7 +328,7 @@ for (const [slug, fixture] of Object.entries(examples)) {
     });
     localStorage.clear();
     await mount(slug);
-    const [primary] = Object.keys(fixture.inputs);
+    const primary = Object.keys(fixture.inputs).find((name) => field(name)?.matches("textarea, input[type=text]"));
     const initialTextField = field(primary);
     if (initialTextField?.matches("textarea, input[type=text]")) {
       for (const text of ["", mixedText, largeText]) {
@@ -297,11 +337,24 @@ for (const [slug, fixture] of Object.entries(examples)) {
         const expected = text.replace(initialTextField.matches("input") ? /\n/g : /\r/g, "");
         assert.ok(field(primary).value === expected, `input ${primary} changed the edge fixture`);
       }
+      localStorage.clear();
+      await mount(slug);
     }
     for (const [name, value] of Object.entries(fixture.inputs)) await input(name, value);
     await settle();
     for (const [id, expected] of Object.entries(fixture.results)) result(id, expected);
     await exportResults();
+
+    const visitedFields = new Set(Object.keys(fixture.inputs));
+    await exerciseFields(visitedFields);
+    for (const toggle of container.querySelectorAll('input[type="checkbox"]')) {
+      const original = toggle.checked;
+      await click(toggle);
+      assert.equal(toggle.checked, !original);
+      await exerciseFields(visitedFields);
+      await click(toggle);
+      assert.equal(toggle.checked, original);
+    }
 
     // Exercise every visible selector value. Changing a mode can reveal another selector.
     const pending = [...container.querySelectorAll("select")];
@@ -315,6 +368,7 @@ for (const [slug, fixture] of Object.entries(examples)) {
       for (const option of selector.options) {
         await input(name, option.value);
         assert.equal(field(name).value, option.value);
+        await exerciseFields(visitedFields);
         for (const extra of container.querySelectorAll("select")) {
           if (!visited.has(extra.dataset.testid.slice(3)) && !pending.includes(extra)) {
             // Exercise branch-specific selectors before the parent changes again.
@@ -328,6 +382,7 @@ for (const [slug, fixture] of Object.entries(examples)) {
       }
       await input(name, original);
     }
+    await settle();
     await scenario[slug]?.(slug);
     assert.equal(window.location.href, "https://racira.test/writing/");
     assert.deepEqual(requests.splice(0), []);
@@ -366,16 +421,20 @@ test("clipboard fallback and failed downloads give visible feedback", async () =
 });
 
 test("blocked storage leaves drafts editable with a visible warning", async () => {
-  const original = window.Storage.prototype.setItem;
+  const { ThemeProvider } = await import("../../src/components/ThemeProvider.tsx");
+  const originalRead = window.Storage.prototype.getItem;
+  const originalWrite = window.Storage.prototype.setItem;
+  window.Storage.prototype.getItem = () => { throw new Error("Storage blocked"); };
   window.Storage.prototype.setItem = () => { throw new Error("Storage blocked"); };
   try {
-    await mount("distraction-free-writing-editor");
+    await mount("distraction-free-writing-editor", ThemeProvider);
     await input("Draft", "Keep this draft.");
     assert.equal(field("Draft").value, "Keep this draft.");
     result("body", /Local saving unavailable/);
     await exportResults();
   } finally {
-    window.Storage.prototype.setItem = original;
+    window.Storage.prototype.getItem = originalRead;
+    window.Storage.prototype.setItem = originalWrite;
   }
 });
 
