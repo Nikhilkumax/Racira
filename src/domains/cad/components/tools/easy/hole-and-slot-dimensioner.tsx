@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt } from "./ui";
+import { cadNumber } from "../shared/numbers";
+import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt, fmtTrim } from "./ui";
 
 /**
  * Hole & Slot Dimensioner — produce the standard dimension callout and key
@@ -18,39 +19,39 @@ export default function HoleAndSlotDimensioner() {
   const [slotW, setSlotW] = useState("10");
   const [slotL, setSlotL] = useState("30");
 
-  const n = parseInt(count, 10);
-  const countOk = Number.isFinite(n) && n > 0;
+  const n = cadNumber(count);
+  const countOk = Number.isSafeInteger(n) && n > 0;
 
   let callout = "—";
   let rows: { label: string; value: string; name?: string }[] = [];
 
   if (kind === "hole") {
-    const d = parseFloat(dia);
+    const d = cadNumber(dia);
     if (countOk && Number.isFinite(d) && d > 0) {
-      const deep = blind ? parseFloat(depth) : NaN;
+      const deep = blind ? cadNumber(depth) : NaN;
       if (blind && Number.isFinite(deep) && deep > 0) {
-        callout = `${n}× Ø${fmt(d, 1)} × ${fmt(deep, 1)} DEEP`;
+        callout = `${n}× Ø${fmtTrim(d, 6)} × ${fmtTrim(deep, 6)} DEEP`;
       } else if (!blind) {
-        callout = `${n}× Ø${fmt(d, 1)} THRU`;
+        callout = `${n}× Ø${fmtTrim(d, 6)} THRU`;
       }
       rows = [
-        { label: "Diameter", value: `Ø${fmt(d, 1)}`, name: "dia" },
+        { label: "Diameter", value: `Ø${fmtTrim(d, 6)}`, name: "dia" },
         { label: "Section area (each)", value: `${fmt((Math.PI * d * d) / 4)} mm²`, name: "area" },
         { label: "Quantity", value: `${n} off`, name: "count" },
       ];
       if (blind && Number.isFinite(deep) && deep > 0) {
-        rows.push({ label: "Drill depth", value: `${fmt(deep, 1)} mm`, name: "depth" });
+        rows.push({ label: "Drill depth", value: `${fmtTrim(deep, 6)} mm`, name: "depth" });
       }
     }
   } else {
-    const wv = parseFloat(slotW);
-    const lv = parseFloat(slotL);
+    const wv = cadNumber(slotW);
+    const lv = cadNumber(slotL);
     if (countOk && Number.isFinite(wv) && Number.isFinite(lv) && wv > 0 && lv >= wv) {
-      callout = `${n}× ${fmt(wv, 1)} × ${fmt(lv, 1)} SLOT`;
+      callout = `${n}× ${fmtTrim(wv, 6)} × ${fmtTrim(lv, 6)} SLOT`;
       const straight = lv - wv;
       rows = [
-        { label: "End radius", value: `R${fmt(wv / 2, 1)}`, name: "radius" },
-        { label: "Straight (parallel) length", value: `${fmt(straight, 1)} mm`, name: "straight" },
+        { label: "End radius", value: `R${fmtTrim(wv / 2, 6)}`, name: "radius" },
+        { label: "Straight (parallel) length", value: `${fmtTrim(straight, 6)} mm`, name: "straight" },
         { label: "Overall area (each)", value: `${fmt(wv * straight + (Math.PI * wv * wv) / 4, 2)} mm²`, name: "area" },
       ];
     }
@@ -96,10 +97,11 @@ export default function HoleAndSlotDimensioner() {
         )}
       </Panel>
       <Panel>
-        <PanelTitle>Dimension callout</PanelTitle>
+        <PanelTitle>Dimension callout (mm)</PanelTitle>
+        {callout === "—" && <p role="status">Enter a positive whole quantity and positive dimensions. Slot length must equal or exceed its width.</p>}
         <p
           data-testid="res-callout"
-          className="rounded-lg border border-border bg-background px-4 py-3 font-mono text-base font-semibold text-primary"
+          className="rounded-lg border border-border bg-background px-4 py-3 break-words font-mono text-base font-semibold text-primary"
         >
           {callout}
         </p>

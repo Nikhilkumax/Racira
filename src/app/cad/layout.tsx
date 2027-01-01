@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Providers } from "./providers";
 import { LegalLinks } from "@/components/LegalLinks";
+import { Providers } from "./providers";
 import { totalCount } from "@/domains/cad/registry";
 import { CAD_SITE } from "@/domains/cad/site";
 
@@ -24,13 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    
-      <>
-        <Providers>{children}</Providers>
-        <div className="border-t border-border/60 py-8">
-          <LegalLinks />
-        </div>
-      </>
-    
+    <>
+      <Providers>{children}</Providers>
+      <footer aria-label="Site information" className="border-t border-border/60 py-8">
+        <div className="racira-page-container"><LegalLinks align="start" /></div>
+      </footer>
+    </>
   );
 }

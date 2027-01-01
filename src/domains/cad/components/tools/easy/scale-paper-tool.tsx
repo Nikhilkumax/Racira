@@ -1,5 +1,7 @@
 "use client";
 
+import { canvasPng, downloadCadFile, svgToCanvas } from "../../../lib/download";
+import { cadNumber } from "../shared/numbers";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalcLayout, Panel, PanelTitle, Res, ResBox, fmtTrim } from "./ui";
 
@@ -319,18 +321,6 @@ function mmToUnit(mm: number, unit: string): number {
 }
 
 /**
- * Decimals the typed custom fields need for `unit` so that half a displayed
- * step stays under 5 μm. Coarse units need more of them: one link is ~0.2 mm
- * and one foot ~0.3 mm, so 4 dp there would round-trip a millimetre-wide
- * error into the comparison. Clamped to [2, 6]; trailing zeros are trimmed
- * by fmtTrim, so mm still renders as "210", never "210.000".
- */
-function unitDecimals(unit: string): number {
-  const f = MM_PER_UNIT[unit] ?? 1;
-  return Math.min(6, Math.max(2, Math.ceil(Math.log10(f / 0.005))));
-}
-
-/**
  * Inverse of mmToUnit. The custom width/height fields are typed in whatever
  * unit the display selector is set to, so their values are converted here.
  */
@@ -358,7 +348,7 @@ function diag(w: number, h: number) {
 }
 
 // ── Visual comparison SVG ────────────────────────────────────────────────────
-function buildComparisonSvg(
+export function buildComparisonSvg(
   base: PaperSize | null,
   comp: PaperSize | null,
   landscape: boolean,
@@ -375,12 +365,12 @@ function buildComparisonSvg(
   // SVG canvas: 320 × 220 pt, with 10pt margin
   const canvasW = 320;
   const canvasH = 220;
-  const mg = 16;
+  const mg = 55;
   const availW = canvasW - mg * 2;
   // 24pt at top for the comp-size label, 20pt at bottom for the base width
   // dimension line + label — without the bottom reserve, a rect scaled to
   // full height pushed its "297 mm" label past the 220pt viewBox (clipped).
-  const availH = canvasH - mg * 2 - 24 - 20;
+  const availH = canvasH - 72;
 
   // Scale to fit the larger of the two
   const scaleX = availW / maxW;
@@ -394,7 +384,7 @@ function buildComparisonSvg(
 
   // Center both rectangles from the same top-left corner
   const ox = mg + (availW - maxW * sc) / 2;
-  const oy = mg + 24; // y offset below labels
+  const oy = 32; // y offset below labels
 
   const fmtVal = (mm: number) => `${fmtTrim(mmToUnit(mm, unit), 3)} ${UNIT_SUFFIXES[unit]}`;
 
@@ -447,42 +437,6 @@ function buildComparisonSvg(
   ];
 
   return parts.join("\n");
-}
-
-// ── Download helpers ─────────────────────────────────────────────────────────
-function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function exportOverlaySvg(svgStr: string) {
-  downloadBlob(new Blob([svgStr], { type: "image/svg+xml" }), "paper-comparison.svg");
-}
-
-function exportOverlayPng(svgStr: string) {
-  const canvas = document.createElement("canvas");
-  const img = new Image();
-  const blob = new Blob([svgStr], { type: "image/svg+xml" });
-  const url = URL.createObjectURL(blob);
-  img.onload = () => {
-    const scale = 3;
-    canvas.width = img.width * scale;
-    canvas.height = img.height * scale;
-    const ctx = canvas.getContext("2d")!;
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0);
-    canvas.toBlob((b) => {
-      if (b) downloadBlob(b, "paper-comparison.png");
-      URL.revokeObjectURL(url);
-    }, "image/png");
-  };
-  img.src = url;
 }
 
 // ── Searchable paper-size combobox ───────────────────────────────────────────
@@ -547,7 +501,7 @@ function PaperSelect({
     if (!open) return;
     listRef.current
       ?.querySelector(`[data-idx="${activeIdx}"]`)
-      ?.scrollIntoView({ block: "nearest" });
+      ?.scrollIntoView?.({ block: "nearest" });
   }, [activeIdx, open]);
 
   const commit = (size: PaperSize | undefined) => {
@@ -588,7 +542,8 @@ function PaperSelect({
           type="text"
           role="combobox"
           aria-expanded={open}
-          aria-controls={`paper-${id}-list`}
+          aria-controls={open ? `paper-${id}-list` : undefined}
+          aria-activedescendant={open && flat.length > 0 ? `paper-${id}-option-${activeIdx}` : undefined}
           aria-autocomplete="list"
           autoComplete="off"
           value={open ? query : selected ? canonicalLabel(selected) : ""}
@@ -650,7 +605,7 @@ function PaperSelect({
                       data-option-id={s.id}
                       role="option"
                       aria-selected={isSelected}
-                      aria-active={isActive || undefined}
+                      id={`paper-${id}-option-${idx}`}
                       onMouseEnter={() => setKeyNav(idx + 1)}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => commit(s)}
@@ -691,9 +646,9 @@ function customPaper(
   draft: { w: string; h: string },
   unit: string,
 ): PaperSize | null {
-  const w = Number(draft.w);
-  const h = Number(draft.h);
-  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return null;
+  const w = cadNumber(draft.w);
+  const h = cadNumber(draft.h);
+  if (!(unitToMm(w, unit) >= 0.001 && unitToMm(w, unit) <= 1e6 && unitToMm(h, unit) >= 0.001 && unitToMm(h, unit) <= 1e6)) return null;
   return {
     id: CUSTOM_ID,
     name: CUSTOM_NAME,
@@ -707,9 +662,9 @@ function customPaper(
  *  keep meaning the same physical size instead of being reinterpreted. */
 function convertDraft(draft: { w: string; h: string }, from: string, to: string) {
   const conv = (v: string) => {
-    const n = Number(v);
+    const n = cadNumber(v);
     if (!Number.isFinite(n) || n <= 0) return v; // leave unusable input alone
-    return fmtTrim(mmToUnit(unitToMm(n, from), to), unitDecimals(to));
+    return String(Number(mmToUnit(unitToMm(n, from), to).toPrecision(15)));
   };
   return { w: conv(draft.w), h: conv(draft.h) };
 }
@@ -754,6 +709,7 @@ function CustomDims({
 // ── Main component ───────────────────────────────────────────────────────────
 export default function ScalePaperTool() {
   const [unit, setUnit] = useState("mm");
+  const [exportError, setExportError] = useState("");
   const [landscape, setLandscape] = useState(false);
   const [baseId, setBaseId] = useState("A3");
   const [compId, setCompId] = useState("A4");
@@ -816,6 +772,17 @@ export default function ScalePaperTool() {
     () => buildComparisonSvg(base, comp, landscape, unit),
     [base, comp, landscape, unit]
   );
+
+  async function downloadOverlay(format: "svg" | "png") {
+    setExportError("");
+    try {
+      const blob = format === "svg" ? new Blob([svgStr], { type: "image/svg+xml" })
+        : await canvasPng(await svgToCanvas(svgStr, 960, 660));
+      downloadCadFile(blob, "paper-comparison." + format);
+    } catch {
+      setExportError("Could not prepare the comparison download. Try the other format.");
+    }
+  }
 
   const suf = UNIT_SUFFIXES[unit];
   const fmtDim = (mm: number) => `${fmtTrim(mmToUnit(mm, unit), 3)} ${suf}`;
@@ -993,17 +960,17 @@ export default function ScalePaperTool() {
 
         {/* SVG overlay */}
         {svgStr ? (
-          <div className="rounded-lg border border-border bg-background p-2 overflow-hidden"
+          <div className="rounded-lg border border-border bg-background p-2 [&>svg]:h-auto [&>svg]:max-w-full"
             dangerouslySetInnerHTML={{ __html: svgStr }} />
         ) : (
           <div className="rounded-lg border border-border bg-muted/30 h-48 flex items-center justify-center text-sm text-muted-foreground">
-            Select two paper sizes to compare
+            Check both paper selections. Custom sides must be between 0.001 and 1,000,000 mm.
           </div>
         )}
 
         {/* Legend */}
         {base && comp && (
-          <div className="mt-2 flex gap-4 text-xs text-muted-foreground">
+          <div className="mt-2 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <span className="inline-block h-2 w-4 rounded-sm bg-indigo-500/30 border border-indigo-500" />
               {sideLabel(base, "baseline")}
@@ -1043,17 +1010,18 @@ export default function ScalePaperTool() {
           </ResBox>
         )}
 
+        {exportError && <p role="alert" className="mt-2 text-xs text-destructive">{exportError}</p>}
         {/* Download buttons */}
         {svgStr && (
           <div className="mt-3 flex flex-wrap gap-2">
             <button
-              onClick={() => exportOverlaySvg(svgStr)}
+              onClick={() => void downloadOverlay("svg")}
               className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors"
             >
               ↓ SVG
             </button>
             <button
-              onClick={() => exportOverlayPng(svgStr)}
+              onClick={() => void downloadOverlay("png")}
               className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors"
             >
               ↓ PNG

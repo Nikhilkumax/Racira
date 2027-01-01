@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt, fmtTrim } from "./ui";
 
 /**
@@ -14,20 +15,27 @@ export default function CadGridPlanner() {
   const [sp, setSp] = useState("10");
   const [div, setDiv] = useState("4");
 
-  const W = parseFloat(w);
-  const H = parseFloat(h);
-  const S = parseFloat(sp);
-  const V = parseFloat(div);
+  const W = cadNumber(w);
+  const H = cadNumber(h);
+  const S = cadNumber(sp);
+  const V = cadNumber(div);
 
-  const valid = Number.isFinite(W) && Number.isFinite(H) && Number.isFinite(S) && W > 0 && H > 0 && S > 0;
+  // Keep grid totals within the exactly representable integer range.
+  const count = (span: number, step: number) => {
+    const ratio = span / step;
+    const nearest = Math.round(ratio);
+    return Math.abs(ratio - nearest) <= 2 * Number.EPSILON * ratio ? nearest : Math.floor(ratio);
+  };
+  const valid = Number.isFinite(W) && Number.isFinite(H) && Number.isFinite(S) && W > 0 && H > 0 && S > 0 &&
+    Number.isSafeInteger((count(W, S / V) + 1) * (count(H, S / V) + 1));
 
-  const cols = valid ? Math.floor(W / S) + 1 : NaN;
-  const rows = valid ? Math.floor(H / S) + 1 : NaN;
-  const cellsX = valid ? Math.floor(W / S) : NaN;
-  const cellsY = valid ? Math.floor(H / S) : NaN;
+  const cols = valid ? count(W, S) + 1 : NaN;
+  const rows = valid ? count(H, S) + 1 : NaN;
+  const cellsX = valid ? count(W, S) : NaN;
+  const cellsY = valid ? count(H, S) : NaN;
   const minor = valid ? S / V : NaN;
-  const minorCols = valid ? Math.floor(W / minor) + 1 : NaN;
-  const minorRows = valid ? Math.floor(H / minor) + 1 : NaN;
+  const minorCols = valid ? count(W, minor) + 1 : NaN;
+  const minorRows = valid ? count(H, minor) + 1 : NaN;
 
   return (
     <CalcLayout>
@@ -42,7 +50,7 @@ export default function CadGridPlanner() {
             label="Snap sub-divisions per cell"
             value={div}
             onChange={setDiv}
-            options={["2", "4", "5", "10"].map((d) => ({ value: d, label: `${d} (minor step ${(S / parseFloat(d)).toFixed(2)} mm)` }))}
+            options={["2", "4", "5", "10"].map((d) => ({ value: d, label: valid ? `${d} (minor step ${fmtTrim(S / cadNumber(d), 3)} mm)` : d }))}
           />
         </FormGrid>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
@@ -53,6 +61,7 @@ export default function CadGridPlanner() {
       </Panel>
       <Panel>
         <PanelTitle>Grid totals</PanelTitle>
+        {!valid && <p role="status">Enter positive dimensions and spacing that produce a count within the safe integer range.</p>}
         <ResBox>
           <Res name="minor" label="Minor (snap) step" value={valid ? `${fmtTrim(minor, 3)} mm` : "—"} />
           <Res name="cols" label="Major vertical lines" value={valid ? fmtTrim(cols, 0) : "—"} />
@@ -65,8 +74,9 @@ export default function CadGridPlanner() {
         {valid && cols <= 200 && rows <= 200 ? (
           <div className="mt-4">
             <svg
+              preserveAspectRatio="xMinYMin meet"
               viewBox={`0 0 ${W} ${H}`}
-              className="h-auto w-full rounded-md border border-border bg-background"
+              className="h-auto max-h-80 w-full rounded-md border border-border bg-background"
               role="img"
               aria-label="Major grid preview"
             >

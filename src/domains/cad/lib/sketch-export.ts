@@ -30,7 +30,7 @@ export type Shape =
   | { id: string; type: "circle"; c: Pt; r: number }
   | { id: string; type: "polyline"; pts: Pt[] };
 
-const MM_PER_PX = 0.5;
+export const MM_PER_PX = 0.5;
 
 type MakerPath =
   | { type: "line"; origin: [number, number]; end: [number, number] }
@@ -93,7 +93,7 @@ function toModel(shapes: Shape[], toMm: (p: Pt) => [number, number]): makerjs.IM
 function shapePoints(s: Shape): Pt[] {
   if (s.type === "line") return [s.a, s.b];
   if (s.type === "rect") return [s.a, s.b];
-  if (s.type === "circle") return [s.c];
+  if (s.type === "circle") return [{ x: s.c.x - s.r, y: s.c.y - s.r }, { x: s.c.x + s.r, y: s.c.y + s.r }];
   return s.pts;
 }
 
@@ -112,25 +112,24 @@ export function exportSvg(shapes: Shape[]): string {
   const model = toModel(shapes, toSvgModelMm);
   const d = makerjs.exporter.toSVGPathData(model, { origin: [0, 0] }) as string;
 
+  let minX = 0, minY = 0;
   let maxX = 0;
   let maxY = 0;
   for (const s of shapes) {
     for (const p of shapePoints(s)) {
+      minX = Math.min(minX, p.x * MM_PER_PX);
+      minY = Math.min(minY, p.y * MM_PER_PX);
       maxX = Math.max(maxX, p.x * MM_PER_PX);
       maxY = Math.max(maxY, p.y * MM_PER_PX);
-    }
-    if (s.type === "circle") {
-      maxX = Math.max(maxX, (s.c.x + s.r) * MM_PER_PX);
-      maxY = Math.max(maxY, (s.c.y + s.r) * MM_PER_PX);
     }
   }
 
   const pad = 2; // mm breathing room so edge strokes aren't clipped
-  const w = maxX + pad * 2;
-  const h = maxY + pad * 2;
+  const w = maxX - minX + pad * 2;
+  const h = maxY - minY + pad * 2;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">` +
-    `<g transform="translate(${pad} ${pad})" fill="none" stroke="#000000" stroke-width="0.25mm" stroke-linecap="round" stroke-linejoin="round">` +
+    `<g transform="translate(${pad - minX} ${pad - minY})" fill="none" stroke="#000000" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round">` +
     `<path d="${d}"/>` +
     `</g></svg>`
   );

@@ -9,7 +9,7 @@ import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains
 import { isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
 import { isColorAllowed, isShowHiddenColorToolsEnabled } from "@/domains/colors/allowlist";
-import { isCadAllowed, isHiddenCadPreviewEnabled } from "@/domains/cad/allowlist";
+import { isCadAllowed } from "@/domains/cad/allowlist";
 import { isHiddenPdfPreviewEnabled, isPdfAllowed } from "@/domains/pdf/allowlist";
 import { isTypographyAllowed } from "@/domains/typography/allowlist";
 
@@ -241,6 +241,20 @@ export async function middleware(request: NextRequest) {
   }
   if (normalizedPdfPath === "/pdf" || normalizedPdfPath.startsWith("/pdf/")) return NextResponse.next();
 
+  if (developerSegments[0]?.toLowerCase() === "cad") {
+    const [, slug] = developerSegments;
+    const available = developerSegments.length === 1 || (
+      developerSegments.length === 2 && (isCadAllowed(slug) || defaultManifest.cad.categories.includes(slug))
+    ) || (slug === "gdt" && developerSegments.length === 3);
+    if (!available) return unavailableToolResponse("cad", false);
+    if (pathname.endsWith("/")) {
+      const canonical = request.nextUrl.clone();
+      canonical.pathname = pathname.slice(0, -1);
+      return NextResponse.redirect(canonical, 308);
+    }
+    return NextResponse.next();
+  }
+
   // ── Finance Admin Gate ─────────────────────────────────────────
   if ((pathname === "/admin/finance" || pathname.startsWith("/admin/finance/"))) {
     const isLoginPage = pathname === "/admin/finance/login";
@@ -367,16 +381,12 @@ export async function middleware(request: NextRequest) {
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
-  if (domain === "cad" || domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors" || domain === "typography") {
-    if (domain === "cad" && slug === "gdt" && segments.length <= 3) {
-      return NextResponse.next();
-    }
+  if (domain === "developers" || domain === "audio" || domain === "writing" || domain === "colors" || domain === "typography") {
     const isDeveloper = domain === "developers";
     if (segments.length === 2) {
       const isAllowed = isDeveloper ? isDeveloperAllowed(slug)
         : domain === "audio" ? isAudioAllowed(slug)
         : domain === "colors" ? isColorAllowed(slug)
-        : domain === "cad" ? isCadAllowed(slug)
         : domain === "typography" ? isTypographyAllowed(slug)
         : isWritingAllowed(slug);
       if (isAllowed || domainEntry.categories.includes(slug)) return NextResponse.next();
@@ -393,10 +403,6 @@ export async function middleware(request: NextRequest) {
       }
       if (domain === "colors" && isShowHiddenColorToolsEnabled()) {
         return NextResponse.next();
-      }
-      if (domain === "cad" && isHiddenCadPreviewEnabled(request.headers.get("host") ?? "")) {
-        const { TOOLS_BY_SLUG } = await import("@/domains/cad/registry");
-        if (TOOLS_BY_SLUG.has(slug)) return NextResponse.next();
       }
     }
     return unavailableToolResponse(domain, isDeveloper);

@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { angle360, cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt } from "../easy/ui";
-
-function norm360(deg: number): number {
-  return ((deg % 360) + 360) % 360;
-}
 
 /**
  * Coordinate Input Tool — Cartesian ↔ Polar conversion.
@@ -21,22 +18,24 @@ export default function CoordinateInputTool() {
   const [r, setR] = useState("50");
   const [theta, setTheta] = useState("53.13");
 
-  const xv = parseFloat(x);
-  const yv = parseFloat(y);
-  const rv = parseFloat(r);
-  const tv = parseFloat(theta);
+  const xv = cadNumber(x);
+  const yv = cadNumber(y);
+  const rv = cadNumber(r);
+  const tv = cadNumber(theta);
 
   const cartOk = Number.isFinite(xv) && Number.isFinite(yv);
   const negPolarR = mode === "polar" && Number.isFinite(rv) && rv < 0;
   const polOk = Number.isFinite(rv) && rv >= 0 && Number.isFinite(tv);
 
   const rOut = cartOk ? Math.hypot(xv, yv) : NaN;
-  const thetaOut = cartOk ? norm360((Math.atan2(yv, xv) * 180) / Math.PI) : NaN;
-  const thetaSigned = cartOk
-    ? ((Math.atan2(yv, xv) * 180) / Math.PI + 540) % 360 - 180
-    : NaN;
-  const xOut = polOk ? rv * Math.cos((tv * Math.PI) / 180) : NaN;
-  const yOut = polOk ? rv * Math.sin((tv * Math.PI) / 180) : NaN;
+  const thetaOut = rOut > 0 ? angle360(Math.atan2(yv, xv) * 180 / Math.PI) : NaN;
+  const thetaSigned = thetaOut >= 180 ? thetaOut - 360 : thetaOut;
+  const angle = angle360(tv);
+  const radians = angle * Math.PI / 180;
+  const xOut = polOk ? (angle === 90 || angle === 270 ? 0 : rv * Math.cos(radians)) : NaN;
+  const yOut = polOk ? (angle === 0 || angle === 180 ? 0 : rv * Math.sin(radians)) : NaN;
+  const quadrant = xv === 0 && yv === 0 ? "Origin" : xv === 0 ? "Y axis" : yv === 0 ? "X axis"
+    : xv > 0 ? (yv > 0 ? "I" : "IV") : (yv > 0 ? "II" : "III");
 
   return (
     <CalcLayout>
@@ -71,9 +70,9 @@ export default function CoordinateInputTool() {
             onChange={setUnit}
             options={["mm", "cm", "m", "in", "ft"].map((u) => ({ value: u, label: u }))}
           />
-          {negPolarR && (
+          {!(mode === "cart" ? cartOk : polOk) && (
             <p data-testid="neg-r-error" className="text-xs font-medium text-destructive">
-              Polar radius r must be 0 or greater. To point in the opposite direction, add 180° to the angle.
+              {negPolarR ? "Use a nonnegative radius. Add 180° to point in the opposite direction." : "Enter finite values for both coordinates."}
             </p>
           )}
         </div>
@@ -88,9 +87,9 @@ export default function CoordinateInputTool() {
           {mode === "cart" ? (
             <>
               <Res name="r" label="Radius r" value={cartOk ? `${fmt(rOut)} ${unit}` : "—"} />
-              <Res name="theta" label="Angle θ (0–360°)" value={cartOk ? `${fmt(thetaOut)}°` : "—"} />
-              <Res name="signed" label="Angle θ (−180…180°)" value={cartOk ? `${fmt(thetaSigned)}°` : "—"} />
-              <Res name="quadrant" label="Quadrant" value={cartOk ? (xv >= 0 && yv >= 0 ? "I" : xv < 0 && yv >= 0 ? "II" : xv < 0 ? "III" : "IV") : "—"} />
+              <Res name="theta" label="Angle θ (0–360°)" value={Number.isFinite(thetaOut) ? `${Number(fmt(thetaOut)) === 360 ? "0.000" : fmt(thetaOut)}°` : "Undefined"} />
+              <Res name="signed" label="Angle θ (−180…180°)" value={Number.isFinite(thetaSigned) ? `${fmt(thetaSigned)}°` : "Undefined"} />
+              <Res name="quadrant" label="Quadrant" value={cartOk ? quadrant : "—"} />
             </>
           ) : (
             <>

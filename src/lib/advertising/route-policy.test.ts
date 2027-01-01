@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
 import { TYPOGRAPHY_ALLOWLIST } from "@/domains/typography/allowlist";
 import { isAdvertisingRoute } from "./route-policy";
 
@@ -52,6 +53,18 @@ test("meta mode verifies ownership on the homepage alone and exits before the ad
   const client=readFileSync("src/components/AdSenseVerification.tsx", "utf8");
   assert.match(client, /mode !== "snippet" \|\| process\.env\.NEXT_PUBLIC_GOOGLE_CMP_ENABLED !== "true"/);
   assert(client.indexOf("isAdvertisingRoute(pathname, publishedPath)") < client.indexOf('import("@/lib/advertising/google-consent")'));
+});
+
+test("CAD ads require a matching publication marker on an allowlisted tool", () => {
+  for (const slug of CAD_ALLOWLIST) {
+    const path = "/cad/" + slug;
+    assert.equal(isAdvertisingRoute(path, path), true, path);
+    assert.equal(isAdvertisingRoute(path), false, path);
+    assert.equal(isAdvertisingRoute(path, "/cad"), false, path);
+  }
+  for (const path of ["/cad", "/cad/2d-drafting", "/cad/gdt", "/cad/floor-plan-drawer", "/cad/scale-bar-tool/missing"]) {
+    assert.equal(isAdvertisingRoute(path, path), false, path);
+  }
 });
 
 test("Typography advertising needs a matching published page", () => {

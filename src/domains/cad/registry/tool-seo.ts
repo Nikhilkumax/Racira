@@ -17,6 +17,9 @@
  * assembled into per-batch modules under ./seo/ by _scripts/cad-seo-assemble.mjs.
  * Do not hand-edit ./seo/*.ts — regenerate from the JSON source.
  */
+import { isCadAllowed } from "../allowlist";
+import { publicCadGuide } from "./public-guides";
+
 export interface SeoContentBlock {
   type: "paragraph" | "list";
   text?: string;
@@ -47,7 +50,8 @@ export function registerToolSeo(slug: string, seo: ToolSeo) {
 }
 
 export function getToolSeo(slug: string): ToolSeo | undefined {
-  return seoRegistry.get(slug);
+  const base = seoRegistry.get(slug);
+  return base && isCadAllowed(slug) ? publicCadGuide(slug, base) : base;
 }
 
 export function hasToolSeo(slug: string): boolean {

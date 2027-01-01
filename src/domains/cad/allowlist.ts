@@ -22,9 +22,3 @@ const CAD_ALLOWLIST_SET = new Set<string>(CAD_ALLOWLIST);
 export function isCadAllowed(slug: string | undefined | null): boolean {
   return slug != null && CAD_ALLOWLIST_SET.has(slug);
 }
-
-export function isHiddenCadPreviewEnabled(host: string): boolean {
-  return process.env.NODE_ENV === "development"
-    && process.env.SHOW_HIDDEN_CAD_TOOLS === "true"
-    && /^(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host);
-}

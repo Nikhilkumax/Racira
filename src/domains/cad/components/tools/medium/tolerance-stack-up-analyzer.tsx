@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber } from "../shared/numbers";
 import { Btn, CalcLayout, Panel, PanelTitle, Res, ResBox, fmt } from "../easy/ui";
 
 type Dim = { name: string; nom: string; tol: string };
@@ -19,13 +20,12 @@ export default function ToleranceStackUpAnalyzer() {
     { name: "Shaft", nom: "25", tol: "0.2" },
   ]);
 
-  const dims = rows.map((r) => ({ nom: parseFloat(r.nom), tol: parseFloat(r.tol) }));
-  const hasNegTol = dims.some((d) => Number.isFinite(d.tol) && d.tol < 0);
+  const dims = rows.map((r) => ({ nom: cadNumber(r.nom), tol: cadNumber(r.tol) }));
   const valid = dims.length >= 1 && dims.every((d) => Number.isFinite(d.nom) && Number.isFinite(d.tol) && d.tol >= 0);
 
   const nom = valid ? dims.reduce((s, d) => s + d.nom, 0) : NaN;
   const wc = valid ? dims.reduce((s, d) => s + d.tol, 0) : NaN;
-  const rss = valid ? Math.sqrt(dims.reduce((s, d) => s + d.tol * d.tol, 0)) : NaN;
+  const rss = valid ? Math.hypot(...dims.map((d) => d.tol)) : NaN;
 
   const setCell = (i: number, k: keyof Dim, v: string) =>
     setRows((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
@@ -40,7 +40,7 @@ export default function ToleranceStackUpAnalyzer() {
         <PanelTitle>Stack dimensions (± tolerances)</PanelTitle>
         <div className="space-y-1.5">
           {rows.map((r, i) => (
-            <div key={i} className="grid grid-cols-[1fr_1.2fr_1fr_auto] items-center gap-2">
+            <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto] items-center gap-2">
               <input
                 data-testid={`in-name${i}`}
                 type="text"
@@ -79,8 +79,8 @@ export default function ToleranceStackUpAnalyzer() {
               </button>
             </div>
           ))}
-          <div className="flex gap-2 pt-1">
-            <Btn kind="ghost" testid="add-dim" onClick={addRow}>+ Add dimension</Btn>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Btn kind="ghost" testid="add-dim" onClick={addRow} disabled={rows.length >= 200}>+ Add dimension</Btn>
             {rows.length > 1 && (
               <Btn kind="ghost" testid="rm-dim" onClick={rmRow}>− Remove last</Btn>
             )}
@@ -90,9 +90,9 @@ export default function ToleranceStackUpAnalyzer() {
           Every dimension is assumed to act along the same axis. Tolerances must be 0 or greater.
           All results are in the same unit as the inputs.
         </p>
-        {hasNegTol && (
+        {!valid && (
           <p data-testid="neg-tol-error" className="mt-2 text-xs font-medium text-destructive">
-            Tolerance values cannot be negative — enter 0 or a positive ± tolerance.
+            Enter a finite signed nominal and a finite nonnegative tolerance on each row.
           </p>
         )}
       </Panel>
@@ -114,7 +114,7 @@ export default function ToleranceStackUpAnalyzer() {
         </ResBox>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           Worst case adds every tolerance; RSS takes the square root of the sum of the squares,
-          which is realistic only when the parts are statistically independent.
+          which assumes independent, centered inputs with tolerances on a comparable statistical basis. A qualified professional must check results before release.
         </p>
       </Panel>
     </CalcLayout>

@@ -33,7 +33,7 @@ export default function SeoContent({ seo }: SeoContentProps) {
   if (!seo.sections || seo.sections.length === 0) return null;
 
   return (
-    <section className="mt-10">
+    <section className="mt-10 break-words" data-cad-guide>
       <div className="seo-prose">
         {seo.sections.map((section, i) => (
           <Fragment key={i}>

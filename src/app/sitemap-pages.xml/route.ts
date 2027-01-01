@@ -1,3 +1,4 @@
+import { publicCadCategories } from "@/domains/cad/registry";
 import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 
 export async function GET() {
@@ -14,6 +15,7 @@ export async function GET() {
   const pages = [
     "",
     ...PUBLIC_CATEGORY_SLUGS.map(slug => `/${slug}`),
+    ...publicCadCategories.map(({ key }) => `/cad/${key}`),
     "/cad/gdt",
     ...trustPages
   ];

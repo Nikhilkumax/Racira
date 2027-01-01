@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmtTrim } from "./ui";
 
 /**
@@ -12,8 +13,8 @@ export default function ScaleFactorCalculator() {
   const [drawn, setDrawn] = useState("50");
   const [real, setReal] = useState("2500");
 
-  const d = parseFloat(drawn);
-  const r = parseFloat(real);
+  const d = cadNumber(drawn);
+  const r = cadNumber(real);
   const valid = Number.isFinite(d) && Number.isFinite(r) && d > 0 && r > 0;
 
   const factor = valid ? d / r : NaN;
@@ -43,9 +44,10 @@ export default function ScaleFactorCalculator() {
       </Panel>
       <Panel>
         <PanelTitle>Result</PanelTitle>
+        {!valid && <p role="status">Enter two positive lengths in the same unit.</p>}
         <ResBox>
           <Res name="factor" label="Scale factor (drawn ÷ real)" value={valid ? fmtTrim(factor, 4) : "—"} />
-          <Res name="ratio" label="Architect’s scale (1 : X)" value={valid ? `1:${fmtTrim(x, 3)}` : "—"} />
+          <Res name="ratio" label="Drawing scale (paper : real)" value={valid ? (factor > 1 ? `${fmtTrim(factor, 3)}:1` : `1:${fmtTrim(x, 3)}`) : "—"} />
           <Res name="percent" label="Percent of full size" value={valid ? `${fmtTrim(percent, 2)}%` : "—"} />
         </ResBox>
       </Panel>

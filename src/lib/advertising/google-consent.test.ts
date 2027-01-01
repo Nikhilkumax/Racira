@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PrivacyChoices } from "../../components/PrivacyChoices";
+import { CadAdvertisement } from "../../domains/cad/components/CadAdvertisement";
 import { WritingAdvertisement } from "../../domains/writing/components/writing-advertisement";
 import { startGoogleConsent, type ConsentWindow } from "./google-consent";
 
@@ -27,7 +28,7 @@ function fixture(path = "/colors/contrast-checker", width?: number) {
       scripts.push(script);
     } },
     querySelector(selector: string) {
-      if (selector === "ins[data-writing-ad-slot]") return width === undefined ? null : { clientWidth: width, isConnected: true, dataset: {} };
+      if (selector === "ins[data-writing-ad-slot]" || selector === "ins[data-cad-ad-slot]") return width === undefined ? null : { clientWidth: width, isConnected: true, dataset: {} };
       return forbidden ? {} : null;
     },
     createElement() { const script = { dataset: {}, remove() { scripts.splice(scripts.indexOf(script), 1); } }; return script; },
@@ -128,6 +129,46 @@ test("Writing requests a configured, visible reserved slot after consent and scr
       assert.equal(f.scripts.length, width === 300 ? 2 : 1);
       if (width === 300) {
         assert.equal(f.win.adsbygoogle, undefined);
+        f.scripts[1].onload();
+        assert.deepEqual(f.win.adsbygoogle, [{}]);
+      }
+    } finally { f.cleanup(); }
+  }
+});
+
+test("CAD placement is omitted without a valid configured unit and consent settings", () => {
+  const keys = ["NEXT_PUBLIC_ADSENSE_VERIFY", "NEXT_PUBLIC_GOOGLE_CMP_ENABLED", "NEXT_PUBLIC_CAD_AD_SLOT"] as const;
+  const original = keys.map((key) => process.env[key]);
+  const previousReact = (globalThis as any).React;
+  (globalThis as any).React = React;
+  try {
+    process.env.NEXT_PUBLIC_ADSENSE_VERIFY = "snippet";
+    process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "true";
+    process.env.NEXT_PUBLIC_CAD_AD_SLOT = "unconfigured";
+    assert.equal(renderToStaticMarkup(React.createElement(CadAdvertisement)), "");
+    process.env.NEXT_PUBLIC_CAD_AD_SLOT = "1234567890";
+    assert.match(renderToStaticMarkup(React.createElement(CadAdvertisement)), /data-cad-ad-slot="true"/);
+    process.env.NEXT_PUBLIC_GOOGLE_CMP_ENABLED = "false";
+    assert.equal(renderToStaticMarkup(React.createElement(CadAdvertisement)), "");
+  } finally {
+    keys.forEach((key, index) => {
+      if (original[index] === undefined) delete process.env[key];
+      else process.env[key] = original[index];
+    });
+    (globalThis as any).React = previousReact;
+  }
+});
+
+test("CAD uses the configured manual slot only after consent", () => {
+  for (const width of [undefined, 0, 300]) {
+    const f = fixture("/cad/scale-bar-tool", width);
+    try {
+      f.ready();
+      f.consent({ gdprApplies: true });
+      assert.equal(f.scripts.length, 1);
+      f.consent({ gdprApplies: false });
+      assert.equal(f.scripts.length, width === 300 ? 2 : 1);
+      if (width === 300) {
         f.scripts[1].onload();
         assert.deepEqual(f.win.adsbygoogle, [{}]);
       }

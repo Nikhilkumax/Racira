@@ -38,7 +38,7 @@ export const METERS_PER_UNIT: Record<string, number> = {
 
   // ── Imperial / USCS ──────────────────────────────────────────────────────
   th:  0.3048 / 12e3,                       // thou (mil) = 1/12000 ft
-  in:  0.3048 / 12,                         // inch = 0.0254 m (exact)
+  in:  0.0254,                         // inch = 0.0254 m (exact)
   li:  0.3048 / 12 * 7.92,                  // link = 7.92 in
   ft:  0.3048,                              // foot (exact)
   rd:  0.3048 / 12 * 7.92 * 25,            // rod = 25 links

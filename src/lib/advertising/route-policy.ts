@@ -1,3 +1,4 @@
+import { isCadAllowed } from "@/domains/cad/allowlist";
 import { isTypographyAllowed } from "@/domains/typography/allowlist";
 import manifest from "@/generated/live-manifest.json";
 import { isColorHeld } from "@/domains/colors/hold";
@@ -6,7 +7,7 @@ import holdback from "@/lib/tools/holdback.json";
 import { PUBLIC_CATEGORY_SLUGS } from "@/lib/tools/publicCategories";
 import { ARTICLE_RESERVED_SLUGS } from "@/lib/routing/slug-rules";
 
-// Finance and Typography pages identify themselves after server-side publication checks.
+// These domains identify eligible content after server-side publication checks.
 export function isAdvertisingRoute(pathname: string, publishedPath?: string | null): boolean {
   if (pathname === "/") return true;
   const parts = pathname.split("/").filter(Boolean);
@@ -17,6 +18,7 @@ export function isAdvertisingRoute(pathname: string, publishedPath?: string | nu
     const slug = parts.length === 2 ? rawSlug : parts.length === 3 && rawSlug === "topics" ? parts[2] : "";
     return Boolean(slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && !(ARTICLE_RESERVED_SLUGS as readonly string[]).includes(slug));
   }
+  if (domain === "cad") return publishedPath === pathname && parts.length === 2 && isCadAllowed(rawSlug);
   if (domain === "typography" && publishedPath !== pathname) return false;
   const entry = (manifest as Record<string, { tools: string[]; categories: string[] }>)[domain];
   if (!entry || !(PUBLIC_CATEGORY_SLUGS as readonly string[]).includes(domain) || parts.length > 2) return false;

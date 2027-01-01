@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmtTrim } from "./ui";
 
 const FACTORS_MM: Record<string, number> = {
@@ -22,11 +23,10 @@ export default function CadUnitConverter() {
   const [from, setFrom] = useState("in");
   const [to, setTo] = useState("mm");
 
-  const v = parseFloat(value);
+  const v = cadNumber(value);
   const valid = Number.isFinite(v);
-  const inMm = valid ? v * FACTORS_MM[from] : NaN;
-  const out = valid ? inMm / FACTORS_MM[to] : NaN;
   const factor = FACTORS_MM[from] / FACTORS_MM[to];
+  const out = v * factor;
 
   return (
     <CalcLayout>
@@ -53,6 +53,7 @@ export default function CadUnitConverter() {
       </Panel>
       <Panel>
         <PanelTitle>Result</PanelTitle>
+        {!valid && <p role="status">Enter a finite value to convert. Zero and signed offsets are accepted.</p>}
         <ResBox>
           <Res
             name="value"

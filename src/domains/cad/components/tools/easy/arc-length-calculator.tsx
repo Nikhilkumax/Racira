@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt } from "./ui";
 
 /**
@@ -15,14 +16,14 @@ export default function ArcLengthCalculator() {
   const [r, setR] = useState("50");
   const [deg, setDeg] = useState("60");
 
-  const rv = parseFloat(r);
-  const aDeg = parseFloat(deg);
+  const rv = cadNumber(r);
+  const aDeg = cadNumber(deg);
   const valid = Number.isFinite(rv) && rv > 0 && Number.isFinite(aDeg) && aDeg > 0 && aDeg <= 360;
   const rad = valid ? (aDeg * Math.PI) / 180 : NaN;
 
   const arc = valid ? rv * rad : NaN;
-  const chord = valid ? 2 * rv * Math.sin(rad / 2) : NaN;
-  const sag = valid ? rv * (1 - Math.cos(rad / 2)) : NaN;
+  const chord = valid ? (aDeg === 360 ? 0 : 2 * rv * Math.sin(rad / 2)) : NaN;
+  const sag = valid ? 2 * rv * Math.sin(rad / 4) ** 2 : NaN;
   const sector = valid ? 0.5 * rv * rv * rad : NaN;
 
   return (
@@ -45,6 +46,7 @@ export default function ArcLengthCalculator() {
       </Panel>
       <Panel>
         <PanelTitle>Result</PanelTitle>
+        {!valid && <p role="status">Enter a positive radius and an angle above 0° through 360°.</p>}
         <ResBox>
           <Res name="arc" label="Arc length" value={valid ? `${fmt(arc)} ${unit}` : "—"} />
           <Res name="chord" label="Chord length" value={valid ? `${fmt(chord)} ${unit}` : "—"} />

@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { engineeringNumber } from "../shared/numbers";
 
 /** Fixed-decimal formatting (engineering readouts keep trailing zeros). */
 export function fmt(n: number, d = 3): string {
   if (!Number.isFinite(n)) return "—";
-  return n.toFixed(d);
+  return engineeringNumber(n, d);
 }
 
 /** Fixed-decimal formatting with trailing zeros trimmed (1:50 → "50"). */
 export function fmtTrim(n: number, d = 3): string {
   if (!Number.isFinite(n)) return "—";
-  return String(+n.toFixed(d));
+  return String(Number(engineeringNumber(n, d)));
 }
 
 export function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -358,7 +359,7 @@ export function Sel({
         data-testid={`in-${name}`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary"
+        className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
@@ -385,7 +386,7 @@ export function TextInput({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors focus:border-primary"
+        className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors focus:border-primary"
       />
     </label>
   );
@@ -415,7 +416,7 @@ export function Res({ label, value, name }: { label: string; value: string; name
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-2.5 last:border-0">
       <span className="text-xs text-muted-foreground">{label}</span>
-      <span data-testid={name ? `res-${name}` : undefined} className="text-right font-mono text-sm font-medium text-foreground">
+      <span data-testid={name ? `res-${name}` : undefined} className="min-w-0 break-words text-right font-mono text-sm font-medium text-foreground">
         {value}
       </span>
     </div>
@@ -481,7 +482,7 @@ export function RefTable({
             value={q}
             placeholder={`Search ${rows.length} entries…`}
             onChange={(e) => setQ(e.target.value)}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary"
+            className="min-w-0 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-primary"
           />
         </div>
       )}

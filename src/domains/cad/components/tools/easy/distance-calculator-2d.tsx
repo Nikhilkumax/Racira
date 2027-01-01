@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { angle360, cadNumber } from "../shared/numbers";
 import { CalcLayout, FormGrid, Num, Panel, PanelTitle, Res, ResBox, Sel, fmt } from "./ui";
 
 /**
@@ -14,15 +15,14 @@ export default function DistanceCalculator2D() {
   const [x2, setX2] = useState("30");
   const [y2, setY2] = useState("40");
 
-  const p1 = { x: parseFloat(x1), y: parseFloat(y1) };
-  const p2 = { x: parseFloat(x2), y: parseFloat(y2) };
+  const p1 = { x: cadNumber(x1), y: cadNumber(y1) };
+  const p2 = { x: cadNumber(x2), y: cadNumber(y2) };
   const valid = [p1.x, p1.y, p2.x, p2.y].every(Number.isFinite);
 
   const dx = valid ? p2.x - p1.x : NaN;
   const dy = valid ? p2.y - p1.y : NaN;
   const dist = valid ? Math.hypot(dx, dy) : NaN;
-  let angle = valid ? (Math.atan2(dy, dx) * 180) / Math.PI : NaN;
-  if (Number.isFinite(angle) && angle < 0) angle += 360;
+  const angle = valid && dist > 0 ? angle360(Math.atan2(dy, dx) * 180 / Math.PI) : NaN;
 
   return (
     <CalcLayout>
@@ -44,11 +44,12 @@ export default function DistanceCalculator2D() {
       </Panel>
       <Panel>
         <PanelTitle>Result</PanelTitle>
+        {!valid && <p role="status">Enter four finite coordinates in the same unit.</p>}
         <ResBox>
           <Res name="dist" label="Distance" value={valid ? `${fmt(dist)} ${unit}` : "—"} />
           <Res name="dx" label="Δx (x2 − x1)" value={valid ? `${fmt(dx)} ${unit}` : "—"} />
           <Res name="dy" label="Δy (y2 − y1)" value={valid ? `${fmt(dy)} ${unit}` : "—"} />
-          <Res name="angle" label="Bearing from +X axis" value={valid ? `${fmt(angle)}°` : "—"} />
+          <Res name="angle" label="Bearing from +X axis" value={Number.isFinite(angle) ? `${Number(fmt(angle)) === 360 ? "0.000" : fmt(angle)}°` : "Undefined"} />
         </ResBox>
       </Panel>
     </CalcLayout>

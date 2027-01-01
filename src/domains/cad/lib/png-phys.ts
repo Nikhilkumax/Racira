@@ -40,9 +40,16 @@ export async function withPngPhysPixelsPerMeter(blob: Blob, pixelsPerMeter: numb
   chunk[16] = 1; // unit = meter
   dv.setUint32(17, crc32(chunk.subarray(4, 17)), false);
 
-  const out = new Uint8Array(buf.length + chunk.length);
-  out.set(buf.subarray(0, insertAt), 0);
-  out.set(chunk, insertAt);
-  out.set(buf.subarray(insertAt), insertAt + chunk.length);
-  return new Blob([out], { type: "image/png" });
+  const source = new DataView(buf.buffer);
+  const output: Uint8Array<ArrayBuffer>[] = [buf.subarray(0, insertAt), chunk];
+  // Encoders may already emit default 96 DPI metadata. PNG allows one pHYs chunk.
+  let offset = insertAt;
+  while (offset + 12 <= buf.length) {
+    const end = offset + 12 + source.getUint32(offset);
+    if (end > buf.length) return blob;
+    if (source.getUint32(offset + 4) !== 0x70485973) output.push(buf.subarray(offset, end));
+    offset = end;
+  }
+  if (offset !== buf.length) return blob;
+  return new Blob(output, { type: "image/png" });
 }

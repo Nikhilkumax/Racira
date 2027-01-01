@@ -8,6 +8,7 @@ import {
 import {
   exportDxf, exportSvg, type Pt, type Shape,
 } from "@/domains/cad/lib/sketch-export";
+import { canvasPng, downloadCadFile, svgToCanvas } from "@/domains/cad/lib/download";
 import { withPngPhysPixelsPerMeter } from "@/domains/cad/lib/png-phys";
 
 type Tool = "select" | "line" | "rect" | "circle" | "polyline";
@@ -83,6 +84,7 @@ export function SketchTool() {
   const [size, setSize] = useState({ w: 800, h: 560 });
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoverId, setHoverId] = useState<string | null>(null);
+  const [exportError, setExportError] = useState("");
 
   // Refs keep event handlers free of stale closures:
   // shapesRef mirrors the committed `shapes`; historyRef is the undo stack
@@ -104,6 +106,8 @@ export function SketchTool() {
   const undo = useCallback(() => {
     const prev = historyRef.current.pop();
     if (prev) setShapes(prev);
+    setSelectedId(null);
+    setDraft(null);
   }, []);
 
   const deleteSelected = useCallback(() => {
@@ -116,10 +120,11 @@ export function SketchTool() {
   // Responsive sizing.
   useEffect(() => {
     if (!wrapRef.current) return;
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       for (const e of entries) {
         const w = Math.floor(e.contentRect.width);
-        setSize({ w, h: Math.max(420, Math.floor(w * 0.62)) });
+        setSize({ w: Math.max(1, w - 2), h: Math.max(420, Math.floor(w * 0.62)) });
       }
     });
     ro.observe(wrapRef.current);
@@ -138,7 +143,8 @@ export function SketchTool() {
     const dpr = window.devicePixelRatio || 1;
     canvas.width = size.w * dpr;
     canvas.height = size.h * dpr;
-    const ctx = canvas.getContext("2d")!;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size.w, size.h);
 
@@ -219,12 +225,15 @@ export function SketchTool() {
     }
   }, [shapes, draft, size, showGrid, snap, cursor, snapPt, tool, selectedId, hoverId]);
 
-  const toLocal = (e: React.MouseEvent): Pt => {
+  const toLocal = (e: React.PointerEvent<HTMLCanvasElement>): Pt => {
     const rect = canvasRef.current!.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top };
   };
 
-  const onDown = (e: React.MouseEvent) => {
+  const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    e.currentTarget.focus();
+    if (tool !== "polyline") e.currentTarget.setPointerCapture?.(e.pointerId);
     const raw = toLocal(e);
     if (tool === "select") {
       const hit = hitTest(raw, shapesRef.current);
@@ -246,12 +255,13 @@ export function SketchTool() {
     else if (tool === "circle") setDraft({ id: uid(), type: "circle", c: p, r: 0 });
     else if (tool === "polyline") {
       setDraft((d) =>
-        d && d.type === "polyline" ? { ...d, pts: [...d.pts, p] } : { id: uid(), type: "polyline", pts: [p, p] },
+        d && d.type === "polyline" ? { ...d, pts: [...d.pts.slice(0, -1), p, p] } : { id: uid(), type: "polyline", pts: [p, p] },
       );
     }
   };
 
-  const onMove = (e: React.MouseEvent) => {
+  const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!e.isPrimary) return;
     const raw = toLocal(e);
     setCursor(raw);
 
@@ -289,74 +299,61 @@ export function SketchTool() {
     }
   };
 
-  const onUp = () => {
+  const onUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!e.isPrimary) return;
     if (tool === "select") {
       dragRef.current = null;
       return;
     }
     if (!draft) return;
     if (draft.type === "polyline") return; // commit on dblclick / Enter
-    commit([...shapesRef.current, draft]);
+    const end = snapPt(toLocal(e));
+    const shape = draft.type === "circle" ? { ...draft, r: Math.hypot(end.x - draft.c.x, end.y - draft.c.y) }
+      : { ...draft, b: end };
+    const hasSize = shape.type === "circle" ? shape.r > 0 : shape.type === "rect"
+      ? shape.a.x !== end.x && shape.a.y !== end.y : shape.a.x !== end.x || shape.a.y !== end.y;
+    if (hasSize) commit([...shapesRef.current, shape]);
     setDraft(null);
   };
 
-  const onDouble = () => {
-    if (draft && draft.type === "polyline" && draft.pts.length > 2) {
-      commit([...shapesRef.current, { ...draft, pts: draft.pts.slice(0, -1) }]);
-      setDraft(null);
-    }
+  const finishPolyline = () => {
+    if (draft?.type !== "polyline") return;
+    const points = draft.pts.slice(0, -1).filter((p, i, pts) => i === 0 || p.x !== pts[i - 1].x || p.y !== pts[i - 1].y);
+    if (points.length >= 2) commit([...shapesRef.current, { ...draft, pts: points }]);
+    setDraft(null);
   };
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDraft(null);
-      if (e.key === "Enter" && draft && draft.type === "polyline") {
-        if (draft.pts.length > 2) commit([...shapesRef.current, { ...draft, pts: draft.pts.slice(0, -1) }]);
-        setDraft(null);
+  function onKey(e: React.KeyboardEvent<HTMLCanvasElement>) {
+    if (e.key === "Escape") setDraft(null);
+    if (e.key === "Enter") finishPolyline();
+    if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); undo(); }
+    if ((e.key === "Delete" || e.key === "Backspace") && selectedId) { e.preventDefault(); deleteSelected(); }
+  }
+
+  async function exportSketch(format: "png" | "svg" | "dxf") {
+    if (!shapesRef.current.length) return;
+    setExportError("");
+    try {
+      let blob: Blob;
+      if (format === "dxf") {
+        blob = new Blob([exportDxf(shapesRef.current, 0)], { type: "application/dxf" });
+      } else {
+        const svg = exportSvg(shapesRef.current);
+        if (format === "svg") blob = new Blob([svg], { type: "image/svg+xml" });
+        else {
+          const dimensions = svg.match(/width="([^"]+)mm" height="([^"]+)mm"/);
+          if (!dimensions) throw new Error("Missing sketch dimensions.");
+          const [, w, h] = dimensions.map(Number);
+          const ppm = Math.min(8, 8192 / Math.max(w, h), Math.sqrt(8e6 / (w * h)));
+          const canvas = await svgToCanvas(svg, Math.round(w * ppm), Math.round(h * ppm));
+          blob = await withPngPhysPixelsPerMeter(await canvasPng(canvas), Math.round(ppm * 1000));
+        }
       }
-      if ((e.ctrlKey || e.metaKey) && e.key === "z") undo();
-      if ((e.key === "Delete" || e.key === "Backspace") && selectedId) deleteSelected();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [draft, selectedId, commit, undo, deleteSelected]);
-
-  const exportPNG = () => {
-    const c = canvasRef.current; if (!c) return;
-    const dpr = window.devicePixelRatio || 1;
-    // 200 CSS px = 100 mm (0.1 m) => 2000 * dpr physical PNG pixels per meter.
-    const ppu = Math.round(2000 * dpr);
-    c.toBlob(async (b) => {
-      if (!b) return;
-      const tagged = await withPngPhysPixelsPerMeter(b, ppu);
-      const url = URL.createObjectURL(tagged);
-      const a = document.createElement("a");
-      a.href = url; a.download = "racira-cad-sketch.png"; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-    }, "image/png");
-  };
-
-  const downloadText = (content: string, filename: string, mime: string) => {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  };
-
-  // DXF is Y-up world space — pass the canvas height so Y flips correctly.
-  const exportDXF = () => {
-    if (!shapesRef.current.length) return;
-    const canvasH = canvasRef.current?.getBoundingClientRect().height ?? size.h;
-    downloadText(exportDxf(shapesRef.current, canvasH), "racira-cad-sketch.dxf", "application/dxf");
-  };
-
-  const exportSVG = () => {
-    if (!shapesRef.current.length) return;
-    downloadText(exportSvg(shapesRef.current), "racira-cad-sketch.svg", "image/svg+xml");
-  };
+      downloadCadFile(blob, "racira-cad-sketch." + format);
+    } catch {
+      setExportError("Could not prepare the sketch download. Try SVG or DXF if raster export fails.");
+    }
+  }
 
   const toolBtns: { id: Tool; icon: typeof Minus; label: string }[] = [
     { id: "select", icon: MousePointer2, label: "Select" },
@@ -433,6 +430,7 @@ export function SketchTool() {
 
         <div className="space-y-1.5">
           <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground">Actions</p>
+          {draft?.type === "polyline" && <button type="button" onClick={finishPolyline} className="text-xs underline">Finish polyline</button>}
           <button
             onClick={undo}
             className="flex w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs hover:bg-accent"
@@ -447,21 +445,23 @@ export function SketchTool() {
             className="flex w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs hover:bg-accent"
           ><Trash2 className="h-3.5 w-3.5" /> Clear all</button>
           <button
-            onClick={exportPNG}
+            onClick={() => void exportSketch("png")}
+            disabled={shapes.length === 0}
             className="flex w-full items-center gap-2 rounded-lg bg-primary px-3 py-2 text-xs font-medium text-primary-foreground hover:bg-primary/90"
           ><Download className="h-3.5 w-3.5" /> Export PNG</button>
           <button
-            onClick={exportDXF}
+            onClick={() => void exportSketch("dxf")}
             disabled={shapes.length === 0}
             className="flex w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
           ><Download className="h-3.5 w-3.5" /> Export DXF</button>
           <button
-            onClick={exportSVG}
+            onClick={() => void exportSketch("svg")}
             disabled={shapes.length === 0}
             className="flex w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
           ><Download className="h-3.5 w-3.5" /> Export SVG</button>
         </div>
 
+        {exportError && <p role="alert" className="text-xs text-destructive">{exportError}</p>}
         <p className="text-[10px] leading-relaxed text-muted-foreground">
           Select: click a shape to pick it, drag to move, Del to delete.
           Polyline: click to add points, double-click or Enter to finish, Esc to cancel.
@@ -478,11 +478,16 @@ export function SketchTool() {
           <canvas
             ref={canvasRef}
             style={{ width: size.w, height: size.h, cursor: tool === "select" ? (hoverId ? "pointer" : "default") : "crosshair", display: "block" }}
-            onMouseDown={onDown}
-            onMouseMove={onMove}
-            onMouseUp={onUp}
-            onDoubleClick={onDouble}
-            onMouseLeave={() => setDraft(draft && draft.type === "polyline" ? draft : null)}
+            tabIndex={0}
+            aria-label="Sketch canvas"
+            className="touch-none"
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onKeyDown={onKey}
+            onDoubleClick={finishPolyline}
+            onPointerCancel={() => { dragRef.current = null; setDraft(null); }}
+            onPointerLeave={() => setHoverId(null)}
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground">

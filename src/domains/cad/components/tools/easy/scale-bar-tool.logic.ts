@@ -14,7 +14,8 @@
  * they can never disagree on direction.
  */
 
-import { METERS_PER_UNIT } from "../shared/length-units";
+import { cadNumber } from "../shared/numbers";
+import { METERS_PER_UNIT, isKnownUnit } from "../shared/length-units";
 
 // Unit factors come from the shared length-units utility so every unit-handling
 // CAD tool stays in sync with one single source of truth.
@@ -75,10 +76,8 @@ export interface BarGeometry {
    *  deliberately preserved across a scale change, so shrinking the scale can
    *  turn a tidy 100 mm bar into a 16.7 m one without the rows moving; that bar
    *  is beyond the range the Width control itself documents, and the per-row
-   *  "out of range" advisory already flags every row past the same bound. Like
-   *  `segFits`, this is a geometric gate for the UI — nothing here rewrites the
-   *  rows. Always true in Automatic mode, where Width defines the paper length
-   *  directly. */
+   *  "out of range" advisory flags every row past the same bound, and exports
+   *  retain the width. Always true in Automatic mode. */
   manualFits: boolean;
   numSteps: number;
   steps: number[];            // per-step paper widths (mm), sum === totalPaperMm
@@ -195,22 +194,22 @@ export function paperToReal(paperMm: number, unit: string, scale: number): numbe
 /** Compute the effective real-÷-paper scale from the three input modes. */
 export function computeScale(p: BarParams): number | null {
   if (p.mode === "one-to-x") {
-    const xVal = parseFloat(p.x);
+    const xVal = cadNumber(p.x);
     if (!Number.isFinite(xVal) || xVal <= 0) return null;
     return p.flipX ? 1 / xVal : xVal;
   }
   if (p.mode === "inch-to-foot") {
-    const inchPaper = parseFloat(p.inchPaper) || 0;
-    const footReal = parseFloat(p.footReal) || 0;
-    const inchRealPart = parseFloat(p.inchReal) || 0;
+    const inchPaper = cadNumber(p.inchPaper);
+    const footReal = p.footReal.trim() === "" ? 0 : cadNumber(p.footReal);
+    const inchRealPart = p.inchReal.trim() === "" ? 0 : cadNumber(p.inchReal);
     // Total real inches = feet × 12 + extra inches
     const totalRealInches = footReal * 12 + inchRealPart;
-    if (inchPaper <= 0) return null;
+    if (!(inchPaper > 0 && footReal >= 0 && inchRealPart >= 0 && totalRealInches > 0)) return null;
     // Scale = real / paper (both in inches) → dimensionless denominator
     return totalRealInches / inchPaper;
   }
   if (p.mode === "scale-factor") {
-    const f = parseFloat(p.factorVal);
+    const f = cadNumber(p.factorVal);
     if (!Number.isFinite(f) || f <= 0) return null;
     return f;
   }
@@ -225,12 +224,14 @@ export function computeScale(p: BarParams): number | null {
  */
 export function parseManualSteps(rows: ManualStep[]): { v: number; label: boolean }[] {
   const parsed = rows
-    .map((r) => ({ v: parseFloat(r.value), label: !!r.label }))
+    .map((r) => ({ v: cadNumber(r.value), label: !!r.label }))
     .filter((r) => Number.isFinite(r.v) && r.v > 0)
     .sort((a, b) => a.v - b.v);
   const out: { v: number; label: boolean }[] = [];
   for (const r of parsed) {
-    if (!out.length || Math.abs(out[out.length - 1].v - r.v) > 1e-12) out.push(r);
+    const previous = out.at(-1);
+    if (previous?.v === r.v) previous.label ||= r.label;
+    else out.push(r);
   }
   return out;
 }
@@ -238,16 +239,16 @@ export function parseManualSteps(rows: ManualStep[]): { v: number; label: boolea
 /** Compute all bar geometry parameters. */
 export function computeBar(p: BarParams): BarGeometry | null {
   const scale = computeScale(p);
-  if (scale === null) return null;
-  const segVal = parseFloat(p.segVal);
-  const barWidthMm = parseFloat(p.width);
-  const barHeightPt = parseFloat(p.height);
-  const lineWidthPt = parseFloat(p.lineWidth);
-  if (!Number.isFinite(segVal) || segVal <= 0) return null;
-  if (!Number.isFinite(barHeightPt) || barHeightPt <= 0) return null;
-  if (!Number.isFinite(lineWidthPt) || lineWidthPt <= 0) return null;
+  if (scale === null || !isKnownUnit(p.unit) || scale < 1e-30 || scale > 1e30) return null;
+  const segVal = cadNumber(p.segVal);
+  const barWidthMm = cadNumber(p.width);
+  const barHeightPt = cadNumber(p.height);
+  const lineWidthPt = cadNumber(p.lineWidth);
+  if (p.stepMode === "automatic" && !(segVal > 0)) return null;
+  if (!(barHeightPt >= SLIDER_RANGES.height.min && barHeightPt <= SLIDER_RANGES.height.max)) return null;
+  if (!(lineWidthPt >= SLIDER_RANGES.lineWidth.min && lineWidthPt <= SLIDER_RANGES.lineWidth.max)) return null;
 
-  const segPaperMm = realToPaperMm(segVal, p.unit, scale);
+  const segPaperMm = p.stepMode === "manual" ? NaN : realToPaperMm(segVal, p.unit, scale);
 
   // ── Which boundaries does the bar have? ─────────────────────────────────
   // Manual: the user's boundary list defines the bar, so its paper length is
@@ -256,7 +257,8 @@ export function computeBar(p: BarParams): BarGeometry | null {
   // for every boundary the user typed. Automatic: the Width slider defines the
   // bar and the boundaries come from the division style.
   const manualRows = p.stepMode === "manual" ? parseManualSteps(p.stepRows) : [];
-  const useManual = p.stepMode === "manual" && manualRows.length >= 1;
+  const useManual = p.stepMode === "manual";
+  if (useManual && manualRows.length === 0) return null;
 
   let totalPaperMm: number;
   let steps: number[];
@@ -270,7 +272,7 @@ export function computeBar(p: BarParams): BarGeometry | null {
     totalPaperMm = pos[pos.length - 1];
     steps = pos.slice(1).map((v, i) => v - pos[i]);
   } else {
-    if (!Number.isFinite(barWidthMm) || barWidthMm <= 0) return null;
+    if (!(barWidthMm >= 1 && barWidthMm <= 5000)) return null;
     totalPaperMm = barWidthMm;
     const totalSegments = totalPaperMm / segPaperMm;
     const numSteps = p.divStyle === "exponential"
@@ -290,7 +292,7 @@ export function computeBar(p: BarParams): BarGeometry | null {
   // "One segment equals" is only meaningful when at least one segment fits on
   // the bar. Nothing here clamps the user's value (that would silently rewrite
   // input on a scale change); the flag lets the UI say so instead.
-  const segFits = segPaperMm <= totalPaperMm * (1 + 1e-9) + 1e-9;
+  const segFits = useManual || segPaperMm <= totalPaperMm * (1 + 1e-9);
   // The Manual bar is bounded by the Width slider's own documented maximum: it
   // is the ONLY paper-width bound a Manual bar has (its length comes from the
   // largest boundary, not from the slider), and it is the same bound the
@@ -327,8 +329,8 @@ export function computeBar(p: BarParams): BarGeometry | null {
     labels,
     boundariesReal,
     boundaryLabeled,
-    barHeightMm: barHeightPt * 0.352778, // pt → mm
-    lineWidthMm: lineWidthPt * 0.352778,
+    barHeightMm: barHeightPt * 25.4 / 72, // pt → mm
+    lineWidthMm: lineWidthPt * 25.4 / 72,
   };
 }
 
@@ -381,16 +383,16 @@ export function manualRangeMax(unit: string, scale: number | null | undefined): 
 export function buildScaleLabel(scale: number | null | undefined, p: BarParams): string {
   if (!scale) return "—";
   if (p.mode === "one-to-x") {
-    return p.flipX ? `${fmtTrim(1 / scale, 1)}:1` : `1:${fmtTrim(scale, 1)}`;
+    return p.flipX ? `${fmtLength(1 / scale)}:1` : `1:${fmtLength(scale)}`;
   }
   if (p.mode === "inch-to-foot") {
-    const ip = parseFloat(p.inchPaper) || 0.25;
-    const fr = parseFloat(p.footReal) || 1;
-    const ir = parseFloat(p.inchReal) || 0;
+    const ip = cadNumber(p.inchPaper);
+    const fr = cadNumber(p.footReal) || 0;
+    const ir = cadNumber(p.inchReal) || 0;
     const realPart = ir > 0 ? `${fr}′-${ir}″` : `${fr}′-0″`;
-    return `${fmtTrim(ip, 4)}″=${realPart}`;
+    return `${fmtLength(ip)}″=${realPart}`;
   }
-  return `${fmtTrim(scale, 4)}×`;
+  return `${fmtLength(scale)}×`;
 }
 
 // ── Cross-notation chips (radio badges) ─────────────────────────────────────
@@ -418,9 +420,9 @@ export function scaleNotations(scale: number | null | undefined): ScaleNotations
     return { oneToX: "—", inchToFoot: "—", factor: "—" };
   }
   return {
-    oneToX: scale >= 1 ? `1:${fmtTrim(scale, 2)}` : `${fmtTrim(1 / scale, 2)}:1`,
+    oneToX: scale >= 1 ? `1:${fmtLength(scale)}` : `${fmtLength(1 / scale)}:1`,
     // Inches-per-foot on paper = 12 / scale (48 ↔ ¼″=1′-0″).
-    inchToFoot: `≈ ${fmtTrim(12 / scale, 4)}″=1′-0″`,
-    factor: `≈ ${fmtTrim(scale, 4)}×`,
+    inchToFoot: `≈ ${fmtLength(12 / scale)}″=1′-0″`,
+    factor: `≈ ${fmtLength(scale)}×`,
   };
 }

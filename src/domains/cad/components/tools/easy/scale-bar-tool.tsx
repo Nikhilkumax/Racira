@@ -1,7 +1,9 @@
 "use client";
 
+import { canvasPng, downloadCadFile, svgToCanvas } from "../../../lib/download";
+import { cadNumber } from "../shared/numbers";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { withPngPhysDpi } from "@/domains/cad/lib/png-phys";
+import { withPngPhysPixelsPerMeter } from "@/domains/cad/lib/png-phys";
 import { FormGrid, Num, NumField, Panel, PanelTitle, Radios, Res, ResBox, Row, SliderNum, fmtTrim } from "./ui";
 import { UNIT_GROUPS, unitOptionLabel } from "../shared/length-units";
 // All scale/geometry math lives in a React-free module so there is exactly one
@@ -11,6 +13,7 @@ import {
   SLIDER_RANGES,
   buildScaleLabel,
   computeBar,
+  computeScale,
   fmtLength,
   fmtRatio,
   manualRangeMax,
@@ -26,21 +29,21 @@ import {
 } from "./scale-bar-tool.logic";
 
 // ── SVG renderer ────────────────────────────────────────────────────────────
-function renderBarSvg(
+export function renderBarSvg(
   bar: ReturnType<typeof computeBar>,
   p: BarParams,
   margin = 2
 ): string {
   if (!bar) return "";
   const w = bar.totalPaperMm + margin * 2;
-  const h = bar.barHeightMm + 10 + margin * 2; // extra space for labels
+  const h = bar.barHeightMm + 13 + margin * 2; // extra space for labels
   const color = p.color || "#334155";
 
   // The SVG's natural width/height are in mm, matching viewBox (1:1 physical
   // paper units), so exported SVG files open at true scale in CAD/vector apps.
   const parts: string[] = [];
   const scaleLabel = buildScaleLabel(bar.scale, p);
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${+w.toFixed(3)}mm" height="${+h.toFixed(3)}mm" role="img" aria-label="Scale bar at ${scaleLabel}">`);
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm" role="img" aria-label="Scale bar at ${scaleLabel}">`);
 
   if (p.barStyle === "double-row") {
     // Alternating filled blocks — two rows
@@ -79,85 +82,54 @@ function renderBarSvg(
     parts.push(`<text x="${x}" y="${margin + bar.barHeightMm + 4}" text-anchor="${anchor}" font-size="3" fill="#0f172a" font-family="ui-monospace, monospace">${l.text}</text>`);
   }
 
+  parts.push(`<text x="${margin}" y="${margin + bar.barHeightMm + 9}" font-size="3" fill="#0f172a" font-family="ui-monospace, monospace">${scaleLabel} · ${p.unit}</text>`);
   parts.push("</svg>");
   return parts.join("\n");
 }
 
-// ── Export functions ─────────────────────────────────────────────────────────
-function downloadBlob(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
+// Raster size is bounded independently of the Manual width advisory.
+async function exportPng(svg: string, width: number, height: number) {
+  const ppm = Math.min(16, 8192 / Math.max(width, height), Math.sqrt(8e6 / (width * height)));
+  if (ppm * 1000 < 1) throw new Error("The drawing is too wide to encode at physical scale in PNG. Use SVG or DXF.");
+  const canvas = await svgToCanvas(svg, Math.max(1, Math.round(width * ppm)), Math.max(1, Math.round(height * ppm)));
+  return withPngPhysPixelsPerMeter(await canvasPng(canvas), Math.round(ppm * 1000));
 }
 
-function exportSvg(svgStr: string) {
-  const blob = new Blob([svgStr], { type: "image/svg+xml" });
-  downloadBlob(blob, "scale-bar.svg");
-}
-
-function exportPng(svgStr: string, scale = 4) {
-  const canvas = document.createElement("canvas");
-  const img = new Image();
-  const blob = new Blob([svgStr], { type: "image/svg+xml" });
-  const url = URL.createObjectURL(blob);
-  img.onload = () => {
-    canvas.width = img.width * scale;
-    canvas.height = img.height * scale;
-    const ctx = canvas.getContext("2d")!;
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0);
-    canvas.toBlob(async (b) => {
-      if (b) downloadBlob(await withPngPhysDpi(b, 96 * scale), "scale-bar.png");
-      URL.revokeObjectURL(url);
-    }, "image/png");
-  };
-  img.src = url;
-}
-
-async function exportPdf(svgStr: string) {
+export async function makeScaleBarPdf(svg: SVGSVGElement) {
   const { jsPDF } = await import("jspdf");
-  const vbMatch = svgStr.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-  const w = vbMatch ? parseFloat(vbMatch[1]) : 100;
-  const h = vbMatch ? parseFloat(vbMatch[2]) : 20;
-  const doc = new jsPDF({ orientation: w > h ? "l" : "p", unit: "mm", format: "a4" });
-  const canvas = document.createElement("canvas");
-  const img = new Image();
-  const blob = new Blob([svgStr], { type: "image/svg+xml" });
-  const url = URL.createObjectURL(blob);
-  await new Promise<void>((resolve) => {
-    img.onload = () => {
-      canvas.width = img.width * 2;
-      canvas.height = img.height * 2;
-      const ctx = canvas.getContext("2d")!;
-      ctx.scale(2, 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-      canvas.toBlob((b) => {
-        if (b) {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const dataUrl = reader.result as string;
-            doc.addImage(dataUrl, "PNG", 20, 100, w, h);
-            doc.save("scale-bar.pdf");
-          };
-          reader.readAsDataURL(b);
-        }
-        URL.revokeObjectURL(url);
-        resolve();
-      }, "image/png");
-    };
-    img.src = url;
+  const width = parseFloat(svg.getAttribute("width") ?? "");
+  const height = parseFloat(svg.getAttribute("height") ?? "");
+  // PDF permits up to 14,400 default points per side. UserUnit preserves the physical size.
+  const unit = Math.max(1, Math.ceil(Math.max(width, height) / 5000));
+  if (unit > 75000) throw new Error("The drawing exceeds the PDF page limit. Use SVG or DXF.");
+  const doc = new jsPDF({
+    orientation: width > height ? "landscape" : "portrait",
+    unit: "mm",
+    format: [width / unit, height / unit],
+    userUnit: unit,
+    precision: 10,
   });
+  for (const element of Array.from(svg.children)) {
+    const get = (key: string) => Number(element.getAttribute(key)) / unit;
+    const stroke = element.getAttribute("stroke");
+    const fill = element.getAttribute("fill");
+    if (stroke) doc.setDrawColor(stroke).setLineWidth(get("stroke-width"));
+    if (element.localName === "rect" && fill) {
+      doc.setFillColor(fill).rect(get("x"), get("y"), get("width"), get("height"), "FD");
+    } else if (element.localName === "line") {
+      doc.line(get("x1"), get("y1"), get("x2"), get("y2"));
+    } else if (element.localName === "text" && fill) {
+      const anchor = element.getAttribute("text-anchor");
+      const text = (element.textContent ?? "").replace(/″/g, '"').replace(/′/g, "'").replace(/μ/g, "u");
+      doc.setTextColor(fill).setFontSize(get("font-size") * 72 / 25.4)
+        .text(text, get("x"), get("y"), { align: anchor === "end" ? "right" : anchor === "middle" ? "center" : "left" });
+    }
+  }
+  return doc.output("blob");
 }
 
 /**
- * DXF R12 export with proper SOLID entities for filled segments.
+ * DXF 2000 export with proper SOLID entities for filled segments.
  * SOLID (code 0 = "SOLID") is the R12 entity for a filled quadrilateral —
  * AutoCAD, QCAD, LibreCAD, BricsCAD all render it as solid fill at the
  * correct scale. This is the highest-value format for users dragging the
@@ -168,7 +140,7 @@ async function exportPdf(svgStr: string) {
  * 1 mm on paper). All segment widths come directly from bar.steps[] so the
  * bar is geometrically correct for the stated scale.
  */
-function exportDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
+export function renderBarDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
   if (!bar) return;
 
   const lines: string[] = [];
@@ -181,7 +153,7 @@ function exportDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
 
   // ── HEADER ────────────────────────────────────────────────────────────────
   section("HEADER");
-  push(9, "$ACADVER"); push(1, "AC1009"); // DXF R12 — broadest compatibility
+  push(9, "$ACADVER"); push(1, "AC1015"); // DXF 2000 supports $INSUNITS
   push(9, "$INSUNITS"); push(70, 4);     // 4 = millimeters
   endsec();
 
@@ -262,7 +234,7 @@ function exportDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
         const yBot = y0 + r * rowH;          // bottom of this row (DXF Y up)
         const yTop = yBot + rowH;            // top of this row
         const isFilled =
-          (p.barStyle === "double-row" && ((i + r) % 2 === 0)) ||
+          (p.barStyle === "double-row" && ((i + r) % 2 === 1)) ||
           (p.barStyle === "single-row" && i % 2 === 0);
 
         if (isFilled) {
@@ -299,11 +271,14 @@ function exportDxf(bar: ReturnType<typeof computeBar>, p: BarParams) {
     push(72, just); // justification
   }
 
+  push(0, "TEXT");
+  push(8, "SCALE_BAR_OUTLINE");
+  push(10, mg); push(20, y0 - 5); push(30, 0); push(40, 2.5);
+  push(1, `${buildScaleLabel(bar.scale, p)} | ${p.unit}`.replace(/″/g, '"').replace(/′/g, "\u0027").replace(/μ/g, "u").replace(/Å/g, "angstrom"));
   endsec();
   push(0, "EOF");
 
-  const blob = new Blob([lines.join("\n")], { type: "application/dxf" });
-  downloadBlob(blob, "scale-bar.dxf");
+  return lines.join("\n") + "\n";
 }
 
 /**
@@ -389,63 +364,37 @@ export default function ScaleBarTool() {
     width, height, lineWidth, stepMode, stepRows, divStyle, barStyle, color]);
 
   const bar = useMemo(() => computeBar(params), [params]);
-  // A result is truthful only when BOTH geometric gates hold:
-  //   • segFits    — "one segment equals" is short enough to fit the bar (item 1)
-  //   • manualFits — a Manual bar's OWN paper length is within the documented
-  //                  Width range, i.e. the rows preserved across a scale change
-  //                  still describe a bar this tool can actually draw
-  // When either fails there is no honest number set to show: the paper readouts
-  // would contradict the bar's own stated bounds and the step count would
-  // pretend the divisions fit. So the result — readout, preview and downloads —
-  // stays withheld, with an explanation in its place, until the input is fixed.
-  const manualRange = manualRangeMax(unit, bar?.scale ?? null);
-  const manualRowInvalid = stepMode === "manual" && stepRows.some((r) => {
-    if (r.value.trim() === "") return false;
-    const v = parseFloat(r.value);
-    return !Number.isFinite(v) || v <= 0 || (manualRange !== null && v > manualRange);
-  });
-  const segInvalid = bar !== null && !bar.segFits;
-  const manualInvalid = (bar !== null && !bar.manualFits) || manualRowInvalid;
-  const resultInvalid = segInvalid || manualInvalid;
-  const svgStr = useMemo(
-    () => (bar && !resultInvalid ? renderBarSvg(bar, params) : ""),
-    [bar, resultInvalid, params],
-  );
-
-  const handleExportSvg = useCallback(() => { if (svgStr) exportSvg(svgStr); }, [svgStr]);
-  const handleExportPng = useCallback(() => { if (svgStr) exportPng(svgStr); }, [svgStr]);
-  const handleExportPdf = useCallback(() => { if (svgStr) exportPdf(svgStr); }, [svgStr]);
-  const handleExportDxf = useCallback(() => { if (svgStr && bar) exportDxf(bar, params); }, [svgStr, bar, params]);
-
-  // Computed results
-  const scale = bar?.scale ?? null;
-  const segPaperMm = bar?.segPaperMm ?? null;
-  const totalPaperMm = bar?.totalPaperMm ?? null;
-  // "One segment equals" must fit inside the bar's own real span. That span
-  // (Width × scale, or the largest Manual boundary) comes straight from the
-  // geometry, which never depends on segVal — so this bound is not circular.
-  const segMaxReal = bar ? bar.totalRealValue : null;
-  const segNum = parseFloat(segVal);
-  const segError = segVal.trim() !== "" && (!Number.isFinite(segNum) || segNum <= 0);
-  const segBounded = segMaxReal !== null ? fmtLength(segMaxReal, 4) : "—";
-  // What the Manual gate is complaining about: the largest preserved boundary
-  // and the paper it demands at the scale now in force.
-  const manualMaxReal = bar && bar.boundariesReal.length > 0
-    ? bar.boundariesReal[bar.boundariesReal.length - 1]
-    : null;
-  const manualMaxLabel = manualMaxReal !== null ? `${fmtLength(manualMaxReal, 4)} ${unit}` : "—";
-  const manualPaperLabel = bar ? `${fmtTrim(bar.totalPaperMm, 2)} mm` : "—";
-  // fmtLength (not fmtTrim): the unit table reaches 1e-24…1e24, where four
-  // fixed decimals would print an extreme unit as a bare "0" — claiming the
-  // bar has no length when it does.
-  const totalReal = bar ? `${fmtLength(bar.totalRealValue, 4)} ${unit}` : "—";
-
+  const [exportError, setExportError] = useState("");
+  const scale = computeScale(params);
   const scaleLabel = buildScaleLabel(scale, params);
+  const notations = scaleNotations(scale);
+  const segPaperMm = bar?.segPaperMm;
+  const totalPaperMm = bar?.totalPaperMm;
+  const totalReal = bar ? `${fmtLength(bar.totalRealValue, 4)} ${unit}` : "—";
+  const segBounded = bar ? fmtLength(bar.totalRealValue, 4) : "—";
+  const segError = !(cadNumber(segVal) > 0);
+  const manualRange = manualRangeMax(unit, scale);
+  const segInvalid = bar !== null && !bar.segFits;
+  const resultInvalid = !bar || segInvalid;
+  const svgStr = useMemo(() => bar && !resultInvalid ? renderBarSvg(bar, params) : "", [bar, resultInvalid, params]);
 
-  // The current scale in ALL three notations — shown as chips next to every
-  // scale-mode radio, so the conversions stay visible no matter which mode
-  // the user is typing in.
-  const notations = useMemo(() => scaleNotations(scale), [scale]);
+  async function exportBar(format: "svg" | "png" | "pdf" | "dxf") {
+    if (!svgStr || !bar) return;
+    setExportError("");
+    try {
+      let blob: Blob;
+      if (format === "svg") blob = new Blob([svgStr], { type: "image/svg+xml" });
+      else if (format === "dxf") blob = new Blob([renderBarDxf(bar, params) ?? ""], { type: "application/dxf" });
+      else if (format === "png") blob = await exportPng(svgStr, bar.totalPaperMm + 4, bar.barHeightMm + 17);
+      else {
+        const svg = new DOMParser().parseFromString(svgStr, "image/svg+xml").documentElement as unknown as SVGSVGElement;
+        blob = await makeScaleBarPdf(svg);
+      }
+      downloadCadFile(blob, "scale-bar." + format);
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : "Could not prepare the scale bar download.");
+    }
+  }
 
   // ── Manual step editor ──────────────────────────────────────────────────
   // These all operate on plain bound state so the rows behave like every other
@@ -463,7 +412,7 @@ export default function ScaleBarTool() {
    *  half-typed row is never lost in the middle of the list. */
   const sortStepsAsc = useCallback(() => {
     setStepRows((rows) => [...rows].sort((a, b) => {
-      const av = parseFloat(a.value), bv = parseFloat(b.value);
+      const av = cadNumber(a.value), bv = cadNumber(b.value);
       const an = Number.isFinite(av), bn = Number.isFinite(bv);
       if (!an && !bn) return 0;
       if (!an) return 1;
@@ -479,7 +428,7 @@ export default function ScaleBarTool() {
     const max = series[series.length - 1];
     setStepRows((rows) => [
       ...rows.filter((r) => {
-        const v = parseFloat(r.value);
+        const v = cadNumber(r.value);
         return !(Number.isFinite(v) && v <= max);
       }),
       ...series.map((v, i) => ({ value: fmtTrim(v, 6), label: i === series.length - 1 })),
@@ -490,19 +439,18 @@ export default function ScaleBarTool() {
    *  its automatic steps until two rows exist — see the task report). */
   const handleStepMode = useCallback((v: string) => {
     const next = v as StepMode;
-    if (next === "manual") setStepRows((rows) => (rows.length ? rows : seedManualSteps(bar)));
+    if (next === "manual") setStepRows((rows) => (rows.length ? rows : seedManualSteps(bar?.segFits ? bar : null)));
     setStepMode(next);
   }, [bar]);
 
   // Manual-mode derived values.
-  // (`manualRange` is computed above so `manualRowInvalid` can gate exports.)
   const tenSeries = tenStepSeries(bar ? bar.totalRealValue : 0);
   const tenLabel = tenSeries.length
     ? `Add numbers ${fmtTrim(tenSeries[0], 4)}, ${fmtTrim(tenSeries[1], 4)}, ${fmtTrim(tenSeries[2], 4)}, .. till ${fmtTrim(tenSeries[9], 4)}`
     : "Add numbers";
   // In Manual mode the boundary list owns the bar's length, so the Width field
   // displays (and is locked to) the derived paper width instead of driving it.
-  const widthValue = stepMode === "manual" && bar ? fmtTrim(bar.totalPaperMm, 2) : width;
+  const widthValue = stepMode === "manual" ? (bar ? fmtTrim(bar.totalPaperMm, 2) : "") : width;
 
   return (
     <div data-testid="tool-layout" className="flex flex-col gap-4">
@@ -580,11 +528,11 @@ export default function ScaleBarTool() {
                     unit annotation with no handler). The multiplier notation is
                     already carried by the radio label, the chip and the
                     effective-scale line. */}
-                <Num name="factor" label="Scale factor" value={factorVal} onChange={setFactorVal} />
+                <Num name="factor" label="Real ÷ paper factor" value={factorVal} onChange={setFactorVal} />
               </div>
               <RatioFlipButton
                 onClick={() => {
-                  const f = parseFloat(factorVal);
+                  const f = cadNumber(factorVal);
                   if (Number.isFinite(f) && f > 0) setFactorVal(String(+(1 / f).toFixed(6)));
                 }}
                 title="Invert this ratio — use its reciprocal factor"
@@ -622,12 +570,12 @@ export default function ScaleBarTool() {
             </select>
           </Row>
 
-          {/* "One segment equals" is bounded by the bar's own real span — the
+          {/* "Reference segment length" is bounded by the bar's own real span — the
               same "value can be between …" constraint the Manual step rows use.
               The bound moves with the scale, the width and the unit, so a
               segment that was valid under one scale is flagged the moment it no
               longer fits another one. The value is never rewritten for the user. */}
-          <Row label="One segment equals" unit={unit} testid="row-seg">
+          {stepMode === "automatic" && <Row label="Reference segment length" unit={unit} testid="row-seg">
             <NumField name="seg" value={segVal} onChange={setSegVal}
               invalid={segInvalid || segError} />
             {segInvalid ? (
@@ -640,10 +588,9 @@ export default function ScaleBarTool() {
               </p>
             ) : null}
             <p data-testid="seg-range-hint" className="mt-1 text-[11px] italic text-muted-foreground">
-              Value can be between 0 and {segBounded} {unit}.
-              This range moves with the bar width, scale and unit.
+              Enter a positive length up to the full real span ({segBounded} {unit}).
             </p>
-          </Row>
+          </Row>}
 
           {/* Width / Height / Line width are three separate FULL-WIDTH rows,
               stacked in that order — the reference's own layout. (An earlier
@@ -657,7 +604,7 @@ export default function ScaleBarTool() {
             disabled={stepMode === "manual"} {...SLIDER_RANGES.width} />
           {stepMode === "manual" && (
             <p data-testid="width-manual-note" className="mt-0.5 text-[11px] italic text-muted-foreground">
-              Width follows the last step in Manual mode ({widthValue} mm on paper).
+              Width follows the largest boundary{bar ? ` (${widthValue} mm on paper)` : ""}.
             </p>
           )}
           <SliderNum inline name="height" label="Height" unit="pt" value={height} onChange={setHeight}
@@ -711,9 +658,9 @@ export default function ScaleBarTool() {
               ) : (
                 <div className="flex flex-col gap-2">
                   {stepRows.map((r, i) => {
-                    const v = parseFloat(r.value);
+                    const v = cadNumber(r.value);
                     const outOfRange = r.value.trim() !== "" && (
-                      !Number.isFinite(v) || v <= 0 || (manualRange !== null && v > manualRange)
+                      !Number.isFinite(v) || v <= 0 || (manualRange !== null && v > manualRange * (1 + 1e-5))
                     );
                     return (
                       <div key={i} data-testid={`step-row-${i}`} className="flex flex-wrap items-center gap-2">
@@ -747,7 +694,7 @@ export default function ScaleBarTool() {
               )}
 
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" data-testid="step-add" onClick={addStep}
+                <button type="button" data-testid="step-add" onClick={addStep} disabled={stepRows.length >= 200}
                   className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium hover:bg-muted/80 transition-colors">
                   + Add step
                 </button>
@@ -756,7 +703,7 @@ export default function ScaleBarTool() {
                   ↕ Sort steps
                 </button>
                 {tenSeries.length > 0 && (
-                  <button type="button" data-testid="step-add-tens" onClick={addTenNumbers}
+                  <button type="button" data-testid="step-add-tens" onClick={addTenNumbers} disabled={stepRows.length > 190}
                     title="Fill the list with an even 10-value ladder"
                     className="rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium hover:bg-muted/80 transition-colors">
                     {tenLabel}
@@ -813,37 +760,25 @@ export default function ScaleBarTool() {
       <div data-testid="result-panel" className="rounded-xl border-2 border-primary/40 bg-primary/5 p-4">
         <PanelTitle>Result</PanelTitle>
 
-        {/* When either gate fails there is no honest number set to show, so the
-            readout is replaced by the reason and the downloads stay disabled
-            until it is fixed — rather than printing a bar the tool itself says
-            it cannot represent. Both reasons use this one box. */}
+        {bar && !bar.manualFits && (
+          <p data-testid="manual-width-advisory" role="status" className="my-2 text-xs text-muted-foreground">
+            This Manual bar is wider than {SLIDER_RANGES.width.max} mm. Downloads retain its calculated dimensions.
+          </p>
+        )}
         {resultInvalid ? (
-          <div data-testid="result-invalid" role="alert"
-            className="rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3">
+          <div data-testid="result-invalid" role="alert" className="rounded-xl border border-destructive/40 p-3">
             <p className="text-sm font-semibold text-destructive">Cannot draw this bar.</p>
-            {segInvalid ? (
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                “One segment equals” is {segVal} {unit}, but the whole bar only spans {segBounded} {unit} in real life,
-                so not even one segment fits on it. Set the segment to at most {segBounded} {unit}, or widen the bar /
-                change the scale.
-              </p>
-            ) : (
-              /* Same gate, same treatment as the segment case. Manual rows are
-                 kept across a scale change on purpose, so the bar they describe
-                 can outgrow the tool's own paper range; the rows are NOT
-                 rewritten — the result and every export are withheld instead. */
-              <p data-testid="manual-invalid" className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                {bar && !bar.manualFits
-                  ? `The step rows below are preserved when the scale changes, and at ${scaleLabel} the largest boundary (${manualMaxLabel}) needs ${manualPaperLabel} of paper — more than the ${SLIDER_RANGES.width.max} mm a Manual bar can be. Reduce the step values, or change the scale / unit. Rows past the range are marked “out of range”.`
-                  : `One or more Manual step rows are invalid (must be greater than 0 and at most ${manualRange === null ? "—" : fmtTrim(manualRange, 4)} ${unit}). Fix or delete the flagged row(s) to draw and export.`}
-              </p>
-            )}
+            <p className="mt-1 text-xs">
+              {segInvalid
+                ? `The reference segment exceeds the full span of ${segBounded} ${unit}. Reduce the reference segment or change the width or scale.`
+                : "Enter a positive scale, a height of 4–48 pt and a line width of 0.1–4 pt. Automatic mode takes a width of 1–5,000 mm and a positive reference segment. Manual mode needs a positive boundary."}
+            </p>
           </div>
         ) : (
         <>
         {/* Live computed output */}
         <ResBox>
-          <Res name="seg" label="One segment on paper" value={segPaperMm ? `${fmtTrim(segPaperMm, 3)} mm` : "—"} />
+          {stepMode === "automatic" && <Res name="seg" label="Reference segment on paper" value={segPaperMm ? `${fmtTrim(segPaperMm, 3)} mm` : "—"} />}
           <Res name="total" label="Full bar on paper" value={totalPaperMm ? `${fmtTrim(totalPaperMm, 2)} mm` : "—"} />
           <Res name="real" label="Full bar in real life" value={totalReal} />
           <Res name="steps" label="Step count" value={bar ? String(bar.numSteps) : "—"} />
@@ -863,41 +798,44 @@ export default function ScaleBarTool() {
             <p className="mt-2 text-center font-mono text-xs text-muted-foreground">
               Scale {scaleLabel} — {bar?.numSteps} steps
             </p>
+            {stepMode === "automatic" && (
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              “One segment equals” sets the base unit on paper ({segPaperMm ? `${fmtTrim(segPaperMm, 3)} mm` : "—"} per{" "}
+              “Reference segment length” sets the base unit on paper ({segPaperMm ? `${fmtTrim(segPaperMm, 3)} mm` : "—"} per{" "}
               {segVal} {unit}), which determines the total segment count ({bar ? fmtTrim(bar.totalSegments, 2) : "—"}). In
               exponential mode, the step count is{" "}
               <span className="font-mono">round(log₂(segments) + 1)</span> — e.g. at default 1:200 with 1 m segments (5 mm
               each) across 100 mm (20 segments), that gives 5 steps (6.25, 6.25, 12.5, 25, 50 mm on paper = 0, 1.25, 2.5,
               5, 10, 20 m real).
             </p>
+            )}
           </div>
         )}
         </>
         )}
 
+        {exportError && <p role="alert" className="mt-2 break-words text-xs text-destructive">{exportError}</p>}
         {/* Export row: "Download as:" + buttons, and the tool's ONLY Reset.
             Exports are disabled while no honest bar exists (see svgStr). */}
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:shrink-0">Download as:</span>
           <div className="flex flex-wrap gap-2">
-          <button onClick={handleExportSvg} disabled={!svgStr}
+          <button onClick={() => void exportBar("svg")} disabled={!svgStr}
             className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors disabled:opacity-50">
             ↓ SVG
           </button>
-          <button onClick={handleExportPng} disabled={!svgStr}
+          <button onClick={() => void exportBar("png")} disabled={!svgStr}
             className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors disabled:opacity-50">
             ↓ PNG
           </button>
-          <button onClick={handleExportPdf} disabled={!svgStr}
+          <button onClick={() => void exportBar("pdf")} disabled={!svgStr}
             className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors disabled:opacity-50">
             ↓ PDF
           </button>
-          <button onClick={handleExportDxf} disabled={!svgStr}
+          <button onClick={() => void exportBar("dxf")} disabled={!svgStr}
             className="px-3 py-1.5 rounded-md border border-border bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors disabled:opacity-50">
             ↓ DXF (CAD)
           </button>
-          <button type="button" data-testid="reset-results" onClick={handleReset}
+          <button type="button" data-testid="reset-results" onClick={() => { setExportError(""); handleReset(); }}
             className="px-3 py-1.5 rounded-md border border-border bg-muted text-xs font-medium hover:bg-muted/80 transition-colors sm:ml-auto">
             ↺ Reset fields
           </button>

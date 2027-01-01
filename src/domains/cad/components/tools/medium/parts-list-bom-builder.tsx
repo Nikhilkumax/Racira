@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { cadNumber, engineeringNumber } from "../shared/numbers";
 import { Btn, CalcLayout, Panel, PanelTitle, Res, ResBox } from "../easy/ui";
 
 type Row = { part: string; material: string; qty: string; unit: string; notes: string };
 
 function csvCell(v: string): string {
-  return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  // Prevent spreadsheet formula evaluation in user-entered text columns.
+  const text = /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(v) ? "'" + v : v;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 /**
@@ -21,22 +24,29 @@ export default function PartsListBomBuilder() {
   ]);
   const [status, setStatus] = useState("");
 
-  const parsed = rows.map((r) => ({ ...r, qtyv: parseFloat(r.qty) }));
+  const parsed = rows.map((r) => ({ ...r, qtyv: cadNumber(r.qty) }));
   const lines = parsed.filter((r) => r.part.trim() !== "");
   const hasInvalidQty = lines.some((r) => !Number.isFinite(r.qtyv) || r.qtyv < 0);
-  const total = hasInvalidQty ? NaN : lines.reduce((s, r) => s + r.qtyv, 0);
+  const totals = new Map<string, number>();
+  if (!hasInvalidQty) {
+    for (const row of lines) {
+      const unit = row.unit.trim();
+      totals.set(unit, (totals.get(unit) ?? 0) + row.qtyv);
+    }
+  }
+  const canCopy = lines.length > 0 && !hasInvalidQty;
 
   const setCell = (i: number, k: keyof Row, v: string) =>
-    setRows((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+    { setStatus(""); setRows((rs) => rs.map((r, j) => (j === i ? { ...r, [k]: v } : r))); };
   const addRow = () => setRows((rs) => [...rs, { part: "", material: "", qty: "1", unit: "pcs", notes: "" }]);
   const rmRow = () => setRows((rs) => (rs.length > 1 ? rs.slice(0, -1) : rs));
 
   const csv = [
     "Item,Part,Material,Qty,Unit,Notes",
     ...lines.map((r, i) =>
-      [String(i + 1), csvCell(r.part), csvCell(r.material), csvCell(r.qty), csvCell(r.unit), csvCell(r.notes)].join(","),
+      [String(i + 1), csvCell(r.part), csvCell(r.material), String(r.qtyv), csvCell(r.unit), csvCell(r.notes)].join(","),
     ),
-  ].join("\n");
+  ].join("\r\n");
 
   const copy = async () => {
     try {
@@ -52,7 +62,7 @@ export default function PartsListBomBuilder() {
       <Panel>
         <PanelTitle>Bill of materials</PanelTitle>
         <div className="space-y-1.5">
-          <div className="grid grid-cols-[1.6fr_1.2fr_0.7fr_0.9fr_1fr_auto] gap-2 px-1">
+          <div className="hidden gap-2 px-1 sm:grid sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.9fr)_minmax(0,1fr)_auto]">
             {["Part", "Material", "Qty", "Unit", "Notes", ""].map((h, i) => (
               <span key={i} className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                 {h}
@@ -60,14 +70,14 @@ export default function PartsListBomBuilder() {
             ))}
           </div>
           {rows.map((r, i) => (
-            <div key={i} className="grid grid-cols-[1.6fr_1.2fr_0.7fr_0.9fr_1fr_auto] items-center gap-2">
+            <div key={i} className="grid grid-cols-2 items-center gap-2 rounded-lg border border-border p-2 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_minmax(0,0.9fr)_minmax(0,1fr)_auto] sm:border-0 sm:p-0">
               <input
                 data-testid={`in-part${i}`}
                 type="text"
                 value={r.part}
                 onChange={(e) => setCell(i, "part", e.target.value)}
                 placeholder="Part name"
-                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
               />
               <input
                 data-testid={`in-mat${i}`}
@@ -75,15 +85,17 @@ export default function PartsListBomBuilder() {
                 value={r.material}
                 onChange={(e) => setCell(i, "material", e.target.value)}
                 placeholder="Material"
-                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
               />
               <input
                 data-testid={`in-qty${i}`}
                 type="number"
+                aria-label={`Quantity, row ${i + 1}`}
+                placeholder="Qty"
                 inputMode="decimal"
                 value={r.qty}
                 onChange={(e) => setCell(i, "qty", e.target.value)}
-                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground outline-none focus:border-primary"
               />
               <input
                 data-testid={`in-unit${i}`}
@@ -91,7 +103,7 @@ export default function PartsListBomBuilder() {
                 value={r.unit}
                 onChange={(e) => setCell(i, "unit", e.target.value)}
                 placeholder="unit"
-                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
               />
               <input
                 data-testid={`in-notes${i}`}
@@ -99,7 +111,7 @@ export default function PartsListBomBuilder() {
                 value={r.notes}
                 onChange={(e) => setCell(i, "notes", e.target.value)}
                 placeholder="Notes"
-                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
+                className="min-w-0 w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary"
               />
               <button
                 type="button"
@@ -114,7 +126,7 @@ export default function PartsListBomBuilder() {
             </div>
           ))}
           <div className="flex gap-2 pt-1">
-            <Btn kind="ghost" testid="add-row" onClick={addRow}>+ Add row</Btn>
+            <Btn kind="ghost" testid="add-row" onClick={addRow} disabled={rows.length >= 200}>+ Add row</Btn>
             {rows.length > 1 && (
               <Btn kind="ghost" testid="rm-row" onClick={rmRow}>− Remove last</Btn>
             )}
@@ -134,10 +146,10 @@ export default function PartsListBomBuilder() {
         <PanelTitle>Totals & export</PanelTitle>
         <ResBox>
           <Res name="lines" label="Line items" value={String(lines.length)} />
-          <Res name="total" label="Total quantity" value={Number.isFinite(total) ? String(total) : "—"} />
+          <Res name="total" label="Quantity by unit" value={totals.size ? [...totals].map(([unit, qty]) => `${Number(engineeringNumber(qty, 8))}${unit ? ` ${unit}` : " (unit blank)"}`).join(", ") : "—"} />
         </ResBox>
         <div className="mt-3 flex items-center gap-2">
-          <Btn testid="copy-csv" onClick={copy}>Copy CSV</Btn>
+          <Btn testid="copy-csv" disabled={!canCopy} onClick={copy}>Copy CSV</Btn>
           {status && <span data-testid="res-status" className="text-xs text-muted-foreground">{status}</span>}
         </div>
         <div className="mt-3">
@@ -145,7 +157,7 @@ export default function PartsListBomBuilder() {
             data-testid="res-csv"
             className="max-h-64 overflow-auto rounded-xl border border-border bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground"
           >
-            {csv}
+            {canCopy ? csv : "Add a named item and correct any invalid quantities to generate CSV."}
           </pre>
         </div>
       </Panel>
