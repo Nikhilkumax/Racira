@@ -75,11 +75,13 @@ The summary is the one free paragraph, and the checks keep it honest: under sixt
 
 Because the resume is composed deterministically from the fields, the same entries always produce the same document, and correcting a date is a single edit. The builder invents nothing: no experience, no metric, no skill. What it adds is the order and the prompts, which is exactly the part a writer staring at a blank page tends to get wrong.
 
-Applicant tracking systems parse plain structure well, but they and recruiters have their own expectations — standard job titles, no tables, no columns — and this tool cannot see the destination. Treat the output as the master copy and retype it into the layout each application asks for. Keep dates consistent, spell out the months or leave them off, and check the contact line works.
+Applicant tracking systems and recruiters have their own requirements — standard job titles, no tables, no columns — and this tool cannot see the destination. Treat the output as the master copy and retype it into the layout each application asks for. Keep dates consistent, spell out the months or leave them off, and check the contact line works.
 
-Nothing is uploaded and nothing is stored beyond the tab, so a job hunt stays private. The checks are structural: they say what is missing, not what is impressive. Whether the experience fits the role is a judgement for the person reading it, and the page says so plainly.
+The page assembles the text in the current tab. Save a copy before leaving if you need the same resume later. The checks are structural: they say what is missing, not what is impressive. Whether the experience fits the role is a judgement for the person reading it, and the page says so plainly.
 
-The writer also keeps the document's shape visible in the word count, which matters because the reader's attention is the scarce resource. One page is the working norm for early and mid-career; a second page is earned by a decade of relevant work, not by more detail about the same roles. The check cannot tell how much space a line deserves, but it can show the number, and trimming the oldest entries to a bare title and date is the usual first cut when the count climbs. The builder writes every entry you give it, so the master copy can run longer than any single application; cut to one page from this draft rather than deleting the facts from it, and the same master will serve the next opening.`,
+The writer also keeps the document's shape visible in the word count, which matters because the reader's attention is the scarce resource. One page is the working norm for early and mid-career; a second page is earned by a decade of relevant work, not by more detail about the same roles. The check cannot tell how much space a line deserves, but it can show the number, and trimming the oldest entries to a bare title and date is the usual first cut when the count climbs. The builder writes every entry you give it, so the master copy can run longer than any single application; cut to one page from this draft rather than deleting the facts from it, and the same master will serve the next opening.
+
+Use a fictional candidate named Ari Rao and set the title to Catalog Assistant. In Experience, enter “Catalog Assistant | Cedar Library | 2024–2025 | Indexed 40 maps”. Add Cataloging to Skills. The generated resume includes the role, dates and “Indexed 40 maps” as the achievement. It counts one quantified achievement. Keep the three pipe separators in every experience line. The digits in a date field alone cannot satisfy the achievement check.`,
     howTo: [
       { step: "Fill in the header: name, title and contact." },
       { step: "Write a two-line summary in the sixty-word band." },
@@ -88,6 +90,7 @@ The writer also keeps the document's shape visible in the word count, which matt
       { step: "Read the checks for missing fields and unquantified achievements, then copy the resume." },
     ],
     whenToUse: `Use the resume writer to build the master copy of a resume that every application draws from. When the same facts need to become a letter, the {{cover-letter-builder|Cover Letter Builder}} carries the strongest of them into a sentence.\n\nBefore sending, a {{word-count-tool|Word Count Tool}} pass confirms the resume fits the length the employer asks for, and a {{redundancy-finder|Redundancy Finder}} pass catches the repeated verbs that make entries blur together.`,
+    privacy: "Contact details and work history are assembled in the current tab. Copy and Download include the parts you supplied. Reopening the tool starts with empty form fields.",
     faqs: [
       {
         q: "Does the resume writer produce a formatted, designed resume?",

@@ -7,3 +7,4 @@
 - Batch 2 will update guides in four groups of ten, pairing the published worked examples with assertions in `tests/writing/examples.mjs`. Production HTTP checks are pending. Visual checks are NOT VERIFIED.
 - Content group 1 covers `apostrophe-error-finder` through `email-subject-line-tester`. The static render gate checks 500 body words and rejects duplicate paragraphs and FAQs across tool guides.
 - Content group 2 covers `footnote-formatter` through `outline-builder`. The review also corrected the headline score denominator and made the HTML footnote export escape the body and link the references to their notes.
+- Content group 3 covers `overused-word-finder` through `rich-text-editor`. Readability now explains the actual six scores and the unsupported-script message, and Poetry Form Guide describes spelling-based rhyme groups.
