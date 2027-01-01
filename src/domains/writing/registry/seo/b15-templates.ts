@@ -27,7 +27,9 @@ Nothing is uploaded and nothing is stored beyond the tab. The letter is composed
 
 It helps to draft the specifics first, away from the letter, and ask of each one whether a stranger could check it. Numbers, names and outcomes survive that test; adjectives do not. Then assemble the letter, read it once aloud for rhythm, and check that the company named is the one you are actually writing to, which is the mistake the structural prompt catches most often.
 
-When there is genuinely no number to quote, name the thing itself: a system you kept running, a customer you kept, a document that is still in use. A named artifact is checkable too, and a letter that points at one gives the reader something to ask about, which is what an interview is for. The builder cannot tell which of your specifics is strongest, and it does not try, which keeps that judgement where it belongs.`,
+When there is genuinely no number to quote, name the thing itself: a system you kept running, a customer you kept, a document that is still in use. A named artifact is checkable too, and a letter that points at one gives the reader something to ask about, which is what an interview is for. The builder cannot tell which of your specifics is strongest, and it does not try, which keeps that judgement where it belongs.
+
+Try a fictional application for Catalog Assistant at Cedar Library. Set the name to Ari Rao, put “I indexed 40 maps.” in the specifics field, and enter “I can share a sample index.” as the closing. The generated letter brings the role and employer into its opening, includes that experience statement and closing, and signs Ari Rao. Keep each example of experience on its own line so you can see how the builder joins them.`,
     howTo: [
       { step: "Enter your name, the role and the company." },
       { step: "Add the specifics you would bring, one per line, with a number or a name in each." },
@@ -36,6 +38,7 @@ When there is genuinely no number to quote, name the thing itself: a system you 
       { step: "Work through the checks, then copy or download the letter." },
     ],
     whenToUse: `Use the cover letter builder when an application needs a letter and you want the structure right before you finesse the wording. The details you name here usually come from the {{resume-writer|Resume Writer}}, so build that first if the two documents need to agree.\n\nWhen a draft reads either too stiff or too casual for the employer, the {{formality-level-detector|Formality Level Detector}} measures the register, and the {{cliche-detector|Cliché Detector}} catches the phrases every other applicant is also using.`,
+    privacy: "Application fields stay in the open tab. Copying or downloading the assembled letter includes the facts and name you entered, so review the exported text before sharing it.",
     faqs: [
       {
         q: "Does the builder write the letter for me?",

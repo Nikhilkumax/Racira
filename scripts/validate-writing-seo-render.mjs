@@ -19,8 +19,7 @@
  *      same-category fallback until then);
  *   3. zero `<strong>/<b>/<em>/<mark>/<i>` and zero `**` anywhere in the
  *      rendered SEO body copy (bold lives only on headings + the FAQ question);
- *   4. the Privacy & Security section is present and byte-identical to the
- *      shared `PRIVACY_SECURITY_BLOCK`;
+ *   4. the Privacy & Security section renders the authored disclosure or the default;
  *   5. the rendered "What is …?" body sits in the 500-1000 word band;
  *   6. section 4 uses the repo-wide locked heading
  *      "When to use … vs related tools", with no unresolved link syntax.
@@ -40,6 +39,7 @@ import { createRequire } from "node:module";
 import ts from "typescript";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { JSDOM } from "jsdom";
 
 const ROOT = process.cwd();
 const nodeRequire = createRequire(import.meta.url);
@@ -111,7 +111,7 @@ function loadModule(file) {
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-const words = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
+const words = (s) => s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:['’‑-][\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu) || [];
 
 const decodeEntities = (s) =>
   s
@@ -129,6 +129,7 @@ const count = (haystack, re) => (haystack.match(re) || []).length;
 
 const failures = [];
 const rows = [];
+const paragraphs = new Map();
 const fail = (slug, msg) => failures.push(`${slug}: ${msg}`);
 
 const requireFull = process.argv.includes("--require-full");
@@ -235,7 +236,21 @@ for (const slug of slugs) {
   if (!/<h2[^>]*>\s*Privacy &amp; Security\s*<\/h2>/.test(seoHtml)) {
     fail(slug, "Privacy & Security heading missing");
   }
-  if (!seoText.includes(PRIVACY)) fail(slug, "Privacy & Security text is not the verbatim shared block");
+  const content = JSDOM.fragment(seoHtml);
+  const disclosure = [...content.querySelectorAll("h2")].find((heading) => heading.textContent === "Privacy & Security");
+  if (disclosure?.nextElementSibling?.textContent !== (seo.privacy ?? PRIVACY)) {
+    fail(slug, "Privacy & Security text differs from the tool disclosure");
+  }
+
+  for (const node of content.querySelectorAll(".seo-prose p, .seo-prose li, .seo-prose summary")) {
+    const paragraph = node.textContent;
+    if (paragraph === PRIVACY && !seo.privacy) continue;
+    const normalized = words(paragraph.normalize("NFKC").toLowerCase()).join(" ");
+    if (!normalized) continue;
+    const firstSlug = paragraphs.get(normalized);
+    if (firstSlug && firstSlug !== slug) fail(slug, `duplicate paragraph or FAQ from ${firstSlug}: ${paragraph.slice(0, 90)}`);
+    else paragraphs.set(normalized, slug);
+  }
 
   // 5. Rendered content word band — the copy between "What is …?" and "How to use …".
   const whatIdx = seoHtml.indexOf("<h2>What is");

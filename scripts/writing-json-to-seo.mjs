@@ -75,6 +75,8 @@ function toolToTs(tool) {
   lines.push(`    whenToUse:`);
   lines.push(indent(JSON.stringify(tool.whenToUse), "      ") + ",");
 
+  if (tool.privacy) lines.push(`    privacy: ${JSON.stringify(tool.privacy)},`);
+
   lines.push("    faqs: [");
   for (const faq of tool.faqs || []) {
     lines.push("      {");

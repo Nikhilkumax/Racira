@@ -19,7 +19,7 @@
  * The JSON source format (one array of tool objects) mirrors the locked flat
  * `ToolSeo` shape rendered by `src/components/shared/SeoContent.tsx`:
  *   { slug, keywords[], intro, content, howTo[] (string steps),
- *     whenToUse, faqs[{ q, a }] }
+ *     whenToUse, faqs[{ q, a }], privacy? }
  *
  * Checks, in order:
  *   - valid JSON array, required fields present, no unknown keys
@@ -29,7 +29,7 @@
  *     resolve to a LIVE registry slug, are not self-referential, never carry
  *     markup in the label, and name at least two different sibling tools
  *   - FAQ items are flat { q, a } objects — no `subHeading` nested in items,
- *     and no legacy `sections` / `privacy` keys (the Privacy & Security block is
+ *     and no legacy `sections` key (the Privacy & Security block is
  *     supplied verbatim by the renderer, never authored per tool)
  *   - content sits in the 500-1000 word band (build gate parity)
  *   - content has >= 2 blank-line paragraph breaks, no literal backslash
@@ -59,8 +59,8 @@ const REGISTRY = path.join("src", "domains", "writing", "registry.ts");
 /** Inline sibling-tool link: `{{slug|display text}}`. */
 const TOOL_LINK = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
 
-const ALLOWED_KEYS = ["slug", "keywords", "intro", "content", "howTo", "whenToUse", "faqs"];
-const FORBIDDEN_KEYS = ["sections", "subHeading", "privacy", "items", "text"];
+const ALLOWED_KEYS = ["slug", "keywords", "intro", "content", "howTo", "whenToUse", "faqs", "privacy"];
+const FORBIDDEN_KEYS = ["sections", "subHeading", "items", "text"];
 
 const words = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
 const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
@@ -171,7 +171,7 @@ for (const { file, tool } of allTools) {
     if (FORBIDDEN_KEYS.includes(key)) {
       errors.push(
         `${slug}: legacy key "${key}" — this domain authors the flat shape only ` +
-          `(privacy comes from the renderer, FAQs are flat { q, a })`,
+          `(FAQs are flat { q, a })`,
       );
     } else if (!ALLOWED_KEYS.includes(key)) {
       errors.push(`${slug}: unexpected key "${key}"`);
@@ -188,12 +188,16 @@ for (const { file, tool } of allTools) {
   if (!tool.intro || !tool.intro.trim()) errors.push(`${slug}: missing intro`);
   if (!tool.content || !tool.content.trim()) errors.push(`${slug}: missing content`);
   if (!tool.whenToUse || !tool.whenToUse.trim()) errors.push(`${slug}: missing whenToUse`);
+  if (tool.privacy !== undefined && (typeof tool.privacy !== "string" || !tool.privacy.trim())) {
+    errors.push(`${slug}: privacy must be non-empty plain text`);
+  }
 
   // ── no emphasis markup anywhere ────────────────────────────────────────────
   const allText = [
     tool.intro,
     tool.content,
     tool.whenToUse,
+    tool.privacy,
     ...(tool.keywords || []),
     ...(tool.howTo || []).map((h) => (typeof h === "string" ? h : h?.step)),
     ...(tool.faqs || []).flatMap((f) => [f?.q, f?.a]),
