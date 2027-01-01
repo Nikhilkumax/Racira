@@ -43,7 +43,7 @@ export default function HeadlineAnalyzer() {
           <p className="py-6 text-center text-sm text-muted-foreground">Type a headline — the score updates as you write.</p>
         ) : (
           <>
-            <HeroStat label="Score" value={analysis.score} testid="res-score" sub={`${analysis.grade} · out of 100`} />
+            <HeroStat label="Score" value={analysis.score} testid="res-score" sub={`${analysis.grade} · out of ${analysis.parts.reduce((total, part) => total + part.max, 0)}`} />
             <StatGrid>
               <Stat label="Words" value={analysis.wordCount} testid="res-words" />
               <Stat label="Power words" value={analysis.powerWords.length} testid="res-power" />
@@ -98,7 +98,7 @@ export default function HeadlineAnalyzer() {
         <PanelTitle>Scope and limits</PanelTitle>
         <div className="space-y-2">
           <Notice>
-            The score is a fixed rubric of habits, not a prediction. A headline can score 100 and still be the wrong
+            The score is a fixed rubric of habits, not a prediction. A headline can earn every point and still be the wrong
             headline for the piece, and a quiet one can score low and still be right for a serious story.
           </Notice>
           <Notice tone="warn">

@@ -267,8 +267,11 @@ export function renumberBody(
   analysis: FootnoteAnalysis,
   form: MarkerForm,
   numbering: NumberingStyle = "numeric",
+  format: "text" | "html" = "text",
 ): string {
   const byLabel = new Map(analysis.pairs.map((pair) => [pair.label, pair]));
+  const referenced = new Set<number>();
+  const literal = format === "html" ? escapeHtml : (text: string) => text;
   let out = "";
   let cursor = 0;
   for (const occurrence of analysis.occurrences) {
@@ -292,11 +295,16 @@ export function renumberBody(
       default:
         replacement = toSuperscript(label);
     }
-    out += body.slice(cursor, occurrence.index) + replacement;
+    if (format === "html") {
+      const id = referenced.has(pair.number) ? "" : ` id="fnref-${pair.number}"`;
+      replacement = `<a${id} href="#fn-${pair.number}">${escapeHtml(replacement)}</a>`;
+      referenced.add(pair.number);
+    }
+    out += literal(body.slice(cursor, occurrence.index)) + replacement;
     cursor = occurrence.end;
   }
-  out += body.slice(cursor);
-  return out;
+  out += literal(body.slice(cursor));
+  return format === "html" ? `<pre>${out}</pre>` : out;
 }
 
 /** Escape the five HTML-significant characters for the HTML note list. */

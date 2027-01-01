@@ -19,6 +19,14 @@ import {
   toSymbol,
 } from "./footnote.ts";
 
+test("HTML footnotes keep source markup literal and link both directions", () => {
+  const body = "Text <tag>^1 and again^1.";
+  const analysis = analyzeFootnotes(body, "1. Note & reference.");
+  const output = renumberBody(body, analysis, "bracket", "numeric", "html");
+  assert.equal(output, '<pre>Text &lt;tag&gt;<a id="fnref-1" href="#fn-1">[1]</a> and again<a href="#fn-1">[1]</a>.</pre>');
+  assert.match(renderNotes(analysis.pairs, "numeric", "html"), /id="fn-1">Note &amp; reference\. <a href="#fnref-1">/);
+});
+
 test("toAlpha: spreadsheet-style sequences", () => {
   assert.equal(toAlpha(1), "a");
   assert.equal(toAlpha(26), "z");

@@ -154,6 +154,17 @@ const scenario = {
     await mount(slug);
     assert.equal(field("Draft").value, "");
   },
+  async "footnote-formatter"() {
+    await input("notes-format", "html");
+    await input("body", "A river rose <em>today</em>.^1");
+    await settle();
+    await click(byId("copy-combined"));
+    const exported = JSDOM.fragment(clipboard.at(-1));
+    assert.equal(exported.querySelector("em"), null);
+    assert.equal(exported.querySelector("#fnref-1").getAttribute("href"), "#fn-1");
+    assert.equal(exported.querySelector("#fn-1 a").getAttribute("href"), "#fnref-1");
+    await exportResults();
+  },
   async "in-text-citation-builder"() {
     await click(byId("btn-reset"));
     assert.equal(field("title").value, "");

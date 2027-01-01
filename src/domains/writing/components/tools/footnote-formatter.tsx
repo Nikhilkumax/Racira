@@ -61,7 +61,8 @@ export default function FootnoteFormatter() {
     () => renderNotes(analysis.pairs, numbering, notesFormat),
     [analysis.pairs, numbering, notesFormat],
   );
-  const combined = notesText.trim().length > 0 ? `${renumbered}\n\n${renderedNotes}` : renumbered;
+  const outputBody = notesFormat === "html" ? renumberBody(debouncedBody, analysis, form, numbering, "html") : renumbered;
+  const combined = renderedNotes ? `${outputBody}\n\n${renderedNotes}` : outputBody;
 
   const extension = notesFormat === "html" ? "html" : notesFormat === "markdown" ? "md" : "txt";
   const mime = notesFormat === "html" ? "text/html;charset=utf-8" : "text/plain;charset=utf-8";

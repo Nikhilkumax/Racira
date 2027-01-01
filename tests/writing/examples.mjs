@@ -18,7 +18,7 @@ export const examples = {
   "document-diff-viewer": { inputs: { old: "red\nblue\n", new: "red\ngreen\n" }, results: { "res-added": "1", "res-removed": "1", "res-similarity": "33.3%", "res-patch": /-blue\n\+green/ } },
   "email-subject-line-tester": { inputs: { subject: "Project update for Friday" }, results: { "res-chars": "25", "res-words": "4", "res-spam": "0" } },
   "footnote-formatter": { inputs: { body: "A river rose.^1", notes: "1. Gauge log, 12 May." }, results: { "res-markers": "1", "res-notes": /Gauge log/ } },
-  "headline-analyzer": { inputs: { headline: "How to Label 12 Seed Trays" }, results: { "res-words": "6", "res-checks": /\S/ } },
+  "headline-analyzer": { inputs: { headline: "How to Label 12 Seed Trays" }, results: { "res-words": "6", "res-score": "50", body: /out of 90/ } },
   "homophone-confusion-detector": { inputs: { text: "Your going to like this." }, results: { "res-findings": "1", "res-findings-table": /you're/i } },
   "in-text-citation-builder": { inputs: { authors: "Chen, Mei", title: "River Records", year: "2024", pinpoint: "18" }, results: { "res-styles": "4", "res-apa7": /\(Chen, 2024, p\. 18\)/ } },
   "keyword-density-analyzer": { inputs: { text: "Cedar path cedar path cedar.", min: "2" }, results: { "res-words": "5", "res-top": "60.00%", "res-single": /cedar.*60\.00/i } },
