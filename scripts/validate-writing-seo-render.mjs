@@ -238,13 +238,13 @@ for (const slug of slugs) {
   }
   const content = JSDOM.fragment(seoHtml);
   const disclosure = [...content.querySelectorAll("h2")].find((heading) => heading.textContent === "Privacy & Security");
-  if (disclosure?.nextElementSibling?.textContent !== (seo.privacy ?? PRIVACY)) {
+  if (!seo.privacy || seo.privacy === PRIVACY) fail(slug, "missing tool-specific privacy disclosure");
+  if (disclosure?.nextElementSibling?.textContent !== seo.privacy) {
     fail(slug, "Privacy & Security text differs from the tool disclosure");
   }
 
   for (const node of content.querySelectorAll(".seo-prose p, .seo-prose li, .seo-prose summary")) {
     const paragraph = node.textContent;
-    if (paragraph === PRIVACY && !seo.privacy) continue;
     const normalized = words(paragraph.normalize("NFKC").toLowerCase()).join(" ");
     if (!normalized) continue;
     const firstSlug = paragraphs.get(normalized);

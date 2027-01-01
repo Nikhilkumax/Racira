@@ -103,7 +103,7 @@ export const categories: ToolCategory[] = [
   {
     name: "Summarization & Extraction",
     tools: [
-      mk("Text Summarizer", "Extract the most important sentences", NotepadText, true),
+      mk("Text Summarizer", "Rank and extract sentences from your text", NotepadText, true),
       mk("Key Points Extractor", "Rank the key points in a text", ClipboardList, true),
       mk("TL;DR Generator", "Build a short TL;DR from top sentences", LayoutPanelLeft, true),
       mk("Executive Summary Builder", "Extract a bottom line and findings", List, true),

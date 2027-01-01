@@ -30,7 +30,7 @@ export default function SocialPostCaptionBuilder() {
     [hashtagsText],
   );
   const draft = useMemo(() => buildSocialCaptions({ hook, body, hashtags, link }), [hook, body, hashtags, link]);
-  const hasParts = hook.trim().length > 0 || body.trim().length > 0;
+  const hasParts = Boolean(hook.trim() || body.trim() || hashtags.length || link.trim());
   const overCount = draft.captions.filter((caption) => caption.over).length;
 
   return (
@@ -55,9 +55,7 @@ export default function SocialPostCaptionBuilder() {
       </Panel>
 
       <Panel>
-        <PanelTitle right={hasParts ? <CopyButton text={draft.captions[0]?.caption ?? ""} testid="copy-caption-x" label="Copy X caption" /> : undefined}>
-          Captions by platform
-        </PanelTitle>
+        <PanelTitle>Captions by platform</PanelTitle>
         {!hasParts ? (
           <p className="py-6 text-center text-sm text-muted-foreground">
             Write the hook and the body — each platform&rsquo;s caption builds as you type.
@@ -78,7 +76,10 @@ export default function SocialPostCaptionBuilder() {
                       {caption.chars} / {caption.platform.limit} characters
                     </span>
                   </div>
-                  <p className="whitespace-pre-wrap text-xs text-muted-foreground">{caption.caption}</p>
+                  <p className="whitespace-pre-wrap break-words text-xs text-muted-foreground">{caption.caption}</p>
+                  <div className="mt-2">
+                    <CopyButton text={caption.caption} testid={`copy-caption-${caption.platform.id}`} label={`Copy ${caption.platform.label} caption`} />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -108,12 +109,11 @@ export default function SocialPostCaptionBuilder() {
         <PanelTitle>Scope and limits</PanelTitle>
         <div className="space-y-2">
           <Notice>
-            The builder arranges the same post for four platforms and measures each caption against the platform&rsquo;s
-            published limit and hashtag habits. It schedules nothing and posts nothing.
+            The builder arranges your text and checks each caption against its built-in character and hashtag thresholds.
+            Copy a caption to use it in the destination composer.
           </Notice>
           <Notice tone="warn">
-            Character limits and link behaviour change; the numbers here are the documented ones and worth re-checking
-            against the platform help before a campaign leans on them.
+            Character totals use UTF-16 code units. Destination composers can count characters, links and emoji differently.
           </Notice>
         </div>
       </Panel>

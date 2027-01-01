@@ -1,10 +1,8 @@
 /**
  * Social post caption builder: one hook, one body, one link and a hashtag list
- * rendered into captions for each platform, checked against the platform's
- * character limit and each network's small habits.
+ * rendered into captions and checked against fixed reference thresholds.
  *
- * The engine writes nothing; it arranges the same post for four audiences and
- * says where it will be cut off.
+ * The engine arranges the entered text and reports which thresholds it exceeds.
  */
 
 export interface SocialCaptionInput {
@@ -72,19 +70,19 @@ export function buildSocialCaptions(input: SocialCaptionInput): SocialCaptionDra
     if (caption.over) {
       checks.push({
         id: `over-${caption.platform.id}`,
-        message: `The ${caption.platform.label} caption runs ${caption.chars} characters; the limit is ${caption.platform.limit}.`,
+        message: `The ${caption.platform.label} caption runs ${caption.chars} characters, above this tool’s ${caption.platform.limit}-character threshold.`,
       });
     }
     if (!caption.platform.linkInCaption && link) {
       checks.push({
         id: `link-${caption.platform.id}`,
-        message: `${caption.platform.label} does not make caption links clickable; put the link in the bio or the first comment.`,
+        message: `Check the ${caption.platform.label} link before posting. The URL is still included as plain text.`,
       });
     }
     if (hashtags.length > caption.platform.hashtagCap) {
       checks.push({
         id: `tags-${caption.platform.id}`,
-        message: `${caption.platform.label} reads best with ${caption.platform.hashtagCap} hashtags or fewer; you have ${hashtags.length}.`,
+        message: `${caption.platform.label} exceeds this tool’s reference of ${caption.platform.hashtagCap} hashtags. You have ${hashtags.length}.`,
       });
     }
   }

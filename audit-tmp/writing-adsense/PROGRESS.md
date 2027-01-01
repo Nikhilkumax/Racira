@@ -8,3 +8,4 @@
 - Content group 1 covers `apostrophe-error-finder` through `email-subject-line-tester`. The static render gate checks 500 body words and rejects duplicate paragraphs and FAQs across tool guides.
 - Content group 2 covers `footnote-formatter` through `outline-builder`. The review also corrected the headline score denominator and made the HTML footnote export escape the body and link the references to their notes.
 - Content group 3 covers `overused-word-finder` through `rich-text-editor`. Readability now explains the actual six scores and the unsupported-script message, and Poetry Form Guide describes spelling-based rhyme groups.
+- Content group 4 covers `sentence-count-tool` through `writing-sprint-timer`. All 40 guides have tested examples and individual privacy disclosures. Social captions now provide a copy control for each destination.

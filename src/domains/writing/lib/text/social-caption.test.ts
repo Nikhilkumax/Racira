@@ -20,9 +20,10 @@ test("buildSocialCaptions renders the same post for four platforms", () => {
   }
 });
 
-test("buildSocialCaptions sends the link to the bio on Instagram", () => {
+test("buildSocialCaptions retains the Instagram link as text and prompts for review", () => {
   const draft = buildSocialCaptions(FULL);
   assert.deepEqual(draft.checks.map((check) => check.id), ["link-instagram"]);
+  assert.ok(draft.captions.find((caption) => caption.platform.id === "instagram")?.caption.includes(FULL.link));
 });
 
 test("buildSocialCaptions flags a caption past the platform limit", () => {

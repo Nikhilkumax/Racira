@@ -84,8 +84,8 @@ export default function WordCountTool() {
         </div>
         {raw.length > LARGE_INPUT && (
           <p className="mt-3 text-xs text-muted-foreground">
-            This is a very large document ({raw.length.toLocaleString("en-US")} characters). Counting is
-            still exact; results settle a moment after you stop typing.
+            This is a very large document ({raw.length.toLocaleString("en-US")} characters). The results can take
+            a moment to update after you stop typing.
           </p>
         )}
       </Panel>

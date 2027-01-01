@@ -97,8 +97,8 @@ export default function Index() {
         </div>
       </main>
 
-      <footer className="border-t border-border/70 py-8 text-center text-sm text-muted-foreground">
-        Built with care. {totalToolCount} writing tools, one home.
+      <footer className="border-t border-border/70 py-8 text-sm text-muted-foreground">
+        <div className="racira-page-container">{totalToolCount} writing tools</div>
       </footer>
     </div>
   );

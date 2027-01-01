@@ -33,8 +33,10 @@ export default function RootLayout({
           {children}
         </Providers>
         <footer className="border-t border-border/60 py-8">
-          <p className="mb-3 text-center text-xs text-muted-foreground">{copyrightLine(WRITING_SITE)}</p>
-          <LegalLinks />
+          <div className="racira-page-container">
+            <p className="mb-3 text-xs text-muted-foreground">{copyrightLine(WRITING_SITE)}</p>
+            <LegalLinks align="start" />
+          </div>
         </footer>
       </>
     
