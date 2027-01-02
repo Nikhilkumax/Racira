@@ -21,7 +21,7 @@ export const batchTwelveGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "Why is short-term debt subtracted from current liabilities?", answer: "It remains in total debt. Subtracting it from current liabilities before adjusting assets avoids counting the same debt both above and below the division." },
       { question: "Where do goodwill and similar assets go?", answer: "Include intangible balances that are part of total assets in the separate intangible field when those balances are excluded under the coverage definition." },
-      { question: "Is an asset coverage ratio the same as a liquidity measure?", answer: "No. It compares asset carrying values and debt. A cash forecast and maturity schedule are better suited to assessing whether payments can be met on a particular date." },
+      { question: "Is an asset coverage ratio the same as a liquidity measure?", answer: "Asset coverage compares carrying values with debt, while liquidity concerns the funds available to meet obligations when due. A cash forecast and maturity schedule are better suited to assessing whether payments can be met on a particular date." },
     ],
     sources: [{ name: "AccountingTools asset coverage ratio definition", url: "https://www.accountingtools.com/articles/asset-coverage-ratio-definition-and-usage.html" }],
   },
@@ -69,7 +69,7 @@ export const batchTwelveGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "Do unpaid vacation weeks go in the paid week count?", answer: "Use weeks covered by the stated compensation. If a week is unpaid under the planned schedule, exclude it from the paid weeks used to annualize the amount." },
       { question: "Can I estimate a full year from one bonus check?", answer: "Treat regular wages and one-time bonuses separately. Annualizing an exceptional pay period can greatly overstate recurring compensation. For a budget, use the base-pay result and add each anticipated bonus on the expected payment date." },
-      { question: "Can I compare an hourly and annual offer with this tool?", answer: "Yes. Estimate the annual amount for each on a comparable gross basis, including only the work hours and other amounts you expect to be paid." },
+      { question: "Can I compare an hourly and annual offer with this tool?", answer: "Compare an hourly offer and a salary by converting both to annual gross pay in separate runs, including only the work hours and other amounts you expect to be paid." },
     ],
   },
   "housing-ratio-calculator": {
@@ -91,7 +91,7 @@ export const batchTwelveGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Should I enter net income?", answer: "The housing ratio here uses gross income before taxes and deductions. Use net income for a separate cash-flow budget." },
-      { question: "Does the target apply equally to every mortgage?", answer: "No. The calculator compares against the value you supply. Lenders and loan programs may use different measures and consider factors beyond the ratio." },
+      { question: "Does the target apply equally to every mortgage?", answer: "The housing ratio calculator compares your costs with the threshold you enter for that mortgage scenario. Lenders and loan programs may use different measures and consider factors beyond the ratio." },
       { question: "What if my tax and insurance are paid outside the mortgage?", answer: "Include them once as monthly-equivalent costs if they are part of the housing measure you want to check. For managing cash, also set aside enough to meet their separate due dates, which may not coincide with the monthly loan payment." },
     ],
     sources: [{ name: "CFPB definition of debt-to-income ratio", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" }],
@@ -138,7 +138,7 @@ export const batchTwelveGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Should I enter all my payments under loan interest?", answer: "No. Use the interest portion only. Including repayment of principal alongside the change in vehicle value would mix cash flow with an ownership cost measure." },
+      { question: "Should I enter all my payments under loan interest?", answer: "Enter only the financing interest attributable to the period for which you calculate cost per mile. Including repayment of principal alongside the change in vehicle value would mix cash flow with an ownership cost measure." },
       { question: "Can I use litres and kilometres directly?", answer: "Convert distance, fuel economy and price to the stated US-gallon and mile basis before calculating. Mixing fuel units distorts both gallons and cost." },
       { question: "How can I compare annual mileage scenarios?", answer: "Run each scenario separately, changing ownership and operating assumptions when they actually change. Record the mileage and expense assumptions alongside the result. More driving can affect tire replacement dates and expected resale value in addition to fuel use." },
     ],

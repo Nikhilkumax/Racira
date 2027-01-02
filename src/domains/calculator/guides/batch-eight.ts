@@ -44,7 +44,7 @@ export const batchEightGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "What if my account currency is the base currency?", answer: "Convert from quote to account using that exchange rate. For an account denominated in the base currency, this can be the reciprocal of the applicable base-to-quote price." },
-      { question: "Do I need to enter a stop and target?", answer: "No. Use zero to omit either one. Profit or loss is still based on the entered entry and exit prices." },
+      { question: "Do I need to enter a stop and target?", answer: "Enter zero for any stop or target you want to omit from the forex scenario. Profit or loss is still based on the entered entry and exit prices." },
       { question: "Why is the account statement result different?", answer: "Verify the actual prices, the conversion used by the broker and separately booked financing or commission. This calculator shows gross price movement." },
     ],
     sources: [{ name: "OANDA explanation of realized profit and loss", url: "https://www.oanda.com/us-en/skills-and-insights/education/trading-strategies/building-strategies/what-is-realized-pl-understanding-profits-and-losses-in-investing/" }],
@@ -67,7 +67,7 @@ export const batchEightGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can the numerator be negative?", answer: "Yes. A sufficiently large operating loss gives negative earnings available and negative coverage when charges are positive. The dollar cushion shows the modeled shortfall in the same reporting currency." },
+      { question: "Can the numerator be negative?", answer: "In the fixed-charge coverage formula, a sufficiently large operating loss gives negative earnings available and negative coverage when charges are positive. The dollar cushion shows the modeled shortfall in the same reporting currency." },
       { question: "How do I compare quarters with annual debt service?", answer: "Use earnings and charges from the same period. If you need a trailing-year ratio, add the corresponding earnings and payments over that trailing year." },
       { question: "Is there a universal coverage ratio that qualifies a company?", answer: "Use the stated threshold and definition in the applicable agreement. The calculator displays the entered scenario without assigning a credit grade. A covenant can also specify testing dates and how to treat acquisitions or unusual expenses. Record both the definition and reporting date when presenting a compliance calculation." },
     ],
@@ -207,7 +207,7 @@ export const batchEightGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Where do I put a customer's upgrade?", answer: "Use expansion if the customer already belonged to the opening cohort. Put recurring revenue from accounts first added during the measured period in the new-business field." },
-      { question: "Can net retention exceed 100%?", answer: "Yes. Expansion among customers present at the start can exceed their cancellations and downgrades, even when new business is excluded." },
+      { question: "Can net retention exceed 100%?", answer: "Net retention exceeds 100% when expansion revenue from existing customers outweighs cancellations and downgrades in that cohort. Revenue from newly acquired customers stays outside this comparison." },
       { question: "Is the projected annualized figure a revenue forecast?", answer: "It repeats an assumed monthly percentage and annualizes the final monthly balance. Expected recognized revenue needs a separate forecast. For that forecast, consider renewal dates, contract start dates and the period over which services are delivered, along with expected changes in price and volume." },
     ],
     sources: [{ name: "Stripe explanation of annual recurring revenue", url: "https://stripe.com/resources/more/what-is-arr-and-how-do-you-calculate-it" }],
@@ -230,9 +230,9 @@ export const batchEightGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can I calculate glycemic index from the carbohydrates on a package?", answer: "No. A reported index comes from testing the food. Use the package to determine grams for the portion and a tested reference for the index." },
+      { question: "Can I calculate glycemic index from the carbohydrates on a package?", answer: "A glycemic index comes from testing the food. The carbohydrate quantity on a label alone cannot supply the index. Use the package to determine grams for the portion and a tested reference for the index." },
       { question: "Should I subtract fibre from the listed carbohydrate?", answer: "Check the labeling convention or composition source. Do not subtract it again if the listed amount already represents available carbohydrate." },
-      { question: "Can two portions with the same load have different index values?", answer: "Yes. The index and the carbohydrate amount are separate factors. A lower index with more available grams can produce the same calculated product. The figures also tell you nothing about differences in protein, fibre or other nutrients between the portions." },
+      { question: "Can two portions with the same load have different index values?", answer: "Glycemic index and available carbohydrate grams are separate factors in glycemic load, so equal loads can have different index values. A lower index with more available grams can produce the same calculated product. The figures also tell you nothing about differences in protein, fibre or other nutrients between the portions." },
     ],
     sources: [{ name: "University of Sydney Glycemic Index explanation of glycemic load", url: "https://glycemicindex.com/2021/11/what-do-we-mean-by-a-low-glycemic-load-diet/" }],
   },

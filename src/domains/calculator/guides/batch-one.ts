@@ -64,7 +64,7 @@ export const batchOneGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "What happens if ongoing costs exceed savings?", answer: "The result shows a negative net annual saving and no payback under those assumptions. Verify that recurring costs are annual and use the same rate basis as the benefits." },
-      { question: "May I enter a zero event cost?", answer: "Yes. Positive net savings imply immediate payback, while the return percentage is unavailable because its denominator is zero." },
+      { question: "May I enter a zero event cost?", answer: "A zero event budget and positive net savings imply immediate payback, while the return percentage is unavailable because its denominator is zero." },
     ],
   },
   "sird-epidemic-model-calculator": {
@@ -107,7 +107,7 @@ export const batchOneGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can the equivalent count include a fraction of a byte?", answer: "Yes. A continuous unit conversion can translate a fraction of a larger unit into a fractional byte. For an actual file, the byte count is an integer, so start with its reported byte count if exactness matters." },
+      { question: "Can the equivalent count include a fraction of a byte?", answer: "Converting a decimal quantity can translate a fraction of a larger unit into a fractional byte. For an actual file, the byte count is an integer, so start with its reported byte count if exactness matters." },
       { question: "Does the converter show how much space a file takes on a disk?", answer: "It expresses the size you entered in other units. A file system may allocate blocks larger than the data and reserve space for metadata. Check the allocated size reported by that file system when capacity planning depends on it." },
     ],
     sources: [{ name: "NIST guide to IEC binary prefixes", url: "https://physics.nist.gov/cuu/Units/binary.html" }],

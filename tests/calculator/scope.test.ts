@@ -48,3 +48,39 @@ test("reviewed guide prose clears 500 words without counting headings or referen
   assert.deepEqual(shortGuides, []);
   assert.ok(descriptions.size >= 22);
 });
+
+test("no guide sentence appears on three or more public Calculator pages", () => {
+  const segmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const pagesBySentence = new Map<string, Set<string>>();
+
+  for (const slug of CALCULATOR_ALLOWLIST) {
+    const guide = getCalculatorGuide(slug);
+    assert.ok(guide, `Missing guide for ${slug}`);
+    const headings = [
+      ...guide.sections.map(({ heading }) => heading),
+      ...guide.questions.map(({ question }) => question),
+    ];
+    const passages = [
+      guide.disclaimer ?? "",
+      ...guide.sections.flatMap(({ paragraphs }) => paragraphs),
+      ...guide.questions.map(({ answer }) => answer),
+      ...headings.filter(heading => /[.!?]$/.test(heading.trim())),
+    ];
+
+    for (const passage of passages) {
+      for (const { segment } of segmenter.segment(passage)) {
+        const sentence = segment.normalize("NFC").toLocaleLowerCase("en")
+          .replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
+        if (!sentence) continue;
+        const pages = pagesBySentence.get(sentence) ?? new Set<string>();
+        pages.add(slug);
+        pagesBySentence.set(sentence, pages);
+      }
+    }
+  }
+
+  const repeated = [...pagesBySentence]
+    .filter(([, pages]) => pages.size >= 3)
+    .map(([sentence, pages]) => `${JSON.stringify(sentence)} on ${[...pages].join(", ")}`);
+  assert.deepEqual(repeated, []);
+});

@@ -20,7 +20,7 @@ export const batchSixGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Do I enter fifty for a loan of ₹50 lakh?", answer: "Enter 5000000 rupees. A lakh is 100,000 rupees. The result may use a compact lakh display for large totals." },
-      { question: "Can I use this on the balance of an existing mortgage?", answer: "Yes. Use the remaining principal and the rate and term you want to model. Confirm the balance on the date your revised schedule would begin." },
+      { question: "Can I use this on the balance of an existing mortgage?", answer: "To estimate EMIs on an existing mortgage, enter the remaining principal and the rate and term you want to model. Confirm the balance on the date your revised schedule would begin." },
       { question: "Why can the total differ from multiplying the displayed EMI?", answer: "The schedule uses the calculated payment before display rounding and adjusts the final payment to the remaining balance. A lender may also round individual periods to its currency precision." },
     ],
   },
@@ -44,7 +44,7 @@ export const batchSixGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "What happens when maturity equals amortization?", answer: "The scheduled payments repay the entire balance and the additional balloon is zero, subject to the modeled final-payment adjustment." },
       { question: "Should I subtract the mortgage payment from net operating income?", answer: "Use operating income before debt service for this ratio. The calculator divides that figure by the payment-derived debt service separately." },
-      { question: "Can I enter negative net operating income?", answer: "Yes. Negative income gives negative coverage, showing that the property is running an operating loss before paying the loan." },
+      { question: "Can I enter negative net operating income?", answer: "Negative property operating income produces a negative debt service coverage ratio, showing that the property is running an operating loss before paying the loan." },
     ],
     sources: [{ name: "CFPB explanation of balloon payments", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-balloon-payment-when-is-one-allowed-en-104/" }],
   },
@@ -113,7 +113,7 @@ export const batchSixGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Is every two weeks the same as twice a month?", answer: "No. A two-week frequency uses 26 payments per modeled year. Twice per month usually produces 24. Pick the frequency used by the actual loan before comparing totals." },
+      { question: "Is every two weeks the same as twice a month?", answer: "The loan schedule counts 26 payments per modeled year for a two-week frequency. Twice per month usually produces 24. Pick the frequency used by the actual loan before comparing totals." },
       { question: "Why is the final payment different on a schedule?", answer: "The last payment is capped at remaining principal plus the period's interest. This keeps numerical rounding from leaving a negative balance." },
       { question: "Can I enter an extra amount each month here?", answer: "This calculator uses equal scheduled instalments. A separate amortization scenario with extra principal is suited to modeling accelerated repayment." },
     ],

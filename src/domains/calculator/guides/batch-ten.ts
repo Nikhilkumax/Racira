@@ -18,9 +18,9 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can I use a difference or ratio of one?", answer: "Yes. In arithmetic mode that increases the term by one each step. In geometric mode it repeats the first term, so the sum is count times the first term." },
+      { question: "Can I use a difference or ratio of one?", answer: "In an arithmetic sequence, a difference of one increases the term by one each step. In geometric mode it repeats the first term, so the sum is count times the first term." },
       { question: "Why does my table start at a different Fibonacci number?", answer: "Check whether it displays F0 as zero or starts at F1. This tool includes F0 as its first listed value." },
-      { question: "Does the sum include the last term?", answer: "Yes. The total covers the first through the requested last term, even when only a preview of the list is displayed." },
+      { question: "Does the sum include the last term?", answer: "The sequence sum covers the first through the requested last term, even when only a preview of the list is displayed." },
     ],
   },
   "root-calculator": {
@@ -42,7 +42,7 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "What does the letter i represent?", answer: "It denotes the imaginary unit, whose square is negative one. The imaginary component combines with the real component to describe the chosen complex root. The tool displays the two components separately when both are present." },
       { question: "Why is the odd root of a negative number shown as real?", answer: "An odd power of a negative real number is negative. The calculator uses that real solution for negative radicands and odd degrees." },
-      { question: "Is a negative degree the same as multiplying the root by minus one?", answer: "No. A negative degree takes the reciprocal. The real root at degree two for 16 is 4, while degree negative two gives one quarter." },
+      { question: "Is a negative degree the same as multiplying the root by minus one?", answer: "A negative root degree takes the reciprocal of the root at the corresponding positive degree. The real root at degree two for 16 is 4, while degree negative two gives one quarter." },
     ],
   },
   "acceleration-calculator": {
@@ -110,7 +110,7 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Does an MTBF of 200 hours mean a unit fails at hour 200?", answer: "No. It describes an estimated average under the specified observations and model. An individual failure can occur earlier or later." },
+      { question: "Does an MTBF of 200 hours mean a unit fails at hour 200?", answer: "An MTBF of 200 hours describes an estimated average under the specified observations and model. An individual failure can occur earlier or later." },
       { question: "Is ten hours with no failures equivalent to a thousand hours with no failures?", answer: "The observed counts are equal but exposure differs. Neither gives a finite point estimate from dividing exposure by zero. Report both quantities when comparing tests." },
       { question: "Is downtime the same as time in repair?", answer: "Only when the measured downtime consists of the stated restoration time. Waiting, logistics and other intervals may need separate treatment. Record which events the maintenance log captures. Counting only time with an active technician can understate the disruption to a user who is waiting for service to resume." },
     ],
@@ -135,7 +135,7 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Should I enter monetized playbacks or video views?", answer: "Match the denominator of the reported RPM you are entering. Using a more restricted count with a rate based on all eligible views understates the modeled amount." },
-      { question: "Does a zero RPM give a valid result?", answer: "Yes. No revenue per thousand matching views gives a zero estimate for any traffic volume." },
+      { question: "Does a zero RPM give a valid result?", answer: "Entering zero creator RPM gives a zero earnings estimate for any traffic volume." },
       { question: "Do 30-day figures match every calendar month?", answer: "They are uniform planning estimates. Multiply the daily result by the actual number of days or use daily traffic data when reconciling a particular calendar month." },
     ],
     sources: [{ name: "YouTube Help on revenue insights and RPM", url: "https://support.google.com/youtube/answer/9314357" }],
@@ -158,9 +158,9 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Should I multiply page RPM by impressions per page?", answer: "No. Page RPM already uses page views as its denominator. Use the separate click model if you want to reconsider the number of recorded ad impressions." },
+      { question: "Should I multiply page RPM by impressions per page?", answer: "Page RPM already uses page views as its denominator, so multiplying by impressions per page would count the page traffic on the wrong basis. Use the separate click model if you want to reconsider the number of recorded ad impressions." },
       { question: "What if some pages have zero recorded impressions?", answer: "Include those page views in the denominator if the report does. The reported average impressions per page will reflect them." },
-      { question: "Is the revenue estimate the amount a platform guarantees?", answer: "No. It is the arithmetic result from the supplied traffic and earnings assumptions. Check the relevant account report for actual earnings. When making a cash plan, consider payment timing separately from the estimate of revenue earned each day." },
+      { question: "Is the revenue estimate the amount a platform guarantees?", answer: "The revenue estimate follows from your traffic and earnings assumptions. It represents a scenario without a guaranteed payout. Check the relevant account report for actual earnings. When making a cash plan, consider payment timing separately from the estimate of revenue earned each day." },
     ],
     sources: [{ name: "Google AdSense Help definition of page RPM", url: "https://support.google.com/adsense/answer/112030" }],
   },
@@ -184,7 +184,7 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "Does markup on a zero cost produce a price?", answer: "This model requires positive cost when applying a markup target. A zero cost cannot provide a meaningful denominator for the markup percentage." },
       { question: "Is margin added on top of cost?", answer: "The target margin is a proportion of final revenue. Use the cost-and-margin mode to solve for a price with that proportion." },
-      { question: "Can I compare a discount scenario?", answer: "Yes. Enter the reduced sales amount and the corresponding cost. Confirm whether the reduced revenue figure already includes the discount. If a discount attracts more units, account for the resulting volume separately before comparing the total profit." },
+      { question: "Can I compare a discount scenario?", answer: "To see how a discount changes gross margin, enter the reduced sales amount and the corresponding cost. Confirm whether the reduced revenue figure already includes the discount. If a discount attracts more units, account for the resulting volume separately before comparing the total profit." },
     ],
   },
   "inflation-adjusted-return-calculator": {
@@ -228,7 +228,7 @@ export const batchTenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can I use fewer than 52 paid weeks?", answer: "Yes. Enter the number of paid weeks covered by the annual amount, including a fractional week if the total paid hours are known." },
+      { question: "Can I use fewer than 52 paid weeks?", answer: "For a part-year schedule, enter the number of paid weeks covered by the annual amount, including a fractional week if the total paid hours are known." },
       { question: "Why does the hourly equivalent rise if I reduce the hours?", answer: "The same annual compensation is divided by fewer paid hours. The change describes a different schedule assumption, rather than additional dollars paid." },
       { question: "Can I use the average monthly result to forecast my next payslip?", answer: "It averages gross annual pay across twelve months. Use the actual pay-period schedule and payroll deductions to estimate a particular deposit. A month containing three biweekly paydays, for instance, can have a different cash total from a month with two." },
     ],

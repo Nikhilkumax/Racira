@@ -44,7 +44,7 @@ export const batchNineGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "What happens if I enter a MET value of one?", answer: "The result includes standardized resting energy for the duration. The above-rest estimate is zero because the modeled activity costs the same as rest." },
-      { question: "Can I enter a known MET that is different from the preset?", answer: "Yes. Choose the custom mode and enter the reference value. Use the duration for activity at the corresponding intensity." },
+      { question: "Can I enter a known MET that is different from the preset?", answer: "To use a measured or published MET value, choose custom mode and enter that value. Use the duration for activity at the corresponding intensity." },
       { question: "Why does zero activity time give zero energy?", answer: "The formula measures a selected interval. An interval of zero minutes contains no accumulated activity or resting energy in this model. The per-minute figure still describes the energy rate you would expect for an interval spent at the specified intensity, using the same mass and reference." },
     ],
     sources: [
@@ -97,8 +97,8 @@ export const batchNineGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Is a BMI equal to 25 in the healthy-weight category?", answer: "No. The CDC healthy-weight category is below 25. An exact value of 25 begins the overweight BMI category." },
-      { question: "Do all adults with the same BMI have the same body composition?", answer: "No. Different proportions of muscle, fat and other tissues can produce the same relationship between mass and height." },
+      { question: "Is a BMI equal to 25 in the healthy-weight category?", answer: "The CDC adult healthy-weight category ends just below a BMI of 25. An exact value of 25 begins the overweight BMI category." },
+      { question: "Do all adults with the same BMI have the same body composition?", answer: "Adults with the same BMI can have different body compositions. Different proportions of muscle, fat and other tissues can produce the same relationship between mass and height." },
       { question: "Can I use the displayed band as a treatment goal?", answer: "The band reflects a general screening convention. A qualified clinician can help identify appropriate goals and explain which measures matter in your circumstances." },
       { question: "Why does the mass range change when height changes?", answer: "The range is obtained by multiplying the boundaries by squared height. Taller adults therefore have higher mass boundaries under the same BMI definitions. Verify the height measurement before comparing with an earlier calculation, since entering centimetres in place of a value measured in inches would make the thresholds inconsistent." },
     ],
@@ -143,7 +143,7 @@ export const batchNineGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Does a converted angle wrap after a full turn?", answer: "No. The converter preserves the entered rotation across multiple revolutions, including a negative rotation in the opposite direction." },
+      { question: "Does a converted angle wrap after a full turn?", answer: "The angle converter preserves the entire entered rotation across multiple revolutions, including a negative rotation in the opposite direction." },
       { question: "How many arcseconds are in one degree?", answer: "One degree contains 60 arcminutes, each containing 60 arcseconds, so there are 3,600 arcseconds in a degree. This conversion keeps whole-degree values intact and lets you convert small angular separations without first rounding them to a fraction of a degree." },
       { question: "Can I paste a degree-minute-second expression directly?", answer: "Convert it to decimal degrees first or enter the corresponding number of arcseconds. The field expects a single numeric value with a selected unit." },
     ],
@@ -166,8 +166,8 @@ export const batchNineGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can I use a negative observation or mean?", answer: "Yes. Use the recorded signs and a positive standard deviation. The subtraction evaluates the observation relative to the reference mean." },
-      { question: "Does a z-score of two imply the same rank in every data set?", answer: "No. A z-score describes distance in standard deviations. Its percentile depends on the distribution of the reference values." },
+      { question: "Can I use a negative observation or mean?", answer: "Enter negative observations or means with their original signs and supply a positive standard deviation. The subtraction evaluates the observation relative to the reference mean." },
+      { question: "Does a z-score of two imply the same rank in every data set?", answer: "A z-score of two describes a distance of two standard deviations above the mean. Its percentile depends on the distribution of the reference values." },
       { question: "What happens at the mean?", answer: "The z-score is zero. The normal model places half the distribution on either side and gives a two-tail probability of one." },
       { question: "What does a small normal-tail estimate mean?", answer: "It indicates that observations that far out are unusual under the supplied mean, standard deviation and normal assumption. It is not the probability that the observation was measured incorrectly. Another reference group or a distribution with heavier tails could give a different estimate." },
     ],

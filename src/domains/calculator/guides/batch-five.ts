@@ -217,7 +217,7 @@ export const batchFiveGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "What if the boat, motor and trailer are financed together?", answer: "Enter the price of the package on the agreement. If taxable and financed amounts differ, reconcile the dealer's itemized figures before using the estimate to compare offers." },
       { question: "Does putting down more cash reduce tax in this calculation?", answer: "The calculator applies tax to the selected price basis. Increasing cash down reduces what is financed while the modeled tax stays the same." },
-      { question: "Can I use the tool to model a full cash purchase?", answer: "Yes. Set the cash down payment to the entire amount due after any trade credit, tax and fees. The monthly loan payment then becomes zero." },
+      { question: "Can I use the tool to model a full cash purchase?", answer: "For a cash purchase, set the down payment to the entire amount due after any trade credit, tax and fees. The monthly loan payment then becomes zero." },
     ],
     sources: [{ name: "CFPB explanation of fixed monthly amortization", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/" }],
   },

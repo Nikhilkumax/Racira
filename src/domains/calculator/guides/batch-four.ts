@@ -19,7 +19,7 @@ export const batchFourGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Should I count each API endpoint separately?", answer: "Classify the user-recognizable elementary processes under the counting rules. Several endpoints can support the same process, and one endpoint can support different processes. Use their functional behavior to decide." },
-      { question: "Can I calculate points without entering a labor rate?", answer: "Yes. The five count rows determine the points. Entering a positive productivity rate adds an effort estimate. Enter a loaded cost if you also want to price that effort." },
+      { question: "Can I calculate points without entering a labor rate?", answer: "The five function-count rows determine the points without a labor rate. Entering a positive productivity rate adds an effort estimate. Enter a loaded cost if you also want to price that effort." },
       { question: "How should I document a revised count?", answer: "Keep the earlier scope, version and count. Record what changed and the classification decision for each affected process or file, especially when different reviewers need to reproduce the total." },
     ],
     sources: [

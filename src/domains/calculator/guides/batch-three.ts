@@ -20,7 +20,7 @@ export const batchThreeGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "What if customers pay the return postage?", answer: "Enter zero for carrier postage if you pay nothing for the label. If you subsidize part of the label, enter only your own share. The remaining fields still capture the receiving work and loss of value." },
-      { question: "Can I use a loss percentage with an open-box markdown?", answer: "Yes. If your starting amount is $80 and you expect $60 in recoverable value on the same basis, the lost value is $20. Use 25% as the model input." },
+      { question: "Can I use a loss percentage with an open-box markdown?", answer: "An open-box markdown can be expressed as a loss percentage. If your starting amount is $80 and you expect $60 in recoverable value on the same basis, the lost value is $20. Use 25% as the model input." },
     ],
   },
   "rv-loan-payment-calculator": {
@@ -85,7 +85,7 @@ export const batchThreeGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Will the tool accept a zero interest rate?", answer: "Yes. Even with zero interest, a recurring fee consumes part of each payment. With both interest and fees at zero, the fixed payment reduces the principal by its face amount until the balance is cleared." },
+      { question: "Will the tool accept a zero interest rate?", answer: "In a zero-interest payoff, a recurring fee still consumes part of each payment. With both interest and fees at zero, the fixed payment reduces the principal by its face amount until the balance is cleared." },
       { question: "Why do the percentage strategies start at different payments?", answer: "The payment is calculated as the selected share of the current opening balance, subject to the same $25 floor. A lower balance can cause the next month's required payment to fall." },
     ],
   },
@@ -108,7 +108,7 @@ export const batchThreeGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Why is the break-even unavailable on some quotes?", answer: "The scheduled payment difference must be positive and large enough to recover the charge within the modeled term. You can still compare the cost at your chosen horizon when the calculation finds no scheduled cash-flow break-even." },
-      { question: "Can I use a fractional point?", answer: "Yes. Half a point costs half of one percent of the loan amount. Enter 0.5 and use the loan principal from the same quote." },
+      { question: "Can I use a fractional point?", answer: "The points field accepts decimals. Half a point costs half of one percent of the loan amount. Enter 0.5 and use the loan principal from the same quote." },
     ],
     sources: [{ name: "Consumer Financial Protection Bureau, discount points and lender credits", url: "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/" }],
   },

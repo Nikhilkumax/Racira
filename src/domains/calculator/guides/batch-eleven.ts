@@ -21,7 +21,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "What if I only know electrical input wattage?", answer: "Look for the cooking output in the manual or specifications. Electrical input is not interchangeable with the output figure used in the equation. Check the exact model number, since ovens with similar names can have different rated cooking power." },
       { question: "Should I scale the standing time by wattage?", answer: "Use the recipe or manufacturer's standing-time directions. This conversion applies to the modeled interval during which the microwave supplies energy." },
-      { question: "Can I use zero for the original time?", answer: "Yes. An interval of zero seconds supplies zero modeled energy, so the equivalent interval is also zero." },
+      { question: "Can I use zero for the original time?", answer: "A microwave interval of zero seconds supplies zero modeled energy, so the equivalent interval is also zero." },
     ],
     sources: [{ name: "USDA guidance on microwave oven wattage", url: "https://ask.fsis.usda.gov/article/how-do-you-determine-the-wattage-of-your-microwave-oven" }],
   },
@@ -43,7 +43,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Should I add a financed acquisition fee to upfront cash?", answer: "No. Put it in financed fees or in upfront cash fees according to how the contract collects it. Including it in both fields duplicates the charge." },
+      { question: "Should I add a financed acquisition fee to upfront cash?", answer: "Record the acquisition fee in financed fees if it is rolled into the lease, or in upfront cash fees if it is paid at signing. Including it in both fields duplicates the charge." },
       { question: "What if the adjusted price falls below residual?", answer: "Check the quote and the inputs. This calculator expects a non-negative depreciation component, consistent with the payment breakdown it models." },
       { question: "Why does residual use a separate price input?", answer: "The quoted residual may be a percentage of the lender's MSRP basis while payments use discounted negotiated capitalized cost." },
     ],
@@ -67,7 +67,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can I model just one extra principal payment?", answer: "Yes. Enter zero for the recurring extra, then enter the one-time amount and a month within the remaining term." },
+      { question: "Can I model just one extra principal payment?", answer: "For a single extra principal payment, enter zero for the recurring extra and specify the one-time amount and a month within the remaining term." },
       { question: "Does an extra payment lower the required monthly installment?", answer: "The calculator keeps the scheduled payment constant and models earlier payoff. A lender may have a separate recast procedure for changing the payment." },
       { question: "What if my last payment is smaller than planned?", answer: "The model caps it at remaining principal and that month's interest. The previous full payments remain in the schedule. The lender's payoff quote confirms the amount needed for an actual final payment." },
     ],
@@ -117,7 +117,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "Why is the annual loan figure not twelve times my payment?", answer: "If fewer than twelve installments remain, only those installments are included. After the loan ends, there are no further scheduled payments in the model." },
       { question: "Where do I include the cash down payment?", answer: "The form models cash outlay going forward. When budgeting acquisition as well, add any down payment and closing charges separately." },
-      { question: "Can I budget for a car I have already paid off?", answer: "Yes. Enter zero remaining payments and use the expected operating charges. The result will reflect those amounts without a loan payment. Include any anticipated age-related repairs in the appropriate annual budget line." },
+      { question: "Can I budget for a car I have already paid off?", answer: "For a paid-off car, enter zero remaining payments and fill in the expected operating charges for the coming year. The result will reflect those amounts without a loan payment. Include any anticipated age-related repairs in the appropriate annual budget line." },
     ],
   },
   "total-cost-of-ownership-calculator": {
@@ -139,7 +139,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Does a larger down payment count as more ownership cost?", answer: "It changes cash paid upfront and the amount borrowed. The ownership calculation uses the purchase price once and includes only interest from the loan payments." },
-      { question: "Can the resale price be above the purchase price?", answer: "Yes. The calculator shows a gain rather than a loss in vehicle value. Review the assumptions and any selling costs before relying on that scenario." },
+      { question: "Can the resale price be above the purchase price?", answer: "A resale price above the purchase price appears as a gain in the ownership cost calculation. Review the assumptions and any selling costs before relying on that scenario." },
       { question: "What happens if I drive zero miles?", answer: "The tool still counts purchase, interest and operating items that may apply. It reports no per-mile cost because no mileage is available as a divisor." },
     ],
   },
@@ -185,7 +185,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Does my monthly loan budget include insurance?", answer: "Enter only the part available for the loan payment. Allow for insurance and other operating expenses separately when setting that figure." },
-      { question: "Can I check an all-cash purchase?", answer: "Yes. Enter zero for the loan payment and enough cash down to cover the deal. The estimate then depends on cash, trade, fees and tax." },
+      { question: "Can I check an all-cash purchase?", answer: "For an all-cash deal, enter zero for the loan payment and the cash down payment you can put toward the purchase. The estimate then depends on cash, trade, fees and tax." },
       { question: "Why does an underwater trade lower the ceiling?", answer: "The payoff exceeds the trade allowance. The shortfall uses some of the funds that otherwise would go toward the replacement vehicle." },
     ],
     sources: [{ name: "CFPB guidance on auto loan affordability", url: "https://www.consumerfinance.gov/ask-cfpb/how-much-can-i-afford-to-borrow-for-a-car-or-auto-loan-en-751/" }],
@@ -209,7 +209,7 @@ export const batchElevenGuides: Record<string, CalculatorGuide> = {
     questions: [
       { question: "Why did my school's total differ slightly from this result?", answer: "The registrar may use course-by-course rounding or an equivalency policy. Keep the exact conversion for planning and follow the total awarded on the official record." },
       { question: "What if I want only a unit conversion?", answer: "Leave the additional semester amount at zero and set the goal to zero. The tool still shows the converted credits without a target percentage. Enter the original transcript amount in the starting unit." },
-      { question: "Can the displayed share exceed 100%?", answer: "Yes. The combined credit count may exceed the entered goal. That result is a credit comparison and does not determine whether the degree is complete. An institution can award extra elective credits while still requiring coursework in specific subjects or levels." },
+      { question: "Can the displayed share exceed 100%?", answer: "The percentage exceeds 100% when the combined credit count is higher than the entered goal. That result is a credit comparison and does not determine whether the degree is complete. An institution can award extra elective credits while still requiring coursework in specific subjects or levels." },
     ],
     sources: [{ name: "Great Falls College MSU credit conversion reference", url: "https://catalog.gfcmsu.edu/student-services/academic-information/quarter-semester-credit-conversion/" }],
   },

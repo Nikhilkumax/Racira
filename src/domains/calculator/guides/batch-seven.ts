@@ -20,7 +20,7 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Is beta of 1.2 the same as 120% volatility?", answer: "Beta measures sensitivity to the chosen market. Total volatility also depends on risk unrelated to that market. They answer different questions." },
-      { question: "Can I enter a negative market premium?", answer: "Yes. The model uses the difference between your two rate assumptions. A negative premium is worth reviewing for horizon, currency and benchmark consistency." },
+      { question: "Can I enter a negative market premium?", answer: "CAPM accepts a negative premium when the expected market rate is below the risk-free rate. A negative premium is worth reviewing for horizon, currency and benchmark consistency." },
       { question: "Does the result predict next year's return?", answer: "It is an estimate from your assumptions. An asset can earn much more or less than the result over any particular period." },
     ],
     sources: [{ name: "OpenStax explanation of CAPM", url: "https://openstax.org/books/principles-finance/pages/15-3-the-capital-asset-pricing-model-capm" }],
@@ -43,9 +43,9 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Does the coupon change when I enter a higher call price?", answer: "No. The coupon is calculated from face value. The call price affects only the redemption cash flow for that date." },
+      { question: "Does the coupon change when I enter a higher call price?", answer: "The coupon is calculated from face value and stays the same when the call price changes. The call price affects only the redemption cash flow for that date." },
       { question: "How should I enter one semiannual period?", answer: "Use 0.5 years with semiannual frequency. The model then treats the next coupon and redemption as occurring together." },
-      { question: "Can yield to call be negative?", answer: "Yes. A price above the sum of the undiscounted call proceeds and coupons produces a negative yield under that scenario." },
+      { question: "Can yield to call be negative?", answer: "A bond purchase price above the sum of the undiscounted call proceeds and coupons produces a negative yield under that scenario." },
     ],
     sources: [{ name: "FINRA discussion of bond yields", url: "https://www.finra.org/sites/default/files/NoticeDocument/p013616.pdf#page=13" }],
   },
@@ -91,7 +91,7 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
       ] },
     ],
     questions: [
-      { question: "Can CAGR measure a decline?", answer: "Yes. An ending value between zero and the starting value gives a negative CAGR, and a complete loss of ending value gives −100%." },
+      { question: "Can CAGR measure a decline?", answer: "CAGR represents a decline as a negative annualized rate. An ending value between zero and the starting value gives a negative CAGR, and a complete loss of ending value gives −100%." },
       { question: "What does a zero rate mean for a future-value estimate?", answer: "It leaves the starting value unchanged. In time-to-target mode a zero rate cannot reach a different value." },
       { question: "Why do I need a positive starting value?", answer: "The calculation measures an end or target relative to the starting amount. A zero or negative base does not support the percentage growth model used here." },
     ],
@@ -139,7 +139,7 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "What if I do not have an appraisal?", answer: "Enter zero for appraisal. The loan-to-cost and cap calculations still use project cost. Loan-to-value requires a separate valuation. A purchase contract alone may not establish what the lender considers the qualifying value." },
-      { question: "Can I model a project without borrowing?", answer: "Yes. A zero loan gives a zero loan-to-cost ratio and leaves the full entered cost to be raised from cash or other funding." },
+      { question: "Can I model a project without borrowing?", answer: "For a project funded without borrowing, a zero loan gives a zero loan-to-cost ratio and leaves the full entered cost to be raised from cash or other funding." },
       { question: "Why would a ratio exceed 100%?", answer: "The entered loan is above the entered eligible budget. Review the components and currency in both fields before treating it as a financed amount above cost." },
     ],
   },
@@ -186,7 +186,7 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Why is the modeled cost rate higher than the contract rate?", answer: "A withheld fee lowers what you receive and leaves the scheduled payments tied to the gross balance. The cost-rate calculation uses the lower initial proceeds." },
-      { question: "Can available cash be negative?", answer: "Yes. A negative figure describes a period when operating funds are insufficient before this loan payment, giving negative modeled coverage." },
+      { question: "Can available cash be negative?", answer: "Negative cash available for debt service describes a period when operating funds are insufficient before this loan payment, giving negative modeled coverage." },
       { question: "Is this the lender's official APR disclosure?", answer: "The tool gives an annualized cost rate for the entered regular payment flows. The contract and any applicable disclosures control actual fees and billing." },
     ],
   },
@@ -209,7 +209,7 @@ export const batchSevenGuides: Record<string, CalculatorGuide> = {
     ],
     questions: [
       { question: "Why would deducted and upfront fees require the same total cash?", answer: "You either pay the fee directly or replace the portion withheld from purchase proceeds. The modeled cash total captures both ways of settling the same fee." },
-      { question: "Can I use zero for the origination fee?", answer: "Yes. All three modes give the same balance and cash requirement when there is no fee to pay, finance or withhold." },
+      { question: "Can I use zero for the origination fee?", answer: "With a zero origination fee, all three modes give the same balance and cash requirement when there is no fee to pay, finance or withhold." },
       { question: "Do other closing costs enter the loan?", answer: "The model treats that field as cash at closing. If the agreement finances other charges, obtain the lender's itemized loan amount separately." },
     ],
   },
