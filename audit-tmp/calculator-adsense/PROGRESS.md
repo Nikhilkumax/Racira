@@ -21,10 +21,27 @@ All hidden implementations and their registry entries were retained. The Calcula
 
 Verification files next to this log: `build-batch-one.log`, `sitemap-batch-one.log`, `types-batch-one.log`, `http-batch-one.json`. The production build and existing pre/post hooks passed. The production HTTP audit found 113 public tool routes and 113 calculator sitemap entries, 11,791 hidden registry paths returning 404, matching search and one H1 on each of the six audited routes. Guide counts are rendered prose paragraphs, including FAQs and where applicable the disclaimer, excluding headings, reference links and widget text. The 25 focused unit/scope/advertising tests passed. The final repunit large-exponent guard and metered input cap were unit-tested after this build and must be included in the next production build.
 
+## Batch 2 (original entries 11–20)
+
+Batch 1 commit: `c250a54b`. Batch 2 has seven updated tools and three demotions. All 33 focused tests passed, including the new known answers. Production verification is in progress.
+
+| Slug | Status | Change or reason |
+|---|---|---|
+| ddp-vs-exw-cost-comparison-calculator | FIXED | Compared integer-cent totals, handled ties and zero denominators, and removed unsupported claims about supplier margins. |
+| calorie-calculator | FIXED | Kept the Mifflin–St Jeor adult energy calculation and named activity assumptions. Removed prescriptive hydration, diet and weight-change figures that the model could not establish. |
+| trade-in-value-calculator | HIDDEN | Fixed dealer margin adjustments and a forced $500 floor had no valuation basis. Tax savings were applied to the entire estimated trade-in without establishing a lawful taxable credit. |
+| hours-calculator | FIXED | Corrected identical times, invalid unpaid breaks and shift rounding. |
+| gpa-calculator | FIXED | Validated grade points and credit weights, removed the unrelated percentage thresholds and stopped rounding intermediate results. |
+| shipping-insurance-cost-calculator | HIDDEN | Generic surcharges and one shared FedEx/UPS rate could not be reconciled with carrier-specific fee schedules. FedEx declared value is a liability limit, which the old calculator treated as insurance. |
+| pmi-calculator | FIXED | Preserved the widget layout and corrected financed fees, recurring premiums, early payoff and quote comparison. Replaced the unsourced conventional rate table with a labeled example or quote. Linked primary sources with effective dates. |
+| cycling-calories-calculator | FIXED | Used 2024 Adult Compendium activities and exact mass conversion. Showed total and above-rest energy without inferring a distance. |
+| aws-s3-cost-calculator | HIDDEN | A 10 GB transfer allowance disagreed with AWS's 100 GB aggregate offer. The implementation reused one request rate across storage classes and could not substantiate Intelligent-Tiering, archive and lifecycle combinations. |
+| basketball-shooting-percentage-calculator | FIXED | Counted the third point only once, checked subset consistency, showed undefined rates, and accepted custom references including zero. |
+
 ## Resume
 
-Batch 2 begins at `ddp-vs-exw-cost-comparison-calculator` (original entry 11) and ends at `basketball-shooting-percentage-calculator` (entry 20). Read-only review of those components has begun. Check shipping and AWS dated prices against actual carrier and AWS schedules. Check PMI assumptions against the Homeowners Protection Act, FHA Mortgagee Letter 2023-05, VA and USDA documentation. The prior calculations use unsourced margin estimates for trade-ins and combine materially different shipping insurance and liability schedules.
+Batch 3 starts at `returns-processing-cost-calculator` (original entry 21) and ends at `car-performance060-calculator` (entry 30). The original sources have been inspected. Test amortization with a zero rate, a capped final payment and comparison against a baseline. Inspect `src/lib/auto/autoFinance.ts` for the ownership-cost algorithm. The current tax estimator and alternator and acceleration presets still require independent verification.
 
 After each batch, add known answers, original server-rendered guides and an audit commit, then update this log. Rebuild with `npm run build` and verify with `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body` and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Next adds its custom build output to tsconfig during build. Remove only that generated entry from the working file afterward without staging it. The build output and logs stay local.
 
-Outstanding across the project: formula, interaction and guide checks for batches 2–12, with per-tool 375px CSS review. AdSense account approval, actual ad serving and pointer/device interaction were not verified. A release operator would configure a real responsive manual unit and keep Auto ads disabled on Calculator paths after publishing the Google consent message.
+Outstanding across the project: formula, interaction and guide checks for batches 3–12, with per-tool 375px CSS review. AdSense account approval, actual ad serving and pointer/device interaction were not verified. A release operator would configure a real responsive manual unit and keep Auto ads disabled on Calculator paths after publishing the Google consent message.

@@ -8,7 +8,6 @@ import CalculatorSkeleton from "@/domains/calculator/components/ui/CalculatorSke
 const components: Record<string, ComponentType> = {
   "ssd-tbw-calculator": dynamic(() => import("@/domains/calculator/components/SsdTbwCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "youtube-revenue-calculator": dynamic(() => import("@/domains/calculator/components/YoutubeRevenueCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "aws-s3-cost-calculator": dynamic(() => import("@/domains/calculator/components/AwsS3CostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "adsense-revenue-calculator": dynamic(() => import("@/domains/calculator/components/AdsenseRevenueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "function-point-calculator": dynamic(() => import("@/domains/calculator/components/FunctionPointCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
@@ -51,6 +50,7 @@ if (process.env.NODE_ENV !== "production") {
   "uptime-calculator": dynamic(() => import("@/domains/calculator/components/UptimeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "hash-calculator": dynamic(() => import("@/domains/calculator/components/HashCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "password-entropy-calculator": dynamic(() => import("@/domains/calculator/components/PasswordEntropyCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "aws-s3-cost-calculator": dynamic(() => import("@/domains/calculator/components/AwsS3CostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "rgb-to-hex-converter": dynamic(() => import("@/domains/calculator/components/RgbToHexConverter"), { loading: () => <CalculatorSkeleton /> }),
   "contrast-ratio-calculator": dynamic(() => import("@/domains/calculator/components/ContrastRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "mac-address-generator": dynamic(() => import("@/domains/calculator/components/MacAddressGenerator"), { loading: () => <CalculatorSkeleton /> }),

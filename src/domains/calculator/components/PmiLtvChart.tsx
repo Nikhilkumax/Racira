@@ -106,7 +106,7 @@ export function PmiLtvChart({
               stroke="#10b981"
               strokeDasharray="5 3"
               strokeWidth={2}
-              label={{ value: `PMI ends\n${pmiCancelDate}`, position: "top", fontSize: 9, fill: "#10b981" }}
+              label={{ value: `Premium endpoint\n${pmiCancelDate}`, position: "top", fontSize: 9, fill: "#10b981" }}
             />
           )}
           <Line name="Baseline LTV" dataKey="baseline" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} connectNulls />
@@ -118,7 +118,7 @@ export function PmiLtvChart({
           )}
         </LineChart>
       </ResponsiveContainer>
-      <p className="text-[10px] text-muted-foreground mt-1 text-center">Amber zone = PMI active (LTV &gt; 80%)</p>
+      <p className="text-[10px] text-muted-foreground mt-1 text-center">Amber marks loan-to-value above 80%. Premium rules depend on the loan type.</p>
     </div>
   );
 }

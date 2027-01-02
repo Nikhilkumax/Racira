@@ -1,8 +1,4 @@
-import {
-  getConventionalPmiRate,
-  getFhaAnnualMipRate,
-  FHA_UPFRONT_MIP_RATE,
-} from "./pmiRates";
+import { getFhaAnnualMipRate, FHA_UPFRONT_MIP_RATE } from "./pmiRates";
 
 export type LoanType = "conventional" | "fha" | "va" | "usda";
 export type PaymentFreq = "monthly" | "biweekly" | "weekly";
@@ -16,7 +12,6 @@ export interface PmiInputs {
   dpAmt: number;
   interestRate: number;
   loanTerm: number; // years
-  creditScore: number;
   loanType: LoanType;
   propertyUse: string;
   startMonth: string;
@@ -33,6 +28,8 @@ export interface PmiInputs {
   fhaMipMode: PmiMode;
   manualFhaMipRate: number;
   vaFundingFeeRate: number;
+  usdaUpfrontRate: number;
+  usdaAnnualRate: number;
   appreciationRate: number; // annual %
 }
 
@@ -69,6 +66,7 @@ export interface PmiResults {
   totalPmiCost: number;
   monthlySavingsAfterPmi: number;
   upfrontMip: number;
+  upfrontUsdaFee: number;
   annualMipRate: number;
   monthlyMip: number;
   noMipLoan: boolean;
@@ -100,6 +98,41 @@ export interface PmiResults {
 }
 
 export const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const EXAMPLE_PMI_RATE = 0.50;
+
+export function getPmiInputError(inp: PmiInputs): string | null {
+  const down = inp.dpMode === "percent" ? inp.homeValue * inp.dpPct / 100 : inp.dpAmt;
+  const costs = [inp.propertyTax, inp.homeInsurance, inp.hoaFee, inp.extraMonthly, inp.oneTimeExtra, inp.annualExtra];
+  const rates = [
+    inp.interestRate, inp.appreciationRate,
+    ...(inp.loanType === "conventional" && inp.pmiMode === "manual" ? [inp.manualPmiRate] : []),
+    ...(inp.loanType === "fha" && inp.fhaMipMode === "manual" ? [inp.manualFhaMipRate] : []),
+    ...(inp.loanType === "va" ? [inp.vaFundingFeeRate] : []),
+    ...(inp.loanType === "usda" ? [inp.usdaUpfrontRate, inp.usdaAnnualRate] : []),
+  ];
+  if (!Number.isFinite(inp.homeValue) || inp.homeValue <= 0 || inp.homeValue > 1e9 ||
+      !Number.isFinite(down) || down < 0 || down >= inp.homeValue) {
+    return "Enter a positive home value up to $1 billion and a down payment below that value.";
+  }
+  if (!Number.isInteger(inp.loanTerm) || inp.loanTerm < 1 || inp.loanTerm > 40 ||
+      (inp.loanType === "usda" && inp.loanTerm !== 30) || (inp.loanType === "fha" && inp.loanTerm > 30)) {
+    return "Enter a whole term of 1–40 years. Use 30 years for USDA and at most 30 years for FHA.";
+  }
+  if (!rates.every(rate => Number.isFinite(rate) && rate >= 0 && rate <= 20) ||
+      !costs.every(cost => Number.isFinite(cost) && cost >= 0 && cost <= 1e9)) {
+    return "Enter rates from 0 to 20% and non-negative costs and extra payments up to $1 billion.";
+  }
+  if (!MONTHS.includes(inp.startMonth) || !/^\d{4}$/.test(inp.startYear) ||
+      Number(inp.startYear) < 1900 || Number(inp.startYear) > 2100) return "Enter a start date from 1900 to 2100.";
+  if (inp.loanType === "fha") {
+    const loanMonth = Number(inp.startYear) * 12 + MONTHS.indexOf(inp.startMonth);
+    if (loanMonth < 2013 * 12 + 6) return "Use a start month of July 2013 or later for this FHA duration model.";
+    if (inp.fhaMipMode === "auto" && loanMonth < 2023 * 12 + 2) {
+      return "For older FHA scenarios, enter a quoted annual MIP rate in Advanced Options.";
+    }
+  }
+  return null;
+}
 
 export function addMonths(monthName: string, year: string, n: number): string {
   const idx = MONTHS.indexOf(monthName);
@@ -120,10 +153,12 @@ interface LoopOpts {
   oneTimeExtra: number;
   annualExtra: number;
   activeMonthlyPmi: number;
+  annualPremiums: readonly number[];
   pmiRequired: boolean;
   isFha: boolean;
   isUsda: boolean;
   fhaPmiLifetime: boolean;
+  canRequestPmiCancellation: boolean;
   initHomeValue: number;
   appreciationRate: number; // annual %
   startMonth: string;
@@ -150,15 +185,34 @@ function periodsConfig(freq: PaymentFreq): { periodsPerYear: number; rDivisor: n
 function calcPiPayment(la: number, annualRate: number, loanTermMonths: number, freq: PaymentFreq): number {
   const rMonthly = annualRate / 100 / 12;
   const nMonthly = loanTermMonths;
-  const monthlyPi = rMonthly === 0 ? la / nMonthly : la * (rMonthly * Math.pow(1 + rMonthly, nMonthly)) / (Math.pow(1 + rMonthly, nMonthly) - 1);
+  const monthlyPi = rMonthly === 0 ? la / nMonthly : la * rMonthly / -Math.expm1(-nMonthly * Math.log1p(rMonthly));
   if (freq === "weekly") return monthlyPi / 4;
   if (freq === "biweekly") return monthlyPi / 2;
   return monthlyPi;
 }
 
+function schedulePremiums(balance: number, interestRate: number, termMonths: number, percent: number, upfrontFactor: number) {
+  const payment = calcPiPayment(balance, interestRate, termMonths, "monthly");
+  const rate = interestRate / 1200;
+  const years: number[] = [];
+  let sum = 0;
+  for (let month = 0; month < termMonths; month++) {
+    sum += balance;
+    balance = Math.max(0, balance * (1 + rate) - payment);
+    if ((month + 1) % 12 === 0 || month + 1 === termMonths) {
+      const months = (month % 12) + 1;
+      const annualFee = Math.round(sum / months * percent) / 100;
+      const basePremium = Math.round(annualFee / (1 + upfrontFactor) * 100) / 100;
+      years.push(Math.round(basePremium / 12 * 100) / 100);
+      sum = 0;
+    }
+  }
+  return years;
+}
+
 function runLoop(opts: LoopOpts): LoopResult {
   const { la, annualRate, loanTermMonths, freq, extraMonthly, oneTimeExtra, annualExtra,
-    activeMonthlyPmi, pmiRequired, isFha, isUsda, fhaPmiLifetime,
+    activeMonthlyPmi, annualPremiums, pmiRequired, isFha, isUsda, fhaPmiLifetime, canRequestPmiCancellation,
     initHomeValue, appreciationRate, startMonth, startYear, collectRows } = opts;
 
   const { periodsPerYear, rDivisor } = periodsConfig(freq);
@@ -208,7 +262,7 @@ function runLoop(opts: LoopOpts): LoopResult {
     if (principal > balance) principal = balance;
     balance = prevBalance - principal;
     const currentMonth = Math.ceil(currentPeriod * 12 / periodsPerYear);
-    const currentTarget = currentHv * 0.80;
+    const currentTarget = initHomeValue * 0.80;
 
     // PMI tracking
     let pmiThisPeriod = 0;
@@ -220,16 +274,19 @@ function runLoop(opts: LoopOpts): LoopResult {
         pmiActive = fhaPmiLifetime || currentMonth <= 132; // 11 years
       } else {
         // Conventional: PMI active while actual balance > 80% threshold
-        pmiActive = prevBalance > currentTarget;
+        pmiActive = !canRequestPmiCancellation || prevBalance - currentTarget > 0.005;
       }
 
       if (pmiActive) {
-        pmiThisPeriod = activeMonthlyPmi * (12 / periodsPerYear);
+        const monthRate = isFha || isUsda
+          ? (annualPremiums[Math.floor((currentMonth - 1) / 12)] ?? 0)
+          : activeMonthlyPmi;
+        pmiThisPeriod = monthRate * (12 / periodsPerYear);
         totalPmiCost += pmiThisPeriod;
       }
 
       // Record cancel period for conventional (first period where actual balance crosses below threshold)
-      if (!isFha && !isUsda && pmiCancelPeriod === -1 && prevBalance > currentTarget && balance <= currentTarget) {
+      if (canRequestPmiCancellation && pmiCancelPeriod === -1 && balance - currentTarget <= 0.005) {
         pmiCancelPeriod = currentPeriod;
       }
     }
@@ -244,7 +301,7 @@ function runLoop(opts: LoopOpts): LoopResult {
       rows.push({
         month: currentMonth,
         date: dateStr,
-        payment: parseFloat((piPayment + extra).toFixed(2)),
+        payment: parseFloat((interest + principal).toFixed(2)),
         principal: parseFloat(principal.toFixed(2)),
         interest: parseFloat(interest.toFixed(2)),
         pmi: parseFloat(pmiThisPeriod.toFixed(2)),
@@ -287,7 +344,6 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
   const hv = inp.homeValue;
   const dpAmt = inp.dpMode === "percent" ? hv * (inp.dpPct / 100) : inp.dpAmt;
   const baseLa = hv - dpAmt;
-  const dpPct = hv > 0 ? (dpAmt / hv) * 100 : 0;
   const ltv = hv > 0 ? (baseLa / hv) * 100 : 0;
 
   const isFha = inp.loanType === "fha";
@@ -299,22 +355,22 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
 
   // Financed fees
   let upfrontMip = 0;
+  let upfrontUsdaFee = 0;
   let vaFundingFee = 0;
   let la = baseLa;
   if (isFha) {
-    upfrontMip = baseLa * FHA_UPFRONT_MIP_RATE;
+    upfrontMip = Math.floor(baseLa * FHA_UPFRONT_MIP_RATE * 100 + 1e-8) / 100;
     la += upfrontMip;
   } else if (isVa) {
     vaFundingFee = baseLa * (inp.vaFundingFeeRate / 100);
     la += vaFundingFee;
+  } else if (isUsda) {
+    upfrontUsdaFee = baseLa / (1 - inp.usdaUpfrontRate / 100) - baseLa;
+    la += upfrontUsdaFee;
   }
 
   // Standard monthly P&I for display
-  const rM = inp.interestRate / 100 / 12;
-  const nM = loanTermMonths;
-  const monthlyPI = la > 0 && rM > 0 && nM > 0
-    ? la * (rM * Math.pow(1 + rM, nM)) / (Math.pow(1 + rM, nM) - 1)
-    : la > 0 && nM > 0 ? la / nM : 0;
+  const monthlyPI = calcPiPayment(la, inp.interestRate, loanTermMonths, "monthly");
 
   const monthlyTax = inp.propertyTax / 12;
   const monthlyInsurance = inp.homeInsurance / 12;
@@ -330,32 +386,29 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
       pmiRate = inp.manualPmiRate;
       creditTierLabel = "Manual rate";
     } else {
-      const res = getConventionalPmiRate(ltv, inp.creditScore, inp.propertyUse);
-      pmiRate = res.rate;
-      creditTierLabel = res.tierLabel;
+      pmiRate = EXAMPLE_PMI_RATE;
+      creditTierLabel = "Illustrative rate";
     }
-  } else {
-    const { label } = { label: getConventionalPmiRate(ltv, inp.creditScore, inp.propertyUse).tierLabel };
-    creditTierLabel = label;
   }
 
   const monthlyPmi = isConventional && pmiRequired ? (baseLa * pmiRate / 100) / 12 : 0;
 
   // FHA MIP
   let annualMipRate = 0;
-  let monthlyMip = 0;
   let fhaPmiLifetime = false;
   if (isFha) {
     annualMipRate = inp.fhaMipMode === "manual"
       ? inp.manualFhaMipRate
-      : getFhaAnnualMipRate(ltv);
-    monthlyMip = (baseLa * annualMipRate / 100) / 12;
-    fhaPmiLifetime = dpPct < 10;
+      : getFhaAnnualMipRate(ltv, baseLa, inp.loanTerm);
+    fhaPmiLifetime = ltv > 90;
   } else if (isUsda) {
-    annualMipRate = 0.35;
-    monthlyMip = (baseLa * 0.35 / 100) / 12;
+    annualMipRate = inp.usdaAnnualRate;
   }
 
+  const annualPremiums = isFha || isUsda
+    ? schedulePremiums(la, inp.interestRate, loanTermMonths, annualMipRate, isFha ? upfrontMip / baseLa : 0)
+    : [];
+  const monthlyMip = annualPremiums[0] ?? 0;
   const activeMonthlyPmi = isFha || isUsda ? monthlyMip : (isConventional ? monthlyPmi : 0);
   const totalMonthly = monthlyPI + monthlyTax + monthlyInsurance + monthlyHoa + activeMonthlyPmi;
 
@@ -370,28 +423,13 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
   const commonOpts = {
     la, annualRate: inp.interestRate, loanTermMonths,
     freq: inp.paymentFreq,
-    activeMonthlyPmi, pmiRequired, isFha, isUsda, fhaPmiLifetime,
-    initHomeValue: hv, appreciationRate: inp.appreciationRate,
+    activeMonthlyPmi, annualPremiums, pmiRequired, isFha, isUsda, fhaPmiLifetime,
+    canRequestPmiCancellation: isConventional && inp.propertyUse === "primary" && (
+      Number(inp.startYear) > 1999 || (inp.startYear === "1999" && MONTHS.indexOf(inp.startMonth) >= 7)
+    ),
+    initHomeValue: hv, appreciationRate: 0,
     startMonth: inp.startMonth, startYear: inp.startYear,
   };
-
-  // ── VA / No PMI early exit ──────────────────────────────────────────────
-  if (noMipLoan) {
-    const loop = runLoop({ ...commonOpts, extraMonthly: inp.extraMonthly, oneTimeExtra: inp.oneTimeExtra, annualExtra: inp.annualExtra, collectRows: true });
-    return {
-      loanAmount: la, ltv, monthlyPI, pmiRequired: false, pmiRate: 0, monthlyPmi: 0,
-      totalMonthly, monthlyTax, monthlyInsurance, monthlyHoa,
-      pmiCancelMonth: 0, pmiCancelDate: "Not Required", totalPmiCost: 0, monthlySavingsAfterPmi: 0,
-      upfrontMip: 0, annualMipRate: 0, monthlyMip: 0, noMipLoan: true,
-      totalInterest: loop.totalInterest, totalPI: la + loop.totalInterest,
-      payoffMonths: loop.payoffMonths, payoffPeriods: loop.payoffPeriods, vaFundingFee, fhaPmiLifetime: false,
-      creditTierLabel, interestSaved: 0, pmiMonthsSaved: 0,
-      ltvCurve: loop.ltvCurve, ltvCurveAccel: [], ltvCurveAppreciation: [],
-      amortizationRows: loop.amortizationRows, noPmiSavingsVs10: 0,
-      interestSavedVsMonthly: 0, payoffMonthsSavedVsMonthly: 0, pmiMonthsSavedVsMonthly: 0,
-      periodicPI, periodicTax, periodicInsurance, periodicHoa, periodicPmi: 0, periodicTotal: periodicPI + periodicTax + periodicInsurance + periodicHoa,
-    };
-  }
 
   // ── Main loop (with user's extra payments) ──────────────────────────────
   const main = runLoop({ ...commonOpts, extraMonthly: inp.extraMonthly, oneTimeExtra: inp.oneTimeExtra, annualExtra: inp.annualExtra, collectRows: true });
@@ -414,7 +452,7 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
   // ── Appreciation curve ──────────────────────────────────────────────────
   let ltvCurveAppreciation: LtvPoint[] = [];
   if (inp.appreciationRate > 0) {
-    const apprLoop = runLoop({ ...commonOpts, extraMonthly: inp.extraMonthly, oneTimeExtra: inp.oneTimeExtra, annualExtra: inp.annualExtra, collectRows: false });
+    const apprLoop = runLoop({ ...commonOpts, appreciationRate: inp.appreciationRate, extraMonthly: inp.extraMonthly, oneTimeExtra: inp.oneTimeExtra, annualExtra: inp.annualExtra, collectRows: false });
     ltvCurveAppreciation = apprLoop.ltvCurve;
   }
 
@@ -432,7 +470,7 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
   // ── No PMI savings vs 10% down ──────────────────────────────────────────
   let noPmiSavingsVs10 = 0;
   if (!pmiRequired && isConventional) {
-    const { rate: rate10 } = getConventionalPmiRate(90, inp.creditScore, inp.propertyUse);
+    const rate10 = inp.pmiMode === "manual" ? inp.manualPmiRate : EXAMPLE_PMI_RATE;
     noPmiSavingsVs10 = (hv * 0.90 * rate10 / 100) / 12;
   }
 
@@ -448,12 +486,14 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
   } else if (isVa) {
     pmiCancelDate = "Not Required";
   } else {
-    pmiCancelDate = pmiCancelMonth === 0 ? "Not Required" : addMonths(inp.startMonth, inp.startYear, pmiCancelMonth);
+    pmiCancelDate = pmiCancelMonth === 0 ? "Not Required"
+      : !commonOpts.canRequestPmiCancellation ? "Through payoff in this estimate"
+      : addMonths(inp.startMonth, inp.startYear, pmiCancelMonth);
   }
 
   const monthlySavingsAfterPmi = isFha
     ? (fhaPmiLifetime && pmiCancelMonth >= main.payoffMonths ? 0 : monthlyMip)
-    : isUsda ? 0 : monthlyPmi;
+    : isUsda || !commonOpts.canRequestPmiCancellation ? 0 : monthlyPmi;
 
   return {
     loanAmount: la, ltv, monthlyPI, pmiRequired, pmiRate, monthlyPmi,
@@ -461,7 +501,7 @@ export function calculatePmi(inp: PmiInputs): PmiResults {
     pmiCancelMonth, pmiCancelDate,
     totalPmiCost: main.totalPmiCost,
     monthlySavingsAfterPmi,
-    upfrontMip, annualMipRate, monthlyMip, noMipLoan: false,
+    upfrontMip, upfrontUsdaFee, annualMipRate, monthlyMip, noMipLoan,
     totalInterest: main.totalInterest, totalPI: la + main.totalInterest,
     payoffMonths: main.payoffMonths, payoffPeriods: main.payoffPeriods,
     vaFundingFee, fhaPmiLifetime,

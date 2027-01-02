@@ -51,11 +51,13 @@ export function getConventionalPmiRate(
 }
 
 // ─── FHA MIP Constants ───────────────────────────────────────────────────────
-// Annual MIP rates for loans with term > 15 years
-export function getFhaAnnualMipRate(ltv: number): number {
-  if (ltv <= 90) return 0.50;
-  if (ltv <= 95) return 0.50;
-  return 0.55;
+// HUD Mortgagee Letter 2023-05, effective for endorsed cases from 2023-03-20.
+export function getFhaAnnualMipRate(ltv: number, baseLoanAmount: number, termYears: number): number {
+  const aboveThreshold = baseLoanAmount > 726200;
+  if (termYears > 15) return (aboveThreshold ? 0.70 : 0.50) + (ltv > 95 ? 0.05 : 0);
+  if (ltv <= 78 || (ltv <= 90 && !aboveThreshold)) return 0.15;
+  if (ltv <= 90) return 0.40;
+  return aboveThreshold ? 0.65 : 0.40;
 }
 
 // FHA upfront MIP as a fraction of base loan amount

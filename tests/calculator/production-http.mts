@@ -1,5 +1,6 @@
 ﻿import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
+// @ts-expect-error This installed test dependency does not ship declarations.
 import { JSDOM } from "jsdom";
 import { CALCULATOR_ALLOWLIST } from "../../src/domains/calculator/allowlist";
 import { calculatorRegistry } from "../../src/domains/calculator/registry";
@@ -43,7 +44,7 @@ async function readPage(path: string) {
   const { status, text } = await get(path);
   if (status !== 200) issues.push(`${path} returned ${status}`);
   const dom = new JSDOM(text, { url: new URL(path, origin).href });
-  const page = dom.window.document;
+  const page: Document = dom.window.document;
   outlines.set(path, new Set([...page.querySelectorAll("[id]")].map(el => el.id)));
   links.set(path, new Set([...page.querySelectorAll<HTMLAnchorElement>("a[href]")].map(el => el.href)));
   return { status, dom, page };

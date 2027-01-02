@@ -13,7 +13,6 @@ const components: Record<string, ComponentType> = {
   "ddp-vs-exw-cost-comparison-calculator": dynamic(() => import("@/domains/calculator/components/DdpVsExwCostComparisonCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "margin-of-safety-percentage-calculator": dynamic(() => import("@/domains/calculator/components/MarginOfSafetyPercentageCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "returns-processing-cost-calculator": dynamic(() => import("@/domains/calculator/components/ReturnsProcessingCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "shipping-insurance-cost-calculator": dynamic(() => import("@/domains/calculator/components/ShippingInsuranceCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "metered-billing-cost-calculator": dynamic(() => import("@/domains/calculator/components/MeteredBillingCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
@@ -106,6 +105,7 @@ if (process.env.NODE_ENV !== "production") {
   "salary-benchmark-percentile-calculator": dynamic(() => import("@/domains/calculator/components/SalaryBenchmarkPercentileCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "salary-grade-spread-calculator": dynamic(() => import("@/domains/calculator/components/SalaryGradeSpreadCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "sea-vs-air-freight-cost-comparison-calculator": dynamic(() => import("@/domains/calculator/components/SeaVsAirFreightCostComparisonCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "shipping-insurance-cost-calculator": dynamic(() => import("@/domains/calculator/components/ShippingInsuranceCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "shipping-weight-cost-calculator": dynamic(() => import("@/domains/calculator/components/ShippingWeightCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "sku-storage-cost-calculator": dynamic(() => import("@/domains/calculator/components/SkuStorageCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "time-and-materials-budget-calculator": dynamic(() => import("@/domains/calculator/components/TimeAndMaterialsBudgetCalculator"), { loading: () => <CalculatorSkeleton /> }),

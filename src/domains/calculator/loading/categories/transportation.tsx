@@ -20,7 +20,6 @@ const components: Record<string, ComponentType> = {
   "miles-per-gallon-calculator-advanced": dynamic(() => import("@/domains/calculator/components/MilesPerGallonCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "radiator-size-calculator": dynamic(() => import("@/domains/calculator/components/RadiatorSizeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "reaction-time-calculator": dynamic(() => import("@/domains/calculator/components/ReactionTimeCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "trade-in-value-calculator": dynamic(() => import("@/domains/calculator/components/TradeInValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "championship-points-calculator": dynamic(() => import("@/domains/calculator/components/ChampionshipPointsCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
@@ -82,6 +81,7 @@ if (process.env.NODE_ENV !== "production") {
   "tire-load-index-calculator": dynamic(() => import("@/domains/calculator/components/TireLoadIndexCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "tire-pressure-calculator": dynamic(() => import("@/domains/calculator/components/TirePressureCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "towing-capacity-calculator": dynamic(() => import("@/domains/calculator/components/TowingCapacityCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "trade-in-value-calculator": dynamic(() => import("@/domains/calculator/components/TradeInValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "trailer-tongue-weight-calculator": dynamic(() => import("@/domains/calculator/components/TrailerTongueWeightCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "transmission-ratio-calculator": dynamic(() => import("@/domains/calculator/components/TransmissionRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "turbo-boost-calculator": dynamic(() => import("@/domains/calculator/components/TurboBoostCalculator"), { loading: () => <CalculatorSkeleton /> }),
