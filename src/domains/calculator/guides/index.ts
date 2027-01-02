@@ -10,6 +10,7 @@ import { batchEightGuides } from "./batch-eight";
 import { batchNineGuides } from "./batch-nine";
 import { batchTenGuides } from "./batch-ten";
 import { batchElevenGuides } from "./batch-eleven";
+import { batchTwelveGuides } from "./batch-twelve";
 
 const guides: Readonly<Record<string, CalculatorGuide>> = {
   ...batchOneGuides,
@@ -23,6 +24,7 @@ const guides: Readonly<Record<string, CalculatorGuide>> = {
   ...batchNineGuides,
   ...batchTenGuides,
   ...batchElevenGuides,
+  ...batchTwelveGuides,
 };
 
 export function getCalculatorGuide(slug: string): CalculatorGuide | undefined {

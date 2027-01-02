@@ -188,25 +188,37 @@ All 13 focused tests, standalone typecheck, full production build, SEO hooks, si
 
 ## Batch 11 (original entries 101–110)
 
-All 13 focused tests and standalone typecheck passed. HTTP and rendered word counts are pending the batch 12 checkpoint.
+Batch 11 commit `e39d34ab`. All 13 focused tests and standalone typecheck passed. Local HTTP and rendered word counts passed at the batch 12 checkpoint.
 
 | Slug | Status | Change | Guide words | Local HTTP |
 |---|---|---|---:|---:|
-| microwave-wattage-conversion-calculator | FIXED | Uses an equal-energy watt-second estimate and removes unverified food, container and cooking adjustments. | 506 | Pending |
-| car-lease-calculator | FIXED | Separates MSRP, negotiated price, financed and upfront fees, rent, taxes and trade value. | 505 | Pending |
-| early-loan-payoff-savings-calculator | FIXED | Uses capped actual schedules and applies extra principal at the selected month. | 510 | Pending |
-| total-loan-cost-calculator | FIXED | Separates upfront and financed fees with one cash-outlay total. | 509 | Pending |
-| monthly-car-payment-to-annual-cost-calculator | FIXED | Caps payments with remaining term and separates running costs from economic ownership cost. | 508 | Pending |
-| total-cost-of-ownership-calculator | FIXED | Uses resale, exact accrued financing interest through sale, fuel and stated operating expenses without duplicate principal. | 509 | Pending |
-| car-financing-interest-calculator | FIXED | Uses disclosed principal or builds it from the quote and applies tax and down payment once. | 507 | Pending |
-| car-affordability-calculator | FIXED | Solves discounted payment capacity and correct net trade and tax arithmetic. | 510 | Pending |
-| quarter-to-semester-credit-conversion-calculator | FIXED | Converts both directions and distinguishes the arithmetic total from actual transfer or degree approval. | 508 | Pending |
-| adjustable-rate-mortgage-calculator | FIXED | Models payment resets on outstanding balance with first, later and absolute rate constraints. | 500 | Pending |
+| microwave-wattage-conversion-calculator | FIXED | Uses an equal-energy watt-second estimate and removes unverified food, container and cooking adjustments. | 527 | 200 |
+| car-lease-calculator | FIXED | Separates MSRP, negotiated price, financed and upfront fees, rent, taxes and trade value. | 527 | 200 |
+| early-loan-payoff-savings-calculator | FIXED | Uses capped actual schedules and applies extra principal at the selected month. | 529 | 200 |
+| total-loan-cost-calculator | FIXED | Separates upfront and financed fees with one cash-outlay total. | 530 | 200 |
+| monthly-car-payment-to-annual-cost-calculator | FIXED | Caps payments with remaining term and separates running costs from economic ownership cost. | 531 | 200 |
+| total-cost-of-ownership-calculator | FIXED | Uses resale, exact accrued financing interest through sale, fuel and stated operating expenses without duplicate principal. | 531 | 200 |
+| car-financing-interest-calculator | FIXED | Uses disclosed principal or builds it from the quote and applies tax and down payment once. | 529 | 200 |
+| car-affordability-calculator | FIXED | Solves discounted payment capacity and correct net trade and tax arithmetic. | 527 | 200 |
+| quarter-to-semester-credit-conversion-calculator | FIXED | Converts both directions and distinguishes the arithmetic total from actual transfer or degree approval. | 508 | 200 |
+| adjustable-rate-mortgage-calculator | FIXED | Models payment resets on outstanding balance with first, later and absolute rate constraints. | 526 | 200 |
 
-## Resume
+## Batch 12 (original entries 111–117)
 
-Batch 12 starts at `asset-coverage-ratio-calculator` (original entry 111). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+All 126 focused tests, standalone typecheck, production build with existing hooks, page-margin check and sitemap validation passed. Local HTTP verified all 105 public routes return 200, every public guide has 501–594 rendered prose words, and 11,799 hidden registry paths return 404 without ads or placeholder pages. Search, Calculator sitemaps and populated categories match the allow-list. The audit also checked unique SEO metadata, canonical links, headings, local link and anchor targets, trust links, ads.txt, robots.txt and placement of the configured test ad slot below each guide. The HTTP checks did not execute browser scripts.
 
-For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| asset-coverage-ratio-calculator | FIXED | Validates balance-sheet amounts and counts the short-term debt adjustment once. | 526 | 200 |
+| buy-down-calculator | FIXED | Computes temporary 1-0, 2-1 and 3-2-1 subsidies against the unchanged contractual payment. | 527 | 200 |
+| gross-income-calculator | FIXED | Annualizes seven supported pay periods from explicit inputs and reports gross equivalents. | 524 | 200 |
+| housing-ratio-calculator | FIXED | Uses consistently annualized or monthly income and the entered housing limit in its capacity figures. | 524 | 200 |
+| net-income-calculator | FIXED | Uses entered withholding and deductions with documented pay frequencies, removing unsupported tax estimates. | 526 | 200 |
+| total-car-cost-per-mile-calculator | FIXED | Uses entered depreciation and financing interest without double-counting principal, and supports two fuel units. | 528 | 200 |
+| miles-per-gallon-calculator-advanced | FIXED | Validates trip and odometer modes and applies exact U.S. gallon and mile conversion factors. | 508 | 200 |
 
-Remaining: batch 12 and final verification. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Final verification artifacts beside this log include `tests-batch-twelve.log`, `types-batch-twelve.log`, `build-batch-twelve-final.log`, `margins-batch-twelve.log`, `sitemap-batch-twelve.log` and `http-batch-twelve.json`. The rendered guide counts and HTTP statuses in all batch rows reflect the final checkpoint.
+
+## Completion
+
+All 117 original allow-list entries have been addressed. There are 105 FIXED and 12 HIDDEN. Existing hidden calculators, including dosing tools, remain hidden. No batches remain pending. The ad slot check used a dummy publisher slot. Browser and device interactions, live serving and consent behavior, and Google AdSense approval remain unverified. Before release, configure the real responsive slot as `NEXT_PUBLIC_CALCULATOR_AD_SLOT`, publish the Google consent message and exclude Calculator paths from Auto ads.

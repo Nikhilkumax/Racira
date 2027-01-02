@@ -6772,9 +6772,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "gross-income-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/gross-income-calculator"
-    }
+    "related": {}
   },
   "gym-session-calorie-burn-calculator": {
     "category": "health",
@@ -6998,9 +6996,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "net-income-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/net-income-calculator"
-    }
+    "related": {}
   },
   "night-eating-calorie-redistribution-calculator": {
     "category": "health",

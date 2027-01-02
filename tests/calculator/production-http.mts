@@ -28,8 +28,15 @@ const outlines = new Map<string, Set<string>>();
 const links = new Map<string, Set<string>>();
 
 async function get(path: string) {
-  const response = await fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(60_000) });
-  return { status: response.status, text: await response.text() };
+  const destination = new URL(path, origin);
+  assert.equal(destination.origin, origin.origin, "Use a local HTTP server only");
+  const response = await fetch(destination, { redirect: "manual", signal: AbortSignal.timeout(60_000) });
+  return { status: response.status, text: await response.text(), location: response.headers.get("location") };
+}
+
+function localLink(url: URL) {
+  return ["http:", "https:"].includes(url.protocol) &&
+    (url.origin === origin.origin || ["racira.com", "www.racira.com"].includes(url.hostname));
 }
 
 async function visit<T>(items: string[], fn: (item: string) => Promise<T>, concurrency = 6): Promise<T[]> {
@@ -89,6 +96,9 @@ const rows = await visit([...publicSlugs], async slug => {
   if (verified && words < 500) issues.push(`${path} has only ${words} guide words`);
   const slot = page.querySelector("ins[data-calculator-ad-slot]");
   if (!verified && slot) issues.push(`${path} loads an ad slot before its guide is audited`);
+  if (verified && process.env.RACIRA_CALCULATOR_AUDIT_REQUIRE_SLOT === "1" && !slot) {
+    issues.push(`${path} has no reserved advertising slot in the configured test build`);
+  }
   if (slot && (!guide || !(guide.compareDocumentPosition(slot) & 4))) {
     issues.push(`${path} places advertising before the guide`);
   }
@@ -127,18 +137,46 @@ const hiddenStatuses = await visit(hidden, async slug => {
   return { slug, status };
 }, 18);
 
+const otherLocalLinks = new Map<string, Set<string>>();
 for (const [page, hrefs] of links) {
   if (!page.startsWith("/calculator")) continue;
   for (const href of hrefs) {
     const url = new URL(href);
-    if (url.origin !== origin.origin && !["racira.com", "www.racira.com"].includes(url.hostname)) continue;
-    if (url.pathname !== "/calculator" && !url.pathname.startsWith("/calculator/")) continue;
+    if (!localLink(url)) continue;
+    if (url.pathname !== "/calculator" && !url.pathname.startsWith("/calculator/")) {
+      const path = url.pathname + url.search;
+      if (!otherLocalLinks.has(path)) otherLocalLinks.set(path, new Set());
+      if (url.hash) otherLocalLinks.get(path)?.add(decodeURIComponent(url.hash.slice(1)));
+      continue;
+    }
     const ids = outlines.get(url.pathname);
     if (!ids || (url.hash && !ids.has(decodeURIComponent(url.hash.slice(1))))) {
       issues.push(`${page} links to an unavailable calculator or anchor: ${url.pathname}${url.hash}`);
     }
   }
 }
+
+await visit([...otherLocalLinks.keys()], async path => {
+  let response = await get(path);
+  let destination = new URL(path, origin);
+  for (let hop = 0; response.status >= 300 && response.status < 400 && response.location && hop < 5; hop++) {
+    destination = new URL(response.location, destination);
+    if (!localLink(destination)) return;
+    response = await get(destination.pathname + destination.search);
+  }
+  if (response.status !== 200) {
+    issues.push(`Calculator links to ${path}, which returned ${response.status}`);
+    return;
+  }
+  const anchors = otherLocalLinks.get(path);
+  if (anchors?.size) {
+    const dom = new JSDOM(response.text);
+    for (const id of anchors) {
+      if (!dom.window.document.getElementById(id)) issues.push(`Calculator links to missing anchor ${path}#${id}`);
+    }
+    dom.window.close();
+  }
+});
 
 const search = await get("/api/calculator-search");
 const found = (JSON.parse(search.text) as { slug: string }[]).map(item => item.slug).sort();

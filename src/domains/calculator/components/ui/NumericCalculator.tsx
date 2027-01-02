@@ -22,15 +22,16 @@ interface NumericResult {
 }
 
 export const number = (value: number, digits = 2) => {
+  if (!Number.isFinite(value)) return "Unavailable";
   const magnitude = Math.abs(value);
   if (magnitude >= 1e15 || (magnitude > 0 && magnitude < 0.5 * 10 ** -digits)) {
     return value.toExponential(Math.min(digits, 6));
   }
   return value.toLocaleString("en-US", { maximumFractionDigits: digits });
 };
-export const usd = (value: number) =>
-  value.toLocaleString("en-US", { style: "currency", currency: "USD" });
-export const percent = (value: number, digits = 2) => `${number(value, digits)}%`;
+export const usd = (value: number) => Number.isFinite(value)
+  ? value.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "Unavailable";
+export const percent = (value: number, digits = 2) => Number.isFinite(value) ? `${number(value, digits)}%` : "Unavailable";
 
 export default function NumericCalculator({ slug, fields, modes, evaluate, error, printable = false }: {
   slug: string;
