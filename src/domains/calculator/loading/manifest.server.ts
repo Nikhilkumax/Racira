@@ -1130,9 +1130,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "youtube-revenue-calculator": {
     "category": "technology",
-    "related": {
-      "exclude": "/calculator/youtube-revenue-calculator"
-    }
+    "related": {}
   },
   "twitch-earnings-calculator": {
     "category": "technology",
@@ -2482,9 +2480,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "adsense-revenue-calculator": {
     "category": "technology",
-    "related": {
-      "exclude": "/calculator/adsense-revenue-calculator"
-    }
+    "related": {}
   },
   "rule-of-78-calculator": {
     "category": "finance",
@@ -2860,9 +2856,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "acceleration-calculator": {
     "category": "science",
-    "related": {
-      "exclude": "/calculator/acceleration-calculator"
-    }
+    "related": {}
   },
   "accounts-receivable-calculator": {
     "category": "business",
@@ -2994,9 +2988,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "avogadros-number-calculator": {
     "category": "science",
-    "related": {
-      "exclude": "/calculator/avogadros-number-calculator"
-    }
+    "related": {}
   },
   "baby-growth-percentile-calculator": {
     "category": "health",
@@ -4356,9 +4348,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "hourly-wage-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/hourly-wage-calculator"
-    }
+    "related": {}
   },
   "hours-calculator": {
     "category": "everyday-life",
@@ -4422,9 +4412,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "inflation-adjusted-return-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/inflation-adjusted-return-calculator"
-    }
+    "related": {}
   },
   "integral-calculator": {
     "category": "math",
@@ -4642,9 +4630,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "margin-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/margin-calculator"
-    }
+    "related": {}
   },
   "margin-of-error-calculator": {
     "category": "math",
@@ -4846,9 +4832,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "number-sequence-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/number-sequence-calculator"
-    }
+    "related": {}
   },
   "number-to-words-converter": {
     "category": "math",
@@ -5384,9 +5368,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "root-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/root-calculator"
-    }
+    "related": {}
   },
   "root-mean-square-calculator": {
     "category": "math",
@@ -8218,9 +8200,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "mean-time-between-failures-mtbf-calculator": {
     "category": "engineering",
-    "related": {
-      "exclude": "/calculator/mean-time-between-failures-mtbf-calculator"
-    }
+    "related": {}
   },
   "groundwater-contamination-plume-calculator": {
     "category": "engineering",

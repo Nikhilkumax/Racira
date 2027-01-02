@@ -150,25 +150,44 @@ Focused tests, standalone typecheck, full production build, SEO hooks, sitemap v
 
 ## Batch 9 (original entries 81–90)
 
-All 13 focused tests and standalone typecheck passed. HTTP and rendered word counts are pending the batch 10 checkpoint.
+Batch 9 commit: `06b27f52`.
+
+All 13 focused tests and standalone typecheck passed. HTTP and rendered word counts verified at the batch 10 production checkpoint.
 
 | Slug | Status | Change | Guide words | Local HTTP |
 |---|---|---|---:|---:|
-| body-frame-size-calculator | FIXED | Applies the MedlinePlus chart and reports uncovered measurements and the overlapping boundary; removes unsupported weight adjustments. | 503 | Pending |
-| mets-based-calorie-burn-calculator | FIXED | Uses dated Compendium presets and oxygen-equivalent conversion with total and above-rest energy. | 502 | Pending |
-| body-adiposity-index-bai-calculator | FIXED | Calculates Bergman BAI with consistent units and removes unsupported diagnostic categories. | 503 | Pending |
-| healthy-weight-calculator | FIXED | Uses adult CDC BMI screening cutoffs and replaces unsupported ideal-weight prescriptions. | 506 | Pending |
-| perimeter-calculator | FIXED | Validates actual triangle feasibility and all five boundary modes. | 506 | Pending |
-| angle-converter | FIXED | Converts all seven angle units on a common revolution basis. | 505 | Pending |
-| z-score-calculator | FIXED | Uses signed standardization and identifies modeled normal-tail probabilities. | 510 | Pending |
-| nth-root-calculator | FIXED | Correctly handles real odd roots, zero and undeclared even roots. | 504 | Pending |
-| coefficient-of-variation-calculator | FIXED | Distinguishes sample and population variance and checks for a meaningful positive mean. | 507 | Pending |
-| harmonic-mean-calculator | FIXED | Uses scaled reciprocals for positive values and keeps arithmetic mean separate. | 503 | Pending |
+| body-frame-size-calculator | FIXED | Applies the MedlinePlus chart and reports uncovered measurements and the overlapping boundary; removes unsupported weight adjustments. | 523 | 200 |
+| mets-based-calorie-burn-calculator | FIXED | Uses dated Compendium presets and oxygen-equivalent conversion with total and above-rest energy. | 527 | 200 |
+| body-adiposity-index-bai-calculator | FIXED | Calculates Bergman BAI with consistent units and removes unsupported diagnostic categories. | 526 | 200 |
+| healthy-weight-calculator | FIXED | Uses adult CDC BMI screening cutoffs and replaces unsupported ideal-weight prescriptions. | 529 | 200 |
+| perimeter-calculator | FIXED | Validates actual triangle feasibility and all five boundary modes. | 506 | 200 |
+| angle-converter | FIXED | Converts all seven angle units on a common revolution basis. | 505 | 200 |
+| z-score-calculator | FIXED | Uses signed standardization and identifies modeled normal-tail probabilities. | 510 | 200 |
+| nth-root-calculator | FIXED | Correctly handles real odd roots, zero and undeclared even roots. | 504 | 200 |
+| coefficient-of-variation-calculator | FIXED | Distinguishes sample and population variance and checks for a meaningful positive mean. | 507 | 200 |
+| harmonic-mean-calculator | FIXED | Uses scaled reciprocals for positive values and keeps arithmetic mean separate. | 503 | 200 |
+
+## Batch 10 (original entries 91–100)
+
+All 13 focused tests, standalone typecheck, full production build, SEO hooks, sitemap validator and local HTTP passed. Verified 105 public 200s, 11,799 hidden 404s, matching sitemap and search, and 88 audited guides. The checkpoint covers batches 9 and 10.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| number-sequence-calculator | FIXED | Proper exact Fibonacci integers, separate rule inputs and finite arithmetic/geometric terms. | 506 | 200 |
+| root-calculator | FIXED | Correct reciprocal and principal even complex roots, with explicit domain guards. | 510 | 200 |
+| acceleration-calculator | FIXED | Uses signed velocity change and explicitly handles invalid or zero elapsed time. | 524 | 200 |
+| avogadros-number-calculator | FIXED | Uses exact SI constant, correct mass conversion and absolute ideal gas conditions. | 501 | 200 |
+| mean-time-between-failures-mtbf-calculator | FIXED | Removes fabricated zero-failure rates and uses a stated mission for the exponential scenario. | 522 | 200 |
+| youtube-revenue-calculator | FIXED | Uses entered creator RPM and matching views, removing unsupported platform payout claims. | 529 | 200 |
+| adsense-revenue-calculator | FIXED | Separates page RPM and click-based scenarios and distinguishes page views from impressions. | 517 | 200 |
+| margin-calculator | FIXED | Verifies all four forward/inverse pricing modes and zero denominators. | 520 | 200 |
+| inflation-adjusted-return-calculator | FIXED | Uses compound real factors and supports deflation and zero time. | 527 | 200 |
+| hourly-wage-calculator | FIXED | Uses actual entered paid hours and weeks, with separate gross pay periods. | 522 | 200 |
 
 ## Resume
 
-Batch 10 starts at `number-sequence-calculator` (original entry 91). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 11 starts at `microwave-wattage-conversion-calculator` (original entry 101). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 10 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batches 11 and 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
