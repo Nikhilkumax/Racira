@@ -45,8 +45,9 @@ export function startGoogleConsent(win: ConsentWindow, doc: Document) {
   let listenerId: number | undefined;
   const initialPath = win.location.pathname;
   const settingsOnly = new URL(win.location.href).searchParams.get("privacy-choices") === "1";
-  const manualSlot = initialPath === "/writing" || initialPath.startsWith("/writing/")
-    ? "ins[data-writing-ad-slot]" : initialPath.startsWith("/cad/") ? "ins[data-cad-ad-slot]" : null;
+  const writing = initialPath === "/writing" || initialPath.startsWith("/writing/");
+  const calculator = initialPath.startsWith("/calculator/");
+  const manualSlot = writing ? "ins[data-writing-ad-slot]" : calculator ? "ins[data-calculator-ad-slot]" : initialPath.startsWith("/cad/") ? "ins[data-cad-ad-slot]" : null;
   const forbidden = () => Boolean(doc.querySelector('[data-no-ads="true"]'));
   const reload = () => { if (!disposed) win.location.reload(); };
   setConsentDefaults(win);

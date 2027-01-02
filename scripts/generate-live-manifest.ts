@@ -16,6 +16,7 @@ import { toSlug } from "@/lib/utils/slug";
 
 // Domain registries
 import { calculatorRegistry } from "@/domains/calculator/registry";
+import { CALCULATOR_ALLOWLIST } from "@/domains/calculator/allowlist";
 import { CATEGORY_SUMMARY } from "@/app/calculator/summaryData";
 import { DEVELOPER_ALLOWLIST } from "@/domains/developers/allowlist";
 import { tools as devTools, publicTools as devPublicTools, categories as devCategories, categorySlug as devCategorySlug } from "@/domains/developers/registry";
@@ -52,6 +53,12 @@ export function generateLiveManifest(): LiveManifest {
   const calcLiveTools = Array.from(
     new Set(LIVE_CALCULATORS.map((t) => calculatorSlugKey(t as any)))
   ).sort();
+  const calculatorSlugs = new Set(CALCULATOR_ALLOWLIST);
+  if (calculatorSlugs.size !== CALCULATOR_ALLOWLIST.length ||
+      calcLiveTools.length !== calculatorSlugs.size ||
+      calcLiveTools.some(slug => !calculatorSlugs.has(slug))) {
+    throw new Error("The Calculator allow-list and live registry must contain the same unique slugs.");
+  }
 
   const calcCats: string[] = [];
   for (const c of CATEGORY_SUMMARY) {

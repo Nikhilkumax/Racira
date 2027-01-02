@@ -2,6 +2,7 @@
  * homeLoanLogic.ts — pure calculation core for HomeLoanCalculator.
  * Moved verbatim from HomeLoanCalculator.tsx so the math can be unit-tested.
  */
+import { amortize, pmt, totalInterest, yearlySchedule } from "@/lib/auto/autoFinance";
 import type { AmortRow } from "./ui/AmortizationTable";
 
 export interface HomeLoanInputs {
@@ -33,7 +34,7 @@ export interface HomeLoanResults {
   monthlyRows: AmortRow[];
 }
 
-export const calculateHomeLoan = (inputs: HomeLoanInputs): HomeLoanResults => {
+export const calculateHomeLoan = (inputs: HomeLoanInputs): HomeLoanResults | null => {
   const {
     propertyPrice,
     downPaymentPct,
@@ -46,68 +47,24 @@ export const calculateHomeLoan = (inputs: HomeLoanInputs): HomeLoanResults => {
     monthlyHoa,
   } = inputs;
 
+  if (!["amount", "percent"].includes(dpMode) ||
+      ![propertyPrice, annualPropertyTax, annualInsurance, monthlyHoa].every(value =>
+        Number.isFinite(value) && value >= 0 && value <= 1e9
+      ) || propertyPrice === 0 || !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isInteger(loanTerm) || loanTerm < 1 || loanTerm > 50 ||
+      (dpMode === "percent" && (!Number.isFinite(downPaymentPct) || downPaymentPct < 0 || downPaymentPct > 100))) return null;
   const actualDownPayment = dpMode === "percent" ? propertyPrice * (downPaymentPct / 100) : downPaymentAmt;
-  const loanAmount = Math.max(0, propertyPrice - actualDownPayment);
-
-  const monthlyRate = interestRate / 100 / 12;
-  const numberOfPayments = loanTerm * 12;
-
-  let monthlyPI = 0;
-  if (loanAmount > 0) {
-    if (monthlyRate > 0) {
-      monthlyPI = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-    } else {
-      monthlyPI = loanAmount / numberOfPayments;
-    }
-  }
+  if (!Number.isFinite(actualDownPayment) || actualDownPayment < 0 || actualDownPayment > propertyPrice) return null;
+  const loanAmount = Math.round((propertyPrice - actualDownPayment) * 100) / 100;
+  const monthlyPI = pmt(loanAmount, interestRate, loanTerm);
 
   const monthlyTax = annualPropertyTax / 12;
   const monthlyInsurance = annualInsurance / 12;
   const totalMonthlyPayment = monthlyPI + monthlyTax + monthlyInsurance + monthlyHoa;
 
-  let balance = loanAmount;
-  let totalInterestPaid = 0;
-
-  const monthlyRows: AmortRow[] = [];
-  const yearlyRows: AmortRow[] = [];
-
-  let currentYearInterest = 0;
-  let currentYearPrincipal = 0;
-  let currentYearPayment = 0;
-
-  for (let i = 1; i <= numberOfPayments && balance > 0.01; i++) {
-    const interest = balance * monthlyRate;
-    let principal = monthlyPI - interest;
-
-    if (principal > balance) principal = balance;
-    balance -= principal;
-    totalInterestPaid += interest;
-
-    monthlyRows.push({
-      period: i,
-      payment: interest + principal,
-      principal,
-      interest,
-      balance: Math.max(0, balance),
-    });
-
-    currentYearInterest += interest;
-    currentYearPrincipal += principal;
-    currentYearPayment += (interest + principal);
-
-    if (i % 12 === 0 || i === numberOfPayments) {
-      yearlyRows.push({
-        period: Math.ceil(i / 12),
-        payment: currentYearPayment,
-        principal: currentYearPrincipal,
-        interest: currentYearInterest,
-        balance: Math.max(0, balance),
-      });
-      currentYearInterest = 0;
-      currentYearPrincipal = 0;
-      currentYearPayment = 0;
-    }
-  }
+  const monthlyRows = amortize(loanAmount, interestRate, loanTerm);
+  const yearlyRows = yearlySchedule(monthlyRows);
+  const totalInterestPaid = totalInterest(monthlyRows);
 
   const totalPrincipalPaid = loanAmount;
 
@@ -118,7 +75,7 @@ export const calculateHomeLoan = (inputs: HomeLoanInputs): HomeLoanResults => {
   const totalCostOfLoan = totalPrincipalPaid + totalInterestPaid + totalTaxes + totalIns + totalHoa;
 
   const currentYear = new Date().getFullYear();
-  const payoffYear = currentYear + loanTerm;
+  const payoffYear = currentYear + monthlyRows.length / 12;
 
   const chartData = [
     { name: "Principal & Interest", value: monthlyPI, color: "hsl(var(--primary))" },
@@ -131,8 +88,8 @@ export const calculateHomeLoan = (inputs: HomeLoanInputs): HomeLoanResults => {
     { label: "Loan Amount", value: `$${loanAmount.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Total Interest Paid", value: `$${totalInterestPaid.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Total Taxes & Fees", value: `$${(totalTaxes + totalIns + totalHoa).toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Total Loan Cost", value: `$${totalCostOfLoan.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Payoff Date", value: `Year ${payoffYear}` },
+    { label: "Loan and listed ownership costs", value: `$${totalCostOfLoan.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
+    { label: "Scheduled payments", value: monthlyRows.length.toString() },
     { label: "Down Payment", value: `$${actualDownPayment.toLocaleString("en-US", { maximumFractionDigits: 0 })}` }
   ];
 

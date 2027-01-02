@@ -17,13 +17,10 @@ const components: Record<string, ComponentType> = {
   "soccer-goals-per-game-calculator": dynamic(() => import("@/domains/calculator/components/SoccerGoalsPerGameCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "sird-epidemic-model-calculator": dynamic(() => import("@/domains/calculator/components/SirdEpidemicModelCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "gymnastics-difficulty-score-calculator": dynamic(() => import("@/domains/calculator/components/GymnasticsDifficultyScoreCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "histamine-intolerance-load-calculator": dynamic(() => import("@/domains/calculator/components/HistamineIntoleranceLoadCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "egg-quality-age-calculator": dynamic(() => import("@/domains/calculator/components/EggQualityAgeCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "bmi-calculator": dynamic(() => import("@/domains/calculator/components/BmiCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -292,7 +289,9 @@ if (process.env.NODE_ENV !== "production") {
   "pregnancy-calorie-calculator": dynamic(() => import("@/domains/calculator/components/PregnancyCalorieCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "spinal-anesthesia-dose-calculator": dynamic(() => import("@/domains/calculator/components/SpinalAnesthesiaDoseCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "choline-requirement-calculator": dynamic(() => import("@/domains/calculator/components/CholineRequirementCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "histamine-intolerance-load-calculator": dynamic(() => import("@/domains/calculator/components/HistamineIntoleranceLoadCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "pubertal-stage-tanner-stage-estimator": dynamic(() => import("@/domains/calculator/components/TannerStageEstimator"), { loading: () => <CalculatorSkeleton /> }),
+  "egg-quality-age-calculator": dynamic(() => import("@/domains/calculator/components/EggQualityAgeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   });
 }
 

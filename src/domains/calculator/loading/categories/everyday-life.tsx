@@ -15,19 +15,16 @@ const components: Record<string, ComponentType> = {
   "adjustable-rate-mortgage-calculator": dynamic(() => import("@/domains/calculator/components/AdjustableRateMortgageCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "asset-coverage-ratio-calculator": dynamic(() => import("@/domains/calculator/components/AssetCoverageRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "buy-down-calculator": dynamic(() => import("@/domains/calculator/components/BuyDownCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "car-performance060-calculator": dynamic(() => import("@/domains/calculator/components/CarPerformance060Calculator"), { loading: () => <CalculatorSkeleton /> }),
   "gross-income-calculator": dynamic(() => import("@/domains/calculator/components/GrossIncomeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "housing-ratio-calculator": dynamic(() => import("@/domains/calculator/components/HousingRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "net-income-calculator": dynamic(() => import("@/domains/calculator/components/NetIncomeCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "parrot-calorie-calculator": dynamic(() => import("@/domains/calculator/components/ParrotCalorieCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "personal-loan-payoff-calculator": dynamic(() => import("@/domains/calculator/components/PersonalLoanPayoffCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "plan529-calculator": dynamic(() => import("@/domains/calculator/components/Plan529Calculator"), { loading: () => <CalculatorSkeleton /> }),
   "total-car-cost-per-mile-calculator": dynamic(() => import("@/domains/calculator/components/TotalCarCostPerMileCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "ohms-law-calculator": dynamic(() => import("@/domains/calculator/components/OhmsLawCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -214,6 +211,7 @@ if (process.env.NODE_ENV !== "production") {
   "body-mass-index-calculator": dynamic(() => import("@/domains/calculator/components/BodyMassIndexCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "cardio-vs-strength-comparison-calculator": dynamic(() => import("@/domains/calculator/components/CardioVsStrengthComparisonCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "car-loan-calculator": dynamic(() => import("@/domains/calculator/components/CarLoanCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "car-performance060-calculator": dynamic(() => import("@/domains/calculator/components/CarPerformance060Calculator"), { loading: () => <CalculatorSkeleton /> }),
   "car-wash-cost-calculator": dynamic(() => import("@/domains/calculator/components/CarWashCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "cat-pregnancy-duration-calculator": dynamic(() => import("@/domains/calculator/components/CatPregnancyDurationCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "cooling-system-calculator": dynamic(() => import("@/domains/calculator/components/CoolingSystemCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -244,6 +242,7 @@ if (process.env.NODE_ENV !== "production") {
   "investment-growth-calculator": dynamic(() => import("@/domains/calculator/components/InvestmentGrowthCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "investment-return-calculator": dynamic(() => import("@/domains/calculator/components/InvestmentReturnCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "omega3-intake-calculator": dynamic(() => import("@/domains/calculator/components/Omega3IntakeCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "parrot-calorie-calculator": dynamic(() => import("@/domains/calculator/components/ParrotCalorieCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "piti-calculator": dynamic(() => import("@/domains/calculator/components/PitiCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "pre-pregnancy-bmicalculator": dynamic(() => import("@/domains/calculator/components/PrePregnancyBMICalculator"), { loading: () => <CalculatorSkeleton /> }),
   "range-anxiety-calculator": dynamic(() => import("@/domains/calculator/components/RangeAnxietyCalculator"), { loading: () => <CalculatorSkeleton /> }),

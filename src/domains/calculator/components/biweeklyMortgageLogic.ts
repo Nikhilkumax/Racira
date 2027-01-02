@@ -1,3 +1,5 @@
+import { amortize, pmt, totalInterest } from "@/lib/auto/autoFinance";
+
 /**
  * biweeklyMortgageLogic.ts — pure calculation cores for the two bi-weekly
  * mortgage calculators. Moved verbatim from the .tsx components so the math
@@ -19,6 +21,9 @@ export interface BiweeklyMortgageInputs {
 }
 
 export interface BiweeklyMortgageResults {
+  principal: number;
+  interestRate: number;
+  termYears: number;
   monthlyPayment: number;
   biWeeklyPayment: number;
   standardTotalInterest: number;
@@ -30,62 +35,36 @@ export interface BiweeklyMortgageResults {
   biWeeklyTotalPaid: number;
 }
 
-export const calculateBiweeklyMortgage = (inputs: BiweeklyMortgageInputs): BiweeklyMortgageResults => {
-  const { loanAmount: P, interestRate, loanTerm, extraBiWeeklyPayment } = inputs;
+export const calculateBiweeklyMortgage = (inputs: BiweeklyMortgageInputs): BiweeklyMortgageResults | null => {
+  const { loanAmount, interestRate, loanTerm, extraBiWeeklyPayment } = inputs;
+  if (!Number.isFinite(loanAmount) || loanAmount < 0.01 || loanAmount > 1e9 ||
+      !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isInteger(loanTerm) || loanTerm < 1 || loanTerm > 50 ||
+      !Number.isFinite(extraBiWeeklyPayment) || extraBiWeeklyPayment < 0 || extraBiWeeklyPayment > 1e9) return null;
 
-  if (P <= 0 || interestRate <= 0 || loanTerm <= 0) {
-    return {
-      monthlyPayment: 0, biWeeklyPayment: 0, standardTotalInterest: 0,
-      biWeeklyTotalInterest: 0, interestSaved: 0, timeSavedYears: 0, payoffYears: 0,
-      standardTotalPaid: 0, biWeeklyTotalPaid: 0
-    };
+  const monthlyPayment = pmt(loanAmount, interestRate, loanTerm);
+  const standardTotalInterest = totalInterest(amortize(loanAmount, interestRate, loanTerm));
+  const biWeeklyPayment = monthlyPayment / 2 + extraBiWeeklyPayment;
+  const periodRate = interestRate / 100 * 14 / 365;
+  if (biWeeklyPayment <= loanAmount * periodRate) return null;
+
+  let balance = loanAmount;
+  let biWeeklyTotalInterest = 0;
+  let periods = 0;
+  while (balance > 0.0000001 && periods < 2000) {
+    const interest = balance * periodRate;
+    balance -= Math.min(balance, biWeeklyPayment - interest);
+    biWeeklyTotalInterest += interest;
+    periods += 1;
   }
-
-  const monthlyRate = (interestRate / 100) / 12;
-  const totalMonths = loanTerm * 12;
-
-  // Standard Monthly Payment
-  const M = P * (monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
-  const standardTotalInterest = (M * totalMonths) - P;
-  const standardTotalPaid = M * totalMonths;
-
-  // Bi-Weekly Payment
-  const baseBiWeeklyPayment = M / 2;
-  const totalBiWeeklyPayment = baseBiWeeklyPayment + extraBiWeeklyPayment;
-
-  // Exact bi-weekly simulation
-  const dailyRate = (interestRate / 100) / 365;
-  let balance = P;
-  let totalInterestBiWeekly = 0;
-  let biWeeklyPaymentsCount = 0;
-
-  while (balance > 0.01 && biWeeklyPaymentsCount < 10000) {
-    biWeeklyPaymentsCount++;
-    // Interest accrues over 14 days
-    const interestForPeriod = balance * dailyRate * 14;
-    totalInterestBiWeekly += interestForPeriod;
-
-    let principalPaid = totalBiWeeklyPayment - interestForPeriod;
-    if (principalPaid > balance) principalPaid = balance;
-
-    balance -= principalPaid;
-  }
-
-  const payoffYears = (biWeeklyPaymentsCount * 14) / 365;
-  const timeSavedYears = Math.max(0, loanTerm - payoffYears);
-  const interestSaved = Math.max(0, standardTotalInterest - totalInterestBiWeekly);
-  const biWeeklyTotalPaid = P + totalInterestBiWeekly;
-
+  if (balance > 0.0000001) return null;
+  const payoffYears = periods * 14 / 365;
   return {
-    monthlyPayment: M,
-    biWeeklyPayment: totalBiWeeklyPayment,
-    standardTotalInterest,
-    biWeeklyTotalInterest: totalInterestBiWeekly,
-    interestSaved,
-    timeSavedYears,
-    payoffYears,
-    standardTotalPaid,
-    biWeeklyTotalPaid
+    principal: loanAmount, interestRate, termYears: loanTerm,
+    monthlyPayment, biWeeklyPayment, standardTotalInterest, biWeeklyTotalInterest,
+    interestSaved: standardTotalInterest - biWeeklyTotalInterest,
+    timeSavedYears: loanTerm - payoffYears, payoffYears,
+    standardTotalPaid: loanAmount + standardTotalInterest, biWeeklyTotalPaid: loanAmount + biWeeklyTotalInterest,
   };
 };
 

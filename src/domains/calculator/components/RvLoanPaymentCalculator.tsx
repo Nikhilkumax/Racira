@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { amortize, pmt, totalInterest as interestPaid } from "@/lib/auto/autoFinance";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -19,7 +19,7 @@ interface RvInputs {
   decimals: number;
 }
 
-const DEFAULTS: RvInputs = {
+export const DEFAULTS: RvInputs = {
   price: 85000,
   downPct: 10,
   tradeIn: 0,
@@ -62,7 +62,7 @@ interface PaymentResult {
   breakdown: { label: string; value: string; highlight?: boolean }[];
 }
 
-function calculateRv(i: RvInputs): PaymentResult {
+export function calculateRv(i: RvInputs): PaymentResult {
   const blank = (): PaymentResult => ({
     monthly: 0,
     monthlyTotal: 0,
@@ -84,34 +84,34 @@ function calculateRv(i: RvInputs): PaymentResult {
   if (!nums.every((v) => Number.isFinite(v))) return blank();
   if (i.price <= 0 || i.price > 5000000) return blank();
   if (i.downPct < 0 || i.downPct > 100) return blank();
-  if (i.tradeIn < 0) return blank();
-  if (i.rate <= 0 || i.rate > 36) return blank();
-  if (i.termYears < 1 || i.termYears > 20) return blank();
+  if (i.tradeIn < 0 || i.tradeIn > 5e6) return blank();
+  if (i.rate < 0 || i.rate > 36) return blank();
+  if (!Number.isInteger(i.termYears) || i.termYears < 1 || i.termYears > 20) return blank();
   if (i.salesTaxPct < 0 || i.salesTaxPct > 15) return blank();
-  if (i.fees < 0) return blank();
-  if (i.extraMonthly < 0) return blank();
+  if (i.fees < 0 || i.fees > 5e6) return blank();
+  if (i.extraMonthly < 0 || i.extraMonthly > 5e6) return blank();
 
+  if (!Number.isInteger(i.decimals) || i.decimals < 0 || i.decimals > 2) return blank();
   const months = Math.round(i.termYears * 12);
   const r = i.rate / 100 / 12;
   const taxAmount = i.price * (i.salesTaxPct / 100);
   const down = i.price * (i.downPct / 100);
   const financed = Math.max(0, i.price + taxAmount + i.fees - down - i.tradeIn);
 
-  const monthly = financed > 0 ? (financed * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1) : 0;
-  const monthlyTotal = monthly + i.extraMonthly;
-  const totalInterest = monthly * months - financed;
+  const monthly = pmt(financed, i.rate, i.termYears);
+  const baseline = amortize(financed, i.rate, i.termYears);
+  const accelerated = i.extraMonthly === 0 ? baseline : amortize(financed, i.rate, i.termYears, { extraMonthly: i.extraMonthly });
+  const first = accelerated[0];
+  const monthlyTotal = first ? first.payment + (first.extraPayment ?? 0) : 0;
+  const scheduledInterest = interestPaid(baseline);
+  const totalInterest = interestPaid(accelerated);
   const totalCost = i.price + taxAmount + i.fees + totalInterest;
-
-  // months to pay off with the extra payment, using the closed-form amortisation identity
-  let payoffMonths = months;
-  if (financed > 0 && monthlyTotal > monthly) {
-    payoffMonths = Math.ceil(-Math.log(1 - (r * financed) / monthlyTotal) / Math.log(1 + r));
-  }
-  const monthsSaved = Math.max(0, months - payoffMonths);
-  const interestSaved = Math.max(0, totalInterest - (monthlyTotal * payoffMonths - financed));
+  const payoffMonths = accelerated.length;
+  const monthsSaved = baseline.length - payoffMonths;
+  const interestSaved = Math.max(0, scheduledInterest - totalInterest);
 
   const monthlyInterestFirst = financed * r;
-  const monthlyPrincipalFirst = monthly - monthlyInterestFirst;
+  const monthlyPrincipalFirst = monthlyTotal - monthlyInterestFirst;
   const interestShare = totalCost > 0 ? (totalInterest / totalCost) * 100 : 0;
 
   const breakdown = [
@@ -123,9 +123,9 @@ function calculateRv(i: RvInputs): PaymentResult {
       ? { label: "Trade-in credit", value: "−" + money(i.tradeIn), highlight: true }
       : { label: "Trade-in credit", value: "$0.00" },
     { label: "Amount financed", value: money(financed), highlight: true },
-    { label: `First month interest at ${fmt(i.rate, 2)}% APR`, value: money(monthlyInterestFirst) },
+    { label: `First month interest at ${fmt(i.rate, 2)}% annual note rate`, value: money(monthlyInterestFirst) },
     { label: "First month principal", value: money(monthlyPrincipalFirst) },
-    { label: `Scheduled interest over ${months} months`, value: money(totalInterest) },
+    { label: `Interest in your ${payoffMonths}-month scenario`, value: money(totalInterest) },
     { label: "Total cost of the RV", value: money(totalCost), highlight: true },
   ];
 
@@ -265,15 +265,15 @@ export default function RvLoanPaymentCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): RvInputs => ({
-    price: parseFloat(price) || 0,
-    downPct: parseFloat(downPct) || 0,
-    tradeIn: parseFloat(tradeIn) || 0,
-    rate: parseFloat(rate) || 0,
-    termYears: parseFloat(termYears) || 0,
-    salesTaxPct: parseFloat(salesTaxPct) || 0,
-    fees: parseFloat(fees) || 0,
-    extraMonthly: parseFloat(extraMonthly) || 0,
-    decimals: parseFloat(decimals),
+    price: readCalculatorNumber(price),
+    downPct: readCalculatorNumber(downPct),
+    tradeIn: readCalculatorNumber(tradeIn),
+    rate: readCalculatorNumber(rate),
+    termYears: readCalculatorNumber(termYears),
+    salesTaxPct: readCalculatorNumber(salesTaxPct),
+    fees: readCalculatorNumber(fees),
+    extraMonthly: readCalculatorNumber(extraMonthly),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<RvInputs>(() => DEFAULTS);
@@ -295,60 +295,31 @@ export default function RvLoanPaymentCalculator() {
     setFees(String(DEFAULTS.fees));
     setExtraMonthly(String(DEFAULTS.extraMonthly));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateRv(DEFAULTS));
   };
 
-  const priceNum = parseFloat(price);
-  const rateNum = parseFloat(rate);
+  const priceNum = readCalculatorNumber(price);
+  const rateNum = readCalculatorNumber(rate);
 
   const errors = {
     price: !Number.isFinite(priceNum) || priceNum <= 0 ? "Enter the RV price" : "",
-    rate: !Number.isFinite(rateNum) || rateNum <= 0 || rateNum > 36 ? "Enter 0.1–36% APR" : "",
+    rate: !Number.isFinite(rateNum) || rateNum < 0 || rateNum > 36 ? "Enter 0–36% annual note rate" : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "How long can you finance an RV?",
-      answer:
-        "RV loans run far longer than car loans because the amounts are larger, with 10 to 15 year terms common on new motorhomes and 20 year terms available on high-value diesel pushers through specialist lenders. The trade-off is interest: at 8.5% APR, stretching a $85,000 loan from 10 to 15 years cuts the payment by about $290 a month but adds roughly $18,000 in interest over the life of the loan. Many buyers take the long term for cash-flow safety and then make voluntary extra payments, which is exactly what the extra-payment field in this calculator models.",
-    },
-    {
-      question: "Does an RV loan work like a mortgage or like a car loan?",
-      answer:
-        "Mechanically it is an amortising instalment loan like a car loan — same monthly payment formula, interest front-loaded, title held by the lender until payoff. Where RV lending differs is in underwriting: lenders often treat the unit as a second-home-qualifying asset if it has cooking, sleeping and toilet facilities, which can open slightly better rates than a plain consumer loan. But RVs depreciate quickly in the first years, so borrowers who roll taxes, fees and negative trade equity into the loan can end up owing more than the RV is worth for a long stretch.",
-    },
-    {
-      question: "How much should I put down on an RV?",
-      answer:
-        "Lenders typically ask for 10 to 20% down, and putting more down reduces both the payment and the total interest proportionally. The deeper reason to go beyond the minimum is depreciation: a new RV can lose 20% or more of its value in the first two years, so a 10% down payment plus rolled-in tax and fees can leave the owner underwater until well into the loan. If keeping equity positive matters to you, model 20% down and compare the payoff months against the 10% case in the breakdown table.",
-    },
-    {
-      question: "Is it better to pay extra each month or take a shorter term?",
-      answer:
-        "Mathematically they converge on the same result if the extra payment matches the payment difference of the shorter term — the interest saved is nearly identical. The practical differences are flexibility and rate: extra payments on a longer term keep the contractual payment low, so a hard month does not break the budget, while the shorter term locks in the higher payment and sometimes a better rate. Run both through the calculator: the extra-payment field shows the payoff month and interest saved directly against the scheduled term.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Finance", href: "/calculator#finance" },
-          { label: "RV Loan Payment Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">RV Loan Payment Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="RV & Payment">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="price"
                   label="RV Price"
@@ -380,7 +351,7 @@ export default function RvLoanPaymentCalculator() {
             </SubSection>
 
             <SubSection title="Loan Terms">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="rate"
                   label="Interest Rate"
@@ -390,7 +361,7 @@ export default function RvLoanPaymentCalculator() {
                   min="0.1"
                   max="36"
                   step="0.01"
-                  suffix="% APR"
+                  suffix="% annual note rate"
                   error={errors.rate}
                   tooltip="Annual percentage rate quoted by the lender."
                 />
@@ -419,7 +390,7 @@ export default function RvLoanPaymentCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Tax, Fees & Trade-In">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="tax"
                         label="Sales Tax"
@@ -444,7 +415,7 @@ export default function RvLoanPaymentCalculator() {
                         tooltip="Registration, title, documentation and any dealer add-ons rolled into the loan."
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                       <CompactInput
                         id="trade"
                         label="Trade-In Value"
@@ -471,7 +442,7 @@ export default function RvLoanPaymentCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="decimals"
                         label="Decimals"
@@ -528,7 +499,7 @@ export default function RvLoanPaymentCalculator() {
               <div className="text-sm text-muted-foreground font-medium">
                 {results.monthsSaved > 0
                   ? `Includes $${fmt(calcInputs.extraMonthly, 0)} extra — pays off ${fmt(results.monthsSaved, 0)} months early and saves ${money(results.interestSaved)} in interest`
-                  : `${money(results.monthly)} scheduled payment · ${fmt(results.months, 0)} months at ${fmt(calcInputs.rate, 2)}% APR`}
+                  : `${money(results.monthly)} scheduled payment · ${fmt(results.months, 0)} months at ${fmt(calcInputs.rate, 2)}% annual note rate`}
               </div>
             </div>
 
@@ -551,6 +522,7 @@ export default function RvLoanPaymentCalculator() {
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.breakdown.length > 0 && <CopyCalculatorResult text={`Scheduled monthly payment: ${money(results.monthly)}; payoff: ${results.payoffMonths} months; interest: ${money(results.totalInterest)}`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -615,62 +587,7 @@ export default function RvLoanPaymentCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is an RV Loan Payment Calculator?</h2>
-            <p>
-              An RV loan payment calculator works out the monthly payment on a motorhome, travel trailer or fifth wheel loan from the
-              price, down payment, trade-in credit, sales tax, fees, interest rate and term. It uses the standard amortising instalment
-              formula, so the payment it produces is the same one a lender will quote for a fixed-rate RV loan: interest is charged on
-              the declining balance, the payment stays level, and the split between interest and principal shifts over the years.
-            </p>
-            <p>
-              What makes RV lending different from ordinary car finance is the scale of the numbers. Loans routinely run from $50,000 to
-              well over $200,000, terms stretch to 15 or even 20 years, and the taxes, titling and dealer fees rolled into the deal can
-              add thousands. Those inputs matter more here than in almost any other consumer loan, which is why the calculator models
-              them explicitly rather than hiding them behind the sticker price.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The financing amount is built up step by step: the purchase price plus sales tax plus fees, minus the down payment and the
-              trade-in credit. That figure is the amount financed, and the monthly payment follows from the classic annuity formula — the
-              balance multiplied by the monthly rate and a compounding factor that depends only on the term. Interest in the first month
-              is simply the balance times the monthly rate, which is why the earliest payments are almost entirely interest on a long
-              RV loan.
-            </p>
-            <p>
-              Total interest over the life of the loan is the scheduled payment multiplied by the number of months, minus the amount
-              financed. The total cost of the RV adds that interest back onto the price, tax and fees, and the interest share expresses
-              it as a percentage — a figure that routinely reaches a quarter of the whole outlay on 15-year terms, which surprises
-              buyers who negotiated hard on the sticker price and then ignored the financing side.
-            </p>
-            <p>
-              The extra-payment field applies a closed-form identity: if you pay more than the scheduled amount every month, the payoff
-              time shortens according to a logarithm of the payment ratio, and the interest saved is the difference between scheduled and
-              accelerated totals. Because extra payments attack principal directly, a modest $150 a month on a typical 15-year RV loan
-              removes years from the payoff and five figures of interest, as the breakdown table shows side by side.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the monthly payment, including any extra you entered, with the early-payoff effect called out
-              underneath. The three-stat bar carries the amount financed, total interest and total cost — the three numbers to compare
-              across lender offers. The breakdown table walks the deal from price to total cost, including first-month interest versus
-              principal, and the summary panel lists the scheduled payment, term, tax, payoff months with extra payments and interest
-              saved.
-            </p>
-            <p>
-              Read the interest share against the term: if it is above 30%, the loan is doing more work than the RV is worth stretching
-              for, and either a bigger down payment or a shorter term usually beats negotiating another $2,000 off the price. Compare
-              offers by total cost rather than monthly payment — the lowest payment on the longest term is almost always the most
-              expensive way to buy the same rig, and the calculator makes that trade visible before you sign.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/rv-loan-payment-calculator" />
-          <PopularCalculators exclude="/calculator/rv-loan-payment-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/rv-loan-payment-calculator" />
       </div>
     </>
   );

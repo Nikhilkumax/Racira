@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -18,7 +17,7 @@ interface HoursInputs {
   decimals: number;
 }
 
-const DEFAULTS: HoursInputs = {
+export const DEFAULTS: HoursInputs = {
   start: "09:00",
   end: "17:30",
   breakMin: 30,
@@ -67,7 +66,7 @@ interface HoursResult {
   breakdown: { label: string; value: string; highlight?: boolean }[];
 }
 
-function calculateHours(i: HoursInputs): HoursResult {
+export function calculateHours(i: HoursInputs): HoursResult {
   const blank = (errorMsg: string): HoursResult => ({
     valid: false,
     errorMsg,
@@ -87,7 +86,7 @@ function calculateHours(i: HoursInputs): HoursResult {
   if (!TIME_RE.test(i.start) || !TIME_RE.test(i.end)) return blank("Enter both times as HH:MM in 24-hour form, e.g. 09:00 and 17:30.");
   const nums = [i.breakMin, i.hourlyRate, i.regularThresholdH, i.otMultiplier, i.roundingMin, i.decimals];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every numeric field.");
-  if (i.breakMin < 0 || i.breakMin > 480) return blank("Unpaid break should be between 0 and 480 minutes.");
+  if (!Number.isInteger(i.breakMin) || i.breakMin < 0 || i.breakMin > 480) return blank("Unpaid break should be between 0 and 480 minutes.");
   if (i.hourlyRate < 0 || i.hourlyRate > 10000) return blank("Hourly rate should be between $0 and $10,000.");
   if (i.regularThresholdH < 1 || i.regularThresholdH > 16) return blank("The regular-hours threshold should be between 1 and 16 hours.");
   if (i.otMultiplier < 1 || i.otMultiplier > 3) return blank("The overtime multiplier should be between 1.0 and 3.0.");
@@ -98,14 +97,19 @@ function calculateHours(i: HoursInputs): HoursResult {
   };
   const startMin = toMin(i.start);
   const endMin = toMin(i.end);
-  const crossesMidnight = endMin <= startMin;
+  const crossesMidnight = endMin < startMin;
   const spanMin = crossesMidnight ? 1440 - startMin + endMin : endMin - startMin;
 
-  let workedMin = Math.max(0, spanMin - i.breakMin);
+  if (i.breakMin > spanMin) return blank("The unpaid break cannot be longer than the shift.");
+  if (!ROUNDING_OPTIONS.some(option => Number(option.value) === i.roundingMin) ||
+      !DECIMAL_OPTIONS.some(option => Number(option.value) === i.decimals)) {
+    return blank("Select one of the available rounding and precision options.");
+  }
+  let workedMin = spanMin - i.breakMin;
   if (i.roundingMin > 0) {
     workedMin = Math.round(workedMin / i.roundingMin) * i.roundingMin;
   }
-  const breakApplied = Math.min(i.breakMin, spanMin);
+  const breakApplied = i.breakMin;
   const workedH = workedMin / 60;
   const thresholdMin = i.regularThresholdH * 60;
   const regularMin = Math.min(workedMin, thresholdMin);
@@ -272,12 +276,12 @@ export default function HoursCalculator() {
   const getInputs = (): HoursInputs => ({
     start,
     end,
-    breakMin: parseFloat(breakMin) || 0,
-    hourlyRate: parseFloat(hourlyRate) || 0,
-    regularThresholdH: parseFloat(regularThresholdH) || 0,
-    otMultiplier: parseFloat(otMultiplier) || 0,
-    roundingMin: parseFloat(roundingMin) || 0,
-    decimals: parseFloat(decimals),
+    breakMin: readCalculatorNumber(breakMin),
+    hourlyRate: readCalculatorNumber(hourlyRate),
+    regularThresholdH: readCalculatorNumber(regularThresholdH),
+    otMultiplier: readCalculatorNumber(otMultiplier),
+    roundingMin: readCalculatorNumber(roundingMin),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<HoursInputs>(() => DEFAULTS);
@@ -298,6 +302,7 @@ export default function HoursCalculator() {
     setOtMultiplier(String(DEFAULTS.otMultiplier));
     setRoundingMin(String(DEFAULTS.roundingMin));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateHours(DEFAULTS));
   };
@@ -313,47 +318,17 @@ export default function HoursCalculator() {
 
   const d = Math.max(0, Math.min(2, calcInputs.decimals || 0));
 
-  const faqs = [
-    {
-      question: "How does the calculator handle shifts that cross midnight?",
-      answer:
-        "When the end time is earlier than or equal to the start time, the shift is treated as running past midnight — a 22:00 to 06:00 entry resolves to 8 hours, not negative time. This matches how night-shift and on-call spans are actually worked, and the breakdown table flags the crossing explicitly so payroll review can see the assumption rather than guess at it.",
-    },
-    {
-      question: "Should I enter times in 24-hour or AM/PM form?",
-      answer:
-        "The calculator uses 24-hour form (HH:MM) because it removes the AM/PM ambiguity that causes most timesheet errors: 07:30 is 7:30 am and 19:30 is 7:30 pm. If you think in AM/PM, add 12 to afternoon and evening hours — 1:30 pm becomes 13:30. The validation rejects anything that is not a real clock time, so a typo like 25:00 or 9:7 fails loudly instead of silently corrupting the totals.",
-    },
-    {
-      question: "Why does payroll want decimal hours instead of hours and minutes?",
-      answer:
-        "Payroll systems multiply an hourly rate by hours as a single decimal number, so 8 hours 30 minutes must become 8.5 — dividing minutes by 60. Reporting 8.30 for 8h 30m is the classic timesheet mistake, and it shortchanges the worker by a fraction of an hour every shift. The calculator shows both forms side by side precisely so the conversion is visible: use hours-and-minutes to read the shift, decimal hours to enter it into payroll.",
-    },
-    {
-      question: "How does the overtime split work?",
-      answer:
-        "Hours up to the threshold (8 by default, adjustable) pay at the base rate and hours beyond it pay at the multiplier (1.5 by default). This mirrors a daily-overtime arrangement; many jurisdictions instead use weekly thresholds such as 40 hours, in which case run each day separately and sum the regular and overtime hours, or raise the threshold to model a weekly rule. Overtime law varies by state and country — the calculator computes the arithmetic, but the rules that apply to a specific job come from the employer's policy and local law.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Everyday Life", href: "/calculator#everyday-life" },
-          { label: "Hours Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Hours Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Shift Times">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="start"
                   label="Start Time"
@@ -377,7 +352,7 @@ export default function HoursCalculator() {
                   tooltip="Clock-off time; an end earlier than the start is read as crossing midnight."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                 <CompactInput
                   id="break"
                   label="Unpaid Break"
@@ -420,7 +395,7 @@ export default function HoursCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Overtime Rules">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="threshold"
                         label="Regular Threshold"
@@ -450,7 +425,7 @@ export default function HoursCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Rounding & Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactSelect
                         id="rounding"
                         label="Timesheet Rounding"
@@ -516,6 +491,7 @@ export default function HoursCalculator() {
               </div>
             </div>
 
+            {results.valid && <CopyCalculatorResult text={`Worked: ${fmtHm(results.workedMin)}; regular: ${fmt(results.regularH, 2)} h; overtime: ${fmt(results.otH, 2)} h; pay: ${money(results.totalPay)}`} />}
             {/* 2. 3-STAT BAR */}
             <div className="flex items-center justify-between px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
               <div className="flex flex-col">
@@ -613,53 +589,7 @@ export default function HoursCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is an Hours Calculator?</h2>
-            <p>
-              An hours calculator totals the working time between a clock-on and a clock-off entry, deducts unpaid breaks, and — where a
-              rate is supplied — splits the result into regular and overtime pay. It exists because time arithmetic is deceptively easy to
-              get wrong by hand: a 9:00-to-17:30 span with a half-hour lunch is 8.0 hours, but shifts that cross midnight, spans with
-              multiple breaks, and the minutes-to-decimal conversion for payroll each add a place where manual maths quietly fails.
-            </p>
-            <p>
-              The calculator shows every intermediate figure — gross span, break deduction, net time in both hours-and-minutes and
-              decimal form — so the number entered into a timesheet can be traced back to the clock times rather than trusted blindly. That traceability matters as much as the total: when a payslip is queried weeks later, the first question is always which clock times produced which figure, and a calculator that shows its working answers it in seconds. The same record also makes patterns visible — recurring unpaid break slippage, chronic late finishes, or rounding policies that consistently favour one side — none of which a single monthly total ever reveals.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              Both times are converted to minutes past midnight and subtracted. When the end time is not later than the start time, the
-              shift is read as crossing midnight: 1440 minutes are added to the end before subtracting, so a 22:00 to 06:00 night shift
-              resolves to 8 hours rather than a negative figure. The unpaid break is then deducted, and the optional rounding rule snaps
-              the net time to the nearest 5 or 15 minutes for employers whose timesheet policy rounds.
-            </p>
-            <p>
-              The pay split applies the overtime rule: hours up to the threshold pay at the base rate, hours beyond it pay at the
-              multiplier — 8 hours and 1.5× by default, both adjustable. Pay figures are informational: set the rate to 0 and the pay rows
-              disappear, leaving a pure duration tool. A weekly projection at five identical shifts closes the table, which is a rough
-              planning figure rather than a payroll statement. The projection assumes no variation between days and no weekly overtime threshold, so treat it as a budgeting sketch: the moment shifts differ in length, or a weekly 40-hour rule applies, the daily arithmetic must be summed with the threshold set appropriately for the jurisdiction that governs the job.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the net hours worked as a decimal — the form payroll systems expect — with the hours-and-minutes
-              reading directly beneath it. The three-stat bar splits regular hours, overtime hours and total pay. The breakdown table
-              walks from clock times to pay, including the midnight-crossing flag, and the summary panel repeats the key figures in both
-              notations.
-            </p>
-            <p>
-              Two habits keep the results honest. First, always cross-check the h:mm form against your own memory of the shift before
-              using the decimal — 8.30 entered where 8.5 was meant is the most common timesheet error and it compounds every day it
-              repeats. Second, remember that overtime law is jurisdiction-specific: some places trigger daily overtime, most trigger at
-              40 weekly hours, and some jobs are exempt entirely. The calculator applies whatever threshold and multiplier you set, so
-              match them to the rules that actually govern the job rather than assuming the defaults are legal advice.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/hours-calculator" />
-          <PopularCalculators exclude="/calculator/hours-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/hours-calculator" />
       </div>
     </>
   );

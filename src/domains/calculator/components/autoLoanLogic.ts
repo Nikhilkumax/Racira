@@ -2,6 +2,7 @@
  * autoLoanLogic.ts — pure calculation core for AutoLoanCalculator.
  * Moved verbatim from AutoLoanCalculator.tsx so the math can be unit-tested.
  */
+import { amortize, pmt, totalInterest, totalPaid, yearlySchedule } from "@/lib/auto/autoFinance";
 import type { AmortRow } from "./ui/AmortizationTable";
 
 export interface AutoLoanInputs {
@@ -10,6 +11,8 @@ export interface AutoLoanInputs {
   tradeInValue: number;
   amountOwedOnTradeIn: number;
   salesTaxRate: number;
+  subtractTradeForSalesTax: boolean;
+  taxableAccessories?: number;
   titleAndRegistrationFees: number;
   otherDealerFees: number;
   cashIncentives: number;
@@ -19,12 +22,15 @@ export interface AutoLoanInputs {
 }
 
 export interface AutoLoanResults {
+  termMonths: number;
+  interestRate: number;
   totalLoanAmount: number;
   monthlyPayment: number;
   totalInterestPaid: number;
   totalPrincipalPaid: number;
   totalSalesTax: number;
   totalFees: number;
+  cashAtPurchase: number;
   totalCostOfVehicle: number;
   payoffDate: string;
   chartData: { name: string; value: number; color: string }[];
@@ -34,13 +40,15 @@ export interface AutoLoanResults {
   yearlyRows: AmortRow[];
 }
 
-export const calculateAutoLoan = (inputs: AutoLoanInputs): AutoLoanResults => {
+export const calculateAutoLoan = (inputs: AutoLoanInputs): AutoLoanResults | null => {
   const {
     vehiclePrice,
     downPaymentAmt,
     tradeInValue,
     amountOwedOnTradeIn,
     salesTaxRate,
+    subtractTradeForSalesTax,
+    taxableAccessories = 0,
     titleAndRegistrationFees,
     otherDealerFees,
     cashIncentives,
@@ -49,118 +57,66 @@ export const calculateAutoLoan = (inputs: AutoLoanInputs): AutoLoanResults => {
     includeTaxAndFeesInLoan
   } = inputs;
 
-  // Net trade-in equity (can be negative if underwater)
+  if (![vehiclePrice, downPaymentAmt, tradeInValue, amountOwedOnTradeIn, titleAndRegistrationFees,
+    otherDealerFees, cashIncentives, taxableAccessories].every(value => Number.isFinite(value) && value >= 0 && value <= 1e9) ||
+      vehiclePrice === 0 || ![salesTaxRate, interestRate].every(value => Number.isFinite(value) && value >= 0 && value <= 100) ||
+      !Number.isInteger(loanTermMonths) || loanTermMonths < 1 || loanTermMonths > 360) return null;
+
   const netTradeInEquity = tradeInValue - amountOwedOnTradeIn;
-
-  // Taxable amount is typically vehicle price minus trade-in value (some states vary, but this is standard)
-  const taxableAmount = Math.max(0, vehiclePrice - tradeInValue);
-  const totalSalesTax = taxableAmount * (salesTaxRate / 100);
-
+  const priceWithAccessories = vehiclePrice + taxableAccessories;
+  const taxableAmount = Math.max(0, priceWithAccessories - (subtractTradeForSalesTax ? tradeInValue : 0));
+  const totalSalesTax = Math.round(taxableAmount * salesTaxRate) / 100;
   const totalFees = titleAndRegistrationFees + otherDealerFees;
+  const settlement = priceWithAccessories - netTradeInEquity - cashIncentives;
+  const due = settlement + totalSalesTax + totalFees;
+  if (downPaymentAmt > due || cashIncentives > priceWithAccessories) return null;
 
-  // Initial out-of-pocket reductions
-  let amountToFinance = vehiclePrice - downPaymentAmt - netTradeInEquity - cashIncentives;
-
-  if (includeTaxAndFeesInLoan) {
-    amountToFinance += totalSalesTax + totalFees;
-  }
-
-  // Ensure loan amount isn't negative
-  const totalLoanAmount = Math.max(0, amountToFinance);
-
-  const monthlyRate = interestRate / 100 / 12;
-  const numberOfPayments = loanTermMonths;
-
-  let monthlyPayment = 0;
-  if (totalLoanAmount > 0) {
-    if (monthlyRate > 0) {
-      monthlyPayment = (totalLoanAmount * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) / (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-    } else {
-      monthlyPayment = totalLoanAmount / numberOfPayments;
-    }
-  }
-
-  // Amortization Schedule
-  let balance = totalLoanAmount;
-  const monthlyRows: AmortRow[] = [];
-  let totalPaid = 0;
-
-  for (let m = 1; m <= numberOfPayments && balance > 0.01; m++) {
-    const interest = balance * monthlyRate;
-    let principal = monthlyPayment - interest;
-    if (principal > balance) principal = balance; // Final payment adjustment
-    balance -= principal;
-    totalPaid += interest + principal;
-    monthlyRows.push({
-      period: m,
-      payment: interest + principal,
-      principal,
-      interest,
-      balance: Math.max(0, balance)
-    });
-  }
-
-  const yearlyRows: AmortRow[] = [];
-  for (let y = 0; y < Math.ceil(monthlyRows.length / 12); y++) {
-    const slice = monthlyRows.slice(y * 12, (y + 1) * 12);
-    if (!slice.length) break;
-    yearlyRows.push({
-      period: y + 1,
-      payment: slice.reduce((s, r) => s + r.payment, 0),
-      principal: slice.reduce((s, r) => s + r.principal, 0),
-      interest: slice.reduce((s, r) => s + r.interest, 0),
-      balance: slice[slice.length - 1].balance,
-    });
-  }
-
+  const taxAndFeesInCash = includeTaxAndFeesInLoan ? 0 : totalSalesTax + totalFees;
+  const totalLoanAmount = Math.max(0, Math.round((due - downPaymentAmt - taxAndFeesInCash) * 100) / 100);
+  const monthlyPayment = pmt(totalLoanAmount, interestRate, loanTermMonths / 12);
+  const monthlyRows = amortize(totalLoanAmount, interestRate, loanTermMonths / 12);
+  const yearlyRows = yearlySchedule(monthlyRows);
   const totalPrincipalPaid = totalLoanAmount;
-  const totalInterestPaid = Math.max(0, totalPaid - totalLoanAmount);
-
-  // Total cost includes everything paid out of pocket (down payment, loan payments, tax/fees if paid in cash)
-  let totalCostOfVehicle = downPaymentAmt + totalPaid;
-  if (!includeTaxAndFeesInLoan) {
-    totalCostOfVehicle += totalSalesTax + totalFees;
-  }
-
-  // Dates
-  const currentDate = new Date();
-  const payoffYear = currentDate.getFullYear() + Math.floor((currentDate.getMonth() + loanTermMonths) / 12);
-  const payoffMonthIndex = (currentDate.getMonth() + loanTermMonths) % 12;
-  const monthsStr = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const payoffDate = `${monthsStr[payoffMonthIndex]} ${payoffYear}`;
+  const totalInterestPaid = totalInterest(monthlyRows);
+  const cashAtPurchase = Math.max(0, due - totalLoanAmount);
+  const totalCostOfVehicle = cashAtPurchase + totalPaid(monthlyRows);
+  const payoffDate = monthlyRows.length === 0 ? "No loan" : `After ${monthlyRows.length} payments`;
 
   const chartData = [
-    { name: "Principal", value: vehiclePrice, color: "hsl(var(--primary))" },
+    { name: "Financed amount", value: totalLoanAmount, color: "hsl(var(--primary))" },
     { name: "Total Interest", value: totalInterestPaid, color: "#f59e0b" },
-    { name: "Taxes & Fees", value: totalSalesTax + totalFees, color: "#10b981" },
+    { name: "Cash at purchase", value: cashAtPurchase, color: "#10b981" },
   ].filter(d => d.value > 0);
 
   const summaryStats = [
     { label: "Total Loan Amount", value: `$${totalLoanAmount.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Total Interest Paid", value: `$${totalInterestPaid.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Total Taxes & Fees", value: `$${(totalSalesTax + totalFees).toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Out of Pocket at Purchase", value: `$${(downPaymentAmt + (includeTaxAndFeesInLoan ? 0 : totalSalesTax + totalFees)).toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Payoff Date", value: payoffDate },
-    { label: "Total Cost", value: `$${totalCostOfVehicle.toLocaleString("en-US", { maximumFractionDigits: 0 })}` }
+    { label: "Out of Pocket at Purchase", value: `$${cashAtPurchase.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
+    { label: "Payoff", value: payoffDate },
+    { label: "Total cash outlay", value: `$${totalCostOfVehicle.toLocaleString("en-US", { maximumFractionDigits: 0 })}` }
   ];
 
   const breakdown = [
-    { label: "Vehicle Price", amount: `$${vehiclePrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-primary" },
+    { label: "Price and financed accessories", amount: `$${priceWithAccessories.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-primary" },
     { label: "Total Interest", amount: `$${totalInterestPaid.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-amber-500" },
     { label: "Sales Tax", amount: `$${totalSalesTax.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-emerald-500" },
     { label: "Dealer & Title Fees", amount: `$${totalFees.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-blue-500" },
-    { label: "Net Trade-In Equity", amount: `-$${netTradeInEquity.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-muted-foreground" },
+    { label: "Net Trade-In Equity", amount: `${netTradeInEquity < 0 ? "+" : "−"}$${Math.abs(netTradeInEquity).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-muted-foreground" },
     { label: "Cash Incentives", amount: `-$${cashIncentives.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, colorClass: "text-muted-foreground" },
-    { label: "Total Cost of Vehicle", amount: `$${totalCostOfVehicle.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, isTotal: true }
+    { label: "Total cash outlay", amount: `$${totalCostOfVehicle.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, isTotal: true }
   ];
 
   return {
+    termMonths: loanTermMonths,
+    interestRate,
     totalLoanAmount,
     monthlyPayment,
     totalInterestPaid,
     totalPrincipalPaid,
     totalSalesTax,
     totalFees,
+    cashAtPurchase,
     totalCostOfVehicle,
     payoffDate,
     chartData,

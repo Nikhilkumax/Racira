@@ -564,9 +564,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "cagr-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/cagr-calculator"
-    }
+    "related": {}
   },
   "savings-calculator": {
     "category": "finance",
@@ -726,9 +724,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "business-loan-payment-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/business-loan-payment-calculator"
-    }
+    "related": {}
   },
   "construction-to-permanent-loan-calculator": {
     "category": "finance",
@@ -1134,9 +1130,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "youtube-revenue-calculator": {
     "category": "technology",
-    "related": {
-      "exclude": "/calculator/youtube-revenue-calculator"
-    }
+    "related": {}
   },
   "twitch-earnings-calculator": {
     "category": "technology",
@@ -1902,21 +1896,15 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-lease-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/auto-lease-calculator"
-    }
+    "related": {}
   },
   "early-loan-payoff-savings-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/early-loan-payoff-savings-calculator"
-    }
+    "related": {}
   },
   "total-loan-cost-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/total-loan-cost-calculator"
-    }
+    "related": {}
   },
   "auto-loan-vs-lease-comparison-calculator": {
     "category": "finance",
@@ -1964,9 +1952,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-financing-interest-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/car-financing-interest-calculator"
-    }
+    "related": {}
   },
   "annual-car-cost-calculator": {
     "category": "transportation",
@@ -1994,9 +1980,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "monthly-car-payment-to-annual-cost-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/monthly-car-payment-to-annual-cost-calculator"
-    }
+    "related": {}
   },
   "used-car-vs-new-car-total-cost-comparison-calculator": {
     "category": "transportation",
@@ -2486,9 +2470,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "adsense-revenue-calculator": {
     "category": "technology",
-    "related": {
-      "exclude": "/calculator/adsense-revenue-calculator"
-    }
+    "related": {}
   },
   "rule-of-78-calculator": {
     "category": "finance",
@@ -2588,9 +2570,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "rule-of-72-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/rule-of-72-calculator"
-    }
+    "related": {}
   },
   "50-30-20-budget-calculator": {
     "category": "finance",
@@ -2606,9 +2586,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "gross-margin-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/gross-margin-calculator"
-    }
+    "related": {}
   },
   "payback-period-calculator": {
     "category": "finance",
@@ -2726,9 +2704,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "z-score-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/z-score-calculator"
-    }
+    "related": {}
   },
   "p-value-calculator": {
     "category": "math",
@@ -2750,21 +2726,15 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "nth-root-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/nth-root-calculator"
-    }
+    "related": {}
   },
   "perimeter-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/perimeter-calculator"
-    }
+    "related": {}
   },
   "loan-to-cost-ltc-ratio-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/loan-to-cost-ltc-ratio-calculator"
-    }
+    "related": {}
   },
   "bond-yield-calculator": {
     "category": "finance",
@@ -2876,9 +2846,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "acceleration-calculator": {
     "category": "science",
-    "related": {
-      "exclude": "/calculator/acceleration-calculator"
-    }
+    "related": {}
   },
   "accounts-receivable-calculator": {
     "category": "business",
@@ -2928,9 +2896,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "angle-converter": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/angle-converter"
-    }
+    "related": {}
   },
   "angle-converter-advanced": {
     "category": "everyday-life",
@@ -3012,9 +2978,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "avogadros-number-calculator": {
     "category": "science",
-    "related": {
-      "exclude": "/calculator/avogadros-number-calculator"
-    }
+    "related": {}
   },
   "baby-growth-percentile-calculator": {
     "category": "health",
@@ -3200,9 +3164,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "body-frame-size-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/body-frame-size-calculator"
-    }
+    "related": {}
   },
   "body-type-calculator": {
     "category": "health",
@@ -3326,9 +3288,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "capital-asset-pricing-model-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/capital-asset-pricing-model-calculator"
-    }
+    "related": {}
   },
   "capital-gains-yield-calculator": {
     "category": "finance",
@@ -3348,9 +3308,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "cash-back-vs-low-interest-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/cash-back-vs-low-interest-calculator"
-    }
+    "related": {}
   },
   "cash-conversion-cycle-calculator": {
     "category": "business",
@@ -3450,9 +3408,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "coefficient-of-variation-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/coefficient-of-variation-calculator"
-    }
+    "related": {}
   },
   "coffee-strength-calculator": {
     "category": "everyday-life",
@@ -4080,9 +4036,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "forex-profit-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/forex-profit-calculator"
-    }
+    "related": {}
   },
   "fraction-to-decimal-converter": {
     "category": "everyday-life",
@@ -4212,9 +4166,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "glycemic-index-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/glycemic-index-calculator"
-    }
+    "related": {}
   },
   "gmat-score-calculator": {
     "category": "education",
@@ -4278,9 +4230,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "harmonic-mean-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/harmonic-mean-calculator"
-    }
+    "related": {}
   },
   "has-bled-score-calculator": {
     "category": "health",
@@ -4296,9 +4246,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "healthy-weight-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/healthy-weight-calculator"
-    }
+    "related": {}
   },
   "healthy-weight-range-calculator": {
     "category": "health",
@@ -4390,9 +4338,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "hourly-wage-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/hourly-wage-calculator"
-    }
+    "related": {}
   },
   "hours-calculator": {
     "category": "everyday-life",
@@ -4456,9 +4402,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "inflation-adjusted-return-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/inflation-adjusted-return-calculator"
-    }
+    "related": {}
   },
   "integral-calculator": {
     "category": "math",
@@ -4676,9 +4620,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "margin-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/margin-calculator"
-    }
+    "related": {}
   },
   "margin-of-error-calculator": {
     "category": "math",
@@ -4766,9 +4708,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "microwave-wattage-conversion-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/microwave-wattage-conversion-calculator"
-    }
+    "related": {}
   },
   "mode-calculator": {
     "category": "math",
@@ -4880,9 +4820,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "number-sequence-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/number-sequence-calculator"
-    }
+    "related": {}
   },
   "number-to-words-converter": {
     "category": "math",
@@ -5228,9 +5166,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quick-ratio-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/quick-ratio-calculator"
-    }
+    "related": {}
   },
   "race-time-predictor": {
     "category": "health",
@@ -5420,9 +5356,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "root-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/root-calculator"
-    }
+    "related": {}
   },
   "root-mean-square-calculator": {
     "category": "math",
@@ -6078,9 +6012,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "yield-to-call-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/yield-to-call-calculator"
-    }
+    "related": {}
   },
   "yield-to-maturity-calculator": {
     "category": "finance",
@@ -6090,9 +6022,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "zero-coupon-bond-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/zero-coupon-bond-calculator"
-    }
+    "related": {}
   },
   "crypto-profit-calculator": {
     "category": "finance",
@@ -6222,7 +6152,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "alternator-output-calculator": {
     "category": "transportation",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/alternator-output-calculator"
+    }
   },
   "amazon-fba-calculator": {
     "category": "everyday-life",
@@ -6316,9 +6248,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "body-adiposity-index-bai-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/body-adiposity-index-bai-calculator"
-    }
+    "related": {}
   },
   "body-fat-navy-method-calculator": {
     "category": "everyday-life",
@@ -6494,7 +6424,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-registration-fee-calculator": {
     "category": "transportation",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/car-registration-fee-calculator"
+    }
   },
   "carrier-performance-score-calculator": {
     "category": "business",
@@ -6748,7 +6680,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "exchange1031-timeline-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/1031-exchange-timeline-calculator"
+    }
   },
   "expedited-shipping-cost-premium-calculator": {
     "category": "business",
@@ -6838,9 +6772,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "gross-income-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/gross-income-calculator"
-    }
+    "related": {}
   },
   "gym-session-calorie-burn-calculator": {
     "category": "health",
@@ -7018,9 +6950,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "margin-of-safety-percentage-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/margin-of-safety-percentage-calculator"
-    }
+    "related": {}
   },
   "martial-arts-calorie-calculator": {
     "category": "health",
@@ -7036,9 +6966,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "mets-based-calorie-burn-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/mets-based-calorie-burn-calculator"
-    }
+    "related": {}
   },
   "miles-per-gallon-calculator-advanced": {
     "category": "transportation",
@@ -7068,9 +6996,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "net-income-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/net-income-calculator"
-    }
+    "related": {}
   },
   "night-eating-calorie-redistribution-calculator": {
     "category": "health",
@@ -7136,7 +7062,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "plan529-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/plan529-calculator"
+    }
   },
   "pmi-removal-date-calculator": {
     "category": "finance",
@@ -7420,9 +7348,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "total-debt-ratio-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/total-debt-ratio-calculator"
-    }
+    "related": {}
   },
   "towing-capacity-calculator": {
     "category": "transportation",
@@ -7560,7 +7486,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "zero-apr-promotion-payoff-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/0-apr-promotion-payoff-calculator"
+    }
   },
   "judo-points-calculator": {
     "category": "health",
@@ -7576,9 +7504,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quarter-to-semester-credit-conversion-calculator": {
     "category": "education",
-    "related": {
-      "exclude": "/calculator/quarter-to-semester-credit-conversion-calculator"
-    }
+    "related": {}
   },
   "hydraulic-retention-time-hrt-calculator": {
     "category": "engineering",
@@ -7780,7 +7706,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "1031-exchange-timeline-calculator": {
     "category": "finance",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/1031-exchange-timeline-calculator"
+    }
   },
   "401(k)-growth-calculator": {
     "category": "finance",
@@ -8022,9 +7950,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "auto-lease-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/auto-lease-calculator"
-    }
+    "related": {}
   },
   "cd-calculator-full": {
     "category": "finance",
@@ -8254,9 +8180,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "mean-time-between-failures-mtbf-calculator": {
     "category": "engineering",
-    "related": {
-      "exclude": "/calculator/mean-time-between-failures-mtbf-calculator"
-    }
+    "related": {}
   },
   "groundwater-contamination-plume-calculator": {
     "category": "engineering",
@@ -8424,9 +8348,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quarter-to-semester-credit-calculator": {
     "category": "education",
-    "related": {
-      "exclude": "/calculator/quarter-to-semester-credit-conversion-calculator"
-    }
+    "related": {}
   },
   "freelancer-tax-calculator": {
     "category": "finance",
@@ -8492,7 +8414,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "0-apr-promotion-payoff-calculator": {
     "category": "finance",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/0-apr-promotion-payoff-calculator"
+    }
   },
   "land-loan-calculator": {
     "category": "finance",

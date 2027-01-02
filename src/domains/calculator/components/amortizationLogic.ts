@@ -1,3 +1,4 @@
+import { amortize, pmt, totalInterest, yearlySchedule } from "@/lib/auto/autoFinance";
 /**
  * amortizationLogic.ts — pure calculation core for AmortizationCalculator.
  * Moved verbatim from AmortizationCalculator.tsx so the math can be unit-tested.
@@ -12,6 +13,7 @@ export interface AmortizationInputs {
 }
 
 export interface AmortizationResults {
+  loanAmount: number;
   monthlyPayment: number;
   totalInterest: number;
   totalPaid: number;
@@ -27,7 +29,7 @@ export interface AmortizationResults {
   yearlyRows: AmortRow[];
 }
 
-export const calculateAmortization = (inputs: AmortizationInputs): AmortizationResults => {
+export const calculateAmortization = (inputs: AmortizationInputs): AmortizationResults | null => {
   const {
     loanAmount,
     interestRate,
@@ -35,81 +37,23 @@ export const calculateAmortization = (inputs: AmortizationInputs): AmortizationR
     extraMonthlyPayment
   } = inputs;
 
-  const monthlyRate = interestRate / 100 / 12;
+  if (!Number.isFinite(loanAmount) || loanAmount < 0.01 || loanAmount > 1e9 ||
+      !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isFinite(extraMonthlyPayment) || extraMonthlyPayment < 0 || extraMonthlyPayment > 1e9 ||
+      !Number.isInteger(loanTermYears) || loanTermYears < 1 || loanTermYears > 50) return null;
   const standardMonths = loanTermYears * 12;
-
-  // Calculate standard required payment
-  let standardMonthlyPayment = 0;
-  if (loanAmount > 0) {
-    if (monthlyRate > 0) {
-      standardMonthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, standardMonths)) / (Math.pow(1 + monthlyRate, standardMonths) - 1);
-    } else {
-      standardMonthlyPayment = loanAmount / standardMonths;
-    }
-  }
-
-  const standardTotalInterest = (standardMonthlyPayment * standardMonths) - loanAmount;
-
-  // Simulate schedule with extra payments
-  let balance = loanAmount;
-  let totalInterestPaid = 0;
-  let monthsToPayoff = 0;
-
-  const monthlyRows: AmortRow[] = [];
-  const yearlyRows: AmortRow[] = [];
-  const chartData = [];
-
-  let currentYearInterest = 0;
-  let currentYearPrincipal = 0;
-  let currentYearPayment = 0;
-
-  for (let m = 1; m <= standardMonths && balance > 0.01; m++) {
-    const interest = balance * monthlyRate;
-    let principal = standardMonthlyPayment + extraMonthlyPayment - interest;
-
-    if (principal > balance) {
-      principal = balance;
-    }
-
-    balance -= principal;
-    totalInterestPaid += interest;
-    monthsToPayoff = m;
-
-    monthlyRows.push({
-      period: m,
-      payment: interest + principal,
-      principal,
-      interest,
-      balance: Math.max(0, balance)
-    });
-
-    currentYearInterest += interest;
-    currentYearPrincipal += principal;
-    currentYearPayment += (interest + principal);
-
-    // Capture chart data (every 12 months or at payoff) to keep chart performant
-    if (m % Math.max(1, Math.floor(standardMonths / 60)) === 0 || balance <= 0.01) {
-      chartData.push({
-        month: m,
-        principal: principal,
-        interest: interest,
-        balance: Math.max(0, balance)
-      });
-    }
-
-    if (m % 12 === 0 || balance <= 0.01) {
-       yearlyRows.push({
-         period: Math.ceil(m / 12),
-         payment: currentYearPayment,
-         principal: currentYearPrincipal,
-         interest: currentYearInterest,
-         balance: Math.max(0, balance)
-       });
-       currentYearInterest = 0;
-       currentYearPrincipal = 0;
-       currentYearPayment = 0;
-    }
-  }
+  const standardMonthlyPayment = pmt(loanAmount, interestRate, loanTermYears);
+  const standardTotalInterest = totalInterest(amortize(loanAmount, interestRate, loanTermYears));
+  const accelerated = amortize(loanAmount, interestRate, loanTermYears, { extraMonthly: extraMonthlyPayment });
+  const monthlyRows = accelerated.map(row => ({
+    ...row, principal: row.principal + (row.extraPayment ?? 0),
+    payment: row.payment + (row.extraPayment ?? 0), extraPayment: undefined,
+  }));
+  const yearlyRows = yearlySchedule(monthlyRows);
+  const totalInterestPaid = totalInterest(monthlyRows);
+  const monthsToPayoff = monthlyRows.length;
+  const chartData = monthlyRows.filter(row => row.period % Math.max(1, Math.floor(monthsToPayoff / 60)) === 0 ||
+    row.period === monthsToPayoff).map(row => ({ ...row, month: row.period }));
 
   const totalPaid = loanAmount + totalInterestPaid;
   const interestSaved = Math.max(0, standardTotalInterest - totalInterestPaid);
@@ -131,6 +75,7 @@ export const calculateAmortization = (inputs: AmortizationInputs): AmortizationR
   ];
 
   return {
+    loanAmount,
     monthlyPayment: standardMonthlyPayment,
     totalInterest: totalInterestPaid,
     totalPaid,

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { RotateCcw, ChevronDown, Printer, Orbit, Atom, Telescope } from "lucide-react";
 import { PieChart as RPie, Pie, Cell, Tooltip as RTooltip, ResponsiveContainer } from "recharts";
 
@@ -54,9 +53,9 @@ interface CosmoResult {
   // Professional mode
   densityRatio: number;
   deviationPercent: number;
-  scaleFactorAtEquality: number;
-  redshiftAtEquality: number;
-  deSitterHorizonMpc: number;
+  scaleFactorAtEquality: number | null;
+  redshiftAtEquality: number | null;
+  deSitterHorizonMpc: number | null;
 }
 
 // Physical constants, SI units.
@@ -67,12 +66,12 @@ const PROTON_MASS = 1.67262192369e-27; // kg
 const HYDROGEN_MASS = 1.6735575e-27; // kg
 const SOLAR_MASS = 1.98892e30; // kg
 const SPEED_OF_LIGHT = 2.99792458e8; // m/s
-const SECONDS_PER_YEAR = 3.1557e7;
+const SECONDS_PER_YEAR = 365.25 * 86400;
 const LIGHT_YEAR_IN_METRES = 9.4607304725808e15;
 // 1 kg c^2 expressed in GeV, used to report density in particle-physics units.
 const KG_TO_GEV = 5.6095886e26;
 
-const DEFAULTS: CosmoInputs = {
+export const DEFAULTS: CosmoInputs = {
   hubbleConstant: 67.4,
   omegaMatter: 0.315,
   omegaLambda: 0.685,
@@ -82,8 +81,12 @@ const DEFAULTS: CosmoInputs = {
   gravitationalConstant: G_DEFAULT,
 };
 
-export function calculateCriticalDensity(i: CosmoInputs): CosmoResult {
-  const G = i.gravitationalConstant > 0 ? i.gravitationalConstant : G_DEFAULT;
+export function calculateCriticalDensity(i: CosmoInputs): CosmoResult | null {
+  const G = i.gravitationalConstant;
+  if (!Number.isFinite(i.hubbleConstant) || i.hubbleConstant < 1e-6 || i.hubbleConstant > 1e6 ||
+      !Number.isFinite(G) || G < 1e-20 || G > 1 ||
+      ![i.omegaMatter, i.omegaLambda, i.omegaRadiation].every(value => Number.isFinite(value) && value >= 0 && value <= 100) ||
+      (i.proMode && (!Number.isFinite(i.observedDensity) || i.observedDensity < 0 || i.observedDensity > 1))) return null;
 
   // Convert H0 from km/s/Mpc to inverse seconds.
   const hubbleSi = (Math.max(0, i.hubbleConstant) * KM_IN_METRES) / MPC_IN_METRES;
@@ -109,7 +112,7 @@ export function calculateCriticalDensity(i: CosmoInputs): CosmoResult {
 
   let geometry: string;
   let geometryColor: string;
-  if (Math.abs(curvature) < 0.005) {
+  if (Math.abs(curvature) < 1e-12) {
     geometry = "Flat (Euclidean)";
     geometryColor = "text-emerald-600";
   } else if (curvature < 0) {
@@ -136,7 +139,6 @@ export function calculateCriticalDensity(i: CosmoInputs): CosmoResult {
   const chartTotal = chartRaw.reduce((sum, s) => sum + s.value, 0);
   const chartData: ChartSlice[] = chartRaw.map((s) => ({
     ...s,
-    value: Number(s.value.toFixed(6)),
     percent: chartTotal > 0 ? (s.value / chartTotal) * 100 : 0,
   }));
 
@@ -156,13 +158,13 @@ export function calculateCriticalDensity(i: CosmoInputs): CosmoResult {
   ];
 
   // Professional mode
-  const densityRatio = criticalDensity > 0 ? Math.max(0, i.observedDensity) / criticalDensity : 0;
+  const densityRatio = i.proMode ? i.observedDensity / criticalDensity : 0;
   const deviationPercent = (densityRatio - 1) * 100;
   // Matter and dark energy densities were equal when (1+z)^3 = OmegaL / OmegaM.
-  const scaleFactorAtEquality = omegaM > 0 && omegaL > 0 ? Math.pow(omegaM / omegaL, 1 / 3) : 0;
-  const redshiftAtEquality = scaleFactorAtEquality > 0 ? 1 / scaleFactorAtEquality - 1 : 0;
+  const scaleFactorAtEquality = omegaM > 0 && omegaL > 0 ? Math.cbrt(omegaM) / Math.cbrt(omegaL) : null;
+  const redshiftAtEquality = scaleFactorAtEquality !== null ? 1 / scaleFactorAtEquality - 1 : null;
   // The de Sitter event horizon for a lambda-dominated universe.
-  const deSitterHorizonMpc = omegaL > 0 && hubbleSi > 0 ? SPEED_OF_LIGHT / (hubbleSi * Math.sqrt(omegaL)) / MPC_IN_METRES : 0;
+  const deSitterHorizonMpc = omegaL > 0 && hubbleSi > 0 ? SPEED_OF_LIGHT / (hubbleSi * Math.sqrt(omegaL)) / MPC_IN_METRES : null;
 
   return {
     hubbleSi,
@@ -198,101 +200,57 @@ const lbl = "text-sm font-medium text-foreground mb-1 block";
 const groupLabel = "text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold flex items-center gap-1.5";
 
 export default function CriticalDensityOfUniverseCalculator() {
-  const [inputs, setInputs] = useState<CosmoInputs>(DEFAULTS);
-  const [result, setResult] = useState<CosmoResult>(calculateCriticalDensity(DEFAULTS));
+  const [inputs, setInputs] = useState(DEFAULTS);
+  const [rawValues, setRawValues] = useState<Partial<Record<Exclude<keyof CosmoInputs, "proMode">, string>>>({});
+  const [result, setResult] = useState(() => calculateCriticalDensity(DEFAULTS));
+  const [resultProMode, setResultProMode] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    setResult(calculateCriticalDensity(inputs));
   }, []);
 
-  const calculate = () => setResult(calculateCriticalDensity(inputs));
+  const calculate = () => {
+    setResult(calculateCriticalDensity(inputs));
+    setResultProMode(inputs.proMode);
+  };
   const reset = () => {
     setInputs(DEFAULTS);
+    setRawValues({});
+    setResultProMode(false);
     setResult(calculateCriticalDensity(DEFAULTS));
     setShowAdvanced(false);
   };
 
-  const setNum = (key: keyof CosmoInputs, raw: string) => {
-    const parsed = parseFloat(raw);
-    setInputs((prev) => ({ ...prev, [key]: isNaN(parsed) ? 0 : parsed }));
+  const setNum = (key: Exclude<keyof CosmoInputs, "proMode">, raw: string) => {
+    setRawValues(prev => ({ ...prev, [key]: raw }));
+    setInputs(prev => ({ ...prev, [key]: readCalculatorNumber(raw) }));
   };
 
-  const faqs = [
-    {
-      question: "What is the critical density of the universe?",
-      answer:
-        "Critical density is the exact mass-energy density that makes the universe spatially flat, balanced precisely between eventual recollapse and unlimited expansion. It follows from the Friedmann equation as ρc = 3H²/(8πG). Using the Planck 2018 value of H₀ = 67.4 km/s/Mpc, it works out to roughly 8.5 × 10⁻²⁷ kilograms per cubic metre, which is about five hydrogen atoms per cubic metre. That is a far better vacuum than any laboratory on Earth can produce.",
-    },
-    {
-      question: "How is the formula ρc = 3H²/(8πG) derived?",
-      answer:
-        "Take the Friedmann equation, H² = (8πG/3)ρ − kc²/a², and set the curvature term k to zero, which is the definition of a flat universe. Solving the remainder for ρ gives ρc = 3H²/(8πG) directly. The same result follows from a Newtonian argument: set the kinetic energy of a shell of matter expanding with the Hubble flow equal to its gravitational potential energy, and the escape-velocity condition produces the identical expression.",
-    },
-    {
-      question: "Why does the critical density depend on the Hubble constant squared?",
-      answer:
-        "Because expansion rate enters the energy balance quadratically, exactly as kinetic energy scales with the square of velocity. A faster-expanding universe needs proportionally more gravitating mass-energy to be held at the flat, marginally-bound configuration. The quadratic dependence is also why the Hubble tension matters here: the difference between 67.4 and 73.0 km/s/Mpc changes ρc by roughly 17%, not 8%.",
-    },
-    {
-      question: "What is the density parameter Omega?",
-      answer:
-        "Omega is the ratio of actual density to critical density, Ω = ρ/ρc. It is the cleanest way to state cosmic geometry: Ω greater than 1 means a closed universe with positive curvature, less than 1 means an open universe with negative curvature, and exactly 1 means flat. Current measurements place the total Ω at 1.000 within about half a percent, split roughly 31.5% matter and 68.5% dark energy.",
-    },
-    {
-      question: "Is the universe actually at critical density?",
-      answer:
-        "As far as we can measure, remarkably close to it. Cosmic microwave background data from Planck constrains the curvature parameter to within about 0.5% of zero, meaning total density sits essentially at critical. This near-perfect flatness is itself a puzzle, because any tiny early deviation would have amplified enormously over cosmic time. Cosmic inflation is the standard explanation, driving curvature toward zero exponentially in the first fraction of a second.",
-    },
-    {
-      question: "What does five hydrogen atoms per cubic metre actually mean?",
-      answer:
-        "It is the average across the entire observable universe, including the vast intergalactic voids that make up most of the volume. Matter is enormously clumped: inside a galaxy the density is roughly a million times higher, and inside a star higher still by many orders of magnitude. The critical density is a cosmological average, not a local prediction, which is why it says nothing about the density of the room you are sitting in.",
-    },
-    {
-      question: "Does critical density change over time?",
-      answer:
-        "Yes, because it depends on the Hubble parameter, which evolves as the universe expands. Critical density was vastly higher in the early universe when H was enormous, and in a dark-energy-dominated future H approaches a constant, so ρc approaches a fixed floor. What stays fixed is the definition: at any epoch, ρc is whatever density would make space flat at that moment.",
-    },
-    {
-      question: "When did dark energy overtake matter?",
-      answer:
-        "Matter density falls as the cube of the scale factor while dark energy density stays constant, so they were equal when (1+z)³ = ΩΛ/Ωm. With the default parameters that gives a redshift of about 0.3, roughly 3.5 billion years ago. Before that, gravity was decelerating the expansion; after it, dark energy took over and the expansion began accelerating. Professional Mode above computes this crossover redshift from your own parameter values.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Science", href: "/calculator/science" },
-          { label: "Critical Density of Universe Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Critical Density of Universe Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card rounded-xl">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
               <div className="col-span-2">
                 <label htmlFor="hubbleConstant" className={lbl}>Hubble Constant H₀ (km/s/Mpc)</label>
-                <input id="hubbleConstant" type="number" min="1" step="0.1" className={inp} value={inputs.hubbleConstant}
+                <input id="hubbleConstant" type="number" min="1" step="0.1" className={inp} value={rawValues.hubbleConstant ?? DEFAULTS.hubbleConstant}
                   onChange={(e) => setNum("hubbleConstant", e.target.value)} />
               </div>
               <div>
                 <label htmlFor="omegaMatter" className={lbl}>Ωm (matter)</label>
-                <input id="omegaMatter" type="number" min="0" step="0.005" className={inp} value={inputs.omegaMatter}
+                <input id="omegaMatter" type="number" min="0" step="0.005" className={inp} value={rawValues.omegaMatter ?? DEFAULTS.omegaMatter}
                   onChange={(e) => setNum("omegaMatter", e.target.value)} />
               </div>
               <div>
                 <label htmlFor="omegaLambda" className={lbl}>ΩΛ (dark energy)</label>
-                <input id="omegaLambda" type="number" min="0" step="0.005" className={inp} value={inputs.omegaLambda}
+                <input id="omegaLambda" type="number" min="0" step="0.005" className={inp} value={rawValues.omegaLambda ?? DEFAULTS.omegaLambda}
                   onChange={(e) => setNum("omegaLambda", e.target.value)} />
               </div>
             </div>
@@ -313,7 +271,7 @@ export default function CriticalDensityOfUniverseCalculator() {
                     <div>
                       <label htmlFor="omegaRadiation" className={lbl}>Ωr (radiation)</label>
                       <input id="omegaRadiation" type="number" min="0" step="0.00001" className={inp}
-                        value={inputs.omegaRadiation} onChange={(e) => setNum("omegaRadiation", e.target.value)} />
+                        value={rawValues.omegaRadiation ?? DEFAULTS.omegaRadiation} onChange={(e) => setNum("omegaRadiation", e.target.value)} />
                     </div>
                   </div>
 
@@ -324,7 +282,7 @@ export default function CriticalDensityOfUniverseCalculator() {
                     <div>
                       <label htmlFor="gravitationalConstant" className={lbl}>Gravitational Constant G (m³/kg/s²)</label>
                       <input id="gravitationalConstant" type="number" step="0.0000000001" className={inp}
-                        value={inputs.gravitationalConstant} onChange={(e) => setNum("gravitationalConstant", e.target.value)} />
+                        value={rawValues.gravitationalConstant ?? DEFAULTS.gravitationalConstant} onChange={(e) => setNum("gravitationalConstant", e.target.value)} />
                     </div>
                   </div>
 
@@ -340,7 +298,7 @@ export default function CriticalDensityOfUniverseCalculator() {
                     {inputs.proMode ? (
                       <div>
                         <label htmlFor="observedDensity" className={lbl}>Observed Density (kg/m³)</label>
-                        <input id="observedDensity" type="number" step="1e-28" className={inp} value={inputs.observedDensity}
+                        <input id="observedDensity" type="number" step="1e-28" className={inp} value={rawValues.observedDensity ?? DEFAULTS.observedDensity}
                           onChange={(e) => setNum("observedDensity", e.target.value)} />
                       </div>
                     ) : null}
@@ -361,8 +319,8 @@ export default function CriticalDensityOfUniverseCalculator() {
             </div>
           </div>
 
-          {/* RIGHT */}
-          <div className="flex flex-col gap-4">
+          {/* Results */}
+          {result ? <div className="flex min-w-0 flex-col gap-4">
             <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 relative">
               <div className="flex justify-end absolute top-3 right-3">
                 <button type="button" onClick={() => window.print()} className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus:outline-none">
@@ -376,7 +334,9 @@ export default function CriticalDensityOfUniverseCalculator() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
+            <CopyCalculatorResult text={`Critical density: ${result.criticalDensity.toExponential(3)} kg/m³; total Ω: ${result.omegaTotal.toFixed(5)}`} />
+
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
               <div className="p-4 text-center">
                 <div className="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-1">Geometry</div>
                 <div className={`text-lg font-bold ${result.geometryColor}`}>{result.geometry}</div>
@@ -440,7 +400,7 @@ export default function CriticalDensityOfUniverseCalculator() {
               </div>
             ) : null}
 
-            {inputs.proMode ? (
+            {inputs.proMode && resultProMode ? (
               <div className="rounded-xl border border-border bg-card p-5">
                 <h3 className="text-sm font-bold text-foreground mb-3">Density Comparison &amp; Cosmic Epochs</h3>
                 <div className="grid grid-cols-2 gap-4">
@@ -456,11 +416,11 @@ export default function CriticalDensityOfUniverseCalculator() {
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Matter–Λ Equality Redshift</div>
-                    <div className="text-base font-bold text-foreground">z = {result.redshiftAtEquality.toFixed(3)}</div>
+                    <div className="text-base font-bold text-foreground">{result.redshiftAtEquality === null ? "No equality epoch" : `z = ${result.redshiftAtEquality.toFixed(3)}`}</div>
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Scale Factor at Equality</div>
-                    <div className="text-base font-bold text-foreground">a = {result.scaleFactorAtEquality.toFixed(4)}</div>
+                    <div className="text-base font-bold text-foreground">{result.scaleFactorAtEquality === null ? "No equality epoch" : `a = ${result.scaleFactorAtEquality.toFixed(4)}`}</div>
                   </div>
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Hubble Radius</div>
@@ -469,8 +429,8 @@ export default function CriticalDensityOfUniverseCalculator() {
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">de Sitter Event Horizon</div>
-                    <div className="text-base font-bold text-foreground">{result.deSitterHorizonMpc.toFixed(1)} Mpc</div>
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Asymptotic de Sitter horizon</div>
+                    <div className="text-base font-bold text-foreground">{result.deSitterHorizonMpc === null ? "Requires positive ΩΛ" : `${result.deSitterHorizonMpc.toFixed(1)} Mpc`}</div>
                   </div>
                 </div>
               </div>
@@ -486,56 +446,11 @@ export default function CriticalDensityOfUniverseCalculator() {
                 ))}
               </div>
             </div>
-          </div>
+          </div> : <p role="alert">Enter H₀ from 0.000001 to 1,000,000, each Ω from 0 to 100, and G from 1e−20 to 1. In professional mode, enter an observed density from 0 to 1 kg/m³.</p>}
         </div>
 
         {/* SEO */}
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">The Density That Decides Cosmic Geometry</h2>
-            <p className="mb-4">
-              Critical density is the mass-energy density at which the universe is exactly spatially flat, poised on the
-              knife edge between eventual recollapse and endless expansion. It emerges from the Friedmann equation, the
-              cosmological solution to Einstein's field equations, by setting the curvature term to zero and solving for
-              density. The result is compact: ρc = 3H²/(8πG). Nothing in it is adjustable except the Hubble constant, which
-              is why measuring H₀ precisely has occupied observational cosmology for a century.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How Empty That Actually Is</h2>
-            <p className="mb-4">
-              With the Planck 2018 value of 67.4 km/s/Mpc, critical density works out to roughly 8.5 × 10⁻²⁷ kilograms per
-              cubic metre. Expressed in more intuitive terms, that is about five hydrogen atoms in every cubic metre of
-              space, a vacuum far better than anything achievable in a terrestrial laboratory. The figure is an average
-              across the whole observable universe, dominated by the enormous voids between galaxy filaments. Local density
-              inside a galaxy exceeds it by around a million times, and inside a star by many orders of magnitude more, so
-              critical density describes the cosmos in bulk rather than any particular place in it.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Reading the Omega Parameters</h2>
-            <p className="mb-4">
-              Cosmologists rarely quote densities directly, preferring the dimensionless ratio Ω = ρ/ρc. Total Ω above 1
-              means positive curvature and a closed universe; below 1 means negative curvature and an open one; exactly 1
-              means flat. Current measurements put total Ω at 1.000 to within about half a percent, composed of roughly
-              31.5% matter, 68.5% dark energy, and a radiation contribution now down near 10⁻⁴. That near-perfect flatness
-              is a genuine puzzle, because any small early deviation would have amplified dramatically; cosmic inflation is
-              the standard resolution, flattening curvature exponentially in the universe's first fraction of a second.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Why the Hubble Tension Matters Here</h2>
-            <p>
-              Because critical density scales with H₀ squared, the ongoing disagreement between measurement methods
-              propagates directly into it. Cosmic microwave background analysis gives about 67.4 km/s/Mpc, while
-              distance-ladder measurements using Cepheid variables and Type Ia supernovae give closer to 73.0. That
-              difference of roughly 8% in H₀ becomes about 17% in ρc. Try both values in the calculator above to see the
-              effect. Professional Mode additionally computes the redshift at which dark energy overtook matter, found by
-              solving (1+z)³ = ΩΛ/Ωm, which lands near z = 0.3 for standard parameters and marks the moment cosmic
-              expansion switched from decelerating to accelerating.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/critical-density-of-universe-calculator" />
-          <PopularCalculators exclude="/calculator/critical-density-of-universe-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/critical-density-of-universe-calculator" />
       </div>
     </>
   );

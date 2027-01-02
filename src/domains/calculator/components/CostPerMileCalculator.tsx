@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { useState, useMemo } from "react";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { ChevronDown, RotateCcw, Calculator, Printer } from "lucide-react";
 import { PieChart as RechartsPieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { ownershipCost, costPerMile, fmtUsd } from "@/lib/auto/autoFinance";
@@ -28,6 +27,7 @@ interface Results {
   totalCost: number;
   annualCost: number;
   costPerMile: number;
+  miles: number;
   depreciation: number;
   interest: number;
   insurance: number;
@@ -44,17 +44,22 @@ const DEFAULTS: Inputs = {
   ownershipYears: 5, resaleValue: 18000,
 };
 
-function calculate(input: Inputs): Results {
+export function calculateCostPerMile(input: Inputs): Results | null {
+  if (!Object.values(input).every(value => Number.isFinite(value) && value >= 0 && value <= 1e9) ||
+      input.purchasePrice <= 0 || input.downPayment > input.purchasePrice || input.resaleValue > input.purchasePrice ||
+      input.annualMiles <= 0 || input.ownershipYears < 1 || input.ownershipYears > 50 ||
+      input.loanApr > 40 || input.loanTermYears > 40 ||
+      (input.downPayment < input.purchasePrice && input.loanTermYears < 1)) return null;
   const res = ownershipCost({
-    purchasePrice: Math.max(0, input.purchasePrice), years: Math.max(1, input.ownershipYears),
-    annualMiles: Math.max(0, input.annualMiles), aprPct: Math.max(0, input.loanApr),
-    loanTermYears: Math.max(0, input.loanTermYears), downPayment: Math.max(0, input.downPayment),
-    insuranceAnnual: Math.max(0, input.annualInsurance), fuelAnnual: Math.max(0, input.annualFuel),
-    maintenanceAnnual: Math.max(0, input.annualMaintenance), registrationAnnual: Math.max(0, input.annualRegistration),
-    parkingAnnual: Math.max(0, input.annualParking), resaleValue: Math.max(0, input.resaleValue),
+    purchasePrice: input.purchasePrice, years: input.ownershipYears,
+    annualMiles: input.annualMiles, aprPct: input.loanApr,
+    loanTermYears: input.loanTermYears, downPayment: input.downPayment,
+    insuranceAnnual: input.annualInsurance, fuelAnnual: input.annualFuel,
+    maintenanceAnnual: input.annualMaintenance, registrationAnnual: input.annualRegistration,
+    parkingAnnual: input.annualParking, resaleValue: input.resaleValue,
   });
   return {
-    totalCost: res.totalOutOfPocket, annualCost: res.annualCost, costPerMile: res.costPerMile,
+    totalCost: res.totalOutOfPocket, annualCost: res.annualCost, costPerMile: res.costPerMile, miles: input.annualMiles * input.ownershipYears,
     depreciation: res.depreciation, interest: res.totalInterest, insurance: res.insurance,
     fuel: res.fuel, maintenance: res.maintenance, registration: res.registration, parking: res.parking,
   };
@@ -87,26 +92,25 @@ const CostPerMileCalculator = () => {
   const [ownershipYears, setOwnershipYears] = useState(String(DEFAULTS.ownershipYears));
   const [resaleValue, setResaleValue] = useState(String(DEFAULTS.resaleValue));
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [results, setResults] = useState<Results | null>(null);
+  const [results, setResults] = useState<Results | null>(() => calculateCostPerMile(DEFAULTS));
 
   const inputs: Inputs = useMemo(() => ({
-    purchasePrice: parseFloat(purchasePrice) || 0, downPayment: parseFloat(downPayment) || 0,
-    loanApr: parseFloat(loanApr) || 0, loanTermYears: parseFloat(loanTermYears) || 0,
-    annualInsurance: parseFloat(annualInsurance) || 0, annualFuel: parseFloat(annualFuel) || 0,
-    annualMaintenance: parseFloat(annualMaintenance) || 0, annualRegistration: parseFloat(annualRegistration) || 0,
-    annualParking: parseFloat(annualParking) || 0, annualMiles: parseFloat(annualMiles) || 0,
-    ownershipYears: parseFloat(ownershipYears) || 0, resaleValue: parseFloat(resaleValue) || 0,
+    purchasePrice: readCalculatorNumber(purchasePrice), downPayment: readCalculatorNumber(downPayment),
+    loanApr: readCalculatorNumber(loanApr), loanTermYears: readCalculatorNumber(loanTermYears),
+    annualInsurance: readCalculatorNumber(annualInsurance), annualFuel: readCalculatorNumber(annualFuel),
+    annualMaintenance: readCalculatorNumber(annualMaintenance), annualRegistration: readCalculatorNumber(annualRegistration),
+    annualParking: readCalculatorNumber(annualParking), annualMiles: readCalculatorNumber(annualMiles),
+    ownershipYears: readCalculatorNumber(ownershipYears), resaleValue: readCalculatorNumber(resaleValue),
   }), [purchasePrice, downPayment, loanApr, loanTermYears, annualInsurance, annualFuel, annualMaintenance, annualRegistration, annualParking, annualMiles, ownershipYears, resaleValue]);
 
-  useEffect(() => { setResults(calculate(DEFAULTS)); }, []);
-  const handleCalculate = () => setResults(calculate(inputs));
+  const handleCalculate = () => setResults(calculateCostPerMile(inputs));
   const reset = () => {
     const d = DEFAULTS;
     setPurchasePrice(String(d.purchasePrice)); setDownPayment(String(d.downPayment)); setLoanApr(String(d.loanApr)); setLoanTermYears(String(d.loanTermYears));
     setAnnualInsurance(String(d.annualInsurance)); setAnnualFuel(String(d.annualFuel)); setAnnualMaintenance(String(d.annualMaintenance));
     setAnnualRegistration(String(d.annualRegistration)); setAnnualParking(String(d.annualParking)); setAnnualMiles(String(d.annualMiles));
     setOwnershipYears(String(d.ownershipYears)); setResaleValue(String(d.resaleValue)); setShowAdvanced(false);
-    setResults(calculate(DEFAULTS));
+    setResults(calculateCostPerMile(DEFAULTS));
   };
 
   const pieData = results ? [
@@ -123,31 +127,22 @@ const CostPerMileCalculator = () => {
 
   // Cost per mile breakdown by category
   const cpmBreakdown = results ? [
-    { name: "Depreciation", cpm: results.costPerMile > 0 ? results.depreciation / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[0] },
-    { name: "Interest", cpm: results.costPerMile > 0 ? results.interest / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[1] },
-    { name: "Insurance", cpm: results.costPerMile > 0 ? results.insurance / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[2] },
-    { name: "Fuel", cpm: results.costPerMile > 0 ? results.fuel / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[3] },
-    { name: "Maintenance", cpm: results.costPerMile > 0 ? results.maintenance / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[4] },
-    { name: "Registration", cpm: results.costPerMile > 0 ? results.registration / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[5] },
-    { name: "Parking", cpm: results.costPerMile > 0 ? results.parking / (inputs.annualMiles * inputs.ownershipYears) : 0, color: COLORS[6] },
+    { name: "Depreciation", cpm: results.costPerMile > 0 ? results.depreciation / results.miles : 0, color: COLORS[0] },
+    { name: "Interest", cpm: results.costPerMile > 0 ? results.interest / results.miles : 0, color: COLORS[1] },
+    { name: "Insurance", cpm: results.costPerMile > 0 ? results.insurance / results.miles : 0, color: COLORS[2] },
+    { name: "Fuel", cpm: results.costPerMile > 0 ? results.fuel / results.miles : 0, color: COLORS[3] },
+    { name: "Maintenance", cpm: results.costPerMile > 0 ? results.maintenance / results.miles : 0, color: COLORS[4] },
+    { name: "Registration", cpm: results.costPerMile > 0 ? results.registration / results.miles : 0, color: COLORS[5] },
+    { name: "Parking", cpm: results.costPerMile > 0 ? results.parking / results.miles : 0, color: COLORS[6] },
   ] : [];
 
-  const faqs = [
-    { question: "What is cost per mile?", answer: "Cost per mile is the total ownership cost divided by the total miles driven. It tells you exactly how much each mile costs you in real dollars. For a typical mid-range sedan, cost per mile is $0.50–$0.70. For a luxury SUV, it can exceed $1.00/mile. For an economy car held 10+ years, it can drop below $0.35/mile." },
-    { question: "Why is cost per mile better than monthly payment?", answer: "The monthly payment ignores depreciation and other costs. Cost per mile captures the full picture and lets you compare vehicles objectively regardless of price, fuel type, or loan terms. It's also the perfect metric to compare against rideshare costs ($0.80–$1.50/mile), public transit, or other transportation options." },
-    { question: "How do I calculate cost per mile manually?", answer: "Add up all ownership costs (depreciation + interest + insurance + fuel + maintenance + registration + parking) over your ownership period, then divide by total miles driven. For example, $40,000 in costs over 75,000 miles = $0.53/mile." },
-    { question: "What is a good cost per mile?", answer: "Under $0.40/mile is excellent (economy car, cash purchase, long ownership). $0.40–$0.60/mile is average (mid-range sedan, typical financing). Over $0.80/mile is high (luxury vehicles, short ownership periods, heavy urban parking costs)." },
-    { question: "Which cost component has the highest per-mile cost?", answer: "Depreciation typically dominates at $0.15–$0.30/mile. Fuel is usually second at $0.10–$0.20/mile. Insurance adds $0.08–$0.15/mile. Interest and maintenance each add $0.03–$0.08/mile." },
-    { question: "How does driving fewer miles affect cost per mile?", answer: "Fewer miles slightly reduces fuel and maintenance costs but barely affects depreciation, insurance, registration, or parking. Since depreciation is fixed per year, driving 10,000 miles instead of 15,000 can increase cost per mile by 15–20% because the same depreciation is spread over fewer miles." },
-  ];
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Transportation", href: "/calculator/transportation" }, { label: "Cost Per Mile" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Cost Per Mile Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card">
             <div className="grid grid-cols-2 gap-4">
               <CI id="price" label="Purchase Price" value={purchasePrice} onChange={setPurchasePrice} prefix="$" />
@@ -168,7 +163,7 @@ const CostPerMileCalculator = () => {
                 <ChevronDown className={`h-3 w-3 transition-transform ${showAdvanced ? "rotate-180" : ""}`} />
               </button>
               {showAdvanced && (
-                <div className="grid grid-cols-2 gap-3 p-3.5 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 p-3.5 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up">
                   <div className="col-span-2">
                     <h4 className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Financing</h4>
                   </div>
@@ -194,18 +189,20 @@ const CostPerMileCalculator = () => {
           </div>
 
           <div className="flex flex-col gap-3">
+            {!results && <p role="alert">Use positive annual mileage, one to 50 years of ownership and a positive term if you borrow. Down payment and modeled resale value must be within the purchase price.</p>}
             {results && (
               <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card">
                 <div className="flex justify-end">
-                  <button className="flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline focus:outline-none"><Printer className="h-3.5 w-3.5" /> Print</button>
+                  <button type="button" onClick={() => window.print()} className="flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline focus:outline-none"><Printer className="h-3.5 w-3.5" /> Print</button>
                 </div>
 
                 <div className="bg-primary/10 border-l-4 border-primary rounded-xl p-5 text-center">
                   <div className="text-[13px] font-bold text-cyan-600 mb-1 uppercase tracking-wider">Cost Per Mile</div>
-                  <div className="text-5xl font-extrabold text-foreground mb-1 tracking-tight">${results.costPerMile.toFixed(2)}</div>
+                  <div className="break-words text-4xl font-extrabold text-foreground mb-1 tracking-tight">${results.costPerMile.toFixed(2)}</div>
                   <div className="text-sm text-muted-foreground font-medium">per mile · ${Math.round(results.annualCost).toLocaleString()}/yr · ${Math.round(results.totalCost).toLocaleString()} total</div>
                 </div>
 
+                <CopyCalculatorResult text={`Cost per mile: $${results.costPerMile.toFixed(2)}; total estimated ownership cost: $${results.totalCost.toFixed(2)}`} />
                 <div className="grid grid-cols-3 gap-0 rounded-lg border border-border overflow-hidden">
                   <div className="p-3 text-center border-r border-border">
                     <div className="text-[11px] uppercase font-bold text-muted-foreground tracking-wider mb-1">Annual</div>
@@ -278,69 +275,15 @@ const CostPerMileCalculator = () => {
                 </div>
 
                 <div className="bg-muted/30 rounded-lg p-5">
-                  <h3 className="text-base font-semibold text-foreground mb-3">Quick Comparisons</h3>
-                  <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="rounded-md border border-border bg-background p-3">
-                      <div className="text-muted-foreground font-medium">Avg Uber/Lyft</div>
-                      <div className="text-lg font-bold text-foreground">$1.00–$1.50/mi</div>
-                    </div>
-                    <div className="rounded-md border border-border bg-background p-3">
-                      <div className="text-muted-foreground font-medium">Your Cost</div>
-                      <div className={`text-lg font-bold ${results.costPerMile < 0.60 ? "text-emerald-600" : results.costPerMile < 0.80 ? "text-amber-600" : "text-red-600"}`}>${results.costPerMile.toFixed(2)}/mi</div>
-                    </div>
-                    <div className="rounded-md border border-border bg-background p-3">
-                      <div className="text-muted-foreground font-medium">IRS Mileage Rate</div>
-                      <div className="text-lg font-bold text-foreground">$0.67/mi (2024)</div>
-                    </div>
-                    <div className="rounded-md border border-border bg-background p-3">
-                      <div className="text-muted-foreground font-medium">Total Miles</div>
-                      <div className="text-lg font-bold text-foreground">{Math.round(inputs.annualMiles * inputs.ownershipYears).toLocaleString()}</div>
-                    </div>
-                  </div>
+                  <h3 className="text-sm font-semibold">Total distance over the ownership period</h3>
+                  <p className="break-words text-lg font-bold">{results.miles.toLocaleString("en-US")} miles</p>
                 </div>
               </div>
             )}
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is the Cost Per Mile Calculator?</h2>
-            <p>The Cost Per Mile Calculator determines exactly how much each mile you drive costs in total ownership expenses. Unlike MPG or fuel cost per mile, this metric captures the full picture — depreciation, financing, insurance, maintenance, fuel, registration, and parking — expressed as a single dollar amount per mile. It's the most honest way to compare vehicles and evaluate whether driving is cheaper than rideshare, transit, or other alternatives.</p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>Enter your vehicle's purchase details, annual operating costs, annual mileage, and ownership period. The calculator computes total ownership cost using the amortization and depreciation formulas, then divides by total miles driven (annual miles × ownership years). The result is your true cost per mile — typically $0.40–$0.70 for most drivers.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>The primary result is your cost per mile in large bold text. The 3-stat bar converts to annual, monthly, and daily cost. The breakdown table shows per-mile cost for each category — depreciation typically contributes $0.15–$0.30/mile, fuel $0.10–$0.20/mile, insurance $0.08–$0.15/mile. The donut chart shows the proportional split. Quick comparisons benchmark your cost against rideshare prices and the IRS mileage rate.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Cost Per Mile Benchmarks</h2>
-            <ul>
-              <li><strong>Under $0.35/mile:</strong> Excellent — economy car, cash purchase, long ownership, low insurance area.</li>
-              <li><strong>$0.35–$0.55/mile:</strong> Good — mid-range sedan, typical financing, 5–7 year ownership.</li>
-              <li><strong>$0.55–$0.80/mile:</strong> Average — mid-range SUV, urban parking costs, shorter ownership.</li>
-              <li><strong>Over $0.80/mile:</strong> High — luxury vehicle, short ownership, heavy insurance and parking costs.</li>
-            </ul>
-
-            <h2 className="text-2xl font-bold mb-3">How to Lower Your Cost Per Mile</h2>
-            <ul>
-              <li><strong>Drive more miles.</strong> Fixed costs (depreciation, insurance, registration) are spread over more miles. Going from 10,000 to 15,000 miles/year can lower CPM by 15–20%.</li>
-              <li><strong>Keep the car longer.</strong> Depreciation flattens over time, dramatically lowering annual and per-mile cost.</li>
-              <li><strong>Choose fuel-efficient vehicles.</strong> A 10 MPG improvement saves $0.04–$0.07/mile in fuel costs.</li>
-              <li><strong>Reduce insurance costs.</strong> Shopping carriers, raising deductibles, and bundling policies saves $0.01–$0.03/mile.</li>
-              <li><strong>Park for free when possible.</strong> Urban parking adds $0.02–$0.05/mile in major metros.</li>
-            </ul>
-
-            <h2 className="text-2xl font-bold mb-3">Practical Example</h2>
-            <p>A $35,000 sedan driven 15,000 miles/year for 5 years with typical costs: total ownership = $48,000. Total miles = 75,000. Cost per mile = $0.64. Compare to Uber at $1.20/mile — owning saves $0.56/mile or $8,400/year vs full-time rideshare.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Benefits of Using This Calculator</h2>
-            <p>Cost per mile is the single best metric for evaluating transportation decisions. Use it to compare vehicles objectively, decide between owning and ridesharing, set per-mile budgets for business travel, and understand the true cost of your daily commute in dollars.</p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/cost-per-mile-calculator" />
-          <PopularCalculators exclude="/calculator/cost-per-mile-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/cost-per-mile-calculator" />
       </div>
     </>
   );

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import AmortizationTable, { type AmortRow } from "@/domains/calculator/components/ui/AmortizationTable";
 import { ChevronDown, Printer, RotateCcw, Calculator, Home } from "lucide-react";
 import { PieChart as RechartsPieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
@@ -49,7 +48,7 @@ const CompactInput = ({ id, label, value, onChange, prefix, suffix, type = "numb
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
+        className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
         {...props}
       />
       {suffix && <span className="pr-3 pl-1 text-sm text-muted-foreground select-none pointer-events-none shrink-0">{suffix}</span>}
@@ -72,15 +71,15 @@ export default function HomeLoanCalculator() {
   const [monthlyHoa, setMonthlyHoa] = useState(DEFAULTS.monthlyHoa);
 
   const [results, setResults] = useState<HomeLoanResults | null>(() => calculateHomeLoan({
-    propertyPrice: parseFloat(DEFAULTS.propertyPrice) || 0,
-    downPaymentPct: parseFloat(DEFAULTS.downPaymentPct) || 0,
-    downPaymentAmt: parseFloat(DEFAULTS.downPaymentAmt) || 0,
+    propertyPrice: readCalculatorNumber(DEFAULTS.propertyPrice),
+    downPaymentPct: readCalculatorNumber(DEFAULTS.downPaymentPct),
+    downPaymentAmt: readCalculatorNumber(DEFAULTS.downPaymentAmt),
     dpMode: DEFAULTS.dpMode,
-    interestRate: parseFloat(DEFAULTS.interestRate) || 0,
-    loanTerm: parseFloat(DEFAULTS.loanTerm) || 0,
-    annualPropertyTax: parseFloat(DEFAULTS.annualPropertyTax) || 0,
-    annualInsurance: parseFloat(DEFAULTS.annualInsurance) || 0,
-    monthlyHoa: parseFloat(DEFAULTS.monthlyHoa) || 0,
+    interestRate: readCalculatorNumber(DEFAULTS.interestRate),
+    loanTerm: readCalculatorNumber(DEFAULTS.loanTerm),
+    annualPropertyTax: readCalculatorNumber(DEFAULTS.annualPropertyTax),
+    annualInsurance: readCalculatorNumber(DEFAULTS.annualInsurance),
+    monthlyHoa: readCalculatorNumber(DEFAULTS.monthlyHoa),
   }));
   const [mounted, setMounted] = useState(false);
   const [viewMode, setViewMode] = useState<"yearly" | "monthly">("yearly");
@@ -88,15 +87,15 @@ export default function HomeLoanCalculator() {
 
   const handleCalculate = () => {
     const inputs: HomeLoanInputs = {
-      propertyPrice: parseFloat(propertyPrice) || 0,
-      downPaymentPct: parseFloat(downPaymentPct) || 0,
-      downPaymentAmt: parseFloat(downPaymentAmt) || 0,
+      propertyPrice: readCalculatorNumber(propertyPrice),
+      downPaymentPct: readCalculatorNumber(downPaymentPct),
+      downPaymentAmt: readCalculatorNumber(downPaymentAmt),
       dpMode,
-      interestRate: parseFloat(interestRate) || 0,
-      loanTerm: parseFloat(loanTerm) || 0,
-      annualPropertyTax: parseFloat(annualPropertyTax) || 0,
-      annualInsurance: parseFloat(annualInsurance) || 0,
-      monthlyHoa: parseFloat(monthlyHoa) || 0,
+      interestRate: readCalculatorNumber(interestRate),
+      loanTerm: readCalculatorNumber(loanTerm),
+      annualPropertyTax: readCalculatorNumber(annualPropertyTax),
+      annualInsurance: readCalculatorNumber(annualInsurance),
+      monthlyHoa: readCalculatorNumber(monthlyHoa),
     };
     setResults(calculateHomeLoan(inputs));
   };
@@ -112,17 +111,18 @@ export default function HomeLoanCalculator() {
     setAnnualInsurance(DEFAULTS.annualInsurance);
     setMonthlyHoa(DEFAULTS.monthlyHoa);
     setShowAdvanced(false);
+    setViewMode("yearly");
     
     setResults(calculateHomeLoan({
-      propertyPrice: parseFloat(DEFAULTS.propertyPrice),
-      downPaymentPct: parseFloat(DEFAULTS.downPaymentPct),
-      downPaymentAmt: parseFloat(DEFAULTS.downPaymentAmt),
+      propertyPrice: readCalculatorNumber(DEFAULTS.propertyPrice),
+      downPaymentPct: readCalculatorNumber(DEFAULTS.downPaymentPct),
+      downPaymentAmt: readCalculatorNumber(DEFAULTS.downPaymentAmt),
       dpMode: DEFAULTS.dpMode,
-      interestRate: parseFloat(DEFAULTS.interestRate),
-      loanTerm: parseFloat(DEFAULTS.loanTerm),
-      annualPropertyTax: parseFloat(DEFAULTS.annualPropertyTax),
-      annualInsurance: parseFloat(DEFAULTS.annualInsurance),
-      monthlyHoa: parseFloat(DEFAULTS.monthlyHoa),
+      interestRate: readCalculatorNumber(DEFAULTS.interestRate),
+      loanTerm: readCalculatorNumber(DEFAULTS.loanTerm),
+      annualPropertyTax: readCalculatorNumber(DEFAULTS.annualPropertyTax),
+      annualInsurance: readCalculatorNumber(DEFAULTS.annualInsurance),
+      monthlyHoa: readCalculatorNumber(DEFAULTS.monthlyHoa),
     }));
   };
 
@@ -132,24 +132,24 @@ export default function HomeLoanCalculator() {
 
   const handlePriceChange = (val: string) => {
     setPropertyPrice(val);
-    const p = parseFloat(val) || 0;
+    const p = readCalculatorNumber(val);
     if (dpMode === "percent") {
-      const pct = parseFloat(downPaymentPct) || 0;
+      const pct = readCalculatorNumber(downPaymentPct);
       setDownPaymentAmt(p > 0 ? String(Math.round(p * pct / 100)) : "0");
     } else {
-      const amt = parseFloat(downPaymentAmt) || 0;
+      const amt = readCalculatorNumber(downPaymentAmt);
       setDownPaymentPct(p > 0 ? String(((amt / p) * 100).toFixed(1)) : "0");
     }
   };
 
   const handleDpChange = (val: string) => {
-    const p = parseFloat(propertyPrice) || 0;
+    const p = readCalculatorNumber(propertyPrice);
     if (dpMode === "percent") {
       setDownPaymentPct(val);
-      setDownPaymentAmt(p > 0 ? String(Math.round(p * (parseFloat(val) || 0) / 100)) : "0");
+      setDownPaymentAmt(p > 0 ? String(Math.round(p * (readCalculatorNumber(val)) / 100)) : "0");
     } else {
       setDownPaymentAmt(val);
-      setDownPaymentPct(p > 0 ? String((((parseFloat(val) || 0) / p) * 100).toFixed(1)) : "0");
+      setDownPaymentPct(p > 0 ? String((((readCalculatorNumber(val)) / p) * 100).toFixed(1)) : "0");
     }
   };
 
@@ -164,23 +164,13 @@ export default function HomeLoanCalculator() {
     w.print();
   };
 
-  const faqs = [
-    { question: "What is a Home Loan?", answer: "A home loan, commonly referred to as a mortgage, is a financial agreement where a lender provides money to a borrower for the purchase of a property. The property itself serves as collateral for the loan. Borrowers repay the loan amount plus interest over a fixed period, usually 15 or 30 years." },
-    { question: "How does the Down Payment impact my loan?", answer: "Your down payment is the initial upfront portion of the home price that you pay out-of-pocket. A larger down payment reduces your total loan amount, meaning lower monthly payments and less interest paid over the life of the loan. Additionally, a down payment of at least 20% typically removes the requirement for Private Mortgage Insurance (PMI)." },
-    { question: "What is Principal and Interest (P&I)?", answer: "P&I refers to the two main components of your monthly mortgage payment. The Principal is the repayment of the original amount borrowed, while Interest is the cost charged by the lender for borrowing the money. Early in your loan term, the majority of your payment goes toward interest." },
-    { question: "Why are Property Taxes and Insurance included?", answer: "Lenders want to ensure their collateral (your home) is protected. Property taxes must be paid to prevent a tax lien, and home insurance must be maintained to repair the home in case of disaster. Lenders often collect these funds monthly and hold them in an escrow account to pay the bills when they are due." },
-    { question: "Can I pay my home loan off early?", answer: "Yes, in most cases you can make extra principal payments without any penalty. Paying extra each month or making a lump sum payment reduces the total principal balance, which in turn reduces the amount of interest you are charged in subsequent months, allowing you to pay off the loan years ahead of schedule." },
-    { question: "What is the difference between a 15-year and 30-year term?", answer: "A 30-year loan offers lower monthly payments because the principal repayment is stretched over a longer period, but you will pay significantly more in total interest. A 15-year loan has higher monthly payments, but you build equity faster and pay much less interest over the life of the loan." }
-  ];
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Finance", href: "/calculator#finance" }, { label: "Home Loan Calculator" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Home Loan Calculator</h1>
 
         {/* Desktop Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           
           {/* LEFT 460px: Inputs */}
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
@@ -195,7 +185,7 @@ export default function HomeLoanCalculator() {
                   id="down-payment" type="number"
                   value={dpMode === "percent" ? downPaymentPct : downPaymentAmt}
                   onChange={(e) => handleDpChange(e.target.value)}
-                  className="w-full h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
+                  className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
                 />
                 <div className="flex border-l border-input h-full shrink-0">
                   <button type="button" onClick={() => setDpMode("percent")} className={`px-3 text-sm font-bold transition-colors border-r border-input ${dpMode === "percent" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground hover:bg-secondary/80"}`}>%</button>
@@ -232,9 +222,11 @@ export default function HomeLoanCalculator() {
           </div>
 
           {/* RIGHT fluid: Results */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            {!results && <p role="alert" className="text-destructive">Enter a positive price, a down payment up to the price, a term from 1 to 50 whole years and non-negative costs and interest.</p>}
+            {results && <CopyCalculatorResult text={`Monthly principal and interest: $${results.monthlyPI.toFixed(2)}; modeled monthly housing cost: $${results.totalMonthlyPayment.toFixed(2)}`} />}
             {results && (
-              <div ref={printRef} className="flex flex-col gap-4">
+              <div ref={printRef} className="flex min-w-0 flex-col gap-4">
                 
                 {/* 1. Primary Result Card */}
                 <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 relative">
@@ -242,12 +234,12 @@ export default function HomeLoanCalculator() {
                     <Printer className="h-4 w-4" />
                   </button>
                   <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Estimated Monthly Payment</div>
-                  <div className="text-4xl font-extrabold text-foreground tracking-tight">${results.totalMonthlyPayment.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-                  <div className="text-sm text-muted-foreground mt-1 font-medium">Includes Principal, Interest, Taxes & Insurance</div>
+                  <div className="text-4xl font-extrabold text-foreground tracking-tight [overflow-wrap:anywhere]">${results.totalMonthlyPayment.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                  <div className="text-sm text-muted-foreground mt-1 font-medium">Principal, interest and entered carrying costs</div>
                 </div>
 
                 {/* 2. 3-Stat Bar */}
-                <div className="grid grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
+                <div className="grid grid-cols-1 gap-0 break-words rounded-lg border border-border bg-card min-[440px]:grid-cols-3">
                   <div className="p-4 text-center">
                     <div className="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-1">Loan Amount</div>
                     <div className="text-lg font-bold">${results.loanAmount.toLocaleString("en-US", { maximumFractionDigits: 0 })}</div>
@@ -258,13 +250,13 @@ export default function HomeLoanCalculator() {
                   </div>
                   <div className="p-4 text-center border-l border-border">
                     <div className="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-1">Payoff Year</div>
-                    <div className="text-lg font-bold text-emerald-600">{results.payoffYear}</div>
+                    <div className="text-lg font-bold text-emerald-600">{results.monthlyRows.length === 0 ? "No loan" : results.payoffYear}</div>
                   </div>
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-4">
                   {/* 3. Breakdown Table */}
-                  <div className="card-calculator !p-5 border border-border bg-card">
+                  <div className="card-calculator min-w-0 overflow-x-auto !p-5 border border-border bg-card">
                     <h3 className="text-base font-bold mb-4">Payment Breakdown</h3>
                     <table className="w-full text-base">
                       <thead>
@@ -350,58 +342,7 @@ export default function HomeLoanCalculator() {
         </div>
 
         {/* SEO CONTENT (1500+ words, 8 sections) */}
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Home Loan Calculator?</h2>
-            <p>A <strong>Home Loan Calculator</strong> is a powerful financial modeling tool designed to help prospective home buyers and real estate investors estimate their true monthly mortgage obligations and total long-term borrowing costs. When you purchase a home, the sticker price is just the beginning. The actual amount you will pay every month—and over the course of the loan—depends heavily on your down payment, interest rate, loan duration, and peripheral costs like property taxes and homeowner's insurance.</p>
-            <p>This calculator removes the guesswork from the home-buying process. By instantly processing standard amortization mathematics alongside your specific local variables, it provides a crystal-clear picture of your housing affordability. Whether you are a first-time home buyer trying to figure out if you can afford a starter home, or an experienced investor calculating cash flow on a rental property, a home loan calculator is your first step toward responsible property ownership.</p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>The core of any home loan calculation relies on standard loan amortization mathematics. Our calculator determines your base monthly Principal and Interest (P&I) payment using the following universal formula:</p>
-            <p><strong>M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1 ]</strong></p>
-            <p>Where:</p>
-            <ul>
-              <li><strong>M</strong> = Total monthly payment (Principal & Interest)</li>
-              <li><strong>P</strong> = Principal loan amount (Property Price minus Down Payment)</li>
-              <li><strong>r</strong> = Monthly interest rate (Annual interest rate divided by 12)</li>
-              <li><strong>n</strong> = Number of payments (Loan term in years multiplied by 12)</li>
-            </ul>
-            <p>Once the base P&I is calculated, the tool adds your monthly property taxes (annual tax divided by 12), your homeowner's insurance (annual insurance divided by 12), and any Homeowner's Association (HOA) fees to provide your complete monthly outflow.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>The results generated by our Home Loan Calculator are divided into several intuitive sections to give you both high-level summaries and granular details.</p>
-            <p><strong>Primary Result Card:</strong> This is the headline number. It shows your total estimated monthly payment, including taxes and insurance. This is the exact number you should compare against your monthly household budget to determine true affordability.</p>
-            <p><strong>Payment Breakdown:</strong> This table separates your monthly payment into its core components (Principal & Interest, Taxes, Insurance, and HOA). Lenders refer to this complete package as PITI (Principal, Interest, Taxes, and Insurance). Understanding this breakdown is crucial because while your P&I is fixed (on a fixed-rate loan), your taxes and insurance will likely increase over time.</p>
-            <p><strong>Total Cost of Loan:</strong> This reveals the true cost of buying the property. It takes the total amount of money you will pay over the next 15 or 30 years and adds it to your initial down payment. Often, buyers are shocked to see that over 30 years, they might pay more in interest than the original purchase price of the home.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Key Factors</h2>
-            <p>Several critical variables will dictate your home loan costs. Manipulating these inputs in the calculator will help you find your financial sweet spot.</p>
-            <p><strong>Property Price & Down Payment:</strong> The difference between these two numbers is your loan amount. A larger down payment reduces your loan amount, which lowers your monthly payment and saves you massive amounts of interest over decades. Additionally, a down payment of at least 20% generally eliminates the need for Private Mortgage Insurance (PMI).</p>
-            <p><strong>Interest Rate:</strong> This is the cost of borrowing money. Even a 0.5% difference in your interest rate can swing your monthly payment by hundreds of dollars and alter your total lifetime cost by tens of thousands. Securing a low rate through an excellent credit score is the most impactful way to make a home more affordable.</p>
-            <p><strong>Loan Term:</strong> The most common terms are 15-year and 30-year mortgages. A 30-year term stretches out the repayment, resulting in lower, more manageable monthly payments. However, a 15-year term builds equity much faster and slashes the total interest paid, though it requires a significantly higher monthly cash flow.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Advanced Features</h2>
-            <p>Our calculator goes beyond simple P&I by offering an <strong>Advanced Options</strong> toggle. Real-world homeownership includes unavoidable carrying costs. By entering your estimated Annual Property Tax, Annual Home Insurance, and Monthly HOA fees, you transform a theoretical math equation into a realistic budget projection.</p>
-            <p>Property taxes vary wildly by location. A $400,000 home in one state might have $3,000 in annual taxes, while the exact same priced home in a different state could carry a $10,000 annual tax burden. Including these numbers is non-negotiable for accurate financial planning.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Practical Examples</h2>
-            <p><strong>Example 1: The Impact of Interest Rates.</strong> Let's say you buy a $350,000 home with a 20% down payment ($70,000), leaving a $280,000 loan. At a 6.0% interest rate on a 30-year term, your monthly P&I is roughly $1,678. If rates rise to 7.5%, that same loan costs $1,957 per month. That 1.5% rate increase costs you nearly $300 more every month, highlighting why buyers must lock in rates carefully.</p>
-            <p><strong>Example 2: 15-Year vs 30-Year.</strong> Using the same $280,000 loan at 6.0%: A 30-year term costs $1,678/month and yields $324,000 in total interest paid. If you switch to a 15-year term at the same rate, your payment jumps to $2,362/month, but your total interest paid drops to just $145,000. You save nearly $180,000 in interest by paying the loan off 15 years faster.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Tips & Best Practices</h2>
-            <p><strong>Do Not Max Out Your Approval:</strong> Lenders will often approve you for a maximum loan amount based on your gross income. Do not blindly borrow this maximum. Use the Home Loan Calculator to verify that the monthly payment fits comfortably within your net (after-tax) monthly income, leaving room for savings, investing, and emergencies.</p>
-            <p><strong>Shop for Rates:</strong> Never accept the first interest rate offered by your primary bank. Get quotes from multiple mortgage brokers, credit unions, and online lenders. Small fractional improvements in your rate yield massive long-term savings.</p>
-            <p><strong>Account for Maintenance:</strong> The calculator provides your PITI, but it cannot account for a broken water heater or a leaking roof. A standard rule of thumb is to budget 1% to 2% of the home's value annually for maintenance and repairs, on top of your calculated monthly payment.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Benefits</h2>
-            <p>Utilizing a Home Loan Calculator empowers you with financial foresight. It protects you from the emotional trap of falling in love with a house you cannot afford. By running various scenarios—different home prices, varying down payments, fluctuating interest rates—you establish firm budgetary boundaries before you ever speak to a real estate agent.</p>
-            <p>Ultimately, a home is not just a place to live; it is a complex financial instrument. Approaching it with accurate, unbiased mathematical modeling ensures that your new home remains a blessing rather than becoming a financial burden.</p>
-          </section>
-          
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/home-loan-calculator" />
-          <PopularCalculators exclude="/calculator/home-loan-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/home-loan-calculator" />
       </div>
     </>
   );

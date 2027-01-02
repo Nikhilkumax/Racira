@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -19,7 +18,7 @@ interface SsdInputs {
   decimals: number;
 }
 
-const DEFAULTS: SsdInputs = {
+export const DEFAULTS: SsdInputs = {
   capacityGb: 1000,
   tbwTb: 600,
   dailyWritesGb: 50,
@@ -33,6 +32,8 @@ const fmt = (v: number, d = 1) =>
   Number.isFinite(v) ? v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
 
 const fmtInt = (v: number) => (Number.isFinite(v) ? Math.round(v).toLocaleString("en-US") : "—");
+const timeLabel = (years: number | null, places: number) =>
+  years === null ? "Unreached at zero writes" : `${fmt(years, places)} years`;
 
 interface BreakdownRow {
   label: string;
@@ -49,19 +50,18 @@ interface SsdResult {
   dwpd: number;
   annualWritesTb: number;
   annualPct: number;
-  yearsConstant: number;
-  yearsWithGrowth: number;
+  yearsConstant: number | null;
+  yearsWithGrowth: number | null;
   warrantyWritesTb: number;
   warrantyPct: number;
   endurancePerGb: number;
-  multiplyByBinary: number;
-  ratioToWarranty: number;
+  ratioToWarranty: number | null;
   verdict: string;
   verdictColor: string;
   breakdown: BreakdownRow[];
 }
 
-function calculateSsd(input: SsdInputs): SsdResult {
+export function calculateSsd(input: SsdInputs): SsdResult {
   const blank = (errorMsg: string): SsdResult => ({
     valid: false,
     errorMsg,
@@ -71,13 +71,12 @@ function calculateSsd(input: SsdInputs): SsdResult {
     dwpd: 0,
     annualWritesTb: 0,
     annualPct: 0,
-    yearsConstant: 0,
-    yearsWithGrowth: 0,
+    yearsConstant: null,
+    yearsWithGrowth: null,
     warrantyWritesTb: 0,
     warrantyPct: 0,
     endurancePerGb: 0,
-    multiplyByBinary: 0,
-    ratioToWarranty: 0,
+    ratioToWarranty: null,
     verdict: "",
     verdictColor: "text-muted-foreground",
     breakdown: [],
@@ -85,14 +84,19 @@ function calculateSsd(input: SsdInputs): SsdResult {
 
   const nums = [input.capacityGb, input.tbwTb, input.dailyWritesGb, input.warrantyYears, input.annualGrowthPct, input.decimals];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every field to size the endurance.");
-  if (input.capacityGb <= 0) return blank("Capacity must be greater than zero.");
-  if (input.tbwTb <= 0) return blank("TBW rating must be greater than zero.");
+  if (nums.some(value => value > 1e9)) return blank("Keep values at or below one billion.");
+  if (input.capacityGb < 0.000001) return blank("Capacity must be greater than zero.");
+  if (input.tbwTb < 0.000001) return blank("TBW rating must be greater than zero.");
   if (input.dailyWritesGb < 0) return blank("Daily writes cannot be negative.");
   if (input.warrantyYears < 0 || input.warrantyYears > 20) return blank("Warranty should be between 0 and 20 years.");
   if (input.annualGrowthPct < 0 || input.annualGrowthPct > 200) return blank("Annual growth should be between 0% and 200%.");
-  if (input.dailyWritesGb === 0) return blank("Enter the host writes per day you expect from the workload.");
+  if (input.dailyWritesGb > 0 && input.dailyWritesGb < 0.000001) return blank("Enter daily writes of zero or at least 0.000001 in the selected units.");
 
-  const d = Math.max(0, Math.min(2, input.decimals));
+  if (!Number.isInteger(input.decimals) || input.decimals < 0 || input.decimals > 2 ||
+      !["decimal", "binary"].includes(input.unitBase)) return blank("Select valid units and display precision.");
+  const d = input.decimals;
+  const smallUnit = input.unitBase === "decimal" ? "GB" : "GiB";
+  const largeUnit = input.unitBase === "decimal" ? "TB" : "TiB";
   const bytesPerTb = input.unitBase === "decimal" ? 1e12 : 1024 ** 4;
   const bytesPerGb = input.unitBase === "decimal" ? 1e9 : 1024 ** 3;
 
@@ -104,52 +108,46 @@ function calculateSsd(input: SsdInputs): SsdResult {
   const annualWritesTb = (dailyBytes * 365) / bytesPerTb;
   const annualPct = (annualWritesTb / input.tbwTb) * 100;
 
-  const yearsConstant = tbwBytes / (dailyBytes * 365);
+  const yearsConstant = dailyBytes === 0 ? null : tbwBytes / (dailyBytes * 365);
 
-  // With an annual growth rate the writes compound, so the TBW budget is
-  // consumed sooner: cumulative writes after n years form a geometric series.
-  const g = input.annualGrowthPct / 100;
+  // Growth occurs at each anniversary, with constant daily writes within a year.
+  const growth = input.annualGrowthPct / 100;
+  const logGrowth = Math.log1p(growth);
+  const yearlyTotal = (years: number) => growth === 0 ? years : Math.expm1(years * logGrowth) / growth;
   let yearsWithGrowth = yearsConstant;
-  if (g > 0) {
-    yearsWithGrowth = 0;
-    let cumulative = 0;
-    let yearly = dailyBytes * 365;
-    while (cumulative < tbwBytes && yearsWithGrowth < 100) {
-      cumulative += yearly;
-      yearly *= 1 + g;
-      yearsWithGrowth += 1;
-    }
+  if (yearsConstant !== null && growth > 0 && logGrowth > 0) {
+    const fullYears = Math.floor(Math.log1p(yearsConstant * growth) / logGrowth);
+    const fraction = Math.max(0, yearsConstant - yearlyTotal(fullYears)) / Math.exp(fullYears * logGrowth);
+    yearsWithGrowth = fullYears + fraction;
   }
-
-  const warrantyWritesTb = annualWritesTb * input.warrantyYears;
+  const fullWarrantyYears = Math.floor(input.warrantyYears);
+  const warrantyWritesTb = annualWritesTb * (
+    yearlyTotal(fullWarrantyYears) + (input.warrantyYears - fullWarrantyYears) * Math.exp(fullWarrantyYears * logGrowth)
+  );
   const warrantyPct = (warrantyWritesTb / input.tbwTb) * 100;
-  const endurancePerGb = (input.tbwTb * 1000) / input.capacityGb;
-  const multiplyByBinary = input.unitBase === "decimal" ? 1024 ** 3 : 0;
-  const ratioToWarranty = input.warrantyYears > 0 ? yearsConstant / input.warrantyYears : 0;
+  const endurancePerGb = input.tbwTb * (bytesPerTb / bytesPerGb) / input.capacityGb;
+  const ratioToWarranty = input.warrantyYears >= 0.000001 && yearsWithGrowth !== null ? yearsWithGrowth / input.warrantyYears : null;
 
-  const verdict =
-    yearsConstant < input.warrantyYears
-      ? "TBW runs out before the warranty period ends at this write rate"
-      : ratioToWarranty < 2
-        ? "Endurance roughly matches the warranty — limited headroom"
-        : "Endurance comfortably outlasts the warranty period";
-  const verdictColor =
-    yearsConstant < input.warrantyYears ? "text-red-600" : ratioToWarranty < 2 ? "text-orange-600" : "text-emerald-600";
+  const reachesBeforeWarranty = yearsWithGrowth !== null && warrantyPct > 100;
+  const verdict = reachesBeforeWarranty
+    ? "Modeled writes reach the rating before the entered warranty duration"
+    : "Modeled writes through the entered warranty duration stay within the rating";
+  const verdictColor = reachesBeforeWarranty ? "text-orange-600" : "text-foreground";
 
   const breakdown: BreakdownRow[] = [
-    { label: "Drive capacity", value: `${fmt(input.capacityGb, 0)} GB` },
-    { label: "Endurance rating", value: `${fmt(input.tbwTb, 0)} TB written` },
-    { label: "Total bytes writable (TBW)", value: `${fmtInt(tbwBytes / 1e12)} × 10¹² bytes` },
-    { label: "Host writes per day", value: `${fmt(input.dailyWritesGb, 1)} GB` },
+    { label: "Drive capacity", value: `${fmt(input.capacityGb, d)} ${smallUnit}` },
+    { label: "Endurance rating", value: `${fmt(input.tbwTb, d)} ${largeUnit} written` },
+    { label: "Rated bytes written", value: `${fmtInt(tbwBytes)} bytes` },
+    { label: "Host writes per day", value: `${fmt(input.dailyWritesGb, 1)} ${smallUnit}` },
     { label: "Drive writes per day (DWPD)", value: fmt(dwpd, 3), highlight: true },
-    { label: "Annual writes", value: `${fmt(annualWritesTb, 1)} TB · ${fmt(annualPct, 2)}% of TBW` },
-    { label: "Endurance per GB of capacity", value: `${fmt(endurancePerGb, 1)} TB per 1000 GB` },
-    { label: "Lifespan at a constant write rate", value: `${fmt(yearsConstant, 2)} years`, highlight: true },
+    { label: "Annual writes", value: `${fmt(annualWritesTb, 1)} ${largeUnit} · ${fmt(annualPct, 2)}% of TBW` },
+    { label: `Endurance per ${largeUnit} of capacity`, value: `${fmt(endurancePerGb, 1)} ${largeUnit} written per ${largeUnit} capacity` },
+    { label: "Time to rated writes at a constant write rate", value: timeLabel(yearsConstant, 2), highlight: true },
     {
-      label: `Lifespan with ${fmt(input.annualGrowthPct, 0)}% annual write growth`,
-      value: `${fmt(yearsWithGrowth, 2)} years`,
+      label: `Time to rated writes with ${fmt(input.annualGrowthPct, 0)}% annual write growth`,
+      value: timeLabel(yearsWithGrowth, 2),
     },
-    { label: `Total written across a ${fmt(input.warrantyYears, 0)}-year warranty`, value: `${fmt(warrantyWritesTb, 1)} TB` },
+    { label: `Total written across a ${fmt(input.warrantyYears, 2)}-year warranty`, value: `${fmt(warrantyWritesTb, 2)} ${largeUnit}` },
     { label: "TBW consumed within the warranty", value: `${fmt(warrantyPct, 1)}%` },
   ];
 
@@ -167,7 +165,6 @@ function calculateSsd(input: SsdInputs): SsdResult {
     warrantyWritesTb,
     warrantyPct,
     endurancePerGb,
-    multiplyByBinary,
     ratioToWarranty,
     verdict,
     verdictColor,
@@ -291,13 +288,13 @@ export default function SsdTbwCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): SsdInputs => ({
-    capacityGb: parseFloat(capacityGb) || 0,
-    tbwTb: parseFloat(tbwTb) || 0,
-    dailyWritesGb: parseFloat(dailyWritesGb) || 0,
-    warrantyYears: parseFloat(warrantyYears) || 0,
-    annualGrowthPct: parseFloat(annualGrowthPct) || 0,
+    capacityGb: readCalculatorNumber(capacityGb),
+    tbwTb: readCalculatorNumber(tbwTb),
+    dailyWritesGb: readCalculatorNumber(dailyWritesGb),
+    warrantyYears: readCalculatorNumber(warrantyYears),
+    annualGrowthPct: readCalculatorNumber(annualGrowthPct),
     unitBase: unitBase as UnitBase,
-    decimals: parseFloat(decimals),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<SsdInputs>(() => DEFAULTS);
@@ -317,14 +314,15 @@ export default function SsdTbwCalculator() {
     setAnnualGrowthPct(String(DEFAULTS.annualGrowthPct));
     setUnitBase(DEFAULTS.unitBase);
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateSsd(DEFAULTS));
   };
 
-  const capNum = parseFloat(capacityGb);
-  const tbwNum = parseFloat(tbwTb);
-  const dailyNum = parseFloat(dailyWritesGb);
-  const warrantyNum = parseFloat(warrantyYears);
+  const capNum = readCalculatorNumber(capacityGb);
+  const tbwNum = readCalculatorNumber(tbwTb);
+  const dailyNum = readCalculatorNumber(dailyWritesGb);
+  const warrantyNum = readCalculatorNumber(warrantyYears);
 
   const errors = {
     capacityGb: !Number.isFinite(capNum) || capNum <= 0 ? "Must be greater than zero" : "",
@@ -335,47 +333,17 @@ export default function SsdTbwCalculator() {
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "What does TBW actually measure?",
-      answer:
-        "Terabytes written is the total volume of host data the manufacturer rates the drive to accept before it reaches the end of its designed endurance. It is measured in host writes, so write amplification inside the drive is already accounted for by the rating. A 1 TB drive rated at 600 TBW can therefore absorb about 600 times its own capacity in written data.",
-    },
-    {
-      question: "How do I estimate my own daily writes?",
-      answer:
-        "Add up the real write load: operating-system telemetry, page file and hibernation, browser caches, log files, virtual machines, video capture and database writes. Modern operating systems write tens of gigabytes a day under normal desktop use, video editing or virtual machines can push hundreds of gigabytes, and a mostly-read database workload may write only a few gigabytes. Measuring with SMART data for a week is more reliable than guessing.",
-    },
-    {
-      question: "What does DWPD mean and when does it matter?",
-      answer:
-        "Drive writes per day expresses the daily write volume as a multiple of the drive's capacity, which is how enterprise endurance grades are specified: 0.3 to 1 DWPD for read-intensive drives, 1 to 3 for mixed use and 3 or more for write-intensive work. The same absolute write volume is far harder on a small drive than a large one, so DWPD is the comparison to use when choosing capacity for a write-heavy task.",
-    },
-    {
-      question: "Does the endurance figure predict failure?",
-      answer:
-        "No. TBW marks the end of the rated endurance, not a switch-off point: drives routinely keep working past it, and many fail earlier for unrelated reasons such as controller faults, firmware bugs or power loss. The realistic use of TBW is to compare options and to size a drive so the workload sits comfortably inside the rating, with SMART values such as percentage used and total host writes checked occasionally to see how fast the budget is really being consumed.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Technology", href: "/calculator#technology" },
-          { label: "SSD TBW Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">SSD TBW Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Drive & Workload">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="capacity"
                   label="Drive Capacity"
@@ -384,7 +352,7 @@ export default function SsdTbwCalculator() {
                   onEnter={runCalculate}
                   min="1"
                   step="any"
-                  suffix="GB"
+                  suffix={unitBase === "decimal" ? "GB" : "GiB"}
                   error={errors.capacityGb}
                   tooltip="Advertised capacity of the SSD."
                 />
@@ -396,13 +364,13 @@ export default function SsdTbwCalculator() {
                   onEnter={runCalculate}
                   min="1"
                   step="any"
-                  suffix="TB"
+                  suffix={unitBase === "decimal" ? "TB" : "TiB"}
                   error={errors.tbwTb}
-                  hint="Typical consumer TLC: 600 TBW per 1 TB."
+                  hint="Use the host-write rating stated by the manufacturer."
                   tooltip="Endurance rating from the datasheet."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                 <CompactInput
                   id="daily-writes"
                   label="Daily Host Writes"
@@ -411,7 +379,7 @@ export default function SsdTbwCalculator() {
                   onEnter={runCalculate}
                   min="0"
                   step="any"
-                  suffix="GB/day"
+                  suffix={unitBase === "decimal" ? "GB/day" : "GiB/day"}
                   error={errors.dailyWritesGb}
                   tooltip="Total data written to the drive each day."
                 />
@@ -445,7 +413,7 @@ export default function SsdTbwCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Workload Growth & Units">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="annual-growth"
                         label="Annual Write Growth"
@@ -472,7 +440,7 @@ export default function SsdTbwCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="decimals"
                         label="Decimals"
@@ -522,40 +490,39 @@ export default function SsdTbwCalculator() {
 
             {/* 1. PRIMARY RESULT CARD */}
             <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 text-center relative overflow-hidden">
-              <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">TBW-Limited Lifespan</div>
-              <div className="text-4xl font-extrabold text-foreground mb-1 tracking-tight">
-                {results.valid ? `${fmt(results.yearsConstant, calcInputs.decimals)} years` : "—"}
+              <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">Time to rated writes</div>
+              <div className="break-words text-4xl font-extrabold text-foreground mb-1 tracking-tight">
+                {results.valid ? timeLabel(results.yearsConstant, calcInputs.decimals) : "—"}
               </div>
               <div className="text-sm text-muted-foreground font-medium">
                 {results.valid
-                  ? `${fmt(calcInputs.dailyWritesGb, 1)} GB written per day against ${fmt(calcInputs.tbwTb, 0)} TBW on a ${fmt(calcInputs.capacityGb, 0)} GB drive`
+                  ? `${fmt(calcInputs.dailyWritesGb, 1)} ${calcInputs.unitBase === "decimal" ? "GB" : "GiB"} written per day against ${fmt(calcInputs.tbwTb, 2)} ${calcInputs.unitBase === "decimal" ? "TB" : "TiB"} written on a ${fmt(calcInputs.capacityGb, 2)} ${calcInputs.unitBase === "decimal" ? "GB" : "GiB"} drive`
                   : "Fix the highlighted inputs to see the endurance"}
               </div>
             </div>
 
             {/* 2. 3-STAT BAR */}
-            <div className="flex items-center justify-between px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
+            <div className="grid grid-cols-3 gap-2 break-words px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
               <div className="flex flex-col">
                 <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">DWPD</span>
                 <span className="font-extrabold text-foreground">{results.valid ? fmt(results.dwpd, 3) : "—"}</span>
               </div>
-              <div className="w-px h-8 bg-border"></div>
               <div className="flex flex-col">
                 <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">TBW per year</span>
                 <span className="font-extrabold text-foreground">
                   {results.valid ? `${fmt(results.annualPct, 2)}%` : "—"}
                 </span>
               </div>
-              <div className="w-px h-8 bg-border"></div>
               <div className="flex flex-col">
                 <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Vs warranty</span>
                 <span className={`font-extrabold ${results.verdictColor}`}>
-                  {results.valid ? `${fmt(results.ratioToWarranty, 1)}×` : "—"}
+                  {results.ratioToWarranty === null ? "Unavailable" : `${fmt(results.ratioToWarranty, 1)}×`}
                 </span>
               </div>
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`Drive writes per day: ${fmt(results.dwpd, 3)}; time to rated writes with growth: ${timeLabel(results.yearsWithGrowth, 2)}`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -583,7 +550,7 @@ export default function SsdTbwCalculator() {
                     <tr className="font-bold bg-secondary/30 border-t-2 border-border">
                       <td className="p-2.5 pl-3 text-foreground">Years until TBW is written</td>
                       <td className="p-2.5 pr-3 text-right text-foreground">
-                        {fmt(results.yearsConstant, calcInputs.decimals)}
+                        {timeLabel(results.yearsConstant, calcInputs.decimals)}
                       </td>
                     </tr>
                   )}
@@ -594,35 +561,35 @@ export default function SsdTbwCalculator() {
             {/* 4. SUMMARY STATISTICS */}
             <div className="bg-muted/30 rounded-lg p-5">
               <div className="text-xs uppercase tracking-wide text-muted-foreground mb-3 font-bold">Summary Statistics</div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 break-words">
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Capacity</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(calcInputs.capacityGb, 0)} GB` : "—"}
+                    {results.valid ? `${fmt(calcInputs.capacityGb, 0)} ${calcInputs.unitBase === "decimal" ? "GB" : "GiB"}` : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">TBW rating</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(calcInputs.tbwTb, 0)} TB` : "—"}
+                    {results.valid ? `${fmt(calcInputs.tbwTb, 0)} ${calcInputs.unitBase === "decimal" ? "TB" : "TiB"}` : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Daily writes</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(calcInputs.dailyWritesGb, 1)} GB` : "—"}
+                    {results.valid ? `${fmt(calcInputs.dailyWritesGb, 1)} ${calcInputs.unitBase === "decimal" ? "GB" : "GiB"}` : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Annual writes</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(results.annualWritesTb, 1)} TB` : "—"}
+                    {results.valid ? `${fmt(results.annualWritesTb, 1)} ${calcInputs.unitBase === "decimal" ? "TB" : "TiB"}` : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Lifespan with growth</span>
+                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Time to rated writes with growth</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(results.yearsWithGrowth, calcInputs.decimals)} years` : "—"}
+                    {results.valid ? timeLabel(results.yearsWithGrowth, calcInputs.decimals) : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
@@ -634,13 +601,13 @@ export default function SsdTbwCalculator() {
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Warranty period</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(calcInputs.warrantyYears, 0)} years` : "—"}
+                    {results.valid ? `${fmt(calcInputs.warrantyYears, 2)} years` : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Endurance per TB capacity</span>
+                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Endurance per {calcInputs.unitBase === "decimal" ? "TB" : "TiB"} of capacity</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? `${fmt(results.endurancePerGb, 0)} TBW` : "—"}
+                    {results.valid ? `${fmt(results.endurancePerGb, 0)} ${calcInputs.unitBase === "decimal" ? "TB" : "TiB"} written` : "—"}
                   </span>
                 </div>
               </div>
@@ -649,64 +616,7 @@ export default function SsdTbwCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is an SSD TBW Calculator?</h2>
-            <p>
-              An SSD TBW calculator turns an endurance rating into a realistic lifespan. It divides the terabytes written that the
-              drive is rated for by the bytes you actually write each day, reports the result in years, expresses the workload as
-              drive writes per day and as a percentage of the rating consumed annually, and compares the endurance limit against the
-              warranty period.
-            </p>
-            <p>
-              Endurance ratings are easy to misread. Six hundred terabytes written on a one terabyte drive sounds enormous until the
-              workload is measured: backups, virtual machines, video capture and even operating system telemetry write far more than
-              most people assume, and the rating is consumed continuously rather than all at once.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The core arithmetic converts everything to bytes on a common base. Decimal units are used by manufacturers — one TB is
-              10¹² bytes and one GB is 10⁹ bytes — while operating systems often report binary units, where a tebibyte is 1024⁴ bytes.
-              The TBW rating multiplied by the byte size of a terabyte gives total writable bytes, and daily writes multiplied by the
-              byte size of a gigabyte gives the daily burn. Dividing one by the other yields the constant-rate lifespan.
-            </p>
-            <p>
-              Two derived figures make the workload comparable. Drive writes per day divides the daily bytes by the drive capacity, so
-              a drive that absorbs its own capacity once a day is running at 1 DWPD — the band where enterprise mixed-use drives sit —
-              while 0.3 DWPD marks a read-intensive workload and 3 DWPD or more marks write-intensive work. Annual writes divided by
-              the rating gives the share of endurance consumed each year, which makes a ten-year lifespan look like the ten-percent-a-year
-              budget it really is.
-            </p>
-            <p>
-              Because write loads grow, the calculator also handles compounding. With an annual growth rate the writes each year form a
-              geometric series, and the TBW budget is consumed sooner than a constant-rate estimate suggests. The output reports both the
-              constant-rate lifespan and the lifespan with growth applied, and finally compares the endurance limit with the warranty
-              period, cross-checking how much TBW would be consumed within the warranty if the workload held steady.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the years until the TBW rating is written, showing the daily writes, rating and capacity behind the
-              figure. The three-stat bar adds drive writes per day, the percentage of the rating consumed annually and the ratio of
-              endurance life to warranty length, colour-coded when endurance ends before the warranty does.
-            </p>
-            <p>
-              The breakdown table lists capacity, rating, total writable bytes, daily and annual writes, endurance per unit of capacity,
-              lifespans with and without growth, and the TBW consumed inside the warranty. The summary panel repeats the inputs and
-              outputs in a compact block that is easy to paste into a specification or a purchase justification.
-            </p>
-            <p>
-              Remember what the number is and is not. TBW marks the end of rated endurance, not a failure date — drives commonly carry
-              on writing past it — and drives fail for reasons unrelated to endurance as well. Use the figure to compare candidates, to
-              choose capacity for a write-heavy role, and then monitor actual writes through SMART data so the estimate is corrected by
-              measurement over time.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/ssd-tbw-calculator" />
-          <PopularCalculators exclude="/calculator/ssd-tbw-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/ssd-tbw-calculator" />
       </div>
     </>
   );

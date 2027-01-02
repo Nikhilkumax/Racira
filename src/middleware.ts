@@ -5,6 +5,7 @@ import { matchesAdminEmail } from "@/domains/finance/lib/admin-email-policy";
 import defaultManifest from "@/generated/live-manifest.json";
 import defaultAliases from "@/lib/tools/aliases.json";
 import subcategoryRedirects from "@/domains/calculator/subcategoryRedirects.json";
+import { isCalculatorAllowed } from "@/domains/calculator/allowlist";
 import { isDeveloperAllowed, isShowHiddenDeveloperToolsEnabled } from "@/domains/developers/allowlist";
 import { isAudioAllowed, isHiddenAudioPreviewEnabled } from "@/domains/audio/allowlist";
 import { isWritingAllowed, isHiddenWritingPreviewEnabled } from "@/domains/writing/allowlist";
@@ -378,6 +379,19 @@ export async function middleware(request: NextRequest) {
   }
 
   const slugLower = slug.toLowerCase();
+  if (domain === "calculator") {
+    if (segments.length === 2 && (
+      (isCalculatorAllowed(slug) && domainEntry.tools.includes(slug)) ||
+      domainEntry.categories.includes(slug)
+    )) return NextResponse.next();
+
+    const parent = (subcategoryRedirects as Record<string, string>)[slug];
+    if (segments.length === 2 && parent && domainEntry.categories.includes(parent)) {
+      const target = new URL(`/calculator/${parent}`, request.url);
+      return NextResponse.redirect(target, 301);
+    }
+    return unavailableToolResponse(domain, false);
+  }
 
   // HTML makes the App Router perform a document navigation on 404, so the
   // previous page's ad verification markup is discarded.
@@ -415,33 +429,11 @@ export async function middleware(request: NextRequest) {
   if (domainAliases) {
     const canonicalSlug = domainAliases[slug] ?? domainAliases[slugLower];
     if (canonicalSlug) {
-      if (
-        domain === "calculator" &&
-        !domainEntry.tools.includes(canonicalSlug) &&
-        !domainEntry.tools.includes(canonicalSlug.toLowerCase())
-      ) {
-        return NextResponse.next();
-      }
       const redirectUrl = request.nextUrl.clone();
       redirectUrl.pathname = `/${domain}/${canonicalSlug}`;
       const redirectRes = NextResponse.redirect(redirectUrl, { status: 301 });
       redirectRes.headers.set("Cache-Control", "public, max-age=0, s-maxage=86400");
       return redirectRes;
-    }
-  }
-
-  // ── Calculator subcategory 301 redirect (when subcategories are removed) ──
-  if (domain === "calculator") {
-    const subParent = (subcategoryRedirects as Record<string, string>)[slugLower];
-    if (subParent) {
-      if (domainEntry.categories.includes(subParent)) {
-        const redirectUrl = request.nextUrl.clone();
-        redirectUrl.pathname = `/calculator/${subParent}`;
-        const redirectRes = NextResponse.redirect(redirectUrl, { status: 301 });
-        redirectRes.headers.set("Cache-Control", "public, max-age=0, s-maxage=86400");
-        return redirectRes;
-      }
-      return NextResponse.next();
     }
   }
 
@@ -453,9 +445,6 @@ export async function middleware(request: NextRequest) {
     domainEntry.categories.includes(slugLower);
 
   if (!isKnown) {
-    if (domain === "calculator") {
-      return NextResponse.next();
-    }
     return create410Response();
   }
 

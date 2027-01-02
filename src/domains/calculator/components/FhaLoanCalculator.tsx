@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { amortize, pmt, totalInterest as interestPaid } from "@/lib/auto/autoFinance";
+import { schedulePremiums } from "./pmiLogic";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -20,7 +21,7 @@ interface FhaInputs {
   decimals: number;
 }
 
-const DEFAULTS: FhaInputs = {
+export const DEFAULTS: FhaInputs = {
   price: 350000,
   downPct: 3.5,
   rate: 6.5,
@@ -48,13 +49,6 @@ const DECIMAL_OPTIONS = [
   { value: "2", label: "2 decimals" },
 ];
 
-/** Standard amortising payment. */
-function paymentFor(principal: number, annualRate: number, months: number): number {
-  const r = annualRate / 100 / 12;
-  if (r <= 0) return principal / months;
-  return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-}
-
 interface FhaResult {
   valid: boolean;
   errorMsg: string;
@@ -76,7 +70,7 @@ interface FhaResult {
   breakdown: { label: string; value: string; highlight?: boolean }[];
 }
 
-function calculateFha(i: FhaInputs): FhaResult {
+export function calculateFha(i: FhaInputs): FhaResult {
   const blank = (errorMsg: string): FhaResult => ({
     valid: false,
     errorMsg,
@@ -101,24 +95,24 @@ function calculateFha(i: FhaInputs): FhaResult {
   const nums = [i.price, i.downPct, i.rate, i.termYears, i.upfrontMipPct, i.annualMipPct, i.propertyTaxPct, i.homeInsAnnual, i.hoaMonthly, i.decimals];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every field.");
   if (i.price < 50000 || i.price > 3000000) return blank("Home price should be between $50,000 and $3,000,000.");
-  if (i.downPct < 3.5 || i.downPct > 100) return blank("FHA down payments start at 3.5% — enter 3.5 or more.");
-  if (i.rate <= 0 || i.rate > 20) return blank("Rate should be between 0.1% and 20%.");
-  if (i.termYears < 5 || i.termYears > 40) return blank("Term should be between 5 and 40 years.");
+  if (i.downPct < 3.5 || i.downPct >= 100) return blank("FHA down payments start at 3.5% — enter at least 3.5 and less than 100.");
+  if (i.rate < 0 || i.rate > 20) return blank("Rate should be between 0% and 20%.");
+  if (!Number.isInteger(i.termYears) || i.termYears < 5 || i.termYears > 30) return blank("Term should be between 5 and 30 whole years.");
   if (i.upfrontMipPct < 0 || i.upfrontMipPct > 5) return blank("Upfront MIP should be between 0% and 5%.");
   if (i.annualMipPct < 0 || i.annualMipPct > 2) return blank("Annual MIP should be between 0% and 2%.");
   if (i.propertyTaxPct < 0 || i.propertyTaxPct > 5) return blank("Property tax rate should be between 0% and 5%.");
-  if (i.homeInsAnnual < 0 || i.hoaMonthly < 0) return blank("Insurance and HOA costs cannot be negative.");
+  if (i.homeInsAnnual < 0 || i.homeInsAnnual > 3e6 || i.hoaMonthly < 0 || i.hoaMonthly > 3e6) return blank("Insurance and HOA costs cannot be negative.");
 
+  if (!DECIMAL_OPTIONS.some(option => Number(option.value) === i.decimals)) return blank("Choose a display precision.");
   const months = Math.round(i.termYears * 12);
   const downPayment = i.price * (i.downPct / 100);
   const baseLoan = i.price - downPayment;
-  const upfrontMip = baseLoan * (i.upfrontMipPct / 100);
+  const upfrontMip = Math.floor(baseLoan * i.upfrontMipPct + 1e-8) / 100;
   const totalLoan = baseLoan + upfrontMip;
 
-  const monthlyPI = paymentFor(totalLoan, i.rate, months);
-  // Annual MIP is charged on the average outstanding balance; the standard
-  // first-year approximation applies it to the base loan amount.
-  const monthlyMip = baseLoan * (i.annualMipPct / 100) / 12;
+  const monthlyPI = pmt(totalLoan, i.rate, i.termYears);
+  const premiums = schedulePremiums(totalLoan, i.rate, months, i.annualMipPct, upfrontMip / baseLoan);
+  const monthlyMip = premiums[0] ?? 0;
   const monthlyTaxes = i.price * (i.propertyTaxPct / 100) / 12;
   const monthlyIns = i.homeInsAnnual / 12;
   const monthlyTotal = monthlyPI + monthlyMip + monthlyTaxes + monthlyIns + i.hoaMonthly;
@@ -126,12 +120,12 @@ function calculateFha(i: FhaInputs): FhaResult {
   // With less than 10% down, annual MIP runs for the life of the loan; with 10%
   // or more down it ends after 132 months (11 years) of mortgage insurance.
   const mipEndsMonth = i.downPct >= 10 ? Math.min(132, months) : months;
-  const totalMipPaid = monthlyMip * mipEndsMonth;
+  const totalMipPaid = premiums.slice(0, mipEndsMonth / 12).reduce((sum, premium) => sum + premium * 12, 0);
   const paymentAfterMipEnds = monthlyTotal - monthlyMip;
 
-  const totalInterest = monthlyPI * months - totalLoan;
-  const totalCost = downPayment + upfrontMip + monthlyTotal * months - monthlyMip * Math.max(0, months - mipEndsMonth);
-  const ltvAtClose = (totalLoan / i.price) * 100;
+  const totalInterest = interestPaid(amortize(totalLoan, i.rate, i.termYears));
+  const totalCost = downPayment + totalLoan + totalInterest + (monthlyTaxes + monthlyIns + i.hoaMonthly) * months + totalMipPaid;
+  const ltvAtClose = (baseLoan / i.price) * 100;
 
   const d = Math.max(0, Math.min(2, i.decimals));
   const breakdown = [
@@ -148,12 +142,12 @@ function calculateFha(i: FhaInputs): FhaResult {
     ...(i.hoaMonthly > 0 ? [{ label: "HOA dues", value: money(i.hoaMonthly, 2) }] : []),
     { label: "Total monthly payment", value: money(monthlyTotal, 2), highlight: true },
     {
-      label: i.downPct >= 10 ? "MIP ends after 11 years (10%+ down)" : "MIP runs for the life of the loan (under 10% down)",
-      value: i.downPct >= 10 ? `${money(paymentAfterMipEnds, 2)}/mo from month ${fmt(mipEndsMonth + 1, 0)}` : `paid all ${fmt(months, 0)} months`,
+      label: mipEndsMonth < months ? "MIP ends after 11 years (10%+ down)" : "MIP through scheduled payoff",
+      value: mipEndsMonth < months ? `${money(paymentAfterMipEnds, 2)}/mo from month ${fmt(mipEndsMonth + 1, 0)}` : `paid all ${fmt(months, 0)} months`,
     },
     { label: `MIP paid over the loan (${fmt(mipEndsMonth, 0)} months)`, value: money(totalMipPaid, d) },
     { label: "Total interest over the term", value: money(totalInterest, d), highlight: true },
-    { label: "Total cost of the home", value: money(totalCost, d), highlight: true },
+    { label: "Modeled total housing payments", value: money(totalCost, d), highlight: true },
   ];
 
   return {
@@ -302,16 +296,16 @@ export default function FhaLoanCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): FhaInputs => ({
-    price: parseFloat(price) || 0,
-    downPct: parseFloat(downPct) || 0,
-    rate: parseFloat(rate) || 0,
-    termYears: parseFloat(termYears) || 0,
-    upfrontMipPct: parseFloat(upfrontMipPct) || 0,
-    annualMipPct: parseFloat(annualMipPct) || 0,
-    propertyTaxPct: parseFloat(propertyTaxPct) || 0,
-    homeInsAnnual: parseFloat(homeInsAnnual) || 0,
-    hoaMonthly: parseFloat(hoaMonthly) || 0,
-    decimals: parseFloat(decimals),
+    price: readCalculatorNumber(price),
+    downPct: readCalculatorNumber(downPct),
+    rate: readCalculatorNumber(rate),
+    termYears: readCalculatorNumber(termYears),
+    upfrontMipPct: readCalculatorNumber(upfrontMipPct),
+    annualMipPct: readCalculatorNumber(annualMipPct),
+    propertyTaxPct: readCalculatorNumber(propertyTaxPct),
+    homeInsAnnual: readCalculatorNumber(homeInsAnnual),
+    hoaMonthly: readCalculatorNumber(hoaMonthly),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<FhaInputs>(() => DEFAULTS);
@@ -334,64 +328,35 @@ export default function FhaLoanCalculator() {
     setHomeInsAnnual(String(DEFAULTS.homeInsAnnual));
     setHoaMonthly(String(DEFAULTS.hoaMonthly));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateFha(DEFAULTS));
   };
 
-  const priceNum = parseFloat(price);
-  const downNum = parseFloat(downPct);
-  const rateNum = parseFloat(rate);
+  const priceNum = readCalculatorNumber(price);
+  const downNum = readCalculatorNumber(downPct);
+  const rateNum = readCalculatorNumber(rate);
 
   const errors = {
     price: !Number.isFinite(priceNum) || priceNum < 50000 ? "Enter $50,000 or more" : "",
-    downPct: !Number.isFinite(downNum) || downNum < 3.5 ? "FHA minimum is 3.5%" : "",
-    rate: !Number.isFinite(rateNum) || rateNum <= 0 || rateNum > 20 ? "Enter 0.1–20%" : "",
+    downPct: !Number.isFinite(downNum) || downNum < 3.5 || downNum >= 100 ? "Enter at least 3.5% and less than 100%" : "",
+    rate: !Number.isFinite(rateNum) || rateNum < 0 || rateNum > 20 ? "Enter 0–20%" : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
   const d = Math.max(0, Math.min(2, calcInputs.decimals || 0));
 
-  const faqs = [
-    {
-      question: "What is an FHA loan?",
-      answer:
-        "An FHA loan is a mortgage insured by the Federal Housing Administration, a government agency. It exists to widen access to homeownership: qualified borrowers can put down as little as 3.5% and credit standards are more forgiving than conventional loans, with scores from 580 typically accepted at that down payment level. The insurance that protects the lender is paid by the borrower as MIP — an upfront premium rolled into the loan and an annual premium paid monthly.",
-    },
-    {
-      question: "What are the two FHA insurance premiums?",
-      answer:
-        "The Upfront MIP is 1.75% of the base loan, charged at closing and almost always financed rather than paid in cash — so a $337,750 base loan adds about $5,911 to the balance. The Annual MIP is charged yearly on the outstanding balance and collected in twelve monthly installments; the standard rate is 0.55% for typical down payments. Unlike conventional PMI, which cancels automatically at 20% equity, FHA annual MIP has its own rules — that difference is what this calculator prices explicitly.",
-    },
-    {
-      question: "Does FHA mortgage insurance ever go away?",
-      answer:
-        "It depends on your down payment. If you put down less than 10%, the annual MIP runs for the entire life of the loan and the only way out is to refinance into a conventional loan once you have enough equity. If you put down 10% or more, the annual MIP ends after 11 years of mortgage insurance payments. The calculator applies that rule automatically: watch the MIP line in the breakdown table as you move the down payment across the 10% threshold.",
-    },
-    {
-      question: "How does an FHA loan compare to a conventional loan?",
-      answer:
-        "FHA wins on accessibility — a 3.5% down payment and softer credit requirements — but usually loses on cost for strong borrowers, because the annual MIP never falls off automatically with a small down payment and the upfront premium inflates the balance from day one. A conventional loan at 5% down with PMI is often cheaper within a few years, once PMI cancels and the FHA MIP keeps running. The honest test is to price both on the same home: the FHA total cost includes insurance the conventional comparison sheds after cancellation.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Finance", href: "/calculator#finance" },
-          { label: "FHA Loan Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">FHA Loan Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Home & Down Payment">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="price"
                   label="Home Price"
@@ -424,7 +389,7 @@ export default function FhaLoanCalculator() {
             </SubSection>
 
             <SubSection title="Loan Terms">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="rate"
                   label="Interest Rate"
@@ -463,7 +428,7 @@ export default function FhaLoanCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="FHA Insurance Premiums">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="ufmip"
                         label="Upfront MIP"
@@ -493,7 +458,7 @@ export default function FhaLoanCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Escrow & Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="tax"
                         label="Property Tax"
@@ -519,7 +484,7 @@ export default function FhaLoanCalculator() {
                         tooltip="Annual homeowners insurance premium."
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                       <CompactInput
                         id="hoa"
                         label="HOA Dues"
@@ -608,6 +573,7 @@ export default function FhaLoanCalculator() {
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`First-year monthly total: ${money(results.monthlyTotal, 2)}; financed amount: ${money(results.totalLoan, 2)}; annual premium payments: ${results.mipEndsMonth} months`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -676,7 +642,7 @@ export default function FhaLoanCalculator() {
                   <span className="text-base font-bold text-foreground">{results.valid ? money(results.totalInterest, d) : "—"}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Total cost of the home</span>
+                  <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Modeled total housing payments</span>
                   <span className="text-base font-bold text-foreground">{results.valid ? money(results.totalCost, d) : "—"}</span>
                 </div>
               </div>
@@ -691,63 +657,7 @@ export default function FhaLoanCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is an FHA Loan Calculator?</h2>
-            <p>
-              An FHA loan calculator estimates the true monthly payment and total cost of a mortgage insured by the Federal Housing
-              Administration. It exists to answer the question ordinary payment calculators get wrong: an FHA loan carries two insurance
-              premiums that a conventional quote does not — an upfront premium financed into the loan balance, and an annual premium
-              collected monthly — and ignoring either one understates the payment by a meaningful margin on exactly the loan FHA buyers
-              actually take.
-            </p>
-            <p>
-              The calculator prices the whole structure: base loan after the down payment, the upfront MIP rolled in, principal and
-              interest on that larger balance, monthly MIP, property taxes, homeowners insurance and HOA dues. The result is the payment a
-              lender will actually collect, not the payment an advertisement implies.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The base loan is the home price minus the down payment — 3.5% minimum for qualified borrowers. The upfront MIP, currently
-              1.75% of that base loan, is added to the balance rather than paid in cash, so on a $337,750 base loan the amount financed
-              becomes roughly $343,660 and every month of interest is charged on the larger figure. Principal and interest follow from the
-              standard amortising formula on that total.
-            </p>
-            <p>
-              The annual MIP is charged on the outstanding balance and collected monthly; this calculator uses the standard first-year
-              approximation of applying it to the base loan amount. The rule that matters most is tenure: with less than 10% down, annual
-              MIP runs for the life of the loan, while 10% or more down ends it after eleven years. The calculator applies that rule
-              automatically, so moving the down payment across the 10% line visibly changes both the total MIP paid and the payment that
-              remains after it ends. Property taxes, insurance and HOA dues are annualised into the monthly figure the same way a lender's
-              escrow analysis would.
-            </p>
-            <p>
-              Total interest is the P&I payment across the term minus the amount financed; the total cost of the home adds the down
-              payment, the upfront premium and every monthly payment including MIP. Because the financed MIP compounds for thirty years,
-              the gap between base loan and total cost is where FHA loans quietly get expensive — a $5,900 premium becomes more than
-              twice that by payoff.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the total monthly payment with every component itemised beneath it — P&I, MIP, taxes, insurance and HOA.
-              The three-stat bar carries the total loan amount including the financed premium, the monthly MIP, and total interest over
-              the term. The breakdown table walks from price to total cost and flags the MIP tenure rule that applies to your down
-              payment, and the summary panel lists the premium, base and total loan figures side by side.
-            </p>
-            <p>
-              Two comparisons are worth making before you sign. First, price the same home at 5% conventional with PMI: PMI cancels at
-              20 to 22% equity while FHA MIP with a small down payment never does, so the conventional loan usually wins for strong-credit
-              borrowers within a few years. Second, check the effect of stretching to 10% down — the MIP end-date rule can be worth five
-              figures over the loan, which is often a better use of savings than a larger emergency fund earning 4%. FHA loans are a
-              genuine tool for buyers who need the low barrier; the calculator's job is to show what that barrier actually costs.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/fha-loan-calculator" />
-          <PopularCalculators exclude="/calculator/fha-loan-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/fha-loan-calculator" />
       </div>
     </>
   );

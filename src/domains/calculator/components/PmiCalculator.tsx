@@ -2,11 +2,10 @@
 import React, { useState, useRef } from "react";
 import { ChevronDown, RotateCcw, Printer, Calculator, ChevronUp } from "lucide-react";
 import { PieChart as RPie, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
-import { calculatePmi, MONTHS, type PmiInputs, type LoanType, type PaymentFreq, type DpMode, type PmiMode } from "./pmiLogic";
+import { calculatePmi, getPmiInputError, MONTHS, type PmiInputs, type LoanType, type PaymentFreq, type DpMode, type PmiMode } from "./pmiLogic";
 import { PmiLtvChart } from "./PmiLtvChart";
 import { PmiAmortizationTable } from "./PmiAmortizationTable";
 
@@ -80,7 +79,6 @@ const PmiCalculator = () => {
   const [dpAmt, setDpAmt] = useState("40000");
   const [interestRate, setInterestRate] = useState("6.5");
   const [loanTerm, setLoanTerm] = useState("30");
-  const [creditScore, setCreditScore] = useState("720");
   const [loanType, setLoanType] = useState<LoanType>("conventional");
   const [propertyUse, setPropertyUse] = useState("primary");
   const [startMonth, setStartMonth] = useState(MONTHS[now.getMonth()]);
@@ -98,6 +96,8 @@ const PmiCalculator = () => {
   const [fhaMipMode, setFhaMipMode] = useState<PmiMode>("auto");
   const [manualFhaMipRate, setManualFhaMipRate] = useState("0.85");
   const [vaFundingFeeRate, setVaFundingFeeRate] = useState("2.15");
+  const [usdaUpfrontRate, setUsdaUpfrontRate] = useState("1");
+  const [usdaAnnualRate, setUsdaAnnualRate] = useState("0.35");
   const [appreciationRate, setAppreciationRate] = useState("0");
   const [cancelEarlyExtra, setCancelEarlyExtra] = useState("0");
   const [showCancelEarly, setShowCancelEarly] = useState(false);
@@ -108,33 +108,34 @@ const PmiCalculator = () => {
   const printRef = useRef<HTMLDivElement>(null);
 
   const getInputs = (): PmiInputs => ({
-    homeValue: parseFloat(homeValue) || 0,
-    dpMode, dpPct: parseFloat(dpPct) || 0, dpAmt: parseFloat(dpAmt) || 0,
-    interestRate: parseFloat(interestRate) || 0,
-    loanTerm: isCustomTerm ? (parseFloat(customTerm) || 1) : (parseFloat(loanTerm) || 30),
-    creditScore: parseInt(creditScore) || 720,
+    homeValue: readCalculatorNumber(homeValue),
+    dpMode, dpPct: readCalculatorNumber(dpPct), dpAmt: readCalculatorNumber(dpAmt),
+    interestRate: readCalculatorNumber(interestRate),
+    loanTerm: readCalculatorNumber(isCustomTerm ? customTerm : loanTerm),
     loanType, propertyUse, startMonth, startYear,
-    paymentFreq, pmiMode, manualPmiRate: parseFloat(manualPmiRate) || 0,
-    propertyTax: parseFloat(propertyTax) || 0,
-    homeInsurance: parseFloat(homeInsurance) || 0,
-    hoaFee: parseFloat(hoaFee) || 0,
-    extraMonthly: parseFloat(extraMonthly) || 0,
-    oneTimeExtra: parseFloat(oneTimeExtra) || 0,
-    annualExtra: parseFloat(annualExtra) || 0,
-    fhaMipMode, manualFhaMipRate: parseFloat(manualFhaMipRate) || 0,
-    vaFundingFeeRate: parseFloat(vaFundingFeeRate) || 0,
-    appreciationRate: parseFloat(appreciationRate) || 0,
+    paymentFreq, pmiMode, manualPmiRate: readCalculatorNumber(manualPmiRate),
+    propertyTax: readCalculatorNumber(propertyTax),
+    homeInsurance: readCalculatorNumber(homeInsurance),
+    hoaFee: readCalculatorNumber(hoaFee),
+    extraMonthly: readCalculatorNumber(extraMonthly),
+    oneTimeExtra: readCalculatorNumber(oneTimeExtra),
+    annualExtra: readCalculatorNumber(annualExtra),
+    fhaMipMode, manualFhaMipRate: readCalculatorNumber(manualFhaMipRate),
+    vaFundingFeeRate: readCalculatorNumber(vaFundingFeeRate),
+    usdaUpfrontRate: readCalculatorNumber(usdaUpfrontRate),
+    usdaAnnualRate: readCalculatorNumber(usdaAnnualRate),
+    appreciationRate: readCalculatorNumber(appreciationRate),
   });
 
   const defaultInputs: PmiInputs = {
     homeValue: 400000, dpMode: "percent", dpPct: 10, dpAmt: 40000,
-    interestRate: 6.5, loanTerm: 30, creditScore: 720, loanType: "conventional",
+    interestRate: 6.5, loanTerm: 30, loanType: "conventional",
     propertyUse: "primary", startMonth: MONTHS[now.getMonth()], startYear: String(now.getFullYear()),
-    paymentFreq: "monthly", pmiMode: "auto", manualPmiRate: 0,
+    paymentFreq: "monthly", pmiMode: "auto", manualPmiRate: 0.5,
     propertyTax: 3600, homeInsurance: 1200, hoaFee: 0,
     extraMonthly: 0, oneTimeExtra: 0, annualExtra: 0,
     fhaMipMode: "auto", manualFhaMipRate: 0, vaFundingFeeRate: 2.15,
-    appreciationRate: 0,
+    usdaUpfrontRate: 1, usdaAnnualRate: 0.35, appreciationRate: 0,
   };
 
   const [results, setResults] = useState(() => calculatePmi(defaultInputs));
@@ -159,14 +160,16 @@ const PmiCalculator = () => {
 
   const reset = () => {
     setHomeValue("400000"); setDpMode("percent"); setDpPct("10"); setDpAmt("40000");
-    setInterestRate("6.5"); setLoanTerm("30"); setCreditScore("720");
+    setInterestRate("6.5"); setLoanTerm("30");
     setLoanType("conventional"); setPropertyUse("primary");
     setStartMonth(MONTHS[now.getMonth()]); setStartYear(String(now.getFullYear()));
-    setPaymentFreq("monthly"); setPmiMode("auto"); setManualPmiRate("0");
+    setPaymentFreq("monthly"); setPmiMode("auto"); setManualPmiRate("0.5");
     setPropertyTax("3600"); setHomeInsurance("1200"); setHoaFee("0");
     setExtraMonthly("0"); setOneTimeExtra("0"); setAnnualExtra("0");
-    setFhaMipMode("auto"); setManualFhaMipRate("0");
+    setFhaMipMode("auto"); setManualFhaMipRate("0.85");
     setVaFundingFeeRate("2.15"); setAppreciationRate("0");
+    setUsdaUpfrontRate("1"); setUsdaAnnualRate("0.35");
+    setShowAdv(false); setShowCancelEarly(false); setShowDpComparison(false);
     setCancelEarlyExtra("0"); setIsCustomTerm(false); setCustomTerm("17");
     setCalcInputs(defaultInputs);
     setResults(calculatePmi(defaultInputs));
@@ -181,32 +184,10 @@ const PmiCalculator = () => {
   const liveDpAmt = dpMode === "amount" ? (parseFloat(dpAmt) || 0) : liveHv * (parseFloat(dpPct) || 0) / 100;
   const liveLtv = liveHv > 0 ? Math.min(100, Math.max(0, (liveHv - liveDpAmt) / liveHv * 100)) : 100;
   const ltvBadgeColor = liveLtv > 90 ? "bg-red-500" : liveLtv > 80 ? "bg-orange-500" : "bg-emerald-500";
-  const isInvalidDp = liveHv > 0 && liveDpAmt >= liveHv;
   const noPmiNeeded = liveLtv <= 80;
-  const liveDpPct = liveHv > 0 ? (liveDpAmt / liveHv) * 100 : 0;
 
-  // ── Comprehensive inline validation ──────────────────────────────────────
-  const valErrors: Record<string, string> = {};
-  if (!homeValue || liveHv <= 0) valErrors.homeValue = "Home Value is required and must be > 0";
-  if (liveDpAmt <= 0) valErrors.dp = "Down Payment must be > 0";
-  else if (isInvalidDp) valErrors.dp = "Down Payment must be less than Home Value";
-  else if (dpMode === "percent" && (parseFloat(dpPct) || 0) > 100) valErrors.dp = "Down Payment % cannot exceed 100";
-  const ir = parseFloat(interestRate) || 0;
-  if (ir < 0.1 || ir > 99) valErrors.interestRate = "Interest Rate must be between 0.1% and 99%";
-  const creditScoreNum = parseInt(creditScore) || 0;
-  if (!creditScore || creditScoreNum < 300 || creditScoreNum > 850) valErrors.creditScore = "Credit Score must be between 300 and 850";
-  if (liveLtv > 97 && loanType === "conventional") valErrors.dp = "Conventional loans typically require at least 3% down (LTV ≤ 97%)";
-  const sy = parseInt(startYear) || 0;
-  if (sy < 1900 || sy > 2100) valErrors.startYear = "Year must be 1900-2100";
-  const termVal = isCustomTerm ? (parseFloat(customTerm) || 0) : (parseFloat(loanTerm) || 0);
-  if (termVal <= 0) valErrors.loanTerm = "Loan Term must be > 0";
-  if (pmiMode === "manual" && (parseFloat(manualPmiRate) || 0) < 0) valErrors.pmiRate = "PMI Rate must be ≥ 0";
-  if ((parseFloat(extraMonthly) || 0) < 0) valErrors.extraMonthly = "Must be ≥ 0";
-  if ((parseFloat(oneTimeExtra) || 0) < 0) valErrors.oneTimeExtra = "Must be ≥ 0";
-  if ((parseFloat(annualExtra) || 0) < 0) valErrors.annualExtra = "Must be ≥ 0";
-  const apprVal = parseFloat(appreciationRate) || 0;
-  if (apprVal < 0 || apprVal > 20) valErrors.appreciationRate = "Appreciation must be 0–20%";
-  const hasValidationErrors = Object.keys(valErrors).length > 0;
+  const validationError = getPmiInputError(getInputs());
+  const hasValidationErrors = Boolean(validationError);
 
   const ltv = results.ltv;
 
@@ -225,12 +206,12 @@ const PmiCalculator = () => {
   ];
   let pieSumPct = 0;
   const piePcts = pieDataArr.map(item => {
-    if (results.totalMonthly <= 0) return 0;
-    const p = Math.round((item.value / results.totalMonthly) * 1000) / 10;
+    if (results.periodicTotal <= 0) return 0;
+    const p = Math.round((item.value / results.periodicTotal) * 1000) / 10;
     pieSumPct += p;
     return p;
   });
-  if (results.totalMonthly > 0 && pieSumPct !== 100) {
+  if (results.periodicTotal > 0 && pieSumPct !== 100) {
     const diff = Math.round((100 - pieSumPct) * 10) / 10;
     let maxIdx = 0;
     for (let i = 1; i < piePcts.length; i++) {
@@ -241,12 +222,12 @@ const PmiCalculator = () => {
   const pieDataWithPcts = pieDataArr.map((item, i) => ({ ...item, pct: piePcts[i] }));
   const pieData = pieDataWithPcts.filter(d => d.value > 0);
 
-  const termMonths = calcInputs.loanTerm * 12;
+  const termMonths = results.payoffPeriods * freqMult;
   
   type BreakdownRow = { label: string; periodic: number; total: number; highlight?: boolean; isTotal?: boolean; note?: string; };
   
   const breakdown: BreakdownRow[] = [
-    { label: "Principal & Interest", periodic: results.periodicPI, total: results.periodicPI * results.payoffPeriods },
+    { label: "Principal & Interest", periodic: results.periodicPI, total: results.totalPI },
     { label: "Property Tax", periodic: results.periodicTax, total: results.monthlyTax * termMonths },
     { label: "Home Insurance", periodic: results.periodicInsurance, total: results.monthlyInsurance * termMonths },
     { label: calcInputs.loanType === "fha" ? "MIP (Mortgage Ins.)" : calcInputs.loanType === "usda" ? "Guarantee Fee" : "PMI", periodic: results.periodicPmi, total: results.totalPmiCost, highlight: true },
@@ -279,11 +260,10 @@ const PmiCalculator = () => {
           }
         }
       `}</style>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Finance", href: "/calculator#finance" }, { label: "PMI Calculator" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">PMI Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUT PANEL */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
 
@@ -409,18 +389,11 @@ const PmiCalculator = () => {
                     </select>
                   </div>
                 )}
-                {valErrors.loanTerm && <p className="text-[11px] text-red-500 font-medium mt-1">{valErrors.loanTerm}</p>}
               </div>
             </div>
 
             {/* CREDIT SCORE + LOAN TYPE */}
             <div className="grid grid-cols-2 gap-4">
-              <CompactInput
-                id="credit-score"
-                label="Credit Score"
-                value={creditScore}
-                onChange={setCreditScore}
-              />
               <div className="flex flex-col">
                 <label htmlFor="loan-type" className="text-sm font-semibold text-foreground mb-1">
                   Loan Type
@@ -459,7 +432,7 @@ const PmiCalculator = () => {
                   {/* Loan Details */}
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold">Loan Details</div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <div className="flex flex-col">
                         <label htmlFor="property-use" className="text-sm font-semibold text-foreground mb-1">Property Use</label>
                         <div className="relative h-9">
@@ -495,7 +468,7 @@ const PmiCalculator = () => {
                   </div>
 
                   {/* PMI Settings */}
-                  <div>
+                  {loanType === "conventional" && <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold">PMI Settings</div>
                     <div className="grid grid-cols-1 gap-3">
                       <div className="flex flex-col gap-1">
@@ -513,7 +486,7 @@ const PmiCalculator = () => {
                                 pmiMode === "auto" ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground"
                               }`}
                             >
-                              Auto
+                              Example
                             </button>
                             <button
                               type="button"
@@ -541,24 +514,20 @@ const PmiCalculator = () => {
                               <span className="pr-3 pl-1 text-sm text-muted-foreground select-none pointer-events-none shrink-0">%</span>
                             </div>
                           : <div className={`h-9 rounded-md border border-input px-3 flex items-center text-sm font-medium ${noPmiNeeded ? "bg-secondary/20 text-muted-foreground opacity-50" : "bg-secondary/40 text-muted-foreground"}`}>
-                              {noPmiNeeded ? "No PMI Required" : `Auto: ~${results.pmiRate.toFixed(2)}% (based on LTV + credit score)`}
+                              {noPmiNeeded ? "No PMI Required" : "Illustrative rate: 0.50%"}
                             </div>}
-                        {!noPmiNeeded && calcInputs.loanType === "conventional" && results.creditTierLabel && pmiMode !== "manual" && (
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
-                            Tier: <span className="font-semibold text-foreground">{results.creditTierLabel}</span> → Rate: <span className="font-bold text-primary">{results.pmiRate.toFixed(2)}%</span>
-                          </p>
-                        )}
+
                       </div>
                     </div>
-                  </div>
+                  </div>}
 
                   {/* Property Details */}
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold">Property Details</div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput id="property-tax" label="Property Tax (Annual)" value={propertyTax} onChange={setPropertyTax} prefix="$" />
                       <CompactInput id="home-insurance" label="Home Insurance (Annual)" value={homeInsurance} onChange={setHomeInsurance} prefix="$" />
-                      <CompactInput id="hoa-fee" label={`HOA Fee (${paymentFreq === "biweekly" ? "Bi-Weekly" : "Monthly"})`} value={hoaFee} onChange={setHoaFee} prefix="$" />
+                      <CompactInput id="hoa-fee" label="HOA fee (monthly)" value={hoaFee} onChange={setHoaFee} prefix="$" />
                       <CompactInput id="appreciation-rate" label="Home Appreciation" value={appreciationRate} onChange={setAppreciationRate} suffix="%" placeholder="0" />
                     </div>
                   </div>
@@ -566,7 +535,7 @@ const PmiCalculator = () => {
                   {/* Extra Payments */}
                   <div>
                     <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold">Extra Payments</div>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput id="extra-monthly" label={`Extra ${paymentFreq === "biweekly" ? "Bi-Weekly" : "Monthly"}`} value={extraMonthly} onChange={setExtraMonthly} prefix="$" />
                       <CompactInput id="one-time-extra" label="One-Time Extra" value={oneTimeExtra} onChange={setOneTimeExtra} prefix="$" />
                       <CompactInput id="annual-extra" label="Annual Extra" value={annualExtra} onChange={setAnnualExtra} prefix="$" />
@@ -610,17 +579,18 @@ const PmiCalculator = () => {
                     {fhaMipMode === "manual"
                       ? <CompactInput id="fha-mip-rate" label="" value={manualFhaMipRate} onChange={setManualFhaMipRate} suffix="%" />
                       : <div className="h-9 rounded-md border border-input bg-secondary/40 px-3 flex items-center text-sm text-muted-foreground font-medium">
-                          Auto: {results.annualMipRate.toFixed(2)}% (based on LTV + term)
+                          HUD schedule effective March 20, 2023
                         </div>}
                   </div>
                 </div>
               )}
 
               {/* VA SPECIFIC */}
-              {loanType === "va" && showAdv && (
+              {loanType === "va" && (
                 <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 flex flex-col gap-3 mt-1">
                   <p className="text-xs font-bold text-blue-600 uppercase tracking-wider">🎖️ VA-Specific Fields</p>
-                  <CompactInput id="va-funding-fee" label="VA Funding Fee (%)" value={vaFundingFeeRate} onChange={setVaFundingFeeRate} suffix="%" />
+                  <CompactInput id="va-funding-fee" label="VA funding fee rate" value={vaFundingFeeRate} onChange={setVaFundingFeeRate} suffix="%" />
+                  <p className="text-xs text-muted-foreground">Replace the example rate with the one in your Loan Estimate.</p>
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-semibold text-foreground">Fee Financed</span>
                     <span className="font-bold text-blue-600">${fmtInt(results.vaFundingFee)}</span>
@@ -628,38 +598,17 @@ const PmiCalculator = () => {
                 </div>
               )}
 
+              {loanType === "usda" && (
+                <div className="grid gap-3">
+                  <CompactInput id="usda-upfront" label="Quoted USDA upfront fee" value={usdaUpfrontRate} onChange={setUsdaUpfrontRate} suffix="%" />
+                  <CompactInput id="usda-annual" label="Quoted USDA annual fee" value={usdaAnnualRate} onChange={setUsdaAnnualRate} suffix="%" />
+                  <p className="text-xs text-muted-foreground">Use the fees quoted for your application year.</p>
+                </div>
+              )}
+
             {/* BUTTONS */}
             <div className="flex flex-col gap-2.5 mt-2">
-              {hasValidationErrors && (
-                <div className="text-sm text-red-500 font-semibold bg-red-500/10 border border-red-500/20 p-2.5 rounded-md">
-                  ⚠️ Please fix the errors above before calculating.
-                </div>
-              )}
-              {propertyUse === "investment" && liveLtv > 85 && loanType === "conventional" && (
-                <div className="text-sm text-amber-600 font-semibold bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-md">
-                  ⚠️ Investment properties typically cap at 80% or 85% LTV for conventional loans. Consider increasing your down payment.
-                </div>
-              )}
-              {propertyUse === "second" && liveLtv > 90 && loanType === "conventional" && (
-                <div className="text-sm text-amber-600 font-semibold bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-md">
-                  ⚠️ Second homes typically cap at 90% LTV for conventional loans. Consider increasing your down payment.
-                </div>
-              )}
-              {!isInvalidDp && liveLtv > 0 && liveLtv < 95 && liveHv > 0 && (parseFloat(dpMode === "percent" ? dpPct : String((parseFloat(dpAmt)||0)/(liveHv)*100)) < 5) && loanType === "conventional" && (
-                <div className="text-sm text-amber-600 font-semibold bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-md">
-                  ⚠️ Conventional loans below 5% down are uncommon. Consider an FHA loan (as low as 3.5% down).
-                </div>
-              )}
-              {ir > 25 && ir <= 99 && (
-                <div className="text-sm text-amber-600 font-semibold bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-md">
-                  ⚠️ Interest rates above 25% are unusually high for standard mortgages.
-                </div>
-              )}
-              {creditScoreNum > 0 && creditScoreNum < 620 && (
-                <div className="text-sm text-amber-600 font-semibold bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-md">
-                  ⚠️ PMI may not be available for credit scores under 620.
-                </div>
-              )}
+              {validationError && <p className="text-sm font-medium text-destructive" role="alert">{validationError}</p>}
               <div className="flex gap-2.5">
                 <button
                   type="button"
@@ -670,13 +619,6 @@ const PmiCalculator = () => {
                     setCalcInputs(inputs);
                     setResults(calculatePmi(inputs));
                   }}
-                  onKeyDown={e => {
-                    if (e.key === "Enter" && !hasValidationErrors) {
-                      const inputs = getInputs();
-                      setCalcInputs(inputs);
-                      setResults(calculatePmi(inputs));
-                    }
-                  }}
                   className={`flex-1 flex items-center justify-center gap-1.5 rounded-md font-bold h-10 text-base transition-all shadow-sm ${
                     hasValidationErrors ? "bg-muted text-muted-foreground cursor-not-allowed" : "bg-primary hover:bg-primary/95 text-primary-foreground active:scale-[0.98]"
                   }`}
@@ -684,7 +626,7 @@ const PmiCalculator = () => {
                 <button
                   type="button"
                   onClick={reset}
-                  aria-label="Reset"
+                  aria-label="Reset calculator"
                   className="h-10 w-10 rounded-md border border-border bg-background hover:bg-secondary text-muted-foreground transition-colors flex items-center justify-center shrink-0 shadow-sm"
                 >
                   <RotateCcw className="h-4 w-4" />
@@ -725,8 +667,10 @@ const PmiCalculator = () => {
                       <Printer className="h-3.5 w-3.5" /> Print
                     </button>
                   </div>
-                  <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">Estimated {freqLabel} PMI</div>
-                  <div className="text-4xl font-extrabold text-foreground mb-1 tracking-tight">
+                  <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">
+                    Estimated {freqLabel} {calcInputs.loanType === "fha" ? "MIP" : calcInputs.loanType === "usda" ? "guarantee fee" : "PMI"}
+                  </div>
+                  <div className="break-words text-4xl font-extrabold text-foreground mb-1 tracking-tight">
                     ${fmt(results.periodicPmi)}
                   </div>
                   <div className="text-sm text-muted-foreground font-medium">
@@ -735,7 +679,7 @@ const PmiCalculator = () => {
                 </div>
 
                 {/* COMPACT SUMMARY ROW */}
-                <div className="flex items-center justify-between px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
+                <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
                   <div className="flex flex-col">
                     <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Current LTV</span>
                     <span className="font-extrabold text-foreground">{ltv.toFixed(1)}%</span>
@@ -743,12 +687,12 @@ const PmiCalculator = () => {
                   <div className="w-px h-8 bg-border"></div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">{calcInputs.loanType === "fha" ? "MIP Rate" : "PMI Rate"}</span>
-                    <span className="font-extrabold text-foreground">{calcInputs.loanType === "fha" ? results.annualMipRate.toFixed(2) : results.pmiRate.toFixed(2)}%</span>
+                    <span className="font-extrabold text-foreground">{calcInputs.loanType === "fha" || calcInputs.loanType === "usda" ? results.annualMipRate.toFixed(2) : results.pmiRate.toFixed(2)}%</span>
                   </div>
                   <div className="w-px h-8 bg-border"></div>
                   <div className="flex flex-col">
                     <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider" title={calcInputs.loanType === "conventional" ? "Requestable at 80% LTV" : ""}>
-                      {calcInputs.loanType === "fha" ? "MIP Ends" : calcInputs.loanType === "conventional" ? "PMI Ends (80% LTV)" : "PMI Ends"}
+                      {calcInputs.loanType === "fha" ? "MIP Ends" : calcInputs.loanType === "conventional" ? "Projected PMI end" : "Guarantee fee ends"}
                     </span>
                     <span className="font-extrabold text-foreground">{results.pmiCancelDate}</span>
                     {calcInputs.loanType === "conventional" && results.pmiCancelMonth > 0 && (
@@ -766,7 +710,7 @@ const PmiCalculator = () => {
                   <tr className="bg-secondary/40 border-b border-border text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                     <th className="p-2.5 pl-3">Expense Category</th>
                     <th className="p-2.5 text-right w-[110px]">{freqLabel}</th>
-                    <th className="p-2.5 pr-3 text-right w-[120px]">Total over {calcInputs.loanTerm} yrs</th>
+                    <th className="p-2.5 pr-3 text-right w-[120px]">Total through payoff</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/50">
@@ -794,6 +738,11 @@ const PmiCalculator = () => {
               </table>
             </div>
 
+            <CopyCalculatorResult text={`Principal and interest: $${fmt(results.periodicPI)} ${freqSuffix}; insurance or guarantee fee: $${fmt(results.periodicPmi)} ${freqSuffix}; total payment: $${fmt(results.periodicTotal)} ${freqSuffix}`} />
+            {calcInputs.loanType === "usda" && (
+              <p className="text-sm">USDA upfront guarantee fee financed: ${fmt(results.upfrontUsdaFee)}</p>
+            )}
+
             {/* PMI TIMELINE CARD */}
             {results.pmiRequired && (
               <div className="rounded-xl border border-border bg-card p-4 flex flex-col gap-2">
@@ -806,10 +755,9 @@ const PmiCalculator = () => {
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                   {[
                     { label: "Current LTV", value: `${ltv.toFixed(1)}%` },
-                    { label: "PMI Required Until LTV", value: "80%" },
                     { label: "Estimated PMI Cancellation", value: results.pmiCancelDate },
                     { label: "Months of PMI Payments", value: `${results.pmiCancelMonth} months` },
-                    { label: "Total PMI Cost", value: `$${fmtInt(results.totalPmiCost)}` },
+                    { label: "Total recurring mortgage insurance or guarantee fees", value: `$${fmtInt(results.totalPmiCost)}` },
                     { label: `${freqLabel} Savings After PMI`, value: `$${fmt(results.monthlySavingsAfterPmi * freqMult)}${freqSuffix}`, highlight: true },
                   ].map(item => (
                     <div key={item.label} className="flex flex-col">
@@ -835,7 +783,7 @@ const PmiCalculator = () => {
             )}
 
             {/* CANCEL PMI EARLY */}
-            {results.pmiRequired && calcInputs.loanType === "conventional" && (
+            {results.pmiRequired && calcInputs.loanType === "conventional" && calcInputs.propertyUse === "primary" && (
               <div className="rounded-xl border border-border bg-card overflow-hidden">
                 <button
                   type="button"
@@ -851,11 +799,12 @@ const PmiCalculator = () => {
                   <i className={`ti ${showCancelEarly ? "ti-chevron-up" : "ti-chevron-down"}`} style={{ fontSize: 16, color: "#6B7280" }} />
                 </button>
                 {showCancelEarly && (() => {
-                  const earlyExtra = parseFloat(cancelEarlyExtra) || 0;
+                  const earlyExtra = readCalculatorNumber(cancelEarlyExtra);
+                  const earlyValid = Number.isFinite(earlyExtra) && earlyExtra >= 0 && earlyExtra <= 2000;
                   const earlyInputs = { ...calcInputs, extraMonthly: calcInputs.extraMonthly + earlyExtra };
-                  const earlyRes = calculatePmi(earlyInputs);
+                  const earlyRes = earlyValid ? calculatePmi(earlyInputs) : results;
                   const monthsSaved = Math.max(0, results.pmiCancelMonth - earlyRes.pmiCancelMonth);
-                  const pmiSaved = monthsSaved * results.monthlyPmi;
+                  const pmiSaved = Math.max(0, results.totalPmiCost - earlyRes.totalPmiCost);
                   return (
                     <div className="px-4 pb-4 border-t border-border pt-3 flex flex-col gap-3">
                       <div className="flex flex-col gap-1">
@@ -874,9 +823,9 @@ const PmiCalculator = () => {
                             className="w-20 h-8 rounded-md border border-input bg-background px-2 text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                           />
                         </div>
-                        <p className="text-[10px] text-muted-foreground">Results update on Calculate click</p>
+                        {!earlyValid && <p role="alert" className="text-xs text-destructive">Enter an additional payment from $0 to $2,000.</p>}
                       </div>
-                      <div className="grid grid-cols-3 gap-3">
+                      {earlyValid && <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-3">
                         {[
                           { label: "New PMI End", value: earlyRes.pmiCancelDate },
                           { label: "Months Saved", value: `${monthsSaved} mo` },
@@ -887,7 +836,7 @@ const PmiCalculator = () => {
                             <span className="text-sm font-extrabold text-emerald-600">{item.value}</span>
                           </div>
                         ))}
-                      </div>
+                      </div>}
                     </div>
                   );
                 })()}
@@ -909,7 +858,7 @@ const PmiCalculator = () => {
                     </ResponsiveContainer>
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                       <span className="text-[10px] uppercase font-bold text-muted-foreground">Total{freqSuffix}</span>
-                      <span className="text-base font-extrabold text-foreground">${fmtInt(results.totalMonthly * freqMult)}</span>
+                      <span className="text-base font-extrabold text-foreground">${fmtInt(results.periodicTotal)}</span>
                     </div>
                   </div>
                 ) : <div className="w-[160px] h-[160px] flex items-center justify-center text-muted-foreground text-xs">Loading chart...</div>}
@@ -938,7 +887,7 @@ const PmiCalculator = () => {
 
             {/* INTEREST SAVED STATS (From Extra Payments) */}
             {(results.interestSaved > 0 || results.pmiMonthsSaved > 0) && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 {results.interestSaved > 0 && (
                   <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex flex-col">
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Interest Saved</span>
@@ -958,7 +907,7 @@ const PmiCalculator = () => {
 
             {/* INTEREST SAVED STATS (From Frequency) */}
             {(results.interestSavedVsMonthly > 0 || results.payoffMonthsSavedVsMonthly > 0) && (
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 flex flex-col">
                   <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Interest Saved</span>
                   <span className="text-lg font-extrabold text-blue-600">${fmtInt(results.interestSavedVsMonthly)}</span>
@@ -976,7 +925,7 @@ const PmiCalculator = () => {
 
         {/* DOWN PAYMENT COMPARISON */}
         {calcInputs.loanType === "conventional" && calcInputs.homeValue > 0 && (
-          <div className="max-w-[1180px] mt-6">
+          <div className="mt-6">
             <div className="rounded-xl border border-border bg-card overflow-hidden">
               <button
                 type="button"
@@ -1044,7 +993,7 @@ const PmiCalculator = () => {
 
         {/* AMORTIZATION TABLE */}
         {results.amortizationRows.length > 0 && (
-          <div className="max-w-[1180px] mt-4">
+          <div className="mt-4">
             <PmiAmortizationTable
               rows={results.amortizationRows}
               isFha={calcInputs.loanType === "fha"}
@@ -1054,69 +1003,7 @@ const PmiCalculator = () => {
           </div>
         )}
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is Private Mortgage Insurance (PMI)?</h2>
-            <p>Private Mortgage Insurance, commonly known as PMI, is a financial product that protects the lender — not the borrower — in the event of a loan default. It is typically required on conventional mortgage loans when the borrower makes a down payment of less than 20% of the home&apos;s purchase price. While PMI adds to your monthly housing cost, it plays an important role in making homeownership accessible to millions of Americans who cannot yet afford a 20% down payment.</p>
-            <p>PMI essentially allows lenders to take on greater risk by insuring themselves against potential losses. Without PMI, most lenders would require a 20% down payment as a mandatory condition for loan approval. With PMI in place, you can purchase a home with as little as 3% to 5% down — a significant advantage in today&apos;s competitive housing market.</p>
-
-            <h2 className="text-2xl font-bold mb-3">How the PMI Calculator Works</h2>
-            <p>Our PMI calculator uses your loan details to estimate your monthly private mortgage insurance cost and project when that cost will end. The core formula for monthly PMI is straightforward:</p>
-            <p><strong>Monthly PMI = (Loan Amount × Annual PMI Rate) ÷ 12</strong></p>
-            <p>The PMI rate itself is not fixed — it varies based on your Loan-to-Value (LTV) ratio and your credit score. The LTV ratio is calculated as: <strong>LTV = (Loan Amount ÷ Home Value) × 100</strong>. A higher LTV means greater risk to the lender, which translates to a higher PMI rate.</p>
-            <p>The calculator also simulates your amortization schedule month-by-month to determine the exact date your loan balance will fall to 80% of the original home value — the threshold at which you can request PMI cancellation. If you add extra monthly or one-time payments, the simulation automatically accounts for the accelerated principal paydown and adjusts the PMI cancellation date accordingly.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your PMI Results</h2>
-            <p>When you run a calculation, the results panel breaks down your full monthly housing cost into its component parts: principal and interest (P&I), property tax, home insurance, HOA fees, and PMI. This holistic view helps you understand your true out-of-pocket cost beyond just the mortgage payment.</p>
-            <p>The <strong>PMI Timeline</strong> card shows you four critical data points: your current LTV, the date PMI is estimated to cancel, how many months you&apos;ll pay PMI, and your total PMI cost over the life of the insurance period. The <strong>Monthly Savings After PMI</strong> metric is particularly motivating — it shows exactly how much more take-home money you&apos;ll have once PMI drops off your payment.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Key Factors That Affect Your PMI Rate</h2>
-            <p><strong>Loan-to-Value (LTV) Ratio:</strong> This is the single biggest driver of your PMI cost. LTV is the percentage of the home&apos;s value you&apos;re borrowing. A 95% LTV (5% down) will carry a significantly higher PMI rate than a 90% LTV (10% down) or an 85% LTV (15% down). Most PMI providers have distinct pricing tiers at 85%, 90%, 95%, and 97% LTV.</p>
-            <p><strong>Credit Score:</strong> Your FICO credit score is the second largest factor. Borrowers with scores of 760 or above typically qualify for the lowest PMI rates available — often 30–40% lower than borrowers in the 640–679 range. Improving your credit score before applying for a mortgage can meaningfully reduce your PMI cost.</p>
-            <p><strong>Loan Term:</strong> PMI rates are generally higher for 30-year loans compared to 15-year loans, because the longer amortization means your balance declines more slowly in the early years, keeping the lender at risk for a longer period.</p>
-            <p><strong>Property Type &amp; Occupancy:</strong> Investment properties and second homes carry higher PMI rates than primary residences. Lenders view non-owner-occupied properties as higher default risks, and PMI pricing reflects that additional exposure.</p>
-
-            <h2 className="text-2xl font-bold mb-3">FHA MIP vs. Conventional PMI: Key Differences</h2>
-            <p>FHA loans use a system called Mortgage Insurance Premiums (MIP) that works differently from conventional PMI. FHA MIP has two components: an <strong>Upfront MIP</strong> of 1.75% of the loan amount (usually rolled into the loan) and an <strong>Annual MIP</strong> paid monthly, ranging from 0.45% to 0.85% depending on your LTV and loan term.</p>
-            <p>The most critical distinction is cancellation policy. On a conventional loan, PMI automatically cancels once your balance reaches 78% LTV (Homeowners Protection Act). On an FHA loan with a down payment below 10%, MIP lasts for the <em>entire life of the loan</em> — there is no automatic cancellation. For borrowers with 10% or more down on an FHA loan, MIP cancels after 11 years.</p>
-            <p>This difference makes conventional loans with PMI potentially more cost-effective over the long run for buyers who can eventually reach 20% equity, because once PMI drops off, it&apos;s gone entirely. FHA MIP, by contrast, may never go away unless you refinance into a conventional loan.</p>
-            <p><strong>VA and USDA Loans:</strong> Neither VA loans (for eligible veterans and service members) nor USDA loans (for rural homebuyers) require any form of PMI. VA loans charge a one-time funding fee instead, which varies based on service history and down payment amount. USDA loans have an annual guarantee fee that&apos;s much lower than conventional PMI rates.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Practical Examples: PMI in Action</h2>
-            <p><strong>Example 1 — Conventional Loan, 10% Down:</strong> Home value $400,000, loan amount $360,000, LTV 90%, credit score 720. Estimated PMI rate: ~0.85% annually. Monthly PMI: ($360,000 × 0.0085) ÷ 12 = <strong>$255/month</strong>. Based on standard amortization at 6.5%, PMI would cancel after approximately 9.5 years. Total PMI cost: ~$29,070.</p>
-            <p><strong>Example 2 — FHA Loan, 3.5% Down:</strong> Home value $300,000, loan amount $289,500 (after 3.5% down). Upfront MIP: $5,066 (1.75%). Annual MIP rate: 0.85%. Monthly MIP: ~$205. Because the down payment is under 10%, MIP lasts the life of the 30-year loan — total MIP cost: <strong>~$73,800</strong> plus the upfront premium. This dramatically illustrates why reaching 10% down on an FHA loan is so valuable.</p>
-            <p><strong>Example 3 — Accelerated PMI Removal:</strong> Same Conventional Loan as Example 1, but adding $300/month in extra principal payments. PMI cancels after roughly 5.5 years instead of 9.5 years, saving 4 years × 12 months × $255 = <strong>~$12,240</strong> in PMI alone, plus substantial interest savings.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Tips &amp; Best Practices for Managing PMI</h2>
-            <ul>
-              <li><strong>Request cancellation proactively:</strong> Lenders must cancel PMI automatically at 78% LTV, but you can request it at 80% — potentially saving several months of payments.</li>
-              <li><strong>Get a new appraisal:</strong> If your home has appreciated significantly, a new appraisal may show your LTV is already below 80%, allowing PMI removal without extra payments.</li>
-              <li><strong>Make extra principal payments:</strong> Even an extra $100–$200/month can shave years off your PMI timeline. Use the Advanced Options in our calculator to model this scenario.</li>
-              <li><strong>Refinance strategically:</strong> If rates have dropped and your equity has grown, refinancing into a new conventional loan without PMI may be financially beneficial — though you&apos;ll need to factor in closing costs.</li>
-              <li><strong>Consider lender-paid PMI (LPMI):</strong> Some lenders offer to pay the PMI premium in exchange for a slightly higher interest rate. Run both scenarios to see which costs less over your expected holding period.</li>
-              <li><strong>Keep records:</strong> Maintain documentation of your payment history and original home value so you can build a strong case for early PMI cancellation when the time comes.</li>
-            </ul>
-
-            <h2 className="text-2xl font-bold mb-3">What Does Bi-Weekly Payment Mean?</h2>
-            <p>In this calculator, bi-weekly means one payment every 14 days — 26 payments per year. This is equivalent to making 13 full monthly payments per year instead of 12, which reduces your principal faster and can eliminate PMI months earlier than a standard monthly schedule. This differs from semi-monthly (twice per calendar month, 24 payments per year), which does not produce the same interest savings.</p>
-
-            <h2 className="text-2xl font-bold mb-3">The Benefits of Using a PMI Calculator</h2>
-            <p>A PMI calculator gives you a comprehensive, real-time view of one of homeownership&apos;s most misunderstood costs. Instead of being surprised by a higher-than-expected mortgage payment, you can model different down payment amounts, loan types, and payment strategies <em>before</em> you commit. This empowers you to make smarter decisions — whether that means saving a little longer to hit 20% down, choosing a conventional loan over FHA, or structuring extra payments to eliminate PMI as quickly as possible.</p>
-            <p>Use this tool alongside our <a href="/calculator/home-loan-calculator">Home Loan Calculator</a> for a complete view of your monthly housing costs, and our <a href="/calculator/housing-ratio-calculator">Housing Ratio Calculator</a> to determine how much house fits your budget before factoring in PMI.</p>
-          </section>
-          <FAQSection faqs={[
-            { question: "What is PMI and why is it required?", answer: "Private Mortgage Insurance (PMI) protects the lender if you default on your loan. It is required on conventional loans when your down payment is less than 20% of the home's purchase price, since lower equity represents higher risk to the lender." },
-            { question: "How is my monthly PMI payment calculated?", answer: "Monthly PMI = (Loan Amount × Annual PMI Rate) ÷ 12. For example, a $320,000 loan with a 0.85% PMI rate results in ($320,000 × 0.0085) ÷ 12 = $226.67/month. The annual rate is determined by your LTV ratio and credit score." },
-            { question: "When can I remove PMI from my mortgage?", answer: "On conventional loans, you can request PMI cancellation once your balance reaches 80% of the original home value. Lenders must automatically cancel it at 78% LTV under the Homeowners Protection Act. You can accelerate this by making extra principal payments or requesting a new appraisal if your home has appreciated." },
-            { question: "What is the difference between PMI and FHA MIP?", answer: "PMI is for conventional loans and cancels automatically at 78% LTV. FHA MIP is for FHA-backed loans and includes an upfront fee (1.75%) plus annual premiums. If your FHA down payment is under 10%, MIP lasts the life of the loan — unlike conventional PMI which eventually goes away." },
-            { question: "Do VA and USDA loans require PMI?", answer: "No. VA loans (for eligible veterans) and USDA loans (for rural homebuyers) do not require PMI. VA loans charge a one-time funding fee instead, and USDA loans charge a small annual guarantee fee — both typically lower than conventional PMI rates." },
-            { question: "How do extra payments affect my PMI timeline?", answer: "Extra payments reduce your principal balance faster, helping you reach 80% LTV sooner. Even an extra $100–$200/month can cut years off your PMI period. Use the Advanced Options section in our calculator to model different extra payment scenarios and see the exact savings." },
-            { question: "When should I choose a conventional loan over FHA to minimize mortgage insurance costs?", answer: "If you have a credit score above 680 and can put at least 10% down, a conventional loan with PMI is usually cheaper long-term because PMI cancels once you reach 20% equity. FHA MIP with less than 10% down lasts the life of the loan, making it significantly more expensive over 30 years." },
-            { question: "What credit score gives me the best PMI rate?", answer: "Borrowers with credit scores of 760 or above qualify for the lowest PMI rates — often 30–40% lower than borrowers in the 640–679 range. Improving your credit score before applying can meaningfully reduce your monthly PMI cost. Our calculator automatically adjusts the estimated PMI rate based on the credit score you enter." },
-          ]} pageUrl="https://racira.com/calculator/pmi-calculator" />
-          <PopularCalculators exclude="/calculator/pmi-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/pmi-calculator" />
       </div>
     </>
   );

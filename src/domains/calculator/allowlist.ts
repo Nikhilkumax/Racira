@@ -1,32 +1,20 @@
 /**
  * Allowlist of calculator slugs that remain publicly visible after demotion.
- * Keep list source: audit/FinalCalculatorlist01.txt (filtered to live, non-dose,
- * non-duplicate tools; pediatric-sofa-score-calculator also hidden -> 117 total).
- *
- * To preview hidden live calculators in local development only:
- *   SHOW_HIDDEN_CALCULATORS=true npm run dev
- * This flag has NO effect in production builds (NODE_ENV === "production").
+ * Only public calculators belong here. Dosing tools require expert verification.
  */
 export const CALCULATOR_ALLOWLIST: readonly string[] = [
-  "egg-quality-age-calculator",
   "metered-billing-cost-calculator",
   "repunit-length-calculator",
   "kaizen-event-savings-calculator",
   "sird-epidemic-model-calculator",
   "data-size-converter",
   "critical-density-of-universe-calculator",
-  "solder-joint-reliability-calculator",
-  "parrot-calorie-calculator",
-  "impact-crater-diameter-estimator",
   "ddp-vs-exw-cost-comparison-calculator",
   "calorie-calculator",
-  "trade-in-value-calculator",
   "hours-calculator",
   "gpa-calculator",
-  "shipping-insurance-cost-calculator",
   "pmi-calculator",
   "cycling-calories-calculator",
-  "aws-s3-cost-calculator",
   "basketball-shooting-percentage-calculator",
   "returns-processing-cost-calculator",
   "rv-loan-payment-calculator",
@@ -37,19 +25,14 @@ export const CALCULATOR_ALLOWLIST: readonly string[] = [
   "alternator-output-calculator",
   "fha-loan-calculator",
   "cost-per-mile-calculator",
-  "car-performance060-calculator",
-  "radiator-size-calculator",
   "wetland-mitigation-ratio-calculator",
-  "vehicle-reliability-score-calculator",
   "championship-points-calculator",
   "function-point-calculator",
-  "mechanical-seal-pressure-calculator",
   "angel-investment-return-calculator",
   "ssd-tbw-calculator",
   "break-bulk-cargo-cost-calculator",
   "soccer-goals-per-game-calculator",
   "sale-leaseback-value-calculator",
-  "histamine-intolerance-load-calculator",
   "gymnastics-difficulty-score-calculator",
   "car-registration-fee-calculator",
   "plan529-calculator",
@@ -130,21 +113,8 @@ export const CALCULATOR_ALLOWLIST: readonly string[] = [
 export const CALCULATOR_ALLOWLIST_SET = new Set<string>(CALCULATOR_ALLOWLIST);
 
 /**
- * True only in local development (never in production) when
- * SHOW_HIDDEN_CALCULATORS=true is set.
- */
-export function isShowHiddenCalculatorsEnabled(): boolean {
-  return (
-    process.env.NODE_ENV !== "production" &&
-    process.env.SHOW_HIDDEN_CALCULATORS === "true"
-  );
-}
-
-/**
  * Returns true if the given calculator slug is allowed to be visible.
  */
 export function isCalculatorAllowed(slug: string | undefined | null): boolean {
-  if (!slug) return false;
-  if (isShowHiddenCalculatorsEnabled()) return true;
-  return CALCULATOR_ALLOWLIST_SET.has(slug);
+  return slug != null && CALCULATOR_ALLOWLIST_SET.has(slug);
 }

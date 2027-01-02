@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -22,11 +21,11 @@ interface BreakBulkInputs {
   documentationFee: number;
   cargoValue: number;
   insurancePct: number;
-  containerAlternative: number;
+  containerAlternative: number | null;
   decimals: number;
 }
 
-const DEFAULTS: BreakBulkInputs = {
+export const DEFAULTS: BreakBulkInputs = {
   weightT: 250,
   volumeCbm: 400,
   stevedorePerT: 18,
@@ -73,13 +72,13 @@ interface CostResult {
   freightTonnes: number;
   perFreightTonne: number;
   density: number;
-  vsContainer: number;
+  vsContainer: number | null;
   verdict: string;
   verdictColor: string;
   breakdown: BreakdownRow[];
 }
 
-function calculateBreakBulk(input: BreakBulkInputs): CostResult {
+export function calculateBreakBulk(input: BreakBulkInputs): CostResult {
   const blank = (errorMsg: string): CostResult => ({
     valid: false,
     errorMsg,
@@ -97,7 +96,7 @@ function calculateBreakBulk(input: BreakBulkInputs): CostResult {
     freightTonnes: 0,
     perFreightTonne: 0,
     density: 0,
-    vsContainer: 0,
+    vsContainer: null,
     verdict: "",
     verdictColor: "text-muted-foreground",
     breakdown: [],
@@ -118,14 +117,15 @@ function calculateBreakBulk(input: BreakBulkInputs): CostResult {
     input.documentationFee,
     input.cargoValue,
     input.insurancePct,
-    input.containerAlternative,
+    input.containerAlternative ?? 0,
     input.decimals,
   ];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every field to total the cargo cost.");
-  if (input.weightT <= 0) return blank("Cargo weight must be greater than zero.");
-  if (input.volumeCbm <= 0) return blank("Cargo volume must be greater than zero.");
-  if (input.storageDays < 0) return blank("Storage days cannot be negative.");
-  if (input.trucks < 0) return blank("Truck count cannot be negative.");
+  if (nums.some(value => value > 1e9)) return blank("Keep inputs at or below one billion.");
+  if (input.weightT < 0.000001) return blank("Cargo weight must be greater than zero.");
+  if (input.volumeCbm < 0.000001) return blank("Cargo volume must be greater than zero.");
+  if (!Number.isInteger(input.storageDays) || input.storageDays < 0) return blank("Use a whole number of billed storage days, zero or more.");
+  if (!Number.isInteger(input.trucks) || input.trucks < 0) return blank("Use a whole number of trucks, zero or more.");
   if (input.distanceKm < 0) return blank("Distance cannot be negative.");
   if (input.cargoValue < 0) return blank("Cargo value cannot be negative.");
   if (input.insurancePct < 0 || input.insurancePct > 100) return blank("Insurance rate should be between 0% and 100%.");
@@ -137,11 +137,12 @@ function calculateBreakBulk(input: BreakBulkInputs): CostResult {
     input.storagePerTDay,
     input.haulagePerKm,
     input.documentationFee,
-    input.containerAlternative,
+    input.containerAlternative ?? 0,
   ];
   if (negatives.some((v) => v < 0)) return blank("Rates and charges cannot be negative.");
 
-  const d = Math.max(0, Math.min(2, input.decimals));
+  if (!Number.isInteger(input.decimals) || input.decimals < 0 || input.decimals > 2) return blank("Choose zero, one or two decimal places.");
+  const d = input.decimals;
   const stevedoring = input.weightT * input.stevedorePerT;
   const handling = input.volumeCbm * input.handlingPerCbm;
   const lashing = input.weightT * input.lashingPerT;
@@ -152,6 +153,7 @@ function calculateBreakBulk(input: BreakBulkInputs): CostResult {
   const documentation = input.documentationFee;
 
   const total = stevedoring + handling + lashing + storage + inland + insurance + portDues + documentation;
+  if (total > 1e12) return blank("The modeled charges exceed $1 trillion. Review the rates and unit quantities.");
   const perTonne = total / input.weightT;
   const perCbm = total / input.volumeCbm;
   const density = input.weightT / input.volumeCbm;
@@ -160,12 +162,15 @@ function calculateBreakBulk(input: BreakBulkInputs): CostResult {
   const freightTonnes = Math.max(input.weightT, input.volumeCbm);
   const perFreightTonne = total / freightTonnes;
 
-  const vsContainer = total - input.containerAlternative;
+  const vsContainer = input.containerAlternative === null ? null
+    : (Math.round(total * 100) - Math.round(input.containerAlternative * 100)) / 100;
   const verdict =
-    vsContainer <= 0
-      ? `Break-bulk is ${money(Math.abs(vsContainer), d)} cheaper than the container option`
-      : `Break-bulk costs ${money(vsContainer, d)} more than the container option`;
-  const verdictColor = vsContainer <= 0 ? "text-emerald-600" : "text-orange-600";
+    vsContainer === null ? "Enter a comparable quote for a cost difference."
+    : vsContainer === 0 ? "Both estimates have the same cost to the nearest cent" : vsContainer < 0
+      ? `Break-bulk is ${money(Math.abs(vsContainer), 2)} cheaper than the container option`
+      : `Break-bulk costs ${money(vsContainer, 2)} more than the container option`;
+  const verdictColor = vsContainer === null || vsContainer === 0 ? "text-foreground"
+    : vsContainer < 0 ? "text-emerald-600" : "text-orange-600";
 
   const breakdown: BreakdownRow[] = [
     { label: `Stevedoring · ${fmt(input.weightT, 0)} t at ${money(input.stevedorePerT, 2)}/t`, value: money(stevedoring, d) },
@@ -297,22 +302,22 @@ export default function BreakBulkCargoCostCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): BreakBulkInputs => ({
-    weightT: parseFloat(weightT) || 0,
-    volumeCbm: parseFloat(volumeCbm) || 0,
-    stevedorePerT: parseFloat(stevedorePerT) || 0,
-    storageDays: parseFloat(storageDays) || 0,
-    handlingPerCbm: parseFloat(handlingPerCbm) || 0,
-    portDues: parseFloat(portDues) || 0,
-    lashingPerT: parseFloat(lashingPerT) || 0,
-    storagePerTDay: parseFloat(storagePerTDay) || 0,
-    haulagePerKm: parseFloat(haulagePerKm) || 0,
-    distanceKm: parseFloat(distanceKm) || 0,
-    trucks: parseFloat(trucks) || 0,
-    documentationFee: parseFloat(documentationFee) || 0,
-    cargoValue: parseFloat(cargoValue) || 0,
-    insurancePct: parseFloat(insurancePct),
-    containerAlternative: parseFloat(containerAlternative) || 0,
-    decimals: parseFloat(decimals),
+    weightT: readCalculatorNumber(weightT),
+    volumeCbm: readCalculatorNumber(volumeCbm),
+    stevedorePerT: readCalculatorNumber(stevedorePerT),
+    storageDays: readCalculatorNumber(storageDays),
+    handlingPerCbm: readCalculatorNumber(handlingPerCbm),
+    portDues: readCalculatorNumber(portDues),
+    lashingPerT: readCalculatorNumber(lashingPerT),
+    storagePerTDay: readCalculatorNumber(storagePerTDay),
+    haulagePerKm: readCalculatorNumber(haulagePerKm),
+    distanceKm: readCalculatorNumber(distanceKm),
+    trucks: readCalculatorNumber(trucks),
+    documentationFee: readCalculatorNumber(documentationFee),
+    cargoValue: readCalculatorNumber(cargoValue),
+    insurancePct: readCalculatorNumber(insurancePct),
+    containerAlternative: containerAlternative.trim() === "" ? null : readCalculatorNumber(containerAlternative),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<BreakBulkInputs>(() => DEFAULTS);
@@ -341,14 +346,15 @@ export default function BreakBulkCargoCostCalculator() {
     setInsurancePct(String(DEFAULTS.insurancePct));
     setContainerAlternative(String(DEFAULTS.containerAlternative));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculateBreakBulk(DEFAULTS));
   };
 
-  const weightNum = parseFloat(weightT);
-  const volumeNum = parseFloat(volumeCbm);
-  const stevNum = parseFloat(stevedorePerT);
-  const daysNum = parseFloat(storageDays);
+  const weightNum = readCalculatorNumber(weightT);
+  const volumeNum = readCalculatorNumber(volumeCbm);
+  const stevNum = readCalculatorNumber(stevedorePerT);
+  const daysNum = readCalculatorNumber(storageDays);
 
   const errors = {
     weightT: !Number.isFinite(weightNum) || weightNum <= 0 ? "Must be greater than zero" : "",
@@ -358,47 +364,17 @@ export default function BreakBulkCargoCostCalculator() {
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "What counts as break-bulk cargo?",
-      answer:
-        "Break-bulk is cargo carried as individual units rather than in a container or as a pumped liquid: bagged rice, steel coils, timber, machinery, palletised bags and project equipment. Each piece or parcel is loaded, lashed and discharged separately, which is why the cost structure has lines for stevedoring, lashing and dunnage that a container booking would bury inside a single door-to-door rate.",
-    },
-    {
-      question: "What is the W/M or freight tonne basis?",
-      answer:
-        "Break-bulk and conventional liner tariffs quote per freight tonne, defined as the greater of one metric tonne of weight or one cubic metre of volume. A dense cargo such as steel is charged on weight, and a light cargo such as timber is charged on measurement. The calculator reports cost per tonne, per cubic metre and per freight tonne so you can see which basis your tariff is really using.",
-    },
-    {
-      question: "Which costs dominate a break-bulk movement?",
-      answer:
-        "Stevedoring and shore handling usually lead, followed by storage if the cargo waits for customs or a berth. Lashing and dunnage is a smaller but unavoidable line for awkward or stacked cargo, and inland haulage scales directly with distance and truck count. Insurance is proportional to declared value, so it is the line that moves most when the cargo is expensive relative to its weight.",
-    },
-    {
-      question: "When is a container cheaper than break-bulk?",
-      answer:
-        "Containers win when the cargo fits standard dimensions, when volumes are steady and when the destination can handle container handling efficiently. Break-bulk becomes competitive for over-dimensional project pieces, very dense cargo where weight limits bind, and ports without container berths. Comparing the two totals side by side, as this calculator does, is the quickest way to see the crossover for a specific shipment.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Business", href: "/calculator#business" },
-          { label: "Break-Bulk Cargo Cost Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Break-Bulk Cargo Cost Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Cargo & Terminal">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="cargo-weight"
                   label="Cargo Weight"
@@ -424,7 +400,7 @@ export default function BreakBulkCargoCostCalculator() {
                   tooltip="Total measurement of the cargo in cubic metres."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                 <CompactInput
                   id="stevedore-rate"
                   label="Stevedoring Rate"
@@ -468,7 +444,7 @@ export default function BreakBulkCargoCostCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Port Charges & Securing">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="handling-rate"
                         label="Handling Rate"
@@ -519,7 +495,7 @@ export default function BreakBulkCargoCostCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Inland & Documentation">
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <CompactInput
                         id="haulage-rate"
                         label="Haulage Rate"
@@ -554,7 +530,7 @@ export default function BreakBulkCargoCostCalculator() {
                         tooltip="Number of truck loads required."
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                       <CompactInput
                         id="documentation"
                         label="Documentation & Agency"
@@ -580,7 +556,7 @@ export default function BreakBulkCargoCostCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Insurance, Comparison & Display">
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <CompactInput
                         id="insurance-pct"
                         label="Insurance Rate"
@@ -679,12 +655,13 @@ export default function BreakBulkCargoCostCalculator() {
               <div className="flex flex-col">
                 <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Vs Container</span>
                 <span className={`font-extrabold ${results.verdictColor}`}>
-                  {results.valid ? `${results.vsContainer <= 0 ? "−" : "+"}${money(Math.abs(results.vsContainer), 0)}` : "—"}
+                  {results.vsContainer === null ? "Unavailable" : money(results.vsContainer, 2)}
                 </span>
               </div>
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`Break-bulk estimate: ${money(results.total, 2)}${results.vsContainer === null ? "" : `; difference from container quote: ${money(results.vsContainer, 2)}`}`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -776,65 +753,7 @@ export default function BreakBulkCargoCostCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Break-Bulk Cargo Cost Calculator?</h2>
-            <p>
-              A break-bulk cargo cost calculator totals the individual charges that arise when cargo is handled piece by piece
-              instead of in a container: stevedoring, shore handling, lashing and dunnage, terminal storage, port dues, inland
-              haulage, documentation and marine cargo insurance. It returns the landed cost, the unit costs per tonne, per cubic
-              metre and per freight tonne, and a comparison against a container alternative.
-            </p>
-            <p>
-              Break-bulk quotes are hard to compare because the lines are quoted on different bases. Stevedoring follows weight,
-              shore handling follows measurement, storage follows time in the terminal, and insurance follows declared value. A
-              single all-in figure hides which of those is driving the total, which is exactly what this tool makes visible.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              Each cost line is computed from its own driver. Stevedoring multiplies cargo weight by the per-tonne rate, handling
-              multiplies volume by the per-cubic-metre rate, lashing and dunnage follows weight, and storage is weight multiplied
-              by the daily rate multiplied by days waiting. Port dues and documentation are flat charges, and inland haulage is the
-              per-kilometre rate multiplied by distance and truck count. Insurance is the declared value multiplied by the rate in
-              percent.
-            </p>
-            <p>
-              The totals are then normalised three ways. Cost per tonne divides the total by cargo weight, cost per cubic metre
-              divides it by volume, and cost per freight tonne divides it by the greater of the two, which is the W/M convention
-              used in liner tariffs for break-bulk and bagged cargo. Comparing the three shows immediately whether the shipment is
-              being priced on weight or on measurement, since a dense cargo such as steel coils produces a much lower cost per cubic
-              metre than a light one such as timber.
-            </p>
-            <p>
-              Cargo density, weight divided by volume in tonnes per cubic metre, is the number that decides which basis binds. Sea
-              water sits near one tonne per cubic metre, so cargo denser than that is charged on weight and lighter cargo on
-              measurement. The comparison against a container option subtracts the alternative total from the break-bulk total and
-              states which is cheaper, so the crossover for a particular shipment is explicit rather than assumed.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the total landed break-bulk cost with the cost per tonne underneath. The three-stat bar adds the
-              cost per cubic metre and the difference against the container alternative, so the headline comparison is available
-              without reading the table.
-            </p>
-            <p>
-              The breakdown table lists each charge with the rate and multiplier that produced it, then the three unit costs, and
-              finishes with the total. The summary panel reports the shipment's physical characteristics, the freight-tonne basis
-              in use, the share of the total taken by stevedoring, and the storage, insurance and per-freight-tonne figures.
-            </p>
-            <p>
-              Rates vary widely between ports and by commodity, so use the rates from your own quotations rather than the defaults.
-              Heavy-lift surcharges, demurrage after free time, port congestion and currency effects are not modelled, and neither
-              are cargo-specific requirements such as fumigation or surveying. Treat the total as the core operating cost that those
-              extras will be added to, and check that the comparison cargo would actually fit the container option you are pricing.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/break-bulk-cargo-cost-calculator" />
-          <PopularCalculators exclude="/calculator/break-bulk-cargo-cost-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/break-bulk-cargo-cost-calculator" />
       </div>
     </>
   );

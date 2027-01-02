@@ -13,20 +13,16 @@ const components: Record<string, ComponentType> = {
   "car-financing-interest-calculator": dynamic(() => import("@/domains/calculator/components/CarFinancingInterestCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "monthly-car-payment-to-annual-cost-calculator": dynamic(() => import("@/domains/calculator/components/MonthlyCarPaymentToAnnualCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "cost-per-mile-calculator": dynamic(() => import("@/domains/calculator/components/CostPerMileCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "vehicle-reliability-score-calculator": dynamic(() => import("@/domains/calculator/components/VehicleReliabilityScoreCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "car-affordability-calculator": dynamic(() => import("@/domains/calculator/components/CarAffordabilityCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "alternator-output-calculator": dynamic(() => import("@/domains/calculator/components/AlternatorOutputCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "car-registration-fee-calculator": dynamic(() => import("@/domains/calculator/components/CarRegistrationFeeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "miles-per-gallon-calculator-advanced": dynamic(() => import("@/domains/calculator/components/MilesPerGallonCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "radiator-size-calculator": dynamic(() => import("@/domains/calculator/components/RadiatorSizeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "reaction-time-calculator": dynamic(() => import("@/domains/calculator/components/ReactionTimeCalculator"), { loading: () => <CalculatorSkeleton /> }),
-  "trade-in-value-calculator": dynamic(() => import("@/domains/calculator/components/TradeInValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "championship-points-calculator": dynamic(() => import("@/domains/calculator/components/ChampionshipPointsCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
 
-// Hidden calculator URLs are already unavailable in production. Keep all their
-// mappings for SHOW_HIDDEN_CALCULATORS development previews without emitting
-// their chunks or filename hashes into the production webpack runtime.
+// Retain hidden tool mappings for development tooling. Their routes stay
+// unavailable and their chunks are omitted from production.
 if (process.env.NODE_ENV !== "production") {
   Object.assign(components, {
   "highway-design-speed-calculator": dynamic(() => import("@/domains/calculator/components/HighwayDesignSpeedCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -51,6 +47,7 @@ if (process.env.NODE_ENV !== "production") {
   "fleet-insurance-cost-calculator": dynamic(() => import("@/domains/calculator/components/FleetInsuranceCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "gap-insurance-value-calculator": dynamic(() => import("@/domains/calculator/components/GapInsuranceValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "car-resale-value-calculator": dynamic(() => import("@/domains/calculator/components/CarResaleValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "vehicle-reliability-score-calculator": dynamic(() => import("@/domains/calculator/components/VehicleReliabilityScoreCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "0-60-mph-performance-calculator": dynamic(() => import("@/domains/calculator/components/ZeroToSixtyPerformanceCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "fuel-cost-calculator": dynamic(() => import("@/domains/calculator/components/FuelCostCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "gas-mileage-calculator": dynamic(() => import("@/domains/calculator/components/GasMileageCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -75,6 +72,7 @@ if (process.env.NODE_ENV !== "production") {
   "lease-vs-finance-calculator": dynamic(() => import("@/domains/calculator/components/LeaseVsFinanceCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "odometer-correction-calculator": dynamic(() => import("@/domains/calculator/components/OdometerCorrectionCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "oil-change-interval-calculator": dynamic(() => import("@/domains/calculator/components/OilChangeIntervalCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "radiator-size-calculator": dynamic(() => import("@/domains/calculator/components/RadiatorSizeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "road-tax-calculator": dynamic(() => import("@/domains/calculator/components/RoadTaxCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "safe-following-distance-calculator": dynamic(() => import("@/domains/calculator/components/SafeFollowingDistanceCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "speedometer-error-calculator": dynamic(() => import("@/domains/calculator/components/SpeedometerErrorCalculator"), { loading: () => <CalculatorSkeleton /> }),
@@ -83,6 +81,7 @@ if (process.env.NODE_ENV !== "production") {
   "tire-load-index-calculator": dynamic(() => import("@/domains/calculator/components/TireLoadIndexCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "tire-pressure-calculator": dynamic(() => import("@/domains/calculator/components/TirePressureCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "towing-capacity-calculator": dynamic(() => import("@/domains/calculator/components/TowingCapacityCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "trade-in-value-calculator": dynamic(() => import("@/domains/calculator/components/TradeInValueCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "trailer-tongue-weight-calculator": dynamic(() => import("@/domains/calculator/components/TrailerTongueWeightCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "transmission-ratio-calculator": dynamic(() => import("@/domains/calculator/components/TransmissionRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "turbo-boost-calculator": dynamic(() => import("@/domains/calculator/components/TurboBoostCalculator"), { loading: () => <CalculatorSkeleton /> }),

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -15,7 +14,7 @@ interface RepunitInputs {
   decimals: number;
 }
 
-const DEFAULTS: RepunitInputs = {
+export const REPUNIT_DEFAULTS: RepunitInputs = {
   base: 10,
   length: 19,
   divisor: 7,
@@ -28,18 +27,18 @@ const fmt = (v: number, d = 0) =>
 
 /** Reference base-10 lengths whose repunits are prime, for the quick-pick control. */
 const PRESET_LENGTHS = [
-  { value: "2", label: "2 (prime repunit)" },
-  { value: "19", label: "19 (prime repunit)" },
-  { value: "23", label: "23 (prime repunit)" },
-  { value: "317", label: "317 (prime repunit)" },
-  { value: "1031", label: "1031 (prime repunit)" },
+  { value: "2", label: "2 (base-10 prime repunit)" },
+  { value: "19", label: "19 (base-10 prime repunit)" },
+  { value: "23", label: "23 (base-10 prime repunit)" },
+  { value: "317", label: "317 (base-10 prime repunit)" },
+  { value: "1031", label: "1031 (base-10 prime repunit)" },
 ];
 
 /** Exact value returned to the UI, capped so a huge number is never rendered. */
 const EXACT_CAP = 200;
 
 /** Known repunit prime exponents, from the Cunningham tables and the PrimePages records. */
-const REPUNIT_PRIMES_BASE10 = [2, 19, 23, 317, 1031, 49081, 86453, 109297, 270343];
+const REPUNIT_PRIMES_BASE10 = [2, 19, 23, 317, 1031, 49081];
 /** Base 2 repunits are Mersenne numbers, so the exponents are the known Mersenne primes. */
 const REPUNIT_PRIMES_BASE2 = [2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217, 4253, 4423, 9689, 9941, 11213, 19937, 21701, 23209, 44497, 86243, 110503, 132049, 216091, 756839, 859433, 1257787, 1398269, 2976221, 3021377, 6972593, 13466917, 20996011, 24036583, 25964951, 30402457, 32582657, 37156667, 42643801, 43112609, 57885161, 74207281, 77232917, 82589933];
 
@@ -178,7 +177,7 @@ interface RepunitResult {
 
 const ORDER_CAP = 200000;
 
-function calculateRepunit(input: RepunitInputs): RepunitResult {
+export function calculateRepunit(input: RepunitInputs): RepunitResult {
   const blank = (errorMsg: string): RepunitResult => ({
     valid: false,
     errorMsg,
@@ -209,7 +208,9 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
   if (!Number.isInteger(input.divisor) || input.divisor < 2) return blank("The test divisor must be a whole number of at least 2.");
   if (input.divisor > 1000000) return blank("Keep the test divisor at 1,000,000 or below so the modular arithmetic stays exact.");
 
-  const d = Math.max(0, Math.min(2, input.decimals));
+  if (!Number.isInteger(input.exactLimit) || input.exactLimit < 1 || input.exactLimit > EXACT_CAP) {
+    return blank("Choose an exact display limit from 1 to 200.");
+  }
   const n = input.length;
 
   // R_n(b) = (b^n − 1) / (b − 1): the repunit of length n in base b.
@@ -223,14 +224,24 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
   // for one- and two-digit values, which the exact branch already covers.
   const log10Value = n * Math.log10(input.base) - Math.log10(input.base - 1);
   const exponent = Math.floor(log10Value);
-  const mantissa = Math.pow(10, log10Value - exponent);
-  const scientific = `${fmt(mantissa, 3)} × 10^${exponent}`;
+  const leadingDigits = exactString
+    ? Number(`${exactString[0]}.${exactString.slice(1, 16)}`)
+    : Math.pow(10, log10Value - exponent);
+  const baseExponent = exactString ? exactString.length - 1 : exponent;
+  const crossesTen = Number(leadingDigits.toFixed(3)) >= 10;
+  const mantissa = crossesTen ? 1 : leadingDigits;
+  const roundedExponent = baseExponent + Number(crossesTen);
+  const scientific = `${fmt(mantissa, 3)} × 10^${roundedExponent}`;
 
   const lengthPrime = isPrime(n);
   const lengthFactors = primeFactors(n);
-  const divisorsOfLength = lengthFactors.length
-    ? Array.from(new Set(lengthFactors)).sort((a, z) => a - z)
-    : [];
+  const divisorsOfLength: number[] = [];
+  for (let factor = 2; factor * factor <= n; factor++) {
+    if (n % factor !== 0) continue;
+    divisorsOfLength.push(factor);
+    if (factor * factor !== n) divisorsOfLength.push(n / factor);
+  }
+  divisorsOfLength.sort((a, b) => a - b);
 
   // m divides R_n(b) exactly when m·(b − 1) divides b^n − 1, which needs the modulus
   // to be coprime with the base. The smallest such n is the multiplicative order.
@@ -256,7 +267,7 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
   const knownRepunitPrime = knownList.includes(n);
   const primeCandidate = lengthPrime && input.base >= 2;
 
-  const verdict = !lengthPrime
+  const verdict = n === 1 ? "The length-one repunit is 1, a unit" : !lengthPrime
     ? `Length ${fmt(n, 0)} is composite, so R_${n}(${input.base}) factors into at least the smaller repunits whose lengths divide ${fmt(n, 0)}`
     : knownRepunitPrime
       ? `R_${n}(${input.base}) is one of the known prime repunits in this base`
@@ -265,21 +276,21 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
 
   const breakdown: BreakdownRow[] = [
     { label: "Repunit formula", value: `R_${n}(${input.base}) = (${input.base}^${n} − 1) / (${input.base} − 1)` },
-    { label: "Exact value", value: exactString !== null ? exactValue.slice(0, 400) + (exactValue.length > 400 ? " …" : "") : "beyond the exact display range" },
+    { label: "Exact value", value: exactValueShown ? exactValue : "beyond the selected exact display limit" },
     { label: "Magnitude", value: scientific, highlight: true },
     { label: "Digits in base 10", value: exactString !== null ? `${fmt(decimalDigits, 0)}` : `${fmt(Math.floor(log10Value) + 1, 0)} by logarithm` },
     { label: "Digits in the working base", value: `${fmt(n, 0)} — one leading 1 followed by ${fmt(n - 1, 0)} more` },
     {
       label: "Digit sum in base 10",
-      value: digitSum !== null ? `${fmt(digitSum, 0)}` : "only computed for repunits of 200 digits or fewer",
+      value: digitSum !== null ? `${fmt(digitSum, 0)}` : "only computed for repunits with length up to 200 in the working base",
     },
     { label: `Is the length ${fmt(n, 0)} prime?`, value: lengthPrime ? "yes" : "no", highlight: true },
     { label: "Prime factors of the length", value: lengthFactors.length ? lengthFactors.map((f) => fmt(f, 0)).join(" × ") : `${fmt(n, 0)}` },
     {
       label: "Repunit factorisation rule",
       value: divisorsOfLength.length
-        ? `R_${n} is divisible by every R_d where d divides ${fmt(n, 0)}: lengths ${divisorsOfLength.map((x) => fmt(x, 0)).join(", ")}`
-        : "no proper divisor, so no trivial repunit factor",
+        ? `R_${n} is divisible by each R_d where d is a proper divisor of ${fmt(n, 0)}: lengths ${divisorsOfLength.map((x) => fmt(x, 0)).join(", ")}`
+        : "no proper length factor greater than 1",
     },
     {
       label: `Does ${fmt(input.divisor, 0)} divide R_${n}(${input.base})?`,
@@ -292,7 +303,7 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
         ? "none — no length works"
         : divisorOrder !== null
           ? `${fmt(divisorOrder, 0)}`
-          : `not found below ${fmt(ORDER_CAP, 0)}`,
+          : `not found through ${fmt(ORDER_CAP, 0)}`,
     },
     {
       label: "Test modulus used",
@@ -304,7 +315,7 @@ function calculateRepunit(input: RepunitInputs): RepunitResult {
         ? knownRepunitPrime
           ? `confirmed prime in this base (exponent ${fmt(n, 0)} is on the known list)`
           : "possible — primality of the repunit itself has to be proved separately"
-        : "no — a composite length gives a composite repunit",
+        : n === 1 ? "no — 1 is neither prime nor composite" : "no — a composite length gives a composite repunit",
     },
     {
       label: "Known prime exponents in this base",
@@ -441,23 +452,23 @@ const SubSection = ({ title, children }: { title: string; children: React.ReactN
 );
 
 export default function RepunitLengthCalculator() {
-  const [base, setBase] = useState(String(DEFAULTS.base));
-  const [length, setLength] = useState(String(DEFAULTS.length));
-  const [divisor, setDivisor] = useState(String(DEFAULTS.divisor));
-  const [exactLimit, setExactLimit] = useState(String(DEFAULTS.exactLimit));
-  const [decimals, setDecimals] = useState(String(DEFAULTS.decimals));
+  const [base, setBase] = useState(String(REPUNIT_DEFAULTS.base));
+  const [length, setLength] = useState(String(REPUNIT_DEFAULTS.length));
+  const [divisor, setDivisor] = useState(String(REPUNIT_DEFAULTS.divisor));
+  const [exactLimit, setExactLimit] = useState(String(REPUNIT_DEFAULTS.exactLimit));
+  const [decimals, setDecimals] = useState(String(REPUNIT_DEFAULTS.decimals));
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): RepunitInputs => ({
-    base: parseInt(base) || 0,
-    length: parseInt(length) || 0,
-    divisor: parseInt(divisor) || 0,
-    exactLimit: parseInt(exactLimit) || 0,
-    decimals: parseFloat(decimals),
+    base: readCalculatorNumber(base),
+    length: readCalculatorNumber(length),
+    divisor: readCalculatorNumber(divisor),
+    exactLimit: readCalculatorNumber(exactLimit),
+    decimals: readCalculatorNumber(decimals),
   });
 
-  const [calcInputs, setCalcInputs] = useState<RepunitInputs>(() => DEFAULTS);
-  const [results, setResults] = useState<RepunitResult>(() => calculateRepunit(DEFAULTS));
+  const [calcInputs, setCalcInputs] = useState<RepunitInputs>(() => REPUNIT_DEFAULTS);
+  const [results, setResults] = useState<RepunitResult>(() => calculateRepunit(REPUNIT_DEFAULTS));
 
   const runCalculate = () => {
     const inputs = getInputs();
@@ -466,18 +477,19 @@ export default function RepunitLengthCalculator() {
   };
 
   const reset = () => {
-    setBase(String(DEFAULTS.base));
-    setLength(String(DEFAULTS.length));
-    setDivisor(String(DEFAULTS.divisor));
-    setExactLimit(String(DEFAULTS.exactLimit));
-    setDecimals(String(DEFAULTS.decimals));
-    setCalcInputs(DEFAULTS);
-    setResults(calculateRepunit(DEFAULTS));
+    setBase(String(REPUNIT_DEFAULTS.base));
+    setLength(String(REPUNIT_DEFAULTS.length));
+    setDivisor(String(REPUNIT_DEFAULTS.divisor));
+    setExactLimit(String(REPUNIT_DEFAULTS.exactLimit));
+    setDecimals(String(REPUNIT_DEFAULTS.decimals));
+    setShowAdv(false);
+    setCalcInputs(REPUNIT_DEFAULTS);
+    setResults(calculateRepunit(REPUNIT_DEFAULTS));
   };
 
-  const baseNum = parseInt(base);
-  const lengthNum = parseInt(length);
-  const divisorNum = parseInt(divisor);
+  const baseNum = readCalculatorNumber(base);
+  const lengthNum = readCalculatorNumber(length);
+  const divisorNum = readCalculatorNumber(divisor);
 
   // Reference lengths that give a prime repunit in base 10; the current length is
   // offered first when it is not one of them, so the control always shows a value.
@@ -492,47 +504,17 @@ export default function RepunitLengthCalculator() {
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "What is a repunit?",
-      answer:
-        "A repunit is a number written with nothing but repeated ones — 1, 11, 111, 1,111 — so its name comes from repeated unit. In base b the repunit of length n is (bⁿ − 1) / (b − 1), which is 1 for n = 1 and then a string of n ones when it is written in base b. In base 2 every repunit is all ones in binary, so it equals 2ⁿ − 1, which is exactly a Mersenne number.",
-    },
-    {
-      question: "When is a repunit divisible by a smaller number?",
-      answer:
-        "A whole number m divides R_n(b) exactly when m × (b − 1) divides bⁿ − 1, which is the same as saying bⁿ leaves a remainder of 1 when divided by m × (b − 1). The smallest length n that works is the multiplicative order of b modulo that modulus, and every other length that works is a multiple of it. This calculator finds that smallest length for the divisor you enter and tells you whether your chosen length is one of them.",
-    },
-    {
-      question: "Why does a composite length always give a composite repunit?",
-      answer:
-        "Because R_n(b) is divisible by R_d(b) whenever d divides n. R_21 in base 10, for example, is divisible by R_3 = 111 and by R_7 = 1,111,111, which is why anyone hunting for prime repunits tests only prime lengths. A prime length is necessary but far from sufficient: in base 10 the lengths 2, 19, 23, 317 and 1031 give primes, while most other prime lengths such as 3, 5, 7, 11 and 13 do not, since 111 = 3 × 37 and 11,111 = 41 × 271.",
-    },
-    {
-      question: "What are the known prime repunits?",
-      answer:
-        "In base 10 the exponents 2, 19, 23, 317, 1031, 49081, 86453, 109297 and 270343 give repunits that have been proved prime, with the 270,343-digit entry found in 2023 and reported as the largest known. In base 2 the repunits are Mersenne numbers and the prime exponents are the Mersenne prime exponents, so R_n(2) is prime exactly when 2ⁿ − 1 is prime. This calculator flags a length as a known prime exponent when it appears on the published list for the base you are testing.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Math", href: "/calculator#math" },
-          { label: "Repunit Length Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Repunit Length Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="The Repunit">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="base"
                   label="Base"
@@ -563,7 +545,7 @@ export default function RepunitLengthCalculator() {
             </SubSection>
 
             <SubSection title="Divisibility Test">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="divisor"
                   label="Test Divisor"
@@ -604,10 +586,10 @@ export default function RepunitLengthCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="exact-limit"
-                        label="Show Exact Digits Up To"
+                        label="Exact display length limit"
                         value={exactLimit}
                         onChange={setExactLimit}
                         onEnter={runCalculate}
@@ -615,7 +597,7 @@ export default function RepunitLengthCalculator() {
                         max="200"
                         step="1"
                         suffix="digits"
-                        tooltip="The exact value is always computed up to 200 digits; this only limits what is printed."
+                        tooltip="This limit applies to the length in the selected base."
                       />
                       <CompactSelect
                         id="length-preset"
@@ -653,7 +635,7 @@ export default function RepunitLengthCalculator() {
           </div>
 
           {/* RIGHT: RESULTS */}
-          <div className="flex flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
+          <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
             {!results.valid && (
               <div className="bg-destructive/10 border-l-4 border-destructive rounded-lg p-5">
                 <div className="text-sm font-bold text-destructive mb-1 uppercase tracking-wider">Check your inputs</div>
@@ -679,6 +661,8 @@ export default function RepunitLengthCalculator() {
               </div>
             </div>
 
+            {results.valid && <CopyCalculatorResult text={results.exactValueShown ? results.exactValue.replace(/,/g, "") : results.scientific} />}
+
             {/* 2. 3-STAT BAR */}
             <div className="flex items-center justify-between px-4 py-3 bg-secondary/30 border border-border rounded-lg text-sm">
               <div className="flex flex-col">
@@ -700,7 +684,7 @@ export default function RepunitLengthCalculator() {
                   Divisor Order
                 </span>
                 <span className="font-extrabold text-foreground">
-                  {results.valid ? (results.divisorOrder !== null ? fmt(results.divisorOrder, 0) : "none") : "—"}
+                  {results.valid ? (results.divisorOrder !== null ? fmt(results.divisorOrder, 0) : results.divisorPossible ? "Search limit reached" : "No such length") : "—"}
                 </span>
               </div>
             </div>
@@ -764,7 +748,7 @@ export default function RepunitLengthCalculator() {
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Smallest divisible length</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? (results.divisorOrder !== null ? fmt(results.divisorOrder, 0) : "none") : "—"}
+                    {results.valid ? (results.divisorOrder !== null ? fmt(results.divisorOrder, 0) : results.divisorPossible ? "Search limit reached" : "No such length") : "—"}
                   </span>
                 </div>
                 <div className="flex flex-col">
@@ -791,65 +775,7 @@ export default function RepunitLengthCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Repunit Length Calculator?</h2>
-            <p>
-              A repunit length calculator takes a base and a length and reports the repunit those two numbers define — the integer
-              written as a run of ones in that base, whose value is (bⁿ − 1) / (b − 1). It then answers the questions that come up
-              whenever repunits appear in a problem: how many digits the value has in base 10, whether the length is prime, which
-              smaller repunits divide it, and what the smallest length is whose repunit a chosen divisor can divide.
-            </p>
-            <p>
-              Repunits sit at the meeting point of two classical ideas. In base 10 they are the all-ones numbers that turn up in
-              repeating-decimal arithmetic — 1/7 has a period of six digits and 7 divides 111,111 — while in base 2 they are the
-              Mersenne numbers 2ⁿ − 1, which is where the search for the largest known primes has historically lived.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The value is computed from the geometric-series identity. A repunit of length n in base b equals 1 + b + b² + … + bⁿ⁻¹,
-              which sums to (bⁿ − 1) / (b − 1). The calculator builds the exact integer while that is cheap, up to 200 digits, and
-              switches to a magnitude estimate after that, because a repunit of length 270,343 has 270,343 digits and no display is
-              better off printing them.
-            </p>
-            <p>
-              Divisibility comes from the same identity. A number m divides R_n(b) exactly when m(b − 1) divides bⁿ − 1, which is true
-              when bⁿ leaves a remainder of 1 modulo m(b − 1). Modular exponentiation checks whether your chosen length satisfies
-              that, and a walk that multiplies the residue by the base one step at a time finds the smallest length n that works — the
-              multiplicative order of b modulo the modulus. Every length that works is a multiple of that smallest one, so a single
-              number in the results explains the whole pattern.
-            </p>
-            <p>
-              The factorisation rule follows too. R_n(b) is divisible by R_d(b) whenever d divides n, so a composite length always
-              produces a composite repunit and prime-length repunits are the only interesting cases. The calculator lists the prime
-              factors of the length, names the divisor lengths they imply, and flags whether the length appears on the published list
-              of exponents that give a prime repunit in the base being tested.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the repunit itself: exact digits when the length is short enough, scientific notation otherwise. The
-              three-stat bar shows whether the length is prime, the sum of the decimal digits when the value was computed exactly, and
-              the smallest length whose repunit your test divisor can divide.
-            </p>
-            <p>
-              The breakdown table carries the formula, the exact or truncated value, the digit counts in both bases, the digit sum,
-              the primality and factorisation of the length, the divisibility verdict for your divisor, the modulus that was tested
-              and the known prime exponents for that base. The summary panel collects the headline numbers, including the verdict line
-              that says whether the length can possibly give a prime repunit at all.
-            </p>
-            <p>
-              Treat the primality flags carefully. A prime length is necessary for a prime repunit but nowhere near sufficient — R_3 in
-              base 10 is 111 = 3 × 37 and R_5 is 11,111 = 41 × 271 — and proving a long repunit prime needs either algebraic
-              factorisation work or a probabilistic primality test on a number with hundreds of thousands of digits. The known lists
-              quoted here are the published exponents, not a claim that shorter lengths have been ignored.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/repunit-length-calculator" />
-          <PopularCalculators exclude="/calculator/repunit-length-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/repunit-length-calculator" />
       </div>
     </>
   );

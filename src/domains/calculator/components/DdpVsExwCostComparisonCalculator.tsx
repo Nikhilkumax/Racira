@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { Calculator, RotateCcw, Scale, Printer, Info } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, Legend } from "recharts";
 
@@ -19,7 +18,7 @@ interface ComparisonResults {
   ddpTotal: number;
   
   difference: number;
-  premiumPct: number;
+  premiumPct: number | null;
   cheaperOption: "EXW" | "DDP" | "Equal";
   
   chartData: { name: string; Goods: number; Logistics: number; Duty: number }[];
@@ -27,23 +26,28 @@ interface ComparisonResults {
   breakdown: { label: string; amount: string; colorClass?: string }[];
 }
 
-const calculateComparison = (
+export const calculateComparison = (
   exwQuote: number, exwLogistics: number, exwDuty: number, ddpQuote: number
-): ComparisonResults => {
+): ComparisonResults | null => {
   
-  const exwTotal = exwQuote + exwLogistics + exwDuty;
-  const ddpTotal = ddpQuote; // DDP implies all logistics and duties are baked into the supplier's price
+  if (![exwQuote, exwLogistics, exwDuty, ddpQuote].every(value =>
+    Number.isFinite(value) && value >= 0 && value <= 1e9 && Math.abs(value * 100 - Math.round(value * 100)) < 0.00002
+  )) return null;
+  const exwCents = [exwQuote, exwLogistics, exwDuty].reduce((total, value) => total + Math.round(value * 100), 0);
+  const ddpCents = Math.round(ddpQuote * 100);
+  const exwTotal = exwCents / 100;
+  const ddpTotal = ddpCents / 100; // DDP implies all logistics and duties are baked into the supplier's price
   
-  const difference = Math.abs(ddpTotal - exwTotal);
+  const difference = Math.abs(ddpCents - exwCents) / 100;
   let cheaperOption: "EXW" | "DDP" | "Equal" = "Equal";
-  let premiumPct = 0;
+  let premiumPct: number | null = 0;
 
   if (exwTotal < ddpTotal) {
     cheaperOption = "EXW";
-    premiumPct = exwTotal > 0 ? (difference / exwTotal) * 100 : 0;
+    premiumPct = exwTotal > 0 ? (difference / exwTotal) * 100 : null;
   } else if (ddpTotal < exwTotal) {
     cheaperOption = "DDP";
-    premiumPct = ddpTotal > 0 ? (difference / ddpTotal) * 100 : 0;
+    premiumPct = ddpTotal > 0 ? (difference / ddpTotal) * 100 : null;
   }
 
   const chartData = [
@@ -52,9 +56,9 @@ const calculateComparison = (
   ];
 
   const summaryStats = [
-    { label: "EXW Total Cost", value: `$${exwTotal.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "DDP Total Cost", value: `$${ddpTotal.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Cost Difference", value: `$${difference.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
+    { label: "EXW Total Cost", value: `$${exwTotal.toLocaleString("en-US", { maximumFractionDigits: 2 })}` },
+    { label: "DDP Total Cost", value: `$${ddpTotal.toLocaleString("en-US", { maximumFractionDigits: 2 })}` },
+    { label: "Cost Difference", value: `$${difference.toLocaleString("en-US", { maximumFractionDigits: 2 })}` },
     { label: "Winner", value: cheaperOption },
   ];
 
@@ -95,16 +99,16 @@ export default function DdpVsExwCostComparisonCalculator() {
   const [exwDuty, setExwDuty] = useState(DEFAULTS.exwDuty);
   const [ddpQuote, setDdpQuote] = useState(DEFAULTS.ddpQuote);
   
-  const [results, setResults] = useState<ComparisonResults | null>(null);
+  const [results, setResults] = useState(() => calculateComparison(35000, 6500, 4200, 51000));
   const [mounted, setMounted] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
 
   const handleCalculate = () => {
     setResults(calculateComparison(
-      parseFloat(exwQuote) || 0, 
-      parseFloat(exwLogistics) || 0,
-      parseFloat(exwDuty) || 0,
-      parseFloat(ddpQuote) || 0
+      readCalculatorNumber(exwQuote),
+      readCalculatorNumber(exwLogistics),
+      readCalculatorNumber(exwDuty),
+      readCalculatorNumber(ddpQuote)
     ));
   };
 
@@ -115,7 +119,6 @@ export default function DdpVsExwCostComparisonCalculator() {
 
   useEffect(() => { 
     setMounted(true);
-    handleCalculate(); 
   }, []);
 
   const handlePrint = () => {
@@ -139,7 +142,7 @@ export default function DdpVsExwCostComparisonCalculator() {
             return (
               <div key={index} className="flex justify-between gap-4 mb-1">
                 <span style={{ color: entry.fill }}>{entry.name}:</span>
-                <span>${entry.value.toLocaleString(undefined, {maximumFractionDigits:0})}</span>
+                <span>${entry.value.toLocaleString(undefined, {maximumFractionDigits:2})}</span>
               </div>
             );
           })}
@@ -151,11 +154,10 @@ export default function DdpVsExwCostComparisonCalculator() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Business", href: "/calculator#business" }, { label: "DDP vs EXW Comparison" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">DDP vs EXW Cost Comparison Calculator</h1>
+
         
-        <div className="racira-page-container grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
             
@@ -182,7 +184,7 @@ export default function DdpVsExwCostComparisonCalculator() {
 
             <div className="p-3 mt-1 rounded-lg bg-blue-500/10 border border-blue-500/30 text-xs text-foreground font-medium flex gap-2 items-start">
               <Info className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
-              <p>Suppliers often bake a massive hidden profit margin into their DDP freight quotes. This calculator reveals exactly how much that "convenience" is costing you.</p>
+              <p>Compare the same quantity, delivery point and currency. Include buyer-paid charges in the DDP amount where they apply.</p>
             </div>
 
             <div className="flex gap-3 mt-2">
@@ -193,7 +195,8 @@ export default function DdpVsExwCostComparisonCalculator() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            {!results && <p role="alert">Enter all four amounts from $0 to $1 billion using up to two decimal places.</p>}
             {results && (
               <div ref={printRef} className="flex flex-col gap-4">
                 
@@ -202,17 +205,19 @@ export default function DdpVsExwCostComparisonCalculator() {
                     <Printer className="h-4 w-4" />
                   </button>
                   <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1 font-bold">
-                    Financial Recommendation
+                    Quoted cost comparison
                   </div>
                   <div className={`text-4xl font-bold tracking-tighter mb-2 ${results.cheaperOption === 'EXW' ? 'text-amber-600' : results.cheaperOption === 'DDP' ? 'text-primary' : 'text-foreground'}`}>
                     {results.cheaperOption === 'Equal' ? 'Costs are Identical' : `${results.cheaperOption} is Cheaper`}
                   </div>
                   {results.difference > 0 && (
                     <div className="text-sm text-muted-foreground font-medium flex items-center gap-2">
-                      Saves <span className={`font-bold ${results.cheaperOption === 'EXW' ? 'text-amber-600' : 'text-primary'}`}>${results.difference.toLocaleString("en-US")} ({results.premiumPct.toFixed(1)}%)</span> on total landed cost.
+                      Difference ${results.difference.toLocaleString("en-US", { maximumFractionDigits: 2 })}.
+                      {results.premiumPct === null ? " The lower quote is zero." : ` The higher quote is ${results.premiumPct.toFixed(1)}% above the lower quote.`}
                     </div>
                   )}
                 </div>
+                <CopyCalculatorResult text={`EXW: $${results.exwTotal.toFixed(2)}; DDP: $${results.ddpTotal.toFixed(2)}; difference: $${results.difference.toFixed(2)}`} />
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-0 border border-border rounded-lg overflow-hidden bg-card">
                   {results.summaryStats.map((stat, i) => (
@@ -270,29 +275,7 @@ export default function DdpVsExwCostComparisonCalculator() {
           </div>
         </div>
 
-        <div className="racira-page-container mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">EXW vs DDP: The Great Supply Chain Debate</h2>
-            <p>When negotiating a purchase order with an overseas supplier, you will inevitably have to choose an Incoterm. The two most extreme opposites on the spectrum are <strong>EXW (Ex Works)</strong> and <strong>DDP (Delivered Duty Paid)</strong>.</p>
-            
-            <h3>What is EXW?</h3>
-            <p>Under EXW, the supplier's only responsibility is to manufacture the goods and leave them at their factory loading dock. <strong>You</strong> (the buyer) must hire a freight forwarder to pick them up, clear export customs, sail them across the ocean, pay import duties, and truck them to your warehouse. It is the cheapest price for the goods, but requires maximum logistical effort.</p>
-
-            <h3>What is DDP?</h3>
-            <p>Under DDP, the supplier handles literally everything. They act like an Amazon Prime delivery. You pay one flat fee, and the goods magically show up at your warehouse door, with all freight and customs duties already paid. It requires zero logistical effort, but it is almost always the most expensive option.</p>
-            
-            <h2 className="text-2xl font-bold mb-3">The "Convenience Premium" Trap</h2>
-            <p>Many new importers choose DDP because they are intimidated by logistics. However, suppliers know this. When a supplier quotes you a DDP price, they do not just pass along the exact freight cost. They will often add a massive 20% to 40% markup on the freight to compensate themselves for the administrative hassle and risk of clearing customs in your country.</p>
-            <p>By getting a separate EXW quote, and asking your own freight forwarder for a logistics quote, you can use this calculator to uncover exactly how much profit the supplier is secretly baking into their DDP freight quote.</p>
-          </section>
-          <FAQSection faqs={[
-            { question: "If EXW is cheaper, why would anyone use DDP?", answer: "DDP is fantastic for very small, low-value test orders (like a $500 sample box shipped via DHL Express) where hiring a dedicated customs broker isn't worth the administrative hassle." },
-            { question: "Is DDP legally risky for the buyer?", answer: "Yes. In the United States, CBP holds the 'Importer of Record' legally liable for customs fraud. If your overseas supplier uses a shady DDP agent who lies about the product's value to evade taxes, US Customs can seize your goods and fine YOU, even though the supplier arranged the freight." },
-            { question: "What is FOB, and is it a good middle ground?", answer: "FOB (Free On Board) is the industry standard sweet spot. The supplier handles local export logistics in their country (which they are good at), and you hire a forwarder to handle the ocean freight and import customs (which gives you control and transparency)." },
-          ]} pageUrl="https://racira.com/calculator/ddp-vs-exw-cost-comparison-calculator" />
-          <PopularCalculators exclude="/calculator/ddp-vs-exw-cost-comparison-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/ddp-vs-exw-cost-comparison-calculator" />
       </div>
     </>
   );
