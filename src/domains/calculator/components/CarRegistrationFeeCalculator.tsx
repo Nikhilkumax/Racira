@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { ChevronDown, Printer, RotateCcw, Calculator } from "lucide-react";
 import { PieChart as RechartsPieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer, Legend } from "recharts";
 
@@ -28,31 +27,31 @@ interface RegistrationFeeResults {
 }
 
 // 2. Pure calculation function
-const calculateRegistrationFee = (inputs: typeof DEFAULTS): RegistrationFeeResults => {
-  const vehicleValue = parseFloat(inputs.vehicleValue) || 0;
-  const baseFee = parseFloat(inputs.baseFee) || 0;
-  const adValoremRate = parseFloat(inputs.adValoremRate) / 100 || 0;
-  const plateFee = parseFloat(inputs.plateFee) || 0;
-  const titleFee = parseFloat(inputs.titleFee) || 0;
+export const calculateRegistrationFee = (inputs: typeof DEFAULTS): RegistrationFeeResults => {
+  const vehicleValue = readCalculatorNumber(inputs.vehicleValue);
+  const baseFee = readCalculatorNumber(inputs.baseFee);
+  const adValoremRate = readCalculatorNumber(inputs.adValoremRate) / 100 || 0;
+  const plateFee = readCalculatorNumber(inputs.plateFee);
+  const titleFee = readCalculatorNumber(inputs.titleFee);
   
   // Advanced
-  const localTax = parseFloat(inputs.localTax) || 0;
-  const lateFee = parseFloat(inputs.lateFee) || 0;
+  const localTax = readCalculatorNumber(inputs.localTax);
+  const lateFee = readCalculatorNumber(inputs.lateFee);
 
-  if (vehicleValue < 0 || baseFee < 0) {
+  if (![vehicleValue, baseFee, plateFee, titleFee, localTax, lateFee].every(value => Number.isFinite(value) && value >= 0 && value <= 1e9) || !Number.isFinite(adValoremRate) || adValoremRate < 0 || adValoremRate > 1) {
     return {
       totalRegistrationFee: 0, adValoremTax: 0, baseAndPlateFees: 0, localTaxes: 0, latePenalty: 0,
       breakdown: { baseFee: 0, plateFee: 0, titleFee: 0, adValorem: 0, localTax: 0, lateFee: 0 },
-      isError: true, errorMsg: "Vehicle value and base fees cannot be negative."
+      isError: true, errorMsg: "Enter valid non-negative amounts up to one billion and a tax rate between 0% and 100%."
     };
   }
 
   // Value-based tax
-  const adValorem = vehicleValue * adValoremRate;
+  const adValorem = Math.round(vehicleValue * adValoremRate * 100) / 100;
 
   // Summaries
   const baseAndPlateFees = baseFee + plateFee + titleFee;
-  const totalRegistrationFee = baseAndPlateFees + adValorem + localTax + lateFee;
+  const totalRegistrationFee = Math.round((baseAndPlateFees + adValorem + localTax + lateFee) * 100) / 100;
 
   return {
     totalRegistrationFee,
@@ -92,11 +91,11 @@ const CompactInput = ({ id, label, value, onChange, prefix, suffix, tooltip, typ
     <div className="relative w-full flex items-center rounded-md border border-input bg-background overflow-hidden h-9 shadow-sm focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
       {prefix && <span className="pl-3 pr-1 text-sm text-muted-foreground select-none pointer-events-none shrink-0">{prefix}</span>}
       {options ? (
-        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="w-full h-full px-3 py-1 text-base bg-transparent outline-none border-none text-foreground font-medium">
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none border-none text-foreground font-medium">
           {options.map((opt: any) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
         </select>
       ) : (
-        <input id={id} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full h-full px-3 py-1 text-base bg-transparent outline-none border-none text-foreground" />
+        <input id={id} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none border-none text-foreground" />
       )}
       {suffix && <span className="pr-3 pl-1 text-sm text-muted-foreground select-none pointer-events-none shrink-0">{suffix}</span>}
     </div>
@@ -140,32 +139,22 @@ export default function CarRegistrationFeeCalculator() {
     { name: "Late Fee", value: results.breakdown.lateFee, color: "#ef4444" },
   ].filter(d => d.value > 0);
 
-  const faqs = [
-    { question: "What is an Ad Valorem tax?", answer: "Ad Valorem is Latin for 'according to value.' Many states charge a vehicle registration fee that is a percentage of your car's current market value. This means a new luxury car will cost vastly more to register than a 15-year-old economy car." },
-    { question: "What is the difference between Title and Registration?", answer: "A Title is a legal document proving you own the vehicle. Registration is the fee you pay to legally operate that vehicle on public roads. You usually only pay for a Title once when you buy the car, but Registration is an annual recurring cost." },
-    { question: "Why is my registration fee so much higher this year?", answer: "If you just bought a new car, your state's value-based (ad valorem) tax will be calculated on its high purchase price. As the car depreciates in value over the years, this portion of your registration fee should slowly decrease." },
-    { question: "Do I have to pay registration fees if I don't drive the car?", answer: "Generally, yes. If the car has a license plate and you intend to ever drive it on public roads, it must be currently registered. If it is sitting broken in a garage, you can sometimes apply for an 'inoperable' or 'planned non-operation' (PNO) status for a much smaller fee." },
-    { question: "Are car registration fees tax deductible?", answer: "The IRS allows you to deduct the portion of your registration fee that is strictly based on the value of the car (the ad valorem tax). Flat fees, plate fees, and weight fees are not tax-deductible." },
-    { question: "What happens if I pay my registration late?", answer: "Almost all states immediately assess a late penalty if you miss your expiration date. This penalty often compounds the longer you wait. Furthermore, driving with expired registration can result in expensive traffic tickets or even having your car impounded." }
-  ];
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Transportation", href: "/calculator/transportation" }, { label: "Car Registration Fee Calculator" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Car Registration Fee Calculator</h1>
         
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT 460px */}
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
             
             <div className="flex flex-col">
-              <label className="text-base font-medium text-foreground mb-1.5">Vehicle Value</label>
+              <label htmlFor="vehicle-assessed-value" className="text-base font-medium text-foreground mb-1.5">Official assessed value</label>
               <div className="flex items-center rounded-md border border-input bg-primary/5 h-12 overflow-hidden shadow-sm focus-within:ring-2 focus-within:ring-primary/20">
                 <span className="pl-4 text-primary font-bold text-lg">$</span>
-                <input type="number" value={inputs.vehicleValue} onChange={e => handleChange("vehicleValue", e.target.value)} className="w-full h-full px-2 text-xl font-bold bg-transparent outline-none border-none text-foreground" />
+                <input id="vehicle-assessed-value" type="number" value={inputs.vehicleValue} onChange={e => handleChange("vehicleValue", e.target.value)} className="w-full h-full px-2 text-xl font-bold bg-transparent outline-none border-none text-foreground" />
               </div>
-              <p className="text-xs text-muted-foreground mt-1.5">Used to calculate ad valorem (value-based) taxes.</p>
+              <p className="text-xs text-muted-foreground mt-1.5">Use the assessed value on your bill. The default inputs illustrate a hypothetical rate and fee schedule.</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -201,7 +190,8 @@ export default function CarRegistrationFeeCalculator() {
           </div>
 
           {/* RIGHT fluid */}
-          <div id="results-section" className="flex flex-col gap-4">
+          <div id="results-section" className="flex min-w-0 flex-col gap-4">
+            {!results.isError && <CopyCalculatorResult text={`Modeled registration fees: $${results.totalRegistrationFee.toFixed(2)}`} />}
             {results.isError ? (
               <div className="bg-destructive/10 border-l-4 border-destructive rounded-lg p-5">
                 <div className="text-sm font-bold text-destructive mb-1 uppercase tracking-wider">Error</div>
@@ -295,38 +285,7 @@ export default function CarRegistrationFeeCalculator() {
         </div>
         
         {/* SEO CONTENT */}
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Car Registration Fee Calculator?</h2>
-            <p>A Car Registration Fee Calculator helps you estimate exactly how much it will cost to legally register and title your vehicle with the Department of Motor Vehicles (DMV). Registration fees are notoriously complex, often combining flat rates with value-based percentages and hidden surcharges. Whether you are buying a new car at a dealership, purchasing a used car from a private seller, or simply renewing your annual tags, this calculator removes the guesswork so you can budget appropriately without facing sticker shock at the DMV counter.</p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>Our algorithm breaks down the common multi-layered structure of US vehicle registration. First, it takes a standard <strong>State Base Fee</strong>. Then, it calculates the <strong>Ad Valorem Tax</strong> by taking the <code>Vehicle Value * Tax Rate</code>. Ad Valorem is Latin for "according to value," meaning more expensive cars pay higher taxes. Next, it adds one-time costs like the <strong>License Plate Fee</strong> and <strong>Title Transfer Fee</strong>. Finally, any input local taxes or late penalties are summed together to provide your total estimated out-the-door registration cost.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>The <strong>Total Registration Due</strong> is the final amount you should expect to pay to get your sticker and legal paperwork. <strong>Base & Plates</strong> represent the fixed administrative costs of maintaining your records and physical license plate. The <strong>Value Tax</strong> is often the largest portion of the bill, directly reflecting the market value of your vehicle. If you miss your renewal date, <strong>Late Penalties</strong> will be added to this total.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Key Factors</h2>
-            <p>The single largest variable in your registration fee is your <strong>Vehicle Value</strong>. If you live in a state that charges a 2% ad valorem tax, registering a $50,000 luxury SUV will cost you $1,000 in taxes alone, compared to just $200 for a $10,000 used car. <strong>Title Fees</strong> are a factor only when ownership changes hands; if you are simply renewing your annual registration, you can typically set the Title Fee and Plate Fee to zero, drastically lowering your estimate.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Advanced Features</h2>
-            <p>Under Advanced Options, you can input <strong>Local / County Tax</strong>. Many cities and counties add their own municipal "wheel tax" on top of the state registration fee to fund local road repairs. You can also calculate <strong>Late Penalties</strong>. Most DMVs are unforgiving; missing your expiration date by even a few days can trigger compounding late fees that quickly escalate.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Practical Examples</h2>
-            <p><strong>Example 1: The Annual Renewal.</strong> Sarah is renewing the tags on her 5-year-old car, now valued at $15,000. Her state charges a $40 base fee and a 1% value tax. Because she isn't transferring ownership, her title and plate fees are $0. Her total registration cost is a reasonable $190.</p>
-            <p><strong>Example 2: Buying a New Car.</strong> John just bought a brand new $60,000 truck. He has to pay the $50 base fee, $25 for new plates, $15 for the title transfer, and a massive 2% ad valorem tax because the vehicle is so valuable. When he goes to the DMV, his total bill will be a shocking $1,290.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Tips & Best Practices</h2>
-            <p>If you are buying a car from a private seller, always bring extra cash or a larger check than you expect; DMVs will not negotiate, and you cannot leave with your plates until the exact balance is paid in full. If you are renewing, set a calendar reminder a month in advance to avoid brutal late fees. Finally, remember that your Ad Valorem tax is tax-deductible on your federal income returns, so keep your registration receipt for tax season.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Benefits</h2>
-            <p>Using a Car Registration Fee Calculator provides peace of mind. It prevents you from walking into the DMV completely blind to the costs. By anticipating the heavy value-based taxes associated with newer vehicles, you can roll these costs into your initial car-buying budget rather than scrambling to drain your savings account just to get license plates.</p>
-          </section>
-          
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/car-registration-fee-calculator" />
-          <PopularCalculators />
-        </div>
+        <PopularCalculators exclude="/calculator/car-registration-fee-calculator" />
       </div>
     </>
   );

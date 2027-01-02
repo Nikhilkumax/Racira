@@ -61,21 +61,38 @@ All 50 focused tests, the standalone typecheck, both production builds and the f
 
 | Slug | Status | Change or reason | Guide words | Local HTTP |
 |---|---|---|---:|---:|
-| radiator-size-calculator | HIDDEN | The universal horsepower, core row and temperature factors lacked a validated heat-rejection model. | ? | 404 |
+| radiator-size-calculator | HIDDEN | The universal horsepower, core row and temperature factors lacked a validated heat-rejection model. | — | 404 |
 | wetland-mitigation-ratio-calculator | FIXED | Calculates acreage from entered permit ratios or credits and removes unsourced practice multipliers. | 549 | 200 |
-| vehicle-reliability-score-calculator | HIDDEN | Unvalidated weights transformed warning lights and recalls into predictions of reliability and repair cost. | ? | 404 |
+| vehicle-reliability-score-calculator | HIDDEN | Unvalidated weights transformed warning lights and recalls into predictions of reliability and repair cost. | — | 404 |
 | championship-points-calculator | FIXED | Uses dated 2027 FIA race and sprint tables, exact distance thresholds and dead-heat scoring, with manual points for other series. | 523 | 200 |
 | function-point-calculator | FIXED | Uses all 15 IFPUG unadjusted weights and estimates effort only from entered productivity. | 543 | 200 |
-| mechanical-seal-pressure-calculator | HIDDEN | Its generic seal multipliers and spring-pressure subtraction could not establish a safe operating limit. | ? | 404 |
+| mechanical-seal-pressure-calculator | HIDDEN | Its generic seal multipliers and spring-pressure subtraction could not establish a safe operating limit. | — | 404 |
 | angel-investment-return-calculator | FIXED | Corrected exit timing and zero-exit returns and separated distributable equity from headline valuation. | 565 | 200 |
 | ssd-tbw-calculator | FIXED | Corrected anniversary growth, partial warranty years, zero writes and GB/TB versus GiB/TiB labeling. | 577 | 200 |
 | break-bulk-cargo-cost-calculator | FIXED | Validates whole trucks and billed days, handles omitted quotes and cent-level ties. | 577 | 200 |
 | soccer-goals-per-game-calculator | FIXED | Uses recorded appearances and minutes with a zero-goal result, explicit comparison scope and unrounded projections. | 517 | 200 |
 
+## Batch 5 (original entries 41–50)
+
+All 59 focused tests, standalone typecheck, full production build and SEO/sitemap validators passed. Local HTTP verified 105 public routes returning 200, all 11,799 hidden registry paths returning 404, matching sitemap and search, and rendered review guides.
+
+| Slug | Status | Change or reason | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| sale-leaseback-value-calculator | FIXED | Compares discounted cash flows with holding, including the asset value given up. | 594 | 200 |
+| histamine-intolerance-load-calculator | HIDDEN | Food scores, liberator multipliers and symptom thresholds could not be validated against the clinical guideline. | — | 404 |
+| gymnastics-difficulty-score-calculator | FIXED | Totals recognized difficulty credits and separates execution from neutral deductions. | 535 | 200 |
+| car-registration-fee-calculator | FIXED | Totals entered assessments and fees with validated fields and cent rounding. | 560 | 200 |
+| plan529-calculator | FIXED | Corrected zero and negative return handling, enrollment now and monthly contributions. | 588 | 200 |
+| home-loan-calculator | FIXED | Uses capped amortization, validates both down-payment modes and separates carrying costs. | 563 | 200 |
+| auto-loan-calculator | FIXED | Distinguishes the sales tax basis, trade payoff and cash or financed fees. | 585 | 200 |
+| bike-loan-calculator | FIXED | Counts accessories once and applies selected tax and fee treatment. | 580 | 200 |
+| boat-loan-calculator | FIXED | Reconciles trade, tax and fees and supports zero interest and cash purchase. | 573 | 200 |
+| biweekly-mortgage-calculator | FIXED | Corrects zero-interest and final installments in the 14-day scenario. | 547 | 200 |
+
 ## Resume
 
-After batch 4 production verification, batch 5 starts at `sale-leaseback-value-calculator` (original entry 41) and ends at `biweekly-mortgage-calculator` (entry 50).
+Batch 6 starts at `home-loan-emi-calculator-india` (original entry 51). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
-After each batch, add known answers, original server-rendered guides and an audit commit, then update this log. Rebuild with `npm run build` and verify with `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body` and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Next adds its custom build output to tsconfig during build. Remove only that generated entry from the working file afterward without staging it. The build output and logs stay local.
+For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Outstanding across the project: formula, interaction and guide checks for batches 5–12, with per-tool 375px CSS review. AdSense account approval, actual ad serving and pointer/device interaction were not verified. A release operator would configure a real responsive manual unit and keep Auto ads disabled on Calculator paths after publishing the Google consent message.
+Remaining: batches 6 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.

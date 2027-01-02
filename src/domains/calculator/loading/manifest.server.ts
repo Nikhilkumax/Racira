@@ -6496,7 +6496,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-registration-fee-calculator": {
     "category": "transportation",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/car-registration-fee-calculator"
+    }
   },
   "carrier-performance-score-calculator": {
     "category": "business",
@@ -7138,7 +7140,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "plan529-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/plan529-calculator"
+    }
   },
   "pmi-removal-date-calculator": {
     "category": "finance",

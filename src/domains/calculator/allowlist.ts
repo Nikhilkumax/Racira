@@ -33,7 +33,6 @@ export const CALCULATOR_ALLOWLIST: readonly string[] = [
   "break-bulk-cargo-cost-calculator",
   "soccer-goals-per-game-calculator",
   "sale-leaseback-value-calculator",
-  "histamine-intolerance-load-calculator",
   "gymnastics-difficulty-score-calculator",
   "car-registration-fee-calculator",
   "plan529-calculator",

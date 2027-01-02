@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { useState } from "react";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { ChevronDown, Printer, RotateCcw, Calculator } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
 import { calculateBiweeklyMortgage, type BiweeklyMortgageInputs, type BiweeklyMortgageResults } from "./biweeklyMortgageLogic";
@@ -50,7 +49,7 @@ const CompactInput = ({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
+        className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
         {...props}
       />
       {suffix && (
@@ -81,19 +80,19 @@ const BiWeeklyMortgageCalculator = () => {
   const [extraBiWeeklyPayment, setExtraBiWeeklyPayment] = useState(DEFAULTS.extraBiWeeklyPayment);
   
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [results, setResults] = useState<BiweeklyMortgageResults | null>(null);
-
-  // Initial calculation on mount
-  useEffect(() => {
-    handleCalculate();
-  }, []);
+  const [results, setResults] = useState<BiweeklyMortgageResults | null>(() => calculateBiweeklyMortgage({
+    loanAmount: readCalculatorNumber(DEFAULTS.loanAmount),
+    interestRate: readCalculatorNumber(DEFAULTS.interestRate),
+    loanTerm: readCalculatorNumber(DEFAULTS.loanTerm),
+    extraBiWeeklyPayment: readCalculatorNumber(DEFAULTS.extraBiWeeklyPayment),
+  }));
 
   const handleCalculate = () => {
     const inputs: BiweeklyMortgageInputs = {
-      loanAmount: parseFloat(loanAmount) || 0,
-      interestRate: parseFloat(interestRate) || 0,
-      loanTerm: parseFloat(loanTerm) || 0,
-      extraBiWeeklyPayment: parseFloat(extraBiWeeklyPayment) || 0,
+      loanAmount: readCalculatorNumber(loanAmount),
+      interestRate: readCalculatorNumber(interestRate),
+      loanTerm: readCalculatorNumber(loanTerm),
+      extraBiWeeklyPayment: readCalculatorNumber(extraBiWeeklyPayment),
     };
     setResults(calculateBiweeklyMortgage(inputs));
   };
@@ -106,39 +105,29 @@ const BiWeeklyMortgageCalculator = () => {
     setShowAdvanced(false);
     
     setResults(calculateBiweeklyMortgage({
-      loanAmount: parseFloat(DEFAULTS.loanAmount),
-      interestRate: parseFloat(DEFAULTS.interestRate),
-      loanTerm: parseFloat(DEFAULTS.loanTerm),
-      extraBiWeeklyPayment: parseFloat(DEFAULTS.extraBiWeeklyPayment)
+      loanAmount: readCalculatorNumber(DEFAULTS.loanAmount),
+      interestRate: readCalculatorNumber(DEFAULTS.interestRate),
+      loanTerm: readCalculatorNumber(DEFAULTS.loanTerm),
+      extraBiWeeklyPayment: readCalculatorNumber(DEFAULTS.extraBiWeeklyPayment)
     }));
   };
 
   const pieData = results ? [
-    { name: "Principal", value: parseFloat(loanAmount) || 0, color: "hsl(var(--primary))" },
+    { name: "Principal", value: results.principal, color: "hsl(var(--primary))" },
     { name: "Interest", value: results.biWeeklyTotalInterest, color: "#10b981" },
   ] : [];
 
-  const faqs = [
-    { question: "How does a bi-weekly mortgage save money?", answer: "There are 52 weeks in a year, which equals 26 bi-weekly periods. If you pay half your monthly mortgage payment every two weeks, you make 26 half-payments. This equals 13 full payments in a year, instead of the standard 12. That one extra payment goes entirely toward the principal, dramatically accelerating payoff." },
-    { question: "Do I need a special bi-weekly loan?", answer: "No. You can manually achieve the exact same mathematical result by taking your normal monthly payment, dividing it by 12, and adding that amount as 'extra principal' to your regular monthly payment." },
-    { question: "Should I sign up for my bank's bi-weekly program?", answer: "Be careful. Many banks charge setup fees ($200-$400) or monthly transaction fees for their official bi-weekly programs. It is almost always better to just manually send one extra payment per year, or add 1/12th extra to each monthly check, for free." },
-    { question: "Can I add extra payments to a bi-weekly schedule?", answer: "Yes! Using the advanced options, you can add an extra amount to each of your 26 bi-weekly payments. This will pay off your loan even faster and save more in interest." },
-    { question: "How is bi-weekly different from semi-monthly?", answer: "Bi-weekly means paying every 14 days (26 payments per year). Semi-monthly means paying twice a month, usually on the 1st and 15th (24 payments per year). Semi-monthly does not result in an extra yearly payment, so it doesn't offer the same massive interest savings as bi-weekly." },
-    { question: "Does my lender apply the payment immediately?", answer: "This depends on your lender. Some lenders hold the bi-weekly payments in a suspense account and only apply them once a month. To get the maximum benefit, ensure your lender applies partial payments immediately to reduce your daily average balance." },
-  ];
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Bi-Weekly Mortgage Calculator" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Bi-Weekly Mortgage Calculator</h1>
         
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT COLUMN: INPUTS */}
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
             
             {/* Normal Tier */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4">
               <CompactInput
                 id="loan-amount"
                 label="Loan Amount"
@@ -208,7 +197,9 @@ const BiWeeklyMortgageCalculator = () => {
           </div>
 
           {/* RIGHT COLUMN: RESULTS */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            {!results && <p role="alert" className="text-destructive">Enter a positive mortgage balance, a term from 1 to 50 whole years, a rate from 0% to 100% and non-negative extra principal.</p>}
+            {results && <CopyCalculatorResult text={`Monthly mortgage payment: $${results.monthlyPayment.toFixed(2)}; every 14 days: $${results.biWeeklyPayment.toFixed(2)}; modeled interest difference: $${results.interestSaved.toFixed(2)}`} />}
             {results && (
               <>
                 {/* 1. Primary Result Card */}
@@ -216,12 +207,12 @@ const BiWeeklyMortgageCalculator = () => {
                   <p className="text-xs uppercase tracking-wide text-muted-foreground font-bold mb-1">Total Interest Saved</p>
                   <p className="text-4xl font-black text-primary">${results.interestSaved.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</p>
                   <p className="text-sm text-muted-foreground mt-1">
-                    By switching to bi-weekly payments, you'll pay off your loan <strong>{results.timeSavedYears.toFixed(1)} years</strong> earlier.
+                    The modeled payoff is {Math.abs(results.timeSavedYears).toFixed(2)} years {results.timeSavedYears >= 0 ? "earlier" : "later"}.
                   </p>
                 </div>
 
                 {/* 2. 3-Stat Bar */}
-                <div className="grid grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card divide-x divide-border">
+                <div className="grid grid-cols-1 gap-0 break-words rounded-lg border border-border bg-card min-[440px]:grid-cols-3 divide-x divide-border">
                   <div className="p-4 flex flex-col items-center justify-center text-center">
                     <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Time Saved</p>
                     <p className="text-lg font-bold text-green-600">{results.timeSavedYears.toFixed(1)} yrs</p>
@@ -237,7 +228,7 @@ const BiWeeklyMortgageCalculator = () => {
                 </div>
 
                 {/* 3. Breakdown Table */}
-                <div className="border border-border rounded-lg overflow-hidden bg-card">
+                <div className="border border-border rounded-lg overflow-x-auto bg-card">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-muted/50 border-b border-border">
@@ -259,7 +250,7 @@ const BiWeeklyMortgageCalculator = () => {
                       </tr>
                       <tr>
                         <td className="px-4 py-3 font-medium text-foreground">Years to Payoff</td>
-                        <td className="px-4 py-3 text-right">{parseFloat(loanTerm).toFixed(1)}</td>
+                        <td className="px-4 py-3 text-right">{results.termYears.toFixed(1)}</td>
                         <td className="px-4 py-3 text-right text-green-600 font-bold">{results.payoffYears.toFixed(1)}</td>
                       </tr>
                       <tr>
@@ -317,11 +308,11 @@ const BiWeeklyMortgageCalculator = () => {
                     <div className="grid grid-cols-2 gap-y-3 gap-x-4">
                       <div className="flex flex-col">
                         <span className="text-xs text-muted-foreground uppercase tracking-wider">Loan Amt</span>
-                        <span className="text-sm font-medium">${parseFloat(loanAmount).toLocaleString()}</span>
+                        <span className="text-sm font-medium">${results.principal.toLocaleString("en-US")}</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-xs text-muted-foreground uppercase tracking-wider">Interest Rate</span>
-                        <span className="text-sm font-medium">{interestRate}%</span>
+                        <span className="text-sm font-medium">{results.interestRate}%</span>
                       </div>
                       <div className="flex flex-col">
                         <span className="text-xs text-muted-foreground uppercase tracking-wider">Standard Int</span>
@@ -345,97 +336,7 @@ const BiWeeklyMortgageCalculator = () => {
         </div>
 
         {/* SEO CONTENT SECTION */}
-        <div className="max-w-[1180px] mt-12">
-          <AdPlaceholder className="mb-10" />
-          
-          <section className="mt-12 space-y-8 text-base text-foreground">
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">What Is a Bi-Weekly Mortgage Calculator?</h2>
-              <p>
-                A bi-weekly mortgage calculator is a financial tool designed to show you exactly how much money and time you can save by altering your mortgage payment schedule. Instead of making one standard payment per month, a bi-weekly schedule splits that monthly payment in half, requiring you to make payments every 14 days. 
-              </p>
-              <p>
-                Because there are 52 weeks in a calendar year, paying every two weeks results in 26 half-payments. This perfectly equals 13 full payments over the course of the year. This calculator is primarily used by homeowners who want to pay off their mortgages years early and save tens of thousands of dollars in interest without significantly changing their monthly budget.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">How It Works (The Math Behind It)</h2>
-              <p>
-                The underlying math of this strategy relies on the standard amortization formula combined with accelerated principal reduction. The standard monthly payment <code>M</code> is calculated as:
-              </p>
-              <p>
-                <code>M = P[r(1+r)^n] / [(1+r)^n - 1]</code>
-              </p>
-              <p>
-                Where <code>P</code> is the principal loan amount, <code>r</code> is the monthly interest rate, and <code>n</code> is the total number of months in the loan term.
-              </p>
-              <p>
-                When you switch to a bi-weekly schedule, your payment is exactly <code>M / 2</code>. However, because you make this payment 26 times a year, the total amount paid annually is <code>13 * M</code> instead of <code>12 * M</code>. The extra full payment is applied entirely to the principal balance, which violently decreases the balance upon which future interest is calculated, triggering a compounding savings effect.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-              <p>
-                The primary result card displays your <strong>Total Interest Saved</strong>. This is the difference between the total interest you would pay over the standard 30-year (or 15-year) schedule and the interest paid on the accelerated bi-weekly schedule. 
-              </p>
-              <p>
-                The <strong>Time Saved</strong> metric indicates how many years early you will burn your mortgage documents. The breakdown table provides a side-by-side comparison of the standard vs. bi-weekly approach, clearly outlining your total cost of loan in both scenarios. Remember that the "extra" money isn't lost; it goes directly into your home equity.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">Key Factors & Inputs</h2>
-              <p>
-                The Normal tier inputs are the basics needed to calculate your amortization:
-                <p><strong>Loan Amount:</strong> The remaining principal balance of your mortgage.</p>
-                <p><strong>Interest Rate:</strong> Your annual percentage rate (APR).</p>
-                <p><strong>Loan Term:</strong> The original (or remaining) length of the loan in years.</p>
-              </p>
-              <p>
-                The <strong>Advanced Options</strong> tier allows for more precise power-user forecasting.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">Advanced Features</h2>
-              <p>
-                Our Advanced Options include the ability to add an <strong>Extra Bi-Weekly Payment</strong>. This is crucial for borrowers who not only want to leverage the 13th payment effect but also have extra cash flow to aggressively attack the debt. By adding even $50 extra every two weeks, you can shave additional years off the mortgage and compound the interest savings exponentially.
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">Practical Examples</h2>
-              <p>
-                <strong>Scenario A: Standard 30-Year Loan.</strong> Assume a $300,000 mortgage at 6.5% interest. The standard monthly payment is $1,896.20. Over 30 years, you will pay $382,633 in interest alone.
-              </p>
-              <p>
-                <strong>Scenario B: Bi-Weekly Power.</strong> Taking that same $300,000 loan, you pay $948.10 every two weeks. You will pay off the loan in just 23.4 years and save $96,000 in interest. 
-              </p>
-              <p>
-                <strong>Scenario C: Advanced Options.</strong> You use the bi-weekly schedule ($948.10) but add an extra $50 to each payment ($998.10 total). You now pay off the loan in 21.2 years and save over $120,000 in interest!
-              </p>
-            </div>
-
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold mb-3">Tips & Best Practices</h2>
-              <p>
-                Never pay a third-party company or your bank a setup fee to enroll in a bi-weekly program. You can easily achieve this yourself by simply dividing your monthly payment by 12, and adding that amount to your principal payment each month. Alternatively, you can set up automated transfers from your checking to a separate savings account every time you get paid (bi-weekly), and then make one massive extra principal payment at the end of the year.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold mb-3">Benefits of Using This Calculator</h2>
-              <p>
-                This calculator provides an exact, mathematically sound comparison of your payment options. It allows you to visualize the massive long-term benefits of minor short-term cash flow adjustments. By making informed decisions today, you can guarantee a debt-free future decades ahead of schedule.
-              </p>
-            </div>
-          </section>
-
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/bi-weekly-mortgage" />
-          <PopularCalculators exclude="/calculator/biweekly-mortgage-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/biweekly-mortgage-calculator" />
       </div>
     </>
   );
