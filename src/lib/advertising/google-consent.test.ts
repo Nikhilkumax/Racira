@@ -8,7 +8,7 @@ import { CadAdvertisement } from "../../domains/cad/components/CadAdvertisement"
 import { WritingAdvertisement } from "../../domains/writing/components/writing-advertisement";
 import { startGoogleConsent, type ConsentWindow } from "./google-consent";
 
-function fixture(path = "/colors/contrast-checker", width?: number) {
+function fixture(path = "/colors/contrast-checker", manualSlot?: { selector: string; width: number }) {
   const scripts: any[] = [], listeners = new Map<string, Function>();
   let queuedBeforeCmp = 0;
   let forbidden = false, reloads = 0, assigned = "", consent: Function = () => {}, observer: Function = () => {}, removed: unknown;
@@ -28,8 +28,8 @@ function fixture(path = "/colors/contrast-checker", width?: number) {
       scripts.push(script);
     } },
     querySelector(selector: string) {
-      if (selector === "ins[data-writing-ad-slot]" || selector === "ins[data-cad-ad-slot]") return width === undefined ? null : { clientWidth: width, isConnected: true, dataset: {} };
-      return forbidden ? {} : null;
+      if (selector === "[data-no-ads=\"true\"]") return forbidden ? {} : null;
+      return manualSlot && selector === manualSlot.selector ? { clientWidth: manualSlot.width, isConnected: true, dataset: {} } : null;
     },
     createElement() { const script = { dataset: {}, remove() { scripts.splice(scripts.indexOf(script), 1); } }; return script; },
     addEventListener(name: string, fn: Function) { listeners.set(name, fn); },
@@ -118,23 +118,40 @@ test("programmatic navigation, back and error markers require a fresh document",
   } finally { f.cleanup(); }
 });
 
-test("Writing requests a configured, visible reserved slot after consent and script load", () => {
-  for (const width of [undefined, 0, 300]) {
-    const f = fixture("/writing/word-count-tool", width);
-    try {
-      f.ready();
-      f.consent({ gdprApplies: true });
-      assert.equal(f.scripts.length, 1);
-      f.consent({ gdprApplies: false });
-      assert.equal(f.scripts.length, width === 300 ? 2 : 1);
-      if (width === 300) {
-        assert.equal(f.win.adsbygoogle, undefined);
-        f.scripts[1].onload();
-        assert.deepEqual(f.win.adsbygoogle, [{}]);
-      }
-    } finally { f.cleanup(); }
-  }
-});
+for (const [domain, path] of [
+  ["writing", "/writing"],
+  ["writing", "/writing/word-count-tool"],
+  ["cad", "/cad/scale-bar-tool"],
+  ["calculator", "/calculator/pmi-calculator"],
+]) {
+  test(`${path} requests its visible manual slot after consent and script load`, () => {
+    const selector = `ins[data-${domain}-ad-slot]`;
+    const scenarios = [
+      { slot: undefined, adExpected: false },
+      { slot: { selector: "ins[data-other-ad-slot]", width: 300 }, adExpected: false },
+      { slot: { selector, width: 299 }, adExpected: false },
+      { slot: { selector, width: 300 }, adExpected: true },
+    ];
+    for (const { slot, adExpected } of scenarios) {
+      const f = fixture(path, slot);
+      try {
+        assert.equal(f.scripts.length, 1);
+        assert.match(f.scripts[0].src, /fundingchoicesmessages/);
+        f.ready();
+        f.consent({ gdprApplies: true, purpose: { consents: { 1: true } } });
+        assert.equal(f.scripts.length, 1, "partial consent must not load the ad script");
+        f.consent({ gdprApplies: true, purpose: { consents: { 1: true } }, vendor: { consents: { 755: true } } });
+        assert.equal(f.scripts.length, adExpected ? 2 : 1);
+        if (adExpected) {
+          assert.match(f.scripts[1].src, /adsbygoogle/);
+          assert.equal(f.win.adsbygoogle, undefined);
+          f.scripts[1].onload();
+          assert.deepEqual(f.win.adsbygoogle, [{}]);
+        }
+      } finally { f.cleanup(); }
+    }
+  });
+}
 
 test("CAD placement is omitted without a valid configured unit and consent settings", () => {
   const keys = ["NEXT_PUBLIC_ADSENSE_VERIFY", "NEXT_PUBLIC_GOOGLE_CMP_ENABLED", "NEXT_PUBLIC_CAD_AD_SLOT"] as const;
@@ -156,23 +173,6 @@ test("CAD placement is omitted without a valid configured unit and consent setti
       else process.env[key] = original[index];
     });
     (globalThis as any).React = previousReact;
-  }
-});
-
-test("CAD uses the configured manual slot only after consent", () => {
-  for (const width of [undefined, 0, 300]) {
-    const f = fixture("/cad/scale-bar-tool", width);
-    try {
-      f.ready();
-      f.consent({ gdprApplies: true });
-      assert.equal(f.scripts.length, 1);
-      f.consent({ gdprApplies: false });
-      assert.equal(f.scripts.length, width === 300 ? 2 : 1);
-      if (width === 300) {
-        f.scripts[1].onload();
-        assert.deepEqual(f.win.adsbygoogle, [{}]);
-      }
-    } finally { f.cleanup(); }
   }
 });
 

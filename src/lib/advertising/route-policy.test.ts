@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CAD_ALLOWLIST } from "@/domains/cad/allowlist";
+import { CALCULATOR_ALLOWLIST } from "@/domains/calculator/allowlist";
 import { TYPOGRAPHY_ALLOWLIST } from "@/domains/typography/allowlist";
+import { WRITING_ALLOWLIST } from "@/domains/writing/allowlist";
 import { isAdvertisingRoute } from "./route-policy";
 
 test("published Finance article and populated topic pages are eligible", () => {
@@ -64,6 +66,29 @@ test("CAD ads require a matching publication marker on an allowlisted tool", () 
   }
   for (const path of ["/cad", "/cad/2d-drafting", "/cad/gdt", "/cad/floor-plan-drawer", "/cad/scale-bar-tool/missing"]) {
     assert.equal(isAdvertisingRoute(path, path), false, path);
+  }
+});
+
+test("Calculator ads require a matching publication marker on an allowlisted tool", () => {
+  for (const slug of CALCULATOR_ALLOWLIST) {
+    const path = `/calculator/${slug}`;
+    assert.equal(isAdvertisingRoute(path, path), true, path);
+    assert.equal(isAdvertisingRoute(path), false, path);
+    assert.equal(isAdvertisingRoute(path, "/calculator"), false, path);
+  }
+  for (const path of ["/calculator", "/calculator/insulin-dosage-calculator", "/calculator/pmi-calculator/missing"]) {
+    assert.equal(isAdvertisingRoute(path, path), false, path);
+  }
+});
+
+test("Writing index and public tools can load consent with a Writing ad slot", () => {
+  assert.equal(isAdvertisingRoute("/writing"), true);
+  for (const slug of WRITING_ALLOWLIST) {
+    const path = `/writing/${slug}`;
+    assert.equal(isAdvertisingRoute(path), true, path);
+  }
+  for (const path of ["/writing/scene-and-chapter-organizer", "/writing/word-count-tool/missing"]) {
+    assert.equal(isAdvertisingRoute(path), false, path);
   }
 });
 
