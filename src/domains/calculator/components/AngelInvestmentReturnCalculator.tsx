@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -17,7 +16,7 @@ interface AngelInputs {
   targetMoic: number;
 }
 
-const DEFAULTS: AngelInputs = {
+export const DEFAULTS: AngelInputs = {
   initialInvestment: 50000,
   totalRoundSize: 1000000,
   preMoneyValuation: 4000000,
@@ -57,18 +56,26 @@ interface AngelResult {
   errorMsg: string;
 }
 
-function computeAngel(i: AngelInputs): AngelResult {
+export function computeAngel(i: AngelInputs): AngelResult {
   const invalid =
-    i.initialInvestment <= 0 ||
+    !Object.values(i).every(value => Number.isFinite(value) && Math.abs(value) <= 1e12) ||
+    i.initialInvestment < 0.01 ||
     i.totalRoundSize <= 0 ||
     i.preMoneyValuation < 0 ||
-    i.expectedExitValuation <= 0 ||
-    i.timeToExitYears <= 0 ||
+    i.expectedExitValuation < 0 ||
+    i.timeToExitYears < 0.25 || i.timeToExitYears > 100 ||
     i.futureDilution < 0 ||
     i.futureDilution >= 100 ||
     i.targetMoic <= 0 ||
     i.initialInvestment > i.totalRoundSize;
 
+  if (invalid) return {
+    postMoneyValuation: 0, ownershipAtInvestment: 0, ownershipAtExit: 0, exitProceeds: 0,
+    netProfit: 0, roi: 0, moic: 0, irr: 0, yearsToExit: 0, requiredExitForTarget: 0,
+    exitShortfallVsTarget: 0, dilutionPct: 0, valuePerDollarAtExit: 0, path: [],
+    valid: false,
+    errorMsg: "Check the amounts and ownership. Use at least $0.01 of investment, dilution below 100% and an exit horizon of 0.25–100 years.",
+  };
   const postMoneyValuation = i.preMoneyValuation + i.totalRoundSize;
   const ownershipAtInvestment = postMoneyValuation > 0 ? (i.initialInvestment / postMoneyValuation) * 100 : 0;
   const ownershipAtExit = ownershipAtInvestment * (1 - i.futureDilution / 100);
@@ -76,18 +83,18 @@ function computeAngel(i: AngelInputs): AngelResult {
   const netProfit = exitProceeds - i.initialInvestment;
   const moic = i.initialInvestment > 0 ? exitProceeds / i.initialInvestment : 0;
   const roi = i.initialInvestment > 0 ? (netProfit / i.initialInvestment) * 100 : 0;
-  const irr = i.timeToExitYears > 0 && moic > 0 ? (Math.pow(moic, 1 / i.timeToExitYears) - 1) * 100 : 0;
+  const irr = moic === 0 ? -100 : Math.expm1(Math.log(moic) / i.timeToExitYears) * 100;
 
   const requiredExitForTarget =
     ownershipAtExit > 0 ? (i.targetMoic * i.initialInvestment) / (ownershipAtExit / 100) : 0;
 
-  // Value path at the implied IRR, from entry to exit.
-  const years = Math.max(1, Math.round(i.timeToExitYears));
-  const marks = Array.from(new Set([0, Math.round(years * 0.25), Math.round(years * 0.5), Math.round(years * 0.75), years]));
+  // Value path at the implied annualized return, from entry to exit.
+  const years = i.timeToExitYears;
+  const marks = moic === 0 ? [0, years] : [0, years * 0.25, years * 0.5, years * 0.75, years];
   const path: PathStep[] = marks.map((year) => {
-    const value = i.initialInvestment * Math.pow(1 + irr / 100, year);
+    const value = year === 0 ? i.initialInvestment : year === years ? exitProceeds : i.initialInvestment * Math.pow(moic, year / years);
     return {
-      label: year === 0 ? "Entry" : year === years ? "Exit" : `Year ${year}`,
+      label: year === 0 ? "Entry" : year === years ? "Exit" : `${fmt(year, 2)} years`,
       year,
       value,
       multiple: i.initialInvestment > 0 ? value / i.initialInvestment : 0,
@@ -110,10 +117,8 @@ function computeAngel(i: AngelInputs): AngelResult {
     dilutionPct: i.futureDilution,
     valuePerDollarAtExit: moic,
     path,
-    valid: !invalid,
-    errorMsg: invalid
-      ? "Enter an investment and exit valuation above zero, a round size at least as large as the investment, dilution below 100%, and an exit horizon above zero."
-      : "",
+    valid: true,
+    errorMsg: "",
   };
 }
 
@@ -192,13 +197,13 @@ export default function AngelInvestmentReturnCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): AngelInputs => ({
-    initialInvestment: parseFloat(initialInvestment) || 0,
-    totalRoundSize: parseFloat(totalRoundSize) || 0,
-    preMoneyValuation: parseFloat(preMoneyValuation) || 0,
-    expectedExitValuation: parseFloat(expectedExitValuation) || 0,
-    timeToExitYears: parseFloat(timeToExitYears) || 0,
-    futureDilution: parseFloat(futureDilution) || 0,
-    targetMoic: parseFloat(targetMoic) || 0,
+    initialInvestment: readCalculatorNumber(initialInvestment),
+    totalRoundSize: readCalculatorNumber(totalRoundSize),
+    preMoneyValuation: readCalculatorNumber(preMoneyValuation),
+    expectedExitValuation: readCalculatorNumber(expectedExitValuation),
+    timeToExitYears: readCalculatorNumber(timeToExitYears),
+    futureDilution: readCalculatorNumber(futureDilution),
+    targetMoic: readCalculatorNumber(targetMoic),
   });
 
   const [calcInputs, setCalcInputs] = useState<AngelInputs>(() => DEFAULTS);
@@ -218,54 +223,21 @@ export default function AngelInvestmentReturnCalculator() {
     setTimeToExitYears(String(DEFAULTS.timeToExitYears));
     setFutureDilution(String(DEFAULTS.futureDilution));
     setTargetMoic(String(DEFAULTS.targetMoic));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(computeAngel(DEFAULTS));
   };
 
-  const faqs = [
-    {
-      question: "How is angel investment ownership calculated?",
-      answer:
-        "Ownership is the cheque divided by the post-money valuation, which is the pre-money valuation plus the size of the round. Writing a fifty thousand dollar cheque into a one million dollar round on a four million dollar pre-money values the company at five million post-money, so the stake is one percent. Everything else in the return calculation flows from that figure.",
-    },
-    {
-      question: "Why does dilution matter so much?",
-      answer:
-        "Because later rounds sell new shares and shrink your percentage without taking anything from you directly. A one percent stake diluted twenty percent before exit becomes eight tenths of one percent, which cuts the exit proceeds by a fifth even if the company succeeds exactly as planned. Realistic modelling therefore applies expected dilution to the stake before calculating returns, not after.",
-    },
-    {
-      question: "What is a good MOIC for an angel investment?",
-      answer:
-        "Conventional targets run from ten times invested capital for a single early-stage cheque to considerably more when accounting for the failures that never return anything. Because most early-stage investments return little or nothing, the winners have to carry the portfolio, which is why professionals underwrite each deal against a high target multiple rather than a market average.",
-    },
-    {
-      question: "Is the IRR meaningful for a single deal?",
-      answer:
-        "It is useful for comparing a deal with other uses of the same money, because it converts a lump-sum multiple into an annual rate. A ten times return in seven years is about thirty-nine percent a year, and a five times return over the same period is about twenty-six percent. What IRR cannot do is capture the probability of failure, so pair it with how likely the exit valuation actually is.",
-    },
-  ];
 
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Finance", href: "/calculator#finance" },
-          { label: "Angel Investment Return Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">
-          Angel Investment Return Calculator
-        </h1>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="The Round">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="initial-investment"
                   label="Your Investment"
@@ -300,7 +272,7 @@ export default function AngelInvestmentReturnCalculator() {
             </SubSection>
 
             <SubSection title="The Exit">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="exit-valuation"
                   label="Exit Valuation"
@@ -336,7 +308,7 @@ export default function AngelInvestmentReturnCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Dilution & Target">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="dilution"
                         label="Future Dilution"
@@ -398,7 +370,7 @@ export default function AngelInvestmentReturnCalculator() {
                 {fmt(results.moic, 2)}x
               </div>
               <div className="text-sm text-muted-foreground font-medium">
-                {`About ${fmt(results.irr, 1)}% a year over ${fmt(results.yearsToExit, 0)} years at the modelled exit`}
+                {results.valid ? `About ${fmt(results.irr, 1)}% a year over ${fmt(results.yearsToExit, 2)} years at the modeled exit` : results.errorMsg}
               </div>
             </div>
 
@@ -415,12 +387,13 @@ export default function AngelInvestmentReturnCalculator() {
               </div>
               <div className="w-px h-8 bg-border"></div>
               <div className="flex flex-col">
-                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">IRR</span>
+                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Annualized return</span>
                 <span className="font-extrabold text-foreground">{fmt(results.irr, 1)}%</span>
               </div>
             </div>
 
             {/* BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`Exit proceeds: $${fmt(results.exitProceeds)}; multiple: ${fmt(results.moic)}×; annualized return: ${fmt(results.irr)}%`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -528,63 +501,7 @@ export default function AngelInvestmentReturnCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is an Angel Investment Return Calculator?</h2>
-            <p>
-              An angel investment return calculator models what a single early-stage cheque returns if the company exits at
-              a given valuation. It converts the round terms into an ownership percentage, applies the dilution expected
-              from later financing rounds, and multiplies the surviving stake by the exit value. The result is expressed as
-              a multiple on invested capital, with the equivalent annual rate beside it.
-            </p>
-            <p>
-              The value of doing this arithmetic before writing a cheque is that it exposes how demanding early-stage
-              outcomes really are. A stake that sounds generous at entry often survives to exit as a fraction of the
-              original percentage, and a valuation that sounds enormous can still produce a modest multiple once dilution
-              and time are accounted for.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The round&apos;s post-money valuation is the pre-money figure plus the total raised. Dividing your cheque by
-              that post-money value gives ownership at entry. Future dilution is then subtracted, because subsequent rounds
-              issue new shares and reduce your proportion without changing the number of shares you hold. What remains is
-              the stake that participates in the exit.
-            </p>
-            <p>
-              Multiplying that stake by the expected exit valuation produces proceeds, and the difference from your cheque
-              is the profit. Dividing proceeds by cost gives the multiple, and raising the multiple to the power of one over
-              the holding period converts it into an annual rate. The calculator also solves the reverse question, showing
-              the exit valuation required to hit a target multiple, which is often the more useful number when deciding
-              whether a deal is worth doing at all.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card reports the multiple with the implied annual rate beneath it. The three-stat bar sets exit
-              proceeds against net profit and the internal rate of return, while the first table walks from the post-money
-              valuation through ownership at entry and exit to the required exit valuation for your target multiple.
-            </p>
-            <p>
-              The second table shows the value path the multiple implies, and it is worth studying because it makes the
-              shape of the return tangible. Early-stage value does not grow evenly — it typically sits near entry for years
-              and then reprices sharply at a successful financing or acquisition. That pattern is why the annual rate can
-              look impressive even when the multiple was earned in a single event late in the holding period.
-            </p>
-            <p>
-              Finally, keep the failure rate in view. A portfolio of ten cheques where nine return nothing and one returns
-              ten times is a good outcome, not a disappointment — but it means each deal has to be underwritten against a
-              high target multiple rather than a blended average. Use the calculator to test the exit valuation honestly,
-              including the scenarios where the company raises more money at a flat or lower price and your stake is
-              diluted without any improvement in value. Save the numbers for each deal you review so you can compare the
-              implied annual rate, ownership percentage and required exit across the whole portfolio instead of judging
-              one offer in isolation.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/angel-investment-return-calculator" />
-          <PopularCalculators exclude="/calculator/angel-investment-return-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/angel-investment-return-calculator" />
       </div>
     </>
   );

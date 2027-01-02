@@ -6,7 +6,6 @@ import type { ComponentType } from "react";
 import CalculatorSkeleton from "@/domains/calculator/components/ui/CalculatorSkeleton";
 
 const components: Record<string, ComponentType> = {
-  "mechanical-seal-pressure-calculator": dynamic(() => import("@/domains/calculator/components/MechanicalSealPressureCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "mean-time-between-failures-mtbf-calculator": dynamic(() => import("@/domains/calculator/components/MtbfCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "kaizen-event-savings-calculator": dynamic(() => import("@/domains/calculator/components/KaizenEventSavingsCalculator"), { loading: () => <CalculatorSkeleton /> }),
 };
@@ -18,6 +17,7 @@ if (process.env.NODE_ENV !== "production") {
   "bridge-span-to-depth-ratio-calculator": dynamic(() => import("@/domains/calculator/components/BridgeSpanToDepthRatioCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "hydraulic-retention-time-hrt-calculator": dynamic(() => import("@/domains/calculator/components/HydraulicRetentionTimeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "elastic-modulus-of-concrete-calculator": dynamic(() => import("@/domains/calculator/components/ElasticModulusOfConcreteCalculator"), { loading: () => <CalculatorSkeleton /> }),
+  "mechanical-seal-pressure-calculator": dynamic(() => import("@/domains/calculator/components/MechanicalSealPressureCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "groundwater-contamination-plume-calculator": dynamic(() => import("@/domains/calculator/components/GroundwaterContaminationPlumeCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "colpitts-oscillator-calculator": dynamic(() => import("@/domains/calculator/components/ColpittsOscillatorCalculator"), { loading: () => <CalculatorSkeleton /> }),
   "fugacity-calculator": dynamic(() => import("@/domains/calculator/components/FugacityCalculator"), { loading: () => <CalculatorSkeleton /> }),

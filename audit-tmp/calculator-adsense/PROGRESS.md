@@ -40,25 +40,42 @@ Batch 1 commit: `c250a54b`. Batch 2 commit: `f7c6ced1`. All 33 focused tests, ty
 
 ## Batch 3 (original entries 21–30)
 
-All 42 focused tests passed. Production verification is running. Source word counts for all 22 audited guides exceeded 500 without headings, references or disclaimers.
+Batch 3 commit: `88253e81`. All 42 focused tests and the full production build, SEO hooks and sitemap validator passed. Local HTTP confirmed 109 public tools, 109 sitemap entries, 11,795 hidden registry slugs returning 404 and matching search.
 
-| Slug | Status | Change or reason |
-|---|---|---|
-| returns-processing-cost-calculator | FIXED | Validated costs and the loss share, including zero returns and full loss, and clarified the per-item cost model. |
-| rv-loan-payment-calculator | FIXED | Supported a zero rate, capped the final instalment and used the actual accelerated amortization schedule for interest and total. |
-| reaction-time-calculator | FIXED | Applied exact speed conversions, validated zero and invalid inputs and replaced driver alertness claims with reference delays. |
-| personal-loan-payoff-calculator | FIXED | Added fees to the balance, used the accelerated schedule in the main results, and distinguished hypothetical 2% and 3% minimums from lender rules. |
-| mortgage-points-calculator | FIXED | Separated cash-flow break-even from interest through the planned horizon, and made extra payments change amortization. |
-| tax-refund-calculator | FIXED | Replaced outdated rates and guessed child credits with the 2026 and 2027 IRS schedules and separately entered qualifying credits. |
-| alternator-output-calculator | FIXED | Replaced the invented RPM output curve with measured or specified currents and calculated demand at the entered voltage. |
-| fha-loan-calculator | FIXED | Used scheduled annual average balances for insurance, based LTV on the base loan, and stopped counting the financed initial premium twice. |
-| cost-per-mile-calculator | FIXED | Removed duplicate down payment from the shared ownership-cost formula, fixed the print control and removed unsupported price benchmarks. |
-| car-performance060-calculator | HIDDEN | The 0–60 launch, drivetrain and tire factors were unsourced. The energy lower bound was presented as a calibrated road-test prediction. |
+| Slug | Status | Change or reason | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| returns-processing-cost-calculator | FIXED | Validated costs and loss share, including zero returns and full loss. | 524 | 200 |
+| rv-loan-payment-calculator | FIXED | Supported a zero rate, capped the final instalment and used accelerated amortization in results. | 541 | 200 |
+| reaction-time-calculator | FIXED | Applied exact speed conversions and replaced driver alertness claims with reference delays. | 530 | 200 |
+| personal-loan-payoff-calculator | FIXED | Added fees to the balance, used the accelerated schedule and labeled hypothetical minimums. | 535 | 200 |
+| mortgage-points-calculator | FIXED | Separated cash-flow break-even from interest through the plan horizon and applied extra payments. | 537 | 200 |
+| tax-refund-calculator | FIXED | Replaced outdated rates and guessed child credits with 2026 and 2027 IRS schedules and entered credits. | 548 | 200 |
+| alternator-output-calculator | FIXED | Replaced the invented RPM curve with measured or specified currents at the entered voltage. | 546 | 200 |
+| fha-loan-calculator | FIXED | Used scheduled annual average balances, base-loan LTV and one financed upfront premium. | 558 | 200 |
+| cost-per-mile-calculator | FIXED | Removed a duplicate down payment and unsupported price benchmarks and fixed print. | 524 | 200 |
+| car-performance060-calculator | HIDDEN | The 0–60 launch, drivetrain and tire factors were unsourced. The energy lower bound was presented as a road-test prediction. | — | 404 |
+
+## Batch 4 (original entries 31–40)
+
+All 50 focused tests, the standalone typecheck, both production builds and the final sitemap, page-margin and SEO validators passed. The first production HTTP check found two H1s on the angel investment page. The final build and HTTP check passed with one H1 per audited guide, 106 public 200s, 11,798 hidden 404s, matching calculator sitemap and search, correct category counts, intact trust links and no local ad slot before an audited guide.
+
+| Slug | Status | Change or reason | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| radiator-size-calculator | HIDDEN | The universal horsepower, core row and temperature factors lacked a validated heat-rejection model. | ? | 404 |
+| wetland-mitigation-ratio-calculator | FIXED | Calculates acreage from entered permit ratios or credits and removes unsourced practice multipliers. | 549 | 200 |
+| vehicle-reliability-score-calculator | HIDDEN | Unvalidated weights transformed warning lights and recalls into predictions of reliability and repair cost. | ? | 404 |
+| championship-points-calculator | FIXED | Uses dated 2027 FIA race and sprint tables, exact distance thresholds and dead-heat scoring, with manual points for other series. | 523 | 200 |
+| function-point-calculator | FIXED | Uses all 15 IFPUG unadjusted weights and estimates effort only from entered productivity. | 543 | 200 |
+| mechanical-seal-pressure-calculator | HIDDEN | Its generic seal multipliers and spring-pressure subtraction could not establish a safe operating limit. | ? | 404 |
+| angel-investment-return-calculator | FIXED | Corrected exit timing and zero-exit returns and separated distributable equity from headline valuation. | 565 | 200 |
+| ssd-tbw-calculator | FIXED | Corrected anniversary growth, partial warranty years, zero writes and GB/TB versus GiB/TiB labeling. | 577 | 200 |
+| break-bulk-cargo-cost-calculator | FIXED | Validates whole trucks and billed days, handles omitted quotes and cent-level ties. | 577 | 200 |
+| soccer-goals-per-game-calculator | FIXED | Uses recorded appearances and minutes with a zero-goal result, explicit comparison scope and unrounded projections. | 517 | 200 |
 
 ## Resume
 
-After batch 3 production verification, batch 4 starts at `radiator-size-calculator` (original entry 31) and ends at `soccer-goals-per-game-calculator` (entry 40).
+After batch 4 production verification, batch 5 starts at `sale-leaseback-value-calculator` (original entry 41) and ends at `biweekly-mortgage-calculator` (entry 50).
 
 After each batch, add known answers, original server-rendered guides and an audit commit, then update this log. Rebuild with `npm run build` and verify with `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body` and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Next adds its custom build output to tsconfig during build. Remove only that generated entry from the working file afterward without staging it. The build output and logs stay local.
 
-Outstanding across the project: formula, interaction and guide checks for batches 4–12, with per-tool 375px CSS review. AdSense account approval, actual ad serving and pointer/device interaction were not verified. A release operator would configure a real responsive manual unit and keep Auto ads disabled on Calculator paths after publishing the Google consent message.
+Outstanding across the project: formula, interaction and guide checks for batches 5–12, with per-tool 375px CSS review. AdSense account approval, actual ad serving and pointer/device interaction were not verified. A release operator would configure a real responsive manual unit and keep Auto ads disabled on Calculator paths after publishing the Google consent message.

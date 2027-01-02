@@ -5,6 +5,7 @@ import { JSDOM } from "jsdom";
 import { CALCULATOR_ALLOWLIST } from "../../src/domains/calculator/allowlist";
 import { calculatorRegistry } from "../../src/domains/calculator/registry";
 import { getCalculatorGuide } from "../../src/domains/calculator/guides";
+import { LIVE_CALCULATORS, calculatorCategorySlug, calculatorSlugKey } from "../../src/domains/calculator/scope";
 import manifest from "../../src/generated/live-manifest.json";
 
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3182");
@@ -12,6 +13,13 @@ assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(origin.hostname), "Use a 
 const output = process.argv[3] ?? "audit-tmp/calculator-adsense/http-results.json";
 const publicSlugs = new Set(CALCULATOR_ALLOWLIST);
 const categories = manifest.calculator.categories;
+const trustPaths = ["/about", "/contact", "/privacy-policy", "/terms-of-service", "/disclaimer"];
+const toolsByCategory = new Map<string, Set<string>>();
+for (const tool of LIVE_CALCULATORS) {
+  const group = calculatorCategorySlug(tool.category);
+  if (!toolsByCategory.has(group)) toolsByCategory.set(group, new Set());
+  toolsByCategory.get(group)?.add(calculatorSlugKey(tool));
+}
 const hidden = [...new Set(calculatorRegistry.map(tool => tool.slug).filter(slug =>
   slug && !publicSlugs.has(slug) && !categories.includes(slug),
 ))].sort();
@@ -52,6 +60,7 @@ async function readPage(path: string) {
 
 const titles = new Map<string, string>();
 const descriptions = new Map<string, string>();
+const headingsByTitle = new Map<string, string>();
 const rows = await visit([...publicSlugs], async slug => {
   const path = `/calculator/${slug}`;
   const { status, dom, page } = await readPage(path);
@@ -66,6 +75,15 @@ const rows = await visit([...publicSlugs], async slug => {
   if (canonical !== `https://racira.com${path}`) issues.push(`${path} canonical: ${canonical}`);
   const headings = page.querySelectorAll("h1").length;
   if (verified && headings !== 1) issues.push(`${path} renders ${headings} H1s`);
+  if (verified) {
+    const heading = page.querySelector("h1")?.textContent?.trim() ?? "";
+    if (!heading || headingsByTitle.has(heading)) issues.push(`${path} is missing a unique H1`);
+    headingsByTitle.set(heading, path);
+  }
+  const footer = new Set([...page.querySelectorAll<HTMLAnchorElement>("footer a[href]")].map(a => new URL(a.href).pathname));
+  for (const trustPath of trustPaths) {
+    if (!footer.has(trustPath)) issues.push(`${path} is missing the ${trustPath} trust link`);
+  }
   const guide = page.querySelector("[data-calculator-guide]");
   const words = countWords([...guide?.querySelectorAll("p") ?? []].map(p => p.textContent).join(" "));
   if (verified && words < 500) issues.push(`${path} has only ${words} guide words`);
@@ -78,10 +96,26 @@ const rows = await visit([...publicSlugs], async slug => {
   return { slug, status, words, headings, adSlot: Boolean(slot), guideReviewed: verified };
 });
 
-for (const path of ["/calculator", ...categories.map(category => `/calculator/${category}`),
-  "/about", "/contact", "/privacy-policy", "/terms-of-service", "/disclaimer"]) {
+for (const path of ["/calculator", ...categories.map(category => `/calculator/${category}`), ...trustPaths]) {
   const { dom, page } = await readPage(path);
   if (page.querySelector("ins.adsbygoogle, [data-advertising-path]")) issues.push(`Unexpected ad placement at ${path}`);
+  if (path === "/calculator") {
+    for (const [category, slugs] of toolsByCategory) {
+      const section = page.getElementById(category);
+      const label = `${slugs.size} calculator${slugs.size === 1 ? "" : "s"}`;
+      if (![...section?.querySelectorAll("p") ?? []].some(p => p.textContent?.trim() === label)) {
+        issues.push(`Incorrect or missing index count for ${category}: expected ${label}`);
+      }
+    }
+  } else if (path.startsWith("/calculator/")) {
+    const expected = toolsByCategory.get(path.split("/").at(-1) ?? "");
+    const listed = new Set([...page.querySelectorAll<HTMLAnchorElement>("main a[href]")].map(anchor =>
+      new URL(anchor.href).pathname.replace(/^\/calculator\//, "")
+    ).filter(slug => publicSlugs.has(slug)));
+    if (!expected || expected.size !== listed.size || [...expected].some(slug => !listed.has(slug))) {
+      issues.push(`Calculator category membership differs from the public registry at ${path}`);
+    }
+  }
   dom.window.close();
 }
 
