@@ -169,6 +169,8 @@ All 13 focused tests and standalone typecheck passed. HTTP and rendered word cou
 
 ## Batch 10 (original entries 91–100)
 
+Batch 10 commit: `696c143e`.
+
 All 13 focused tests, standalone typecheck, full production build, SEO hooks, sitemap validator and local HTTP passed. Verified 105 public 200s, 11,799 hidden 404s, matching sitemap and search, and 88 audited guides. The checkpoint covers batches 9 and 10.
 
 | Slug | Status | Change | Guide words | Local HTTP |
@@ -184,10 +186,27 @@ All 13 focused tests, standalone typecheck, full production build, SEO hooks, si
 | inflation-adjusted-return-calculator | FIXED | Uses compound real factors and supports deflation and zero time. | 527 | 200 |
 | hourly-wage-calculator | FIXED | Uses actual entered paid hours and weeks, with separate gross pay periods. | 522 | 200 |
 
+## Batch 11 (original entries 101–110)
+
+All 13 focused tests and standalone typecheck passed. HTTP and rendered word counts are pending the batch 12 checkpoint.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| microwave-wattage-conversion-calculator | FIXED | Uses an equal-energy watt-second estimate and removes unverified food, container and cooking adjustments. | 506 | Pending |
+| car-lease-calculator | FIXED | Separates MSRP, negotiated price, financed and upfront fees, rent, taxes and trade value. | 505 | Pending |
+| early-loan-payoff-savings-calculator | FIXED | Uses capped actual schedules and applies extra principal at the selected month. | 510 | Pending |
+| total-loan-cost-calculator | FIXED | Separates upfront and financed fees with one cash-outlay total. | 509 | Pending |
+| monthly-car-payment-to-annual-cost-calculator | FIXED | Caps payments with remaining term and separates running costs from economic ownership cost. | 508 | Pending |
+| total-cost-of-ownership-calculator | FIXED | Uses resale, exact accrued financing interest through sale, fuel and stated operating expenses without duplicate principal. | 509 | Pending |
+| car-financing-interest-calculator | FIXED | Uses disclosed principal or builds it from the quote and applies tax and down payment once. | 507 | Pending |
+| car-affordability-calculator | FIXED | Solves discounted payment capacity and correct net trade and tax arithmetic. | 510 | Pending |
+| quarter-to-semester-credit-conversion-calculator | FIXED | Converts both directions and distinguishes the arithmetic total from actual transfer or degree approval. | 508 | Pending |
+| adjustable-rate-mortgage-calculator | FIXED | Models payment resets on outstanding balance with first, later and absolute rate constraints. | 500 | Pending |
+
 ## Resume
 
-Batch 11 starts at `microwave-wattage-conversion-calculator` (original entry 101). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 12 starts at `asset-coverage-ratio-calculator` (original entry 111). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 11 and 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batch 12 and final verification. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.

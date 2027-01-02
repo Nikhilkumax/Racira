@@ -1896,21 +1896,15 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-lease-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/auto-lease-calculator"
-    }
+    "related": {}
   },
   "early-loan-payoff-savings-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/early-loan-payoff-savings-calculator"
-    }
+    "related": {}
   },
   "total-loan-cost-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/total-loan-cost-calculator"
-    }
+    "related": {}
   },
   "auto-loan-vs-lease-comparison-calculator": {
     "category": "finance",
@@ -1958,9 +1952,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "car-financing-interest-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/car-financing-interest-calculator"
-    }
+    "related": {}
   },
   "annual-car-cost-calculator": {
     "category": "transportation",
@@ -1988,9 +1980,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "monthly-car-payment-to-annual-cost-calculator": {
     "category": "transportation",
-    "related": {
-      "exclude": "/calculator/monthly-car-payment-to-annual-cost-calculator"
-    }
+    "related": {}
   },
   "used-car-vs-new-car-total-cost-comparison-calculator": {
     "category": "transportation",
@@ -4718,9 +4708,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "microwave-wattage-conversion-calculator": {
     "category": "everyday-life",
-    "related": {
-      "exclude": "/calculator/microwave-wattage-conversion-calculator"
-    }
+    "related": {}
   },
   "mode-calculator": {
     "category": "math",
@@ -7520,9 +7508,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quarter-to-semester-credit-conversion-calculator": {
     "category": "education",
-    "related": {
-      "exclude": "/calculator/quarter-to-semester-credit-conversion-calculator"
-    }
+    "related": {}
   },
   "hydraulic-retention-time-hrt-calculator": {
     "category": "engineering",
@@ -7968,9 +7954,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "auto-lease-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/auto-lease-calculator"
-    }
+    "related": {}
   },
   "cd-calculator-full": {
     "category": "finance",
@@ -8368,9 +8352,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quarter-to-semester-credit-calculator": {
     "category": "education",
-    "related": {
-      "exclude": "/calculator/quarter-to-semester-credit-conversion-calculator"
-    }
+    "related": {}
   },
   "freelancer-tax-calculator": {
     "category": "finance",
