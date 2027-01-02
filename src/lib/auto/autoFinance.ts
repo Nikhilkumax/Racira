@@ -45,9 +45,9 @@ export function pmt(principal: number, aprPct: number, termYears: number): numbe
   if (principal <= 0 || termYears <= 0) return 0;
   const n = Math.round(termYears * 12);
   const r = aprPct / 100 / 12;
+  if (n <= 0) return 0;
   if (r === 0) return principal / n;
-  const factor = Math.pow(1 + r, n);
-  return (principal * r * factor) / (factor - 1);
+  return principal * r / -Math.expm1(-n * Math.log1p(r));
 }
 
 /**
@@ -72,10 +72,9 @@ export function amortize(
   const { extraMonthly = 0, oneTimeExtra = 0, oneTimeAtPeriod = 1, annualExtra = 0 } = opts;
 
   let balance = principal;
-  let totalPrincipal = 0;
   for (let period = 1; period <= scheduledMax && balance > 0.005; period++) {
     const interest = balance * r;
-    let principalPortion = monthly - interest;
+    const principalPortion = period === scheduledMax ? balance : Math.min(balance, Math.max(0, monthly - interest));
 
     let extraThisPeriod = extraMonthly;
     if (period === oneTimeAtPeriod) extraThisPeriod += oneTimeExtra;
@@ -86,10 +85,8 @@ export function amortize(
       extraThisPeriod = Math.max(0, balance - principalPortion);
     }
 
-    principalPortion = Math.max(0, principalPortion);
     const payment = principalPortion + interest;
     balance -= principalPortion + extraThisPeriod;
-    totalPrincipal += principalPortion + extraThisPeriod;
 
     rows.push({
       period,
@@ -212,7 +209,7 @@ export interface OwnershipCostResult {
   maintenance: number;
   registration: number;
   parking: number;
-  /** Loan payments + depreciation + running costs (everything out of pocket). */
+  /** Depreciation, financing interest and running costs over the ownership period. */
   totalOutOfPocket: number;
   /** Net cost after subtracting resale value from out-of-pocket. */
   netCost: number;
@@ -243,15 +240,9 @@ export function ownershipCost(input: OwnershipCostInputs): OwnershipCostResult {
   const registration = input.registrationAnnual * input.years;
   const parking = input.parkingAnnual * input.years;
 
-  // Out-of-pocket includes down payment + loan payments (which contain the
-  // principal), but to avoid double counting the vehicle's purchase we use
-  // depreciation as the "vehicle cost" and only add loan *interest* + the
-  // down payment. This is the standard TCO accounting approach.
-  // Out-of-pocket includes down payment + loan *interest* (not principal, to
-  // avoid double counting) + depreciation (which is the net vehicle cost
-  // already accounting for resale) + all running costs.
+  // The purchase price in depreciation includes all principal, including the down payment.
   const totalOutOfPocket =
-    input.downPayment + totalInterest + depreciation + insurance + fuel + maintenance + registration + parking;
+    totalInterest + depreciation + insurance + fuel + maintenance + registration + parking;
   // Depreciation already subtracts resale, so net cost equals out of pocket.
   const netCost = totalOutOfPocket;
 

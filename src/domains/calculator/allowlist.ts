@@ -25,7 +25,6 @@ export const CALCULATOR_ALLOWLIST: readonly string[] = [
   "alternator-output-calculator",
   "fha-loan-calculator",
   "cost-per-mile-calculator",
-  "car-performance060-calculator",
   "radiator-size-calculator",
   "wetland-mitigation-ratio-calculator",
   "vehicle-reliability-score-calculator",

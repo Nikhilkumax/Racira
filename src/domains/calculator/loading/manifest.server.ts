@@ -6222,7 +6222,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "alternator-output-calculator": {
     "category": "transportation",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/alternator-output-calculator"
+    }
   },
   "amazon-fba-calculator": {
     "category": "everyday-life",

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { amortize, pmt, totalInterest as interestPaid } from "@/lib/auto/autoFinance";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -18,7 +18,7 @@ interface PointsInputs {
   decimals: number;
 }
 
-const DEFAULTS: PointsInputs = {
+export const DEFAULTS: PointsInputs = {
   loanAmount: 350000,
   rate: 6.125,
   points: 1,
@@ -44,13 +44,6 @@ const DECIMAL_OPTIONS = [
   { value: "2", label: "2 decimals" },
 ];
 
-/** Standard amortising payment. */
-function paymentFor(principal: number, annualRate: number, months: number): number {
-  const r = annualRate / 100 / 12;
-  if (r <= 0) return principal / months;
-  return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-}
-
 interface PointsResult {
   valid: boolean;
   errorMsg: string;
@@ -58,7 +51,7 @@ interface PointsResult {
   payment: number;
   paymentAlt: number;
   monthlySaving: number;
-  breakEvenMonths: number;
+  breakEvenMonths: number | null;
   monthsAtStay: number;
   savedAtStay: number;
   netAtStay: number;
@@ -70,7 +63,7 @@ interface PointsResult {
   breakdown: { label: string; value: string; highlight?: boolean }[];
 }
 
-function calculatePoints(i: PointsInputs): PointsResult {
+export function calculatePoints(i: PointsInputs): PointsResult {
   const blank = (errorMsg: string): PointsResult => ({
     valid: false,
     errorMsg,
@@ -78,7 +71,7 @@ function calculatePoints(i: PointsInputs): PointsResult {
     payment: 0,
     paymentAlt: 0,
     monthlySaving: 0,
-    breakEvenMonths: 0,
+    breakEvenMonths: null,
     monthsAtStay: 0,
     savedAtStay: 0,
     netAtStay: 0,
@@ -93,37 +86,35 @@ function calculatePoints(i: PointsInputs): PointsResult {
   const nums = [i.loanAmount, i.rate, i.points, i.termYears, i.yearsStay, i.altRate, i.extraMonthly, i.decimals];
   if (!nums.every((v) => Number.isFinite(v))) return blank("Enter a number in every field.");
   if (i.loanAmount < 50000 || i.loanAmount > 5000000) return blank("Loan amount should be between $50,000 and $5,000,000.");
-  if (i.rate <= 0 || i.rate > 20) return blank("The with-points rate should be between 0.1% and 20%.");
+  if (i.rate < 0 || i.rate > 20) return blank("The with-points rate should be between 0% and 20%.");
   if (i.points < 0 || i.points > 5) return blank("Points should be between 0 and 5.");
-  if (i.altRate <= 0 || i.altRate > 20) return blank("The no-points rate should be between 0.1% and 20%.");
-  if (i.altRate <= i.rate) return blank("The no-points rate must be higher than the with-points rate for the comparison to mean anything.");
-  if (i.termYears < 5 || i.termYears > 40) return blank("Term should be between 5 and 40 years.");
-  if (i.yearsStay < 1 || i.yearsStay > i.termYears) return blank("Years in the home should be at least 1 and no more than the term.");
-  if (i.extraMonthly < 0) return blank("Extra monthly payment cannot be negative.");
+  if (i.altRate < 0 || i.altRate > 20) return blank("The no-points rate should be between 0% and 20%.");
+  if (!Number.isInteger(i.termYears) || i.termYears < 5 || i.termYears > 40) return blank("Term should be between 5 and 40 years.");
+  if (i.yearsStay < 0 || i.yearsStay > i.termYears) return blank("Years in the home should be between zero and the term.");
+  if (i.extraMonthly < 0 || i.extraMonthly > 5e6) return blank("Extra monthly payment cannot be negative.");
 
+  if (!DECIMAL_OPTIONS.some(option => Number(option.value) === i.decimals)) return blank("Choose a display precision.");
   const months = Math.round(i.termYears * 12);
   const monthsAtStay = Math.round(i.yearsStay * 12);
   const pointsCost = i.loanAmount * (i.points / 100);
 
-  const payment = paymentFor(i.loanAmount, i.rate, months);
-  const paymentAlt = paymentFor(i.loanAmount, i.altRate, months);
+  const payment = pmt(i.loanAmount, i.rate, i.termYears);
+  const paymentAlt = pmt(i.loanAmount, i.altRate, i.termYears);
   const monthlySaving = paymentAlt - payment;
-  if (monthlySaving <= 0) return blank("The with-points rate must produce a lower payment than the no-points rate.");
+  const options = { extraMonthly: i.extraMonthly };
+  const withPoints = amortize(i.loanAmount, i.rate, i.termYears, options);
+  const withoutPoints = amortize(i.loanAmount, i.altRate, i.termYears, options);
+  const ratio = monthlySaving > 0 ? pointsCost / monthlySaving : Infinity;
+  const breakEvenMonths = ratio <= months ? Math.ceil(ratio) : null;
 
-  const breakEvenMonths = pointsCost / monthlySaving;
-  const savedAtStay = monthlySaving * Math.min(monthsAtStay, months);
+  const savedAtStay = interestPaid(withoutPoints.slice(0, monthsAtStay)) - interestPaid(withPoints.slice(0, monthsAtStay));
   const netAtStay = savedAtStay - pointsCost;
-
-  // Full-term interest under both rates, on the same balance.
-  const totalInterest = payment * months - i.loanAmount + i.extraMonthly * 0;
-  const totalInterestAlt = paymentAlt * months - i.loanAmount;
+  const totalInterest = interestPaid(withPoints);
+  const totalInterestAlt = interestPaid(withoutPoints);
   const interestSaved = totalInterestAlt - totalInterest;
 
-  const good = netAtStay > 0;
-  const verdict = good
-    ? `Break-even lands at ${fmt(breakEvenMonths, 0)} months — about ${fmt(breakEvenMonths / 12, 1)} years. Staying ${fmt(i.yearsStay, 0)} years nets ${money(netAtStay)} after the points`
-    : `Break-even needs ${fmt(breakEvenMonths, 0)} months (${fmt(breakEvenMonths / 12, 1)} years) but you plan ${fmt(i.yearsStay, 0)} years — paying points loses ${money(Math.abs(netAtStay))}`;
-  const verdictColor = good ? "text-emerald-600" : "text-orange-600";
+  const verdict = `Interest difference through your sale or refinance month, after points: ${money(netAtStay)}`;
+  const verdictColor = netAtStay < 0 ? "text-orange-600" : "text-emerald-600";
 
   const breakdown = [
     { label: "Loan amount", value: money(i.loanAmount) },
@@ -131,11 +122,11 @@ function calculatePoints(i: PointsInputs): PointsResult {
     { label: `Payment at ${fmt(i.rate, 3)}% with points`, value: money(payment) },
     { label: `Payment at ${fmt(i.altRate, 3)}% with no points`, value: money(paymentAlt) },
     { label: "Monthly saving from points", value: money(monthlySaving), highlight: true },
-    { label: "Break-even time", value: `${fmt(breakEvenMonths, 0)} months (${fmt(breakEvenMonths / 12, 1)} years)` },
-    { label: `Saved after ${fmt(i.yearsStay, 0)} years in the home`, value: money(savedAtStay) },
+    { label: "Scheduled cash-flow break-even before extra payments", value: breakEvenMonths === null ? "No break-even within term" : `${fmt(breakEvenMonths, 0)} months` },
+    { label: `Interest difference through month ${monthsAtStay}`, value: money(savedAtStay) },
     { label: "Net position at your horizon", value: money(netAtStay), highlight: true },
-    { label: `Interest over the full ${fmt(i.termYears, 0)}-year term with points`, value: money(totalInterest) },
-    { label: "Full-term interest without points", value: money(totalInterestAlt) },
+    { label: `Interest over the modeled ${fmt(i.termYears, 0)}-year term with points`, value: money(totalInterest) },
+    { label: "Modeled interest without points", value: money(totalInterestAlt) },
     { label: "Interest saved over the full term", value: money(interestSaved) },
   ];
 
@@ -276,14 +267,14 @@ export default function MortgagePointsCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): PointsInputs => ({
-    loanAmount: parseFloat(loanAmount) || 0,
-    rate: parseFloat(rate) || 0,
-    points: parseFloat(points) || 0,
-    termYears: parseFloat(termYears) || 0,
-    yearsStay: parseFloat(yearsStay) || 0,
-    altRate: parseFloat(altRate) || 0,
-    extraMonthly: parseFloat(extraMonthly) || 0,
-    decimals: parseFloat(decimals),
+    loanAmount: readCalculatorNumber(loanAmount),
+    rate: readCalculatorNumber(rate),
+    points: readCalculatorNumber(points),
+    termYears: readCalculatorNumber(termYears),
+    yearsStay: readCalculatorNumber(yearsStay),
+    altRate: readCalculatorNumber(altRate),
+    extraMonthly: readCalculatorNumber(extraMonthly),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<PointsInputs>(() => DEFAULTS);
@@ -304,64 +295,35 @@ export default function MortgagePointsCalculator() {
     setAltRate(String(DEFAULTS.altRate));
     setExtraMonthly(String(DEFAULTS.extraMonthly));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculatePoints(DEFAULTS));
   };
 
-  const loanNum = parseFloat(loanAmount);
-  const rateNum = parseFloat(rate);
-  const altNum = parseFloat(altRate);
+  const loanNum = readCalculatorNumber(loanAmount);
+  const rateNum = readCalculatorNumber(rate);
+  const altNum = readCalculatorNumber(altRate);
 
   const errors = {
     loanAmount: !Number.isFinite(loanNum) || loanNum < 50000 ? "Enter $50,000 or more" : "",
-    rate: !Number.isFinite(rateNum) || rateNum <= 0 || rateNum > 20 ? "Enter 0.1–20%" : "",
-    altRate: !Number.isFinite(altNum) || altNum <= 0 || altNum > 20 ? "Enter 0.1–20%" : "",
+    rate: !Number.isFinite(rateNum) || rateNum < 0 || rateNum > 20 ? "Enter 0–20%" : "",
+    altRate: !Number.isFinite(altNum) || altNum < 0 || altNum > 20 ? "Enter 0–20%" : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
   const d = Math.max(0, Math.min(2, calcInputs.decimals || 0));
 
-  const faqs = [
-    {
-      question: "What exactly is a mortgage point?",
-      answer:
-        "One point is one percent of the loan amount, paid upfront at closing in exchange for a lower interest rate. On a $350,000 loan a point costs $3,500, and the rate reduction it buys is whatever the lender's price sheet offers that day — commonly an eighth to a quarter of a percent per point. Points paid on a purchase or refinance of a primary home are often tax-deductible, but the core question is always the same: does the monthly saving eventually repay the upfront cost before you sell or refinance?",
-    },
-    {
-      question: "How long does it take to break even on points?",
-      answer:
-        "Break-even is the upfront cost divided by the monthly saving, and on typical pricing it lands between four and seven years. Pay $3,500 to save $70 a month and you need 50 months to get your money back; every month after that is profit, and every month before it is a loss. That is why your honest estimate of how long you will keep the loan — not the rate headline — is the single input that decides whether points make sense. Moving or refinancing early turns points into wasted money.",
-    },
-    {
-      question: "Should I buy points or put the money toward the down payment?",
-      answer:
-        "Cash is fungible at closing, so the honest comparison is points against the same dollars as a bigger down payment. Extra down payment lowers the payment with no break-even clock at all and builds equity from day one, while points only win if you stay past break-even. As a rough rule, if the rate reduction per point is small — an eighth of a percent — and you are not certain to stay past break-even, the down payment route usually wins; a quarter-point-per-point offer is where points start to compete seriously.",
-    },
-    {
-      question: "Do points still make sense if I plan to stay for the full term?",
-      answer:
-        "They can, and the arithmetic is at its most favourable there: thirty years of monthly savings against one upfront payment is a large return if you never refinance. The risk is that the full term rarely runs — most mortgages end early through sale or refinance, with the median closer to seven or eight years. Run the years-in-home field at your realistic horizon rather than the full term, and treat the full-term interest saving in the breakdown as the best case rather than the expected case.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Finance", href: "/calculator#finance" },
-          { label: "Mortgage Points Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Mortgage Points Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Loan & Points">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="loan"
                   label="Loan Amount"
@@ -393,7 +355,7 @@ export default function MortgagePointsCalculator() {
             </SubSection>
 
             <SubSection title="Rates & Term">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="rate"
                   label="Rate With Points"
@@ -421,7 +383,7 @@ export default function MortgagePointsCalculator() {
                   tooltip="The rate on the same loan with zero points — the comparison offer."
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3 mt-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3 mt-3">
                 <CompactSelect
                   id="term"
                   label="Term"
@@ -460,7 +422,7 @@ export default function MortgagePointsCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Extras & Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="extra"
                         label="Extra Monthly"
@@ -520,11 +482,11 @@ export default function MortgagePointsCalculator() {
             <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 text-center relative overflow-hidden">
               <div className="text-[13px] font-bold text-primary mb-1 uppercase tracking-wider">Break-Even on Points</div>
               <div className="text-4xl font-extrabold text-foreground mb-1 tracking-tight">
-                {results.valid ? `${fmt(results.breakEvenMonths, 0)} mo` : "—"}
+                {results.valid ? (results.breakEvenMonths === null ? "Unavailable" : `${fmt(results.breakEvenMonths, 0)} mo`) : "—"}
               </div>
               <div className="text-sm text-muted-foreground font-medium">
                 {results.valid
-                  ? `${money(results.pointsCost)} upfront saves ${money(results.monthlySaving)} a month · ${fmt(results.breakEvenMonths / 12, 1)} years to break even`
+                  ? `${money(results.pointsCost)} upfront · scheduled monthly payment difference ${money(results.monthlySaving)}`
                   : "Compare the with-points rate against the no-points rate"}
               </div>
             </div>
@@ -550,6 +512,7 @@ export default function MortgagePointsCalculator() {
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`Points: ${money(results.pointsCost)}; scheduled cash-flow break-even: ${results.breakEvenMonths ?? "unavailable"}; horizon net: ${money(results.netAtStay)}`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -602,7 +565,7 @@ export default function MortgagePointsCalculator() {
                 <div className="flex flex-col">
                   <span className="text-xs uppercase tracking-wide text-muted-foreground mb-0.5">Break-even months</span>
                   <span className="text-base font-bold text-foreground">
-                    {results.valid ? fmt(results.breakEvenMonths, 0) : "—"}
+                    {results.valid && results.breakEvenMonths !== null ? fmt(results.breakEvenMonths, 0) : "Unavailable"}
                   </span>
                 </div>
                 <div className="flex flex-col">
@@ -625,62 +588,7 @@ export default function MortgagePointsCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Mortgage Points Calculator?</h2>
-            <p>
-              A mortgage points calculator weighs an upfront fee against a lower interest rate. Discount points are prepaid interest: one
-              point costs one percent of the loan amount and buys a rate reduction set by the lender's price sheet. The calculator prices
-              the point purchase, computes the payment at both the discounted and the no-points rate, and derives the break-even month —
-              the point at which the accumulated monthly savings have repaid the upfront cost.
-            </p>
-            <p>
-              The decision the calculator settles is entirely about time. Points are a bet that you will keep the loan past break-even;
-              sell the house or refinance earlier and the bet loses, no matter how attractive the reduced rate looked. Because the median
-              American mortgage lasts well under a decade before being refinanced or paid off through a sale, the honest break-even test
-              against a realistic holding period is the heart of the analysis.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              The points cost is the loan amount multiplied by the point count — $3,500 per point on a $350,000 loan. Each rate is
-              converted to a monthly payment with the standard amortising formula over the chosen term, and the monthly saving is the
-              difference between the no-points payment and the with-points payment. Dividing the upfront cost by that saving gives the
-              break-even in months.
-            </p>
-            <p>
-              The horizon figure is where the decision lives. The calculator multiplies the monthly saving by the months you expect to
-              stay, subtracts the upfront cost, and reports the net position at your horizon — green if the points have paid for
-              themselves, orange if they have not. It also runs the full-term comparison: total interest at both rates across the whole
-              term, which is the best case for points and typically runs to five figures. The gap between the full-term saving and the
-              horizon net is the price of the refinance risk you are accepting.
-            </p>
-            <p>
-              A useful discipline is to test the sensitivity of the verdict to your holding period: run the years-in-home field at five,
-              seven and ten years and watch the net figure swing. If points only win in the full-term case, treat them as a bet on never
-              refinancing, which history says is a bold bet. If they win by year six, the purchase is robust to most realistic paths — and
-              the monthly saving is guaranteed for as long as you keep the loan, which is more than can be said for most investments
-              claiming a similar return.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the break-even time in months. The three-stat bar shows what the points cost, what they save each month
-              and the net position at your expected move-out, colour-coded green or orange. The breakdown table prices both loans, places
-              the break-even against your horizon, and ends with a verdict line; the summary panel adds the payment pair, the full-term
-              interest saved and the net gain if you never refinanced at all.
-            </p>
-            <p>
-              Compare offers on the break-even month rather than the rate headline: a quarter-point reduction that costs one point breaks
-              even far sooner than an eighth-point reduction that costs two, even when the advertised rates look similar. And remember the
-              alternative use of the cash — the same dollars as a larger down payment lower the payment immediately with no break-even
-              clock, so points only win when their break-even is comfortably shorter than your realistic time in the home.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/mortgage-points-calculator" />
-          <PopularCalculators exclude="/calculator/mortgage-points-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/mortgage-points-calculator" />
       </div>
     </>
   );

@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
-import FAQSection from "@/components/FAQSection";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
@@ -19,7 +18,7 @@ interface PayoffInputs {
   decimals: number;
 }
 
-const DEFAULTS: PayoffInputs = {
+export const DEFAULTS: PayoffInputs = {
   balance: 12000,
   apr: 18.99,
   payment: 350,
@@ -49,7 +48,7 @@ interface PayoffResult {
   valid: boolean;
   errorMsg: string;
   months: number;
-  monthsBase: number;
+  monthsBase: number | null;
   totalInterest: number;
   totalCost: number;
   interestShare: number;
@@ -69,38 +68,26 @@ function amortise(balance: number, r: number, fixedPay: number, extra: number, a
   let bal = balance;
   let interest = 0;
   let months = 0;
+  const monthlyFee = annualFee / 12;
   while (bal > 0.005 && months < MAX_MONTHS) {
     const mInterest = bal * r;
-    if (strategy === "fixed") {
-      const pay = fixedPay + extra;
-      if (pay <= mInterest) return { stuck: true, months: MAX_MONTHS, interest: Infinity };
-      const principal = pay - mInterest;
-      interest += mInterest;
-      bal = bal + mInterest - pay - annualFee / 12;
-      if (bal < 0) bal = 0;
-      months++;
-      if (bal <= 0.005) break;
-    } else {
-      const pct = strategy === "min2" ? 0.02 : 0.03;
-      const pay = Math.max(bal * pct, 25) + extra;
-      if (pay <= mInterest && extra === 0) return { stuck: true, months: MAX_MONTHS, interest: Infinity };
-      const applied = Math.min(pay, bal + mInterest);
-      interest += mInterest;
-      bal = bal + mInterest - applied - annualFee / 12;
-      if (bal < 0) bal = 0;
-      months++;
-      if (bal <= 0.005) break;
-    }
+    const scheduled = strategy === "fixed" ? fixedPay : Math.max(bal * (strategy === "min2" ? 0.02 : 0.03), 25);
+    const due = bal + mInterest + monthlyFee;
+    const pay = Math.min(scheduled + extra, due);
+    if (pay <= mInterest + monthlyFee) return null;
+    interest += mInterest;
+    bal = due - pay;
+    months++;
   }
-  return { stuck: false, months, interest };
+  return bal > 0.005 ? null : { months, interest };
 }
 
-function calculatePayoff(i: PayoffInputs): PayoffResult {
+export function calculatePayoff(i: PayoffInputs): PayoffResult {
   const blankMsg = (errorMsg: string): PayoffResult => ({
     valid: false,
     errorMsg,
     months: 0,
-    monthsBase: 0,
+    monthsBase: null,
     totalInterest: 0,
     totalCost: 0,
     interestShare: 0,
@@ -115,32 +102,26 @@ function calculatePayoff(i: PayoffInputs): PayoffResult {
 
   const nums = [i.balance, i.apr, i.payment, i.extra, i.annualFee, i.decimals];
   if (!nums.every((v) => Number.isFinite(v))) return blankMsg("Enter a number in every field.");
-  if (i.balance < 100 || i.balance > 1000000) return blankMsg("Balance should be between $100 and $1,000,000.");
-  if (i.apr <= 0 || i.apr > 40) return blankMsg("APR should be between 0.1% and 40%.");
-  if (i.payment < 10) return blankMsg("Monthly payment should be at least $10.");
-  if (i.extra < 0 || i.annualFee < 0) return blankMsg("Extra payment and annual fee cannot be negative.");
+  if (i.balance < 0.01 || i.balance > 1000000) return blankMsg("Balance should be between $0.01 and $1,000,000.");
+  if (i.apr < 0 || i.apr > 40) return blankMsg("Annual interest rate should be between 0% and 40%.");
+  if (i.strategy === "fixed" && (i.payment <= 0 || i.payment > 1e6)) return blankMsg("Enter a positive payment up to $1,000,000.");
+  if (i.extra < 0 || i.extra > 1e6 || i.annualFee < 0 || i.annualFee > 1e6) return blankMsg("Extra payment and annual fee cannot be negative.");
 
+  if (!STRATEGY_OPTIONS.some(option => option.value === i.strategy) ||
+      !DECIMAL_OPTIONS.some(option => Number(option.value) === i.decimals)) return blankMsg("Select a payment method and display precision.");
   const r = i.apr / 100 / 12;
   const firstInterest = i.balance * r;
-  const minPayment = Math.max(i.balance * 0.02, 25);
-  if (i.strategy === "fixed" && i.payment + i.extra <= firstInterest)
-    return blankMsg(
-      `The payment does not cover the first month's interest (${money(firstInterest)}) — the balance would never fall. Increase the payment.`
-    );
-
+  const minPayment = i.strategy === "fixed" ? i.payment : Math.max(i.balance * (i.strategy === "min2" ? 0.02 : 0.03), 25);
   const base = amortise(i.balance, r, i.payment, 0, i.annualFee, i.strategy);
-  if (base.stuck)
-    return blankMsg("At this payment the balance never clears — raise the monthly payment above the monthly interest.");
   const withExtra = i.extra > 0 ? amortise(i.balance, r, i.payment, i.extra, i.annualFee, i.strategy) : base;
-  if (withExtra.stuck) return blankMsg("At this payment the balance never clears — raise the monthly payment.");
-
-  const months = base.months;
-  const totalInterest = base.interest;
+  if (!withExtra) return blankMsg("This payment does not clear the balance within 1,200 months. Check the payment, fees and interest.");
+  const months = withExtra.months;
+  const totalInterest = withExtra.interest;
   const totalCost = i.balance + totalInterest + (i.annualFee * months) / 12;
   const interestShare = totalCost > 0 ? (totalInterest / totalCost) * 100 : 0;
-  const monthsSaved = Math.max(0, months - withExtra.months);
-  const interestSaved = Math.max(0, totalInterest - withExtra.interest);
-  const firstPrincipal = i.strategy === "fixed" ? Math.max(0, i.payment - firstInterest) : Math.max(0, minPayment - firstInterest);
+  const monthsSaved = base ? Math.max(0, base.months - withExtra.months) : 0;
+  const interestSaved = base ? Math.max(0, base.interest - withExtra.interest) : 0;
+  const firstPrincipal = Math.min(i.balance, Math.max(0, minPayment + i.extra - firstInterest - i.annualFee / 12));
 
   const breakdown = [
     { label: "Starting balance", value: money(i.balance) },
@@ -156,7 +137,7 @@ function calculatePayoff(i: PayoffInputs): PayoffResult {
       ? { label: `Annual fee, ${money(i.annualFee)} per year`, value: money((i.annualFee * months) / 12) }
       : { label: "Annual fee", value: "$0.00" },
     { label: "First month principal", value: money(firstPrincipal) },
-    { label: `Payoff time at the scheduled payment`, value: `${fmt(months, 0)} months (${fmt(months / 12, 1)} years)` },
+    { label: `Payoff time with entered extras`, value: `${fmt(months, 0)} months (${fmt(months / 12, 1)} years)` },
     { label: "Total interest paid", value: money(totalInterest), highlight: true },
     { label: "Total amount paid", value: money(totalCost), highlight: true },
     { label: "Interest as share of what you pay", value: `${fmt(interestShare, 1)}%` },
@@ -166,7 +147,7 @@ function calculatePayoff(i: PayoffInputs): PayoffResult {
     valid: true,
     errorMsg: "",
     months,
-    monthsBase: months,
+    monthsBase: base?.months ?? null,
     totalInterest,
     totalCost,
     interestShare,
@@ -296,13 +277,13 @@ export default function PersonalLoanPayoffCalculator() {
   const [showAdv, setShowAdv] = useState(false);
 
   const getInputs = (): PayoffInputs => ({
-    balance: parseFloat(balance) || 0,
-    apr: parseFloat(apr) || 0,
-    payment: parseFloat(payment) || 0,
-    extra: parseFloat(extra) || 0,
-    annualFee: parseFloat(annualFee) || 0,
+    balance: readCalculatorNumber(balance),
+    apr: readCalculatorNumber(apr),
+    payment: readCalculatorNumber(payment),
+    extra: readCalculatorNumber(extra),
+    annualFee: readCalculatorNumber(annualFee),
     strategy: (strategy as Strategy) || "fixed",
-    decimals: parseFloat(decimals),
+    decimals: readCalculatorNumber(decimals),
   });
 
   const [calcInputs, setCalcInputs] = useState<PayoffInputs>(() => DEFAULTS);
@@ -322,60 +303,31 @@ export default function PersonalLoanPayoffCalculator() {
     setAnnualFee(String(DEFAULTS.annualFee));
     setStrategy(String(DEFAULTS.strategy));
     setDecimals(String(DEFAULTS.decimals));
+    setShowAdv(false);
     setCalcInputs(DEFAULTS);
     setResults(calculatePayoff(DEFAULTS));
   };
 
-  const balanceNum = parseFloat(balance);
-  const aprNum = parseFloat(apr);
+  const balanceNum = readCalculatorNumber(balance);
+  const aprNum = readCalculatorNumber(apr);
 
   const errors = {
-    balance: !Number.isFinite(balanceNum) || balanceNum < 100 ? "Enter $100 or more" : "",
-    apr: !Number.isFinite(aprNum) || aprNum <= 0 || aprNum > 40 ? "Enter 0.1–40% APR" : "",
+    balance: !Number.isFinite(balanceNum) || balanceNum < 0.01 ? "Enter $100 or more" : "",
+    apr: !Number.isFinite(aprNum) || aprNum < 0 || aprNum > 40 ? "Enter 0–40% annual interest" : "",
   };
   const hasErrors = Object.values(errors).some(Boolean);
 
-  const faqs = [
-    {
-      question: "Why does the payoff time matter more than the monthly payment?",
-      answer:
-        "Lenders and card issuers quote monthly payments because that is the number you feel each month, but the total cost of a loan is the payment multiplied by how many months it takes. A $12,000 balance at 19% APR clears in 40 months at $350 but takes 83 months at $200 — and the interest roughly triples from $2,600 to $7,700. The calculator's breakdown table shows both sides: the payment you asked about and the months and interest that come with it, which is the pair of numbers to weigh together.",
-    },
-    {
-      question: "How is a card minimum different from a fixed payment?",
-      answer:
-        "A card minimum is a percentage of the current balance, usually 2 to 3% with a small floor, so the payment shrinks as the balance shrinks — and so does the speed of repayment. Paying the minimum on a typical card stretches the payoff to well over a decade and can cost more in interest than the original purchases. Switching the strategy to the 2% or 3% option shows that effect directly against a fixed payment of the same starting size, which stays level and clears far sooner.",
-    },
-    {
-      question: "What happens if my payment only covers the interest?",
-      answer:
-        "The balance never falls, so the loan never ends. The calculator refuses to amortise that case and tells you the first month's interest — for a $12,000 balance at 19.99% APR that is about $200. Any payment at or below that figure, on a fixed-payment plan, is treading water. Raising the payment by even $50 above the interest line starts reducing principal, and the model shows how quickly the payoff follows from there.",
-    },
-    {
-      question: "Is it worth paying extra every month?",
-      answer:
-        "On high-APR consumer debt, almost always yes. Extra principal removes months from the end of the loan, which are the most interest-heavy months, so the saving compounds. The default comparison here puts $50 extra against the scheduled payment: on the $12,000 / 19% example it cuts roughly a year off the payoff and about $1,300 from the interest. The only situations where holding back wins are when the alternative is an emergency fund shortfall or a matched retirement contribution, both of which beat almost any APR.",
-    },
-  ];
 
   return (
     <>
-      <Breadcrumb
-        items={[
-          { label: "Home", href: "/" },
-          { label: "Calculators", href: "/calculator" },
-          { label: "Finance", href: "/calculator#finance" },
-          { label: "Personal Loan Payoff Calculator" },
-        ]}
-      />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Personal Loan Payoff Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
+
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           {/* LEFT: INPUTS */}
           <div className="card-calculator flex flex-col gap-3 !p-4 shadow-sm border border-border bg-card !overflow-visible">
             <SubSection title="Balance & Rate">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="balance"
                   label="Balance Owed"
@@ -407,7 +359,7 @@ export default function PersonalLoanPayoffCalculator() {
             </SubSection>
 
             <SubSection title="Payment Plan">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                 <CompactInput
                   id="payment"
                   label="Monthly Payment"
@@ -445,7 +397,7 @@ export default function PersonalLoanPayoffCalculator() {
               {showAdv && (
                 <div className="flex flex-col gap-4 p-4 rounded-lg bg-secondary/20 border border-border mt-3 animate-fade-in-up !overflow-visible">
                   <SubSection title="Extra & Fees">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactInput
                         id="extra"
                         label="Extra Monthly"
@@ -472,7 +424,7 @@ export default function PersonalLoanPayoffCalculator() {
                     </div>
                   </SubSection>
                   <SubSection title="Display">
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-3">
                       <CompactSelect
                         id="decimals"
                         label="Decimals"
@@ -525,7 +477,7 @@ export default function PersonalLoanPayoffCalculator() {
               </div>
               <div className="text-sm text-muted-foreground font-medium">
                 {results.valid
-                  ? `${fmt(results.payoffYears, 1)} years at ${money(calcInputs.payment + calcInputs.extra)} per month · total interest ${money(results.totalInterest)}`
+                  ? `${fmt(results.payoffYears, 1)} years at ${money(results.minPayment + calcInputs.extra)} initial payment · total interest ${money(results.totalInterest)}`
                   : "Raise the payment above the monthly interest to clear the balance"}
               </div>
             </div>
@@ -549,6 +501,7 @@ export default function PersonalLoanPayoffCalculator() {
             </div>
 
             {/* 3. BREAKDOWN TABLE */}
+            {results.valid && <CopyCalculatorResult text={`Payoff: ${results.months} months; interest: ${money(results.totalInterest)}; total paid: ${money(results.totalCost)}`} />}
             <div className="overflow-x-auto rounded-lg border border-border bg-card">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
@@ -576,7 +529,7 @@ export default function PersonalLoanPayoffCalculator() {
                     <tr className="font-bold bg-secondary/30 border-t-2 border-border">
                       <td className="p-2.5 pl-3 text-foreground">Extra $ shortens payoff by</td>
                       <td className="p-2.5 pr-3 text-right text-foreground">
-                        {results.monthsSaved > 0
+                        {results.monthsBase === null ? "Baseline does not clear within 1,200 months" : results.monthsSaved > 0
                           ? `${fmt(results.monthsSaved, 0)} months · saves ${money(results.interestSaved)}`
                           : "no extra payment entered"}
                       </td>
@@ -625,58 +578,7 @@ export default function PersonalLoanPayoffCalculator() {
           </div>
         </div>
 
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" label="Ad Space – In Content" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">What Is a Personal Loan Payoff Calculator?</h2>
-            <p>
-              A personal loan payoff calculator takes the balance you owe, the interest rate and the payment you can afford, and works out
-              how long the debt will take to clear and what it will cost in total. It runs the loan month by month: each month the balance
-              accrues interest at the monthly rate, your payment covers that interest first, and whatever is left reduces the principal.
-              The month the balance reaches zero is the payoff date, and the sum of all the interest charges is the true price of the
-              borrowing.
-            </p>
-            <p>
-              The same arithmetic answers the practical questions that matter when you are deciding how to attack a debt: whether the
-              payment you are making will ever finish the job, what a slightly larger payment buys you, and how a card-style minimum
-              payment — which shrinks as the balance falls — compares with holding your payment level. Those comparisons are where the
-              big differences hide, because a payment that feels only slightly larger can remove years from the schedule.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">How It Works</h2>
-            <p>
-              Each simulated month, interest equals the balance multiplied by the APR divided by twelve. A fixed payment stays the same
-              until the balance is gone; the card-minimum strategies instead pay the greater of a percentage of the current balance — 2%
-              or 3% — and a $25 floor, which is how most card agreements actually compute the minimum. If the payment you entered is not
-              enough to cover a month's interest, the balance would grow rather than shrink, and the calculator tells you the interest
-              figure you need to beat instead of showing a meaningless schedule.
-            </p>
-            <p>
-              Total interest is accumulated across the months until payoff, and the total cost adds the balance and any annual fee on top.
-              The extra-payment field reruns the entire schedule with your additional amount applied every month, then reports the months
-              saved and interest saved next to the base plan. Because the final months of a loan are nearly all principal, removing them
-              saves disproportionately: the last year of a long payoff schedule contributes surprisingly little interest, which is why
-              $50 a month can cut the total by four figures on a 19% APR balance.
-            </p>
-
-            <h2 className="text-2xl font-bold mb-3">Understanding Your Results</h2>
-            <p>
-              The primary card is the payoff time in months, with years and total interest underneath. The three-stat bar carries the
-              total interest, the total amount paid and the first month's interest — the floor your payment has to clear. The breakdown
-              table walks the plan line by line and ends with the extra-payment effect, and the summary panel lists the interest share,
-              first-month principal split and the 2% card minimum for reference.
-            </p>
-            <p>
-              Two readings are worth pausing on. First, the interest share: on high-rate consumer debt it is common for interest to be a
-              fifth to a third of everything you pay, and that share is the money that bought nothing. Second, the fixed-versus-minimum
-              comparison: if you switch the strategy to a 2% minimum with the same starting payment, the payoff typically stretches by
-              years, because the shrinking payment keeps the balance alive longer. Level payments are the single cheapest habit in
-              consumer debt, and the numbers here show why.
-            </p>
-          </section>
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/personal-loan-payoff-calculator" />
-          <PopularCalculators exclude="/calculator/personal-loan-payoff-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/personal-loan-payoff-calculator" />
       </div>
     </>
   );

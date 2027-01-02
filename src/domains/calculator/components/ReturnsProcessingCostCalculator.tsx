@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import { Calculator, RotateCcw, Undo2, Printer, Info } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
@@ -27,11 +26,14 @@ interface ReturnsResults {
   breakdown: { label: string; amount: string; isTotal?: boolean; colorClass?: string }[];
 }
 
-const calculateReturns = (
+export const calculateReturns = (
   returnsCount: number, retailValue: number, 
   returnShipping: number, laborCost: number, repackCost: number, 
   destructionPct: number
-): ReturnsResults => {
+): ReturnsResults | null => {
+  if (!Number.isInteger(returnsCount) || returnsCount < 0 || returnsCount > 1e9 ||
+      ![retailValue, returnShipping, laborCost, repackCost].every(value => Number.isFinite(value) && value >= 0 && value <= 1e9) ||
+      !Number.isFinite(destructionPct) || destructionPct < 0 || destructionPct > 100) return null;
   
   const hardLogisticsCost = returnShipping + laborCost + repackCost;
   const valueDestructionCost = retailValue * (destructionPct / 100);
@@ -48,8 +50,8 @@ const calculateReturns = (
 
   const summaryStats = [
     { label: "Cost Per Returned Item", value: `$${totalUnitCost.toFixed(2)}` },
-    { label: "Total Monthly Bleed", value: `$${totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Hard Logistics Cost", value: `$${hardLogisticsCost.toFixed(2)} / unit` },
+    { label: "Total Monthly Cost", value: `$${totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
+    { label: "Direct Logistics Cost", value: `$${hardLogisticsCost.toFixed(2)} / unit` },
     { label: "Value Destruction", value: `$${valueDestructionCost.toFixed(2)} / unit` },
   ];
 
@@ -59,7 +61,7 @@ const calculateReturns = (
     { label: "Refurbishment & Repackaging Materials", amount: `$${repackCost.toLocaleString("en-US", { maximumFractionDigits: 2 })}`, colorClass: "text-emerald-600" },
     { label: `Loss of Retail Value (${destructionPct}%)`, amount: `$${valueDestructionCost.toLocaleString("en-US", { maximumFractionDigits: 2 })}`, colorClass: "text-red-500" },
     { label: "Total Processing Cost per Unit", amount: `$${totalUnitCost.toLocaleString("en-US", { maximumFractionDigits: 2 })}`, isTotal: true, colorClass: "text-foreground font-bold text-[15px]" },
-    { label: `Total Monthly Financial Bleed (${returnsCount} units)`, amount: `$${totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 2 })}`, isTotal: true, colorClass: "text-red-600 font-bold text-[15px]" },
+    { label: `Total Monthly Estimated Cost (${returnsCount} units)`, amount: `$${totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 2 })}`, isTotal: true, colorClass: "text-red-600 font-bold text-[15px]" },
   ];
 
   return { returnsCount, retailValue, returnShipping, laborCost, repackCost, destructionPct, hardLogisticsCost, valueDestructionCost, totalUnitCost, totalMonthlyCost, chartData, summaryStats, breakdown };
@@ -99,9 +101,9 @@ export default function ReturnsProcessingCostCalculator() {
 
   const handleCalculate = () => {
     setResults(calculateReturns(
-      parseFloat(returnsCount) || 0, parseFloat(retailValue) || 0,
-      parseFloat(returnShipping) || 0, parseFloat(laborCost) || 0, parseFloat(repackCost) || 0,
-      parseFloat(destructionPct) || 0
+      readCalculatorNumber(returnsCount), readCalculatorNumber(retailValue),
+      readCalculatorNumber(returnShipping), readCalculatorNumber(laborCost), readCalculatorNumber(repackCost),
+      readCalculatorNumber(destructionPct)
     ));
   };
 
@@ -141,11 +143,10 @@ export default function ReturnsProcessingCostCalculator() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Business", href: "/calculator#business" }, { label: "Returns Processing Cost" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Reverse Logistics & Returns Processing Cost Calculator</h1>
+
         
-        <div className="racira-page-container grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
           
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
             
@@ -190,6 +191,7 @@ export default function ReturnsProcessingCostCalculator() {
           </div>
 
           <div className="flex flex-col gap-4">
+            {!results && <p role="alert">Enter a whole return count and non-negative costs up to one billion. The lost-value share must be 0–100%.</p>}
             {results && (
               <div ref={printRef} className="flex flex-col gap-4">
                 
@@ -204,10 +206,11 @@ export default function ReturnsProcessingCostCalculator() {
                     ${results.totalUnitCost.toFixed(2)}
                   </div>
                   <div className="text-sm text-muted-foreground font-medium flex items-center gap-2">
-                    Total Monthly Bleed: <span className="font-bold text-red-600">${results.totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 0 })}</span>
+                    Estimated monthly cost: <span className="font-bold text-red-600">${results.totalMonthlyCost.toLocaleString("en-US", { maximumFractionDigits: 0 })}</span>
                   </div>
                 </div>
 
+                <CopyCalculatorResult text={`Per return: $${results.totalUnitCost.toFixed(2)}; monthly: $${results.totalMonthlyCost.toFixed(2)}`} />
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-0 border border-border rounded-lg overflow-hidden bg-card">
                   {results.summaryStats.map((stat, i) => (
                     <div key={i} className={`p-4 text-center ${i > 0 ? "border-l border-border" : ""} ${i === 2 ? "max-sm:border-l-0 max-sm:border-t" : ""} ${i === 3 ? "max-sm:border-t" : ""}`}>
@@ -269,34 +272,7 @@ export default function ReturnsProcessingCostCalculator() {
           </div>
         </div>
 
-        <div className="racira-page-container mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">The Nightmare of Reverse Logistics</h2>
-            <p><strong>Reverse Logistics</strong> refers to the supply chain process of moving goods from the end customer back to the seller or manufacturer. In the era of free e-commerce returns, this is often the single largest profit leak in a retail business.</p>
-            
-            <h3>Why Returns Cost More Than Outbound Shipping</h3>
-            <p>When you ship an order to a customer, it is highly optimized. A warehouse worker scans a barcode, places the new item in a pristine box, slaps a label on it, and it goes out the door in 60 seconds.</p>
-            <p>When an item comes back, it is chaos. A worker has to open a beaten-up box, verify the item is actually inside, inspect it for damage, smell it for smoke or perfume (in apparel), fold it, put it in a new polybag, and update the inventory software. <strong>Quality Assurance (QA) labor is incredibly expensive and cannot be automated.</strong></p>
-
-            <h2 className="text-2xl font-bold mb-3">Value Destruction</h2>
-            <p>The most devastating part of a return is often not the shipping label—it is the destruction of the product's value. If a customer tears open retail packaging, or wears a pair of shoes once, you can no longer legally sell that item as "New."</p>
-            <p>You are forced to sell it "Open Box" at a 25% discount, liquidate it to a jobber for pennies on the dollar, or literally throw it in a dumpster (which costs money for waste disposal). This calculator captures that lost value as a hard cost.</p>
-            
-            <h3>How to Reduce Return Costs</h3>
-            <ul>
-              <li><strong>Charge for Returns:</strong> Stop offering "Free Returns." Deducting $5.99 from the refund for the return label instantly subsidizes the reverse freight cost and discourages frivolous buying.</li>
-              <li><strong>Returnless Refunds:</strong> For items with a COGS under $15, it is mathematically cheaper to let the customer keep the item than to pay the return shipping, QA labor, and repackaging costs.</li>
-              <li><strong>Better Sizing Guides:</strong> In apparel, 70% of returns are due to fit. Investing in 3D sizing tech or better photography drastically reduces the initial return rate.</li>
-            </ul>
-          </section>
-          <FAQSection faqs={[
-            { question: "What is a normal return rate?", answer: "It depends on the industry. Electronics and home goods sit around 8%. Apparel and footwear are notoriously high, often hovering between 20% and 35%." },
-            { question: "Why do companies destroy returned goods?", answer: "If an item costs $10 to manufacture, but costs $15 in labor to inspect, clean, and restock, it is mathematically cheaper to throw it in an incinerator. This is a massive environmental issue in fast fashion." },
-            { question: "What is a 3rd Party Reverse Logistics provider (3PRL)?", answer: "Specialized warehouses that ONLY handle returns. They are experts at refurbishing electronics or dry-cleaning apparel at scale, allowing the primary warehouse to focus purely on outbound fulfillment." },
-          ]} pageUrl="https://racira.com/calculator/returns-processing-cost-calculator" />
-          <PopularCalculators exclude="/calculator/returns-processing-cost-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/returns-processing-cost-calculator" />
       </div>
     </>
   );

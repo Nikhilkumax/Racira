@@ -32,6 +32,7 @@ test("hidden tools cannot acquire advertising eligibility, even with a stale mar
 
 test("reviewed guide prose clears 500 words without counting headings or references", () => {
   const descriptions = new Set<string>();
+  const shortGuides: string[] = [];
   for (const slug of CALCULATOR_ALLOWLIST) {
     const guide = getCalculatorGuide(slug);
     if (!guide) continue;
@@ -40,9 +41,10 @@ test("reviewed guide prose clears 500 words without counting headings or referen
       ...guide.questions.map(question => question.answer),
     ].join(" ");
     const words = text.match(/[\p{L}\p{N}]+(?:[’.'-][\p{L}\p{N}]+)*/gu) ?? [];
-    assert.ok(words.length >= 500, `${slug}: ${words.length} words`);
+    if (words.length < 500) shortGuides.push(`${slug}: ${words.length} words`);
     assert.ok(!descriptions.has(guide.description), slug);
     descriptions.add(guide.description);
   }
-  assert.ok(descriptions.size >= 6);
+  assert.deepEqual(shortGuides, []);
+  assert.ok(descriptions.size >= 22);
 });

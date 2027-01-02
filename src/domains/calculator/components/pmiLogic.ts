@@ -191,7 +191,7 @@ function calcPiPayment(la: number, annualRate: number, loanTermMonths: number, f
   return monthlyPi;
 }
 
-function schedulePremiums(balance: number, interestRate: number, termMonths: number, percent: number, upfrontFactor: number) {
+export function schedulePremiums(balance: number, interestRate: number, termMonths: number, percent: number, upfrontFactor: number) {
   const payment = calcPiPayment(balance, interestRate, termMonths, "monthly");
   const rate = interestRate / 1200;
   const years: number[] = [];
