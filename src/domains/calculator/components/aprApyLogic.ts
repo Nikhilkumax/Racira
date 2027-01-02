@@ -1,3 +1,4 @@
+import { pmt } from "@/lib/auto/autoFinance";
 /**
  * aprApyLogic.ts — pure calculation cores for AprCalculator and ApyCalculator.
  * Moved verbatim from the .tsx components so the math can be unit-tested.
@@ -14,6 +15,7 @@ export interface AprInputs {
 }
 
 export interface AprResults {
+  loanAmount: number;
   monthlyPayment: number;
   apr: number;
   totalInterest: number;
@@ -23,61 +25,36 @@ export interface AprResults {
   chartData: Array<{ name: string; value: number }>;
 }
 
-export const calculateApr = (inputs: AprInputs): AprResults => {
-  const p = inputs.loanAmount;
-  const nomRate = inputs.interestRate / 100 / 12;
-  const n = inputs.loanTerm;
-  const fees = inputs.originationFee + inputs.otherFees;
+export const calculateApr = (inputs: AprInputs): AprResults | null => {
+  const {loanAmount, interestRate, loanTerm, originationFee, otherFees} = inputs;
+  const fees = originationFee + otherFees;
+  if (![originationFee, otherFees].every(value => Number.isFinite(value) && value >= 0) ||
+      !Number.isFinite(loanAmount) || loanAmount < 0.01 || loanAmount > 1e9 ||
+      !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isInteger(loanTerm) || loanTerm < 1 || loanTerm > 600 || loanAmount - fees < 0.01) return null;
 
-  if (p <= 0 || inputs.interestRate < 0 || n <= 0) {
-    return {
-      monthlyPayment: 0,
-      apr: 0,
-      totalInterest: 0,
-      totalPaid: 0,
-      fees,
-      netAmount: 0,
-      chartData: []
-    };
+  const monthlyPayment = pmt(loanAmount, interestRate, loanTerm / 12);
+  const netAmount = loanAmount - fees;
+  let apr = interestRate;
+  if (fees > 0) {
+    let low = interestRate / 1200;
+    let high = monthlyPayment / netAmount;
+    for (let round = 0; round < 120; round++) {
+      const rate = (low + high) / 2;
+      const presentValue = monthlyPayment * -Math.expm1(-loanTerm * Math.log1p(rate)) / rate;
+      if (presentValue > netAmount) low = rate;
+      else high = rate;
+    }
+    apr = (low + high) / 2 * 1200;
   }
-
-  // Stated monthly payment
-  const monthlyPayment = nomRate > 0
-    ? (p * nomRate * Math.pow(1 + nomRate, n)) / (Math.pow(1 + nomRate, n) - 1)
-    : p / n;
-
-  // Net amount received (principal minus fees)
-  const netAmount = p - fees;
-
-  // Find APR using Newton-Raphson
-  let aprMonthly = nomRate || 0.001;
-  for (let i = 0; i < 100; i++) {
-    const pv = monthlyPayment * (1 - Math.pow(1 + aprMonthly, -n)) / aprMonthly;
-    const f = pv - netAmount;
-    const df = monthlyPayment * (n * Math.pow(1 + aprMonthly, -(n + 1)) / aprMonthly - (1 - Math.pow(1 + aprMonthly, -n)) / (aprMonthly * aprMonthly));
-    aprMonthly = aprMonthly - f / df;
-    if (Math.abs(f) < 0.0001) break;
-  }
-
-  const apr = aprMonthly * 12 * 100;
-  const totalPaid = monthlyPayment * n;
-  const totalInterest = totalPaid - p;
-
+  const totalPaid = monthlyPayment * loanTerm;
+  const totalInterest = Math.max(0, totalPaid - loanAmount);
   const chartData = [
-    { name: "Principal", value: p - fees },
-    { name: "Total Interest", value: totalInterest },
-    { name: "Total Fees", value: fees }
+    { name: "Net proceeds", value: netAmount },
+    { name: "Interest", value: totalInterest },
+    { name: "Financing fees", value: fees },
   ];
-
-  return {
-    monthlyPayment,
-    apr,
-    totalInterest,
-    totalPaid,
-    fees,
-    netAmount,
-    chartData
-  };
+  return { loanAmount, monthlyPayment, apr, totalInterest, totalPaid, fees, netAmount, chartData };
 };
 
 // --- APY ---------------------------------------------------------------------

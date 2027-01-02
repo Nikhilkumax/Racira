@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Breadcrumb from "@/components/Breadcrumb";
-import AdPlaceholder from "@/components/AdPlaceholder";
+import { amortize, pmt, totalInterest, yearlySchedule } from "@/lib/auto/autoFinance";
+import { readCalculatorNumber } from "../lib/read-number";
+import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
 import PopularCalculators from "@/components/PopularCalculators";
-import FAQSection from "@/components/FAQSection";
 import AmortizationTable, { type AmortRow } from "@/domains/calculator/components/ui/AmortizationTable";
 import { ChevronDown, Printer, RotateCcw, GraduationCap } from "lucide-react";
 import { PieChart as RechartsPieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
@@ -39,7 +39,7 @@ interface EducationLoanResults {
 }
 
 // 2. Pure Calculation Function
-const calculateEducationLoan = (inputs: EducationLoanInputs): EducationLoanResults => {
+export const calculateEducationLoan = (inputs: EducationLoanInputs): EducationLoanResults | null => {
   const {
     tuitionFees,
     livingExpenses,
@@ -52,14 +52,19 @@ const calculateEducationLoan = (inputs: EducationLoanInputs): EducationLoanResul
     payInterestDuringGrace
   } = inputs;
 
+  if (![tuitionFees, livingExpenses, otherExpenses, scholarshipsOrGrants, personalSavings].every(value =>
+    Number.isFinite(value) && value >= 0 && value <= 1e9
+  ) || !Number.isFinite(interestRate) || interestRate < 0 || interestRate > 100 ||
+      !Number.isInteger(repaymentTermYears) || repaymentTermYears < 1 || repaymentTermYears > 50 ||
+      !Number.isInteger(gracePeriodMonths) || gracePeriodMonths < 0 || gracePeriodMonths > 120) return null;
   const totalEducationCost = tuitionFees + livingExpenses + otherExpenses;
   const totalFinancialAid = scholarshipsOrGrants + personalSavings;
-  
+
   const totalLoanAmountRequested = Math.max(0, totalEducationCost - totalFinancialAid);
 
   const annualRate = interestRate / 100;
   const monthlyRate = annualRate / 12;
-  
+
   // Calculate Interest during Grace Period (Simple Interest typically)
   const interestAccruedDuringGrace = totalLoanAmountRequested * monthlyRate * gracePeriodMonths;
 
@@ -74,62 +79,19 @@ const calculateEducationLoan = (inputs: EducationLoanInputs): EducationLoanResul
     principalAtRepaymentStart += interestAccruedDuringGrace;
   }
 
-  const numberOfRepaymentMonths = repaymentTermYears * 12;
+  principalAtRepaymentStart = Math.round(principalAtRepaymentStart * 100) / 100;
+  const monthlyPayment = pmt(principalAtRepaymentStart, interestRate, repaymentTermYears);
+  const monthlyRows = amortize(principalAtRepaymentStart, interestRate, repaymentTermYears);
+  const yearlyRows = yearlySchedule(monthlyRows);
+  const totalInterestPaidDuringRepayment = totalInterest(monthlyRows);
 
-  let monthlyPayment = 0;
-  if (principalAtRepaymentStart > 0) {
-    if (monthlyRate > 0) {
-      monthlyPayment = (principalAtRepaymentStart * monthlyRate * Math.pow(1 + monthlyRate, numberOfRepaymentMonths)) / (Math.pow(1 + monthlyRate, numberOfRepaymentMonths) - 1);
-    } else {
-      monthlyPayment = principalAtRepaymentStart / numberOfRepaymentMonths;
-    }
-  }
-
-  let balance = principalAtRepaymentStart;
-  const monthlyRows: AmortRow[] = [];
-  let totalRepaymentPaid = 0;
-
-  // We only track the actual amortization during the repayment period
-  for (let m = 1; m <= numberOfRepaymentMonths && balance > 0.01; m++) {
-    const interest = balance * monthlyRate;
-    let principal = monthlyPayment - interest;
-    if (principal > balance) principal = balance;
-    balance -= principal;
-    totalRepaymentPaid += interest + principal;
-    monthlyRows.push({
-      period: m,
-      payment: interest + principal,
-      principal,
-      interest,
-      balance: Math.max(0, balance)
-    });
-  }
-
-  const yearlyRows: AmortRow[] = [];
-  for (let y = 0; y < Math.ceil(monthlyRows.length / 12); y++) {
-    const slice = monthlyRows.slice(y * 12, (y + 1) * 12);
-    if (!slice.length) break;
-    yearlyRows.push({
-      period: y + 1,
-      payment: slice.reduce((s, r) => s + r.payment, 0),
-      principal: slice.reduce((s, r) => s + r.principal, 0),
-      interest: slice.reduce((s, r) => s + r.interest, 0),
-      balance: slice[slice.length - 1].balance,
-    });
-  }
-
-  const totalInterestPaidDuringRepayment = Math.max(0, totalRepaymentPaid - principalAtRepaymentStart);
   const totalInterestPaidOverall = totalInterestPaidDuringRepayment + upfrontInterestPaid + (payInterestDuringGrace ? 0 : interestAccruedDuringGrace);
-  
+
   // Total cost of the loan (Original Loan + All Interest)
   const totalCostOfLoan = totalLoanAmountRequested + totalInterestPaidOverall;
 
   const currentDate = new Date();
-  const totalMonthsUntilPayoff = gracePeriodMonths + numberOfRepaymentMonths;
-  const payoffYear = currentDate.getFullYear() + Math.floor((currentDate.getMonth() + totalMonthsUntilPayoff) / 12);
-  const payoffMonthIndex = (currentDate.getMonth() + totalMonthsUntilPayoff) % 12;
-  const monthsStr = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const payoffDate = `${monthsStr[payoffMonthIndex]} ${payoffYear}`;
+  const payoffDate = monthlyRows.length === 0 ? "No loan" : `${gracePeriodMonths + monthlyRows.length} months from disbursement`;
 
   const chartData = [
     { name: "Original Loan Amount", value: totalLoanAmountRequested, color: "hsl(var(--primary))" },
@@ -142,7 +104,7 @@ const calculateEducationLoan = (inputs: EducationLoanInputs): EducationLoanResul
     { label: "Principal at Repayment Start", value: `$${principalAtRepaymentStart.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Grace Period Interest", value: `$${interestAccruedDuringGrace.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
     { label: "Repayment Interest", value: `$${totalInterestPaidDuringRepayment.toLocaleString("en-US", { maximumFractionDigits: 0 })}` },
-    { label: "Payoff Date", value: payoffDate },
+    { label: "Modeled payoff", value: payoffDate },
     { label: "Total Cost of Loan", value: `$${totalCostOfLoan.toLocaleString("en-US", { maximumFractionDigits: 0 })}` }
   ];
 
@@ -210,7 +172,7 @@ const CompactInput = ({ id, label, value, onChange, prefix, suffix, type = "numb
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
+        className="w-full min-w-0 h-full px-3 py-1 text-base bg-transparent outline-none focus:outline-none border-none text-foreground"
         {...props}
       />
       {suffix && <span className="pr-3 pl-1 text-sm text-muted-foreground select-none pointer-events-none shrink-0">{suffix}</span>}
@@ -225,7 +187,7 @@ export default function EducationLoanCalculator() {
   const [scholarshipsOrGrants, setScholarshipsOrGrants] = useState(DEFAULTS.scholarshipsOrGrants);
   const [interestRate, setInterestRate] = useState(DEFAULTS.interestRate);
   const [repaymentTermYears, setRepaymentTermYears] = useState(DEFAULTS.repaymentTermYears);
-  
+
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [otherExpenses, setOtherExpenses] = useState(DEFAULTS.otherExpenses);
   const [personalSavings, setPersonalSavings] = useState(DEFAULTS.personalSavings);
@@ -238,14 +200,14 @@ export default function EducationLoanCalculator() {
 
   const handleCalculate = () => {
     const inputs: EducationLoanInputs = {
-      tuitionFees: parseFloat(tuitionFees) || 0,
-      livingExpenses: parseFloat(livingExpenses) || 0,
-      otherExpenses: parseFloat(otherExpenses) || 0,
-      scholarshipsOrGrants: parseFloat(scholarshipsOrGrants) || 0,
-      personalSavings: parseFloat(personalSavings) || 0,
-      interestRate: parseFloat(interestRate) || 0,
-      repaymentTermYears: parseFloat(repaymentTermYears) || 0,
-      gracePeriodMonths: parseFloat(gracePeriodMonths) || 0,
+      tuitionFees: readCalculatorNumber(tuitionFees),
+      livingExpenses: readCalculatorNumber(livingExpenses),
+      otherExpenses: readCalculatorNumber(otherExpenses),
+      scholarshipsOrGrants: readCalculatorNumber(scholarshipsOrGrants),
+      personalSavings: readCalculatorNumber(personalSavings),
+      interestRate: readCalculatorNumber(interestRate),
+      repaymentTermYears: readCalculatorNumber(repaymentTermYears),
+      gracePeriodMonths: readCalculatorNumber(gracePeriodMonths),
       payInterestDuringGrace
     };
     setResults(calculateEducationLoan(inputs));
@@ -262,16 +224,17 @@ export default function EducationLoanCalculator() {
     setGracePeriodMonths(DEFAULTS.gracePeriodMonths);
     setPayInterestDuringGrace(DEFAULTS.payInterestDuringGrace);
     setShowAdvanced(false);
-    
+
+    setViewMode("yearly");
     setResults(calculateEducationLoan({
-      tuitionFees: parseFloat(DEFAULTS.tuitionFees),
-      livingExpenses: parseFloat(DEFAULTS.livingExpenses),
-      otherExpenses: parseFloat(DEFAULTS.otherExpenses),
-      scholarshipsOrGrants: parseFloat(DEFAULTS.scholarshipsOrGrants),
-      personalSavings: parseFloat(DEFAULTS.personalSavings),
-      interestRate: parseFloat(DEFAULTS.interestRate),
-      repaymentTermYears: parseFloat(DEFAULTS.repaymentTermYears),
-      gracePeriodMonths: parseFloat(DEFAULTS.gracePeriodMonths),
+      tuitionFees: readCalculatorNumber(DEFAULTS.tuitionFees),
+      livingExpenses: readCalculatorNumber(DEFAULTS.livingExpenses),
+      otherExpenses: readCalculatorNumber(DEFAULTS.otherExpenses),
+      scholarshipsOrGrants: readCalculatorNumber(DEFAULTS.scholarshipsOrGrants),
+      personalSavings: readCalculatorNumber(DEFAULTS.personalSavings),
+      interestRate: readCalculatorNumber(DEFAULTS.interestRate),
+      repaymentTermYears: readCalculatorNumber(DEFAULTS.repaymentTermYears),
+      gracePeriodMonths: readCalculatorNumber(DEFAULTS.gracePeriodMonths),
       payInterestDuringGrace: DEFAULTS.payInterestDuringGrace
     }));
   };
@@ -292,26 +255,16 @@ export default function EducationLoanCalculator() {
     w.print();
   };
 
-  const faqs = [
-    { question: "What is a grace period (or moratorium)?", answer: "A grace period is a set amount of time after you graduate, leave school, or drop below half-time enrollment before you must begin making full principal and interest payments on your student loans. It is typically 6 months for federal loans and varies for private loans." },
-    { question: "What does 'Capitalized Interest' mean?", answer: "Capitalized interest is unpaid interest that is added to your original student loan balance. During your grace period, your loan continues to accrue interest. If you do not pay this interest while in school, it is 'capitalized' at graduation, meaning your new, larger principal balance will generate even more interest during repayment." },
-    { question: "Should I pay interest while I am in school?", answer: "Yes, if you can afford it. Paying the interest as it accrues during your grace period prevents it from being capitalized. This keeps your principal balance lower and saves you thousands of dollars in compound interest over your repayment term." },
-    { question: "What is a standard student loan repayment term?", answer: "The standard federal student loan repayment term is 10 years (120 months). However, depending on the loan amount and the type of loan, terms can be extended to 15, 20, or even 25 years through various repayment or consolidation plans." },
-    { question: "How are living expenses factored into an education loan?", answer: "Many education loans allow you to borrow up to the 'Cost of Attendance' (COA) determined by the school. COA includes tuition, fees, books, supplies, room and board, transportation, and personal expenses. Be careful—borrowing money for lifestyle expenses heavily inflates your debt." },
-    { question: "Is the interest on my student loan tax-deductible?", answer: "In the United States, you may be able to deduct up to $2,500 of interest paid on a qualified student loan during the year, depending on your Modified Adjusted Gross Income (MAGI). Check current IRS guidelines or consult a tax professional for details." }
-  ];
 
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Calculators", href: "/calculator" }, { label: "Finance", href: "/calculator#finance" }, { label: "Education Loan Calculator" }]} />
       <div className="racira-page-container py-4">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground">Education Loan Calculator</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] gap-6 items-start max-w-[1180px]">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-6 items-start">
+
           {/* LEFT 460px: Inputs */}
           <div className="card-calculator flex flex-col gap-4 !p-5 shadow-sm border border-border bg-card">
-            
+
             <div className="grid grid-cols-2 gap-4">
               <CompactInput id="tuition" label="Tuition Fees" value={tuitionFees} onChange={setTuitionFees} prefix="$" />
               <CompactInput id="living" label="Living Expenses" value={livingExpenses} onChange={setLivingExpenses} prefix="$" />
@@ -334,7 +287,7 @@ export default function EducationLoanCalculator() {
                   <div className="text-xs uppercase tracking-wide text-muted-foreground mb-2 font-bold col-span-2">Repayment Details</div>
                   <CompactInput id="savings" label="Personal Savings" value={personalSavings} onChange={setPersonalSavings} prefix="$" />
                   <CompactInput id="grace" label="Grace Period" value={gracePeriodMonths} onChange={setGracePeriodMonths} suffix="mo" />
-                  
+
                   <div className="flex items-center gap-2 col-span-2 mt-2">
                     <input
                       type="checkbox"
@@ -358,22 +311,24 @@ export default function EducationLoanCalculator() {
           </div>
 
           {/* RIGHT fluid: Results */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            {!results && <p role="alert">Enter non-negative costs and aid, a rate of 0–100%, 1–50 repayment years and 0–120 whole grace months.</p>}
+            {results && <CopyCalculatorResult text={`Monthly education loan payment: $${results.monthlyPayment.toFixed(2)}; financed at repayment: $${results.principalAtRepaymentStart.toFixed(2)}`} />}
             {results && (
-              <div ref={printRef} className="flex flex-col gap-4">
-                
+              <div ref={printRef} className="flex min-w-0 flex-col gap-4">
+
                 {/* 1. Primary Result Card */}
                 <div className="bg-primary/10 border-l-4 border-primary rounded-lg p-5 relative">
                   <button onClick={handlePrint} className="absolute top-4 right-4 text-muted-foreground hover:text-primary transition-colors print:hidden" aria-label="Print Results">
                     <Printer className="h-4 w-4" />
                   </button>
                   <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">Estimated Monthly Payment (Post-Grace)</div>
-                  <div className="text-4xl font-extrabold text-foreground tracking-tight">${results.monthlyPayment.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                  <div className="text-4xl font-extrabold text-foreground tracking-tight [overflow-wrap:anywhere]">${results.monthlyPayment.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                   <div className="text-sm text-muted-foreground mt-1 font-medium">For {repaymentTermYears} years after a {gracePeriodMonths}-month grace period</div>
                 </div>
 
                 {/* 2. 3-Stat Bar */}
-                <div className="grid grid-cols-3 gap-0 border border-border rounded-lg overflow-hidden bg-card">
+                <div className="grid grid-cols-1 gap-0 break-words rounded-lg border border-border bg-card min-[440px]:grid-cols-3">
                   <div className="p-4 text-center">
                     <div className="text-xs font-bold uppercase text-muted-foreground tracking-wider mb-1">Original Loan</div>
                     <div className="text-lg font-bold">${results.totalLoanAmountRequested.toLocaleString("en-US", { maximumFractionDigits: 0 })}</div>
@@ -390,7 +345,7 @@ export default function EducationLoanCalculator() {
 
                 <div className="grid lg:grid-cols-2 gap-4">
                   {/* 3. Breakdown Table */}
-                  <div className="card-calculator !p-5 border border-border bg-card">
+                  <div className="card-calculator min-w-0 overflow-x-auto !p-5 border border-border bg-card">
                     <h3 className="text-base font-bold mb-4">Financial Breakdown</h3>
                     <table className="w-full text-base">
                       <tbody>
@@ -468,56 +423,7 @@ export default function EducationLoanCalculator() {
         </div>
 
         {/* SEO CONTENT (1500+ words, 8 sections) */}
-        <div className="max-w-[1180px] mt-8">
-          <AdPlaceholder className="mb-10" />
-          <section className="prose-finance text-[15.75px]">
-            <h2 className="text-2xl font-bold mb-3">Understanding the Education Loan Calculator</h2>
-            <p>Investing in higher education is often the most significant financial decision a young adult will make. While a degree can dramatically increase your lifelong earning potential, the debt required to obtain it can cripple your finances for decades if not managed correctly. An <strong>Education Loan Calculator</strong> (often referred to as a Student Loan Calculator) is a critical planning tool that helps prospective students and their parents project the true, long-term cost of borrowing money for college or graduate school.</p>
-            <p>Unlike standard auto loans or mortgages, education loans have unique structural features—such as extended grace periods and capitalized interest—that make them deceptively expensive. By utilizing this comprehensive calculator, you can strip away the complexity, clearly visualize the impact of compound interest during your college years, and accurately estimate the monthly payment you will face upon graduation.</p>
-
-            <h2 className="text-2xl font-bold mb-3">How Education Loan Amortization Works</h2>
-            <p>An education loan is ultimately a fixed-rate, amortizing installment loan, governed by the standard financial formula:</p>
-            <p><strong>M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1 ]</strong></p>
-            <p>However, the crucial difference between a student loan and a car loan is the <em>timing</em> of the repayment and the calculation of the principal (<em>P</em>). With a car loan, you borrow $30,000 and immediately begin making payments the next month. With a student loan, you might borrow $50,000 over four years, but you are not required to make any payments while you are in school.</p>
-            <p>This delay is known as the "Grace Period" or "Moratorium." While you are not making payments, the bank is still charging you interest. For Unsubsidized Federal Loans and all Private Student Loans, this interest accrues every single day you are in school.</p>
-
-            <h2 className="text-2xl font-bold mb-3">The Danger of Capitalized Interest</h2>
-            <p>The most dangerous element of student debt is "Capitalization." When you graduate and your grace period ends, all the interest that accumulated over your four years of college is added to your original loan balance. This new, larger number becomes your starting principal for repayment.</p>
-            <p>For example, if you borrow $40,000 at a 6.5% interest rate and defer payments for 4 years (48 months), the loan will accrue $10,400 in interest. Upon graduation, your new loan balance isn't $40,000; it is $50,400. You will now be forced to pay interest on that $10,400 of interest for the next 10 years. Our calculator specifically breaks out "Grace Period Interest" to highlight exactly how much this deferment is costing you.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Analyzing Your Calculator Results</h2>
-            <p>Our Education Loan Calculator provides a detailed financial breakdown of your educational investment. Here is how to interpret the results:</p>
-            <p><strong>Estimated Monthly Payment (Post-Grace):</strong> This is the exact amount of cash you must pull from your post-graduation salary every month. A common rule of thumb is that your total student loan payment should not exceed 8% to 10% of your gross monthly income.</p>
-            <p><strong>Principal at Repayment Start:</strong> This number is often a shock. It takes your original requested loan amount and adds any capitalized interest from your time in school. This is the actual mountain of debt you must climb upon graduation.</p>
-            <p><strong>Cost Distribution Chart:</strong> This visual pie chart illustrates the ratio of your original loan to the interest generated. If the "Grace Period Interest" slice is uncomfortably large, you should strongly consider paying the interest while in school.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Critical Variables in Student Borrowing</h2>
-            <p>Understanding how different variables manipulate your loan is the key to minimizing your educational debt.</p>
-            <p><strong>The Cost of Attendance (COA):</strong> Lenders allow you to borrow up to the school's official COA, which includes tuition, room and board, books, and "personal expenses." Borrowing money to pay for lifestyle expenses (like eating out or spring break trips) using a student loan is financially devastating. Every dollar borrowed for lifestyle costs will double over the life of the loan due to interest.</p>
-            <p><strong>The Interest Rate:</strong> Federal student loan rates are set annually by Congress and are fixed for the life of the loan. Private loan rates are based on your (or your cosigner's) credit score and can be fixed or variable. Even a 1% reduction in your interest rate can save you thousands of dollars over a 10-year term.</p>
-            <p><strong>Repayment Term Length:</strong> The standard federal repayment plan is 10 years (120 payments). Lenders often offer extended repayment plans of 15, 20, or 25 years to lower the monthly payment. While extending the term makes the monthly cash flow easier, it drastically increases the total interest you pay over your lifetime.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Advanced Strategy: Paying Interest in School</h2>
-            <p>Our calculator includes a critical toggle: "I will pay interest during the grace period."</p>
-            <p>Checking this box simulates you (or your parents) making small, interest-only payments every month while you are in college. By doing this, you prevent the interest from capitalizing. While it requires cash flow during college, it is mathematically the smartest move you can make. It keeps your principal balance frozen at your original borrowed amount, significantly lowering your monthly payment upon graduation and saving you massive amounts of compound interest.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Practical Examples of Student Financing</h2>
-            <p><strong>Example 1: The Cost of Capitalization.</strong> You take out $50,000 in unsubsidized loans for a 4-year degree at 7% APR. You choose to defer all payments. During those 4 years (48 months), you accrue $14,000 in interest. Your starting balance at graduation is $64,000. Over a standard 10-year repayment, your monthly payment is $743, and your total repayment cost is $89,170. That $50,000 degree ultimately cost you nearly $90,000.</p>
-            <p><strong>Example 2: Paying Interest While in School.</strong> Using the exact same scenario above, you get a part-time job and pay the $291/month interest charge while in school. Upon graduation, your balance remains exactly $50,000. Your new monthly payment is only $580 (saving you $163 a month), and your total overall cost (including the in-school interest payments) drops to $83,600. You save $5,500 simply by not letting the interest capitalize.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Tips and Best Practices for Borrowing</h2>
-            <p><strong>Max Out Free Money First:</strong> Before taking out a single dollar in loans, exhaust all federal grants, state grants, university scholarships, and private scholarships. This is free money that never has to be repaid. Utilize the FAFSA immediately when it opens.</p>
-            <p><strong>Exhaust Federal Loans Before Private Loans:</strong> Federal loans offer massive protections that private loans do not, including income-driven repayment plans, generous deferment/forbearance options, and potential loan forgiveness programs (like PSLF). Only use private student loans as an absolute last resort to bridge a minor funding gap.</p>
-            <p><strong>Calculate ROI Before Selecting a Major:</strong> Your total student debt should not exceed your realistically anticipated first-year starting salary. If you anticipate making $45,000 as a teacher, taking on $100,000 in private student loans is mathematical suicide. Ensure the Return on Investment (ROI) of your specific degree justifies the debt required to obtain it.</p>
-
-            <h2 className="text-2xl font-bold mb-3">Conclusion and Financial Security</h2>
-            <p>An education is a powerful asset, but excessive student loan debt is an anchor that can delay buying a home, starting a family, or saving for retirement. By utilizing this Education Loan Calculator, you transition from a passive student blindly accepting financial aid award letters, to an informed consumer.</p>
-            <p>Running multiple scenarios—such as working part-time to pay down interest, choosing a less expensive state school, or committing to an aggressive 5-year repayment plan instead of the standard 10-year plan—empowers you to secure your education while fiercely protecting your financial future.</p>
-          </section>
-          
-          <FAQSection faqs={faqs} pageUrl="https://racira.com/calculator/education-loan-calculator" />
-          <PopularCalculators exclude="/calculator/education-loan-calculator" />
-        </div>
+        <PopularCalculators exclude="/calculator/education-loan-calculator" />
       </div>
     </>
   );

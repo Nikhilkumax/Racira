@@ -74,6 +74,8 @@ All 50 focused tests, the standalone typecheck, both production builds and the f
 
 ## Batch 5 (original entries 41–50)
 
+Batch 5 commit: `6de2ca84`.
+
 All 59 focused tests, standalone typecheck, full production build and SEO/sitemap validators passed. Local HTTP verified 105 public routes returning 200, all 11,799 hidden registry paths returning 404, matching sitemap and search, and rendered review guides.
 
 | Slug | Status | Change or reason | Guide words | Local HTTP |
@@ -89,10 +91,27 @@ All 59 focused tests, standalone typecheck, full production build and SEO/sitema
 | boat-loan-calculator | FIXED | Reconciles trade, tax and fees and supports zero interest and cash purchase. | 573 | 200 |
 | biweekly-mortgage-calculator | FIXED | Corrects zero-interest and final installments in the 14-day scenario. | 547 | 200 |
 
+## Batch 6 (original entries 51–60)
+
+All 13 focused tests and the standalone typecheck passed. HTTP and rendered word counts are pending the batch 8 production checkpoint. Guide counts below are source prose counts without headings, reference links or disclaimers.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| home-loan-emi-calculator-india | FIXED | Supports zero interest and consistent years/months conversion, with validated terms and capped amortization. | 512 | Pending |
+| commercial-loan-calculator | FIXED | Separates recurring coverage and payoff balloon, validates maturity and supports zero interest. | 509 | Pending |
+| education-loan-calculator | FIXED | Separates paid and capitalized grace interest and uses the actual fixed monthly balance. | 508 | Pending |
+| rv-loan-calculator | FIXED | Reconciles fees, qualifying trade credit and negative equity. | 541 | Pending |
+| payment-calculator | FIXED | Validates whole periods, uses stable periodic rates and caps the final installment. | 524 | Pending |
+| amortization-calculator | FIXED | Corrects recurring extra principal and aggregates the actual capped schedule. | 518 | Pending |
+| apr-calculator | FIXED | Uses a bracketed actuarial solver and positive net proceeds, including zero-rate offers. | 523 | Pending |
+| 0-apr-promotion-payoff-calculator | FIXED | Removes invented minimum payments, rounds the payoff target up and reports insufficient payments. | 530 | Pending |
+| 1031-exchange-timeline-calculator | FIXED | Uses date-only arithmetic and the earlier applicable return or 180-day deadline, citing 2026 IRS instructions. | 505 | Pending |
+| yield-to-maturity-calculator | FIXED | Uses the selected coupon frequency and solves zero and negative bond yields. | 532 | Pending |
+
 ## Resume
 
-Batch 6 starts at `home-loan-emi-calculator-india` (original entry 51). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 7 starts at `capital-asset-pricing-model-calculator` (original entry 61). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 6 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batches 7 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.

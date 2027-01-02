@@ -6752,7 +6752,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "exchange1031-timeline-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/1031-exchange-timeline-calculator"
+    }
   },
   "expedited-shipping-cost-premium-calculator": {
     "category": "business",
@@ -7566,7 +7568,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "zero-apr-promotion-payoff-calculator": {
     "category": "everyday-life",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/0-apr-promotion-payoff-calculator"
+    }
   },
   "judo-points-calculator": {
     "category": "health",
@@ -7786,7 +7790,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "1031-exchange-timeline-calculator": {
     "category": "finance",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/1031-exchange-timeline-calculator"
+    }
   },
   "401(k)-growth-calculator": {
     "category": "finance",
@@ -8498,7 +8504,9 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "0-apr-promotion-payoff-calculator": {
     "category": "finance",
-    "related": {}
+    "related": {
+      "exclude": "/calculator/0-apr-promotion-payoff-calculator"
+    }
   },
   "land-loan-calculator": {
     "category": "finance",
