@@ -95,42 +95,61 @@ All 59 focused tests, standalone typecheck, full production build and SEO/sitema
 
 Batch 6 commit: `babf9dd4`.
 
-All 13 focused tests and the standalone typecheck passed. HTTP and rendered word counts are pending the batch 8 production checkpoint. Guide counts below are source prose counts without headings, reference links or disclaimers.
+All 13 focused tests and the standalone typecheck passed. The batch 8 production checkpoint verified HTTP status and rendered guide counts. Guide counts below are source prose counts without headings, reference links or disclaimers.
 
 | Slug | Status | Change | Guide words | Local HTTP |
 |---|---|---|---:|---:|
-| home-loan-emi-calculator-india | FIXED | Supports zero interest and consistent years/months conversion, with validated terms and capped amortization. | 512 | Pending |
-| commercial-loan-calculator | FIXED | Separates recurring coverage and payoff balloon, validates maturity and supports zero interest. | 509 | Pending |
-| education-loan-calculator | FIXED | Separates paid and capitalized grace interest and uses the actual fixed monthly balance. | 508 | Pending |
-| rv-loan-calculator | FIXED | Reconciles fees, qualifying trade credit and negative equity. | 541 | Pending |
-| payment-calculator | FIXED | Validates whole periods, uses stable periodic rates and caps the final installment. | 524 | Pending |
-| amortization-calculator | FIXED | Corrects recurring extra principal and aggregates the actual capped schedule. | 518 | Pending |
-| apr-calculator | FIXED | Uses a bracketed actuarial solver and positive net proceeds, including zero-rate offers. | 523 | Pending |
-| 0-apr-promotion-payoff-calculator | FIXED | Removes invented minimum payments, rounds the payoff target up and reports insufficient payments. | 530 | Pending |
-| 1031-exchange-timeline-calculator | FIXED | Uses date-only arithmetic and the earlier applicable return or 180-day deadline, citing 2026 IRS instructions. | 505 | Pending |
-| yield-to-maturity-calculator | FIXED | Uses the selected coupon frequency and solves zero and negative bond yields. | 532 | Pending |
+| home-loan-emi-calculator-india | FIXED | Supports zero interest and consistent years/months conversion, with validated terms and capped amortization. | 533 | 200 |
+| commercial-loan-calculator | FIXED | Separates recurring coverage and payoff balloon, validates maturity and supports zero interest. | 530 | 200 |
+| education-loan-calculator | FIXED | Separates paid and capitalized grace interest and uses the actual fixed monthly balance. | 529 | 200 |
+| rv-loan-calculator | FIXED | Reconciles fees, qualifying trade credit and negative equity. | 559 | 200 |
+| payment-calculator | FIXED | Validates whole periods, uses stable periodic rates and caps the final installment. | 544 | 200 |
+| amortization-calculator | FIXED | Corrects recurring extra principal and aggregates the actual capped schedule. | 534 | 200 |
+| apr-calculator | FIXED | Uses a bracketed actuarial solver and positive net proceeds, including zero-rate offers. | 545 | 200 |
+| 0-apr-promotion-payoff-calculator | FIXED | Removes invented minimum payments, rounds the payoff target up and reports insufficient payments. | 548 | 200 |
+| 1031-exchange-timeline-calculator | FIXED | Uses date-only arithmetic and the earlier applicable return or 180-day deadline, citing 2026 IRS instructions. | 530 | 200 |
+| yield-to-maturity-calculator | FIXED | Uses the selected coupon frequency and solves zero and negative bond yields. | 555 | 200 |
 
 ## Batch 7 (original entries 61–70)
 
-All 23 focused tests and the standalone typecheck passed. HTTP and rendered word counts are pending the batch 8 production checkpoint. Source counts below exclude headings, references and disclaimers.
+Batch 7 commit: `0c2c873c`.
+
+All 23 focused tests and the standalone typecheck passed. The batch 8 production checkpoint verified HTTP status and rendered guide counts. Source counts below exclude headings, references and disclaimers.
 
 | Slug | Status | Change | Guide words | Local HTTP |
 |---|---|---|---:|---:|
-| capital-asset-pricing-model-calculator | FIXED | Removes fabricated volatility and Sharpe estimates while keeping the CAPM inputs. | 508 | Pending |
-| yield-to-call-calculator | FIXED | Uses coupon frequency and terminal call amount consistently and supports negative yields. | 512 | Pending |
-| zero-coupon-bond-calculator | FIXED | Supports negative and zero yields with an effective annual discount basis. | 510 | Pending |
-| cagr-calculator | FIXED | Validates forward, inverse and annualization modes including zero and unreachable targets. | 508 | Pending |
-| rule-of-72-calculator | FIXED | Compares Rules 72, 70 and 69.3 against exact annual compounding. | 505 | Pending |
-| loan-to-cost-ltc-ratio-calculator | FIXED | Reports cost and valuation ratios separately and avoids treating a policy cap as approval. | 510 | Pending |
-| mortgage-recast-calculator | FIXED | Corrects zero-rate payments and retains signed interest savings after the fee. | 514 | Pending |
-| business-loan-payment-calculator | FIXED | Uses net proceeds for cost rate and cash available for debt service rather than revenue. | 504 | Pending |
-| loan-origination-fee-calculator | FIXED | Reconciles all three fee treatments with cash to close, disbursement and loan balance. | 517 | Pending |
-| cash-back-vs-low-interest-calculator | FIXED | Compares full cash outlay including the rebate and finds the first early-payoff crossover. | 510 | Pending |
+| capital-asset-pricing-model-calculator | FIXED | Removes fabricated volatility and Sharpe estimates while keeping the CAPM inputs. | 528 | 200 |
+| yield-to-call-calculator | FIXED | Uses coupon frequency and terminal call amount consistently and supports negative yields. | 536 | 200 |
+| zero-coupon-bond-calculator | FIXED | Supports negative and zero yields with an effective annual discount basis. | 529 | 200 |
+| cagr-calculator | FIXED | Validates forward, inverse and annualization modes including zero and unreachable targets. | 532 | 200 |
+| rule-of-72-calculator | FIXED | Compares Rules 72, 70 and 69.3 against exact annual compounding. | 521 | 200 |
+| loan-to-cost-ltc-ratio-calculator | FIXED | Reports cost and valuation ratios separately and avoids treating a policy cap as approval. | 527 | 200 |
+| mortgage-recast-calculator | FIXED | Corrects zero-rate payments and retains signed interest savings after the fee. | 533 | 200 |
+| business-loan-payment-calculator | FIXED | Uses net proceeds for cost rate and cash available for debt service rather than revenue. | 527 | 200 |
+| loan-origination-fee-calculator | FIXED | Reconciles all three fee treatments with cash to close, disbursement and loan balance. | 535 | 200 |
+| cash-back-vs-low-interest-calculator | FIXED | Compares full cash outlay including the rebate and finds the first early-payoff crossover. | 534 | 200 |
+
+## Batch 8 (original entries 71–80)
+
+Focused tests, standalone typecheck, full production build, SEO hooks, sitemap validator and local HTTP passed. Verified 105 public 200s, 11,799 hidden 404s, matching sitemap and search, and 68 audited guides. The checkpoint covers batches 6 through 8.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| profitability-index-calculator | FIXED | Handles signed flows, conventional IRR only, and verified discounted totals. | 539 | 200 |
+| forex-profit-calculator | FIXED | Makes direction explicit and calculates correct pips, currency conversion, exposure and gross margin return. | 531 | 200 |
+| fixed-charge-coverage-ratio-calculator | FIXED | Separates the definition, removes speculative grades and reports undefined zero-charge coverage. | 525 | 200 |
+| debt-to-asset-ratio-calculator | FIXED | Aligns itemized and totals modes and allows negative net assets. | 527 | 200 |
+| total-debt-ratio-calculator | FIXED | Totals documented asset and debt inputs without unsupported scores. | 521 | 200 |
+| gross-margin-calculator | FIXED | Separates markup and margin and handles zero denominators and losses. | 529 | 200 |
+| quick-ratio-calculator | FIXED | Uses the quick asset definition and meaningful zero-liability handling. | 520 | 200 |
+| margin-of-safety-percentage-calculator | FIXED | Preserves signed dollar gaps and distinguishes zero-sales percentages. | 519 | 200 |
+| annual-recurring-revenue-calculator | FIXED | Uses opening-cohort retention and explicit snapshot annualization, including zero MRR. | 522 | 200 |
+| glycemic-index-calculator | FIXED | Calculates glycemic load from documented available carbohydrate and omits unsupported health predictions. | 534 | 200 |
 
 ## Resume
 
-Batch 8 starts at `profitability-index-calculator` (original entry 71). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 9 starts at `body-frame-size-calculator` (original entry 81). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 8 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batches 9 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.

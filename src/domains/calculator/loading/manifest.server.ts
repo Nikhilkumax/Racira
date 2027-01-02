@@ -2600,9 +2600,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "gross-margin-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/gross-margin-calculator"
-    }
+    "related": {}
   },
   "payback-period-calculator": {
     "category": "finance",
@@ -4068,9 +4066,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "forex-profit-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/forex-profit-calculator"
-    }
+    "related": {}
   },
   "fraction-to-decimal-converter": {
     "category": "everyday-life",
@@ -4200,9 +4196,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "glycemic-index-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/glycemic-index-calculator"
-    }
+    "related": {}
   },
   "gmat-score-calculator": {
     "category": "education",
@@ -5216,9 +5210,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "quick-ratio-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/quick-ratio-calculator"
-    }
+    "related": {}
   },
   "race-time-predictor": {
     "category": "health",
@@ -7008,9 +7000,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "margin-of-safety-percentage-calculator": {
     "category": "business",
-    "related": {
-      "exclude": "/calculator/margin-of-safety-percentage-calculator"
-    }
+    "related": {}
   },
   "martial-arts-calorie-calculator": {
     "category": "health",
@@ -7412,9 +7402,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "total-debt-ratio-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/total-debt-ratio-calculator"
-    }
+    "related": {}
   },
   "towing-capacity-calculator": {
     "category": "transportation",
