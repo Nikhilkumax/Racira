@@ -2718,9 +2718,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "z-score-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/z-score-calculator"
-    }
+    "related": {}
   },
   "p-value-calculator": {
     "category": "math",
@@ -2742,15 +2740,11 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "nth-root-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/nth-root-calculator"
-    }
+    "related": {}
   },
   "perimeter-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/perimeter-calculator"
-    }
+    "related": {}
   },
   "loan-to-cost-ltc-ratio-calculator": {
     "category": "finance",
@@ -2918,9 +2912,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "angle-converter": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/angle-converter"
-    }
+    "related": {}
   },
   "angle-converter-advanced": {
     "category": "everyday-life",
@@ -3190,9 +3182,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "body-frame-size-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/body-frame-size-calculator"
-    }
+    "related": {}
   },
   "body-type-calculator": {
     "category": "health",
@@ -3436,9 +3426,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "coefficient-of-variation-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/coefficient-of-variation-calculator"
-    }
+    "related": {}
   },
   "coffee-strength-calculator": {
     "category": "everyday-life",
@@ -4260,9 +4248,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "harmonic-mean-calculator": {
     "category": "math",
-    "related": {
-      "exclude": "/calculator/harmonic-mean-calculator"
-    }
+    "related": {}
   },
   "has-bled-score-calculator": {
     "category": "health",
@@ -4278,9 +4264,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "healthy-weight-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/healthy-weight-calculator"
-    }
+    "related": {}
   },
   "healthy-weight-range-calculator": {
     "category": "health",
@@ -6294,9 +6278,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "body-adiposity-index-bai-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/body-adiposity-index-bai-calculator"
-    }
+    "related": {}
   },
   "body-fat-navy-method-calculator": {
     "category": "everyday-life",
@@ -7016,9 +6998,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "mets-based-calorie-burn-calculator": {
     "category": "health",
-    "related": {
-      "exclude": "/calculator/mets-based-calorie-burn-calculator"
-    }
+    "related": {}
   },
   "miles-per-gallon-calculator-advanced": {
     "category": "transportation",

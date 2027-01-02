@@ -21,8 +21,13 @@ interface NumericResult {
   schedule?: { monthly: AmortRow[]; yearly: AmortRow[] };
 }
 
-export const number = (value: number, digits = 2) =>
-  value.toLocaleString("en-US", { maximumFractionDigits: digits });
+export const number = (value: number, digits = 2) => {
+  const magnitude = Math.abs(value);
+  if (magnitude >= 1e15 || (magnitude > 0 && magnitude < 0.5 * 10 ** -digits)) {
+    return value.toExponential(Math.min(digits, 6));
+  }
+  return value.toLocaleString("en-US", { maximumFractionDigits: digits });
+};
 export const usd = (value: number) =>
   value.toLocaleString("en-US", { style: "currency", currency: "USD" });
 export const percent = (value: number, digits = 2) => `${number(value, digits)}%`;

@@ -131,6 +131,8 @@ All 23 focused tests and the standalone typecheck passed. The batch 8 production
 
 ## Batch 8 (original entries 71–80)
 
+Batch 8 commit: `ba0872ac`.
+
 Focused tests, standalone typecheck, full production build, SEO hooks, sitemap validator and local HTTP passed. Verified 105 public 200s, 11,799 hidden 404s, matching sitemap and search, and 68 audited guides. The checkpoint covers batches 6 through 8.
 
 | Slug | Status | Change | Guide words | Local HTTP |
@@ -146,10 +148,27 @@ Focused tests, standalone typecheck, full production build, SEO hooks, sitemap v
 | annual-recurring-revenue-calculator | FIXED | Uses opening-cohort retention and explicit snapshot annualization, including zero MRR. | 522 | 200 |
 | glycemic-index-calculator | FIXED | Calculates glycemic load from documented available carbohydrate and omits unsupported health predictions. | 534 | 200 |
 
+## Batch 9 (original entries 81–90)
+
+All 13 focused tests and standalone typecheck passed. HTTP and rendered word counts are pending the batch 10 checkpoint.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| body-frame-size-calculator | FIXED | Applies the MedlinePlus chart and reports uncovered measurements and the overlapping boundary; removes unsupported weight adjustments. | 503 | Pending |
+| mets-based-calorie-burn-calculator | FIXED | Uses dated Compendium presets and oxygen-equivalent conversion with total and above-rest energy. | 502 | Pending |
+| body-adiposity-index-bai-calculator | FIXED | Calculates Bergman BAI with consistent units and removes unsupported diagnostic categories. | 503 | Pending |
+| healthy-weight-calculator | FIXED | Uses adult CDC BMI screening cutoffs and replaces unsupported ideal-weight prescriptions. | 506 | Pending |
+| perimeter-calculator | FIXED | Validates actual triangle feasibility and all five boundary modes. | 506 | Pending |
+| angle-converter | FIXED | Converts all seven angle units on a common revolution basis. | 505 | Pending |
+| z-score-calculator | FIXED | Uses signed standardization and identifies modeled normal-tail probabilities. | 510 | Pending |
+| nth-root-calculator | FIXED | Correctly handles real odd roots, zero and undeclared even roots. | 504 | Pending |
+| coefficient-of-variation-calculator | FIXED | Distinguishes sample and population variance and checks for a meaningful positive mean. | 507 | Pending |
+| harmonic-mean-calculator | FIXED | Uses scaled reciprocals for positive values and keeps arithmetic mean separate. | 503 | Pending |
+
 ## Resume
 
-Batch 9 starts at `body-frame-size-calculator` (original entry 81). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 10 starts at `number-sequence-calculator` (original entry 91). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 9 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batches 10 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
