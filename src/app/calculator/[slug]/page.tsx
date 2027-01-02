@@ -405,7 +405,7 @@ function ToolView({ slug, tool }: { slug: string, tool: any }) {
       `}} />
 
       <div className="tool-wrapper">
-        <RelatedCalculatorsProvider related={<PopularCalculatorCards {...loader.related} />}>
+        <RelatedCalculatorsProvider related={<PopularCalculatorCards exclude={`/calculator/${componentSlug}`} {...loader.related} />}>
           <Suspense fallback={<CalculatorSkeleton />}>
             <CalculatorLoader slug={componentSlug} category={loader.category} />
           </Suspense>

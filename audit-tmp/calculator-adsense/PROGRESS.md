@@ -93,6 +93,8 @@ All 59 focused tests, standalone typecheck, full production build and SEO/sitema
 
 ## Batch 6 (original entries 51–60)
 
+Batch 6 commit: `babf9dd4`.
+
 All 13 focused tests and the standalone typecheck passed. HTTP and rendered word counts are pending the batch 8 production checkpoint. Guide counts below are source prose counts without headings, reference links or disclaimers.
 
 | Slug | Status | Change | Guide words | Local HTTP |
@@ -108,10 +110,27 @@ All 13 focused tests and the standalone typecheck passed. HTTP and rendered word
 | 1031-exchange-timeline-calculator | FIXED | Uses date-only arithmetic and the earlier applicable return or 180-day deadline, citing 2026 IRS instructions. | 505 | Pending |
 | yield-to-maturity-calculator | FIXED | Uses the selected coupon frequency and solves zero and negative bond yields. | 532 | Pending |
 
+## Batch 7 (original entries 61–70)
+
+All 23 focused tests and the standalone typecheck passed. HTTP and rendered word counts are pending the batch 8 production checkpoint. Source counts below exclude headings, references and disclaimers.
+
+| Slug | Status | Change | Guide words | Local HTTP |
+|---|---|---|---:|---:|
+| capital-asset-pricing-model-calculator | FIXED | Removes fabricated volatility and Sharpe estimates while keeping the CAPM inputs. | 508 | Pending |
+| yield-to-call-calculator | FIXED | Uses coupon frequency and terminal call amount consistently and supports negative yields. | 512 | Pending |
+| zero-coupon-bond-calculator | FIXED | Supports negative and zero yields with an effective annual discount basis. | 510 | Pending |
+| cagr-calculator | FIXED | Validates forward, inverse and annualization modes including zero and unreachable targets. | 508 | Pending |
+| rule-of-72-calculator | FIXED | Compares Rules 72, 70 and 69.3 against exact annual compounding. | 505 | Pending |
+| loan-to-cost-ltc-ratio-calculator | FIXED | Reports cost and valuation ratios separately and avoids treating a policy cap as approval. | 510 | Pending |
+| mortgage-recast-calculator | FIXED | Corrects zero-rate payments and retains signed interest savings after the fee. | 514 | Pending |
+| business-loan-payment-calculator | FIXED | Uses net proceeds for cost rate and cash available for debt service rather than revenue. | 504 | Pending |
+| loan-origination-fee-calculator | FIXED | Reconciles all three fee treatments with cash to close, disbursement and loan balance. | 517 | Pending |
+| cash-back-vs-low-interest-calculator | FIXED | Compares full cash outlay including the rebate and finds the first early-payoff crossover. | 510 | Pending |
+
 ## Resume
 
-Batch 7 starts at `capital-asset-pricing-model-calculator` (original entry 61). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
+Batch 8 starts at `profitability-index-calculator` (original entry 71). The production checkpoints are after batches 5, 8, 10 and 12. Run focused tests and typecheck, record progress and commit after each batch. Keep HTTP pending until the next production checkpoint. Leave all drafts in the excluded audit folder.
 
 For each checkpoint use `npm run build` with existing hooks and the local dist directory, `npm run sitemaps:check -- --finance-xml <build-dir>/server/app/sitemap-finance.xml.body`, and `tsx tests/calculator/production-http.mts http://127.0.0.1:3182 <output.json>`. Remove only Next's generated dist include from `tsconfig.json` after verification.
 
-Remaining: batches 7 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.
+Remaining: batches 8 through 12. Browser/device interaction, Google approval and live serving are outside the local verification. Configure the real responsive manual slot, publish Google consent and exclude Calculator paths from Auto ads before release.

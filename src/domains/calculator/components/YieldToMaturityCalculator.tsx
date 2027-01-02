@@ -2,17 +2,12 @@
 import { useState } from "react";
 import { readCalculatorNumber } from "../lib/read-number";
 import { CopyCalculatorResult } from "./ui/CopyCalculatorResult";
+import { bondPrice, solvePeriodicYield } from "../lib/bond-yield";
 import PopularCalculators from "@/components/PopularCalculators";
 import { RotateCcw, Calculator } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
 
 const fmt = (n: number, d = 2) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-
-function bondPrice(face: number, coupon: number, periods: number, rate: number) {
-  if (rate === 0) return face + coupon * periods;
-  const discountedExponent = -periods * Math.log1p(rate);
-  return face * Math.exp(discountedExponent) + (coupon === 0 ? 0 : coupon * -Math.expm1(discountedExponent) / rate);
-}
 
 export function calculateYieldToMaturity(price: number, face: number, couponPercent: number, years: number, frequency: number) {
   if (![price, face].every(value => Number.isFinite(value) && value >= 0.01 && value <= 1e9) ||
@@ -23,16 +18,8 @@ export function calculateYieldToMaturity(price: number, face: number, couponPerc
   if (Math.abs(exactPeriods - periods) > 1e-8) return null;
   const annualCoupon = face * couponPercent / 100;
   const coupon = annualCoupon / frequency;
-  let low = -0.99999999;
-  let high = 1;
-  while (bondPrice(face, coupon, periods, high) > price) high *= 2;
-  if (bondPrice(face, coupon, periods, low) < price) return null;
-  for (let i = 0; i < 140; i++) {
-    const middle = (low + high) / 2;
-    if (bondPrice(face, coupon, periods, middle) > price) low = middle;
-    else high = middle;
-  }
-  const periodicYield = (low + high) / 2;
+  const periodicYield = solvePeriodicYield(price, face, coupon, periods);
+  if (periodicYield === null) return null;
   const ytmPercent = frequency * periodicYield * 100;
   const step = Math.max(0.5, Math.abs(ytmPercent) / 50);
   const chartData = Array.from({ length: 21 }, (_, i) => {

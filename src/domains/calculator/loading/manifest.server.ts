@@ -564,9 +564,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "cagr-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/cagr-calculator"
-    }
+    "related": {}
   },
   "savings-calculator": {
     "category": "finance",
@@ -726,9 +724,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "business-loan-payment-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/business-loan-payment-calculator"
-    }
+    "related": {}
   },
   "construction-to-permanent-loan-calculator": {
     "category": "finance",
@@ -2588,9 +2584,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "rule-of-72-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/rule-of-72-calculator"
-    }
+    "related": {}
   },
   "50-30-20-budget-calculator": {
     "category": "finance",
@@ -2762,9 +2756,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "loan-to-cost-ltc-ratio-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/loan-to-cost-ltc-ratio-calculator"
-    }
+    "related": {}
   },
   "bond-yield-calculator": {
     "category": "finance",
@@ -3326,9 +3318,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "capital-asset-pricing-model-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/capital-asset-pricing-model-calculator"
-    }
+    "related": {}
   },
   "capital-gains-yield-calculator": {
     "category": "finance",
@@ -3348,9 +3338,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "cash-back-vs-low-interest-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/cash-back-vs-low-interest-calculator"
-    }
+    "related": {}
   },
   "cash-conversion-cycle-calculator": {
     "category": "business",
@@ -6078,9 +6066,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "yield-to-call-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/yield-to-call-calculator"
-    }
+    "related": {}
   },
   "yield-to-maturity-calculator": {
     "category": "finance",
@@ -6090,9 +6076,7 @@ export const calculatorLoaderManifest: Record<string, {
   },
   "zero-coupon-bond-calculator": {
     "category": "finance",
-    "related": {
-      "exclude": "/calculator/zero-coupon-bond-calculator"
-    }
+    "related": {}
   },
   "crypto-profit-calculator": {
     "category": "finance",
